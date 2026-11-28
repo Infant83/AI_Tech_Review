@@ -1,10 +1,10 @@
 ---
 title: "희소한 여기상태 조건을 겨냥한 분자 역설계의 검증 기준"
-subtitle: "2026년 9월 11–17일 연구 동향 | singlet fission 생성, 삼중항 코히런스, DMRG·TDDFT 검증과 VQE leakage"
+subtitle: "2026년 9월 11–17일 연구 동향 | 생성 공간, 삼중항 환경, DMRG·에이전트 검증과 VQE 누설"
 type: final review
 author: "Hyun-Jung Kim"
 date created: 2026-09-18
-date modified: 2026-09-18
+date modified: 2026-11-29
 status: checked
 language: ko
 canonical url: https://infant83.github.io/AI_Tech_Review/reviews/2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation/
@@ -25,151 +25,123 @@ tags:
 
 # 희소한 여기상태 조건을 겨냥한 분자 역설계의 검증 기준
 
-2026년 9월 11일부터 17일까지 공개된 문헌은 TADF 발광체나 PhOLED host를 직접 설계한 결과를 내놓지 않았다. 대신 OLED 분자 역설계가 실제로 부딪히는 세 가지 문제를 선명하게 드러낸다. 목표 여기상태 조건을 만족하는 분자는 화학공간에서 드물고, 생성모델의 높은 hit rate는 계산 라벨의 타당성에 종속되며, 분자 내부의 전자상태 정확도만으로 host 환경에서의 삼중항 동역학을 설명할 수 없다.
+단일항 분열에서는 빛을 흡수한 분자의 단일항 여기가 두 삼중항 여기로 전환된다. 이 과정에 유리한 분자를 찾으려면 바닥상태의 구조뿐 아니라 여러 여기상태의 에너지 관계를 함께 계산해야 한다. Lv 등의 연구는 이 조건을 분자 생성과 예측에 반복해서 반영했다. 약 1억 개 구조를 생성한 뒤 예측 에너지와 합성 접근성으로 선별하고, 그 집합의 무작위 표본에서 90.8%가 TDDFT 에너지 기준을 충족했다고 보고했다. <span class="citation">[<a href="#ref-1">1</a>]</span>
 
-이번 주의 중심 논문은 singlet fission 분자를 생성·예측하는 폐루프다. 저자들은 약 1억 개 생성 구조를 평가하고 무작위 1%를 TDDFT로 확인해, 자신들이 정의한 singlet-fission 에너지 기준의 90.8% 충족률과 합성 접근성을 고려한 283,559개 후보 데이터베이스를 보고했다. 이는 희소한 다중 여기상태 조건을 생성 과정에 직접 넣은 중요한 사례다. 그러나 이 수치는 TADF 효율, OLED 소자 수명 또는 실험 합성 성공률이 아니다.
+OLED 분자 역설계에도 여러 여기상태를 함께 다뤄야 하는 어려움이 있다. 작은 단일항–삼중항 에너지 차이만으로 발광 효율이나 안정성을 정할 수는 없다. 전하가 이동한 상태와 분자 안에 국소화된 상태의 성격, 빛을 방출할 확률, 주변 분자와의 상호작용이 함께 중요하다. 이 리뷰는 2026년 9월 11–16일 공개된 프리프린트 여덟 편을 통해, 후보를 많이 생성한 다음 어떤 계산과 조건을 확인할지 검토한다. 과학적 근거 기준일은 원 발행 당시인 9월 17일이다.
 
-![많은 개념적 분자 후보가 계산 검증층을 지나 소수의 여기상태 후보로 좁혀지고, 중앙의 여기상태가 두 삼중항 파동묶음으로 갈라지는 장면](../artifacts/sparse_excited_state_validation_hero-web.webp)
+![다수의 개념적 분자 후보가 계산 검증층을 지나 소수로 좁혀지고 중앙의 단일항 여기가 두 삼중항 여기로 전환되는 장면](../artifacts/sparse_excited_state_validation_hero-web.webp)
 
-*그림 1. 이번 리뷰를 위해 생성한 개념 일러스트. 희소한 여기상태 조건, 생성–검증 병목, host 핵스핀 환경을 시각화했다. 묘사된 분자·파동함수·구조는 특정 화학구조, 측정 morphology, 정량 곡면 또는 실행 가능한 양자회로가 아니다.*
+*그림 1. 원 발행 때 제작한 개념 일러스트. 후보 선별, 단일항 분열, 주변 핵스핀을 상징적으로 표현했다. 특정 분자의 정확한 구조나 측정한 재료 조직을 재현한 그림은 아니다. 이번 개정에서는 원 이미지를 유지했다.*
 
-::: highlight 이번 주의 판정
-생성률을 높이는 것과 OLED 재료를 발견하는 것은 같은 문제가 아니다. 후보 생성 뒤에 여기상태 에너지의 고수준 재검증, host·guest 환경, 합성경로, OOD calibration을 독립 gate로 두어야 한다. 양자 계산에서는 projected energy가 정확해도 상태의 40% 안팎이 잘못된 입자수 sector에 있을 수 있으므로, 에너지와 leakage를 함께 보고해야 한다.
-:::
+기존 영문 기술 브리프는 [PDF로 열거나 내려받을 수 있다](../artifacts/oled_inverse_design_weekly_brief_2026-09-18.pdf). PDF도 이번 정정과 작성 정보를 반영한 판본이다.
 
-레이아웃을 검증한 영문 기술 브리프는 [PDF로 내려받을 수 있다](../artifacts/oled_inverse_design_weekly_brief_2026-09-18.pdf).
+![선정한 여덟 논문을 OLED 역설계와의 관련성 및 검증 수준으로 배열한 근거 지도](../artifacts/evidence_map.svg)
 
-## 먼저 읽을 순서
+*그림 2. 원 발행의 정성적 근거 지도. 위치는 OLED 설계 과정과의 관련성, 각 논문이 확인한 근거의 범위를 나타낸다. 논문 간 성능 순위는 아니다. 선정한 여덟 편은 근거 기준일 당시 모두 프리프린트였다. <span class="citation">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>, <a href="#ref-3">3</a>, <a href="#ref-4">4</a>, <a href="#ref-5">5</a>, <a href="#ref-6">6</a>, <a href="#ref-7">7</a>, <a href="#ref-8">8</a>]</span>*
 
-1. **Navigating Sparse Singlet Fission Chemical Space** — 약 1억 개 생성 구조와 1% TDDFT 검증으로 희소한 다중 여기상태 조건을 직접 다룬다.
-2. **Understanding the spin coherence of molecular photoexcited triplet states** — pentacene/para-terphenyl에서 guest와 host 핵스핀의 역할이 자기장에 따라 바뀜을 계산한다.
-3. **DMRG excitation energies improved by machine learning** — 최대 34 π-electron 계에서 작은 bond dimension의 여기 에너지를 ML로 보정한다.
-4. **QALPA** — E(3)-equivariant diffusion, active learning, DFTB3+MBD를 묶어 희소 물성영역을 탐색한다.
-5. **Autonomous LLM agents for multireference chemistry** — 558개 transition benchmark에서 active-space 선택 자동화의 성능과 실패를 수치화한다.
-6. **Fraglingo** — fragment identity와 attachment를 같은 latent retrieval 문제로 만들고 7개 물성을 동시에 제어한다.
-7. **Nonempirical TDDFT for nonlocal XC potentials** — 비국소 XC를 쓰는 응답계산의 f-sum 불일치를 계산비용 증가 없이 교정한다.
-8. **Leakage-aware VQE ansatz criterion** — noiseless statevector에서 projected energy와 particle-number leakage가 분리될 수 있음을 보인다.
+## 단일항 분열 후보 90.8%의 분모
 
-![선정 논문을 OLED 역설계와의 거리 및 검증 수준으로 배열한 근거 지도](../artifacts/evidence_map.svg)
+Lv 등의 생성기는 에너지 계산을 통과한 분자를 다음 학습에 추가한다. 예측기는 가장 낮은 단일항 상태 S₁과 두 삼중항 상태 T₁, T₂의 에너지를 추정한다. 목표 조건은 E(S₁) ≥ 2E(T₁), E(T₂) ≥ 2E(T₁), E(T₁) ≥ 1.1 eV이다. 마지막 값은 저자들이 염두에 둔 실리콘 태양전지의 띠틈과 관련된 조건이다. 이를 OLED 발광체의 공통 설계 기준으로 적용해서는 안 된다. <span class="citation">[<a href="#ref-1">1</a>]</span>
 
-*그림 2. 리뷰어가 구성한 정성적 근거 지도. 위치는 OLED workflow와의 근접성 및 원 논문의 검증 수준을 나타내며, 논문 간 성능 순위가 아니다. 8편 모두 프리프린트다.*
+대규모 선별에서는 약 1억 개 생성 구조 가운데 예측 에너지 기준을 만족한 약 8,500만 개를 먼저 남겼다. 이어 DeepSA 점수가 0.5보다 큰 약 2,800만 개를 골랐다. **무작위 1% 표본은 이 두 필터를 통과한 집합에서 추출했다.** 그 275,582개를 Tamm–Dancoff 근사(TDA)를 적용한 ωB97X-D/6-31G(d) TDDFT로 계산해 250,138개가 에너지 기준을 충족했다. 90.8%는 이 표본에 대한 비율이다. 반복 학습 중 확보한 후보와 합치고 중복을 제거한 최종 데이터베이스에는 283,559개가 등록됐다.
 
-## 1. 직접 OLED·TADF·PhOLED 논문은 없었다
+이 결과는 계산 기준을 만족하는 분자를 생성 과정에서 농축할 수 있다는 근거다. 다만 DeepSA의 합성 접근성 점수는 실제 반응경로나 합성 성공을 확인한 결과가 아니다. TDDFT 표본 검사도 해당 계산법의 체계적 오차를 평가하지는 않는다. 저자들이 조건 충족과 연관 지은 `CN([O])N(C)[O]` 부분구조 역시 학습 집합에서의 통계적 관계로 해석해야 한다. 특정 부분구조의 효과가 다른 분자 골격이나 응집 상태에서도 유지되는지는 별도 계산과 실험이 필요하다.
 
-이번 7일 범위에서 TADF emitter, PhOLED host, host–dopant/exciplex 또는 OLED 소자를 직접 설계·합성·측정한 새 primary record는 찾지 못했다. 아래 연구는 singlet fission, 분자 삼중항, 여기상태 계산, 생성모델과 VQE 진단을 다룬다. 8월 21일·28일, 9월 4일·11일 발송분에 포함된 항목은 반복하지 않았다.
+## 삼중항의 위상 결맞음과 주변 핵스핀
 
-## 2. 약 1억 개 생성 구조에서 희소한 singlet-fission 조건을 찾다
+분자를 고립시켜 계산할 때 생략한 상호작용이 재료 안에서는 중요해질 수 있다. Păunică와 Bayliss는 para-terphenyl 결정에 도입한 pentacene의 삼중항을 대상으로, 분자와 주변 핵스핀이 Hahn echo의 감쇠에 기여하는 정도를 계산했다. 핵스핀 묶음의 영향을 순차적으로 포함하는 generalized cluster-correlation expansion을 사용했다. <span class="citation">[<a href="#ref-2">2</a>]</span>
 
-Longfei Lv, Li Fu, Si Zhou, Lingzhi Zhao, Jijun Zhao의 [*Navigating Sparse Singlet Fission Chemical Space: An Intelligent Generative-Predictive Paradigm*](https://arxiv.org/abs/2609.15136)은 9월 14일 공개된 프리프린트다.
+자기장이 없을 때는 pentacene 내부의 핵 약 여섯 개가 주요 감쇠 원인이었다. 분자 평면의 법선 방향으로 1 T 자기장을 가한 계산에서는 주변 약 45개 분자에 속한 수소 약 600개를 포함해야 했다. 이 조건에서 주변 분자의 핵스핀만 고려한 위상 결맞음 시간 T₂는 약 8.9 μs로 전체 계산과 비슷했고, pentacene 내부의 핵만 고려하면 약 65 μs였다. 영자기장 분할 계수 D가 커질수록 T₂가 길어진다는 결과는 해당 논문의 **자기장이 없는 계산**에 관한 것이다.
 
-### 원 논문이 보여준 것
+T₂는 스핀의 위상 관계가 유지되는 시간이다. OLED에서 삼중항 점유수가 줄어드는 수명이나 역계간 전이율과는 다른 물리량이다. 따라서 이 수치를 OLED 수명 예측에 대입할 수는 없다. 이 연구가 설계에 보태는 관점은 주변 물질의 선택이다. 분자 자체의 전자구조와 함께, 어떤 호스트에 넣었고 어떤 상호작용을 포함했는지 기록해야 서로 다른 계산을 비교할 수 있다.
 
-구조 생성기, 물성 예측기, 다중 기준 검증을 반복적으로 연결해 singlet fission에 필요한 저에너지 여기상태 관계를 만족하는 분자를 농축했다. 약 1억 개 생성 구조를 고속 평가하고 무작위 1%를 TDDFT로 검증했을 때 조건 충족률은 90.8%였다. 최종 데이터베이스는 여기상태 energetics와 synthetic accessibility가 유리하다고 평가된 283,559개 후보를 담는다. 저자들은 `CN([O])N(C)[O]` fragment가 기준 충족과 강하게 연관된다고 해석했다.
+## DMRG의 계산 크기를 줄이려면
 
-### 한계와 OLED 번역
+여러 전자배치가 비슷하게 기여하는 분자는 저렴한 계산의 여기 에너지를 신뢰하기 어렵다. Golub과 Veis는 밀도행렬 재규격화군(DMRG) 계산에 기계학습 보정을 결합했다. DMRG에서 결합 차원 D는 전자 얽힘을 표현할 수 있는 크기를 정한다. 여기의 D는 앞 절의 스핀 분할 계수와 다른 기호다. 작은 D 계산의 절단 오차와 얽힘 정보를 이용해, 큰 D로 계산한 단일항 여기 에너지를 추정했다. <span class="citation">[<a href="#ref-3">3</a>]</span>
 
-보고된 90.8%는 저자 정의의 singlet-fission 에너지 필터에 대한 TDDFT hit rate다. 실험 합성, 결정 packing, fission rate, exciton diffusion 또는 소자 효율 검증이 아니다. 1% 무작위 검증은 대규모 예측의 내부 일관성을 점검하지만, TDDFT 자체의 systematic error나 생성분포의 scaffold bias를 제거하지 않는다.
+검증에는 octacene의 활성공간 (34전자, 34궤도)와 aza-[4]triangulene의 (36전자, 33궤도) 등이 포함됐다. Octacene에서는 D < 200인 경우를 제외하면 약 1 mHa 이내의 보정 정확도를 보고했다. Ovalene, aza-[4]triangulene, diazadibenz chrysene에서는 작은 D에서 약 6 mHa였던 오차가 D ≈ 200–500에서 약 1.6 mHa로 줄었다. 비교할 만한 정확도를 보정 없는 DMRG로 얻으려면 분자에 따라 D ≈ 3,000–8,000이 필요했다.
 
-OLED에서는 이 구조를 ΔE_ST 하나가 아니라 S1/T1/Tn ordering, NTO 기반 CT/LE character, oscillator strength, SOC 또는 spin-vibronic proxy의 동시 조건으로 바꿀 수 있다. 마지막 gate에는 고수준 전자구조, 반응경로 기반 합성가능성, host 환경 계산을 분리해서 둬야 한다.
+학습 집합과 얽힘 양상이 다른 bis(phenalenyl)은 보정이 어려웠다. 큰 D 기준값으로 외삽하는 방법이므로, 정한 활성공간 바깥의 상관 효과나 실험값까지 자동으로 보정하는 것은 아니다. OLED 후보 선별에 활용한다면 모든 분자에 일률적으로 적용하기보다, 전하이동 상태와 국소 여기 상태가 섞이거나 다중참조 성격 때문에 TDDFT 결과가 불안정한 경우를 골라 재계산하는 편이 합리적이다.
 
-## 3. 삼중항 코히런스는 분자와 host가 함께 정한다
+## QALPA가 탐색한 물성 영역과 분자 크기
 
-Ecaterina Păunică와 Sam L. Bayliss의 [*Understanding the spin coherence of molecular photoexcited triplet states from first principles*](https://arxiv.org/abs/2609.16851)은 9월 15일 공개됐다.
+Hanna 등의 QALPA는 3차원 분자를 생성하는 확산모델에 능동학습을 결합한다. 회전·이동·반사에 대해 일관된 E(3) 대칭성을 갖는 기존 생성모델을 활용하고, 생성 구조를 계산해 다음 탐색에 반영한다. 저자들은 유연한 분자의 여러 배좌를 포함하는 alloQM을 구축했다. 241개 분자의 6,253개 배좌를 DFTB3와 다체 분산 보정(MBD)으로 계산한 자료다. <span class="citation">[<a href="#ref-4">4</a>]</span>
 
-저자들은 pentacene guest/para-terphenyl host의 Hahn-echo decoherence를 generalized cluster-correlation expansion으로 계산했다. zero field에서는 guest의 약 6개 핵이 주된 decoherence source였고, high field에서는 약 45개 host 분자에 걸친 약 600개 수소가 필요했다. high-field host-only T2는 약 8.9 μs로 전체계와 비슷한 반면 guest-only T2는 약 65 μs였다. longitudinal zero-field splitting parameter D가 커질수록 T2가 연장되는 경향도 보고했다.
+AlloQM과 QM7-X를 결합한 alloQMX는 47,790개 배좌를 담는다. 이 자료를 사용한 여섯 차례의 능동학습에서는 다체 분산 에너지와 HOMO–LUMO 간격을 탐색 좌표로 삼았다. 합성 접근성 지표 SA < 5, 두 물성의 목표값 대비 상대오차가 각각 15% 미만이라는 선별 조건을 통과한 추가 분자는 169개였다. SA는 계산 지표이며 합성 실증과 구분해야 한다.
 
-이는 OLED triplet lifetime이나 RISC를 직접 계산한 연구가 아니며, optically detected spin coherence용 benchmark crystal을 다룬다. 그럼에도 분자 고유 descriptor만으로 삼중항 거동을 학습하는 접근의 한계를 분명히 한다. OLED 파이프라인에서는 candidate–host pair에 대해 hyperfine/SOC proxy, host nuclear composition, packing ensemble을 별도 조건으로 기록해야 한다.
+H, C, N, O, P, S, Cl과 최대 78원자라는 범위는 **alloQM 데이터셋**을 설명한다. QALPA 전체의 생성 한계는 아니다. QM7-X와 Aquamarine을 사용한 별도 실험에서는 최대 102원자를 목표로 했다. 서로 다른 학습 자료와 시험 조건을 한 결과로 합치지 않는 것이 중요하다.
 
-## 4. 작은 DMRG 계산을 ML로 외삽해 여기 에너지를 회복하다
+OLED 설계로 확장하려면 HOMO–LUMO 간격과 함께 실제 여기상태를 학습해야 한다. S₁·T₁ 에너지, 전하이동 성격, 배좌에 따른 변화를 목표로 삼고 매 학습 단계에서 같은 TDDFT/TDA 조건으로 라벨을 계산하는 방안을 생각할 수 있다. 이는 이 리뷰의 적용 제안이다. 해당 논문이 이 OLED 계산을 수행한 것은 아니다.
 
-Pavlo Golub과 Libor Veis의 [*Fast and Accurate Excitation Energies from Density Matrix Renormalization Group Calculations Improved by Machine Learning*](https://arxiv.org/abs/2609.12616)은 9월 11일 공개됐다.
+## 다중참조 계산 에이전트에 어떤 정보를 줄 것인가
 
-DMRG를 complete-active-space solver로 사용하고, truncation error와 entanglement graph descriptor를 ML 입력으로 삼아 S1–S0 gap을 큰 bond dimension 기준으로 보정한다. polycyclic aromatic test에는 최대 34 π-electron 계가 포함됐다. octacene은 D<200을 제외하면 1 mHa 안의 refinement를 보였고, ovalene·aza-[4]triangulene·diazadibenz Chrysene은 작은 D에서 오차가 6 mHa까지 갔다가 D≈200–500에서 약 1.6 mHa로 줄었다. 비스(phenalenyl)은 학습분포와 다른 entanglement pattern 때문에 가장 어려웠다. 비교 가능한 정확도를 순수 DMRG로 얻으려면 계에 따라 D≈3,000–8,000이 필요했다.
+Lee와 Rondinelli는 LLM 에이전트가 활성공간과 상태 평균을 정하고 ORCA 계산을 실행·분석하도록 했다. 결과는 QUESTDB의 수직 전이 558개와 비교했다. 에이전트가 계산을 끝냈더라도 목표 전이와 상태의 대응을 확인하지 못하면 정확도 평가에서 제외했다. 따라서 평균절대오차(MAE)는 **상태가 대응된 전이**에서의 값이고, coverage는 전체 558개 중 평가할 수 있었던 비율이다. <span class="citation">[<a href="#ref-5">5</a>]</span>
 
-결과는 선택된 π-system과 active space에 대한 프리프린트 검증이며 oscillator strength, triplet, SOC 또는 geometry relaxation을 포함하지 않는다. OLED 적용에서는 low-D DMRG+ML을 모든 후보의 oracle로 쓰기보다, TDDFT가 불안정한 CT/LE mixing·biradical 후보의 escalation test로 두고 entanglement-pattern OOD를 함께 표시하는 편이 안전하다.
+단계별 판단 지침을 추가하지 않은 기준 설정은 139개(24.9%)를 평가했고 MAE는 0.373 eV였다. 단계별 판단 지침을 제공하면 246개(44.1%), 0.339 eV였다. 문헌의 활성공간과 상태 평균 정보를 충분히 제공한 재현 설정에서는 378개(67.7%)와 0.023 eV를 보고했다. 마지막 오차는 주어진 계산 절차를 재현한 조건에서의 기준 계산 대비 차이다. 에이전트가 독자적으로 계산법을 발견한 정확도로 해석해서는 안 된다.
 
-## 5. property-guided diffusion이 희소한 QM 영역을 탐색하는 방식
+이 결과는 자동화할 계산 절차를 구체적으로 작성할 필요를 뒷받침한다. 활성공간 선택, 실패한 작업의 재시도, 상태 대응 기준을 판본별로 관리하고, 계산을 완료한 비율과 기준값에 대한 오차를 함께 제시해야 한다. 검토한 v1의 코드·데이터 공개 문구는 아직 임시 표시였으며, 이번 리뷰에서 저자의 실행 코드를 확보하거나 계산을 재현하지 않았다.
 
-Michael Hanna, Julian Cremer, Zekiye Erarslan, Leonardo Medrano Sandonas의 [*QALPA: Property-guided diffusion modeling for efficient exploration of chemical spaces of flexible molecules*](https://arxiv.org/abs/2609.16527)은 9월 15일 공개됐다.
+## 조각을 붙이는 생성모델의 성능 지표
 
-QALPA는 E(3)-equivariant diffusion, active learning, 빠른 QM/ML 평가를 결합한다. QM7-X와 더 큰 Aquamarine 분자를 함께 학습해 크기 분포 밖 일반화를 노렸고, 새 alloQM 데이터셋은 241개 allosteric molecule의 6,253 conformer를 DFTB3+MBD로 계산한다. alloQM과 QM7-X를 합친 47,790 conformer에서 six-step trajectory로 many-body dispersion energy와 HOMO–LUMO gap 영역을 탐색했으며, 169개 추가 분자를 생성했다고 보고했다.
+Nguyen 등의 Fraglingo는 다음에 붙일 분자 조각과 결합 위치를 함께 예측한다. 성장 중인 분자를 현재 결합 위치를 기준으로 표현하고, 학습한 연속 표현에 가까운 조각을 검색해 연결한다. BFE는 BRICS로 나눈 조각에 byte-pair encoding을 적용하는 분절 방식이다. <span class="citation">[<a href="#ref-6">6</a>]</span>
 
-DFTB3+MBD와 EquiDTB26는 효율적인 labeler지만 OLED의 S1/T1·SOC를 보장하지 않는다. 원소도 H, C, N, O, P, S, Cl로 제한되고 최대 78 atoms다. 직접 번역은 QM7-X식 3D conformer coverage를 유지하면서 navigation coordinate를 S1, T1, CT/LE character와 conformational variance로 교체하고, 각 active-learning round를 동일한 TDDFT/TDA protocol로 다시 라벨링하는 것이다.
+학습 분자 1만 개, 조각 어휘 500개, 매개변수 약 640만 개인 조건에서 BFE 모델은 RDKit이 유효한 분자 표현으로 처리한 비율 100%를 기록했다. 일곱 물성을 모두 허용폭 안에 맞춘 Joint@1×는 69.65%, 허용폭을 두 배로 한 Joint@2×는 97.75%였고, 평균적으로 7개 중 6.56개를 만족했다. 엄격한 허용폭은 logP ±1, 분자량 ±50 Da, 약물 유사성 지표 QED ±0.15, 극성 표면적(TPSA) ±20 Å², 수소결합 주개 수 ±1·받개 수 ±2, 회전 가능한 결합 수 ±2이다. 이 수치들은 여기상태나 반응경로의 성공률을 뜻하지 않는다.
 
-## 6. autonomous agent의 multireference chemistry 성능은 context에 민감하다
+학습을 다시 하지 않고 조각 라이브러리를 500개에서 2,000개로 늘릴 수도 있었다. 다만 평균 물성 만족 개수는 6.56개에서 6.16개로 줄었다. 조각 선택의 대조학습 목적함수를 평균제곱오차로 바꾸는 시험에서는 Joint@1×가 26.85%였다. 학습 분자를 10만 개에서 100만 개로 늘린 비교에서도 동시 물성 제어가 일관되게 개선되지는 않았다. 분자 수와 조각 수를 늘리는 것만으로 목표 조건을 더 정확히 맞추지는 못한 셈이다.
 
-Victor Chang Lee와 James M. Rondinelli의 [*Can Autonomous LLM Agents Execute Multireference Quantum Chemistry Calculations?*](https://arxiv.org/abs/2609.13357)은 9월 11일 공개됐다.
+실제 합성 가능한 조각과 반응을 어휘로 정하고, 결합에 따른 비틀림과 여기상태 예측의 불확실성을 함께 평가하는 후속 연구를 검토할 수 있다. 현재 결과는 그 연구를 위한 생성 방법과 시험 조건을 제공한다.
 
-agent는 active space와 state averaging을 선택하고 ORCA job을 실행·분석하며 모든 결정을 audit log에 남겼다. QUESTDB의 558개 vertical transition에서 unguided baseline은 coverage 24.9%, MAE 0.373 eV였다. decision ladder를 추가하면 coverage 44.1%, MAE 0.339 eV가 됐다. published workflow 정보를 완전히 제공한 replication setting은 378/558 transition을 점수화해 전체 coverage 67.7%, MAE 23 meV를 보였고, target calculation의 42%를 첫 시도, 75%를 7회 안에 해결했다.
+## TDDFT 라벨에는 응답 계산의 일관성도 필요하다
 
-23 meV는 agent가 방법을 새로 발견한 조건이 아니라, 계산 recipe를 충분히 제공받아 재현한 상한에 가깝다. OLED high-throughput에 적용하려면 사람이 정한 active-space heuristic, 실패 recovery, state identity matching을 versioned protocol로 고정하고 agent 성공률과 계산 정확도를 분리해서 보고해야 한다.
+Moldabekov 등은 비국소 교환–상관 퍼텐셜을 사용하는 TDDFT의 응답을 살폈다. 궤도에 의존하는 퍼텐셜과 응답 커널을 일관되게 취급하지 않으면, 더 정교한 함수형을 쓰고도 스펙트럼이 나빠질 수 있다. 상온 fcc 알루미늄의 운동량 전달 q = 0.93 Å⁻¹ 조건에서는 보정 전 r2SCAN과 HSE06의 플라스몬 에너지 이동이 실험값을 1.5 eV 이상 과대평가했다. <span class="citation">[<a href="#ref-7">7</a>]</span>
 
-## 7. attachment-aware fragment retrieval과 다중 물성 제어
+저자들은 비국소 Kohn–Sham 해밀토니안에 맞는 f-sum 규칙을 회복하도록 커널 보정항을 도입했다. Al·Si·C와 웜 덴스 상태의 알루미늄의 X선 톰슨 산란·전자 에너지 손실 스펙트럼을 비교했으며, GPAW 구현에서 추가적인 점근 계산비용이 들지 않는다고 보고했다. 검증한 것은 주기적 물질의 집단적 밀도 응답이다. 이 1.5 eV를 분자 여기 에너지의 일반 오차로 사용할 수는 없다.
 
-Thao Nguyen, Jeonghwan Kim, Zhenhailong Wang, Heng Ji의 [*Fraglingo: Molecular Design via Attachment-Aware Autoregressive Fragment Generation*](https://arxiv.org/abs/2609.13519)은 9월 11일 공개됐다.
+생성모델이 학습한 계산값을 평가할 때도 함수형 이름만 기록해서는 부족하다. 퍼텐셜, 응답 커널, 유사퍼텐셜의 조합과 관련 보존 규칙의 검사를 함께 기록해야 계산 오차의 원인을 추적할 수 있다.
 
-Fraglingo는 fragment identity와 결합 위치를 continuous latent에서 함께 예측하고 nearest-neighbor retrieval로 다음 fragment를 선택한다. wildcard-anchored readout은 현재 attachment site 관점에서 성장 중인 분자를 표현한다. 7개 physicochemical property를 동시에 맞추는 benchmark에서 BFE fragmentation은 validity 100.0%, strict Joint@1× 69.65%, relaxed Joint@2× 97.75%, 평균 6.56/7 property satisfaction을 기록했다. 학습 때보다 4배 큰 fragment library도 retraining 없이 검색했다.
+## VQE의 조건부 에너지와 전자 수 보존
 
-이 benchmark의 조건은 logP, MW, QED, TPSA, HBD, HBA, rotatable bonds이며 OLED 여기상태나 합성 route가 아니다. 100k에서 1M molecule로 늘려도 joint control이 일관되게 좋아지지 않았고, continuous-retrieval objective를 MSE로 바꾸면 Joint@1×가 69.65%에서 26.85%로 떨어졌다. OLED 적용에서는 fragment vocabulary를 reaction-compatible building block으로 만들고, attachment 선택마다 steric torsion과 excited-state surrogate 불확실성을 함께 추적해야 한다.
+Chen의 VQE 연구는 최적화한 에너지와 준비한 상태가 서로 다른 조건을 만족할 수 있음을 다룬다. 목표 전자 수를 갖는 부분공간으로의 사영을 P라고 하면, 누설 확률은 Λ = 1 − ⟨ψ|P|ψ⟩이다. 사영 에너지는 그 부분만 남기고 확률을 다시 정규화한 E<sub>proj</sub> = ⟨ψ|PHP|ψ⟩/⟨ψ|P|ψ⟩이다. 분모가 0이면 이 값은 정의되지 않는다. 좋은 사영 에너지를 얻더라도 목표 전자 수의 상태를 높은 확률로 준비했다는 보장은 없다. <span class="citation">[<a href="#ref-8">8</a>]</span>
 
-## 8. 비국소 XC를 쓰는 TDDFT의 응답 일관성
+계산은 STO-3G와 Jordan–Wigner 변환을 사용한 잡음 없는 상태벡터 모사다. 네 분자 모두 8큐비트로 표현했지만 활성공간은 같지 않다. H₄는 4전자·4공간궤도 전체를 사용했다. H₆와 BeH₂는 가장 낮은 이중 점유 궤도를 동결한 (4전자, 4궤도), LiH는 같은 방식의 (2전자, 4궤도)다. 이 세 분자는 동결한 궤도 다음의 네 공간궤도만 활성공간에 유지했다. 사영은 저장된 상태벡터에서 계산했으며, 별도 물리 회로로 구현한 결과가 아니다.
 
-Zhandos A. Moldabekov, Michele Pavanello, Thomas D. Gawne, Jan Vorberger, Tobias Dornheim의 [*Nonempirical Time-Dependent Density Functional Theory Framework for Nonlocal Exchange–Correlation Potentials*](https://arxiv.org/abs/2609.18584)은 9월 16일 공개됐다.
+BeH₂와 LiH에서는 각각 200개 매개변수 최적화 결과가 모두 1.6 × 10⁻³ Ha의 화학적 정확도 안에 들었지만, 평균 누설 확률은 각각 0.398과 0.426이었다. H₄의 30매개변수 hardware-efficient 회로에서는 평균 누설이 0.9574, 평균 사영 에너지 오차가 0.0818 Ha였다. 이 H₄ 결과는 화학적 정확도에 도달하지 않았다. 전자 수를 보존하는 UCC 계열은 누설을 구조적으로 막지만, 그 제약만으로 에너지 정확도까지 정해지지는 않는다.
 
-meta-GGA·hybrid처럼 orbital-dependent nonlocal XC potential을 표준 linear-response TDDFT에 넣으면 density-matrix response의 비국소성이 일관되게 반영되지 않아 spectrum이 악화될 수 있다. ambient Al의 plasmon에서 r2SCAN/HSE06는 실험 shift를 1.5 eV 이상 과대평가했다. 저자들은 nonlocal KS Hamiltonian의 exact f-sum rule을 복원하는 additive kernel correction을 제시했고, Al·Si·C 및 warm dense Al의 XRTS/EELS와 비교했다. GPAW 구현은 추가 계산비용 없이 적용된다고 보고했다.
+적응형 생성자 선택은 H₄ 사슬의 생성자 수 m = 16에서 한 번에 고르는 방식보다 평균 사영 오차를 9.49 × 10⁻⁴ Ha에서 1.45 × 10⁻⁴ Ha로 줄였다. 여기서 200회는 서로 독립적인 적응형 회로 구성 200회가 아니다. 분자와 생성자 수마다 한 번 구성한 순서를 고정하고 저장된 매개변수를 조금씩 바꿔 최종 최적화를 반복했다. 선택 과정과 초기값, 최적화 절차가 달라 전체 계산 예산이 같은 비교로 볼 수 없다.
 
-검증 대상은 molecular exciton이 아니라 periodic solid의 collective density response다. OLED 번역은 수치를 옮기는 것이 아니라, advanced functional을 썼다는 사실만으로 excitation spectrum이 자동 개선되지 않는다는 점이다. TDDFT 라벨 생성에서는 functional·kernel·pseudopotential의 response consistency와 sum-rule check를 provenance에 포함해야 한다.
+향후 분자 활성공간에 VQE를 적용한다면 원 에너지와 사영 에너지, 전자 수·스핀 보존, 회로 깊이, 측정 횟수, 고전 기준 계산을 함께 제시해야 한다. 이 논문의 수치는 실제 양자장치의 잡음·측정·배선 비용을 평가한 결과와 구분한다.
 
-## 9. VQE에서는 projected energy와 leakage를 함께 봐야 한다
+## 후보를 고른 다음의 계산 계획
 
-Yuan-Chieh Chen의 [*Energy Is Not Enough: Leakage-Aware Ansatz Criterion for Variational Quantum Eigensolvers*](https://arxiv.org/abs/2609.13521)은 9월 11일 공개됐다.
+![분자 조각 생성과 저비용 선별, 여기상태 재계산, 다중참조 검증, 호스트 환경 평가를 연결한 제안 절차](../artifacts/proposed_workflow.svg)
 
-### noiseless statevector 결과
+*그림 3. 선정 문헌을 바탕으로 원 리뷰에서 제안한 OLED 역설계 절차. 각 논문의 결과를 연결한 연구 계획이며, 이 전체 과정을 수행해 얻은 실험 결과는 없다.*
 
-STO-3G, Jordan–Wigner, 8 qubit의 H4, H6, BeH2, LiH에서 particle-number sector 밖 probability를 leakage로 정의했다. projected-energy optimization은 BeH2와 LiH에서 200회 모두 chemical accuracy 안의 projected energy를 냈지만 mean leakage는 각각 0.398과 0.426이었다. H4의 30-parameter hardware-efficient ansatz에서는 mean leakage가 0.9574까지 올라갔는데도 projected energy는 낮아졌다. UCC 계열은 구조적으로 leakage를 0으로 만들지만 ground-state accuracy까지 보장하지는 않았다.
+먼저 전자 주개–받개 골격 12–24종을 정하고, 반응 가능한 조각의 연결로 1,000–5,000개 후보를 만드는 소규모 시험을 제안한다. xTB/DFTB로 구조를 최적화하고 보정한 여기상태 예측기를 사용해 S₁, T₁, 단일항–삼중항 간격 ΔE<sub>ST</sub>, 진동자 세기, 전하이동·국소 여기 성격을 함께 선별한다. 여기서 진동자 세기는 광학 전이의 세기를 나타낸다.
 
-adaptive hybrid selection은 일부 budget에서 one-shot SelectedUCC보다 낮은 mean projected error를 보였다. 예를 들어 H4 chain, m=16에서 9.49×10^-4 Ha가 1.45×10^-4 Ha로 줄었다. 그러나 모든 결과는 finite-shot·noise·hardware가 없는 statevector simulation이다. gate count, routing, sampling cost, 오류완화 또는 classical wall time의 동등 비교도 없다.
+상위 1%는 같은 배좌 집합과 TDDFT/TDA 조건으로 다시 계산한다. 예측이 불확실하거나 상태의 에너지 순서가 바뀌는 10–20개는 DMRG와 기계학습 보정 또는 다중참조 계산으로 확인한다. 학습·검증 집합은 분자 골격과 연결 모티프를 기준으로 나눠, 비슷한 분자가 양쪽에 포함돼 생기는 낙관적인 평가를 줄인다. 호스트 2–3종과의 조합에서는 분자 간 거리와 비틀림을 바꾸고 초미세 상호작용·스핀–궤도 결합의 관련 지표를 조사한다.
 
-OLED active-space VQE를 검토할 때는 raw energy, projected-sector energy, particle-number/spin leakage, parameter 수, two-qubit depth, shots와 classical benchmark를 한 표에 둬야 한다. 이 논문은 quantum advantage가 아니라 보고 기준을 제안한다.
+이 숫자들은 원 리뷰가 제안한 시험 규모다. 계산이나 합성을 실행했다는 뜻이 아니다. 각 단계에서 남은 후보 수, 학습 분포에서 벗어난 정도, 실패한 계산, 확인 가능한 합성경로를 기록하면 어느 조건 때문에 후보가 탈락했는지 구분할 수 있다. 이후 합성·소자 평가에 넘길 후보도 이 기록을 근거로 정한다.
 
-## 10. 이번 주 실행안
+선정한 여덟 편은 생성 모델, 계산값의 정확도, 환경과 자동화의 여러 문제를 다룬다. OLED 발광체의 합성, 열화와 작동 수명, 실제 양자장치에서의 설계를 검증한 문헌 묶음은 아니다. 다음 연구의 우선순위는 새로운 생성 구조를 더 확보하는 데만 두기보다, 현재 유망한 후보가 계산법·배좌·호스트를 바꿔도 목표 조건을 유지하는지 확인하는 데 둘 만하다.
 
-![희소한 여기상태 분자 생성에서 다중 fidelity 검증과 host 환경 평가를 거쳐 실험 후보로 좁히는 제안 workflow](../artifacts/proposed_workflow.svg)
+## 참고문헌
 
-*그림 3. 이번 문헌을 바탕으로 리뷰어가 제안한 OLED 역설계 workflow. 어느 원 논문도 이 전체 과정을 end-to-end로 수행하지 않았다.*
+<ol class="references">
+<li id="ref-1">L. Lv, L. Fu, S. Zhou, L. Zhao, and J. Zhao, Navigating sparse singlet fission chemical space: An intelligent generative-predictive paradigm, <a href="https://arxiv.org/abs/2609.15136v1">arXiv:2609.15136v1 (2026)</a>.</li>
+<li id="ref-2">E. Păunică and S. L. Bayliss, Understanding the spin coherence of molecular photoexcited triplet states from first principles, <a href="https://arxiv.org/abs/2609.16851v1">arXiv:2609.16851v1 (2026)</a>.</li>
+<li id="ref-3">P. Golub and L. Veis, Fast and accurate excitation energies from density matrix renormalization group calculations improved by machine learning, <a href="https://arxiv.org/abs/2609.12616v1">arXiv:2609.12616v1 (2026)</a>.</li>
+<li id="ref-4">M. Hanna, J. Cremer, Z. Erarslan, and L. Medrano Sandonas, QALPA: Property-guided diffusion modeling for efficient exploration of chemical spaces of flexible molecules, <a href="https://arxiv.org/abs/2609.16527v1">arXiv:2609.16527v1 (2026)</a>.</li>
+<li id="ref-5">V. C. Lee and J. M. Rondinelli, Can autonomous LLM agents execute multireference quantum chemistry calculations?, <a href="https://arxiv.org/abs/2609.13357v1">arXiv:2609.13357v1 (2026)</a>.</li>
+<li id="ref-6">T. Nguyen, J. Kim, Z. Wang, and H. Ji, Fraglingo: Molecular design via attachment-aware autoregressive fragment generation, <a href="https://arxiv.org/abs/2609.13519v1">arXiv:2609.13519v1 (2026)</a>.</li>
+<li id="ref-7">Z. A. Moldabekov, M. Pavanello, T. D. Gawne, J. Vorberger, and T. Dornheim, Nonempirical time-dependent density functional theory framework for nonlocal exchange–correlation potentials, <a href="https://arxiv.org/abs/2609.18584v1">arXiv:2609.18584v1 (2026)</a>.</li>
+<li id="ref-8">Y.-C. Chen, Energy is not enough: Leakage-aware ansatz criterion for variational quantum eigensolvers, <a href="https://arxiv.org/abs/2609.13521v1">arXiv:2609.13521v1 (2026)</a>.</li>
+</ol>
 
-12–24개 donor–acceptor scaffold에서 reaction-compatible fragment attachment로 1,000–5,000개 후보를 만든다. low-cost layer는 xTB/DFTB geometry와 calibrated excited-state surrogate를 쓰되, 목표는 S1, T1, ΔE_ST, oscillator strength, CT/LE score의 joint window로 정의한다. 상위 1%는 동일한 conformer ensemble과 TDDFT/TDA protocol로 다시 계산하고, uncertainty가 크거나 state-order가 뒤집히는 10–20개만 low-D DMRG+ML 또는 multireference calculation에 보낸다.
+## 작성·검증 및 수정 기록
 
-검증용 split은 random molecule이 아니라 scaffold와 attachment motif 기준으로 나눈다. host pair 2–3종에서는 dimer separation·torsion scan과 hyperfine/SOC proxy를 추가한다. 산출물에는 각 gate의 survival rate, OOD score, 계산 실패, 합성 route 존재 여부를 남긴다. 이렇게 해야 90%대 생성 hit가 OLED 후보의 실질적 검증률로 오해되는 일을 막을 수 있다.
+Agentic Tech Review Letters(ATRL). 책임 편집자: 김현중(Hyun-Jung Kim). 원 발행일은 2026년 9월 18일, 당시 근거 기준일은 9월 17일이다. 원 발행에는 OpenAI Codex를 사용했으나 정확한 모델 식별자는 보존되지 않았다. 당시 단일 에이전트 작성·검증과 표지 제작 기록은 과거 판본의 이력으로 유지한다.
 
-## 11. 근거 공백
+2026년 11월 29일 편집부(AEDAUT)가 선정된 여덟 논문의 고정 v1을 다시 대조하고 한영 문체·서지를 개정했다. 단일항 분열 90.8%의 분모, QALPA 데이터셋의 78원자 범위, DMRG와 VQE의 활성공간, 자기장 및 최적화 반복 조건을 명확히 했다. 다중참조 에이전트 논문의 시도 횟수별 42%·75%는 v1의 분모 설명이 일치하지 않아 이 판본에서 제외했다. 원 논문의 수치를 새 실험 결과로 갱신한 것이 아니며, 9월 이후 연구를 추가한 개정도 아니다.
 
-이번 범위에는 다음 주제를 직접 다룬 신뢰할 만한 새 자료가 없었다.
-
-- TADF emitter·PhOLED host·host–dopant/exciplex의 직접 합성·소자 성능
-- OLED degradation, stability와 operational lifetime
-- SELFIES-specific 제약, CRBM 또는 Boltzmann-machine molecular sampling
-- D-Wave/quantum annealing 또는 chemistry QUBO의 동등 예산 classical baseline
-- QAOA의 분자설계 실증 또는 실제 QPU의 OLED-scale VQE
-
-## 결론
-
-이번 주 문헌은 희소한 여기상태 조건을 다루는 생성모델이 빠르게 커지는 동시에, 검증의 단위도 넓어져야 함을 보여준다. singlet-fission 연구는 1억 개 규모의 탐색과 90.8% TDDFT hit를 제시했지만, 삼중항 코히런스 연구는 host의 수백 개 핵스핀이 동역학을 지배할 수 있음을 보였다. DMRG+ML과 multireference agent는 더 높은 정확도에 접근하는 경로를 제시하되, 각각 entanglement OOD와 workflow context 의존성을 남긴다.
-
-따라서 OLED 역설계에서 가장 중요한 모델 지표는 단일 hit rate가 아니다. 생성 조건, 전자구조 fidelity, host 환경, 합성가능성과 out-of-distribution 검증이 서로 독립적으로 기록되어야 한다. 양자 계산도 projected energy만으로는 충분하지 않으며, leakage와 실제 실행비용까지 포함한 자원 원장이 필요하다.
-
-## References
-
-1. L. Lv et al., [“Navigating Sparse Singlet Fission Chemical Space: An Intelligent Generative-Predictive Paradigm,” arXiv:2609.15136v1 (14 Sep 2026)](https://arxiv.org/abs/2609.15136). **프리프린트; TDDFT 검증.**
-2. E. Păunică and S. L. Bayliss, [“Understanding the spin coherence of molecular photoexcited triplet states from first principles,” arXiv:2609.16851v1 (15 Sep 2026)](https://arxiv.org/abs/2609.16851). **프리프린트; 고전 first-principles/CCE 계산.**
-3. P. Golub and L. Veis, [“Fast and Accurate Excitation Energies from Density Matrix Renormalization Group Calculations Improved by Machine Learning,” arXiv:2609.12616v1 (11 Sep 2026)](https://arxiv.org/abs/2609.12616). **프리프린트; 고전 DMRG+ML.**
-4. M. Hanna et al., [“QALPA: Property-guided diffusion modeling for efficient exploration of chemical spaces of flexible molecules,” arXiv:2609.16527v1 (15 Sep 2026)](https://arxiv.org/abs/2609.16527). **프리프린트; 생성모델+DFTB3/MBD.**
-5. V. C. Lee and J. M. Rondinelli, [“Can Autonomous LLM Agents Execute Multireference Quantum Chemistry Calculations?” arXiv:2609.13357v1 (11 Sep 2026)](https://arxiv.org/abs/2609.13357). **프리프린트; ORCA workflow benchmark.**
-6. T. Nguyen et al., [“Fraglingo: Molecular Design via Attachment-Aware Autoregressive Fragment Generation,” arXiv:2609.13519v1 (11 Sep 2026)](https://arxiv.org/abs/2609.13519). **프리프린트; 생성 benchmark.**
-7. Z. A. Moldabekov et al., [“Nonempirical Time-Dependent Density Functional Theory Framework for Nonlocal Exchange–Correlation Potentials,” arXiv:2609.18584v1 (16 Sep 2026)](https://arxiv.org/abs/2609.18584). **프리프린트; 고전 TDDFT와 실험 spectrum 비교.**
-8. Y.-C. Chen, [“Energy Is Not Enough: Leakage-Aware Ansatz Criterion for Variational Quantum Eigensolvers,” arXiv:2609.13521v1 (11 Sep 2026)](https://arxiv.org/abs/2609.13521). **프리프린트; noiseless statevector, QPU 실행 없음.**
-
----
-
-Publication record. Responsible editor: Hyun-Jung Kim. AI assistance: OpenAI Codex Work Mode. Evidence cutoff: 17 September 2026. 수치와 실행 경계는 원문을 따랐으며 OLED workflow 번역과 이번 주 실행안은 리뷰어의 해석·제안이다. 선정된 8편은 모두 프리프린트다.
-
+이번 편집·독립 원문 대조·문체 감수·PDF 및 게시 검증에는 OpenAI Codex의 gpt-6.1-sol, 추론 강도 ultra를 사용했다. 실제 참여 역할과 대조 범위는 별도 개정 기록에 남겼다. 공식 코드 일부는 정적으로 확인했으며 전자구조 계산·생성 모델·VQE를 독립 실행하지 않았다. 소자 실험, 사람의 문장 단위 검토나 독자 평가는 수행하지 않았다. 새 표지나 영상도 제작하지 않았다.

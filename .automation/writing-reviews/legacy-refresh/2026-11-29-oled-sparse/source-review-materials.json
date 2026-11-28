@@ -1,0 +1,219 @@
+{
+  "status": "completed_primary_source_review_required_corrections_identified",
+  "checked_at": "2026-11-28T16:07:49.134729+00:00",
+  "reviewer": "dqb1128_materials",
+  "role": "Independent original-v1 scientific/source reviewer",
+  "target": "2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation",
+  "original_publication_date": "2026-09-18",
+  "original_evidence_cutoff": "2026-09-17",
+  "revision_review_date": "2026-11-29",
+  "baseline_revision": "f898bd40df83dc82f7213a1c454f535a258e944b",
+  "baseline_manuscripts_read": [
+    {
+      "path": "2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation/reports/2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation_final_review.md",
+      "bytes": 21549,
+      "sha256": "a655c3d400724325499ef3676618f4638dcc33d574ba4f455077c51392e391ac"
+    },
+    {
+      "path": "2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation/reports/2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation_final_review_en.md",
+      "bytes": 20424,
+      "sha256": "5bf4ba02a9f797dc8faec80d4646df74bd29d9c12d7c9d7fecb0c93522034ba1"
+    }
+  ],
+  "model_provenance": {
+    "path": ".automation/writing-reviews/legacy-refresh/2026-11-29-oled-sparse/ai-model-provenance-science-start.json",
+    "sha256": "d2d4bc4c202271a4bf24ac1f971536aebb4f0d60863f15c94779850808492e18"
+  },
+  "guidelines_read": [
+    "AGENTS.md",
+    "EDITORIAL_POLICY.md",
+    "EDITORIAL_METHOD.md",
+    "SCIENTIFIC_EXPLANATION_DIRECTION.md",
+    "REFERENCE_STYLE.md",
+    ".automation/writing-style-audit-harness.md"
+  ],
+  "sources": [
+    {
+      "reference": 1,
+      "url": "https://arxiv.org/abs/2609.15136v1",
+      "edition": "arXiv:2609.15136v1",
+      "first_submitted": "2026-09-14",
+      "authors": [
+        "Longfei Lv",
+        "Li Fu",
+        "Si Zhou",
+        "Lingzhi Zhao",
+        "Jijun Zhao"
+      ],
+      "title": "Navigating Sparse Singlet Fission Chemical Space: An Intelligent Generative-Predictive Paradigm",
+      "APS_reference": "L. Lv, L. Fu, S. Zhou, L. Zhao, and J. Zhao, Navigating Sparse Singlet Fission Chemical Space: An Intelligent Generative-Predictive Paradigm, arXiv:2609.15136v1 (2026).",
+      "actual_scope": [
+        "Official v1 abstract/metadata; official 22-page PDF web-extracted title/abstract, introduction, Methods2.1-2.4, Results3.1-3.3 including Figure5 screening description, conclusion and data/code availability. No complete PDF visual review or local PDF conversion.",
+        "README only, statically read at the last repository commit not later than the original evidence cutoff; no training, inference, weights, dataset payload or scientific code execution."
+      ],
+      "source_findings": [
+        "About100million generated SMILES were filtered to about85million positive predicted SF Scores, then about28million with DeepSA>0.5. The randomly selected TDDFT subset is275582 molecules, approximately1percent of that doubly filtered population.250138 satisfy the SF energy criteria, reported90.8percent.",
+        "The final283559unique database combines that validated set with33854DeepSA-positive candidates from86128SF training-loop candidates, followed by deduplication.",
+        "The SF score uses S1>=2T1,T2>=2T1,T1>=1.1eV for silicon. Vertical excitation labels use TDA-TDDFT at omegaB97X-D/6-31G(d), following MMFF94/GFN2-xTB geometry preparation.",
+        "CN([O])N(C)[O] is a statistically associated fragment; the full molecule can still fail the energy criterion. DeepSA is a model score, not experimental synthesis."
+      ],
+      "required_revision": [
+        "Correct every claim implying that90.8percent is a random1percent check of all100million generated molecules. Use the post-prediction/post-DeepSA denominator and explicit275582validated sample.",
+        "Keep the distinction between computational SF energy filters and OLED/RISC/device/synthetic success."
+      ]
+    },
+    {
+      "reference": 2,
+      "url": "https://arxiv.org/abs/2609.16851v1",
+      "edition": "arXiv:2609.16851v1",
+      "first_submitted": "2026-09-15",
+      "authors": [
+        "Ecaterina Păunică",
+        "Sam L. Bayliss"
+      ],
+      "title": "Understanding the spin coherence of molecular photoexcited triplet states from first principles",
+      "APS_reference": "E. Păunică and S. L. Bayliss, Understanding the spin coherence of molecular photoexcited triplet states from first principles, arXiv:2609.16851v1 (2026).",
+      "actual_scope": [
+        "Official abstract/metadata and HTML main Methods, complete Results and Discussion, figure captions2-5, Conclusions and availability. No separate supplementary PDF read or pyCCE execution."
+      ],
+      "source_findings": [
+        "Zero-field guest dominance and about6centralH nuclei; high-field bath convergence to about45p-terphenyl molecules/about600H, host-onlyT2about8.9microseconds and guest-onlyabout65microseconds are supported.",
+        "The quoted high-field comparison is B=1T normal to the pentacene molecular plane. It tracks the transition evolving from X-Z to0-(+1).",
+        "Increasing longitudinal zero-field-splitting D lengthens T2 in the zero-field parameter scan; it should not be presented as a universal statement over every magnetic-field regime.",
+        "The model omits13C, uses specified experimentalD/E and72initial-bath-state averages. It concerns Hahn-echo nuclear-spin coherence, not OLED triplet lifetime or RISC."
+      ],
+      "required_revision": [
+        "State B=1T and field orientation near the numerical high-field comparison; qualify the D dependence as the zero-field calculation."
+      ]
+    },
+    {
+      "reference": 3,
+      "url": "https://arxiv.org/abs/2609.12616v1",
+      "edition": "arXiv:2609.12616v1",
+      "first_submitted": "2026-09-11",
+      "authors": [
+        "Pavlo Golub",
+        "Libor Veis"
+      ],
+      "title": "Fast and Accurate Excitation Energies from Density Matrix Renormalization Group Calculations Improved by Machine Learning",
+      "APS_reference": "P. Golub and L. Veis, Fast and Accurate Excitation Energies from Density Matrix Renormalization Group Calculations Improved by Machine Learning, arXiv:2609.12616v1 (2026).",
+      "actual_scope": [
+        "Official abstract/metadata; main theory on DMRG discarded weight and MPGNN features2.1-2.2, Results3.1-3.2 and Figures4-9 captions, Conclusions4 and Computational details5. No separate supplementary tables or MOLMPS/ML execution.",
+        "Official repository README sections distinguishing static-correlation energies from S0-S1gap data and specifying ground/excited energy and entanglement inputs; cutoff-bounded commit only."
+      ],
+      "source_findings": [
+        "Octacene correction within1mHa exceptD<200; three cited systems up to6mHa at smallD improving toabout1.6mHa atDapproximately200-500/TRE3-1e-4; difficult bisphenalenyl and comparable uncorrectedDapproximately3000-8000 are supported.",
+        "The abstract says up to34pi-electrons, but Computational details5 explicitly lists octacene(34e,34o) and aza-[4]triangulene(36e,33o). Treating34as an absolute upper bound over every tested active space is inconsistent with the detailed source.",
+        "The trained targets are ground and first excited states of the same multiplicity, tested on S0-S1gaps in chosen completepi-active spaces. LargerDwithin that space is a reference, not an exact full-molecule observable or state-general oracle."
+      ],
+      "required_revision": [
+        "Replace the blanket maximum34pi-electron claim with an explicit example or the detailed active-space values, noting the abstract/detail distinction if useful."
+      ]
+    },
+    {
+      "reference": 7,
+      "url": "https://arxiv.org/abs/2609.18584v1",
+      "edition": "arXiv:2609.18584v1",
+      "first_submitted": "2026-09-16",
+      "authors": [
+        "Zhandos A. Moldabekov",
+        "Michele Pavanello",
+        "Thomas D. Gawne",
+        "Jan Vorberger",
+        "Tobias Dornheim"
+      ],
+      "title": "Nonempirical Time-Dependent Density Functional Theory Framework for Nonlocal Exchange–Correlation Potentials",
+      "APS_reference": "Z. A. Moldabekov, M. Pavanello, T. D. Gawne, J. Vorberger, and T. Dornheim, Nonempirical Time-Dependent Density Functional Theory Framework for Nonlocal Exchange–Correlation Potentials, arXiv:2609.18584v1 (2026).",
+      "actual_scope": [
+        "Official v1 abstract/metadata; Introduction/Figure1, selected TheoryII.4first-moment/gauge-covariance argument, ResultsIII.2andFigures3-6captions, DiscussionIV and AppendixAcomputational details. No complete proof audit of allAppendicesB-H.",
+        "Observed the official source-linked GitLab project and its September14creation metadata only. No current code, RODARE payload or GPAW execution used to add retrospective facts."
+      ],
+      "source_findings": [
+        "The over1.5eV excessive plasmon shift refers to the uncorrected r2SCAN/HSE06 ambientfccAl example atq0.93inverseAngstrom inFigure1.",
+        "The source derives additive nonempirical dynamicXC-kernel correction to restore f-sum consistency without the full off-diagonal response cost; it reports GPAWavailability and no additional computational cost. No wall-time or scaling experiment was independently performed here.",
+        "Validation concerns periodic ambientAl, warmdenseAl, diamondSi and diamondC collective density spectra againstXRTS/EELS. DiamondC lacks convergedHSE06results; the correction to r2SCAN plasmon position leaves the noncollective interbandfeature.",
+        "The review properly treats the molecular/OLED relevance as response-consistency guidance, not a demonstrated molecular-exciton improvement."
+      ],
+      "required_revision": [
+        "Retain the restricted solid-state evidence and author-reported cost language; q0.93inverseAngstrom may be added beside the1.5eVexample."
+      ]
+    }
+  ],
+  "code_static_cutoff_records": [
+    {
+      "repo": "llf12138/SF_Gen-Pred",
+      "commit": "fd9465d19d572b65f43f6833dd4f0c2625214575",
+      "date": "2026-09-11T17:04:14Z",
+      "README_bytes": 3153,
+      "README_sha256": "de3775039c8afb2908eb180708a44bd004a25f8cb4335ac08114d573ee22208a"
+    },
+    {
+      "repo": "golubp/QC_DMRG_pred",
+      "commit": "783f618dcd0369f898cda4b18d00c7ee4fde5a1d",
+      "date": "2026-09-15T14:52:06Z",
+      "README_bytes": 5152,
+      "README_sha256": "d92457c0867138713b56006fc4901cd61d76d07ab03d0dabbe2029e9ace1a89f"
+    }
+  ],
+  "primary_source_content_bindings": [
+    {
+      "url": "https://arxiv.org/abs/2609.15136v1",
+      "bytes": 43968,
+      "sha256": "05f56b67231a9ba6f5871e1555f9d0977d937db058b476d543ef45b3ce58565d"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2609.15136v1",
+      "bytes": 1423269,
+      "sha256": "ba9490a49edf877f0a526c959400ec1a2387017ae755cb0cc6b0e38e7df4b736"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.16851v1",
+      "bytes": 42273,
+      "sha256": "6f822bb5c90bba5a3d6ceb605f18b477ff0811f00fc790c62591980249ef14b6"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.16851v1",
+      "bytes": 273869,
+      "sha256": "90a96baa5f0150adac1ae2de2ec132352f5347a6c8a10edc09e08517e006e19f"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.12616v1",
+      "bytes": 39687,
+      "sha256": "98dd4016ec530c82a9085248e0e0faad6fe02084911d738fa31cf9dd9a0570f6"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.12616v1",
+      "bytes": 205676,
+      "sha256": "ba4fc56fb1f389c91a3adcaa4e2c2b59c17732036dc2e28d0c09b735e98177c5"
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.18584v1",
+      "bytes": 45053,
+      "sha256": "0a9c32b29ef8bda65fff72473a9a828ccab8f95f776041b75aeeb8329c62d9fc"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.18584v1",
+      "bytes": 932786,
+      "sha256": "1e477ab586a28047b011d1893c791a889c81456b597b64f7fd1096986f5c8b17"
+    }
+  ],
+  "cross_article_scope": [
+    "Both baseline KO/EN manuscripts were read. This assigned audit checks references1,2,3,7 and their reported numbers/conditions; references4,5,6,8 belong to the other assigned scientific reviewer.",
+    "The four sources support mechanistic and computational comparisons, not an exhaustive independent literature search for allOLEDpapers inSeptember11-17. Scope any negative coverage statement to the selected/reviewed papers.",
+    "Use all original authors and exact titles/versioned identifiers in APS bibliography; remove editorial labels such as preprint/classicalTDDFT from inside bibliographic items. Preserve the originalSeptembercutoff and distinguishNovember29editing/source recheck."
+  ],
+  "figures_scope": "Read the two existingSVGsource texts only. They contain no incorrect1percent or34electron numeric label requiring modification; no rendering or visual certification was performed.",
+  "not_performed": [
+    "No manuscript,figure,progress or common-file edits",
+    "No local fullPDFconversion or render",
+    "No electronic-structure,TDDFT,DMRG,gCCE,MLtraining/inference,code orQPUreproduction",
+    "No data/weightpayloadanalysis or fullsupplementread",
+    "No experiments,authorcontact,email,outgoingmessage,push,build or human-reader study"
+  ],
+  "blocking_scientific_findings": [
+    "Reference1TDDFTsample denominator is misrepresented in both baseline languages.",
+    "Reference3blanket34electron upper bound follows the abstract but conflicts with detailed active-space table."
+  ],
+  "final_revised_manuscript_review": "pending; this is the source review before the writer revision",
+  "public_safe": true
+}

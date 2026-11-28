@@ -6,7 +6,7 @@
     "title": "희소한 여기상태 조건을 겨냥한 분자 역설계의 검증 기준",
     "subtitle": "2026년 9월 11–17일 연구 동향 | 생성 공간, 삼중항 환경, DMRG·에이전트 검증과 VQE 누설",
     "date": "2026-09-18",
-    "updated": "2026-09-18",
+    "updated": "2026-11-29",
     "category": "Materials AI",
     "tags": [
       "OLED",
@@ -30,33 +30,53 @@
     "responsible_editor_en": "Hyun-Jung Kim",
     "ai_system": "OpenAI Codex",
     "ai_system_ko": "OpenAI Codex",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_model": "29 Nov 2026 editorial revision: gpt-6.1-sol, reasoning effort ultra (recorded client turn settings)",
+    "ai_model_ko": "2026-11-29 편집 개정: gpt-6.1-sol, 추론 강도 ultra (대화 설정 기록)",
     "agents": [
       {
-        "name": "Codex",
+        "name": "Codex · original 2026-09-18",
         "role": "primary-source research, bilingual synthesis, scientific copyediting, image direction, deterministic figures, PDF and publication verification",
         "role_ko": "1차 출처 조사·한영 종합·과학 감수·이미지 구성·결정론적 도해·PDF 및 게시 검증"
+      },
+      {
+        "name": "root · 2026-11-29",
+        "role": "bilingual manuscript revision, integration of source corrections and publication preparation",
+        "role_ko": "한영 원고 개정·원문 정정 통합·출판 준비"
+      },
+      {
+        "name": "dqb1128_materials · 2026-11-29",
+        "role": "independent source checks for papers 1, 2, 3 and 7; final bilingual science and APS review",
+        "role_ko": "1·2·3·7번 원문 독립 대조·최종 한영 과학 및 APS 감수"
+      },
+      {
+        "name": "dqb1128_sequential · 2026-11-29",
+        "role": "independent source checks for papers 4, 5, 6 and 8; bilingual prose and technical-brief review",
+        "role_ko": "4·5·6·8번 원문 독립 대조·한영 문체 및 기술 브리프 감수"
+      },
+      {
+        "name": "dqb1128_pdf · 2026-11-29",
+        "role": "original six-page English PDF inspection; source-renderer and revised technical-brief production",
+        "role_ko": "기존 영문 PDF 6쪽 전수 검사·원고 렌더러 및 기술 브리프 개정 제작"
       }
     ],
     "agent_roles": [],
     "agent_roles_ko": [],
     "verification_scope": [
-      "Eight arXiv preprints posted 2026-09-11 through 2026-09-16: metadata, methods, datasets, reported numerical results and execution boundaries",
-      "bilingual rendering, PDF visual inspection, metadata, local and reference links, figures and thumbnail consistency",
-      "single-agent source checking; no independent computational reproduction or device-level OLED validation"
+      "Original 18 September single-agent source and production record retained separately from this revision.",
+      "29 November recheck of the eight fixed arXiv v1 sources at the scopes recorded by two independent reviewers; bilingual prose, numerical conditions and APS references.",
+      "Existing images retained; original English technical-brief edition revised from Markdown with Unicode fonts. No independent electronic-structure, generative-model, VQE or device experiment."
     ],
     "verification_scope_ko": [
-      "2026-09-11~16 공개 arXiv 프리프린트 8편: 서지·방법·데이터셋·보고 수치·실행 경계",
-      "한영 렌더링·PDF 시각 검사·metadata·로컬 및 참고 링크·그림과 썸네일 정합성",
-      "단일 에이전트 출처 대조; 계산 독립 재현이나 OLED 소자 수준 검증 없음"
+      "9월 18일 원 발행의 단일 에이전트 출처·제작 기록과 이번 개정을 구분해 보존",
+      "11월 29일 독립 감수자 두 명의 실제 범위에서 고정 arXiv v1 여덟 편 재대조·한영 문체·수치 조건·APS 서지 확인",
+      "기존 그림 보존·기존 영문 기술 브리프를 원고와 유니코드 글꼴로 개정. 전자구조·생성모델·VQE 독립 재현이나 소자 실험 없음"
     ],
     "primary_sources_checked": true,
     "evidence_cutoff": "2026-09-17",
     "human_review_level": "recurring publication authorized; no line-by-line human review",
     "human_review_level_ko": "정기 공개 게시 요청에 따라 작성; 문장 단위 사람 검토 없음",
-    "disclosure_note_ko": "웹 조사·기존 브리프 중복 확인·GitHub 연결·로컬 PDF 및 링크 검사·내장 imagegen을 사용했습니다. 8편 모두 프리프린트이며 직접적인 신규 TADF·PhOLED 논문은 없습니다. 양자 결과는 잡음 없는 상태벡터 시뮬레이션으로 실제 QPU 실행이나 양자 우위를 뜻하지 않습니다. OLED 적용안과 주간 실험안은 리뷰어 제안입니다.",
-    "disclosure_note_en": "Used web research, duplicate checking against earlier briefs, GitHub connection, local PDF and link checks, and built-in imagegen. All eight items are preprints and none is a direct new TADF or PhOLED study. The quantum result is a noiseless statevector simulation, not QPU execution or quantum advantage. OLED workflow translations and the weekly experiment are reviewer proposals."
+    "disclosure_note_ko": "원 발행의 정확한 모델 식별자 미보존과 당시 표지 제작·단일 에이전트 기록은 유지합니다. 이번 확인 모델은 작성 턴의 클라이언트 설정에 근거하며 서버 가중치를 독립 식별한 것은 아닙니다. 계산상 기준 충족률과 실제 합성·OLED 성능을 구분합니다. VQE는 잡음 없는 상태벡터 모사이며 OLED 계산 계획은 리뷰어 제안입니다. 새 표지·영상이나 사람의 문장 단위 검토는 없습니다.",
+    "disclosure_note_en": "The original unrecorded model, illustration production and single-agent history are retained. The current model is identified from recorded client turn settings, not independently identified backend weights. Computational success rates are distinct from synthesis or OLED performance. VQE uses noiseless statevectors; the OLED calculation plan is a reviewer proposal. No new cover, video or line-by-line human review was performed."
   },
   "source_sha256": "fc506c2406acc47edbfc2e45ab202285619e741c099a24fbd78eb516d3bc7837"
 }

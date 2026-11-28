@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "status": "original_manuscripts_and_assigned_v1_sources_reviewed_rewrite_conditions_pending",
+  "checked_at_UTC": "2026-11-28T16:09:23.256784+00:00",
+  "reviewer": "dqb1128_sequential",
+  "role": "Independent primary-source and subsequent bilingual prose reviewer; not manuscript writer or source-code executor",
+  "article_id": "2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation",
+  "original_publication_date": "2026-09-18",
+  "original_evidence_cutoff": "2026-09-17",
+  "review_date_KST": "2026-11-29",
+  "historical_scope_preserved": true,
+  "source_count": 4,
+  "sources": [
+    {
+      "original_reference_number": 4,
+      "arxiv": "2609.16527v1",
+      "url": "https://arxiv.org/html/2609.16527v1",
+      "authors": [
+        "Michael Hanna",
+        "Julian Cremer",
+        "Zekiye Erarslan",
+        "Leonardo Medrano Sandonas"
+      ],
+      "submitted_UTC": "2026-09-15T02:19:20Z",
+      "APS": "M. Hanna, J. Cremer, Z. Erarslan, and L. Medrano Sandonas, QALPA: Property-guided diffusion modeling for efficient exploration of chemical spaces of flexible molecules, arXiv:2609.16527v1 (2026).",
+      "direct_read_scope": [
+        "v1 abstract/submission metadata; main scientific prose Sections1-4 and figure/table captions",
+        "SI navigation TablesS2/S3/S7, alloQM properties TableS6, selected EquiDTB26 validation TablesS4/S5",
+        "Official pre-cutoff code README, complete filter_molecules.py and prop_calc.py, MIT license; static reading only"
+      ],
+      "verified_claims": [
+        "alloQM has241 compounds/6253 conformers; alloQM+QM7-X forms alloQMX47790 conformers.",
+        "The alloQMX experiment uses six active-learning steps in many-body-dispersion energy and HOMO-LUMO gap;169 accepted structures comprise153 in the first three steps and16 in the final three.",
+        "alloQMX acceptance requires SA score<5 and both property errors<15%; this is a computational score/filter.",
+        "The stated H,C,N,O,P,S,Cl and78-total-atom range describes alloQM; a separate QM7-X+Aquamarine experiment explores larger sizes."
+      ],
+      "required_manuscript_actions": [
+        "Make the78-atom/composition statement specific to alloQM, rather than a general QALPA limit.",
+        "Explicitly identify alloQM+QM7-X in English so the47790 training set is not confused with QM7-X+Aquamarine.",
+        "Maintain OLED excited-state coordinates as the reviewer-proposed transfer, not a demonstrated OLED calculation."
+      ],
+      "scope_limits": [
+        "Classical diffusion/ML/electronic-structure workflow; no QPU execution or experimental synthesis is established.",
+        "The broader QM7-X+Aquamarine comparison contains geometry/accuracy tradeoffs; do not claim universally better target accuracy from active learning."
+      ],
+      "official_code": {
+        "repository": "https://github.com/lmedranos/qalpa",
+        "pre_cutoff_commit": "ba130c4dd1ec9589e573678e4fbc8817fffe501f",
+        "commit_date_UTC": "2026-08-09T15:32:42Z",
+        "license": "MIT; copyright2026 Leonardo Medrano Sandonas",
+        "credit_boundary": "The README citation block is empty and no separate CITATION file was found in the complete tree; paper authorship and the inspected software commit remain distinct.",
+        "executed": false
+      }
+    },
+    {
+      "original_reference_number": 5,
+      "arxiv": "2609.13357v1",
+      "url": "https://arxiv.org/html/2609.13357v1",
+      "authors": [
+        "Victor Chang Lee",
+        "James M. Rondinelli"
+      ],
+      "submitted_UTC": "2026-09-11T17:32:05Z",
+      "APS": "V. C. Lee and J. M. Rondinelli, Can autonomous LLM agents execute multireference quantum chemistry calculations?, arXiv:2609.13357v1 (2026).",
+      "direct_read_scope": [
+        "v1 abstract/submission metadata; entire main prose SectionsI-V including methods, Tables1/2 and all six figure captions",
+        "Code/data availability statement; no runnable author code link verified"
+      ],
+      "verified_claims": [
+        "For558 QUESTDB transitions: Baseline139 scored(24.9%)/MAE0.373eV; Decision246(44.1%)/0.339eV; Replication378(67.7%)/0.023eV, following Tables1/2.",
+        "MAE includes only transitions whose identity was verified; unassigned transitions reduce coverage.",
+        "The84-molecule benchmark uses ORCA6.1 CASSCF/SC-NEVPT2 with aug-cc-pVTZ and compares with published Molpro-based workflows.",
+        "Replication supplies target-specific active-space/state-average information;2459 ORCA jobs and an eight-attempt cap are reported."
+      ],
+      "required_manuscript_actions": [
+        "Keep accuracy denominators separate from coverage and supplied-context conditions.",
+        "Omit42%/75% attempt claims or identify their computational-specification denominator and the v1 ambiguity; they are not rates over558 VTEs."
+      ],
+      "source_internal_inconsistencies": [
+        "Table1 gives139 Baseline transitions and356 single-excitation references, while nearby prose gives138 and352. Use the internally consistent table totals.",
+        "IV.7 calls75% a fraction of successful reproductions while its Figure6 discussion and77%-by8 wording use target specifications; this audit does not resolve the denominator by inference."
+      ],
+      "scope_limits": [
+        "Replication error relative to reference calculations is not new universal electronic-structure accuracy.",
+        "Code/data availability is still[Placeholder] in v1; no author code execution or full reproducibility claim."
+      ]
+    },
+    {
+      "original_reference_number": 6,
+      "arxiv": "2609.13519v1",
+      "url": "https://arxiv.org/html/2609.13519v1",
+      "authors": [
+        "Thao Nguyen",
+        "Jeonghwan Kim",
+        "Zhenhailong Wang",
+        "Heng Ji"
+      ],
+      "submitted_UTC": "2026-09-11T20:42:04Z",
+      "APS": "T. Nguyen, J. Kim, Z. Wang, and H. Ji, Fraglingo: Molecular design via attachment-aware autoregressive fragment generation, arXiv:2609.13519v1 (2026).",
+      "direct_read_scope": [
+        "v1 abstract/submission metadata; Sections1-5, Tables1-4 and relevant architecture equations",
+        "AppendixA objective ablation; AppendixE.3/E.4/E.7/E.9 and Table10; AppendixF benchmark setup",
+        "AppendicesB-D task-specific numerical tables were not independently audited"
+      ],
+      "verified_claims": [
+        "The10k-corpus/500-fragment/6.4M-parameter BFE variant reports RDKit validity100%, Joint1=69.65%, Joint2=97.75%, mean6.56/7 properties.",
+        "BFE is BRICS-based Fragment Enumeration, applying BPE to BRICS fragments; it changes tokenization rather than the core architecture.",
+        "The seven conditions are RDKit descriptors: logP,MW,QED,TPSA,HBD,HBA and rotatable-bond count.",
+        "Joint1 uses per-property tolerances1.0,50Da,0.15,20,1,2,2; Joint2 doubles them.",
+        "The500-to2000 inference-library expansion is fourfold without retraining; partial satisfaction falls6.56-to6.16 and NJD rises1.4928-to1.8628.",
+        "Replacing InfoNCE with MSE gives Joint1=26.85% in the stated ablation."
+      ],
+      "required_manuscript_actions": [
+        "Describe validity as RDKit parse validity and joint success as passing all seven prescribed tolerances.",
+        "Retain the loss of property control when describing fourfold vocabulary expansion.",
+        "Keep OLED excited-state/reaction-compatible adaptation as an untested proposal."
+      ],
+      "source_internal_inconsistencies": [
+        "Table4 lists MSE Joint2=24.94% below Joint1=26.85%, violating nested tolerances; do not reuse that Joint2 number as verified evidence."
+      ],
+      "scope_limits": [
+        "No excited-state energies, synthesis-route validation or OLED experiment is established.",
+        "No author implementation link was confirmed in v1; linked GitHub repositories in AppendixF are comparator baselines."
+      ]
+    },
+    {
+      "original_reference_number": 8,
+      "arxiv": "2609.13521v1",
+      "url": "https://arxiv.org/html/2609.13521v1",
+      "authors": [
+        "Yuan-Chieh Chen"
+      ],
+      "submitted_UTC": "2026-09-11T20:44:06Z",
+      "APS": "Y.-C. Chen, Energy is not enough: Leakage-aware ansatz criterion for variational quantum eigensolvers, arXiv:2609.13521v1 (2026).",
+      "direct_read_scope": [
+        "v1 abstract/submission metadata; projected-energy/leakage definitions and sector-preservation argument in Sections2/3",
+        "Ansatz/objectives/selection protocol Sections5-6, Tables6.1-6.5, Figure6.1-6.4 captions; discussion/conclusion Sections7/8",
+        "Section4 analytical-noise context was read for scope; no independent full proof certification or numerical rerun"
+      ],
+      "verified_claims": [
+        "All tested encodings use8 qubits. H4 uses4 electrons; H6 and BeH2 use(4e,4o), LiH(2e,4o), freezing the lowest doubly occupied spatial orbital in the latter three.",
+        "Leakage is probability outside the target electron-number sector within the encoded space; projected energy normalizes only the in-sector component.",
+        "BeH2 and LiH each have200 final parameter-optimization runs: all projected errors meet1.6e-3Ha chemical accuracy; mean leakage0.398 and0.426.",
+        "H4 projected-objective pHEA has30 parameters, mean leakage0.9574 and mean projected error0.0818Ha.",
+        "At H4-chain generator budget16, one-shot/adaptive mean projected errors are9.49e-4/1.45e-4Ha.",
+        "Adaptive sequence construction occurs once per molecule/budget;200 final runs reuse that sequence and perturb its stored optimized parameters."
+      ],
+      "required_manuscript_actions": [
+        "Specify frozen-core active spaces, rather than implying full-molecule STO-3G spaces.",
+        "Explain projected energy as a conditional normalized value, and leakage as target-electron-number failure rather than device-level leakage.",
+        "Identify200 as final optimization seeds, not200 independent adaptive constructions.",
+        "Keep the m16 comparison conditional on differing selection/warm-start/optimizer procedures, not equal total computational effort."
+      ],
+      "scope_limits": [
+        "Noiseless statevectors; projection is evaluated on saved vectors rather than an additional physical circuit.",
+        "No finite-shot/QPU experiment or matched wall-time/gate/routing-cost advantage.",
+        "The error uses a known target-sector FCI reference; particle preservation alone does not establish energy accuracy.",
+        "No author code link verified in v1."
+      ]
+    }
+  ],
+  "baseline_manuscripts": [
+    {
+      "file": "2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation_final_review.md",
+      "sha256": "a655c3d400724325499ef3676618f4638dcc33d574ba4f455077c51392e391ac",
+      "bytes": 21549
+    },
+    {
+      "file": "2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation_final_review_en.md",
+      "sha256": "5bf4ba02a9f797dc8faec80d4646df74bd29d9c12d7c9d7fecb0c93522034ba1",
+      "bytes": 20424
+    }
+  ],
+  "prose_findings": [
+    {
+      "location": "Opening, highlight, Section1, Section11, conclusion",
+      "issue": "The absence of direct OLED results and generation-versus-device distinction recur before and after the same evidence, giving a report-like, defensive rhythm.",
+      "preserve": "Original time window and actual computational/experimental boundaries.",
+      "direction": "State the studied target and numerical filter where first needed; avoid repeating unsupported negative contrasts as section endings."
+    },
+    {
+      "location": "Ranked shortlist / 먼저 읽을 순서 and subsequent eight sections",
+      "issue": "The same eight-paper catalogue precedes eight similar source summaries; ranking language conflicts with the qualitative non-ranking evidence map.",
+      "preserve": "Paper identities and the distinct questions of generation, electronic structure and host dynamics.",
+      "direction": "Choose only the overview needed for reader orientation and let the later argument develop those relationships."
+    },
+    {
+      "location": "Figure1 caption, Sections2-9 endings",
+      "issue": "Lists of things not demonstrated repeatedly interrupt explanation, even after the paragraph has already specified the model and measured quantity.",
+      "preserve": "Conceptual-image disclosure and material changes of denominator, physical system or execution level.",
+      "direction": "Integrate necessary scientific conditions into the positive account; remove negations that add no new interpretation."
+    },
+    {
+      "location": "Sections5-7; proposed workflow",
+      "issue": "English noun clusters and unexplained gate/oracle/OOD/CT-LE/NTO/SOC terms force readers to infer the actual operation and physical quantity.",
+      "preserve": "Technical terms where they identify a required calculation or comparison.",
+      "direction": "Explain the local operation in Korean at first consequential use, for example a calculation with selected electrons/orbitals and a test outside the training distribution, without a compulsory glossary."
+    },
+    {
+      "location": "Section9 VQE",
+      "issue": "Projected energy/leakage are named before their conditional probability meaning is explained. This hides the central scientific mechanism.",
+      "preserve": "Numerical examples and exact target-sector definition.",
+      "direction": "Explain retaining the component with the correct electron number and normalizing it; then contrast that conditional value with the discarded probability."
+    },
+    {
+      "location": "Conclusion and paired English paragraphs",
+      "issue": "The final not-a-single-hit-rate/resource-ledger formulation repeats the highlight and each section transfer, with an abstract list replacing the article-specific judgment.",
+      "preserve": "The author’s need to distinguish generation, physical validity and host conditions.",
+      "direction": "End with the concrete decision supported by this week’s evidence; review English independently rather than retaining literal mirrored negations."
+    }
+  ],
+  "reference_actions": [
+    "List all authors for these four sources under the repository20-or-fewer rule.",
+    "Use original titles in APS sentence case without quotation marks or appended audit descriptions.",
+    "Link each source to the exact audited arXiv v1; preserve the original evidence date rather than implying a fresh survey of all later literature.",
+    "Check final first-citation order and paired-language numbering after the writer’s rewrite."
+  ],
+  "role_model_capture": "ai-model-provenance-prose-start.json",
+  "not_performed": [
+    "No paper PDF conversion/rendering, figure-image certification, article build or candidate inspection.",
+    "No source-code install/run, numerical reproduction, model training, original experiment or human reader study.",
+    "No claim of a new exhaustive OLED literature search or current journal-publication status.",
+    "No article, shared policy or progress-file edits; no publication push or external message."
+  ],
+  "next_stage": "Read the rewritten Korean and English manuscripts independently and confirm numerical/condition/citation correspondence; final prose pass is not yet certified.",
+  "public_safe": true
+}
