@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "status": "passed_actual_four_job_CI_small_artifacts_recovery_and_reader_checks",
+  "checked_at_utc": "2026-11-28T17:01:55.574162+00:00",
+  "reviewer": "dqb1128_sequential",
+  "role": "Read-only actual publication auditor; not CI runner, PDF producer, manuscript author or human reviewer",
+  "source_revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+  "run": 46167231141,
+  "attempt": 1,
+  "workflow_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46167231141",
+  "jobs": [
+    {
+      "id": 141047361834,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned build-only image dependency",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check publication, search and preservation rules",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check multilingual search ranking",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check reader controls and notification permission handling",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check the existing lecture reader and storage races",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check backend authentication and notebook authorization",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check portable media delivery",
+          "conclusion": "success"
+        },
+        {
+          "name": "Read the deployed source revision and extract its immutable baseline",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build an independent candidate from the combined source registrations",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reject missing identities and undeclared article or PDF changes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enforce initial payload and deferred search budgets",
+          "conclusion": "success"
+        },
+        {
+          "name": "Package the continuity snapshot with the exact deployable artifact",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate the complete sealed public artifact",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-pages-artifact@v3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve the exact catalog packaged with Pages",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve release verification summaries",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 141049152927,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Do not redeploy an older main revision",
+          "conclusion": "success"
+        },
+        {
+          "name": "Deploy the verified Pages artifact",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 141049314820,
+      "name": "recovery-copy",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify and package the exact deployed artifact for recovery",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain the three most recent complete recovery copies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 141049314866,
+      "name": "notify-readers",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check publication notification setup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify live HTTPS articles, then register publications",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "test_suites": [
+    {
+      "name": "python_publication_search_preservation",
+      "total": 721,
+      "pass": 720,
+      "fail": 0,
+      "skip": 1,
+      "summary": "OK (skipped=1)"
+    },
+    {
+      "name": "multilingual_search",
+      "total": 19,
+      "suites": 0,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "reader_controls",
+      "total": 216,
+      "suites": 0,
+      "pass": 208,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 8,
+      "todo": 0
+    },
+    {
+      "name": "lecture_reader",
+      "total": 228,
+      "suites": 0,
+      "pass": 228,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "backend_authorization",
+      "total": 73,
+      "suites": 0,
+      "pass": 73,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "portable_media",
+      "total": 14,
+      "suites": 0,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    }
+  ],
+  "test_totals": {
+    "total": 1271,
+    "pass": 1262,
+    "fail": 0,
+    "skip": 9
+  },
+  "pinned_pillow_install_observed": true,
+  "actual_small_artifact_checks": [
+    {
+      "name": "publication-validation",
+      "provider_id": 15272317788,
+      "zip_bytes": 5634,
+      "zip_sha256": "b36bf30b43e0e05c0dfd923674b95b71caa653df3cd4ab392e03f00804c2fe6e",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "report.json",
+          "bytes": 7809,
+          "sha256": "e68064664d7795f37cd0e532399a07f3c6607d0092d11a7c611ddfd6a1f714dc",
+          "candidate_differing_top_level_keys": [
+            "revision"
+          ]
+        },
+        {
+          "name": "release-check.json",
+          "bytes": 799,
+          "sha256": "aa7bdba769491f1384824711babd48477a9860323905e59e4fa7e64c06e50c6f",
+          "candidate_differing_top_level_keys": []
+        },
+        {
+          "name": "payload-check.json",
+          "bytes": 67896,
+          "sha256": "970e7e52ae2855c40a0b691838e76d4c48bdc2e5c221947a2b3cc377f906c386",
+          "candidate_differing_top_level_keys": []
+        }
+      ]
+    },
+    {
+      "name": "reader-publication-catalog",
+      "provider_id": 15272342789,
+      "zip_bytes": 6555,
+      "zip_sha256": "d541e7c7707d48a204bcc764d36e66bd4883a6b775baac68d0e98a05bde4a2a7",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "reader-publications.json",
+          "bytes": 31126,
+          "sha256": "9b4ab9c675cc9059115e075dd67ecc5db3db62ba7c2051dfe60f2bf91a685552",
+          "candidate_differing_top_level_keys": [
+            "revision"
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_source_blob_checks": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 8247,
+      "sha256": "c13c905dca9df1843e32b7d6d91c9ff3021631fb889ad733a5b53af7758645fd",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_backup.py",
+      "bytes": 11375,
+      "sha256": "bdc70fc97b4a75bc5a38597ce4d0ba0f2b2d584ae5493f4a8fa9e4e9c22f1d8f",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_artifact_retention.py",
+      "bytes": 11621,
+      "sha256": "7be88b248e19921f2584c3895352084b273d9c1ef83aaa61c4f881cfc4675354",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/reader_engagement_publish.py",
+      "bytes": 42591,
+      "sha256": "eef7d2775ce63de653c12dd643eabac9e2a4017601854755746eeeec876dfaeb",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/requirements-listing-images.txt",
+      "bytes": 15,
+      "sha256": "91479c3a6f15a6895a3cb1543ef75a17d86899b818ecb22f799af9eda0e66228",
+      "exact_commit_blob_matches": true
+    }
+  ],
+  "release_check": {
+    "ok": true,
+    "blockers": [],
+    "counts": {
+      "archive": 205,
+      "external": 1,
+      "publications": 99,
+      "reviews": 62
+    }
+  },
+  "payload_check": {
+    "ok": true,
+    "failures": [],
+    "warnings": [
+      "Lazy metadata search exceeds the 80KB growth warning",
+      "Public artifact exceeds 800MB; finish media migration before Pages capacity is exhausted"
+    ],
+    "lazy_search_gzip_bytes": 99376,
+    "public_artifact_bytes": 977803889
+  },
+  "actual_catalog": {
+    "articles": 99,
+    "source_revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+    "candidate_membership_and_order_exact": true,
+    "updated_review_already_in_unchanged_catalog": true
+  },
+  "recovery": {
+    "from_pages_verification": {
+      "ok": true,
+      "revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+      "files": 2928,
+      "bytes": 979306209,
+      "archive_sha256": "0eb199cbf8ec8d8bea2b46487a8f079d353ae5c890f3f9486a01a25d0e47ea0d"
+    },
+    "inner_archive_SHA_is_separate_from_provider_outer_ZIP_digest": true,
+    "current_upload_metadata": {
+      "id": 15272322955,
+      "node_id": "MDg6QXJ0aWZhY3QxNTI3MjMyMjk1NQ==",
+      "name": "publication-recovery",
+      "size_in_bytes": 883349224,
+      "url": "https://api.github.com/repos/Infant83/AI_Tech_Review/actions/artifacts/15272322955",
+      "expired": false,
+      "digest": "sha256:2135b9a639fbb350c2564dac7feeefe171e3ad2af4cd80bc611acb3aef84a7f0",
+      "created_at": "2026-11-28T16:58:08Z",
+      "updated_at": "2026-11-28T16:58:08Z",
+      "expires_at": "2026-12-28T16:58:01Z",
+      "workflow_run": {
+        "id": 46167231141,
+        "repository_id": 1207355976,
+        "head_repository_id": 1207355976,
+        "head_branch": "main",
+        "head_sha": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51"
+      }
+    },
+    "retention_result": {
+      "ok": true,
+      "status": "applied",
+      "keep": [
+        15272322955,
+        15269091002,
+        15266825863
+      ],
+      "delete": [
+        15263937904
+      ],
+      "applied": true,
+      "deleted": [
+        15263937904
+      ],
+      "listingAttempts": 2,
+      "currentArtifactVerified": true
+    },
+    "complete_filtered_and_unfiltered_metadata_match": true,
+    "latest_three_retained_ids": [
+      15272322955,
+      15269091002,
+      15266825863
+    ],
+    "retained_old_metadata_preserved": true,
+    "before_ids": [
+      15269091002,
+      15266825863,
+      15263937904
+    ],
+    "complete_metadata_pagination": {
+      "before_filtered": {
+        "pages": 1,
+        "advertised": 3,
+        "collected": 3
+      },
+      "before_general": {
+        "pages": 2,
+        "advertised": 148,
+        "collected": 148
+      },
+      "after_filtered": {
+        "pages": 1,
+        "advertised": 3,
+        "collected": 3
+      },
+      "after_general": {
+        "pages": 2,
+        "advertised": 150,
+        "collected": 150
+      }
+    },
+    "general_store_delta": {
+      "added_current_run_artifact_ids": [
+        15272018855,
+        15272317788,
+        15272322955,
+        15272342789
+      ],
+      "removed_logged_recovery_id": 15263937904,
+      "other_absent_preexisting_Pages_artifact": {
+        "id": 15215993382,
+        "name": "github-pages",
+        "advertised_expiry_UTC": "2026-11-28T16:44:38Z",
+        "interpretation": "Its advertised expiry elapsed between the before and after listings. This read-only audit does not claim the entire general artifact store remained unchanged or attribute the absent item to a retention deletion."
+      }
+    },
+    "retained_current_and_previous_two_nonexpired_digest_and_source_metadata": [
+      {
+        "id": 15272322955,
+        "name": "publication-recovery",
+        "size_in_bytes": 883349224,
+        "digest": "sha256:2135b9a639fbb350c2564dac7feeefe171e3ad2af4cd80bc611acb3aef84a7f0",
+        "created_at": "2026-11-28T16:58:08Z",
+        "expires_at": "2026-12-28T16:58:01Z",
+        "expired": false,
+        "workflow_run": {
+          "id": 46167231141,
+          "repository_id": 1207355976,
+          "head_repository_id": 1207355976,
+          "head_branch": "main",
+          "head_sha": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51"
+        }
+      },
+      {
+        "id": 15269091002,
+        "name": "publication-recovery",
+        "size_in_bytes": 879994182,
+        "digest": "sha256:96210d8b7f3c91c3de65640eedf9a762da34b6ab219f555631b6574ddaf71a98",
+        "created_at": "2026-11-28T15:11:38Z",
+        "expires_at": "2026-12-28T15:11:29Z",
+        "expired": false,
+        "workflow_run": {
+          "id": 46157865371,
+          "repository_id": 1207355976,
+          "head_repository_id": 1207355976,
+          "head_branch": "main",
+          "head_sha": "f898bd40df83dc82f7213a1c454f535a258e944b"
+        }
+      },
+      {
+        "id": 15266825863,
+        "name": "publication-recovery",
+        "size_in_bytes": 879685974,
+        "digest": "sha256:0fe7b18b789f3b39eee6409d8335031b587eb873ebbd9815ebd3885ee3d8f271",
+        "created_at": "2026-11-28T14:08:39Z",
+        "expires_at": "2026-12-28T14:08:33Z",
+        "expired": false,
+        "workflow_run": {
+          "id": 46152415241,
+          "repository_id": 1207355976,
+          "head_repository_id": 1207355976,
+          "head_branch": "main",
+          "head_sha": "44d28642986f996ebcba3c3937ac0e0be81a5e51"
+        }
+      }
+    ]
+  },
+  "actual_reader_sync": {
+    "synced": 99,
+    "revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "actual_provider_artifact_metadata": [
+    {
+      "id": 15272342789,
+      "name": "reader-publication-catalog",
+      "size_in_bytes": 6555,
+      "digest": "sha256:d541e7c7707d48a204bcc764d36e66bd4883a6b775baac68d0e98a05bde4a2a7",
+      "created_at": "2026-11-28T16:56:30Z",
+      "expires_at": "2026-12-05T16:56:29Z",
+      "workflow_run": {
+        "id": 46167231141,
+        "repository_id": 1207355976,
+        "head_repository_id": 1207355976,
+        "head_branch": "main",
+        "head_sha": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51"
+      },
+      "expired": false
+    },
+    {
+      "id": 15272322955,
+      "name": "publication-recovery",
+      "size_in_bytes": 883349224,
+      "digest": "sha256:2135b9a639fbb350c2564dac7feeefe171e3ad2af4cd80bc611acb3aef84a7f0",
+      "created_at": "2026-11-28T16:58:08Z",
+      "expires_at": "2026-12-28T16:58:01Z",
+      "workflow_run": {
+        "id": 46167231141,
+        "repository_id": 1207355976,
+        "head_repository_id": 1207355976,
+        "head_branch": "main",
+        "head_sha": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51"
+      },
+      "expired": false
+    },
+    {
+      "id": 15272317788,
+      "name": "publication-validation",
+      "size_in_bytes": 5634,
+      "digest": "sha256:b36bf30b43e0e05c0dfd923674b95b71caa653df3cd4ab392e03f00804c2fe6e",
+      "created_at": "2026-11-28T16:56:31Z",
+      "expires_at": "2026-12-12T16:56:30Z",
+      "workflow_run": {
+        "id": 46167231141,
+        "repository_id": 1207355976,
+        "head_repository_id": 1207355976,
+        "head_branch": "main",
+        "head_sha": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51"
+      },
+      "expired": false
+    },
+    {
+      "id": 15272018855,
+      "name": "github-pages",
+      "size_in_bytes": 880952542,
+      "digest": "sha256:5eac70cefc447e05c2f9a7739b0ac08d227e7ecb1149d4664ce36a8c3cc99304",
+      "created_at": "2026-11-28T16:56:29Z",
+      "expires_at": "2026-11-29T16:56:01Z",
+      "workflow_run": {
+        "id": 46167231141,
+        "repository_id": 1207355976,
+        "head_repository_id": 1207355976,
+        "head_branch": "main",
+        "head_sha": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51"
+      },
+      "expired": false
+    }
+  ],
+  "limits": [
+    "Only the two small metadata ZIPs were downloaded and hashed; full Pages and recovery binaries were not downloaded, locally hashed or restored.",
+    "CI created and verified its recovery package; this audit read its actual success, inner SHA and provider upload/retention evidence without an independent local recovery restoration.",
+    "Actual live HTTPS and browser checks are assigned separately; this CI verdict alone does not certify those reader-visible results.",
+    "No local tests, build, full inventory, render or package was run in this CI audit; no rerun, retention mutation, notification sync or extra push was invoked."
+  ],
+  "public_safe": true,
+  "artifact_transfer_chain": {
+    "provider_uploads": [
+      {
+        "artifact": "github-pages",
+        "provider_id": 15272018855,
+        "provider_digest": "sha256:5eac70cefc447e05c2f9a7739b0ac08d227e7ecb1149d4664ce36a8c3cc99304",
+        "provider_bytes": 880952542,
+        "upload_log_matches_provider_id_size_digest": true,
+        "exact_run_and_source_revision": true
+      },
+      {
+        "artifact": "reader-publication-catalog",
+        "provider_id": 15272342789,
+        "provider_digest": "sha256:d541e7c7707d48a204bcc764d36e66bd4883a6b775baac68d0e98a05bde4a2a7",
+        "provider_bytes": 6555,
+        "upload_log_matches_provider_id_size_digest": true,
+        "exact_run_and_source_revision": true
+      },
+      {
+        "artifact": "publication-validation",
+        "provider_id": 15272317788,
+        "provider_digest": "sha256:b36bf30b43e0e05c0dfd923674b95b71caa653df3cd4ab392e03f00804c2fe6e",
+        "provider_bytes": 5634,
+        "upload_log_matches_provider_id_size_digest": true,
+        "exact_run_and_source_revision": true
+      },
+      {
+        "artifact": "publication-recovery",
+        "provider_id": 15272322955,
+        "provider_digest": "sha256:2135b9a639fbb350c2564dac7feeefe171e3ad2af4cd80bc611acb3aef84a7f0",
+        "provider_bytes": 883349224,
+        "upload_log_matches_provider_id_size_digest": true,
+        "exact_run_and_source_revision": true
+      }
+    ],
+    "deploy_log_exact_Pages_artifact_and_source_revision": true,
+    "recovery_job_download_digest_matches_same_Pages_provider_artifact": true,
+    "reader_job_download_digest_matches_same_catalog_provider_artifact": true,
+    "large_binary_independent_local_download": false
+  },
+  "skips_and_check_scope": {
+    "observed_node_browser_skip_count": 8,
+    "observed_skipped_browser_test_names": [
+      "iPhone browser gives real installation instructions and never requests permission automatically",
+      "subscribe follows a direct gesture; settings, test and unsubscribe work; resubscribe preserves granted permission",
+      "denied permission shows settings and never creates a subscription",
+      "likes toggle from server response; share fallback keeps the English article path; cancel is silent",
+      "dialog stays inside viewport, focus and controls work at 320px",
+      "dialog stays inside viewport, focus and controls work at 390px",
+      "dialog stays inside viewport, focus and controls work at 736px",
+      "dialog stays inside viewport, focus and controls work at 1280px"
+    ],
+    "source_condition": "The frontend test:unit command sets READER_UNIT_ONLY=1; its browserTest alias becomes test.skip. Those eight browser cases were not executed in this CI run.",
+    "python_skip_count": 1,
+    "python_skip_name_observed": false,
+    "python_skip_limit": "The nonverbose Python log gives one skip without a test name; the source includes an optional Python-Markdown rendering test. No skipped test is counted as passed.",
+    "backend_check": "Observed node --check for eight existing JavaScript files, then 73 backend tests; this is syntax checking, not a TypeScript typecheck.",
+    "target_article_live_browser_review": "Assigned separately to the parent; browser test skips are not evidence of target article rendering."
+  },
+  "skip_scope_source_bindings": [
+    {
+      "path": "tests/test_markdown_to_html_math.py",
+      "bytes": 9860,
+      "sha256": "fccf342becf0a341aee7f006a50d130b204dfd379a23a15a87a1635740e28d8c",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": ".automation/reader-engagement/frontend/package.json",
+      "bytes": 278,
+      "sha256": "77fc917508bd6b1c4c606ec5eb95eab337066506ef2211d1fa910308a8b0ede6",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": ".automation/reader-engagement/frontend/tests/reader-engagement.test.cjs",
+      "bytes": 123296,
+      "sha256": "5efde95aa80e8fd47e9b422006fc1f8eeff6dba15bbbee30e424ca51f4875308",
+      "exact_commit_blob_matches": true
+    }
+  ],
+  "private_evidence_content_hashes": [
+    {
+      "record": "run-final.json",
+      "bytes": 12618,
+      "sha256": "5c73b74ed11e8c21f3862608e71cf494475b28cd338d85e49b963ec0d1ebd676"
+    },
+    {
+      "record": "jobs-final.json",
+      "bytes": 11643,
+      "sha256": "b3b385ec5e6afdbbdf7a0d1af9b6b43036aabf8e841f0ebbdb9d7c8d6ef647c0"
+    },
+    {
+      "record": "artifacts-final.json",
+      "bytes": 2815,
+      "sha256": "25c0e8ae9701e40fdad5b1acc4bd26887fec2f9b64c11f21b6fe731fc663012e"
+    },
+    {
+      "record": "build.log",
+      "bytes": 748984,
+      "sha256": "857448fdfdbd33aa7b7d27749b866ba4fc7cb0430cc2d131f6146eb52d3f0ab4"
+    },
+    {
+      "record": "deploy.log",
+      "bytes": 5405,
+      "sha256": "f9c44c7da1dd5caa8bda2f09c33af57bfa4e55235f71b9336fd8f71216b8032b"
+    },
+    {
+      "record": "recovery-copy.log",
+      "bytes": 27426,
+      "sha256": "4bf86d256e0da704c58cb6887fbc4afe6a2daa5359b6bec85da6dbaeafb3e820"
+    },
+    {
+      "record": "notify-readers.log",
+      "bytes": 22537,
+      "sha256": "97c81dc7650618ccdc095806632854ec7dd2ddfb334680ad2f99a6b1692ea55b"
+    },
+    {
+      "record": "retention-after-filtered.json",
+      "bytes": 2127,
+      "sha256": "51280ca360d728c35328adfc42eab88c20a9f24ebeb8b8b4fd38adebd3775816"
+    },
+    {
+      "record": "retention-after-unfiltered.json",
+      "bytes": 104583,
+      "sha256": "d529b4bce3c11adfb43e8c33e818c5e606ed38fdd9634869acf05e1d8bbf42b0"
+    }
+  ],
+  "independently_reviewed_final_candidate_report_sha256": "8278c982f39da31e44c8bcda7767764d1a4c7022f662b09ad60226b213ce3942",
+  "candidate_CI_correspondence": {
+    "actual_report_and_catalog_only_top_level_revision_differ": true,
+    "actual_release_and_payload_reports_exact": true,
+    "candidate_local_draft_revision_label": "f898bd40df83dc82f7213a1c454f535a258e944b",
+    "actual_source_revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+    "actual_recovery_files_and_bytes_match_candidate": true,
+    "actual_lazy_search_gzip_bytes": 99376,
+    "configured_lazy_search_hard_limit_bytes": 100000,
+    "guards_or_capacity_limits_changed_for_this_revision": false
+  },
+  "existing_CI_annotations": [
+    "GitHub Actions reported existing Node.js 20 action-runtime deprecations while forcing those actions to Node.js 24; all four jobs succeeded. No action-version or workflow change was made by this audit."
+  ]
+}

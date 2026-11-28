@@ -42,3 +42,15 @@ APS 기준으로 여덟 원문의 저자 전원·순서·원제와 고정 v1 주
 과거 제호 표시 선언 58행 중 이번 한영 HTML 두 행을 [현재 개정 선언으로 인계](declaration-handoff-review.json)했다. 이전 `after`와 실제 배포 기준의 content hash, 새 `before`가 같고 나머지 56행·버전·사유는 그대로다. 표준 reader instrumentation을 제외한 내용 해시와 실제 파일 바이트 해시는 구분한다.
 
 [최종 후보 브라우저 재검수](browser-candidate-review.json)는 한영 1280px·390px 화면에서 제목·원/수정/근거일, 본문·수식·기존 그림·모델 공개와 가로 넘침을 확인했다. 인용 첫 항목은 실제 클릭으로 메뉴 아래에 표시됐고, 모바일 세 figure의 너비는 333px로 본문과 같았다. 물리적 휴대전화나 사람 독자 평가를 수행한 것은 아니다. 임시 탭·서버를 정리하고 화면 크기를 원복했다. 실제 게시·공개 전환·검색·CI 확인은 다음 완료 증거에 남긴다.
+
+## 실제 게시 완료
+
+게시 소스는 `af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51`이며 [실제 workflow](https://github.com/Infant83/AI_Tech_Review/actions/runs/46167231141)의 build·deploy·recovery-copy·notify-readers 네 작업이 모두 성공했다. [독립 CI 감수](ci-independent-review.json)는 실제 검사 1,271개 중 통과 1,262·제외 9·실패 0을 확인했다. CI에서 제외한 브라우저 사례를 실행한 것으로 세지 않는다. 별도의 실제 브라우저 확인은 아래 기록과 구분한다.
+
+작은 catalog·validation ZIP 두 개만 내려받아 provider digest·소스·판본을 대조했다. 실제 release·payload 검증 자료는 검수 후보와 같고, report·catalog의 소스 개정 표시는 실제 게시 커밋으로 달라진다. 복구 작업은 정확한 배포 입력 2,928개 파일·979,306,209바이트를 검증해 업로드했다. provider의 완전한 목록과 보존 로그에서 최신 복구 세 개와 현재 소스·업로드를 확인했으며, 전체 복구 바이너리 다운로드나 복원 시험은 수행하지 않았다. 독자 항목 99개를 동기화했고 새 글·대기 알림은 각각 0이다.
+
+[실제 HTTPS 확인](live-verification.json)은 16개 고유 경로에 17회 명시적 순차 GET을 수행했다. 전후 공개 release seal은 같았고, 한영 HTML은 실제 봉인과 검수 후보의 내용에 일치했다. 이번 두 페이지에서 추가 Cloudflare 변환은 관측되지 않았다. 기존 영문 PDF의 한영 두 URL은 모두 `application/pdf`, 2,137,257바이트, SHA `ef4a956c037c256685f8c82823e2486e1c23e88a19dca2fba1b4a49885e2cbdd`로 검수본과 같았다. 여덟 v1·언어별 17개 인용·정정 수치·현재 모델·원/수정/근거일·그림 여섯 경로와 다른 61편·전체 아카이브 205건을 대조했다. 기준은 실제 HTTPS seal에 결속한 자료이며 오래된 Git의 `site` 사본으로 대신하지 않았다.
+
+[실제 브라우저 확인](browser-live-review.json)에서는 한영 양방향 전환, 1280px·390px 화면의 본문·인용·그림, 원/개정일과 모델 표시를 확인했다. 원고와 같은 첫 서지 항목이 메뉴 아래로 이동했고 모바일 세 도식은 본문 너비를 사용했다. 한국어 ‘희소한 여기상태’와 영어 ‘sparse excited-state’ 검색은 각각 해당 글 한 건과 보존된 요약·기존 URL을 안내했다. 공개 글은 [한국어](https://infant83.io/AI_Tech_Review/reviews/2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation/)와 [영어](https://infant83.io/AI_Tech_Review/reviews/2026-09-18_weekly-oled-inverse-design-sparse-excited-state-validation/en/)에서 확인했다. 임시 탭·서버와 화면 크기·언어 설정을 원복했다.
+
+[완료 기록](publication-completion.json)과 `progress.json`에 `updated`·소스·검증 시각을 남기고 `current`를 비웠다. 순차 감수는 29/49편을 마쳤으며 기존 28편의 기록과 전체 queue를 보존했다. 다음 대상은 `2026-09-19_transfer-learning-chemical-bayesian-optimization`, 「과거 실험을 재사용하는 화학 베이지안 최적화: 전이학습의 이점과 한계」이다. 초기 49편 전체를 마친 상태가 아니므로 기존 예약은 유지한다.
