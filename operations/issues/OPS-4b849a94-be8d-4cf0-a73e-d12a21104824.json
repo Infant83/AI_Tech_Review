@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 36,
+  "record_version": 37,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-11-28T12:05:11.797401+00:00",
+  "updated_at": "2026-11-28T20:44:47.257034Z",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -612,10 +612,21 @@
       "source_integration_revision": "c7b643e8c9eea99a99788637583f5b92e353ee31",
       "actual_new_source_CI": false,
       "front_end_redeployment": false
+    },
+    "b2b2_fixed_request_query_contract": {
+      "reference": "operations/decisions/DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1.md",
+      "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+      "state": "adopted_after_two_role_independent_static_review",
+      "implementation_runtime_or_operating_caller_connection": false,
+      "planned_owned_files": [
+        "scripts/admin_projection_request_query.py",
+        "tests/test_admin_projection_request_query.py"
+      ],
+      "source_revision_changed": false
     }
   },
   "verification": {
-    "status": "읽기 전용 V inspector의 등록SHA 결속 반례를 보완하고 전용22·보충4군·자체5cap 정확값/초과·시간 경계, 최신f81+두파일 전체710(709통과/기존1skip)·현재CLI5/old12 보존을 같은2SHA로 확인했다. 독립 정식5군의 한정 로컬 소스 인수 PASS 뒤 c7b643e8로 정확두파일을 소스통합했다. 이는 읽기 전용 도구 소스통합이며 새CI/운영 writer/API·full changed/native두ref/receipt는 미완료다.",
+    "status": "V c7b643e8의 읽기 전용 두 파일은 독립5군·전체710/CLI5 등 기존 완료 근거를 유지한다. c7 자체 독립 CI는 실행하지 않았고 동일 V source/test의 후속 af3 통합 정상 CI721/720통과·기존1skip을 이번에 인수했다. Q는 두 역할 정적 감수 뒤 최소 계약만 채택했으며 새 구현/runtime/운영 caller 연결0이다. writer/API·native 두ref/full changed/claim/receipt·현재 source/외부 이력 연속성·원본/서버/발행은 미완료다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -1615,12 +1626,43 @@
       "continuityEstablished": false,
       "sourceAdvanced": null,
       "independent_acceptance": "PASS: bounded local read-only source slice only; independent reviewer executed/edited0 and checked root-executed, fixed-SHA evidence."
+    },
+    "Q_contract_20261129_dawn": {
+      "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+      "review": "two independent static roles; Q request digest binding and operating-caller distinction clarified",
+      "same_open_FD_flock_outer_budget_full_V_then_fixed_request_match": true,
+      "dispositions": [
+        "matching_recorded_no_change",
+        "key_absent_current_store"
+      ],
+      "same_key_different_fingerprint": "idempotency_conflict",
+      "current_absence_is_never_accepted_or_new_execution_authority": false,
+      "historical_blobs_hashes_preserved_no_current_validator_substitution": true,
+      "final_global_readset_membership_code_deadline_and_context_exit_required": true,
+      "old12_writer_CLI_format_epoch_and_historical_tool_paths_unchanged": true,
+      "new_product_source_tests_runtime_build_or_deploy": 0,
+      "continuityEstablished": false,
+      "sourceAdvanced": null,
+      "implementation_gate": "New Q actual limits/deadlines/failure preservation and independent regression are required; earlier V counts are not Q runtime evidence."
+    },
+    "V_later_normal_CI_20261129_dawn": {
+      "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+      "source_revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46167231141",
+      "c7_source_and_test_bytes_exact": true,
+      "source_SHA256": "894586c6b100cf931a2e7ccb351ef0ded5d6fc2444c57579abf8df7fce8931d0",
+      "test_SHA256": "022d072f69638cecb25ce4b941e911ea96ff995a4aeb48d787a1ad3c6362a1f3",
+      "workflow_unittest_discover_includes_22_V_tests": true,
+      "publisher_QA_reused_python_tests": 721,
+      "passed": 720,
+      "existing_skipped": 1,
+      "scope": "Later integrated normal CI observation of unchanged V files; not standalone c7 CI, new local test execution or Q/runtime authority."
     }
   },
   "observation": {
-    "status": "11/27 18:30 후속 권위 관측 계약 채택",
-    "period": "2026-11-27T09:31:07.344Z",
-    "result": "기존 v1의 엄격한 no_change 형식과 native gate를 유지해 읽기 전용 inspector를 다음 최소 후보로 선택했다. 현재 남은 보존 근거의 자기정합만 관측하며 이력 연속성 증명/새 쓰기 capability·현재성으로 확대하지 않는다. 제품/신규 runtime0이며 기존17/632와 주간 검토는 재사용한다.",
+    "status": "11/29 05:30 Q 읽기 전용 역사 조회 계약 채택·구현 전",
+    "period": "2026-11-28T20:31:34.642Z",
+    "result": "V 완료 근거와 동일 두 파일의 후속 정상 CI를 인수하고 Q 최소 계약을 두 역할 정적 감수 뒤 채택했다. 다른 작업의 실제 무거운 처리와 겹쳐 새 구현/runtime0이며 기존13:30 첫 격리 후보·준비 범위 독립 검토로 잇는다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -1674,7 +1716,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261127T203154Z-5081059c-9ac1-43ba-a989-95d419a3e598.md",
+    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -1690,6 +1732,13 @@
       "final_operating_order": 1,
       "final_next_scope_review": "2026-11-29T05:30:00+09:00",
       "result": "Google 기술 배포를 기존 remote CI 경로로 현재 완료해13:30 잠정후속을원래05:30으로복원; 신규Googleowner확인은별도사용자결정대기."
+    },
+    "Q_scope_20261129_dawn": {
+      "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+      "result": "V 완료 근거/새 정상 CI를 인수하고 Q 최소 계약만 채택했다. 다른 작업의 실제 무거운 단계와 겹쳐 로컬 제품 구현/검사/빌드0이며 기존13:30 첫 격리 후보·준비 범위 독립 검토로 인계한다.",
+      "previous_scope_review_at": "2026-11-29T05:30:00+09:00",
+      "next_implementation_review_target": "2026-11-29T13:30:00+09:00",
+      "priority_and_order_preserved": true
     }
   },
   "recovery": {
@@ -1697,23 +1746,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "11/29 05:30에 최신 공개/새 delta와 c7의 완료 근거를 재사용해 미래 caller 최소 계약/권위 연결 범위를 검토한다. 사용자 Google검색 기술 배포 완료와 별도owner 실행확인 대기를 인수하며 같은 전체/반례를 반복하지 않는다. native두ref·full changed/claim/receipt·현재 source/외부 이력 연속성·서버/원본/발행 활성화는 미완료다.",
+  "next_action": "11/29 13:30 착수 전 실제 부하·최신 main/소유를 다시 확인하고 채택 Q 계약의 새 모듈/전용 검사 두 파일 첫 격리 후보와 준비 범위 독립 검토를 잇는다. 기존 V/old12·CLI·형식/역사 해시를 보존하며 새 Q의 실제 공유 한도·실패/종료 경계는 별도로 검증한다. 현재 writer/API·native 두ref/full changed/claim/receipt·원본/서버/발행은 미완료다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "V_readonly_local_source_accepted_future_caller_scope_pending",
-    "next_scheduled_step_at": "2026-11-29T05:30:00+09:00",
-    "next_review_at": "2026-11-29T05:30:00+09:00",
-    "scheduled_step": "완료 V 근거·새 delta 재사용과 미래 caller 최소 계약 검토",
+    "state": "Q_fixed_request_readonly_contract_adopted_first_isolated_candidate_pending",
+    "next_scheduled_step_at": "2026-11-29T13:30:00+09:00",
+    "next_review_at": "2026-11-29T13:30:00+09:00",
+    "scheduled_step": "Q 첫 격리 후보 두 파일·준비 범위 독립 검토; 착수 전 실제 부하 확인",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
-    "replan_reason": "사용자 Google검색 요청의 기술 배포/HTTPS를 현재 작업의 기존 원격CI 경로로 완료했다. 남은신규Googleowner 연결은별도실행확인대기로분리하고 V의완료c7/독립5군·710/CLI5를재사용한미래caller 계약검토를원래29일05:30·순번1로복원한다. 구현·운영API/원본·발행권한은바꾸지않는다.",
+    "replan_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+    "replan_reason": "실제05:30에 V 미래 caller 검토를 수행해 두 역할 정적 감수 뒤 Q 계약을 채택했다. 다른 작업의 실제 빌드/패키징/전체 렌더와 겹쳐 새 로컬 runtime을 시작하지 않고 다음 기존13:30에 첫 후보/준비 범위 감수를 배정한다. P2/순번1·후속 검증/현재 권한은 유지한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
+    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -1772,6 +1821,8 @@
     "b2b2_authority_initial_validation_completed_at": "2026-11-27T20:50:56.564159+00:00",
     "b2b2_authority_initial_reference": "operations/runs/20261127T203154Z-5081059c-9ac1-43ba-a989-95d419a3e598.md",
     "b2b2_authority_formal_completed_at": "2026-11-28T10:45:33Z",
-    "b2b2_authority_source_integration_revision": "c7b643e8c9eea99a99788637583f5b92e353ee31"
+    "b2b2_authority_source_integration_revision": "c7b643e8c9eea99a99788637583f5b92e353ee31",
+    "b2b2_query_contract_adopted_at": "2026-11-28T20:44:47.257034Z",
+    "b2b2_query_first_candidate_and_ready_scope_review_target": "2026-11-29T13:30:00+09:00"
   }
 }

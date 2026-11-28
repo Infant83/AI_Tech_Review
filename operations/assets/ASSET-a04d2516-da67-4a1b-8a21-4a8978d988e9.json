@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "ASSET-a04d2516-da67-4a1b-8a21-4a8978d988e9",
+  "record_version": 1,
+  "asset_key": "public-journal-search-console",
+  "name": "공개 웹저널 Google Search Console",
+  "status": "active",
+  "owner_role": "운영팀(ADOPT)",
+  "security_owner_role": "운영팀(ADOPT) · 보안파트 프로시커(Proseeker)",
+  "purpose": "기존에 연결한 URL-prefix property의 검색 발견·색인·성과 진단 경계와 공개 소유 확인 파일 보존",
+  "public_locations": [
+    "https://infant83.io/AI_Tech_Review/"
+  ],
+  "data_classification": [
+    "공개 URL·소유권 확인 파일",
+    "공급자 화면의 비공개 검색 성과·관리 권한 정보"
+  ],
+  "source_references": [
+    "operations/issues/OPS-0261423d-909a-4fb1-a33a-b0517c77d578.json",
+    "publication/search-console/README.md",
+    "publication/search-console/google60a24e972420ad3d.html",
+    "operations/runs/20261128T123104Z-b3819f09-c3e0-43db-9476-d76061838515.md",
+    "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md"
+  ],
+  "access_boundary": "사용자가11/28 실행시 확인한 해당 URL-prefix의 verified owner 연결이다. 도메인 전체/DNS·계정 전체의 권한 위임으로 확대하지 않는다. 이번 기록 보완은 새 권한 부여가 아니다.",
+  "verification": {
+    "checked_at": "2026-11-28T20:37:04Z",
+    "method": "11/28 기존 Google 실행 증거 재사용과11/29 실제 HTTPS·공개 봉인 정적 대조; 새 공급자 권한 감사 아님",
+    "confirmed": [
+      "11/28 실제 소유 확인·사이트맵 Success/308발견·홈 Page is indexed는 기존 실행 기록에 있음",
+      "이번53B 공개 확인 파일과 현재314주소 sitemap이 실제 HTTPS·완전 봉인과 일치함",
+      "소유 확인 파일은 정확 allowlist/SHA로 지속 생성하며 사이트맵에서 제외됨"
+    ],
+    "not_verified": [
+      "이번 공급자 권한/멤버 목록의 새 감사",
+      "현재314주소 전체의 실제 색인·순위·성과",
+      "도메인 전체 소유권 또는 DNS 권한"
+    ],
+    "next_observation_at": "2026-11-30T18:30:00+09:00"
+  },
+  "lifecycle": {
+    "retirement_trigger": "서비스/소유 방식 종료 때 필요한 권한 회수와 파일 제거 영향을 실제 권한 안에서 검토; 계속 필요한 공개 확인 파일을 자동 정리하지 않음",
+    "recovery_reference": "publication/search-console/README.md"
+  },
+  "updated_at": "2026-11-28T20:43:00Z"
+}

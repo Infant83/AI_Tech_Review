@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 4,
+  "record_version": 5,
   "title": "지연 검색 전송량 한도 재발과 무손실 검색 wire v2 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-11-28T10:39:35.720288Z",
+  "updated_at": "2026-11-28T20:44:47.257034Z",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -147,7 +147,7 @@
     }
   },
   "verification": {
-    "status": "Tuple-v2 f81의 기존 단일 경로 배포, CI 네 단계와 실제 HTTPS/제한된 공개 브라우저 검증을 마쳐 관찰로 전환했다. 현재192행/13필드의 원문·순위는 보존되고 active93218B/여유6782B와 고정 legacy99376B가 각각 기존100000 gate 안이다. 초기687 전체·최종guard후36/Node19·로컬200/공개2질의는 서로 다른 검증 단계이며 CI의 검사 수를 추정하지 않는다.",
+    "status": "Tuple-v2 f81의 기존 단일 배포·CI/HTTPS와 제한된 공개 브라우저 검증을 완료해 관찰 중이다. f81 당시192행/13필드·active93218B/여유6782B와 고정legacy99376B의 실제 측정은 보존한다. 이번 af3의 exact 검색 metadata195행/legacy192와 기존 codec·정상 CI 예산 gate만 확인했으며 현재gzip/browser검사를 반복하지 않았다. 초기687·최종guard후36/Node19·로컬200/공개2질의는 과거의 다른 검증 단계다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -447,6 +447,22 @@
       "new_schedule_daemon_or_continuous_monitor": false,
       "legacy_freshness_boundary": "fixed0fa cutover only; current-page reload receives complete latest v2; not universal old-cache freshness",
       "phase_scope": "Historical local candidate checkpoint; use verification.actual_delivery_20261128_evening for current CI/HTTPS, scoped browser validation and continuing real-use observation."
+    },
+    "dawn_20261129": {
+      "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+      "source_revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+      "checked_at": "2026-11-28T20:42:06.734694+00:00",
+      "search_metadata_bytes": 1174,
+      "exact_sealed_metadata": true,
+      "active_v2_records": 195,
+      "fixed_legacy_records": 192,
+      "codec_core_vendor_and_legacy_SHA_preserved": true,
+      "latest_normal_CI_budget_step_success_reused": true,
+      "new_current_gzip_measurement": false,
+      "new_browser_or_full_search_benchmark": false,
+      "actual_device_and_universal_old_cache_freshness_confirmed": false,
+      "new_refusal_or_regression": false,
+      "scope": "Fresh bounded metadata GET only; earlier f81 active93218/headroom6782 and fixedlegacy99376 are historical measured values, not relabeled af3 active numbers."
     }
   },
   "recovery": {
@@ -454,19 +470,19 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44870984847",
     "result": "The exact deployed artifact was packaged by the successful recovery-copy job. Publication-recovery artifact metadata, revision, digest and nonexpired state verified. No restore or rollback performed."
   },
-  "next_action": "Resume at existing11/29 05:30 for new publication/feedback and current-page v2/reload observation, using the completed f81 CI/HTTPS/browser record. Retain fixed legacy snapshot limitations. Reopen the same issue at active98000B or a new admission refusal/search regression; no new daemon, schedule, generic approval or notification.",
+  "next_action": "Use existing ordinary ADOPT rounds for new publication/feedback and Search metadata/CI gate deltas; next combined11/30 18:30 observation. Current af3 v2 metadata195/legacy192 and exact existing codec are confirmed, current gzip/browser measurement was not repeated. Reopen the same P1 at active98000B or a new admission refusal/search regression; no new daemon/schedule or generic approval.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "P1_tuple_v2_delivered_scoped_validation_complete_observing",
     "operating_order": 1,
     "current_scheduled_step_at": "2026-11-28T18:30:00+09:00",
-    "next_scheduled_step_at": "2026-11-29T05:30:00+09:00",
-    "next_review_at": "2026-11-29T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-11-30T18:30:00+09:00",
+    "next_review_at": "2026-11-30T18:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "11/29 05:30 새 정상 게시·피드백/전송량 delta 관찰; 완료된 f81 검증은 재사용",
-    "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
-    "replan_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
-    "replan_reason": "이번18:30 손실 없는 tuple-v2를 기존100000 gate 안에서 배포하고 독립 로컬/공개 검색·CI/HTTPS 보존을 확인했다. P1은 관찰로 전환하며 V는 이 안전 경계 뒤 검증을 재개한다. 다음05:30 새 delta를 보되 같은 전체/브라우저 검사를 반복하지 않는다."
+    "scheduled_step": "새 정상 게시/피드백은 기존 회차에서 delta 확인;11/30 18:30 묶음 관찰",
+    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+    "replan_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+    "replan_reason": "예정29일05:30의 새 정상 게시/작은 metadata delta를 확인했고 새거절/회귀0이다. 완료된 f81 전체/브라우저 검사를 반복하지 않고 현재gzip 미계측을 명시해 관찰을 기존30일18:30 묶음으로 연결한다. 새 중요근거는 받은 회차에 앞당긴다."
   }
 }
