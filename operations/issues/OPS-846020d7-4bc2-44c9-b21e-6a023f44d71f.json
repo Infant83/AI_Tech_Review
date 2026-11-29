@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f",
   "uuid": "846020d7-4bc2-44c9-b21e-6a023f44d71f",
-  "record_version": 18,
+  "record_version": 19,
   "title": "렉처 PDF의 읽기·필기 모드별 링크와 세로 연속 스크롤 개선",
   "type": "reader_usability",
   "created_at": "2026-11-10T01:55:24Z",
-  "updated_at": "2026-11-28T10:38:45.090933+00:00",
+  "updated_at": "2026-11-29T04:45:45.879424+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -61,7 +61,8 @@
     "https://github.com/Infant83/AI_Tech_Review/actions/runs/43053726181",
     "operations/runs/20261113T021104Z-907ebc2f-47b2-4bbf-9455-1786b706124b.md",
     "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
-    "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md"
+    "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
+    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
   ],
   "limitations": [
     "실제 iPhone/iPad/Pencil·Safari·Windows 펜 시험 전이며 Chrome 에뮬레이션과 구분한다.",
@@ -351,6 +352,13 @@
       "scope": "새L007등록·7개단위레지스트리·한영과정입구·최신notes.pdf별칭·지속변경선언을최신기준으로인수한다. 기존L001-L006불변자료/reader ID·새L007을보존하며후보재생성·정확한변경해시·모드/링크/정밀복귀·브라우저검증을이어간다.",
       "shared_source": "document_archive_site.py의L007설명/복사목록과후보helper등록은다른구간이다. 실제병합/충돌검사·새후보생성은아직하지않았다.",
       "new_automatic_or_physical_device_validation": false
+    },
+    "planning_reassessment_20261129_midday": {
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "new_direct_device_or_original_reproduction_evidence": 0,
+      "publication_QA_reused_not_new_device_test": true,
+      "scope": "정상 게시와 실제 사용을 분리하며 원래 미완료·상태/P를 유지한다. 공식 관찰11/30 18:30은 변경하지 않았다.",
+      "new_test_push_or_outgoing_messages": 0
     }
   },
   "observation": {
@@ -445,7 +453,7 @@
       "private_db_or_device_data_restore": false
     }
   },
-  "next_action": "새 의미 있는 직접 제보·실패는 받은 기존05:30/13:30/18:30 회차에서 먼저 확인한다. 다음 공식 관찰 묶음은11/30 18:30, 장기 대기 재평가는11/29 13:30이다. 기존 상태/P/담당·각 일감의 원래 미완료를 보존하며 정상 CI·PDF metadata를 실제 사용 완료로 확대하지 않는다. 테스트 푸시·메일·관찰용 재실행이나 변화 없는 전체 검사를 반복하지 않는다.",
+  "next_action": "새 의미 있는 직접 제보·실패는 받은 기존05:30/13:30/18:30 회차에서 먼저 확인한다. 다음 공식 관찰 묶음은11/30 18:30, 장기 대기 재평가는11/30 13:30이다. 기존 상태/P/담당·각 일감의 원래 미완료를 보존하며 정상 CI·PDF metadata를 실제 사용 완료로 확대하지 않는다. 테스트 푸시·메일·관찰용 재실행이나 변화 없는 전체 검사를 반복하지 않는다.",
   "design": {
     "interaction_rule": "입력 장치보다 현재 선택한 도구로 사용 의도를 판단한다. 펜·마우스·손가락을 사용했다는 이유만으로 도구를 자동 전환하지 않는다. 현재 선택과 전환 방법을 화면·접근성 이름으로 명확히 알린다.",
     "mode_matrix": [
@@ -491,11 +499,12 @@
     "next_scheduled_step_at": "2026-11-30T18:30:00+09:00",
     "next_review_at": "2026-11-30T18:30:00+09:00",
     "scheduled_step": "새 공유 실기기 근거 묶음 검토",
-    "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
+    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
     "technical_predecessor_satisfied": true,
-    "replan_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
-    "replan_reason": "11/28 18:30 실제 관찰 묶음에서 새 직접 기기/실사용 피드백은0이었다. f81의 네 CI 작업·실제 HTTPS338PDF/199행 보존은 기술 근거로만 인수하고 원래 미완료를 유지한다. 다음 공식 묶음은30일18:30, 장기 대기는29일13:30 계획 점검에서 재평가한다. 새 의미 있는 직접 제보는 받은 기존 회차에서 앞당기며 새 예약·상시 감시·테스트 푸시를 만들지 않는다.",
+    "replan_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "replan_reason": "11/29 13:30 장기 대기 재평가에서 새 직접 기기/실사용 근거는 없었다. 새 정상 L020/DQB의4작업·공개6f/344PDF·26판본은 기술 근거로만 인수한다. 공식 관찰 묶음11/30 18:30은 유지하고 다음 계획 재평가를11/30 13:30으로 연결한다. 새 중요 근거는 기존 회차에서 앞당긴다.",
     "next_review_if_no_new_evidence": "2026-11-30T18:30:00+09:00",
-    "planning_reassessment_at": "2026-11-29T13:30:00+09:00"
+    "planning_reassessment_at": "2026-11-29T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-11-30T13:30:00+09:00"
   }
 }

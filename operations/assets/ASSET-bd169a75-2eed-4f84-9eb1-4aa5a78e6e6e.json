@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "ASSET-bd169a75-2eed-4f84-9eb1-4aa5a78e6e6e",
-  "record_version": 40,
+  "record_version": 41,
   "asset_key": "public-document-storage",
   "name": "공개 PDF 객체 저장소 이전 준비",
   "status": "prepared",
@@ -30,11 +30,13 @@
     "operations/runs/20261115T073736Z-37805efe-c9b5-4339-8b41-fbd5504b7117.md",
     "operations/runs/20261126T203259Z-0175361e-6e45-4f6c-9335-ac494c913a63.md",
     "operations/runs/20261127T043512Z-9e72cd81-6dd5-410a-8a8f-4601fcddd4a7.md",
-    "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md"
+    "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md",
+    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "operations/decisions/DEC-f78cecae-3df9-4d48-9fe8-e88c066f3dbd.md"
   ],
   "access_boundary": "준비 코드·로컬 검증과 실제 운영 활성화를 구분한다. 향후 업로드는 게시 담당 권한으로 제한하고 공개 읽기는 검증된 URL/기대 SHA 매핑만 허용한다. 개인 문서·필기·사용자 계정 데이터를 공개 PDF 객체와 섞지 않는다.",
   "verification": {
-    "checked_at": "2026-11-28T05:10:39.952977Z",
+    "checked_at": "2026-11-29T04:35:56.469903Z",
     "confirmed": [
       "기존 검증 묶음의 공개 PDF226경로/159객체와 Worker 매핑·로컬 전달 근거 재사용",
       "기존 CLI 로그인과 해당 계정 소속 확인. 현 OAuth 권한 목록에 R2 없음·R2 목록 요청10000거절, 브라우저 로그인 필요",
@@ -53,33 +55,33 @@
       "19시 기존로그인인계도암호입력필요. 실제R2권한·버킷·사용량/청구·원격전체해시/복구의새확인근거없음."
     ],
     "current_public_footprint": {
-      "source_revision": "0fa2a07b73ce4afee3e4f326768930286dd7eead",
-      "checked_at": "2026-11-28T05:10:39.952977Z",
-      "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
-      "manifest_files": 2914,
-      "manifest_bytes": 972558772,
-      "release_json_bytes": 1496798,
-      "public_files": 2915,
-      "public_bytes": 974055570,
-      "pdf_paths": 338,
-      "unique_pdf_objects": 236,
+      "source_revision": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
+      "checked_at": "2026-11-29T04:35:56.469903Z",
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "manifest_files": 2936,
+      "manifest_bytes": 979199188,
+      "release_json_bytes": 1506806,
+      "public_files": 2937,
+      "public_bytes": 980705994,
+      "pdf_paths": 344,
+      "unique_pdf_objects": 241,
+      "pdf_path_bytes": 700822029,
+      "unique_pdf_object_bytes": 468339788,
       "retained_edition_urls": 26,
-      "reader_update_rows": 199,
-      "prior337_PDF_paths_missing": 0,
-      "prior337_PDF_metadata_changed": 0,
-      "prior26_edition_URLs_and_SHA_exact": true,
-      "prior198_reader_rows_missing_or_changed": 0,
-      "new_ASC_PDF_paths": 1,
-      "new_ASC_reader_rows": 1,
-      "prior_complete_payload_paths_missing": 0,
-      "pin2_metadata_original_SHA_exact": true,
-      "growth_bytes": 6078615,
-      "growth_basis_source": "1fb3e5d02ecb8a1a6c37a2654d84aefd7f886bee",
-      "excess_over_internal_800MB_bytes": 174055570,
-      "scope": "Closing bounded complete raw3 metadata at0fa; prior337 PDFs/26 editions/198updates and old payload paths preserved. One new ASC archive PDF/update row only. This selected boundary does not replace the earlier full API/mail checkpoint. No PDF/artifact download, recovery restoration or provider-quota measurement.",
-      "headroom_to_internal_800MB_bytes": -174055570
+      "reader_update_rows": 204,
+      "catalog_articles": 100,
+      "prior_public_paths_missing": 0,
+      "prior341_PDF_metadata_exact_count": 340,
+      "current_declared_PDF_changes": 1,
+      "new_PDF_paths": 3,
+      "prior26_retained_editions_metadata_exact": true,
+      "growth_bytes": 1397310,
+      "growth_basis_source": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+      "excess_over_internal_800MB_bytes": 180705994,
+      "projected_static_remainder_if_all_PDF_paths_excluded_before_new_mapping_bytes": 279883965,
+      "scope": "Actual complete sealed HTTPS metadata. Old340PDF exact, explicit L020 notes.pdf latest alias change1 and newPDF3; old26editions/URLs/IDs preserved. Logical accounting, not provider remaining quota, remote upload/full-object verification, physical saving or restore."
     },
-    "provider_connection_rechecked_this_cycle": false,
+    "provider_connection_rechecked_this_cycle": true,
     "operational_storage_activation": false,
     "local_v2_candidate": {
       "source_revision": "c63e0507b5b0c9057fc952a09d4d3b7c9a44a070",
@@ -263,14 +265,26 @@
       "actual_remote_restore_or_physical_savings": false,
       "old_DQB_cause_established": false,
       "scope": "Fresh bounded raw3 JSON; existing publisher QA and declarations reused. External storage remains prepared/inactive."
-    }
+    },
+    "current_R2_subscription_prerequisite": {
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "decision_reference": "operations/decisions/DEC-f78cecae-3df9-4d48-9fe8-e88c066f3dbd.md",
+      "current_authenticated_read": "R2 subscription onboarding reached through existing normal remembered provider session; no new authority or protection bypass.",
+      "new_subscription_and_usage_billing_required": true,
+      "subscription_or_terms_accepted": false,
+      "buckets_or_upload_or_route_created": false,
+      "private_identifiers_or_payment_details_recorded": false,
+      "account_R2_usage_free_balance_or_hard_spend_limit_verified": false,
+      "scope": "Earlier browser-login-required statements are historical and superseded for this onboarding read; actual R2 operational authority/activation remains unestablished. Existing CLI OAuth R2 capability was not changed."
+    },
+    "current_review_status": "Prepared only; current onboarding access supersedes historical browser-login-required notes. New R2 usage-billing subscription approval pending; remote bytes/route/recovery and hard spend cap not established."
   },
   "lifecycle": {
     "retirement_trigger": "준비 폐기 시 도구/예제/문서의 사용을 확인한다. 활성화 뒤 퇴역은 기존 공개 URL·판본/필기와 복구·권한을 검증한 별도 절차로 처리하며 원본을 자동 삭제하지 않는다.",
     "recovery_reference": "SITE_OPERATIONS.md"
   },
   "created_at": "2026-11-12T22:16:24Z",
-  "updated_at": "2026-11-28T05:14:22.378732Z",
+  "updated_at": "2026-11-29T04:48:14.879653+00:00",
   "evening_public_metadata_20261119": {
     "checked_at": "2026-11-19T10:06:51.416867+00:00",
     "source_revision": "5f4aacb8e86120b9b9c902917733ceaa5f2e1957",

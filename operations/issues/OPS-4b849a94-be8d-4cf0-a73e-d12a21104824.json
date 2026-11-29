@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 37,
+  "record_version": 38,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-11-28T20:44:47.257034Z",
+  "updated_at": "2026-11-29T04:51:42.070919+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -23,7 +23,9 @@
       "PUBLICATION_WORKFLOW.md",
       "SITE_OPERATIONS.md",
       "scripts/prepare_publication.py",
-      ".automation/cloudflare/reader-engagement/src/study-library.js"
+      ".automation/cloudflare/reader-engagement/src/study-library.js",
+      "scripts/admin_projection_request_query.py",
+      "tests/test_admin_projection_request_query.py"
     ]
   },
   "observed": {
@@ -59,7 +61,8 @@
     "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
     "operations/runs/20261126T203259Z-0175361e-6e45-4f6c-9335-ac494c913a63.md",
     "operations/runs/20261127T043512Z-9e72cd81-6dd5-410a-8a8f-4601fcddd4a7.md",
-    "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md"
+    "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md",
+    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
   ],
   "limitations": [
     "개인 학습 초안 코드를 완성된 공개 게시 관리 도구로 간주하지 않음",
@@ -99,7 +102,8 @@
       "527b9d8f24d21ff3a8f6b878facbca7cecf0951f",
       "0c588ac8c3658b6e1ff31ce0c3fe567afe4ffb81",
       "75497454864305aafae1e5c0573d34b976ebb966",
-      "c7b643e8c9eea99a99788637583f5b92e353ee31"
+      "c7b643e8c9eea99a99788637583f5b92e353ee31",
+      "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d"
     ],
     "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/tree/75497454864305aafae1e5c0573d34b976ebb966",
     "deployment_reference": null,
@@ -623,10 +627,19 @@
         "tests/test_admin_projection_request_query.py"
       ],
       "source_revision_changed": false
+    },
+    "b2b2_fixed_request_query_candidate": {
+      "source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "owned_files": [
+        "scripts/admin_projection_request_query.py",
+        "tests/test_admin_projection_request_query.py"
+      ],
+      "status": "bounded_read_only_source_slice_integrated_not_operational_activation"
     }
   },
   "verification": {
-    "status": "V c7b643e8의 읽기 전용 두 파일은 독립5군·전체710/CLI5 등 기존 완료 근거를 유지한다. c7 자체 독립 CI는 실행하지 않았고 동일 V source/test의 후속 af3 통합 정상 CI721/720통과·기존1skip을 이번에 인수했다. Q는 두 역할 정적 감수 뒤 최소 계약만 채택했으며 새 구현/runtime/운영 caller 연결0이다. writer/API·native 두ref/full changed/claim/receipt·현재 source/외부 이력 연속성·원본/서버/발행은 미완료다.",
+    "status": "Q 고정 요청의 읽기 전용 역사 조회 지원 slice를 전용20·독립23/5군·관련 전체 Python 회귀 뒤 두 파일만 소스통합했다. 기존 writer/형식·역사 코드 경로와 무변경 지원 범위는 유지한다. 신규CI/운영 caller/API·native두ref/full changed/claim/receipt·원본/서버/발행 활성화는 미완료다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -1657,12 +1670,61 @@
       "passed": 720,
       "existing_skipped": 1,
       "scope": "Later integrated normal CI observation of unchanged V files; not standalone c7 CI, new local test execution or Q/runtime authority."
+    },
+    "Q_formal_20261129_midday": {
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "base_revision": "cefadb89e12e0a65c2cd97d69c2204f761d1558b",
+      "source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
+      "source_files_SHA256": {
+        "scripts/admin_projection_request_query.py": "0a279146ac1ca1cc59fb12ef96676e2b76bafd2b87cdc01922e42fe4c889c31a",
+        "tests/test_admin_projection_request_query.py": "d1c0736de50486dbcecb7826c6d1c45b6ec55bf7cb7e9067952b0d5b050c0bb1"
+      },
+      "API": "query_recorded_request(store, repository_id, principal, payload: bytes)",
+      "fixed_scope": "Internal read-only historical request observation in the original FD/flock and shared budget; matching/current absence/conflict, no new acceptance/replay/repair or later write authority.",
+      "developer_dedicated": {
+        "methods": 20,
+        "passed": 20,
+        "seconds": 10.872,
+        "initial_dotted_collection_failed_before_tests": true
+      },
+      "independent_runtime": {
+        "groups": 5,
+        "cases": 23,
+        "passed": 23,
+        "seconds": 3.219724,
+        "actual_read_bytes": 460076,
+        "normal_report_bytes": 1648,
+        "unrelated_second_staged_base_corruption_matching_and_absent_rejected": true,
+        "parser_code_change_control_and_refusal": true,
+        "harness_correction": "Initial corrupt-compressed-object expected-reason assertion failed; a bounded classification confirmed conservative outcome_unknown refusal and the harness was corrected. Prior probe/failure preserved; no product change or false initial PASS."
+      },
+      "full_Python_regression": {
+        "tests": 741,
+        "existing_skipped": 1,
+        "exit_code": 0,
+        "unittest_seconds": 228.558,
+        "wall_seconds": 229.08
+      },
+      "preservation": {
+        "all128_preexisting_tracked_scripts_tests_admin_readme_byte_exact_vs_base": true,
+        "historical_tool_path_FORMAT_identity_epoch_writer_and_CLI_unchanged": true,
+        "original_synthetic_source_projection_store_and_foreign_untracked_preserved": true,
+        "missing_derived_state_not_repaired": true
+      },
+      "static_finding_corrected": "First six current-code FD snapshots now precede parser/fingerprint/operator; independent before/after callback fixture refused observation_changed.",
+      "actual_CI_or_publication_from_this_source_change": false,
+      "remaining": [
+        "Operating caller/file-server adapter and actual request acceptance",
+        "Existing writer/P/API/native two-ref/full changed/claim/receipt",
+        "Current source or external history continuity",
+        "Original/remote/server/authentication/publication activation"
+      ]
     }
   },
   "observation": {
-    "status": "11/29 05:30 Q 읽기 전용 역사 조회 계약 채택·구현 전",
-    "period": "2026-11-28T20:31:34.642Z",
-    "result": "V 완료 근거와 동일 두 파일의 후속 정상 CI를 인수하고 Q 최소 계약을 두 역할 정적 감수 뒤 채택했다. 다른 작업의 실제 무거운 처리와 겹쳐 새 구현/runtime0이며 기존13:30 첫 격리 후보·준비 범위 독립 검토로 잇는다.",
+    "status": "11/29 13:30 Q 한정 읽기 전용 지원 slice 소스통합·운영 caller 전",
+    "period": "2026-11-29T04:51:16.686138+00:00",
+    "result": "d7814a4f의 새 두 파일을 전용20·독립23/5군·전체741(740통과/기존1skip)·기존128추적소스 보존 뒤 인수했다. 현재 Q 역사 관측만 지원하며 새CI/원본·writer/API/native두ref/full changed/receipt·발행 활성화는 미완료다. 다음 주요 제품은 기존18:30 개인 공간 최소 표시 후보, 관리 후속은11/30 05:30 읽기 검토다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -1716,7 +1778,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -1746,23 +1808,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "11/29 13:30 착수 전 실제 부하·최신 main/소유를 다시 확인하고 채택 Q 계약의 새 모듈/전용 검사 두 파일 첫 격리 후보와 준비 범위 독립 검토를 잇는다. 기존 V/old12·CLI·형식/역사 해시를 보존하며 새 Q의 실제 공유 한도·실패/종료 경계는 별도로 검증한다. 현재 writer/API·native 두ref/full changed/claim/receipt·원본/서버/발행은 미완료다.",
+  "next_action": "기존11/29 18:30 주요 구현은 개인 공간 기기 저장/cloud ACK의 최소 표시 후보로 인계한다. 다음11/30 05:30에 자연CI의 정확 Q 코드/검사와 새 delta를 관찰하고 미래 caller 최소 계약을 검토하되, UX 현재 slice가 진행 중이면 안전한 소유/재개점을 먼저 보존한다. Q 요약을 닫힌 뒤 재사용하는 쓰기 권위나 현재 writer/API·native두ref/full changed/receipt·발행 활성화로 확대하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "Q_fixed_request_readonly_contract_adopted_first_isolated_candidate_pending",
-    "next_scheduled_step_at": "2026-11-29T13:30:00+09:00",
-    "next_review_at": "2026-11-29T13:30:00+09:00",
-    "scheduled_step": "Q 첫 격리 후보 두 파일·준비 범위 독립 검토; 착수 전 실제 부하 확인",
+    "state": "Q_bounded_source_slice_integrated_operating_caller_pending",
+    "next_scheduled_step_at": "2026-11-30T05:30:00+09:00",
+    "next_review_at": "2026-11-30T05:30:00+09:00",
+    "scheduled_step": "다음 자연 CI의 정확 Q 소스/검사 관찰과 미래 caller 최소 계약 검토. 개인 공간의 진행 slice가 미완료면 현재 소유/재개점을 먼저 인수",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
-    "operating_order": 1,
+    "operating_order": 2,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
-    "replan_reason": "실제05:30에 V 미래 caller 검토를 수행해 두 역할 정적 감수 뒤 Q 계약을 채택했다. 다른 작업의 실제 빌드/패키징/전체 렌더와 겹쳐 새 로컬 runtime을 시작하지 않고 다음 기존13:30에 첫 후보/준비 범위 감수를 배정한다. P2/순번1·후속 검증/현재 권한은 유지한다.",
+    "replan_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "replan_reason": "현재13:30 Q 지원 slice의 전용·독립/전체 회귀와 한정 소스통합을 마쳤다. 사용자 개인 공간 방향의 최소 표시 범위를 기존18:30 다음 주요 제품 순번1로 배정하고 관리 후속은 순번2/다음05:30 읽기 검토로 연결한다. 전체 관리API·native두ref/changed를 완료 처리하거나 검증을 생략하지 않는다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -1823,6 +1885,8 @@
     "b2b2_authority_formal_completed_at": "2026-11-28T10:45:33Z",
     "b2b2_authority_source_integration_revision": "c7b643e8c9eea99a99788637583f5b92e353ee31",
     "b2b2_query_contract_adopted_at": "2026-11-28T20:44:47.257034Z",
-    "b2b2_query_first_candidate_and_ready_scope_review_target": "2026-11-29T13:30:00+09:00"
+    "b2b2_query_first_candidate_and_ready_scope_review_target": "2026-11-29T13:30:00+09:00",
+    "b2b2_query_formal_completed_at": "2026-11-29T04:51:42.070919+00:00",
+    "b2b2_query_source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d"
   }
 }

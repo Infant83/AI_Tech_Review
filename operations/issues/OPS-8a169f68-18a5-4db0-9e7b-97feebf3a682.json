@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682",
   "uuid": "8a169f68-18a5-4db0-9e7b-97feebf3a682",
-  "record_version": 1,
+  "record_version": 2,
   "title": "개인 학습 공간의 저장 위치·동기화·백업과 설정 경험 개선",
   "type": "reader_workspace_ux",
   "created_at": "2026-11-29T00:01:00Z",
-  "updated_at": "2026-11-29T00:25:32.754629+00:00",
+  "updated_at": "2026-11-29T04:45:45.879424+00:00",
   "status": "planned",
   "priority": "P2",
   "source": {
@@ -42,7 +42,8 @@
     "SITE_OPERATIONS.md#개인-학습-공간과-설정",
     "SECURITY_OPERATIONS.md",
     "operations/issues/OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f.json",
-    "operations/issues/OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33.json"
+    "operations/issues/OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33.json",
+    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
   ],
   "owner_role": "운영팀(ADOPT) 개발·독립 검증; 보안파트 프로시커",
   "authority": {
@@ -75,6 +76,35 @@
       "Queue_realtime_backlog_display": 0,
       "no_private_rows_or_notes_read": true,
       "scope": "Rounded provider UI summaries; HTTP5xx/429,account plan/hard remaining quota and actual restore not separately verified."
+    },
+    "minimum_scope_plan_20261129_midday": {
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "status": "static_scope_plan_adopted; implementation/runtime/deployment not performed",
+      "first_slice": "기기 저장 완료와 현재 계정/문서 generation에 결속한 서버 동기화 ACK를 항상 보이는 별도 상태로 표시",
+      "candidate_source_scope": [
+        ".automation/lecture-reader/cloud.mjs",
+        ".automation/lecture-reader/cloud.css",
+        ".automation/lecture-reader/index.html"
+      ],
+      "source_state": "기존 기기 ready/pending/saved/error와 cloud confirmation/account/notebook/document generation. dirty/unsent·문서/계정 전환은 이전 ACK를 무효화한다.",
+      "separate_PDF_upload_status": "PDF 원본 업로드 미지원/기기 전용·전송/실패·서버 확인과 필기 동기화를 구분. 서버 확인 전 성공 표시 없음.",
+      "preserved_boundaries": [
+        "기존 owner/editor/contributor/viewer 인가와401/403/404 쓰기 잠금",
+        "새 API·폴링·자동 업로드·추적·DB/IndexedDB schema·자료 삭제·권한 확대 없음",
+        "기존 PDF 지문/판본/필기 ID/IndexedDB/설정 보존",
+        "개인 PDF/필기를 공개 PDF R2 이전 후보에 포함하지 않음"
+      ],
+      "planned_independent_cases": [
+        "로그아웃 서버 종료/쓰기 잠금·기기 자료 보존",
+        "오프라인 기기 저장과 cloud ACK 분리·재연결의 현재 generation",
+        "원본 업로드 실패/미지원과 필기 동기화 분리",
+        "역할 철회/권한 강등·401/403/404 및 미전송 필기 백업",
+        "계정/문서 전환 뒤 늦은 ACK의 오적용 방지",
+        "구 필기·PDF 지문/판본·설정 보존",
+        "편집 가능한 JSON 백업/복원과 주석 PDF 내보내기의 차이·취소/실패 보존"
+      ],
+      "actual_private_DB_restore_or_physical_device_proof": false,
+      "Q_supported_slice_source_predecessor_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d"
     }
   },
   "limitations": [
@@ -84,11 +114,19 @@
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "scope_and_validation_plan_review",
-    "next_scheduled_step_at": "2026-11-29T13:30:00+09:00",
-    "next_review_at": "2026-11-29T13:30:00+09:00",
-    "scheduled_step": "기존13:30 계획 점검에서 개인 공간 UX·실제 부하/보존 검증 범위 우선순위 평가; 별도 상주/개별 예약 없음",
-    "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md"
+    "state": "minimum_save_vs_cloud_status_scope_adopted_candidate_pending",
+    "next_scheduled_step_at": "2026-11-29T18:30:00+09:00",
+    "next_review_at": "2026-11-29T18:30:00+09:00",
+    "scheduled_step": "Q 지원 slice의 검증/소스 인수가 종료되고 실제 부하가 허용되면 기기 저장·cloud ACK 표시의 첫 격리 후보/준비 범위 독립 검토",
+    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "replan_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "replan_reason": "13:30의 읽기 조사로 최소 표시 범위와7개 독립 검증 조건을 채택했다. 주요 구현은 Q 하나를 유지하며 UX 첫 후보는 Q 지원 slice 종료 뒤 기존18:30 안전 슬롯으로 연결한다. Q 전체 native 두ref/changed API 완성을 기다리는 조건은 아니다. 개인 DB 복원/R2 활성화·과금·실기기 완료를 약속하지 않는다.",
+    "dependencies": [
+      "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824"
+    ],
+    "dependency_completion_condition": "현재 Q 지원 slice의 구현·필요 독립 검증/회귀·한정 소스 인수 종료 또는 명시적 재배정. 전체 관리 API 해결이나 R2 유료 활성화를 선행 조건으로 만들지 않는다.",
+    "operating_order": 1,
+    "technical_predecessor_satisfied": true
   },
-  "next_action": "기존11/29 13:30 계획 점검에서 Q 후보와 충돌하지 않는 읽기 범위로 개인 공간 UX의 현재 동선·저장/동기화/복구 검증안을 구체화한다. 주요 제품 구현은 한 과제씩 조정하고 새 중요 위험은 받은 회차에서 우선한다."
+  "next_action": "기존11/29 18:30 착수 전에 Q 지원 slice 종료·최신 main/공개·소유와 실제 부하를 다시 확인한다. 기기 저장/cloud ACK의 별도 표시만 격리 후보로 만들고 한영·키보드/모바일·7개 저장/인가 반례를 독립 검증한다. 개인 DB 복원·실기기·R2 활성화는 별도 미확인으로 유지한다."
 }

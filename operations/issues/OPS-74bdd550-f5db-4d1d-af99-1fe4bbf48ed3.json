@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-74bdd550-f5db-4d1d-af99-1fe4bbf48ed3",
   "uuid": "74bdd550-f5db-4d1d-af99-1fe4bbf48ed3",
-  "record_version": 20,
+  "record_version": 21,
   "title": "Repeated GitHub Pages file-sync timeouts delay a validated title revision",
   "type": "pages_deployment_timeout",
   "created_at": "2026-11-10T14:06:56Z",
-  "updated_at": "2026-11-28T10:38:45.090933+00:00",
+  "updated_at": "2026-11-29T04:45:45.879424+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -54,7 +54,8 @@
     "operations/runs/20261112T220135Z-f43de5dc-850a-4efe-9eb0-78e1174bd680.md",
     "operations/runs/20261113T021104Z-907ebc2f-47b2-4bbf-9455-1786b706124b.md",
     "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
-    "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md"
+    "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
+    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
   ],
   "limitations": [
     "The internal cause of the Pages delay is unconfirmed.",
@@ -123,7 +124,14 @@
       "The internal cause of the prior Pages sync delay remains unconfirmed.",
       "One subsequent normal publication succeeded; this does not establish that the provider delay cannot recur.",
       "No phone push receipt, device notification delivery or new recovery restore exercise is claimed."
-    ]
+    ],
+    "planning_reassessment_20261129_midday": {
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "new_direct_device_or_original_reproduction_evidence": 0,
+      "publication_QA_reused_not_new_device_test": true,
+      "scope": "정상 게시와 실제 사용을 분리하며 원래 미완료·상태/P를 유지한다. 공식 관찰11/30 18:30은 변경하지 않았다.",
+      "new_test_push_or_outgoing_messages": 0
+    }
   },
   "observation": {
     "status": "11/28 18:30 관찰 묶음 인수·기술 보존 확인/새 직접 실사용·기기 근거 대기",
@@ -294,7 +302,7 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/42830866020",
     "result": "The single fresh-source-version retry also timed out. Stop repeated retries; keep validated publication inputs, historical editions and original workflow/security checks. Nov11 next normal DQB publication succeeded with the unchanged reviewed title inputs; no extra diagnostic push or workflow/security change."
   },
-  "next_action": "새 의미 있는 직접 제보·실패는 받은 기존05:30/13:30/18:30 회차에서 먼저 확인한다. 다음 공식 관찰 묶음은11/30 18:30, 장기 대기 재평가는11/29 13:30이다. 기존 상태/P/담당·각 일감의 원래 미완료를 보존하며 정상 CI·PDF metadata를 실제 사용 완료로 확대하지 않는다. 테스트 푸시·메일·관찰용 재실행이나 변화 없는 전체 검사를 반복하지 않는다.",
+  "next_action": "새 의미 있는 직접 제보·실패는 받은 기존05:30/13:30/18:30 회차에서 먼저 확인한다. 다음 공식 관찰 묶음은11/30 18:30, 장기 대기 재평가는11/30 13:30이다. 기존 상태/P/담당·각 일감의 원래 미완료를 보존하며 정상 CI·PDF metadata를 실제 사용 완료로 확대하지 않는다. 테스트 푸시·메일·관찰용 재실행이나 변화 없는 전체 검사를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
@@ -302,10 +310,11 @@
     "next_scheduled_step_at": "2026-11-30T18:30:00+09:00",
     "next_review_at": "2026-11-30T18:30:00+09:00",
     "scheduled_step": "Pages 새 실행·실패/재발 및 정상 게시 후속 근거 재검토",
-    "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
-    "replan_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
-    "replan_reason": "11/28 18:30 실제 관찰 묶음에서 새 직접 기기/실사용 피드백은0이었다. f81의 네 CI 작업·실제 HTTPS338PDF/199행 보존은 기술 근거로만 인수하고 원래 미완료를 유지한다. 다음 공식 묶음은30일18:30, 장기 대기는29일13:30 계획 점검에서 재평가한다. 새 의미 있는 직접 제보는 받은 기존 회차에서 앞당기며 새 예약·상시 감시·테스트 푸시를 만들지 않는다.",
+    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "replan_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "replan_reason": "11/29 13:30 장기 대기 재평가에서 새 직접 기기/실사용 근거는 없었다. 새 정상 L020/DQB의4작업·공개6f/344PDF·26판본은 기술 근거로만 인수한다. 공식 관찰 묶음11/30 18:30은 유지하고 다음 계획 재평가를11/30 13:30으로 연결한다. 새 중요 근거는 기존 회차에서 앞당긴다.",
     "next_review_if_no_new_evidence": "2026-11-30T18:30:00+09:00",
-    "planning_reassessment_at": "2026-11-29T13:30:00+09:00"
+    "planning_reassessment_at": "2026-11-29T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-11-30T13:30:00+09:00"
   }
 }

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 64,
+  "record_version": 65,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-11-29T00:25:32.754629+00:00",
+  "updated_at": "2026-11-29T04:46:43.255683Z",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -97,7 +97,7 @@
     "deployment_reference": null
   },
   "verification": {
-    "status": "마지막 정기 전체 API32/메일2·새변경10/새미해결0의 checkpoint는 유지한다. 그 뒤 사용자 총 좋아요663b3aeb의 후보46204628990·정상46205338903을 선택 조회해 필수검사/정상4작업·실제HTTPS/공개UI를 확인했다. 마지막 정기 af3 근거와 현재663 공개본을 구분하며 선택 조회로 메일/전체 API 성공시각을 올리지 않는다. 원래DQB recovery-copy 원인/같은 실패입력은 미확정이다.",
+    "status": "11/29 13:30 정기 메일2통·전체 API33실행/각1페이지 끝과 새·변경4attempt를 확인했다. 정상 main3건의 네 작업과 non-main 후보1건의 build성공/main전용3skip, 활성/새미해결0이다. 총 좋아요663의 기존 선택 배포 확인은 보존하고 이번 전체 점검이 현재 기준을 대체한다. 실제 안정 공개6f19d004와 원격 main cefadb89를 구분하며 원래DQB recovery-copy 원인/같은 실패입력 미확정은 유지한다.",
     "checks": [
       "최초 점검: 최근 메일 4통 재검색 결과 동일·다음 페이지 없음",
       "최초 점검: 독립 Actions 조사: 실패 attempt 4건과 메일 4건 일치, 관련 내용의 후속 성공·현재 공개 계보 확인",
@@ -144,7 +144,8 @@
       "operations/runs/20261126T203259Z-0175361e-6e45-4f6c-9335-ac494c913a63.md",
       "operations/runs/20261127T043512Z-9e72cd81-6dd5-410a-8a8f-4601fcddd4a7.md",
       "operations/runs/20261127T081503Z-92a726f0-7f68-4c17-972e-74d8c384352b.md",
-      "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md"
+      "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md",
+      "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
     ],
     "remaining_limits": [
       "관련 메일은 기재한 시각까지 확인했으며 상주 감시가 아님. 이전 Pages 지연의 내부 원인과 재발 가능성은 OPS-74bdd550에서 계속 관찰한다."
@@ -203,55 +204,69 @@
       "new_or_current_writer_API_activation": false,
       "new_V_inspector_implemented": false,
       "proof_key": "adopt-legacy-cover-retention-20261127 / validation/sealed-candidate-comparison/independent-read-review-candidate2; adopt-20261127-evening-post / stage2-public-verification-summary/baseline; adopt-20261127-evening / own-final-API/own-actual-CI-build-summary/own-completion-safe-log-summary"
-    }
+    },
+    "prior_current_summary_scope": "기존 API32/새변경10·af3 전체 점검과663 선택 조회 설명은 해당 날짜별 observation에 역사로 보존한다. 현재 전체 점검·공개 기준은 midday_20261129_13_30이 supersede한다."
   },
   "monitoring_baseline": {
-    "last_successful_mail_check_at": "2026-11-28T20:33:20.925Z",
-    "last_successful_actions_check_at": "2026-11-28T20:34:10.559847Z",
-    "mail_window": "직전09:35:36Z부터48시간 겹침·전체메일/공식 GitHub 발신자/저장소·unread제한0·1페이지2통/끝. 새1통은 기존 해결된 JS/CSS 정확 선언 guard 거절이며 새 미해결/메일 상태변경0.",
-    "actions_window": "직전09:35:17.326998Z부터48시간 겹침·1페이지32실행/끝. 새/변경attempt10(main성공7/non-main성공2/기존해결guard거절1),활성/새미해결0.",
+    "last_successful_mail_check_at": "2026-11-29T04:36:00.851Z",
+    "last_successful_actions_check_at": "2026-11-29T04:35:46.290642Z",
+    "mail_window": "직전11/28 20:33:20.925Z부터48시간 겹침·전체메일/공식 GitHub 발신자/저장소·unread제한0·1페이지2통/끝. 두 통은 기존 해결된 guard/도메인 알림이며 새메일/새미해결/메일 상태변경0.",
+    "actions_window": "직전11/28 20:34:10.559847Z부터48시간 겹침·1페이지33실행/끝. 새·변경4attempt는 main정상3건×4작업과 non-main build성공1건/main전용3skip이며 활성/새미해결0.",
     "mail_notification_count": 2,
     "unique_mail_linked_runs": 2,
     "failed_attempt_count": 2,
     "unresolved_mail_linked_runs": [
       "45532017728"
     ],
-    "live_source_revision": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
-    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+    "live_source_revision": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
+    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
     "supplemental_actions_check_at": "2026-11-22T02:16:23.765935Z",
     "supplemental_in_progress_runs": [],
-    "last_full_actions_check_at": "2026-11-28T20:34:10.559847Z",
+    "last_full_actions_check_at": "2026-11-29T04:35:46.290642Z",
     "supplemental_successful_runs": [
       "44974749097"
     ],
-    "supplemental_scope": "현재 전체 API09:35:17.326998Z/메일09:35:36Z/원래DQB09:36:16.267433Z는 별도다. 이후 자체 배포 네 작업 성공의 증거는10:27:25.069581Z에 저장했고 선택 run/복구 metadata는10:29:54.849890Z에 확인했다. 이 선택 조회로 전체 API·메일 겹침 checkpoint를 전진시키지 않는다.",
+    "supplemental_scope": "역사 범위:11/28 전체 API09:35:17.326998Z/메일09:35:36Z와 자체 배포 선택 확인10:27:25.069581Z/10:29:54.849890Z의 분리 설명이다. 이 오래된 선택 필드는 보존하며 현재 full/mail 기준은11/29 13:30 정기 점검이 supersede한다.",
     "historical_supplemental_fields_precede_current_full_check": true,
     "full_api_checkpoint_excludes_later_concurrent_DRB": false,
     "historical_resolved_failed_attempt_count": 1,
-    "new_unique_mail_linked_runs": 1,
-    "new_mail_notification_count": 1,
-    "last_successful_new_normal_jobs_check_at": "2026-11-28T20:34:18.904724Z",
-    "last_successful_known_failure_jobs_check_at": "2026-11-28T20:34:20.303891Z",
+    "new_unique_mail_linked_runs": 0,
+    "new_mail_notification_count": 0,
+    "last_successful_new_normal_jobs_check_at": "2026-11-29T04:35:49.441090Z",
+    "last_successful_known_failure_jobs_check_at": "2026-11-29T04:35:50.679799Z",
     "current_mail_linked_runs": [
       "46145820975",
       "45964365869"
     ],
     "current_mail_unresolved_after_followup": [],
     "unresolved_mail_linked_runs_scope": "Historical original DQB recovery-copy failure is retained separately; current two mails are already resolved guard/domain notices. New normal green does not establish original cause or same-input success.",
-    "remote_main_revision": "b4675e608394af4552056c4b3679bf2530a85b5a",
+    "remote_main_revision": "cefadb89e12e0a65c2cd97d69c2204f761d1558b",
     "selected_delivery_jobs_evidence_captured_at": "2026-11-28T10:27:25.069581Z",
     "selected_delivery_run_recovery_checked_at": "2026-11-28T10:29:54.849890Z",
-    "failed_attempt_count_scope": "Two already-resolved mail-linked attempts in the current overlap window; original DQB remains outside this count and unresolved separately.",
+    "failed_attempt_count_scope": "이번48시간 겹친 메일 구간의 이미 해결된 두 실패 알림에 해당한다. 신규 실패 수가 아니며 원래DQB recovery-copy 미해결은 별도로 보존한다.",
     "selected_current_likes_delivery_checked_at": "2026-11-29T00:25:32.754629+00:00",
     "selected_current_likes_delivery_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
-    "selected_delivery_scope": "Selected user-request candidate/normal delivery only. Full API20:34:10.559847Z and mail20:33:20.925Z checkpoints remain unchanged; no full-scan/mail claim.",
-    "live_source_revision_checked_at": "2026-11-29T00:22:55.645749+00:00",
-    "live_source_scope": "Current selected technical-delivery HTTPS readback; separate from unchanged last-full-API/mail checkpoints."
+    "selected_delivery_scope": "역사 범위:11/29 00:25 총 좋아요 후보/정상 배포만 선택 조회했으며 당시11/28 전체 API20:34:10.559847Z·메일20:33:20.925Z를 전진시키지 않았다. 이후11/29 13:30 별도 전체 점검이 현재 checkpoint를 supersede하며 선택 확인 시각 자체는 보존한다.",
+    "live_source_revision_checked_at": "2026-11-29T04:35:56.469903Z",
+    "live_source_scope": "11/29 13:30 정기 bounded HTTPS raw3·동일 readback·완전 metadata 검증에 따른 현재 공개6f19d004. 전체 API/메일·개별 게시 QA·과거 선택 배포 확인 시각은 각각 분리한다.",
+    "mail_overlap_start": "2026-11-26T20:33:20.000Z",
+    "mail_query_end": "2026-11-29T04:35:01.000Z",
+    "actions_overlap_start": "2026-11-26T20:34:10Z",
+    "actions_overlap_scope": "Actual created-time query lower bound is second-rounded down from the previous full success minus48h; known original DQB is queried separately.",
+    "mail_pages": 1,
+    "mail_end_reached": true,
+    "actions_pages": 1,
+    "actions_end_reached": true,
+    "overlap_run_count": 33,
+    "new_or_changed_attempt_count": 4,
+    "active_run_count": 0,
+    "new_unresolved_failure_count": 0,
+    "remote_main_checked_at": "2026-11-29T04:35:51.047598Z"
   },
   "observation": {
-    "status": "11/29 05:30 메일/fullAPI·jobs·공개 delta 인수",
-    "period": "2026-11-28T20:34:10.559847Z",
-    "result": "전체32실행/메일2통과 끝페이지를 확인했다. 새/변경10건 중 기존 guard 거절 사슬은 재사용하며 새 미해결0이다. 마지막 전체 점검 당시 af3 정상 게시와 원래DQB recovery-copy 미확정을 구분한다. 이후663 사용자 기술 배포는 별도 선택 조회로 기록하며 전체 API/메일 시각과 구분한다.",
+    "status": "11/29 13:30 메일/fullAPI·jobs·실제 공개 delta 인수",
+    "period": "2026-11-29T04:35:46.290642Z",
+    "result": "전체33실행·메일2통 각각 끝페이지와 새·변경4attempt를 확인했다. main 정상3건/후보 build성공1건이며 활성/새미해결0, 기존 해결 알림2통의 신규 수는0이다. 현재6f 공개의 L020·DQB 기존 게시 QA와 연속성 근거를 재사용하며340기존PDF metadata exact·명시 최신별칭1변경·신규3경로/26구판·ID/URL 보존을 구분한다. 원래DQB 원인/같은 실패입력은 미확정이며 새 정상 green으로 닫지 않는다.",
     "concurrent_drb_publication": {
       "checked_at": "2026-11-13T02:44:33.722384Z",
       "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43353879664",
@@ -470,21 +485,21 @@
       "replay": "not_printed"
     },
     "last_successful_checks": {
-      "mail": "2026-11-28T20:33:20.925Z",
-      "full_api": "2026-11-28T20:34:10.559847Z",
-      "jobs": "2026-11-28T20:34:20.303891Z",
-      "active_states": "2026-11-28T20:34:10.559847Z",
+      "mail": "2026-11-29T04:36:00.851Z",
+      "full_api": "2026-11-29T04:35:46.290642Z",
+      "jobs": "2026-11-29T04:35:50.679799Z",
+      "active_states": "2026-11-29T04:35:46.290642Z",
       "controls": "2026-11-27T09:34:02.266025Z",
-      "active_states_scope": "Current full Actions API32runs/one complete page contains no active run; supported chat states are separate from CI state.",
-      "jobs_scope": "New/changed10attempt jobs and original DQB jobs were checked separately. Existing publisher QA is reused for Python721 counts, no new local full test.",
-      "new_normal_jobs": "2026-11-28T20:34:18.904724Z",
-      "known_failure_jobs": "2026-11-28T20:34:20.303891Z",
-      "public_metadata": "2026-11-28T20:34:12.982679Z",
+      "active_states_scope": "현재 전체 Actions API33실행/1페이지 끝에서 활성0. 다른 대화의 상태나 작업 완료를 뜻하지 않는다.",
+      "jobs_scope": "새·변경4attempt의 작업4개씩과 원래DQB attempt1 작업을 별도로 조회했다. 기존 게시 QA는 재사용하며 로컬 검사/빌드·원시 CI로그·PDF 재열람은 하지 않았다.",
+      "new_normal_jobs": "2026-11-29T04:35:49.441090Z",
+      "known_failure_jobs": "2026-11-29T04:35:50.679799Z",
+      "public_metadata": "2026-11-29T04:35:56.469903Z",
       "artifact_general_cardinality": "2026-11-27T09:34:01.752243Z",
       "artifact_recovery_filtered_cardinality": "2026-11-27T04:37:18.635735Z",
       "selected_article_HTTPS": "2026-11-27T09:37:48.425627Z",
-      "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
-      "other_checks_scope": "controls/artifact/selected_article_HTTPS timestamps remain their last direct historical check. This round reused existing publisher QA for retention and article/PDF/browser evidence; no new direct artifact or individual article body check."
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "other_checks_scope": "controls/artifact/selected_article_HTTPS는 마지막 직접 확인의 역사 시각을 유지한다. 이번에는 기존 게시 QA의 복구 보존·기사/PDF/브라우저 근거를 재사용하며 직접 artifact 전체개수/개별 기사본문/복원은 새로 확인하지 않았다."
     },
     "checkpoint_20261117_15": {
       "run_reference": "operations/runs/20261117T060508Z-a6fd37f5-bcd3-4950-a792-62e8dc7268eb.md",
@@ -992,7 +1007,7 @@
       "actual_public_revision": "6a920806fdad48eea569d0a61f6819244876f430",
       "scope": "Use existing normal QA/cache-fix737d verification; no new browser/device/restore or B2a GitHub execution claim."
     },
-    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
+    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
     "evening_20261124": {
       "run_reference": "operations/runs/20261124T122500Z-a394f3d1-dbf1-496f-b161-b7dd24183516.md",
       "mail_success_at": "2026-11-24T12:25:11Z",
@@ -1839,6 +1854,142 @@
         "queuedEvents": 0,
         "baseline": false
       }
+    },
+    "midday_20261129_13_30": {
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "mail_success_at": "2026-11-29T04:36:00.851Z",
+      "full_API_success_at": "2026-11-29T04:35:46.290642Z",
+      "new_or_changed_jobs_success_at": "2026-11-29T04:35:49.441090Z",
+      "known_original_DQB_jobs_success_at": "2026-11-29T04:35:50.679799Z",
+      "mail": {
+        "previous_success_at": "2026-11-28T20:33:20.925Z",
+        "overlap_start": "2026-11-26T20:33:20.000Z",
+        "query_end": "2026-11-29T04:35:01.000Z",
+        "messages": 2,
+        "pages": 1,
+        "end_reached": true,
+        "official_sender_and_repository_verified": true,
+        "unread_restriction": false,
+        "new_notifications": 0,
+        "new_unresolved": 0,
+        "known_resolved_run_urls": [
+          "https://github.com/Infant83/AI_Tech_Review/actions/runs/46145820975",
+          "https://github.com/Infant83/AI_Tech_Review/actions/runs/45964365869"
+        ]
+      },
+      "API": {
+        "previous_full_success_at": "2026-11-28T20:34:10.559847+00:00",
+        "overlap_start": "2026-11-26T20:34:10Z",
+        "runs": 33,
+        "pages": 1,
+        "end_reached": true,
+        "new_or_changed_attempts": 4,
+        "main_success_all_four": 3,
+        "non_main_build_success_three_skips": 1,
+        "active": 0,
+        "new_unresolved": 0,
+        "attempts": [
+          {
+            "url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46214505360",
+            "source": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
+            "attempt": 1,
+            "jobs": {
+              "build": "success",
+              "deploy": "success",
+              "recovery-copy": "success",
+              "notify-readers": "success"
+            }
+          },
+          {
+            "url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46209251688",
+            "source": "192a5a52912b9a3cdcb8e52dfb70e1dfe809ff33",
+            "attempt": 1,
+            "jobs": {
+              "build": "success",
+              "deploy": "success",
+              "notify-readers": "success",
+              "recovery-copy": "success"
+            }
+          },
+          {
+            "url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
+            "source": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+            "attempt": 1,
+            "jobs": {
+              "build": "success",
+              "deploy": "success",
+              "notify-readers": "success",
+              "recovery-copy": "success"
+            }
+          },
+          {
+            "url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46204628990",
+            "source": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+            "attempt": 1,
+            "jobs": {
+              "build": "success",
+              "notify-readers": "skipped",
+              "recovery-copy": "skipped",
+              "deploy": "skipped"
+            }
+          }
+        ]
+      },
+      "known_original_DQB": {
+        "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/45532017728",
+        "attempt": 1,
+        "conclusion": "failure",
+        "jobs": {
+          "build": "success",
+          "deploy": "success",
+          "notify-readers": "success",
+          "recovery-copy": "failure"
+        },
+        "cause_established": false,
+        "same_failed_input_retested": false,
+        "later_green_does_not_close_it": true
+      },
+      "current_public": {
+        "revision": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
+        "raw3_complete_and_stable_at": "2026-11-29T04:35:56.469903Z",
+        "files": 2937,
+        "bytes": 980705994,
+        "PDF_paths": 344,
+        "unique_PDF_objects": 241,
+        "retained_editions": 26,
+        "catalog_articles": 100,
+        "article_updates": 204,
+        "old_PDF_metadata_exact": 340,
+        "explicitly_declared_changed_latest_alias": "lectures/classiq-qae-onboarding/notes.pdf",
+        "before_after_declaration_exact": true,
+        "new_PDF_paths": 3,
+        "old_public_paths_or_IDs_missing": 0,
+        "old_26_edition_metadata_exact": true,
+        "old_pinned_two_covers_metadata_exact": true,
+        "scope": "Complete sealed metadata only; existing publisher PDF/browser/scientific QA reused, no fresh full binary download."
+      },
+      "remote_main": {
+        "sha": "cefadb89e12e0a65c2cd97d69c2204f761d1558b",
+        "checked_at": "2026-11-29T04:35:51.047598Z"
+      },
+      "existing_publisher_QA_reused": [
+        {
+          "source": "192a5a52912b9a3cdcb8e52dfb70e1dfe809ff33",
+          "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46209251688",
+          "reference": "2026-11-05_classiq-qae-onboarding/README.md#2026-11-29-l020-수신분"
+        },
+        {
+          "source": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
+          "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46214505360",
+          "reference": "daily_research_review/2026-11-29_dqb-archive/reports/publication-complete.json"
+        }
+      ],
+      "existing_663_selected_delivery_rechecked_in_full_scan": true,
+      "new_shared_events_or_repository_issues": 0,
+      "new_direct_artifact_count_query": false,
+      "recovery_scope": "Current DQB publisher completion and successful recovery-copy job are reused. No new artifact body download, physical restore or storage savings claim.",
+      "CF_MFA_or_R2_activation_completion_inferred": false,
+      "mail_or_provider_writes_or_reruns_or_local_heavy_operations": 0
     }
   },
   "recovery": {
@@ -1846,5 +1997,5 @@
     "execution_reference": null,
     "result": "사이트·DB·글·PDF·CI 코드 변경이나 실제 롤백 없음"
   },
-  "next_action": "다음 기존11/29 13:30에 메일20:33:20.925Z·전체 API20:34:10.559847Z 각각 마지막 성공부터48시간 겹침/끝페이지를 확인한다. 이미 해결된 guard/도메인 알림은 재사용하며 원래DQB 원인/같은 실패입력 미확정은 보존한다. 새 미해결/공개 영향만 보고하고 재실행·추가메일·테스트푸시·수동삭제를 만들지 않는다."
+  "next_action": "다음 기존11/29 18:30 회차에 메일11/29 04:36:00.851Z·전체 API04:35:46.290642Z 각각 마지막 성공부터48시간 겹침/끝페이지를 확인한다. 기존 해결 guard/도메인 알림과 정상 L020·DQB 게시 QA는 재사용하고 원래DQB recovery-copy 원인/같은 실패입력 미확정을 유지한다. 새 미해결/공개 영향만 연결하며 재실행·메일/계정 상태변경·테스트푸시·수동삭제·추가 예약은 만들지 않는다."
 }
