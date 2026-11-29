@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "article": "2026-09-19_transfer-learning-chemical-bayesian-optimization",
+  "reviewed_on": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "role": "Independent final science and bibliography read; AEDAUT",
+  "status": "pass",
+  "required_corrections": [],
+  "scope": "Read both revised HTML manuscripts directly against the primary-source review already completed in this revision. No new source lookup, manuscript edit, build, PDF conversion/render, model experiment or installation was performed.",
+  "source_record": "source-review-primary.json",
+  "model_provenance": "model-source-review.json",
+  "source_boundary_checks": [
+    {
+      "item": "Original and current dates",
+      "result": "pass",
+      "assessment": "Both languages preserve 19 September 2026 as publication/evidence cutoff. They separately date the final-journal HTML and selected SI recheck to 30 November; no retroactive claim of September full-text access appears."
+    },
+    {
+      "item": "Current main/SI read scope",
+      "result": "pass",
+      "assessment": "The verification record gives the actual 15-page supplement and exactly the eight text/caption pages read: 2,3,5,6,7,9,10,13. It does not claim whole-SI visual reading or independently reproduced result plots."
+    },
+    {
+      "item": "Earlier paper and preprint access limits",
+      "result": "pass",
+      "assessment": "The scientific paragraph attributes the earlier hyperprior claims to the ACS publisher abstract. Both disclosures limit ACS to abstract/bibliography and ChemRxiv v2 to abstract/version information; neither full text is claimed as read."
+    },
+    {
+      "item": "New performance claims",
+      "result": "pass",
+      "assessment": "No new benchmark performance value, gain percentage, uncertainty value or ranking was imported from the November reading. Existing numerical settings and illustrative calculations remain labeled as code/explanation."
+    },
+    {
+      "item": "Scientific execution level",
+      "result": "pass",
+      "assessment": "Retrospective table-based optimization remains explicit. Complete BO campaigns, GP training and OLED experiments are not claimed as independently reproduced."
+    }
+  ],
+  "scientific_content_checks": [
+    {
+      "item": "GP prior",
+      "result": "pass",
+      "assessment": "The two shape–rate Gamma priors, their dimension dependence and empirical coefficients remain attributed to the inspected implementation; the explanatory sqrt(d) argument preserves its independent-uniform assumption."
+    },
+    {
+      "item": "Switch timing",
+      "result": "pass",
+      "assessment": "P remains a preset iteration count with 5,10,15 examples; no observation-driven similarity detector is attributed to the implementation."
+    },
+    {
+      "item": "Task identity",
+      "result": "pass",
+      "assessment": "Both manuscripts retain A+B training versus C test as a pinned-code observation and distinguish it from persistent chemical source/target membership. Neither author intent nor a method defect is inferred. The comparison with persistent membership is proposed work."
+    },
+    {
+      "item": "Transfer effects",
+      "result": "pass",
+      "assessment": "Positive/negative transfer remains qualitative and attributed to the registered abstract. The revised comparator text does not impose a universal performance ordering."
+    },
+    {
+      "item": "AUC",
+      "result": "pass",
+      "assessment": "Best-so-far yield, trapezoidal integration, normalization by the reference maximum times the final experiment count, and the missing pre-observation point remain explicit. The SI-only initialization AUC(N) study has not been mixed into this definition."
+    },
+    {
+      "item": "OLED proposal",
+      "result": "pass",
+      "assessment": "Scaffold/family splits, protocol matching and proposed evaluations retain their proposal status, with no transfer of reaction-yield outcomes into claimed OLED results."
+    }
+  ],
+  "bibliography_checks": {
+    "result": "pass",
+    "reference_order": [
+      "journal transfer paper",
+      "ChemRxiv v2",
+      "identified TL-ChemBO GitHub commit",
+      "published LogEI proceedings paper",
+      "earlier ACS hyperprior paper"
+    ],
+    "authors": "Every author is listed for the four scientific papers; LogEI lists all five in the verified order.",
+    "formal_metadata": "RSC Digital Discovery 5,4121(2026), ChemRxiv v2 DOI, LogEI NeurIPS36(2023)pp20577–20612 with formal DOI, and ACS JCTC22,5594(2026) match the verified primary records.",
+    "source_routes": "The former standalone ACS collection reference is merged into the prior paper; access/history links sit outside formal reference entries.",
+    "code_version": "The code reference identifies the organization and exact inspected commit. It does not attach the distinct Zenodo v1.0.0 DOI as though it identified this commit.",
+    "fragment_preservation": "Legacy ref1–ref6 fragments remain unique; the old ref5 fragment is an alias in the prior-paper entry. Displayed numbers and ordered-list positions obey first appearance."
+  },
+  "bilingual_assessment": "Scientific statements, dates, implementation parameters, selected SI page scope, limitations and formal references agree between Korean and English. Natural explanatory wording differs without changing the evidence boundary.",
+  "mechanical_checks": {
+    "ko": {
+      "path": "2026-09-19_transfer-learning-chemical-bayesian-optimization/reports/review_ko.html",
+      "sha256": "ac2349ab0e3c547b3c2255e65b7fe1cd3afb276b78fd9405d37fad22d174a2ce",
+      "first_displayed_citation_order": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reference_item_ids_in_list_order": [
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref6",
+        "ref4"
+      ],
+      "numeric_citations_match_target_reference": true,
+      "all_legacy_fragments_once": true,
+      "all_ids_unique": true,
+      "formal_reference_count": 5,
+      "unresolved_model_disclosure_token_present_for_builder": true
+    },
+    "en": {
+      "path": "2026-09-19_transfer-learning-chemical-bayesian-optimization/reports/review_en.html",
+      "sha256": "722694d6fae98656258d76ecf88f2c7e9be5ecd13d270ba9ffaf123e54a7da96",
+      "first_displayed_citation_order": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reference_item_ids_in_list_order": [
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref6",
+        "ref4"
+      ],
+      "numeric_citations_match_target_reference": true,
+      "all_legacy_fragments_once": true,
+      "all_ids_unique": true,
+      "formal_reference_count": 5,
+      "unresolved_model_disclosure_token_present_for_builder": true
+    }
+  },
+  "production_boundary": "This passes manuscript science/bibliography only. The existing AI disclosure token remains for the builder to resolve; final HTML/PDF/browser/deployment checks belong to production QA.",
+  "reviewer_actions": {
+    "manuscript_edits": 0,
+    "new_source_lookups": 0,
+    "builds": 0,
+    "pdf_renders_or_conversions": 0,
+    "new_installations": 0,
+    "bo_campaigns": 0,
+    "gp_fits": 0
+  }
+}

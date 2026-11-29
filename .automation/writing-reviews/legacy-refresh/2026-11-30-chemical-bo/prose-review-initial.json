@@ -1,0 +1,161 @@
+{
+  "review_date": "2026-11-30",
+  "team": "AEDAUT",
+  "role": "independent nonauthor bilingual prose review",
+  "stage": "initial, before author revision",
+  "article_id": "2026-09-19_transfer-learning-chemical-bayesian-optimization",
+  "read_scope": {
+    "manuscripts": [
+      "reports/review_ko.html (complete)",
+      "reports/review_en.html (complete)"
+    ],
+    "metadata": [
+      "build.py META (both languages)",
+      "publication registration",
+      "current bilingual hub summary and Oct27 approval context"
+    ],
+    "guidance": [
+      "AGENTS.md",
+      "writing-style-audit-harness.md",
+      "editorial-reference-pool.md",
+      "SCIENTIFIC_EXPLANATION_DIRECTION.md",
+      "EDITORIAL_METHOD.md source/claim/provenance guidance",
+      "EDITORIAL_POLICY.md scientific-format/readability guidance"
+    ],
+    "primary_source_scope": "No primary paper, supplement or source code independently read in this prose assignment. Scientific source findings must use the separately recorded source reviewers and their actual read scopes."
+  },
+  "baseline_head_sha256": {
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/reports/review_ko.html": "fb1a785dfeaaad461c49247169df758b72a487013335630adc793824361880c3",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/reports/review_en.html": "79734635d271dd1532ee4f1c4b9f14cd3d47730b5b27546baeb5c7a9c3475709",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/build.py": "f6283f3656e40a65025a035294828ad17b10fdbc86b8bee886cdf7cbebad4c7f",
+    "publication/reviews/2026-09-19_transfer-learning-chemical-bayesian-optimization.json": "9c1cf73ad29732905ac6046a52642f9fa65b312706fc1459e7c77b10e66da6c7"
+  },
+  "central_argument_readback": "Small-data chemical BO needs GP distance and uncertainty settings suited to molecular representations; transferring past observations also needs explicit treatment of differences during a new campaign. The inspected two-phase code uses a preset switch and groups A+B history against subsequent C observations. OLED use is an evaluation proposal, not demonstrated performance.",
+  "already_working": [
+    "BO is explained through selecting the next expensive experiment rather than prediction error alone.",
+    "Length scale and hyperprior precede the explanatory dimensional calculation.",
+    "The phase-label observation is precise and materially affects reproduction.",
+    "Retrospective table lookup and the AUC timing explanation establish actual evidence type.",
+    "The materials section distinguishes chemistry from DFT protocol shifts and proposes a fair held-out evaluation.",
+    "The title is specific. The approved hub summary connects data reuse to experiment choice; its question and meaningful contrast do not automatically require replacement."
+  ],
+  "findings": [
+    {
+      "id": "P01",
+      "priority": "medium",
+      "section": "lead",
+      "ko_location": "reports/review_ko.html:1",
+      "en_location": "reports/review_en.html:1",
+      "issue": "The opening question repeats the approved hub question and delays the concrete reuse situation. The English opening already begins with the relevant prior yield measurements.",
+      "suggestion": "Consider beginning with yield records for earlier ligands/substrates. Retain the real tension: changed reactivity can make historical observations worsen the next choice.",
+      "preserve": [
+        "chemical reactivity changes",
+        "benefits and harms of historical-data reuse"
+      ]
+    },
+    {
+      "id": "P02",
+      "priority": "medium",
+      "section": "study introduction and subtitle",
+      "ko_location": "reports/review_ko.html:2; build.py META.ko.subtitle",
+      "en_location": "reports/review_en.html:2; build.py META.en.subtitle",
+      "en_excerpt": "provides the occasion to examine this mechanism",
+      "issue": "The article returns from explaining the mechanism to reporting the occasion and intended review. The subtitle foregrounds a source/method inventory. The Korean reading verb is literal here, so its presence alone is not a problem.",
+      "suggestion": "Continue the concrete mechanism, from initial direct reuse to a preset stage distinction. Place the publication trigger in authoring information if needed. The subtitle could choose the distance-scale and two-phase-transfer focus.",
+      "preserve": [
+        "original author credit",
+        "publication identity and actual access scope",
+        "specific academic title"
+      ]
+    },
+    {
+      "id": "P03",
+      "priority": "high",
+      "section": "representation",
+      "ko_location": "reports/review_ko.html:15-18",
+      "en_location": "reports/review_en.html:15-18",
+      "en_excerpt": "This does not establish universal superiority in high-dimensional optimization.",
+      "issue": "After the illustrative assumptions and studied reaction benchmarks have bounded the claim, the text repeatedly disclaims universal guarantees.",
+      "suggestion": "Remove or absorb the universal-superiority sentence. Keep correlated/anisotropic actual embeddings, both priors changing with dimension, and feature preprocessing/normalization conditions. These alter the scientific interpretation.",
+      "preserve": [
+        "independent uniform-coordinate assumption for E[squared distance]=d/6",
+        "sqrt(d) intuition",
+        "mu_l=0.4sqrt(d)+4",
+        "shape-rate Gamma notation",
+        "length-scale and output-scale priors both change"
+      ]
+    },
+    {
+      "id": "P04",
+      "priority": "high",
+      "section": "transfer",
+      "ko_location": "reports/review_ko.html:28-31",
+      "en_location": "reports/review_en.html:28-31",
+      "en_excerpt": "This is not data deletion or automatic similarity detection.",
+      "issue": "The table disclaimer, caption disclaimer, no-detector explanation, and disclaimer about author intent/correctness overlap. The actual A+B versus C labels are the important distinction.",
+      "suggestion": "State each necessary condition clearly once: implemented comparators, A+B as training, new C as test, preset P and no adaptive detector. Retain the boundary between pinned-code observations and the unavailable final article without implying a code or paper error.",
+      "preserve": [
+        "four comparison strategies",
+        "P=5,10,15",
+        "historical A and initial target B both training",
+        "subsequent C observations test",
+        "no unsupported conclusion about author intent/final method",
+        "authors proposed default under uncertain source-target similarity"
+      ]
+    },
+    {
+      "id": "P05",
+      "priority": "high",
+      "section": "evidence and metrics",
+      "ko_location": "reports/review_ko.html:34-43",
+      "en_location": "reports/review_en.html:34-43",
+      "en_excerpt": "This optimization metric is neither classification accuracy nor a success probability.",
+      "issue": "After retrospective lookup, settings and BO-curve definitions establish the evidence type, the text repeatedly denies unrelated prospective/OLED results, percentage savings, universal optima and classification metrics.",
+      "suggestion": "Keep the concrete retrospective identity. Let table cells explain settings and consequential distinctions. AUC should retain best-so-far yield, early discovery, trapezoidal integration, denominator and first x-coordinate. Preserve the difference between code options and unknown final-paper comparison conditions.",
+      "preserve": [
+        "BayBE 0.12.2",
+        "Shields and Buchwald-Hartwig lookup",
+        "N_ITER_ALL=30 and target batch size 1",
+        "target-only first 5 random recommendations",
+        "normalized AUC definition and start coordinate",
+        "no complete BO campaigns executed by review",
+        "actual final-paper and supplement access limits"
+      ]
+    },
+    {
+      "id": "P06",
+      "priority": "medium",
+      "section": "materials and outlook",
+      "ko_location": "reports/review_ko.html:46-53",
+      "en_location": "reports/review_en.html:46-53",
+      "en_excerpt": "The supported message is that",
+      "issue": "The final paragraph announces a clear message and restates the two themes after a concrete materials evaluation proposal. Its last validation condition also repeats the prior materials section.",
+      "suggestion": "Choose the specific decision the conclusion adds. The existing distinction between chemistry and calculation-protocol shifts, development-family selection of P, or marginal versus total historical-data cost can support a natural ending. No new research, experiments or result claims are required.",
+      "preserve": [
+        "OLED application is a review proposal",
+        "scaffold/family holdout",
+        "sequential target-label revelation",
+        "matched comparison conditions",
+        "DFT level and state definition",
+        "harmed-family fraction, calibration and target-reaching cost",
+        "P selected on development families before test outcomes",
+        "marginal versus total historical-data cost"
+      ]
+    }
+  ],
+  "bilingual_watchpoints": [
+    "Align lead function without requiring literal translation.",
+    "The English negative-transfer definition explicitly uses an appropriate target-only baseline; retain that comparison in Korean.",
+    "Retain numeric settings, prior parameterization, preset P and A+B/C semantics in both languages.",
+    "Do not strengthen source abstracts or inspected code into full-article reading or campaign reproduction."
+  ],
+  "recommendation": "Revise selected repetitive or work-report passages in context, then reread both complete manuscripts. Preserve current structure and explanation depth; do not impose a common template.",
+  "remaining_review": "Await revised bilingual manuscripts and source reviewers explicit evidence scopes for final consistency review.",
+  "performed": {
+    "manuscript_edits": false,
+    "build_or_render": false,
+    "experiments": false,
+    "external_messages": false,
+    "human_reader_test": false
+  }
+}

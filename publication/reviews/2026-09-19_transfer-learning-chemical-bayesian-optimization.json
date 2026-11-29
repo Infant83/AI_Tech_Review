@@ -4,9 +4,9 @@
   "review": {
     "folder": "2026-09-19_transfer-learning-chemical-bayesian-optimization",
     "title": "과거 실험을 재사용하는 화학 베이지안 최적화: 전이학습의 이점과 한계",
-    "subtitle": "Digital Discovery 게재 연구의 공개 초록·코드와 차원에 맞춘 GP 사전 설정을 읽다",
+    "subtitle": "과거 관측을 공유하는 두 단계 전이와 분자 표현에 맞춘 GP 사전분포",
     "date": "2026-09-19",
-    "updated": "2026-09-19",
+    "updated": "2026-11-30",
     "category": "Materials AI",
     "tags": [
       "Bayesian Optimization",
@@ -26,35 +26,57 @@
     ],
     "responsible_editor": "김현중",
     "responsible_editor_en": "Hyun-Jung Kim",
-    "ai_system": "OpenAI Codex Work Mode",
-    "ai_system_ko": "OpenAI Codex Work Mode",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_system": "OpenAI Codex",
+    "ai_system_ko": "OpenAI Codex",
+    "ai_model": "30 Nov 2026 editorial revision: gpt-6.1-sol, reasoning effort ultra (recorded client turn settings)",
+    "ai_model_ko": "2026-11-30 편집 개정: gpt-6.1-sol, 추론 강도 ultra (턴 설정 기록)",
     "agents": [
       {
-        "name": "Codex",
+        "name": "Codex · original 2026-09-19",
         "role": "primary-source and code inspection, bilingual writing, scientific copyediting, illustration direction, original SVGs and publication checks",
         "role_ko": "1차 자료·코드 대조, 한영 집필, 과학 감수, 일러스트 구성, SVG 제작과 게시 검사"
+      },
+      {
+        "name": "root · 2026-11-30",
+        "role": "bilingual manuscript revision, source-review integration and publication verification",
+        "role_ko": "한영 원고 개정·원전 감수 통합·발행 검수"
+      },
+      {
+        "name": "legacy1130_primary · 2026-11-30",
+        "role": "independent journal HTML, selected SI, bibliography and LogEI method checks",
+        "role_ko": "게재본 HTML·SI 선택 구간·서지·LogEI 방법 독립 대조"
+      },
+      {
+        "name": "legacy1130_code · 2026-11-30",
+        "role": "pinned-code and figure/formula checks, existing limited probes and static AUC arithmetic",
+        "role_ko": "고정 코드·그림 수식 대조·기존 제한 검사 및 정적 AUC 계산"
+      },
+      {
+        "name": "legacy1130_prose · 2026-11-30",
+        "role": "nonauthor bilingual prose, scientific-condition and summary consistency review",
+        "role_ko": "비작성자의 한영 문체·과학 조건·요약 대응 감수"
       }
     ],
     "agent_roles": [],
     "agent_roles_ko": [],
     "verification_scope": [
-      "publication DOI and author announcement; complete Crossref-registered preprint v2 abstract; predecessor publisher abstract and metadata; LogEI abstract",
-      "TL-ChemBO commit a35276c: implementation inspection, stub-based task-label probe and hyperprior construction checks; no BO campaign reproduction",
-      "bilingual HTML, original generated illustration and SVGs, publication metadata and local assets; final journal full text and supplement unavailable"
+      "Original 19 September single-agent assistance, abstract, pinned-code, limited-probe and figure-production records retained",
+      "30 November final RSC HTML, selected eight SI pages, formal bibliography and selected LogEI methods checked; not full ACS article or ChemRxiv PDF reading",
+      "Pinned a35276c code and existing task-label/hyperprior probes plus static AUC arithmetic; no BO campaign, GP training or OLED experiment",
+      "Bilingual prose, APS citations, publication HTML, existing figures, reader identity and public-file checks"
     ],
     "verification_scope_ko": [
-      "게재 DOI·저자 발표, Crossref 등록 공개 원고 v2 전체 초록, 선행 연구 출판사 초록·서지, LogEI 초록",
-      "TL-ChemBO a35276c 구현 대조, 의존성을 대체한 단계 라벨 검사와 하이퍼프라이어 구성 확인; 전체 BO 캠페인 재현 없음",
-      "한영 HTML·생성 개념 그림·SVG, 게시 metadata와 로컬 자산; 최종 게재본 본문·보충자료 미열람"
+      "9월 19일 초판의 단일 에이전트·공개 초록·고정 코드·설정 검사·그림 제작 기록을 보존",
+      "11월 30일 RSC 게재본 HTML·SI 선택 8쪽·정식 서지 및 LogEI 방법 선택 구간 재대조. ACS 전문과 ChemRxiv PDF 전체 독해는 아님",
+      "고정 a35276c 코드와 기존 단계 라벨·하이퍼프라이어 함수 검사, 정적 AUC 계산. BO 캠페인·GP 학습·OLED 실험 재현 없음",
+      "한영 원고·문체·APS 인용·출판 HTML·기존 그림·독자 연결과 공개 파일 검수"
     ],
     "primary_sources_checked": true,
     "evidence_cutoff": "2026-09-19",
     "human_review_level": "topic and publication explicitly requested; no separate line-by-line human review",
     "human_review_level_ko": "주제 및 공개 게시 요청 확인; 별도 문장 단위 사람 검토 없음",
-    "disclosure_note_ko": "단일 Codex 에이전트가 웹·서지 API·공식 GitHub 코드·내장 imagegen으로 작성했습니다. scientific-stop-slop-ko 출판 감수를 적용했습니다. 독립 검증 에이전트는 사용하지 않았습니다. 출판사와 ChemRxiv의 접근 제한으로 최종 논문·보충자료 성능 수치를 검증하지 않았으며, OLED 평가안은 리뷰 제안입니다.",
-    "disclosure_note_en": "A single Codex agent used web research, bibliographic APIs, official GitHub code and built-in imagegen, with scientific-stop-slop-ko publication copyediting. No independent verification agent was used. Publisher and ChemRxiv access restrictions prevented verification of final article and supplementary performance values. The OLED evaluation design is proposed by this review."
+    "disclosure_note_ko": "초판의 정확한 모델 미보존·단일 에이전트·imagegen 제작 및 당시 최종 본문·보충자료 미열람 이력은 보존합니다. 이번 개정의 모델은 저장한 턴 설정에서 확인했으며 본문의 모델 공개는 동결 기록을 자동 참조합니다. 현재 확인한 클라이언트 설정을 과거 모델이나 서버 가중치의 독립 확인으로 해석하지 않습니다. OLED 평가안은 리뷰 제안입니다. 새 표지·PDF·영상이나 사람의 문장 단위 감수는 추가하지 않았습니다.",
+    "disclosure_note_en": "The original unrecorded model, single-agent assistance and imagegen production history, and then-unread final paper/supplement remain historical records. The current revision model comes from saved turn settings; its manuscript disclosure automatically reads the frozen record. These client settings do not identify the historical model or independently establish backend weights. The OLED evaluation is a reviewer proposal. No new cover, PDF, video or line-by-line human review was added."
   },
   "source_sha256": "a63a9f012717b92c5e84b7fc4c8a97508aea50042d94b0a1a12cd9df1c187da9"
 }

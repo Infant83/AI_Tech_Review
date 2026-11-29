@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "article": "2026-09-19_transfer-learning-chemical-bayesian-optimization",
+  "review_role": "Independent primary-source and bibliography review; AEDAUT",
+  "reviewed_on": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "original_evidence_cutoff": "2026-09-19",
+  "status": "complete_with_bibliography_and_dated_scope_corrections",
+  "manuscript_access": "Read-only review of reports/review_ko.html, reports/review_en.html and README.md; no manuscript or build edits by this reviewer.",
+  "guidance_checked": [
+    "AGENTS.md",
+    "EDITORIAL_POLICY.md",
+    "EDITORIAL_METHOD.md",
+    "REFERENCE_STYLE.md",
+    "SCIENTIFIC_EXPLANATION_DIRECTION.md",
+    ".automation/writing-style-audit-harness.md",
+    ".automation/editorial-reference-pool.md"
+  ],
+  "evidence_boundary": {
+    "original_review_preserved": "The September 19 review used the registered preprint abstract, publisher metadata/abstract, and the identified code commit. November 30 source access must not be represented as September 19 reading.",
+    "current_review_scope": "November 30 verifies bibliography and the existing methodological/qualitative account. No new performance values, later scientific claims, BO campaigns, GP fitting or OLED validation were added or executed.",
+    "preprint_journal_detailed_diff": "Not performed. Reading the current journal HTML does not establish the exact state of every element on September 19.",
+    "source_downloads": "Raw publisher/API material and extracted SI text remain outside the Git checkout; no original paper or private browsing capture is included in this public audit."
+  },
+  "sources": [
+    {
+      "id": "journal_transfer",
+      "doi": "10.1039/D6DD00527F",
+      "authors": [
+        "Guanming Chen",
+        "Priyanka Parihar",
+        "Maximilian Fleck",
+        "Thijs Stuyver"
+      ],
+      "original_title": "Robust transfer learning for Bayesian optimization of chemical reactions",
+      "journal": "Digital Discovery",
+      "volume": "5",
+      "issue": "10",
+      "pages": "4121–4134",
+      "year": 2026,
+      "online_publication_date": "2026-09-14",
+      "online_date_basis": "The actual publisher page displays Paper | 14 September 2026. Crossref published-online supplies only 2026 and is insufficient alone for the exact day.",
+      "issue_date": "2026-10-01",
+      "issue_date_basis": "Publisher volume/issue header; distinct from online date.",
+      "primary_urls": [
+        "https://doi.org/10.1039/D6DD00527F",
+        "https://api.crossref.org/works/10.1039/D6DD00527F",
+        "https://pubs.rsc.org/dd/article/5/10/4121/1358875/Robust-transfer-learning-for-Bayesian-optimization"
+      ],
+      "actual_read_scope": "Publisher HTML abstract; Sections 1–4 including Methodology 2.1–2.4 and Results 3.1–3.4; Tables 1–2; captions for Figs. 1–5; author contributions, data availability and reference list. The dimension-aware length-scale formula in Section 2.1 was also visually checked in the rendered browser.",
+      "not_claimed": "No whole-PDF reading, complete visual inspection/digitization of result plots, or independent performance reproduction.",
+      "access_conditions": "Initial web/HTTP clients returned 403. The supported in-app browser completed the ordinary automatic security check and exposed the open-access HTML, without CAPTCHA interaction, sign-in, subscription purchase or protection changes.",
+      "license_observation": "Actual publisher page displays CC BY 4.0; Crossref currently lists a different CC BY 3.0 URL. No source figure is reused in this revision, and metadata alone should not decide future reuse rights."
+    },
+    {
+      "id": "journal_transfer_si",
+      "parent_doi": "10.1039/D6DD00527F",
+      "primary_url": "https://pubs.rsc.org/dd/article-supplement/1358875/pdf/d6dd00527f1_suppl/",
+      "access_conditions": "Actual link discovered in the publisher HTML; supported browser download succeeded. Text was extracted once with the already-installed PyMuPDF; no installation, rendering or OCR.",
+      "pdf_pages_total": 15,
+      "pdf_pages_text_read": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        13
+      ],
+      "read_scope": "Selected extracted prose/captions from S1 (challenge construction), S2 (Chen versus BayBE_adaptive), S3 figure captions, S4 (regret), and S7 (initialization/AUC(N)). Printed labels S2–S3, S5–S7, S9–S10, S13 match PDF page numbers.",
+      "not_claimed": "The entire 15-page SI was not visually read. Figure values and uncertainty intervals were not extracted or independently reproduced. Unread S5/S6 details are not claimed as verified.",
+      "file_size_bytes": 14774474,
+      "sha256": "64e5e77c83be3df6cb15cdd440fc0b90968078914c8e89dcf36581581bad3f61"
+    },
+    {
+      "id": "preprint_v2",
+      "doi": "10.26434/chemrxiv.15006440/v2",
+      "authors": [
+        "Guanming Chen",
+        "Priyanka Parihar",
+        "Maximilian Fleck",
+        "Thijs Stuyver"
+      ],
+      "original_title": "Robust Transfer Learning for Bayesian Optimization of Chemical Reactions",
+      "server": "ChemRxiv",
+      "version": "v2",
+      "publication_date": "2026-07-24",
+      "primary_urls": [
+        "https://doi.org/10.26434/chemrxiv.15006440/v2",
+        "https://api.crossref.org/works/10.26434/chemrxiv.15006440/v2",
+        "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15006440/v2"
+      ],
+      "actual_read_scope": "Complete registered abstract and Crossref bibliographic metadata; actual ChemRxiv page displaying V2, 24 JULY 2026, four ordered authors, CC BY 4.0 and the version-of-record link.",
+      "not_claimed": "The preprint PDF body was not read. Its exact-version PDF link was visible, but a browser download attempt timed out; a detailed preprint-to-journal comparison remains unverified."
+    },
+    {
+      "id": "prior_hyperpriors",
+      "doi": "10.1021/acs.jctc.6c00251",
+      "authors": [
+        "Guanming Chen",
+        "Maximilian Fleck",
+        "Thijs Stuyver"
+      ],
+      "original_title": "Leveraging Chemical Hidden-Space Representations Effectively in Bayesian Optimization for Experiment Design through Dimension-Aware Hyperpriors",
+      "journal": "Journal of Chemical Theory and Computation",
+      "journal_abbreviation": "J. Chem. Theory Comput.",
+      "volume": "22",
+      "issue": "11",
+      "pages": "5594–5608",
+      "year": 2026,
+      "online_publication_date": "2026-05-15",
+      "issue_date": "2026-06-09",
+      "primary_urls": [
+        "https://doi.org/10.1021/acs.jctc.6c00251",
+        "https://api.crossref.org/works/10.1021/acs.jctc.6c00251",
+        "https://api.figshare.com/v2/collections/8478989",
+        "https://pubs.acs.org/jctcce/article-abstract/22/11/5594/5107282/Leveraging-Chemical-Hidden-Space-Representations?redirectedFrom=fulltext"
+      ],
+      "actual_read_scope": "Publisher abstract and bibliographic page; publisher-hosted Figshare collection description and metadata; the embedded SI preview exposed its contents and first two pages only.",
+      "access_conditions": "Supported browser reached the actual abstract page showing Available to Purchase and institution/login/purchase access options. Journal body remains unread; no paywall bypass or purchase.",
+      "si_metadata_only": {
+        "doi": "10.1021/acs.jctc.6c00251.s001",
+        "file_name": "ct6c00251_si_001.pdf",
+        "primary_url": "https://api.figshare.com/v2/articles/32298053",
+        "license": "CC BY-NC 4.0"
+      },
+      "not_claimed": "No full journal or full SI reading. The collection is a route to this same primary work, not a second independent study."
+    },
+    {
+      "id": "logei",
+      "authors": [
+        "Sebastian Ament",
+        "Samuel Daulton",
+        "David Eriksson",
+        "Maximilian Balandat",
+        "Eytan Bakshy"
+      ],
+      "original_title": "Unexpected Improvements to Expected Improvement for Bayesian Optimization",
+      "published_version": {
+        "venue": "Advances in Neural Information Processing Systems",
+        "volume": "36",
+        "pages": "20577–20612",
+        "publisher": "Curran Associates, Inc.",
+        "year": 2023,
+        "doi": "10.52202/075280-0904"
+      },
+      "primary_urls": [
+        "https://papers.neurips.cc/paper_files/paper/2023/hash/419f72cbd568ad62183f8132a3605a2a-Abstract-Conference.html",
+        "https://papers.neurips.cc/paper_files/paper/22419-/bibtex",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/419f72cbd568ad62183f8132a3605a2a-Paper-Conference.pdf",
+        "https://arxiv.org/abs/2310.20708",
+        "https://arxiv.org/html/2310.20708v3"
+      ],
+      "arxiv_version_checked": "v3, 2025-01-07 (v1 2023-10-31; v2 2024-01-18)",
+      "actual_read_scope": "Official proceedings abstract and BibTeX; selected PDF text covering title/authors, abstract/introduction/background, analytic LogEI and the opening Monte Carlo parallel LogEI discussion. arXiv v3 metadata and opening HTML text were also checked.",
+      "not_claimed": "No full reading of all 36 PDF pages or all appendices; no re-evaluation of benchmark results."
+    },
+    {
+      "id": "code_archive_metadata",
+      "doi": "10.5281/zenodo.22031711",
+      "original_title": "chimie-paristech-CTM/TL-ChemBO: TL-ChemBO",
+      "recorded_creator": "Guanming CHEN",
+      "version": "v1.0.0",
+      "publication_date": "2026-08-20",
+      "license_metadata": "CC BY 4.0",
+      "primary_url": "https://zenodo.org/api/records/22031711",
+      "actual_read_scope": "Official metadata only; related identifier points to the GitHub v1.0.0 tree.",
+      "not_claimed": "The recorded archive creator does not imply sole authorship of all code. This review did not independently establish that archive v1.0.0 is byte-identical to the inspected commit a35276cdbf8b8c6dde4d71c224b918e04ddf52c2."
+    }
+  ],
+  "claim_checks": [
+    {
+      "claim": "BayBE GP with Matérn kernel and qLogEI; retrospective optimization of Shields and Buchwald–Hartwig tables.",
+      "evidence": "Journal Sections 2.1, 2.3, 2.4, Table 2 and Section 4.",
+      "assessment": "Existing characterization is supported; final paper itself calls the work simulation-based. No prospective or OLED result should be implied."
+    },
+    {
+      "claim": "Dimension-aware length-scale prior uses mu_l = 0.4 sqrt(d) + 4 and Gamma(2 mu_l,2), shape–rate.",
+      "evidence": "Rendered journal Section 2.1 formula.",
+      "assessment": "Matches existing code-based explanation. Output-scale Gamma(mu_l,1) remains a code-specific observation, not a statement established by that main-paper formula."
+    },
+    {
+      "claim": "Two-phase transfer introduces a task parameter after preset P = 5,10,15.",
+      "evidence": "Journal Section 2.2 and Table 2.",
+      "assessment": "Supported. Neither this passage nor the selected SI provides an automatic similarity detector or online stopping criterion."
+    },
+    {
+      "claim": "A+B are labeled training and C test in the pinned code.",
+      "evidence": "Independent code reviewer supplied the exact source loci; journal Section 2.2 describes task identity at the source/target level.",
+      "assessment": "Keep the concrete implementation observation and its attribution to the pinned commit. The main paper does not explicitly document A+B relabeling at C onset; no claim about author intent or a methodological defect is warranted."
+    },
+    {
+      "claim": "Direct transfer can help while deliberately selected stress cases exhibit negative transfer.",
+      "evidence": "Journal Sections 3.1–3.4, SI S1/S2/S4 selected pages.",
+      "assessment": "Existing qualitative statement is supported. Do not convert it to universal rankings: severe negative transfer is prominent in selected Shields cases; the Buchwald–Hartwig and laboratory-inspired cases behave differently."
+    },
+    {
+      "claim": "Best-so-far yield AUC rewards early discovery and differs from final yield.",
+      "evidence": "Journal Section 2.4; existing pinned-code review covers normalization and x-origin.",
+      "assessment": "Supported. SI S7 AUC(N) belongs to a separate initialization comparison with a different budget; it must not silently replace the main 30-target-experiment nAUC definition."
+    },
+    {
+      "claim": "OLED/materials transfer recommendations are review proposals.",
+      "evidence": "No OLED result in the journal subject matter; existing manuscript marks the application passage as a proposal.",
+      "assessment": "Maintain proposal status and the distinction between chemical shift and calculation-protocol shift."
+    }
+  ],
+  "bibliography_corrections": {
+    "first_appearance_order": "If the present scientific paragraph order is kept: journal [1], ChemRxiv v2 [2], code [3], LogEI [4], prior hyperprior paper [5].",
+    "old_to_proposed_reference_numbers": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 5,
+      "5": 5,
+      "6": 4
+    },
+    "duplicates": "Merge the old ACS collection-only item into the prior-paper evidence route; it does not warrant another scientific reference number.",
+    "authors": "All three papers have no more than 20 authors; list every author, including all five LogEI authors.",
+    "titles": "Use original title words in APS sentence case; retain Bayesian and proper names. Do not add verification notes, translated descriptions or reading recommendations inside formal bibliography items.",
+    "journal_version": "Complete the new paper to Digital Discovery 5, 4121 (2026), DOI 10.1039/D6DD00527F; full range 4121–4134 is verified. This is November 30 bibliographic verification.",
+    "logei_version": "Prefer the verified NeurIPS 2023 proceedings reference over an unversioned arXiv-only citation; the formal DOI is 10.52202/075280-0904.",
+    "access_disclosure_placement": "Move original/current reading scope, code files inspected and no-independent-reproduction statements to the dated verification disclosure rather than suffixing formal reference items.",
+    "suggested_formal_paper_items": [
+      "G. Chen, P. Parihar, M. Fleck, and T. Stuyver, Robust transfer learning for Bayesian optimization of chemical reactions, Digital Discovery 5, 4121 (2026).",
+      "G. Chen, P. Parihar, M. Fleck, and T. Stuyver, Robust transfer learning for Bayesian optimization of chemical reactions, ChemRxiv (2026), 10.26434/chemrxiv.15006440/v2.",
+      "S. Ament, S. Daulton, D. Eriksson, M. Balandat, and E. Bakshy, Unexpected improvements to expected improvement for Bayesian optimization, in Advances in Neural Information Processing Systems, Vol. 36 (Curran Associates, Inc., 2023), pp. 20577–20612.",
+      "G. Chen, M. Fleck, and T. Stuyver, Leveraging chemical hidden-space representations effectively in Bayesian optimization for experiment design through dimension-aware hyperpriors, J. Chem. Theory Comput. 22, 5594 (2026)."
+    ]
+  },
+  "required_content_action": "Revise blanket current unavailability statements into a preserved September 19 history plus the exact November 30 HTML/selected-SI reading scope; preserve all scientific and non-reproduction conditions.",
+  "model_provenance": "model-source-review.json",
+  "work_executed": {
+    "manuscript_writes": 0,
+    "builds": 0,
+    "pdf_renders": 0,
+    "new_installations": 0,
+    "bo_campaigns": 0,
+    "gp_fits": 0,
+    "external_messages": 0,
+    "browser_viewport_changes": 0,
+    "temporary_browser_tabs_closed": true,
+    "local_si_text_extractions": 1
+  }
+}

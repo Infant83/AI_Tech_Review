@@ -1,0 +1,288 @@
+{
+  "article_id": "2026-09-19_transfer-learning-chemical-bayesian-optimization",
+  "review_date": "2026-11-30",
+  "review_role": "independent source-code and explanatory-figure scientific review",
+  "status": "pass for pinned-source claims and existing diagram science; final integrated manuscript and output review remains with the editor",
+  "historical_scope": "This is new source validation on 2026-11-30. It does not replace or broaden the recorded 2026-09-19 inspection, access limits, original AI evidence, or execution history.",
+  "standards_read": [
+    "AGENTS.md",
+    "EDITORIAL_POLICY.md",
+    "EDITORIAL_METHOD.md",
+    "SCIENTIFIC_EXPLANATION_DIRECTION.md",
+    "REFERENCE_STYLE.md",
+    ".automation/writing-style-audit-harness.md",
+    ".automation/editorial-reference-pool.md"
+  ],
+  "article_inputs_read": [
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/reports/review_ko.html",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/reports/review_en.html",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/build.py",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/verify_source.py",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/README.md",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/prior_scale_ko.svg",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/prior_scale_en.svg",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/two_phase_ko.svg",
+    "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/two_phase_en.svg"
+  ],
+  "source": {
+    "repository": "https://github.com/chimie-paristech-CTM/TL-ChemBO",
+    "commit": "a35276cdbf8b8c6dde4d71c224b918e04ddf52c2",
+    "retrieval": "Read-only public Git clone, then detached checkout of the requested commit. Browser-tool fetch of the GitHub tree failed; Git retrieval succeeded.",
+    "commit_display_author": "emiliencgm",
+    "commit_author_date": "2026-08-20T17:48:36+02:00",
+    "commit_subject": "add zenodo",
+    "citation_files_at_commit": [],
+    "license_files_at_commit": [],
+    "citation_and_rights_interpretation": "No recommended citation or software reuse license file was found in the pinned tree. README calls this the workflow for the named transfer-learning paper and links Zenodo DOI 10.5281/zenodo.22031711. The independent primary reviewer verified that the Zenodo record credits Guanming CHEN and identifies version v1.0.0 with CC BY 4.0; this code reviewer did not inspect that metadata directly. The official v1.0.0 tag is a different commit and tree from the inspected a35276c revision. Credit the exact inspected GitHub revision separately from the formal archived software version; do not attach the archive DOI as though it identifies the inspected commit. Commit authorship does not establish sole software authorship, and an archive license is not silently extended to a distinct revision.",
+    "archive_version_correspondence": {
+      "checked_date": "2026-11-30",
+      "result": "different commit and tree; only README.md differs between the Git revisions",
+      "zenodo_doi": "10.5281/zenodo.22031711",
+      "zenodo_metadata_basis": "Independent primary-source reviewer handoff: creator Guanming CHEN; title chimie-paristech-CTM/TL-ChemBO: TL-ChemBO; version v1.0.0; publication date 2026-08-20; license cc-by-4.0; related identifier points to GitHub tree/v1.0.0.",
+      "official_remote_tag": "refs/tags/v1.0.0",
+      "tag_commit": "8ae53d85381d558697d600b564f8377f72595c02",
+      "tag_tree": "2ee9ff24ff7fe7b2005eea294a6838635c20b631",
+      "inspected_commit": "a35276cdbf8b8c6dde4d71c224b918e04ddf52c2",
+      "inspected_tree": "b5429d3a4968d955cf2244e204d80b7c8199a220",
+      "changed_paths": ["README.md"],
+      "diff_summary": "1 file changed, 3 insertions(+), 1 deletion(-)",
+      "scientific_code_relationship": "The Git diff reports no changes to source code, datasets, requirements or example scripts between these two Git revisions. The commits and full trees are nevertheless distinct. The actual Zenodo archive binary was not downloaded or compared by this reviewer.",
+      "verification_commands": [
+        "git ls-remote --tags origin refs/tags/v1.0.0 refs/tags/v1.0.0^{}",
+        "git rev-parse refs/tags/v1.0.0^{commit}",
+        "git show -s --format=%H,%T,%cs,%s for the tag commit and inspected commit",
+        "git diff --stat and --name-status refs/tags/v1.0.0 a35276cdbf8b8c6dde4d71c224b918e04ddf52c2"
+      ],
+      "execution_limit": "Read-only Git reference, object-metadata and diff inspection only; no additional scientific code execution or tool installation.",
+      "citation_action": "Keep the inspected source citation as chimie-paristech-CTM, TL-ChemBO, GitHub (2026), with exact commit a35276cdbf8b8c6dde4d71c224b918e04ddf52c2. If the Zenodo record is separately cited, use its formal creator and v1.0.0 archive identity without equating it to a35276c."
+    },
+    "directly_read_files": [
+      {
+        "path": "README.md",
+        "sha256": "47fb2bf50655f7e1029a1ac5155352768ed4d3d86380ac0dac2991f2ff5a62d1",
+        "reviewed_scope": "Entire file"
+      },
+      {
+        "path": "transfer_loop.py",
+        "sha256": "03519fe3d06242360e7465e3d2a187acd643c58b11c255c157ac0551faa01325",
+        "reviewed_scope": "Entire file; focused line-numbered reread of 1-150 and 230-310"
+      },
+      {
+        "path": "base/kernels.py",
+        "sha256": "b8b5f2a1ccddfff1c65756ccd3b6e7bc660850301348339de230034c07b2613b",
+        "reviewed_scope": "Entire file; focused line-numbered reread of 35-65"
+      },
+      {
+        "path": "base/transfer_utils.py",
+        "sha256": "3e8078e4163a6fbe3fd27b84166eeeaf8100532550e49f8ec815ba5e7501fda0",
+        "reviewed_scope": "Identifier searches plus source regions 115-165 and 220-340; focused line-numbered reread 229-324. Other source-selection/data-loading regions were not reviewed in full."
+      },
+      {
+        "path": "base/benchmarking.py",
+        "sha256": "f597848c7fc15262dd6bbaacd516ff04f5d479ac7e6437990db32fc9e164891b",
+        "reviewed_scope": "Identifier searches plus source region 1-175, covering load_data and generate_FP. Later alternate routines were not reviewed in full."
+      },
+      {
+        "path": "base/global_config.py",
+        "sha256": "d57f0497e43f720d85704138d5a0cf4d8ae2da972ebe61ab96c16bbf3615ccde",
+        "reviewed_scope": "Entire file"
+      },
+      {
+        "path": "base/simulation.py",
+        "sha256": "203100f778560a27dff8fbbb92de4734192fa1edbc3c6ebed8d4abc8051a2e9a",
+        "reviewed_scope": "Identifier searches for lookup, n_doe_iterations and simulation dispatch; no full file-level scientific review."
+      },
+      {
+        "path": "base/simul_core.py",
+        "sha256": "788ce75b158d81e6bdc403cd1c3a09d11808ceb76d1772f12530d2d277a04459",
+        "reviewed_scope": "Identifier searches for lookup, look_up_targets, Num_Experiments and CumBest; line-numbered region 147-178. Other simulation regions were not reviewed in full."
+      },
+      {
+        "path": "run.sh",
+        "sha256": "0ce679bfe579d8919e264ab0d651a67a697fdec5a4cf3910f98fa9d7022791f5",
+        "reviewed_scope": "Entire file"
+      },
+      {
+        "path": "requirements.txt",
+        "sha256": "b61d50d8df70bab5c1bac8a765e3df17ca94b8cda87e31a9670c1992f0371667",
+        "reviewed_scope": "Entire file"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "claim": "A/B/C task handling",
+      "result": "pass",
+      "locations": [
+        "transfer_loop.py:59-100",
+        "transfer_loop.py:104-119",
+        "transfer_loop.py:242-267"
+      ],
+      "finding": "B reuses A without a task parameter for P target iterations. _collect_init_data_B concatenates A and measured B. At C start every supplied A+B row is assigned training; C lookup rows are test and only test is active. C then has 30-P target iterations. These literal labels describe pre-switch history versus subsequent observations, rather than preserving source/target origin for B. The source observation is not a conclusion about author intent or a method defect.",
+      "probe": "Existing verify_source.py extracted run_phase_2 by AST and exercised assignment with one two-row synthetic A/B history and a minimal synthetic lookup. Merge A+B itself was inspected statically."
+    },
+    {
+      "claim": "Preset switch points and budgets",
+      "result": "pass",
+      "locations": [
+        "transfer_loop.py:12",
+        "transfer_loop.py:242-267",
+        "run.sh"
+      ],
+      "finding": "N_ITER_ALL=30. Target B and C calls use batch_size=1. run.sh examples specify P=5,10,15; this is a prescribed comparison, not automatic detection. Target-only baseline has switch_after=5 with the sequential random-to-GP recommender. Laboratory-style source histories may contain 30 observations per source option; source-data acquisition cost must be considered separately."
+    },
+    {
+      "claim": "GP and acquisition construction",
+      "result": "pass",
+      "locations": [
+        "base/transfer_utils.py:229-245",
+        "base/kernels.py:57-65",
+        "requirements.txt"
+      ],
+      "finding": "GaussianProcessSurrogate uses the custom MaternKernelFactory, ScaleKernel with Matern nu=2.5, and BotorchRecommender acquisition_function=qLogEI. requirements.txt specifies baybe[chem,simulation]==0.12.2. This is source inspection, not a BayBE runtime installation or fitted GP validation."
+    },
+    {
+      "claim": "adaptive_emilien prior and dimension",
+      "result": "pass",
+      "locations": [
+        "base/kernels.py:41-64",
+        "transfer_loop.py:88-92"
+      ],
+      "finding": "mu=0.4*sqrt(d)+4. Gamma arguments are concentration/shape and rate: lengthscale Gamma(2*mu,2), outputscale Gamma(mu,1); both means and initial values equal mu. Variances are mu/2 and mu respectively. Both priors change with dimension, so a lengthscale-only causal attribution is unsupported. run_phase_2 computes d from computational-representation columns minus the count of TaskParameter entries. No formula or numerical correction is needed in the existing text or SVGs.",
+      "probe": "Existing verify_source.py extracted the kernel-factory class with record-only constructor stubs at d=32,128,512,2048; it did not instantiate BayBE or fit a GP."
+    },
+    {
+      "claim": "AUC normalization",
+      "result": "pass",
+      "locations": [
+        "base/transfer_utils.py:297-315",
+        "transfer_loop.py:273-282",
+        "transfer_loop.py:121-142"
+      ],
+      "finding": "_AUC averages yield_CumBest by Num_Experiments, sorts integer x coordinates, trapezoid-integrates the averaged curve, and divides by F_BEST*last_x. Callers pass the target subset maximum best_yield_test. B and C x coordinates are merged with C offset by P and target cumulative maxima recomputed. There is no automatic x=0 point. A synthetic reference-height curve at x=1..30 therefore gives 29/30, not 1. Existing article warning about matching the starting x coordinate is correct.",
+      "synthetic_reference_score": 0.9666666666666667
+    },
+    {
+      "claim": "Experimental tables versus prospective campaigns",
+      "result": "pass",
+      "locations": [
+        "base/global_config.py",
+        "base/benchmarking.py:29-111",
+        "base/transfer_utils.py:249-270",
+        "base/simul_core.py:162-175"
+      ],
+      "finding": "Named Shields and Buchwald-Hartwig spreadsheet paths feed lookup tables; recommended rows obtain yields through look_up_targets. The inspected run path is retrospective simulated optimization using recorded experimental data. No new wet-lab reaction or OLED-device measurement is established. Dataset spreadsheet contents were not loaded in this review."
+    },
+    {
+      "claim": "Explanatory mathematics and diagrams",
+      "result": "pass",
+      "locations": [
+        "2026-09-19_transfer-learning-chemical-bayesian-optimization/build.py",
+        "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/prior_scale_ko.svg",
+        "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/prior_scale_en.svg",
+        "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/two_phase_ko.svg",
+        "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/two_phase_en.svg"
+      ],
+      "finding": "For independent U(0,1) coordinates, E[(X-Xprime)^2]=1/6 per coordinate, hence E[||x-xprime||^2]=d/6. This is an explicitly educational assumption, not a model of measured embeddings. Both prior SVGs display 6.263,8.525,13.051,22.102 for the illustrative d values; formula and bar widths agree. Both phase SVGs retain the A+B training versus C test distinction and a preset P. Assets need no scientific correction and were not modified."
+    }
+  ],
+  "illustrative_prior_values": [
+    {
+      "d": 32,
+      "mean": 6.262741699796953,
+      "display": "6.263"
+    },
+    {
+      "d": 128,
+      "mean": 8.525483399593906,
+      "display": "8.525"
+    },
+    {
+      "d": 512,
+      "mean": 13.05096679918781,
+      "display": "13.051"
+    },
+    {
+      "d": 2048,
+      "mean": 22.10193359837562,
+      "display": "22.102"
+    }
+  ],
+  "assets_read_without_modification": [
+    {
+      "file": "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/prior_scale_ko.svg",
+      "sha256": "2a71db1fc62a186d97eb15607666dffe6b3f8724e334858bdcf37db37344e32e"
+    },
+    {
+      "file": "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/prior_scale_en.svg",
+      "sha256": "a9013cde9f12be3ae4c85a27e6fadc206ecdac164fa0ac0868ed606dd45cc221"
+    },
+    {
+      "file": "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/two_phase_ko.svg",
+      "sha256": "d54b9db9c448923505c7253e2b58c6d7a04aa66adbbd59e83565756a30872879"
+    },
+    {
+      "file": "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/two_phase_en.svg",
+      "sha256": "6efc49df9d163a5824b7385678247eb25ee0a61b840c2c42e0befd627349c0fb"
+    },
+    {
+      "file": "2026-09-19_transfer-learning-chemical-bayesian-optimization/artifacts/transfer_hero.webp",
+      "sha256": "4542725f0b97512cf2e585dec1b30a851d9fc9b8eb638d3abf3e31f099cf181a"
+    }
+  ],
+  "execution_scope": {
+    "performed": [
+      "Model-provenance capture for this reviewer using the current thread record",
+      "Git retrieval, commit/tree metadata inspection, and read-only source inspection",
+      "Read-only official remote v1.0.0 tag resolution and Git tree/path comparison against the inspected commit; no additional scientific code execution",
+      "Existing verify_source.py AST extraction with synthetic task-label and record-only prior-construction stubs",
+      "One extracted _AUC function on a synthetic 30-row constant-yield table",
+      "Standard-library arithmetic, XML text/bar-width checks, and SHA-256 hashing"
+    ],
+    "not_performed": [
+      "No full BO campaign",
+      "No Gaussian-process fitting or acquisition optimization",
+      "No dataset outcome or performance reproduction",
+      "No package installation or pretrained-model download",
+      "No full article build, PDF production, browser render, or deployment",
+      "No manuscript or figure edits",
+      "No external message sending"
+    ],
+    "probe_runtime": {
+      "python": "python3",
+      "pandas": "2.3.0+4.g1dfc98e16a",
+      "numpy": "2.0.2"
+    },
+    "runtime_limit": "The small probe environment is not claimed to reproduce the repository dependency lock or paper environment."
+  },
+  "paper_correspondence": {
+    "basis": "Handoff from the independent primary-source reviewer, not a direct final-paper/SI read by this code reviewer.",
+    "main_text_observation": "The primary reviewer read final-paper section 2.2 as describing task labels by source/target origin and introducing TP after P target experiments, without explicitly describing A+B relabeling or main-text pseudocode.",
+    "lengthscale_correspondence": "The primary reviewer visually verified the rendered main section 2.1 equation: lengthscale Gamma(2*l0,2.0), l0=0.4*sqrt(d)+4.0, with shape-rate notation. This agrees with the inspected code. Dimension-dependent outputscale Gamma(mu,1) is a code-only finding; the main formula paragraph does not state it.",
+    "si_observation": "The primary reviewer read relevant SI text on pages 2-3,5-7,9-10,13 and found no explicit A+B-to-training relabel pseudocode there; SI section S2 calls A source and B target in explanatory prose. This is scoped to the relevant inspected SI sections, not a claim that every SI line was examined by this reviewer.",
+    "editorial_action": "Keep the literal pinned-code A+B observation distinct from the journal source/target description. Do not infer intent, equivalence, or a method error from the difference."
+  },
+  "possible_corrections": [
+    {
+      "priority": "required in current editorial refresh",
+      "scope": "Evidence and execution disclosure",
+      "action": "Preserve 2026-09-19 access/execution evidence as history and separately identify newly completed 2026-11-30 source inspection and limited arithmetic. Integrate the primary reviewer's actual current main/SI access scope without backdating it."
+    },
+    {
+      "priority": "citation and attribution check",
+      "scope": "Code reference",
+      "action": "Use exact pinned commit and software/project developer credit. Keep verification notes in the methods disclosure, not as invented bibliographic wording. No sole author or reuse license is inferred from commit metadata."
+    },
+    {
+      "priority": "none",
+      "scope": "Existing diagram scientific content",
+      "action": "Preserve the four SVG assets and their numeric/formula/label meanings; no scientific defect found."
+    }
+  ],
+  "review_limitations": [
+    "Code/static-science review only; final manuscript changes and actual web/mobile/PDF output remain to be reviewed in the integrated candidate.",
+    "The full paper/SI source comparison is coordinated with the independent primary-source reviewer.",
+    "No claim of independent benchmark replication or line-by-line human review."
+  ],
+  "public_safety": "This report contains no private source checkout path, private evidence path, thread identifier, raw paper text, raw downloaded source, session material, or authentication data."
+}

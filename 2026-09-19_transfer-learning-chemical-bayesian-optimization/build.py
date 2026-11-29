@@ -3,15 +3,20 @@ from pathlib import Path
 from html import escape
 import math
 import shutil
+import json
+import re
+import sys
 
 P = Path(__file__).resolve().parent
 SLUG = P.name
-BASE = 'https://infant83.github.io/AI_Tech_Review/'
+BASE = 'https://infant83.io/AI_Tech_Review/'
+REVISION = '2026-11-30'
+PROVENANCE = P.parent / '.automation/writing-reviews/legacy-refresh/2026-11-30-chemical-bo/ai-model-provenance-final.json'
 SOURCE = 'https://github.com/chimie-paristech-CTM/TL-ChemBO/tree/a35276cdbf8b8c6dde4d71c224b918e04ddf52c2'
 META = {
  'ko': {
   'title':'과거 실험을 재사용하는 화학 베이지안 최적화: 전이학습의 이점과 한계',
-  'subtitle':'Digital Discovery 게재 연구의 공개 초록·코드와 차원에 맞춘 GP 사전 설정을 읽다',
+  'subtitle':'과거 관측을 공유하는 두 단계 전이와 분자 표현에 맞춘 GP 사전분포',
   'description':'화학 반응 최적화에서 과거 데이터를 재사용하는 두 단계 전이학습을 해설합니다. 고차원 분자 표현과 GP 하이퍼프라이어, 공개 코드의 단계 구분, 음의 전이와 OLED 적용 조건을 검토합니다.',
   'label':'번외 리뷰 · 방법 해설 · 공개 코드 검토',
   'alt':'과거 실험판과 새로운 실험판 사이의 정보 공유를 빛으로 표현한 화학 최적화 개념 그림',
@@ -20,7 +25,7 @@ META = {
  },
  'en': {
   'title':'Reusing Chemical Experiments: Benefits and Limits of Transfer in Bayesian Optimization',
-  'subtitle':'Reading the published study through its public abstract, code and dimension-aware GP priors',
+  'subtitle':'Two-phase observation sharing and GP priors for molecular representations',
   'description':'A source-bounded review of two-phase transfer learning for chemical Bayesian optimization: molecular representations, GP hyperpriors, implementation details, negative transfer and implications for OLED discovery.',
   'label':'Special review · Methods explainer · Public code analysis',
   'alt':'Conceptual chemistry illustration linking an earlier experiment plate to a new plate through threads of light',
@@ -68,7 +73,10 @@ def build_phases(lang):
  return s
 
 def build():
- import re
+ # Only the saved, reviewed editorial record is read during a build; no host settings.
+ sys.path.insert(0, str(P.parent))
+ from scripts.ai_model_provenance import validate_public_provenance, render_disclosure
+ provenance = validate_public_provenance(json.loads(PROVENANCE.read_text()))
  for lang,m in META.items():
   dist=P/'dist'/('en' if lang=='en' else '')
   dist.mkdir(parents=True,exist_ok=True)
@@ -76,17 +84,23 @@ def build():
    filename=f'{name}_{lang}.svg';(P/'artifacts'/filename).write_text(fn(lang),encoding='utf-8');shutil.copy2(P/'artifacts'/filename,dist/filename)
   shutil.copy2(P/'artifacts'/'transfer_hero.webp',dist/'transfer_hero.webp')
   body=(P/'reports'/f'review_{lang}.html').read_text()
+  if body.count('{{AI_MODEL_DISCLOSURE}}') != 1:
+   raise ValueError('One model-disclosure token is required in each canonical manuscript')
+  disclosure = escape(render_disclosure(provenance, lang))
+  disclosure = re.sub(r'`([^`]+)`', r'<code>\1</code>', disclosure)
+  body = body.replace('{{AI_MODEL_DISCLOSURE}}', disclosure)
   toc=''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in re.findall(r'<section id="([^"]+)"><h2>(.*?)</h2>',body))
   canonical=f'{BASE}reviews/{SLUG}/'+('en/' if lang=='en' else '')
   alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}reviews/{SLUG}/{s}">' for l,s in [('ko',''),('en','en/'),('x-default','')])
-  nav=f'<a href="{BASE}">AI Tech Review Letters</a><span><a lang="ko" href="../" '+('aria-current="page"' if lang=='ko' else '')+'>한국어</a> · <a lang="en" href="en/" '+('aria-current="page"' if lang=='en' else '')+'>English</a></span>'
+  nav=f'<a href="{BASE}">Agentic Tech Review Letters</a><span><a lang="ko" href="../" '+('aria-current="page"' if lang=='ko' else '')+'>한국어</a> · <a lang="en" href="en/" '+('aria-current="page"' if lang=='en' else '')+'>English</a></span>'
   # Explicit canonical language destinations; publication renderer also validates these.
   nav=nav.replace('lang="ko" href="../"',f'lang="ko" hreflang="ko" href="{BASE}reviews/{SLUG}/"').replace('lang="en" href="en/"',f'lang="en" hreflang="en" href="{BASE}reviews/{SLUG}/en/"')
+  date_line = (f'원 발행 <time datetime="2026-09-19">2026-09-19</time> · 편집 개정 <time datetime="{REVISION}">{REVISION}</time> · 당시 근거 <time datetime="2026-09-19">2026-09-19</time>' if lang == 'ko' else f'Originally published <time datetime="2026-09-19">2026-09-19</time> · Edited <time datetime="{REVISION}">{REVISION}</time> · Original evidence through <time datetime="2026-09-19">2026-09-19</time>')
   doc=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(m['title'])}</title><meta name="description" content="{escape(m['description'],quote=True)}"><meta name="author" content="Hyun-Jung Kim">
-<link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{escape(m['title'],quote=True)}"><meta property="og:description" content="{escape(m['description'],quote=True)}"><meta property="og:type" content="article"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{canonical}transfer_hero.webp"><meta property="og:image:alt" content="{escape(m['alt'],quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-09-19"><meta property="article:modified_time" content="2026-09-19"><style>{CSS}</style></head>
-<body><nav class="top">{nav}</nav><div class="wrap"><header><div class="kicker">{m['label']}</div><h1>{m['title']}</h1><p class="subtitle">{m['subtitle']}</p><p class="date">2026-09-19 · {'김현중 책임 편집 · AI 보조' if lang=='ko' else 'Responsible editor: Hyun-Jung Kim · AI-assisted'}</p></header><figure class="hero"><img src="transfer_hero.webp" alt="{m['alt']}" width="1672" height="941" fetchpriority="high"><figcaption>{m['caption']}</figcaption></figure><main><nav class="toc" aria-label="{m['contents']}"><strong>{m['contents']}</strong><ul>{toc}</ul></nav><article>{body}</article></main><footer><a href="{BASE}">AI Tech Review Letters</a> · <a href="{BASE}methods/">{'작성·검증 원칙' if lang=='ko' else 'Editorial methods'}</a></footer></div></body></html>'''
+<link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{escape(m['title'],quote=True)}"><meta property="og:description" content="{escape(m['description'],quote=True)}"><meta property="og:type" content="article"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{canonical}transfer_hero.webp"><meta property="og:image:alt" content="{escape(m['alt'],quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-09-19"><meta property="article:modified_time" content="{REVISION}"><style>{CSS}</style></head>
+<body><nav class="top">{nav}</nav><div class="wrap"><header><div class="kicker">{m['label']}</div><h1>{m['title']}</h1><p class="subtitle">{m['subtitle']}</p><p class="date">{date_line} · {'김현중 책임 편집 · AI 보조' if lang=='ko' else 'Responsible editor: Hyun-Jung Kim · AI-assisted'}</p></header><figure class="hero"><img src="transfer_hero.webp" alt="{m['alt']}" width="1672" height="941" fetchpriority="high"><figcaption>{m['caption']}</figcaption></figure><main><nav class="toc" aria-label="{m['contents']}"><strong>{m['contents']}</strong><ul>{toc}</ul></nav><article>{body}</article></main><footer><a href="{BASE}">Agentic Tech Review Letters</a> · <a href="{BASE}methods/">{'작성·검증 원칙' if lang=='ko' else 'Editorial methods'}</a></footer></div></body></html>'''
   (dist/'index.html').write_text(doc,encoding='utf-8')
  print('Built Korean and English HTML, four original SVGs and two web image copies.')
 if __name__=='__main__':build()
