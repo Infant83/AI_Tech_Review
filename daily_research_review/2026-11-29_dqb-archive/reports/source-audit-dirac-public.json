@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "checked_at_UTC": "2026-11-29T01:56:02.674092+00:00",
+  "status": "independent_primary_source_and_editorial_connection_review_complete",
+  "reviewer": "dqb1128_sequential",
+  "role": "Non-writing scientific source and proposal-continuity reviewer for the November29 DQB; not an experimental or human reader audit",
+  "source": {
+    "arxiv": "2611.32902v1",
+    "url": "https://arxiv.org/abs/2611.32902v1",
+    "full_text_url": "https://arxiv.org/html/2611.32902v1",
+    "title_original": "Dirac Propagation for Simulating Fermionic Observables under Particle-Number-Conserving Unitaries",
+    "authors_in_original_order": [
+      "G Arnav Naidu",
+      "Matteo D’Anna",
+      "Adrián Pérez-Salinas",
+      "Jannes Nys",
+      "Juan Carrasquilla"
+    ],
+    "first_two_authors_equal_contribution": true,
+    "first_submitted_UTC": "2026-11-24T16:26:02Z",
+    "version_history_observed": [
+      "v1"
+    ],
+    "publication_status": "preprint; no journal reference or peer-review status established by the checked official record",
+    "APS_reference": "G. A. Naidu, M. D’Anna, A. Pérez-Salinas, J. Nys, and J. Carrasquilla, Dirac propagation for simulating fermionic observables under particle-number-conserving unitaries, arXiv:2611.32902v1.",
+    "official_HTML_SHA256": "f8466fbae1679830b403a02519f95127b136d870480caf295a2afe5932332e07",
+    "official_abstract_SHA256": "d07ff0cfa8e4327c4e3d847d4887e48329d65daeb9ac69238ce69f3d0c628f43"
+  },
+  "direct_read_scope": [
+    "Original two-page DQB extracted full text; existing page1 render for Figure1",
+    "Official current abstract/version record",
+    "arXiv HTML v1 main sections I–V, all displayed equations/tables and figure captions in those sections",
+    "Appendix A full; Appendix B.3 and B.4; Appendix D full; AI usage statement and selected code reference",
+    "Linked Majorana repository README/license/metadata only",
+    "Selected Korean manuscript sections itemized below; five corresponding live-page title/status and body-keyword checks against the current sealed manifest. Live pages were fetched and parsed, not all reread in full."
+  ],
+  "unread_or_not_verified": [
+    "Appendix B.1/B.2 and Appendix C were obtained but not independently read in full",
+    "No direct visual reading of the original paper PDF/its full plotted curves",
+    "No separate DP repository or raw LiH data verified",
+    "No QPU, molecular dynamics, memory benchmark or whole-runtime reproduction"
+  ],
+  "claims": [
+    {
+      "question": "What is exact?",
+      "locator": "II.1.2–II.1.3, III.1, Appendix A, Eqs. (12),(19),(30)–(33),(61)–(77)",
+      "finding": "Canonical number-conserving strings have equal creation/annihilation counts; Dirac weight counts annihilators. In an initial fixed-N sector, terms of weight above N give zero matrix elements. Number-conserving evolution cannot return such terms to a lower weight, so removing them at any gate adds no final-expectation error. A sparse initial observable and tractable initial-state overlaps are part of a useful simulation setup.",
+      "scope": "This is exact symmetry-based pruning for the chosen number-conserving evolution, not a guarantee that every practical simulation is exact."
+    },
+    {
+      "question": "What does the scaling bound count?",
+      "locator": "Eq. (1), III.1, Eqs. (31),(32), Appendix B.4",
+      "formula": "T_N = sum[q=0..min(N,M−N)] binomial(M,q)^2",
+      "finding": "It bounds possible retained Dirac strings after choosing particle or hole representation. Fixed particle number N, or fixed hole number M−N, gives polynomial mode-count scaling; fixed nonzero filling fraction gives exponential scaling as M grows.",
+      "scope": "The formula is not an observed runtime, memory measurement, quantum gate count or proof of speedup over ED. The fixed-N state-space dimension binomial(M,N) is also polynomial at constant N; DP contributes an operator-expansion exact-pruning mechanism."
+    },
+    {
+      "question": "When may spins be pruned separately?",
+      "locator": "IV opening, Eq. (45),(46), Appendix A.1",
+      "finding": "The demonstrated spin-conserving Hamiltonians preserve each species separately, allowing independent N_up and N_down cutoffs. LiH uses N_up=N_down=2.",
+      "scope": "For spin-mixing terms, including possible spin–orbit extensions, separate spin cutoffs require a fresh symmetry check; the total-number result remains the applicable general statement when total N is conserved."
+    },
+    {
+      "question": "What approximations remain?",
+      "locator": "IV opening, IV.2, Appendix D",
+      "finding": "Weight pruning above the preserved particle sectors is exact. LiH additionally drops Hamiltonian coefficients below lambda=5e−3, drops propagated observable coefficients below epsilon, and uses second-order Trotter steps. The optional unpaired cutoff described in IV is approximate because unpaired strings can contribute again later; it is used for the six-doublon lattice demonstration, not asserted as a LiH setting.",
+      "scope": "Do not combine these approximations with exact weight pruning under a single zero-error claim."
+    }
+  ],
+  "LiH_conditions": {
+    "locator": "IV.2, Eqs. (56)–(60), Table I/Figure 4",
+    "execution_level": "classical numerical simulation; no QPU experiment",
+    "system": "LiH at fixed nuclei: Li at origin, H at +z, separation 1.60 angstrom; all four electrons explicit, no frozen core or active-space reduction",
+    "basis_rows": [
+      {
+        "basis": "STO-3G",
+        "spatial_orbitals": 6,
+        "spin_modes": 12,
+        "elementary_gates_per_Trotter_step": 956,
+        "initial_ground_overlap_squared": 0.9744
+      },
+      {
+        "basis": "6-31G",
+        "spatial_orbitals": 11,
+        "spin_modes": 22,
+        "elementary_gates_per_Trotter_step": 4940,
+        "initial_ground_overlap_squared": 0.9584
+      },
+      {
+        "basis": "6-31G*",
+        "spatial_orbitals": 16,
+        "spin_modes": 32,
+        "elementary_gates_per_Trotter_step": 13972,
+        "initial_ground_overlap_squared": 0.9545
+      },
+      {
+        "basis": "cc-pVDZ",
+        "spatial_orbitals": 19,
+        "spin_modes": 38,
+        "elementary_gates_per_Trotter_step": 17360,
+        "initial_ground_overlap_squared": 0.9452
+      }
+    ],
+    "initial_state": "Finite-field restricted Hartree–Fock determinant, F=0.02 atomic units along z; field removed at time zero and field-free H0 propagated. Initial orbitals and Hamiltonian expressed consistently in the finite-field RHF basis.",
+    "observable": "z total dipole expectation, with origin at Li nucleus",
+    "time_max_atomic_units": 30,
+    "Trotter_order": 2,
+    "time_step_atomic_units": 0.1,
+    "Hamiltonian_coefficient_cutoff": 0.005,
+    "DP_coefficient_cutoffs": [
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "exact_weight_cutoffs": {
+      "up": 2,
+      "down": 2
+    },
+    "comparators": "ED evolutions of full H0 and coefficient-truncated Htilde0. The small-epsilon DP results follow Htilde0 ED; a visible H0/Htilde0 difference remains. epsilon=1e−3 gives incorrect predictions in the authors’ stated comparison.",
+    "cost_limits": "Table I gate counts belong to the Trotter circuit used by the classical emulator. They do not certify hardware runtime. The paper discusses an available cluster memory limit around 1TB and roughly 1e10 strings; this is not a measured memory requirement for every LiH case. No matched full-walltime ED/DP speedup or OLED-device property benchmark was independently established."
+  },
+  "DQB_original_assessment": {
+    "scientific_scope": "The original Naidu prose and plot are broadly consistent with the paper. No mandatory change to its scientific result was identified. Precise public notes should separately disclose the Hamiltonian cutoff and distinguish its ED reference from full-H0 dynamics.",
+    "publication_verdict_limit": "This source verdict alone is not final PDF/layout/privacy/rights or new web-manuscript approval."
+  },
+  "DQB_figure1": {
+    "DQB_source": "Figure 1 on original DQB page 1, directly viewed using an existing rendered PNG; no new render",
+    "observed": "Horizontal mode count M and logarithmic upper-bound string count, fixed N=2 versus N=M/2; plotted qualitative trends and caption agree with Eq. (1).",
+    "proof_limit": "Original recalculation script and numerical point table were not obtained; every plotted point was not independently recalculated or digitized.",
+    "wording_recommendation": "In new explanatory notes use “주어진 조합식으로 계산한 값” rather than “결정식으로 계산해”, because Eq. (1) is a binomial-counting expression, not a determinant.",
+    "retain": "The comparison is a theoretical string-count bound, with no statistical error bars; it is not measured time/memory and is not the LiH Figure 4 numerical benchmark."
+  },
+  "code_and_supplementary": {
+    "separate_DP_code_or_SI": "No separate DP implementation repository, data package or supplementary file was verified in the official abstract/HTML and linked code inspection. Appendices A–D are included in the arXiv article. This is a bounded access finding, not proof that no such material exists.",
+    "paper_linked_repository": "https://github.com/SparqleSim/MajoranaPropagation.jl",
+    "role_of_linked_repository": "Majorana propagation comparison implementation, cited in the original paper as reference 24; do not label it as the DP implementation.",
+    "checked_commit": "c9ed4ba5f8f7a70eab9bb9739a64ed89bc717000",
+    "commit_UTC": "2026-08-12T08:31:57Z",
+    "directly_read": [
+      "README.md including recommended paper citation",
+      "MIT LICENSE",
+      "official repository metadata",
+      "official organization repository list"
+    ],
+    "citation_files_checked": "CITATION.cff and CITATION.bib returned 404 at that commit. README recommends M. D’Anna, J. Nys, and J. Carrasquilla, Majorana string simulation of nonequilibrium dynamics in two-dimensional lattice fermion systems, arXiv:2511.02809.",
+    "not_performed": [
+      "No clone/install/Julia execution",
+      "No independent reproduction of DP, MP, ED or LiH simulations",
+      "No source-code algorithm correctness claim from README inspection"
+    ]
+  },
+  "current_publication_check": {
+    "source_revision": "192a5a52912b9a3cdcb8e52dfb70e1dfe809ff33",
+    "sealed_release_before_after_exact": true,
+    "manifest_review_count": 62,
+    "manifest_SHA256": "6d749bdb34b15f37bb6701e749b0918263381d8384a60162e58c08ace2e63a50",
+    "manifest_matches_sealed_SHA": true,
+    "selected_live_pages": [
+      {
+        "id": "2026-10-26_observable-aware-quantum-dynamics",
+        "title": "관측량과 항의 크기에 맞춘 양자 동역학 계산",
+        "primary_source_new_paper_present": false
+      },
+      {
+        "id": "2026-10-03_vqe-energy-subspaces-and-digital-validation",
+        "title": "VQE의 현재와 다음 단계: 에너지 최소화, 부분공간 계산, 디지털 검증",
+        "primary_source_new_paper_present": false
+      },
+      {
+        "id": "2026-09-09_quantum-resource-aware-workflows",
+        "title": "양자 계산의 전체 비용을 설계하다",
+        "primary_source_new_paper_present": false
+      },
+      {
+        "id": "2026-10-21_sparse-reference-quantum-chemistry",
+        "title": "양자화학의 에너지 차이를 읽는 법: 희소 기준상태와 혼합 추정량",
+        "primary_source_new_paper_present": false
+      },
+      {
+        "id": "2026-11-24_quantum-algorithms-principles-applications",
+        "title": "양자 알고리즘은 어떻게 문제를 바꾸는가",
+        "primary_source_new_paper_present": false
+      }
+    ],
+    "search_scope_and_duplicate_result": "No earlier Naidu/2611.32902/Dirac-propagation coverage found by searches of current source Markdown/JSON and prior private DQB/DRB research records, excluding this new run. This is a searched-record finding, not an assertion that every old PDF body was reread."
+  },
+  "editorial_connections": [
+    {
+      "id": "2026-10-26_observable-aware-quantum-dynamics",
+      "title": "관측량과 항의 크기에 맞춘 양자 동역학 계산",
+      "read_scope": "Complete Korean source manuscript; corresponding live title/status and body-keyword checks.",
+      "inherited_discussion": "Choose the target observable and distinguish observable error, propagation error and actual cost. StateDRIFT changes randomized unitary selection and norm-aware formulas change term ordering.",
+      "new_evidence": "DP instead changes the classical operator representation and exploits exact particle-number annihilation/no-backflow, before optional coefficient and Trotter approximations.",
+      "mode": "A short routine briefing can link these parallel mechanisms without treating DP as an implementation or replacement of StateDRIFT."
+    },
+    {
+      "id": "2026-11-24_quantum-algorithms-principles-applications",
+      "title": "양자 알고리즘은 어떻게 문제를 바꾸는가",
+      "read_scope": "Korean introduction, organizing principles, VQE/QPE worked-example section, matrix-output discussion and final algorithm-choice section; live title/status and body-keyword checks confirmed the matching published article.",
+      "inherited_discussion": "Specify the output and its required error before choosing a representation, quantum procedure and classical comparator.",
+      "new_evidence": "A classical fermionic observable calculation can preserve a target expectation while avoiding operator terms forbidden by a conserved sector. Enlarging orbital representation at fixed electron number differs from enlarging the physical molecule.",
+      "mode": "Current Nov27 publication supersedes the assumption that this is only an unpublished plan; link its existing public article when useful."
+    },
+    {
+      "id": "2026-09-09_quantum-resource-aware-workflows",
+      "title": "양자 계산의 전체 비용을 설계하다",
+      "read_scope": "Korean introduction, cost definitions, chemistry and final matched-budget discussion, plus live title/status and body-keyword checks.",
+      "inherited_discussion": "Keep resource proxies separate from whole-workflow time/cost and hold the physical target/accuracy fixed.",
+      "new_evidence": "DP term-count bounds and Trotter gate counts must be distinguished from measured host memory/runtime, initial-state preparation and matched full-Hamiltonian accuracy.",
+      "mode": "Supporting parallel cost interpretation; no body expansion or new publication implied."
+    },
+    {
+      "id": "2026-10-03_vqe-energy-subspaces-and-digital-validation",
+      "title": "VQE의 현재와 다음 단계: 에너지 최소화, 부분공간 계산, 디지털 검증",
+      "read_scope": "Korean opening through sections 1–4 and corresponding live title/status/body-keyword checks.",
+      "inherited_discussion": "Distinguish basis/active-space changes, state preparation, energy evaluation and optimization cost.",
+      "new_evidence": "DP suggests a symmetry-preserving classical circuit-evaluation route; the paper lists variational preparation as future work. Its LiH real-time dipole experiment is not a demonstrated VQE training result.",
+      "mode": "Add an internal evidence note to the existing approval-pending classical-pretraining question; keep title, scope, priority and approval status unchanged."
+    },
+    {
+      "id": "2026-10-21_sparse-reference-quantum-chemistry",
+      "title": "양자화학의 에너지 차이를 읽는 법: 희소 기준상태와 혼합 추정량",
+      "read_scope": "Korean introduction and sections 1–3, plus live title/status/body-keyword checks.",
+      "inherited_discussion": "Use known state structure to obtain a chosen property, and distinguish active-space reference accuracy from chemical completeness.",
+      "new_evidence": "Sparse reference/mixed-energy measurement and DP observable propagation use different mathematical information. No measured shot reduction or correlated initial-state extension is transferred from one to the other.",
+      "mode": "Background continuity only; not a new follow-up review."
+    }
+  ],
+  "planning_decision": {
+    "selected_mode": "Routine short bilingual editorial with a concrete basis-expansion example and existing-review continuity",
+    "possible_focus_ko": "전자 수를 그대로 두고 기저를 넓힐 때, 관측량 계산은 무엇을 덜 할 수 있는가",
+    "scientific_insight": "Particle-number symmetry removes a class of terms exactly, but enlarging the physical molecule changes that symmetry-sector scaling; the practical error budget still includes Hamiltonian and propagation approximations.",
+    "new_deep_review_proposed": false,
+    "approval_pending_proposal": "vqe-classical-pretraining",
+    "approval_status": "awaiting_approval remains unchanged; no approval inferred",
+    "priority_or_scope_changed": false,
+    "existing_article_body_changes": false,
+    "new_calculation_or_figure_required": false,
+    "reason": "The exact-pruning evidence develops an existing open question without sufficient distinct new scope to repeat the pending proposal. A current short editorial is already authorized; a deeper body expansion remains subject to its existing individual approval."
+  },
+  "model_provenance_file": "model-dirac-start-public.json",
+  "public_safe": true,
+  "local_heavy_work_performed": false
+}

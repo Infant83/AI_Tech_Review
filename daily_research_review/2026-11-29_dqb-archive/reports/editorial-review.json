@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "checked_at_UTC": "2026-11-29T02:04:29.243378+00:00",
+  "status": "passed_scientific_prose_bilingual_metadata_and_actual_PDF_completion_disclosure",
+  "reviewer": "dqb1128_sequential",
+  "role": "Independent non-writing scientific/prose and bilingual-correspondence reviewer",
+  "inputs": [
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/briefing_ko.md",
+      "sha256": "94b4d1b39b4b6c2fad91a604dc2d7c733e75f6acbb6702e9f274e299070ade8a"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/briefing_en.md",
+      "sha256": "799bc4bc395041ccb36d2c0964d4de37881501e382a53e2f1d05b7ada15ac52d"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/editorial-metadata.json",
+      "sha256": "48c68ed92ddad893326cb16cc8e7160cb54e1cb1d76a4c1ff528db38422b4676"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/source-audit-dirac-public.json",
+      "sha256": "491ef13ea8894fc7ca8de1b148a07f932c49e1e965f2e7598aa005786b475186"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/source-audit-energy-difference-public.json",
+      "sha256": "d86565329bcf0f52ace24bcc4cffe4d5e1d0f558966e9dc506cb64e25ff758cd"
+    }
+  ],
+  "direct_read_scope": [
+    "Both complete draft manuscripts, references and preparation/verification disclosures",
+    "Both draft title/summary metadata fields",
+    "Own direct Naidu v1 primary review reused with its recorded exact reading limits",
+    "The author’s source2 public audit; this reviewer did not independently reread the complete Matsumoto paper",
+    "Existing October26 Korean manuscript previously read in full; its English source H1 checked directly for the title",
+    "November27 and28 Korean briefing bodies to assess recent argument/ending repetition"
+  ],
+  "required_changes": [
+    {
+      "id": "S1-normal-order",
+      "location": "Both language paragraph1",
+      "issue": "The zero-contribution rule is written for arbitrary products of creation/annihilation operators. Counting annihilators only gives the claimed exact cutoff in the normal/canonical-ordered representation; otherwise contractions can change the relevant count.",
+      "recommendation_ko": "정규순서, 예를 들어 생성 연산자를 앞에 둔 전개라는 조건을 명시한다. “낮은 차수”도 전파 근사의 차수와 혼동되지 않도록 “소멸 연산자가 더 적은 항”으로 설명할 수 있다.",
+      "recommendation_en": "Specify a normal-ordered expansion before counting annihilation operators. Describe lower weight in terms of fewer annihilation operators when a gloss is useful.",
+      "resolution": "Resolved: both languages now explicitly use a normal-ordered expansion; Korean lower-weight wording counts fewer annihilation operators."
+    },
+    {
+      "id": "R3-English-original-title",
+      "location": "English paragraph4 and reference3",
+      "issue": "The draft changes the existing English title to “…term norms”; the existing source manuscript H1 is Quantum dynamics tailored to observables and Hamiltonian scales.",
+      "recommendation": "Use the actual existing title in the reader link and formal bibliography; the Korean title is already correct.",
+      "resolution": "Resolved: English paragraph4 and reference3 now use the exact source H1."
+    },
+    {
+      "id": "D1-future-PDF-work-as-complete",
+      "location": "Both preparation/verification disclosures",
+      "issue": "The current wording claims inspection of all pages of both original and public edited PDF. At this draft audit, the public edited PDF was not present and the producer’s source-initial-review/public manifest still marked derivative/source audit pending.",
+      "recommendation": "Before final publication, either bind that completed-work sentence to the actual producer’s final all-page/structure/link evidence or keep original inspection and pending edited-edition review as distinct stages. Do not certify future work from this draft.",
+      "resolution": "Resolved for exact final PDF4768b52f…: producer completed four-page structure/link/visual QA, and this non-writer directly opened/read all four existing PNG pages plus full extracted text and performed static URI/object inspection. Both unchanged manuscript colophons may now state completed PDF inspection."
+    }
+  ],
+  "reader_facing_recommendations": [
+    {
+      "location": "Paragraph2, LiH example",
+      "issue": "The body does not name the observable that was calculated, although the introduction foregrounds observables and basis growth. “12–38 spin modes calculations” is an abstract label without its physical task.",
+      "recommendation": "Name the classical dipole time evolution after field removal, and explain spin modes as spin orbitals where appropriate. Keep all three practical approximations and the truncated-Hamiltonian reference."
+    },
+    {
+      "location": "Paragraph2, filling/scaling",
+      "issue": "채움률 and 모드 are introduced without a gloss in an otherwise approachable Korean opening.",
+      "recommendation": "Explain filling as electron number divided by mode number at the first use. Retain the fixed-N state-space-polynomial caveat, which directly prevents a mistaken speedup reading."
+    },
+    {
+      "location": "Paragraph3, comparison and assumptions",
+      "issue": "“비교 방법” does not identify the comparison and “초기상태 중첩” omits the target state.",
+      "recommendation": "Identify the comparator as separate energy estimation, and specify overlap with the target eigenstate. Preserve the nondegenerate/resolvable-gap and small-shift assumptions, and unchanged maximum-evolution scaling."
+    },
+    {
+      "location": "Paragraph3 ending",
+      "issue": "The final contrast against an executed device-force result repeats a negative framing after the method is already presented as a proposal/resource estimate.",
+      "recommendation": "State the actual evidence level positively: numerical simulations/resource estimates in the Fermi-Hubbard setting, with state preparation excluded. Preserve the absence of a molecular-device demonstration through accurate evidence wording."
+    },
+    {
+      "location": "Paragraph4, final two sentences",
+      "issue": "“기존 글의…두 사례를 보탤 수 있다” describes editorial planning rather than the scientific relationship. The generic whole-cost ending repeats the role of the previous day’s closure, although the concrete source mechanisms differ.",
+      "recommendation": "Keep the real October26 connection. Replace planning language and a generic conclusion with the specific matched-property/error/cost comparison that would assess these two mechanisms in a molecular task, or end earlier if that relation is already clear. Do not impose a replacement formula."
+    },
+    {
+      "location": "Metadata summaries",
+      "issue": "The exact-pruning statement drops the number-conserving-dynamics condition.",
+      "recommendation": "Briefly attach particle-number conservation to exact term removal in both summaries. The concrete four-electron opening is worth retaining."
+    }
+  ],
+  "verified_and_preserve": [
+    "Four-electron LiH at increasing basis size is an appropriate concrete opening; no invented anecdote or compulsory question is needed.",
+    "The three practical approximations are distinguished and the truncated/full Hamiltonian difference is retained. The present wording does not claim epsilon=1e−3 also agrees with ED.",
+    "Fixed N versus fixed filling and state-space polynomial scaling preserve the essential interpretation of the theoretical bound.",
+    "Source2 conditions and repeat-count versus maximum-evolution-time distinction match the author’s declared primary audit; this is correspondence checking, not a new independent source2 full-paper certification.",
+    "References first appear in order1,2,3. Reference1 full author order/v1 and reference2 author/title/v1 match the respective source audits.",
+    "The source2 resource estimate excludes preparation and is not presented as measured molecular-force hardware performance.",
+    "KO/EN scientific conditions otherwise correspond. Physical contrasts concerning approximation errors and costs have a real role and should not be removed by a blanket ban on negative sentences.",
+    "No human review/reader study or independent numerical experiment is claimed by this reviewer."
+  ],
+  "final_scope_limits": [
+    "This is a source/prose draft audit, not final HTML/PDF render, registration, actual deployment or rights clearance.",
+    "PDI and PDF-production completion remain assigned to their respective owners and should be checked against their final reports.",
+    "No manuscript was directly edited by this reviewer; no local build, render, conversion, experiment or large check was performed.",
+    "Actual final PDF inspection is now complete for the bound hash; actual web compilation, registration and deployment remain separate publication stages."
+  ],
+  "model_provenance_file": "model-dirac-start-public.json",
+  "public_safe": true,
+  "local_heavy_work_performed": false,
+  "prior_draft_input_bindings": [
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/briefing_ko.md",
+      "sha256": "0eb3a5b8ef0dc0494484ba4a86ceada4793ce079f24936c1c1ce88d6cb88cd29"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/briefing_en.md",
+      "sha256": "f82b75c55527f675101b93618513d24c86efc910d9866e109938611389e3c3ff"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/editorial-metadata.json",
+      "sha256": "48c68ed92ddad893326cb16cc8e7160cb54e1cb1d76a4c1ff528db38422b4676"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/source-audit-dirac-public.json",
+      "sha256": "491ef13ea8894fc7ca8de1b148a07f932c49e1e965f2e7598aa005786b475186"
+    },
+    {
+      "file": "daily_research_review/2026-11-29_dqb-archive/reports/source-audit-energy-difference-public.json",
+      "sha256": "d86565329bcf0f52ace24bcc4cffe4d5e1d0f558966e9dc506cb64e25ff758cd"
+    }
+  ],
+  "prior_review_SHA256": "306830386641b595d958f18b3b19b860d14942591034a4b4683ee5c170d7e5af",
+  "final_reread": {
+    "complete_updated_KO_and_EN_manuscripts": true,
+    "title_and_separate_summary_metadata": true,
+    "normal_order_and_no_backflow_scope": true,
+    "three_approximation_layers_and_truncated_ED_reference": true,
+    "fixed_N_versus_fixed_filling_and_ED_dimension_caveat": true,
+    "concrete_field_off_LiH_dipole_task_included": true,
+    "spin_modes_and_filling_gloss_included": true,
+    "source2_separate_energy_comparator_named": true,
+    "source2_repeat_count_versus_maximum_time_not_conflated": true,
+    "source2_simulation_resource_level_and_preparation_exclusion": true,
+    "actual_prior_English_title_in_body_and_APS": true,
+    "same_numbered_references_and_bilingual_scientific_scope": true,
+    "summary_number_conservation_condition": true,
+    "generic_planning_and_cost_moral_replaced_with_specific_LiH_error_accounting": true,
+    "remaining_mandatory_body_or_metadata_changes": []
+  },
+  "readability_assessment": "The concrete four-electron opening now leads through the operator-pruning mechanism to the actual field-off dipole task. The first-use glosses make spin mode, filling and normal order intelligible without adding a fixed question/contrast template. Real distinctions between exact pruning, Hamiltonian truncation, propagated coefficients and Trotter error retain their explanatory role. The closing sentence now names the LiH dipole and its separate Hamiltonian/propagation errors rather than reporting an editorial plan or repeating a generic whole-cost lesson. The second method remains a separate energy-difference proposal, not a claimed LiH-dipole or force-hardware reproduction.",
+  "publication_conditions_not_yet_certified": [
+    {
+      "item": "Completed PDF inspection sentence in both colophons",
+      "status": "resolved by actual final PDF producer QA plus independent all-four-page visual/full-text/static review bound above"
+    },
+    {
+      "item": "PDI primary access/scope disclosure",
+      "status": "Correspondence to the materials owner’s final source-audit-materials-public.json was read and matches the colophons; PDI primary reading is not claimed by this reviewer."
+    },
+    {
+      "item": "Rendered HTML/PDF, registration, live deployment and model placeholder compilation",
+      "status": "HTML compilation/registration/live deployment remain assigned separately. Actual final PDF inspection is complete as recorded above."
+    }
+  ],
+  "narrow_PDF_manifest_source1_check": {
+    "manifest_sha256": "ba9f4368562b0fddbfb674c6831547b229e9f9df60b3527c9497f096aa0cbd20",
+    "status": "passed_static_source1_notes_reference_and_read_scope_only",
+    "items_checked": [
+      "notes[1] binomial bound and fixed-N ED-dimension interpretation",
+      "notes[2] four-electron LiH,12/22/32/38 spin modes,lambda=.005,epsilon,second-order delta_tau=.1,truncated-H ED reference,each spin sector2",
+      "reference1 all authors/order/title/v1",
+      "production disclosure names comparison Majorana code and correct Appendix scope"
+    ],
+    "generation_or_all_page_PDF_verdict": false
+  },
+  "actual_final_PDF_completion": {
+    "PDF_sha256": "4768b52fd79a1674181a152f5bf7a2e0bbd35e50893107a85197020c49c7a03d",
+    "bytes": 198100,
+    "pages": 4,
+    "all_four_final_pages_directly_opened": true,
+    "full_extracted_text_read": true,
+    "separate_independent_PDF_review_sha256": "da362bb8ef1ba569673e4e9557f87e750512b415f81dd6fe38fc0c4069461cb5",
+    "producer_completed_QA_sha256_at_read": "bf14c731a14bd69a96fa693a5cc8789a5f62fd2b1cbd4ed569211f8cacd1c67a",
+    "current_MD_hashes": {
+      "briefing_ko.md": "94b4d1b39b4b6c2fad91a604dc2d7c733e75f6acbb6702e9f274e299070ade8a",
+      "briefing_en.md": "799bc4bc395041ccb36d2c0964d4de37881501e382a53e2f1d05b7ada15ac52d"
+    },
+    "manuscripts_changed_since_scientific_prose_pass": false
+  }
+}
