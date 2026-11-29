@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 22,
+  "record_version": 23,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-11-28T10:38:45.090933+00:00",
+  "updated_at": "2026-11-29T00:25:32.754629+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -147,11 +147,21 @@
       "1f2227cd3bab2d947d86878c9e4bf58a10e9f2a3",
       "8e0740bfb3cd10abee0efa56ca7719d4aef5bb92"
     ],
-    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/tree/codex/reader-insights-20261115",
-    "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43691636808"
+    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+    "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
+    "current_total_likes_20261129": {
+      "source_revision": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+      "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md",
+      "candidate_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46204628990",
+      "state": "normal_delivery_and_actual_HTTPS_UI_complete",
+      "Worker_DB_API_or_tracking_changed": false,
+      "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903"
+    },
+    "previous_candidate_reference_before_current_total_likes": "https://github.com/Infant83/AI_Tech_Review/tree/codex/reader-insights-20261115",
+    "previous_deployment_reference_before_current_total_likes": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43691636808"
   },
   "verification": {
-    "status": "Worker/Pages 실제 적용·CI 네 작업·HTTPS/독립 API·화면 확인, 실사용 관찰 중",
+    "status": "기존 통계의 현재 총 좋아요 표시를663b3aeb로 배포했다. 전용Node13/Python3·독립 감수·격리 한영320/390·non-main 전체CI와 정상4작업/실제HTTPS JS/CSS·한영HTML/완전봉인을 확인했다. 공개 UI ready·현재좋아요1/99글·console0, 기존341PDF/26판본·99카탈로그/202글 행은 보존했다. 실제 기기/개인 계정·복원 전체는 별도 관찰이다.",
     "checks": [
       "D1 집계: 구독 환경3·별도endpoint3·계정 연결0; 개인 식별값 출력 없음",
       "공개 API 스냅샷: 누적 방문 브라우저24·열람48·활성구독3; 표본이 작음을 기획에 반영",
@@ -283,12 +293,119 @@
       "observed_attempt1_failure": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44658717706/attempts/1",
       "same_input_attempt2_recovered_publication": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44658717706/attempts/2",
       "historical_status": "11시 초기 관찰 당시 상태다. 수정 후 실제CI통과는 observation.actual_ci_followup_20261120_evening과 해당19시 실행 기록을 따른다."
+    },
+    "current_total_likes_20261129": {
+      "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md",
+      "targeted_Node": {
+        "tests": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      "targeted_Python": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "independent_review": "PASS after guarded render and old-markup correction",
+      "same_DOM_overflow_counterexample_before": {
+        "passed": 11,
+        "failed": 1
+      },
+      "final_same_DOM_overflow_or_oldmarkup_cases": "PASS; guarded filter/ranking rerender, stale totals hidden, valid kind recovers without new GET",
+      "isolated_browser": {
+        "KO_width": 320,
+        "EN_width": 390,
+        "horizontal_overflow": false,
+        "period7_to30_currentlikes_retained": true,
+        "kind_all_review_lecture_and_actual_zero": true,
+        "keyboard_and_dark_language_switch": true,
+        "overflow_failure_recovery_and_API503_hidden": true,
+        "console_errors": 0,
+        "scope": "Fixed aggregate GET fixtures only, exact production assets; test-only routing shim is absent from deployment."
+      },
+      "actual_public_aggregate_at": "2026-11-28T23:57:48.735730+00:00",
+      "actual_public_current_likes": 1,
+      "people_period_clicks_or_growth": false,
+      "full_remote_CI_and_actual_delivery": "PASS; candidate46204628990 and normal46205338903 all required steps success",
+      "normal_delivery_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
+      "source_revision": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+      "actual_HTTPS": {
+        "checked_at": "2026-11-29T00:22:55.645749+00:00",
+        "source_revision": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+        "raw3_stable": true,
+        "complete_metadata_validator_PASS": true,
+        "checks": [
+          {
+            "resource": "assets/reader-insights.js",
+            "bytes": 21686,
+            "actual_raw_SHA_exact_seal": true
+          },
+          {
+            "resource": "assets/reader-insights.css",
+            "bytes": 6985,
+            "actual_raw_SHA_exact_seal": true
+          },
+          {
+            "resource": "insights/index.html",
+            "expected_source_and_sealed_SHA_exact": true,
+            "actual_HTML_new_summary_present": true,
+            "edge_bytes_exact_not_required": true
+          },
+          {
+            "resource": "en/insights/index.html",
+            "expected_source_and_sealed_SHA_exact": true,
+            "actual_HTML_new_summary_present": true,
+            "edge_bytes_exact_not_required": true
+          },
+          {
+            "resource": "google60a24e972420ad3d.html",
+            "bytes": 53,
+            "actual_raw_SHA_exact_seal": true
+          },
+          {
+            "resource": "sitemap.xml",
+            "bytes": 29989,
+            "actual_raw_SHA_exact_seal": true
+          },
+          {
+            "resource": "sw.js",
+            "bytes": 29409,
+            "actual_raw_SHA_exact_seal": true
+          }
+        ],
+        "public_files": 2928,
+        "public_bytes": 979308684,
+        "prior_public_paths_missing": [],
+        "PDF_paths": 341,
+        "unique_PDF_objects": 239,
+        "all_prior_PDF_metadata_exact": true,
+        "prior_PDF_count": 341,
+        "retained_edition_paths": 26,
+        "catalog_article_rows_and_reader_article_revisions_exact": true,
+        "catalog_revision_advanced_to_deployed_source": true,
+        "page_revision_changes_only": [
+          "/AI_Tech_Review/en/insights/",
+          "/AI_Tech_Review/insights/"
+        ],
+        "growth_vs_af3_bytes": 2475,
+        "excess_over_internal800MB": 179308684,
+        "actual_provider_quota_or_physical_savings": false
+      },
+      "production_browser": {
+        "state": "ready",
+        "current_total_likes": 1,
+        "article_count": 99,
+        "console_errors": 0,
+        "new_summary_visible": true,
+        "edge_analytics_script_observed": "Cloudflare beacon only beyond fixed config/insights script",
+        "like_or_event_POST": 0
+      }
     }
   },
   "observation": {
-    "status": "11/28 18:30 관찰 묶음 인수·기술 보존 확인/새 직접 실사용·기기 근거 대기",
-    "period": "2026-11-28T10:38:45.090933+00:00",
-    "result": "통계 최소 배포·기존 실제 CI를 유지하고 f81의 검색/카탈로그·199행 보존을 기술 근거로 인수했다. 새 독자 이용·분류 해석/실기기 근거는 없으며 게시물 수와 정상 CI를 이용·수신 증거로 만들지 않는다.",
+    "status": "11/29 현재 총 좋아요 배포·실제 공개 UI 확인;실사용 관찰",
+    "period": "2026-11-29T00:22:55.645749+00:00",
+    "result": "현재 총 좋아요663b3aeb의 정상4작업·실제HTTPS/공개UI·341PDF/26판본·99카탈로그/202글 행 보존을 확인했다. 새 tracked data/개인공간 데이터변경0이며 기간 클릭/증가·고유인원으로 확대하지 않는다. 실제 기기/개인계정·저장/복구 검증은 후속이다.",
     "handoff_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "result": "15시 최소 기능 근거 검토 뒤 공개 전체/갱신/알림 카탈로그 raw bytes와 공유 피드백의 새 delta가 없다. 기존 정상 API/한영 근거를 재사용해 API/브라우저 검사를 반복하지 않았고 실사용/실기기 관찰을 유지한다."
@@ -342,7 +459,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
+    "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "통계 최소 배포·기존 실제 CI 근거는 유지한다. 새 독자 이용/분류·실기기 근거는 없으며 같은 catalog의 목록 수를 이용/수신 증거로 만들지 않는다.",
@@ -367,6 +484,11 @@
       "next_bundled_review_at": "2026-11-30T18:30:00+09:00",
       "long_wait_planning_reassessment_at": "2026-11-29T13:30:00+09:00",
       "scope": "Existing technical publication evidence and accessible feedback summary only; no new browser/device/Pencil test or private-account investigation by this bundled review."
+    },
+    "current_total_likes_request_20261129": {
+      "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md",
+      "result": "Current total likes delivered with existing aggregate GETs only. Selected review/lecture and period-opens/current-likes meanings remain distinct; technical source/CI/HTTPS/UI complete, private workspace and actual-device use remain separate.",
+      "new_personal_space_ux_reference": "operations/issues/OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682.json"
     }
   },
   "recovery": {
@@ -374,11 +496,11 @@
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "새 의미 있는 직접 제보·실패는 받은 기존05:30/13:30/18:30 회차에서 먼저 확인한다. 다음 공식 관찰 묶음은11/30 18:30, 장기 대기 재평가는11/29 13:30이다. 기존 상태/P/담당·각 일감의 원래 미완료를 보존하며 정상 CI·PDF metadata를 실제 사용 완료로 확대하지 않는다. 테스트 푸시·메일·관찰용 재실행이나 변화 없는 전체 검사를 반복하지 않는다.",
+  "next_action": "Reuse delivered663b3aeb/normal46205338903 and actual HTTPS/UI proof. Existing11/29 13:30 planning includes scoped provider load/storage and private-workspace validation plan;11/30 18:30 observes new real-use feedback. No repeated full build/test/push or data re-collection solely for healthy observation.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "minimum_delivery_deployed_observing",
+    "state": "current_total_likes_deployed_observing",
     "next_scheduled_step_at": "2026-11-30T18:30:00+09:00",
     "next_review_at": "2026-11-30T18:30:00+09:00",
     "scheduled_step": "독자용 통계의 새 실사용/분류 근거 재검토",
@@ -389,12 +511,13 @@
     "replan_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
     "replan_reason": "11/28 18:30 실제 관찰 묶음에서 새 직접 기기/실사용 피드백은0이었다. f81의 네 CI 작업·실제 HTTPS338PDF/199행 보존은 기술 근거로만 인수하고 원래 미완료를 유지한다. 다음 공식 묶음은30일18:30, 장기 대기는29일13:30 계획 점검에서 재평가한다. 새 의미 있는 직접 제보는 받은 기존 회차에서 앞당기며 새 예약·상시 감시·테스트 푸시를 만들지 않는다.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
+    "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
     "technical_delivery_complete": true,
     "next_review_if_no_new_evidence": "2026-11-30T18:30:00+09:00",
-    "planning_reassessment_at": "2026-11-29T13:30:00+09:00"
+    "planning_reassessment_at": "2026-11-29T13:30:00+09:00",
+    "historical_minimum_delivery_complete": true
   }
 }

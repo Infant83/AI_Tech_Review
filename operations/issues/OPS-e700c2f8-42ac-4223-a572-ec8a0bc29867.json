@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 63,
+  "record_version": 64,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-11-28T20:44:47.257034Z",
+  "updated_at": "2026-11-29T00:25:32.754629+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -97,7 +97,7 @@
     "deployment_reference": null
   },
   "verification": {
-    "status": "11/29 05:30 전체 API32실행/메일2통·각 끝페이지를 확인했다. 새/변경attempt10은 main성공7/non-main build성공2/기존해결 guard거절1로 구분하며 새 미해결0이다. 현재 af3 정상 게시3건의 네 작업과 실제 raw3 봉인을 인수했다. f81 검색 배포 완료/이번 metadata195 관찰과 과거0fa gzip99376은 별도이며 원래DQB recovery-copy 원인/같은 실패입력은 미확정이다.",
+    "status": "마지막 정기 전체 API32/메일2·새변경10/새미해결0의 checkpoint는 유지한다. 그 뒤 사용자 총 좋아요663b3aeb의 후보46204628990·정상46205338903을 선택 조회해 필수검사/정상4작업·실제HTTPS/공개UI를 확인했다. 마지막 정기 af3 근거와 현재663 공개본을 구분하며 선택 조회로 메일/전체 API 성공시각을 올리지 않는다. 원래DQB recovery-copy 원인/같은 실패입력은 미확정이다.",
     "checks": [
       "최초 점검: 최근 메일 4통 재검색 결과 동일·다음 페이지 없음",
       "최초 점검: 독립 Actions 조사: 실패 attempt 4건과 메일 4건 일치, 관련 내용의 후속 성공·현재 공개 계보 확인",
@@ -216,7 +216,7 @@
     "unresolved_mail_linked_runs": [
       "45532017728"
     ],
-    "live_source_revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
+    "live_source_revision": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
     "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
     "supplemental_actions_check_at": "2026-11-22T02:16:23.765935Z",
     "supplemental_in_progress_runs": [],
@@ -241,12 +241,17 @@
     "remote_main_revision": "b4675e608394af4552056c4b3679bf2530a85b5a",
     "selected_delivery_jobs_evidence_captured_at": "2026-11-28T10:27:25.069581Z",
     "selected_delivery_run_recovery_checked_at": "2026-11-28T10:29:54.849890Z",
-    "failed_attempt_count_scope": "Two already-resolved mail-linked attempts in the current overlap window; original DQB remains outside this count and unresolved separately."
+    "failed_attempt_count_scope": "Two already-resolved mail-linked attempts in the current overlap window; original DQB remains outside this count and unresolved separately.",
+    "selected_current_likes_delivery_checked_at": "2026-11-29T00:25:32.754629+00:00",
+    "selected_current_likes_delivery_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
+    "selected_delivery_scope": "Selected user-request candidate/normal delivery only. Full API20:34:10.559847Z and mail20:33:20.925Z checkpoints remain unchanged; no full-scan/mail claim.",
+    "live_source_revision_checked_at": "2026-11-29T00:22:55.645749+00:00",
+    "live_source_scope": "Current selected technical-delivery HTTPS readback; separate from unchanged last-full-API/mail checkpoints."
   },
   "observation": {
     "status": "11/29 05:30 메일/fullAPI·jobs·공개 delta 인수",
     "period": "2026-11-28T20:34:10.559847Z",
-    "result": "전체32실행/메일2통과 끝페이지를 확인했다. 새/변경10건 중 기존 guard 거절 사슬은 재사용하며 새 미해결0이다. 현재 af3 정상 게시와 원래DQB recovery-copy 미확정을 구분한다.",
+    "result": "전체32실행/메일2통과 끝페이지를 확인했다. 새/변경10건 중 기존 guard 거절 사슬은 재사용하며 새 미해결0이다. 마지막 전체 점검 당시 af3 정상 게시와 원래DQB recovery-copy 미확정을 구분한다. 이후663 사용자 기술 배포는 별도 선택 조회로 기록하며 전체 API/메일 시각과 구분한다.",
     "concurrent_drb_publication": {
       "checked_at": "2026-11-13T02:44:33.722384Z",
       "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43353879664",
@@ -1815,6 +1820,25 @@
       "public_raw3_complete_metadata_at": "2026-11-28T20:34:12.982679Z",
       "source_revision": "af3bdce7fd9c76fdb3b51f22b2fc51608ac9ee51",
       "mail_state_changes_reruns_test_pushes": 0
+    },
+    "current_total_likes_20261129": {
+      "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md",
+      "source_revision": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+      "candidate_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46204628990",
+      "candidate": "build success; main-only3skipped",
+      "delivery_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
+      "normal_jobs": "all_four_success",
+      "actual_deploy_step_success": true,
+      "actual_HTTPS_checked_at": "2026-11-29T00:22:55.645749+00:00",
+      "original_DQB_failure_cause_or_same_input_closed": false,
+      "mail_and_full_API_checkpoint_advanced_by_selected_check": false,
+      "existing_Node20_action_runtime_deprecation_annotation": "Nonfatal provider-forced Node24 warning; review current action compatibility/pins in existing maintenance, no blanket workflow change.",
+      "notification_sync_summary": {
+        "synced": 99,
+        "newArticles": 0,
+        "queuedEvents": 0,
+        "baseline": false
+      }
     }
   },
   "recovery": {
