@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 5,
+  "record_version": 6,
   "title": "지연 검색 전송량 한도 재발과 무손실 검색 wire v2 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-11-28T20:44:47.257034Z",
+  "updated_at": "2026-11-29T10:16:05.470073+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -59,7 +59,8 @@
     "scripts/public_assets/minisearch-provenance.json",
     "tests/site_search.test.cjs",
     "tests/test_site_search.py",
-    "publication_changes/classiq-qae-onboarding-updates.json"
+    "publication_changes/classiq-qae-onboarding-updates.json",
+    "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md"
   ],
   "limitations": [
     "This was a precommit local admission failure; no CI or live outage occurred.",
@@ -419,6 +420,17 @@
       "failures": 0,
       "seconds": 193.363,
       "scope": "Local full regression after the final syntax guard plus V source integration; actual public search remains deployed f81, no extra frontend deployment."
+    },
+    "workspace_delivery_CI_20261129_evening": {
+      "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+      "candidate": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46250075332",
+      "normal": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46250582496",
+      "active_v2_gzip_bytes": 94726,
+      "fixed_legacy_v1_gzip_bytes": 99376,
+      "hard_gate_bytes": 100000,
+      "same_issue_reopen_threshold_active_v2_bytes": 98000,
+      "new_search_product_change": false,
+      "scope": "Current CI gzip recipe/gates; no current real-phone latency or new full browser search test."
     }
   },
   "observation": {
@@ -470,7 +482,7 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44870984847",
     "result": "The exact deployed artifact was packaged by the successful recovery-copy job. Publication-recovery artifact metadata, revision, digest and nonexpired state verified. No restore or rollback performed."
   },
-  "next_action": "Use existing ordinary ADOPT rounds for new publication/feedback and Search metadata/CI gate deltas; next combined11/30 18:30 observation. Current af3 v2 metadata195/legacy192 and exact existing codec are confirmed, current gzip/browser measurement was not repeated. Reopen the same P1 at active98000B or a new admission refusal/search regression; no new daemon/schedule or generic approval.",
+  "next_action": "기존 운영 회차에서 새 게시·피드백과 검색 metadata·CI gate delta를 확인한다. 현재 active v2 gzip 94,726B와 고정 legacy v1 99,376B를 구분하며 active 98,000B·새 거절/검색 회귀 때 같은 P1을 재평가한다. 다음 관찰 묶음은 11/30 18:30이며 새 예약·상주 감시나 같은 전체 검사를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
@@ -481,8 +493,8 @@
     "next_review_at": "2026-11-30T18:30:00+09:00",
     "next_step_provisional": false,
     "scheduled_step": "새 정상 게시/피드백은 기존 회차에서 delta 확인;11/30 18:30 묶음 관찰",
-    "run_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
-    "replan_reference": "operations/runs/20261128T203559Z-89b6d0bf-2e10-451c-b7a9-7013a8e6d09a.md",
-    "replan_reason": "예정29일05:30의 새 정상 게시/작은 metadata delta를 확인했고 새거절/회귀0이다. 완료된 f81 전체/브라우저 검사를 반복하지 않고 현재gzip 미계측을 명시해 관찰을 기존30일18:30 묶음으로 연결한다. 새 중요근거는 받은 회차에 앞당긴다."
+    "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+    "replan_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+    "replan_reason": "11/29 05:30에는 현재 gzip을 다시 계측하지 않고 metadata delta만 확인했다. 이번 18:30 리더 배포의 후보/정상 CI에서 active v2 94,726B·고정 legacy v1 99,376B와 100,000B gate를 확인했다. active 98,000B 재평가 기준 미만이고 새 검색 변경/회귀가 없어 기존 11/30 18:30 관찰을 유지한다. 새 중요 근거는 받은 회차에서 먼저 확인한다."
   }
 }

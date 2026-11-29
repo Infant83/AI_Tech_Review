@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 56,
+  "record_version": 57,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-11-29T04:48:14.879653+00:00",
+  "updated_at": "2026-11-29T10:16:05.470073+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -67,7 +67,9 @@
     "operations/runs/20261127T043512Z-9e72cd81-6dd5-410a-8a8f-4601fcddd4a7.md",
     "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md",
     "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
-    "operations/decisions/DEC-f78cecae-3df9-4d48-9fe8-e88c066f3dbd.md"
+    "operations/decisions/DEC-f78cecae-3df9-4d48-9fe8-e88c066f3dbd.md",
+    "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+    "https://github.com/Infant83/AI_Tech_Review/pull/15"
   ],
   "limitations": [
     "초기 로컬 후보 조사는 공개 PDF 별칭·구판 연결/용량과 격리 내보내기·현재 연결/비용/판본 계약 조사로 확대됐다. 전체 원본·미사용 의존성·파일 구조의 정리를 마친 것은 아니다.",
@@ -269,7 +271,7 @@
     }
   },
   "verification": {
-    "status": "Current6f complete2937files/980705994B,344PDF/241objects/26editions/204article rows. Prior340PDF exact, declared L020 latest alias1change/new3paths. R2 authenticated onboarding shows new usage-billing subscription prerequisite; concrete cost/migration/recovery plan pending user decision. Prepared only; activation/exclusion/savings/restore0; internal800MB excess is not provider quota.",
+    "status": "Current932 reader-onlydelivery complete; actual2937files/980716163B/344PDF241objects26editions204rows. Old344PDFexact;R2explicitnewbillingdecisionpending/PR15unintegrated;activation/exclusion/savings/restore0.",
     "checks": [
       "기존 후보 정리 도구 dry-run 성공; 계획·실제 삭제 0",
       "초기조사: 출판 원본·공개 파일·정리 도구·CI 코드 변경 없음",
@@ -390,14 +392,11 @@
       "provider_connection": "19시 기존 인계 화면은 여전히 정상 공급자 로그인/암호 입력 필요. 앞선 CLI 거절 뒤 계정/R2 접근·사용량/청구 복원을 확인한 새 근거 없음. 재시도·새 권한·인증 변경 없이 인계 유지."
     },
     "latest_public_footprint": {
-      "source_revision": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
-      "checked_at": "2026-11-29T04:35:56.469903Z",
-      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
-      "manifest_files": 2936,
-      "manifest_bytes": 979199188,
-      "release_json_bytes": 1506806,
+      "source_revision": "932844f7d415af29896bb37bbc62b164dc1cf406",
+      "checked_at": "2026-11-29T10:15:46.342981+00:00",
+      "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
       "public_files": 2937,
-      "public_bytes": 980705994,
+      "public_bytes": 980716163,
       "pdf_paths": 344,
       "unique_pdf_objects": 241,
       "pdf_path_bytes": 700822029,
@@ -406,15 +405,14 @@
       "reader_update_rows": 204,
       "catalog_articles": 100,
       "prior_public_paths_missing": 0,
-      "prior341_PDF_metadata_exact_count": 340,
-      "current_declared_PDF_changes": 1,
-      "new_PDF_paths": 3,
-      "prior26_retained_editions_metadata_exact": true,
-      "growth_bytes": 1397310,
-      "growth_basis_source": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
-      "excess_over_internal_800MB_bytes": 180705994,
-      "projected_static_remainder_if_all_PDF_paths_excluded_before_new_mapping_bytes": 279883965,
-      "scope": "Actual complete sealed HTTPS metadata. Old340PDF exact, explicit L020 notes.pdf latest alias change1 and newPDF3; old26editions/URLs/IDs preserved. Logical accounting, not provider remaining quota, remote upload/full-object verification, physical saving or restore."
+      "prior344_PDF_metadata_exact_count": 344,
+      "current_declared_PDF_changes": 0,
+      "new_PDF_paths": 0,
+      "growth_bytes": 10169,
+      "growth_basis_source": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
+      "excess_over_internal_800MB_bytes": 180716163,
+      "projected_static_remainder_if_all_PDF_paths_excluded_before_new_mapping_bytes": 279894134,
+      "scope": "Complete actual HTTPS seal and4changed reader assets. Old344PDF/26editions/IDs/article rows preserved; physical saving/provider quota/R2 activation/remote restore not established."
     },
     "editorial_pdf_exclusion_boundary": {
       "run_reference": "operations/runs/20261114T020235Z-677211c3-6aa1-4b1b-89b5-e3429cb48e26.md",
@@ -816,12 +814,55 @@
       "private_identifiers_or_payment_details_recorded": false,
       "account_R2_usage_free_balance_or_hard_spend_limit_verified": false,
       "scope": "Earlier browser-login-required statements are historical and superseded for this onboarding read; actual R2 operational authority/activation remains unestablished. Existing CLI OAuth R2 capability was not changed."
+    },
+    "evening_20261129_readonly": {
+      "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+      "actual_raw3_exact_baseline6f_at": "2026-11-29T09:33:12.098320Z",
+      "public_bytes": 980705994,
+      "PDF_paths": 344,
+      "objects": 241,
+      "editions": 26,
+      "new_provider_dashboard_or_R2_activation": false,
+      "PR15_reference": "https://github.com/Infant83/AI_Tech_Review/pull/15",
+      "PR15_scope": "ExistingDEC1file, no UX overlap. Cost-free public-PDF preparation proposal is consistent; replacing explicit usage-billing approval with a manual cost review criterion remains an unintegrated wording proposal.",
+      "PR_is_user_authorization": false,
+      "subscription_terms_bucket_upload_route_static_exclusion_savings": 0,
+      "repeat_billing_question": false
+    },
+    "public_footprint_before_workspace_20261129_evening": {
+      "source_revision": "6f19d00497ca07d9e7e7641a236a1d70893f737f",
+      "checked_at": "2026-11-29T09:33:12.098320Z",
+      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+      "manifest_files": 2936,
+      "manifest_bytes": 979199188,
+      "release_json_bytes": 1506806,
+      "public_files": 2937,
+      "public_bytes": 980705994,
+      "pdf_paths": 344,
+      "unique_pdf_objects": 241,
+      "pdf_path_bytes": 700822029,
+      "unique_pdf_object_bytes": 468339788,
+      "retained_edition_urls": 26,
+      "reader_update_rows": 204,
+      "catalog_articles": 100,
+      "prior_public_paths_missing": 0,
+      "prior341_PDF_metadata_exact_count": 340,
+      "current_declared_PDF_changes": 1,
+      "new_PDF_paths": 3,
+      "prior26_retained_editions_metadata_exact": true,
+      "growth_bytes": 1397310,
+      "growth_basis_source": "663b3aeb9be3bfac28cc681ccb3fd1b866b84605",
+      "excess_over_internal_800MB_bytes": 180705994,
+      "projected_static_remainder_if_all_PDF_paths_excluded_before_new_mapping_bytes": 279883965,
+      "scope": "Actual complete sealed HTTPS metadata. Old340PDF exact, explicit L020 notes.pdf latest alias change1 and newPDF3; old26editions/URLs/IDs preserved. Logical accounting, not provider remaining quota, remote upload/full-object verification, physical saving or restore.",
+      "complete_baseline_validated_at": "2026-11-29T04:35:56.469903Z",
+      "last_exact_raw3_readback_scope": "Same complete6f baseline release/catalog/updates bytes exact; original complete validation reused, no PDF download or new provider capacity check."
     }
   },
   "observation": {
-    "status": "11/29 13:30 현재6f 용량 인수·R2 신규 사용량 과금 구독 결정 대기",
-    "period": "2026-11-29T04:35:56.469903Z",
-    "result": "완전 공개980705994B·344PDF/241객체·26판본·204행과 기존경로/ID 보존을 인수했다. PDF논리700822029B/고유468339788B이며 실제절감0이다. 정상 브라우저로 신규 R2 구독 선행 조건을 확인하고 DEC-f78의 공개PDF 전용 이전·비용·복구안을 준비했다. 과금허용/월예산 결정 전 구독·약관동의/버킷·업로드/라우트·정적제외0이다.",
+    "status": "11/29 18:30 reader 기술 배포 후용량인수·R2과금명시결정대기유지",
+    "period": "2026-11-29T10:15:46.342981+00:00",
+    "result": "Reader4자산만의정상4작업/실제봉인보존을확인했다. 현재980716163B·기존344PDF전부exact이며실제절감0이다. PR15미통합제안은구독승인으로해석하지않고기존명시적사용자결정조건을유지한다.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -1444,7 +1485,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -1935,17 +1976,17 @@
       "private_db_restore": false
     }
   },
-  "next_action": "DEC-f78의 공개 PDF 전용 Standard 구독·사용량 과금 허용 여부와 월 예산 결정을 기다린다. 다음 기존11/29 18:30에는 새 결정/현재 용량·권한·원격 전체SHA/Range·구신판본/봉인/공개복원 선행 근거를 읽기 검토한다. 승인 전 구독/약관동의·버킷·업로드·라우트/정적제외0이며 대기만으로 같은 질문/알림을 반복하지 않는다. 주간12/4·원래DQB 미확정은 유지한다.",
+  "next_action": "기존명시적신규R2 Standard구독·사용량과금허용/월예산결정조건을유지한다. PR15의수동비용검토기준은미통합제안으로연결하고사용자승인으로해석하지않는다. 다음11/30 13:30에새결정/용량/원격전체SHA·Range·판본·봉인/복구입력을검토한다. 승인전구독/약관·버킷·업로드/라우트·정적제외0,같은대기질문/알림반복0. 중요새근거는받은기존회차에서앞당긴다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "new_R2_usage_billing_decision_pending",
-    "next_scheduled_step_at": "2026-11-29T18:30:00+09:00",
-    "next_review_at": "2026-11-29T18:30:00+09:00",
-    "scheduled_step": "현재 공개 용량/새 사용자 결정과 원격 이전 선행 조건의 읽기 검토. 승인 전 신규 구독·사용량 과금 활성화 없음; 같은 질문 반복0",
-    "replan_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
-    "replan_reason": "13:30 실제 완전 metadata를6f/980705994B로 갱신하고 정상 브라우저로 R2 시작 화면의 신규 사용량 과금 구독 선행 조건을 확인했다. 기존 단순 접근 대기에서 구체 비용/복구안에 대한 사용자 결정 대기로 변경한다. 실제 활성화/절감0, P2와 주간12/4 13:30은 유지한다.",
-    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "state": "new_R2_usage_billing_decision_pending_PR_wording_unintegrated",
+    "next_scheduled_step_at": "2026-11-30T13:30:00+09:00",
+    "next_review_at": "2026-11-30T13:30:00+09:00",
+    "scheduled_step": "새사용자결정/현재용량·PR15문구와원격이전선행근거읽기검토;승인전과금활성화0/같은질문반복0",
+    "replan_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+    "replan_reason": "18:30 공개raw3가6f와exact임을재확인하고PR15의비용없는준비방향/과금문구를정적검토했다. 제안은명시적신규구독·사용량과금결정의대체승인이아니며통합/구독은0이다. 다음기존11/30 13:30 계획검토로연결하며중요새용량/실패는이전회차에서도확인한다. P2/주간12/4와미활성/보존게이트유지.",
+    "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -1957,7 +1998,7 @@
     "integration_pending": false,
     "local_minimum_delivery_completed": true,
     "weekly_structure_review_at": "2026-12-04T13:30:00+09:00",
-    "external_storage_next_review_at": "2026-11-29T18:30:00+09:00",
+    "external_storage_next_review_at": "2026-11-30T13:30:00+09:00",
     "retention_guard_next_observation": "next_existing_normal_publication_or_new_failure",
     "retention_guard_first_actual_CI_observation_reference": "operations/runs/20261122T015838Z-3ba14e8e-9790-4e31-8554-905ccfcb168d.md",
     "current_footprint_reference": "verification/latest_public_footprint"

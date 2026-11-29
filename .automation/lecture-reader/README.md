@@ -10,6 +10,12 @@ The explicit fullscreen button keeps a compact pen toolbar, page navigation, loc
 
 Autosave still uses the existing 350ms ink / 250ms metadata scheduling and pen-up flush. Only the feedback is delayed: fast writes keep a stable label, a pending write is shown after 600ms, and visible pending feedback stays for at least 300ms. Errors appear immediately and are not cleared by an older timer or another document's completion. Local save confirmation remains separate from cloud synchronization.
 
+## Storage confirmation
+
+The reader shows device save, ink synchronization and original PDF storage separately. “Saved on this device” confirms the existing local save path; “Server confirmed” applies to the current notebook’s ink and bookmarks. An offline connection, pending or failed device save, a newer edit, account/document change or known access refusal clears the earlier server confirmation. A published PDF, a device-only private PDF and a server-confirmed original remain distinct.
+
+The raw save event and `current()` snapshot are transient, bound to the current document owner and generation. They are excluded from notebook backups, IndexedDB schemas and network payloads. The existing save timing and synchronization schedule remain unchanged. Logout ends the server session and locks previously linked notes while retaining device data; editable notebook backups and annotated PDF exports retain their existing separate purposes. Native fullscreen, physical-device/Pencil behavior and production account recovery need their own evidence.
+
 ## Continuous pages and sharp gesture zoom
 
 Page placeholders keep the document in a continuous vertical flow. Only the current page and its immediate neighbours retain PDF/ink canvases: at most three pairs. The current page receives the high resolution raster and neighbours use smaller previews. The renderer caps the aggregate PDF plus ink backing stores at 20 million integer pixels, with a maximum canvas dimension of 4096. This is at most about 80 MB of raw RGBA storage, not a measurement or limit of the entire browser's RAM; PDF bytes, PDF.js resources and browser overhead are separate. Eviction zeros the canvas backing stores immediately, awaits cancellation before reuse, and defers PDF page cleanup until the render task finishes. No additional viewer library or server is required.

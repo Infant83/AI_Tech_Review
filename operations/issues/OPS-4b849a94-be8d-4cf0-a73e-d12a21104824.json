@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 38,
+  "record_version": 39,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-11-29T04:51:42.070919+00:00",
+  "updated_at": "2026-11-29T10:17:37.431372+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -62,7 +62,8 @@
     "operations/runs/20261126T203259Z-0175361e-6e45-4f6c-9335-ac494c913a63.md",
     "operations/runs/20261127T043512Z-9e72cd81-6dd5-410a-8a8f-4601fcddd4a7.md",
     "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md",
-    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
+    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md"
   ],
   "limitations": [
     "개인 학습 초안 코드를 완성된 공개 게시 관리 도구로 간주하지 않음",
@@ -639,7 +640,7 @@
     }
   },
   "verification": {
-    "status": "Q 고정 요청의 읽기 전용 역사 조회 지원 slice를 전용20·독립23/5군·관련 전체 Python 회귀 뒤 두 파일만 소스통합했다. 기존 writer/형식·역사 코드 경로와 무변경 지원 범위는 유지한다. 신규CI/운영 caller/API·native두ref/full changed/claim/receipt·원본/서버/발행 활성화는 미완료다.",
+    "status": "Q 고정 요청의 읽기 전용 역사 조회 지원 slice를 전용20·독립23/5군·관련 전체 Python 회귀 뒤 두 파일만 소스통합했다. 기존 writer/형식·역사 코드 경로와 무변경 지원 범위는 유지한다. 동일Q2파일의후속non-mainPR discover 성공은관찰했으며 standalone/main배포·운영 caller/API·native두ref/full changed/claim/receipt·원본/서버/발행 활성화는 미완료다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -1719,6 +1720,32 @@
         "Current source or external history continuity",
         "Original/remote/server/authentication/publication activation"
       ]
+    },
+    "Q_later_non_main_CI_20261129_evening": {
+      "main_source_commit": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
+      "main_source_commit_skip_ci": true,
+      "exact_changed_product_files": 2,
+      "source_file": "scripts/admin_projection_request_query.py",
+      "test_file": "tests/test_admin_projection_request_query.py",
+      "source_sha256": "0a279146ac1ca1cc59fb12ef96676e2b76bafd2b87cdc01922e42fe4c889c31a",
+      "test_sha256": "d1c0736de50486dbcecb7826c6d1c45b6ec55bf7cb7e9067952b0d5b050c0bb1",
+      "standalone_d781_main_deployment_CI": false,
+      "later_non_main_actual_CI_same_Q_files": true,
+      "later_CI_source": "ea3564ca20cc445616d24afa9b7b055654f3e6db",
+      "later_CI_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46237708104",
+      "actual_discovery_step": "Check publication, search and preservation rules success07:23:19–07:24:34Z; unchanged workflow runs python3 -m unittest discover -s tests.",
+      "individual_Q_test_count_or_log_rechecked": false,
+      "source_deployed_or_server_authorization_or_external_history_established": false,
+      "scope": "Same Q two files are present in later non-main PR build/discovery success, not a standalone main deployment or newly executed local test.",
+      "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md"
+    },
+    "Q_same_source_workspace_CI_20261129_evening": {
+      "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+      "candidate": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46250075332",
+      "normal": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46250582496",
+      "source_contains_unchanged_Q_two_files": true,
+      "existing_discovery_stage_success": true,
+      "no_operating_Q_caller_or_writer_activation": true
     }
   },
   "observation": {
@@ -1801,6 +1828,14 @@
       "previous_scope_review_at": "2026-11-29T05:30:00+09:00",
       "next_implementation_review_target": "2026-11-29T13:30:00+09:00",
       "priority_and_order_preserved": true
+    },
+    "Q_later_non_main_CI_20261129_evening": {
+      "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+      "exact_two_Q_blobs": true,
+      "success_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46237708104",
+      "deploy_recovery_notify_skipped": true,
+      "individual_Q_count_or_log_read": false,
+      "runtime_writer_API_or_publication_activation": false
     }
   },
   "recovery": {
@@ -1808,23 +1843,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "기존11/29 18:30 주요 구현은 개인 공간 기기 저장/cloud ACK의 최소 표시 후보로 인계한다. 다음11/30 05:30에 자연CI의 정확 Q 코드/검사와 새 delta를 관찰하고 미래 caller 최소 계약을 검토하되, UX 현재 slice가 진행 중이면 안전한 소유/재개점을 먼저 보존한다. Q 요약을 닫힌 뒤 재사용하는 쓰기 권위나 현재 writer/API·native두ref/full changed/receipt·발행 활성화로 확대하지 않는다.",
+  "next_action": "개인 공간 첫 저장 상태 표시의 배포 인수를 마쳐 관리 후속을 순번 1로 복원했다. 다음 11/30 05:30에 동일 Q 소스의 후속 CI 근거와 새 delta를 인수하고 미래 caller의 최소 계약을 검토한다. 닫힌 Q/V 요약을 쓰기 권위로 재사용하지 않으며, 현재 writer/API·native 두 ref/full changed/receipt·발행 활성화는 미완료로 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "Q_bounded_source_slice_integrated_operating_caller_pending",
     "next_scheduled_step_at": "2026-11-30T05:30:00+09:00",
     "next_review_at": "2026-11-30T05:30:00+09:00",
-    "scheduled_step": "다음 자연 CI의 정확 Q 소스/검사 관찰과 미래 caller 최소 계약 검토. 개인 공간의 진행 slice가 미완료면 현재 소유/재개점을 먼저 인수",
+    "scheduled_step": "동일 Q 소스의 후속 CI 근거를 재사용하고 11/30 05:30 미래 caller의 최소 계약을 검토한다. 새 충돌은 현재 소유와 재개점을 먼저 보존한다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
-    "operating_order": 2,
+    "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
-    "replan_reason": "현재13:30 Q 지원 slice의 전용·독립/전체 회귀와 한정 소스통합을 마쳤다. 사용자 개인 공간 방향의 최소 표시 범위를 기존18:30 다음 주요 제품 순번1로 배정하고 관리 후속은 순번2/다음05:30 읽기 검토로 연결한다. 전체 관리API·native두ref/changed를 완료 처리하거나 검증을 생략하지 않는다.",
+    "replan_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+    "replan_reason": "개인 공간의 첫 저장 상태 표시 932844f7의 독립 검증·회귀·정상 배포·실제 HTTPS 인수를 마쳤다. 다음 주요 제품 순번을 관리 후속 1로 복원하고 기존 11/30 05:30 목표를 유지한다. 현재 writer/API·native 두 ref/full changed 등 남은 범위를 완료 처리하지 않는다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
