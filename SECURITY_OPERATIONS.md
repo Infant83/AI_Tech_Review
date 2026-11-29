@@ -35,6 +35,10 @@
 
 새 위험이 보이면 기존 목록 밖의 문제도 접수하고 재현·완화·검증·복구로 연결한다. 외부 사례의 통제를 일괄 도입하기보다 우리 시스템에서 확인한 필요와 효과를 기준으로 적용한다.
 
+2026-11-29 방문 증가·개인 공간 요청의 검토 기준: 공개 방문 지표만으로 공급자 여유 용량이나 유입 원인을 확정하지 않는다. 기존 회차에서 접근 가능한 Worker 요청·CPU·5xx/429, D1 읽기/쓰기·크기, 알림 Queue 적체를 실제 요금제·한도와 대조하고 마지막 성공 확인/조회 불가를 구분한다. 공개 집계의 브라우저 캐시 헤더를 서버 공통 캐시·비용 방어가 구현된 근거로 삼지 않는다. 확인 없이 유료 전환·새 추적·일괄 차단을 하지 않는다. [Workers 한도](https://developers.cloudflare.com/workers/platform/limits/)·[D1 한도](https://developers.cloudflare.com/d1/platform/limits/)는 적용 시점에 다시 확인한다.
+
+개인 PDF·필기·설정의 확대는 기본 비공개·매 요청 인가와 계정/공유 역할 경계, 권한 철회 뒤 재요청, 로컬 자료와 서버 자료의 분리·복구를 먼저 검증한다. 로그아웃과 기기 자료 삭제는 다른 동작이며 기존 기기 필기를 자동 삭제하거나 공개 통계·개인 식별정보와 결합하지 않는다. 준비된 R2와 실제 활성화·복원 검증, 공개 Pages 복구와 개인 DB 복구를 구분한다. 최신 [OWASP Top 10:2025](https://top10.owasp.org/2025/)와 [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)의 기본 거절·매 요청 인가를 현재 사용 경계에 적용하며, 목록 대조만으로 보안 감사를 완료했다고 표시하지 않는다. D1 복구는 [Time Travel 공식 기준](https://developers.cloudflare.com/d1/reference/time-travel/)과 실제 보존 범위를 확인하고 운영 DB를 덮어쓰는 시험을 임의 실행하지 않는다.
+
 ## 기존 정기 운영에 통합
 
 [과제 일정표](operations/SCHEDULE.md)에 기록한 **기존 ADOPT 정기 회차**에 통합한다. 별도의 상주 프로세스나 중복 예약을 추가하지 않는다.

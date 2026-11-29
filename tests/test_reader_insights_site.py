@@ -49,6 +49,12 @@ class InsightsSiteTests(unittest.TestCase):
             self.assertIn("<table>", html)
             self.assertIn("methods/#reader-metrics", html)
             self.assertIn("insights-theme", html)
+            self.assertIn('class="panel summary-panel" aria-labelledby="summary-heading"', html)
+            for field in ("total-opens", "total-likes", "total-articles"):
+                self.assertIn(f'<dd id="insights-{field}">—</dd>', html)
+            self.assertLess(html.index('id="insights-results" hidden'), html.index('id="insights-total-likes"'))
+            self.assertIn("Current total likes" if name.startswith("en/") else "현재 총 좋아요", html)
+            self.assertIn("Unliking reduces it" if name.startswith("en/") else "취소하면 줄어듭니다", html)
         self.assertIn("en/insights/", (self.root / "insights/index.html").read_text(encoding="utf-8"))
 
     def test_generated_symlink_is_rejected(self):

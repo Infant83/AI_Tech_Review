@@ -75,9 +75,10 @@
     if (!["all", "review", "lecture"].includes(kind)) throw Error("invalid_kind");
     const articles = catalog.articles.filter(row => kind === "all" || row.topic === kind).map(row => ({ ...row, opens: insights.rows.get(row.id), likes: discovery.get(row.id).likes }));
     const ids = new Set(articles.map(row => row.id)), categories = new Map(), byDay = new Map();
-    let total = 0;
+    let total = 0, totalLikes = 0;
     for (const row of articles) {
       total = add(total, row.opens);
+      totalLikes = add(totalLikes, row.likes);
       const key = row.category === null ? "unclassified" : "category:" + row.category;
       const group = categories.get(key) || { key, label: row.categoryLabel, articles: 0, opens: 0 };
       group.articles++; group.opens = add(group.opens, row.opens); categories.set(key, group);
@@ -92,7 +93,7 @@
     }
     const dailyTotal = daily.reduce((sum, row) => add(sum, row.opens || 0), 0);
     if (dailyTotal !== total) throw Error("inconsistent_scope");
-    return { articles, categories: [...categories.values()].sort((a, b) => b.opens - a.opens || (a.key < b.key ? -1 : 1)), daily, total };
+    return { articles, categories: [...categories.values()].sort((a, b) => b.opens - a.opens || (a.key < b.key ? -1 : 1)), daily, total, totalLikes };
   }
   function ranked(articles, metric) {
     return [...articles].sort((a, b) => b[metric] - a[metric] || (a.publishedAt > b.publishedAt ? -1 : a.publishedAt < b.publishedAt ? 1 : a.id < b.id ? -1 : 1));
@@ -187,9 +188,12 @@
       const dates = node("div", undefined, "timeline-dates"); dates.appendChild(node("span", days[0].day)); dates.appendChild(node("span", days[days.length - 1].day)); target.appendChild(dates);
       const key = node("div", undefined, "timeline-key"); key.appendChild(node("span", word("기록된 읽기", "Recorded opens"))); key.appendChild(node("span", word("일부 기록", "Partial records"), "partial")); key.appendChild(node("span", word("미수집·불완전", "Not collected / incomplete"), "unknown")); target.appendChild(key);
     }
-    function render() {
+    function renderResults() {
       if (!snapshot) return;
       const summary = summarize(catalog, snapshot.insights, snapshot.discovery, kind.value), metric = ranking.value === "likes" ? "likes" : "opens";
+      for (const [id, value] of [["total-opens", summary.total], ["total-likes", summary.totalLikes], ["total-articles", summary.articles.length]]) {
+        const field = get(id); if (field) field.textContent = format(value);
+      }
       const ordered = ranked(summary.articles, metric), top = popularArticles(summary.articles, metric);
       const emptyRanking = !summary.articles.length ? word("이 범위에 글이 없습니다.", "No articles in this scope.") : metric === "likes" ? word("선택 범위에 현재 좋아요가 없습니다.", "There are no current likes in this scope.") : word("선택 범위에 기록된 읽기가 없습니다.", "There are no recorded opens in this scope.");
       bars(get("popular"), top.map(row => ({ article: row, value: row[metric] })), Math.max(0, ...top.map(row => row[metric])), emptyRanking);
@@ -201,9 +205,18 @@
       timeline(summary.daily); const dailyTable = get("daily-table"); dailyTable.replaceChildren();
       for (const row of summary.daily) cellRow(dailyTable, [row.day, row.opens === null ? "—" : format(row.opens), dayState(row)]);
       const chosen = kind.options[kind.selectedIndex].textContent;
-      status.textContent = chosen + " · " + word("기록된 읽기 ", "Recorded opens: ") + format(summary.total) + (en ? "" : "회"); status.dataset.state = "ready";
+      status.textContent = chosen + " · " + word("기록된 읽기 ", "Recorded opens: ") + format(summary.total) + (en ? "" : "회") + " · " + word("현재 총 좋아요 ", "Current total likes: ") + format(summary.totalLikes) + (en ? "" : "개"); status.dataset.state = "ready";
       get("range").textContent = snapshot.insights.range.from + " — " + snapshot.insights.range.to + " · KST · " + word("조회 ", "Queried ") + new Date(snapshot.insights.generatedAt).toLocaleString(en ? "en-GB" : "ko-KR", { timeZone: "Asia/Seoul", hour12: false }) + " KST";
       results.hidden = false; saveFilters();
+    }
+    function showFailure(error) {
+      results.hidden = true; get("range").textContent = "";
+      for (const id of ["total-opens", "total-likes", "total-articles"]) { const field = get(id); if (field) field.textContent = "—"; }
+      status.dataset.state = "error";
+      status.textContent = error.message === "catalog_changed" ? word("글 목록이 변경되었습니다. 페이지를 새로 연 뒤 다시 조회해 주세요.", "The article catalog has changed. Reload this page, then refresh the statistics.") : word("통계를 불러오지 못했습니다. 새로 조회해 주세요. 미확인 값은 0으로 표시하지 않습니다.", "Statistics could not be loaded. Try Refresh. Unconfirmed values are not shown as zero.");
+    }
+    function render() {
+      try { renderResults(); } catch (error) { showFailure(error); }
     }
     async function load() {
       const sequence = ++generation; if (pending) pending.abort();
@@ -218,8 +231,7 @@
         snapshot = { insights, discovery }; render();
       } catch (error) {
         if (sequence !== generation) return;
-        controller.abort(); status.dataset.state = "error";
-        status.textContent = error.message === "catalog_changed" ? word("글 목록이 변경되었습니다. 페이지를 새로 연 뒤 다시 조회해 주세요.", "The article catalog has changed. Reload this page, then refresh the statistics.") : word("통계를 불러오지 못했습니다. 새로 조회해 주세요. 미확인 값은 0으로 표시하지 않습니다.", "Statistics could not be loaded. Try Refresh. Unconfirmed values are not shown as zero.");
+        controller.abort(); showFailure(error);
       } finally { clearTimeout(timeout); if (sequence === generation) { refresh.disabled = false; pending = null; } }
     }
     get("filters").addEventListener("submit", event => event.preventDefault());

@@ -91,6 +91,9 @@ def render_page(articles: list[dict], language: str, *, asset_versions: dict[str
 <p id="insights-range" class="range"></p>
 <noscript><p>{label('통계를 보려면 JavaScript가 필요합니다. 글 목록과 집계 기준은 아래 링크에서 읽을 수 있습니다.', 'JavaScript is needed to load statistics. The article list and counting guide remain available below.')}</p></noscript>
 <div id="insights-results" hidden>
+<section class="panel summary-panel" aria-labelledby="summary-heading"><h2 id="summary-heading">{label('선택 범위 합계', 'Totals for the selected scope')}</h2>
+<dl class="summary-totals"><div><dt>{label('선택 기간 읽기', 'Opens in selected period')}</dt><dd id="insights-total-opens">—</dd></div><div><dt>{label('현재 총 좋아요', 'Current total likes')}</dt><dd id="insights-total-likes">—</dd></div><div><dt>{label('선택한 글 수', 'Selected articles')}</dt><dd id="insights-total-articles">—</dd></div></dl>
+<p class="note">{label('리뷰·렉처 중 선택한 글 종류의 현재 좋아요를 합칩니다. 기간별 클릭·증가량이나 고유 인원 수가 아니며, 취소하면 줄어듭니다.', 'Sums currently retained likes for the selected reviews or lectures. This is not clicks or growth within the selected period, or a count of unique people. Unliking reduces it.')}</p></section>
 <section class="panel" aria-labelledby="popular-heading"><div class="panel-heading"><h2 id="popular-heading">{label('많이 읽힌 글', 'Most read articles')}</h2>
 <label class="rank-label" for="insights-ranking">{label('순위 기준', 'Rank by')}<select id="insights-ranking"><option value="opens">{label('선택 기간 읽기', 'Opens in selected period')}</option><option value="likes">{label('현재 좋아요', 'Current likes')}</option></select></label></div>
 <p id="insights-ranking-note" class="note"></p><div id="insights-popular"></div>
