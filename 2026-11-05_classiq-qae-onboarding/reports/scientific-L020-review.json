@@ -1,0 +1,110 @@
+{
+  "lesson": "L020",
+  "review_date": "2026-11-29",
+  "status": "checked_with_recorded_open_items",
+  "blocking_scientific_issues": [],
+  "manuscript_review": {
+    "original_pages": 22,
+    "read_scope": "Complete educational text, all eight exercises and worked answers, 44 actual glossary concepts and six source entries. PDF page roles independently extracted; visual layout review belongs to PDF production.",
+    "exercise_page": 17,
+    "answer_page": 18,
+    "glossary_pages": [
+      19,
+      20,
+      21
+    ],
+    "reference_page": 22,
+    "glossary_count_evidence": "44 unique glossary IDs, 44 TeX definition targets, 44 actual PDF named concept destinations; repeated table headings are excluded."
+  },
+  "independent_recomputation": {
+    "script": "artifacts/recompute_l020.py",
+    "results": "reports/l020-independent-classical-checks.json",
+    "code_sha256": "0669019c708dc69838cf9eab81b4a9b0d8530a4cc8b7a655dfefc1a2a7d6d89a",
+    "groups": 64,
+    "passed": 64,
+    "failed": 0,
+    "maximum_dense_dimension": 8,
+    "tolerance": 1e-12,
+    "maximum_identity_entry_or_vector_residual": 1.7763568394002505e-15,
+    "scope": [
+      "Householder preparation, SELECT signs, full-unitary and involution identities, exact h/alpha block and contraction condition.",
+      "Input-dependent success, joint/conditional probabilities and independent restart mean.",
+      "Coherent reused-ancilla U squared versus projected product block and W squared; no 32 by 32 fresh-register matrix was constructed.",
+      "Actual eigensector orthogonality and signed two-dimensional walk, both eigenphase signs and cosine decoding.",
+      "Compressed Chebyshev identities for degrees zero through six.",
+      "Absolute/normalized block error, one physically valid contraction perturbation and conditional-output/probability bounds.",
+      "All eight exercise numerical targets, endpoint interpretation and three finite circular-phase error examples."
+    ],
+    "random_draws": 0,
+    "shots": 0,
+    "source_author_full_suite_rerun": false,
+    "general_theorem_proof_or_all_input_certificate": false
+  },
+  "source_author_record_separate": {
+    "reported_grouped_checks": 27,
+    "reported_primary_Python": "3.12.14",
+    "reported_copy_Python": "3.9.6",
+    "reported_same_author_separate_method": "Fraction Chebyshev and spectral cross-check",
+    "archiver_reran_source_program_or_two_environment_comparison": false,
+    "quaternion_check_claimed": false
+  },
+  "primary_source_checks": [
+    {
+      "reference": "R01",
+      "url": "https://quantum-journal.org/papers/q-2019-07-12-163/",
+      "edition": "Quantum 3, 163 (2019), publication PDF",
+      "selected_physical_pages": [
+        3,
+        8,
+        9,
+        10,
+        15,
+        16
+      ],
+      "reviewed_claims": "LCU normalization and coefficient phases; involution sufficient condition and eta gauge; bounded-polynomial requirements and conservative query upper bound with oracle assumptions."
+    },
+    {
+      "reference": "R02",
+      "url": "https://arxiv.org/abs/1806.01838v1",
+      "edition": "arXiv:1806.01838v1 (2018), separate from STOC2019 publication pages193–204",
+      "selected_physical_pages": [
+        41,
+        47
+      ],
+      "reviewed_claims": "Definition43 absolute matrix-scale error, necessary contraction condition, exact products on separate ancillas and restriction of reuse."
+    },
+    {
+      "reference": "R03/R04",
+      "url": "https://docs.classiq.io/sdk-reference/applications/block_encoding",
+      "selected_claims": "Official current BlockEncoding/from_sparse_pauli_op/qubitize/to_matrix contract; archived1.37.0 selected factory and operations source read statically for coefficient1-norm, block/data sizes, Hermitian unitary precondition, W=RU order and walk metadata alpha1."
+    }
+  ],
+  "rights_and_source_scope": {
+    "source": "Authorized continuation of user-owned independent educational series; private delivery message and raw attachment are excluded from public artifacts.",
+    "figures": "Three source-author TikZ/analytic diagrams derived for the tutorial; no copied external paper panels or whole external articles added.",
+    "external_text": "Independently explanatory mathematical exposition and selected formula/definition references, with source attribution and edition-specific locations retained; no new verbatim article passage added in archival review.",
+    "license": "No blanket freedom-to-reuse or exclusive-rights claim is added.",
+    "source_boundaries": "Official Classiq training/certification, third-party endorsement, external peer review and human manuscript review are not claimed."
+  },
+  "open_items": [
+    {
+      "id": "R001",
+      "state": "retained",
+      "scope": "Actual SDK import/object/model/synthesis/provider or local simulator/QPU, physical or DFT/materials execution, and all-input formal floating-point certification remain unperformed."
+    },
+    {
+      "id": "R002",
+      "state": "retained",
+      "scope": "No human manuscript review was performed; agent review and responsibility are distinguished."
+    },
+    {
+      "id": "R003",
+      "state": "source_corrected",
+      "scope": "Source author corrected SDK-type, fresh-space dimension, decimals and link issues; no new blocking discrepancy found."
+    }
+  ],
+  "publication_prose_review": {
+    "KO_EN_summary": "Approved mathematical scope. One-qubit target wording does not claim that the full encoding uses one qubit.",
+    "no_executed_QPE_QSP_QSVT_or_SDK_claim": true
+  }
+}

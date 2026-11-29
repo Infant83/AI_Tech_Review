@@ -1,0 +1,420 @@
+{
+  "lesson": "L020",
+  "role": "independent archival scientific review",
+  "scope": "Finite deterministic classical matrices only; separate from the source author's 27-check suite.",
+  "source_author_full_suite_rerun": false,
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.9.6"
+  },
+  "tolerance": 1e-12,
+  "maximum_dense_dimension": 8,
+  "random_draws": 0,
+  "shots": 0,
+  "SDK_import_model_synthesis_backend_QPU_physical_executed": false,
+  "checks": [
+    {
+      "name": "PREP state normalization",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "PREP selected column",
+      "kind": "identity",
+      "residual": 5.20740757162067e-16,
+      "passed": true
+    },
+    {
+      "name": "PREP unitary",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "SELECT Hermitian",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "SELECT involution",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Full encoding unitary",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-15,
+      "passed": true
+    },
+    {
+      "name": "Full encoding Hermitian",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Full encoding involution",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-15,
+      "passed": true
+    },
+    {
+      "name": "Exact normalized good block",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "Hamiltonian spectral norm",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX01 exact and approximate alpha1.2 impossible",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX02 probability-as-amplitude changes block",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Negative SELECT sign is a physical block difference",
+      "kind": "identity",
+      "residual": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "name": "EX03 state0 success probability",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "State1 success probability",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "EX03 joint good-and-target1 probability",
+      "kind": "identity",
+      "residual": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "name": "EX03 conditional target1 probability",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "EX03 mean independent restart count",
+      "kind": "identity",
+      "residual": 8.881784197001252e-16,
+      "passed": true
+    },
+    {
+      "name": "EX04 explicit K squared",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "EX04 coherent reused ancilla U squared block",
+      "kind": "identity",
+      "residual": 8.881784197001252e-16,
+      "passed": true
+    },
+    {
+      "name": "EX04 coherent reuse differs from K squared",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX04 inserted good projection gives product block",
+      "kind": "identity",
+      "residual": 7.216449660063518e-16,
+      "passed": true
+    },
+    {
+      "name": "Two projected successes joint probability",
+      "kind": "identity",
+      "residual": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "name": "Second conditional input matters",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Reflection involution",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Walk unitary",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-15,
+      "passed": true
+    },
+    {
+      "name": "Reverse walk ordering is inverse",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX04 walk squared Chebyshev block",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector0 normalized eta",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector0 orthogonal eta",
+      "kind": "identity",
+      "residual": 4.1241992208291506e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector0 eta outside good subspace",
+      "kind": "identity",
+      "residual": 4.1799210396739067e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector0 signed two-dimensional walk",
+      "kind": "identity",
+      "residual": 5.551115123125783e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector0 sign-1 actual walk eigenvector",
+      "kind": "identity",
+      "residual": 1.0097461624381657e-15,
+      "passed": true
+    },
+    {
+      "name": "Sector0 sign-1 cosine energy decoding",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector0 sign1 actual walk eigenvector",
+      "kind": "identity",
+      "residual": 1.0097461624381657e-15,
+      "passed": true
+    },
+    {
+      "name": "Sector0 sign1 cosine energy decoding",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 normalized eta",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 orthogonal eta",
+      "kind": "identity",
+      "residual": 6.621453766677296e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 eta outside good subspace",
+      "kind": "identity",
+      "residual": 6.622342970232553e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 signed two-dimensional walk",
+      "kind": "identity",
+      "residual": 6.661338147750939e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 sign-1 actual walk eigenvector",
+      "kind": "identity",
+      "residual": 9.555539684570352e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 sign-1 cosine energy decoding",
+      "kind": "identity",
+      "residual": 8.881784197001252e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 sign1 actual walk eigenvector",
+      "kind": "identity",
+      "residual": 9.555539684570352e-16,
+      "passed": true
+    },
+    {
+      "name": "Sector1 sign1 cosine energy decoding",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Chebyshev compressed degree0",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Chebyshev compressed degree1",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "Chebyshev compressed degree2",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "Chebyshev compressed degree3",
+      "kind": "identity",
+      "residual": 7.771561172376096e-16,
+      "passed": true
+    },
+    {
+      "name": "Chebyshev compressed degree4",
+      "kind": "identity",
+      "residual": 1.7763568394002505e-15,
+      "passed": true
+    },
+    {
+      "name": "Chebyshev compressed degree5",
+      "kind": "identity",
+      "residual": 7.771561172376096e-16,
+      "passed": true
+    },
+    {
+      "name": "Chebyshev compressed degree6",
+      "kind": "identity",
+      "residual": 1.2212453270876722e-15,
+      "passed": true
+    },
+    {
+      "name": "EX05 normalized block error",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX05 normalized vector upper bound",
+      "kind": "identity",
+      "residual": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "name": "Conditional vector error inequality in physical contraction example",
+      "kind": "condition",
+      "passed": true,
+      "normalized_block_error": 0.022430562435618147,
+      "output_vector_error": 0.02999887501265617,
+      "bound": 0.07623751881698505
+    },
+    {
+      "name": "Success probability error inequality",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX06 phase turn for x=one-half",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX06 flipped reflection reverses decoded energy",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "EX07 T2 at zero",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    },
+    {
+      "name": "EX07 T3 at zero",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    },
+    {
+      "name": "EX07 endpoints work without eta division",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX08 grid15 finer than sufficient assumed circular distance",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Circular phase Lipschitz bound 0.999900",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Circular phase Lipschitz bound 0.159743",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Circular phase Lipschitz bound 0.384424",
+      "kind": "condition",
+      "passed": true
+    }
+  ],
+  "check_groups": 64,
+  "passed": 64,
+  "failed": 0,
+  "maximum_identity_entry_or_vector_residual": 1.7763568394002505e-15,
+  "spectrum": [
+    {
+      "lambda": -1.4206555615733703,
+      "theta": 2.4154082143242785,
+      "positive_phase_turns": 0.3844241568944771
+    },
+    {
+      "lambda": 1.0206555615733703,
+      "theta": 1.0036976694823436,
+      "positive_phase_turns": 0.15974344546793037
+    }
+  ],
+  "p0": 0.34626038781163426,
+  "p1": 0.5013850415512463,
+  "two_success_joint_probability": 0.13217363279901165,
+  "EX08_sufficient_assumed_circular_distance": 4.1882879761025094e-05,
+  "limits": [
+    "Finite floating-point examples are not an all-input interval certificate.",
+    "No QPE, QSP, QSVT or SDK circuit was constructed or executed.",
+    "No general complexity theorem or practical quantum advantage was experimentally verified."
+  ],
+  "code_sha256": "0669019c708dc69838cf9eab81b4a9b0d8530a4cc8b7a655dfefc1a2a7d6d89a"
+}
