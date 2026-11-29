@@ -19,7 +19,7 @@ const a = 'a'.repeat(64), b = 'b'.repeat(64);
 const metadata = fingerprint => ({ id: `book-${fingerprint[0]}`, fingerprint, title: fingerprint[0], publicId: null });
 const cached = fingerprint => ({ fingerprint, title: fingerprint[0], pdf: { arrayBuffer: async () => new ArrayBuffer(4) } });
 function harness(overrides = {}) {
-  let visible = b;
+  let visible = b, statusPaints = 0;
   const listeners = new Map(), events = [], opened = [], errors = [], activated = [], warnings = [];
   const nodes = new Map([
     ['import-pdf', { before(node) { nodes.set(node.id, node); }, setAttribute() {}, removeAttribute() {}, focus() {} }],
@@ -29,6 +29,7 @@ function harness(overrides = {}) {
     requestedId: null, selection: null, notebookOpenGeneration: 0, documentOpenGeneration: 0,
     requestedLocalPDF: null, explicitSelection: false, busy: false, retry: null, en: false,
     account: { id: 'owner' }, active: null, inviteToken: null, path: '/v1/study', idPattern: /^[A-Za-z0-9_-]+$/,
+    cloudAck: null, pdfAck: null, pdfTransfer: null, renderSaveStatus() { statusPaints++; },
     URL, URLSearchParams, Uint8Array, crypto: webcrypto, loopback: () => false,
     location: { href: 'https://example.test/reader/?notebook=book-a', assign() { throw Error('Unexpected navigation'); } },
     history: { state: null, replaceState(_state, _title, href) { context.location.href = href; } },
@@ -63,13 +64,22 @@ function harness(overrides = {}) {
     context,
   );
   context.window.ATRNotebook.openStored = context.openStored;
-  return { context, events, opened, errors, activated, warnings, nodes, visible: () => visible,
+  return { context, events, opened, errors, activated, warnings, nodes, visible: () => visible, statusPaints: () => statusPaints,
     choose: async fingerprint => {
       const intent = context.beginDocumentOpen({ explicit: true, fingerprint });
       context.clearLocalPDFRequest(context.requestedLocalPDF !== fingerprint);
       return context.openStored(fingerprint, { intent });
     } };
 }
+
+test('a same-fingerprint document selection clears old confirmation before retaining its requested notebook',()=>{
+  const qa=harness({selection:metadata(b),requestedId:'book-b',cloudAck:{old:true},pdfAck:{old:true},pdfTransfer:{old:true}});
+  qa.context.window.dispatchEvent(new qa.context.CustomEvent('atr:document-selection',{detail:{fingerprint:b}}));
+  assert.equal(qa.context.cloudAck,null);assert.equal(qa.context.pdfAck,null);assert.equal(qa.context.pdfTransfer,null);
+  assert.equal(qa.statusPaints(),1);
+  assert.equal(qa.context.requestedId,'book-b');assert.equal(qa.context.selection.fingerprint,b);
+  assert.deepEqual(qa.opened,[]);
+});
 
 for (const delayAt of ['metadata', 'bytes']) test(`a newer explicit PDF wins over a delayed private cache ${delayAt} read`, async () => {
   const held = deferred(), entered = deferred();

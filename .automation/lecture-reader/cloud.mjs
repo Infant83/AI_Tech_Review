@@ -21,10 +21,15 @@ let dialog, content, feedback, opener, busyUI = false, requestedId = new URL(loc
 let lastStatus = '', dbPromise, selection = null, initialized = false, renderGeneration = 0, authGeneration = 0;
 let workingGeneration=0,activationGeneration=0;
 let notebookOpenGeneration=0;
+let cloudAck=null,pdfAck=null,pdfTransfer=null,cloudKind='idle',deviceSaveState='ready',deviceSaveView=null;
 let features={documentStorage:false,drafts:false,presenter:false,additionalPasskeys:false},storageUsage=null;
 let presentation=null,followPresenter=false,presentationPoll=false;
 const idleWaiters=[];
 const button = document.getElementById('cloud-sync');
+for(const [id,label] of [['device-save-label',t('기기','Device')],['cloud-save-label',t('필기 동기화','Ink sync')],['pdf-save-label',t('PDF 원본','Original PDF')]]){
+  const node=document.getElementById(id);if(node)node.textContent=label;
+}
+document.getElementById('workspace-save-status')?.setAttribute('aria-label',t('저장 위치와 확인 상태','Storage and confirmation status'));
 const live = document.createElement('span'); live.className = 'cloud-live'; live.setAttribute('role','status');
 document.body.append(live);
 function readInviteFragment(){
@@ -59,12 +64,28 @@ async function documentFile(notebook,{upload=false}={}){
   const blob=upload?window.ATRNotebook?.pdfBlob?.():null;
   if(upload&&(!blob||current()?.fingerprint!==notebook.fingerprint))throw error('FINGERPRINT_MISMATCH');
   if(blob?.size>50*1024*1024)throw error('PDF_TOO_LARGE');
+  const transfer=upload?{...saveViewBinding(),notebookId:notebook.id,state:'uploading'}:null;
+  if(transfer){pdfTransfer=transfer;renderSaveStatus();}
+  try{
   const response=await fetch(apiBase+path+'/notebooks/'+encodeURIComponent(notebook.id)+'/document'+(upload?'?size='+blob.size:''),{
     method:upload?'POST':'GET',credentials:'include',cache:'no-store',redirect:'error',
     ...(upload?{headers:{'Content-Type':'application/pdf'},body:blob}:{}),signal:AbortSignal.timeout(120000)});
   if(!response.ok){let message='DOCUMENT_UNAVAILABLE';try{message=(await response.json()).error||message;}catch{}throw error(message,response.status);}
-  if(upload)return response.json();
+  if(upload){
+    let result;try{result=await response.json();}catch{throw error('INVALID_RESPONSE');}
+    const metadata=safeMetadata(result?.notebook);
+    if(result?.ok!==true||metadata.id!==notebook.id||metadata.fingerprint!==notebook.fingerprint||
+        metadata.documentAvailable!==true||result.document?.fingerprint!==notebook.fingerprint||
+        result.document?.bytes!==blob.size||result.document?.immutable!==true)throw error('INVALID_RESPONSE');
+    if(!sameSaveView(transfer))throw error('READER_BUSY');
+    transfer.state='confirmed';if(matches(active)&&active.state.notebookId===notebook.id)recordPDFConfirmation(active,metadata);
+    renderSaveStatus();return result;
+  }
   const result=await response.blob();if(result.size>50*1024*1024)throw error('PDF_TOO_LARGE');return result;
+  }catch(cause){
+    if(transfer&&sameSaveView(transfer)&&[401,403,404].includes(cause.status)){cloudAck=null;pdfAck=null;cloudKind='error';}
+    if(transfer&&pdfTransfer===transfer){transfer.state='error';renderSaveStatus();}throw cause;
+  }
 }
 function safeAccount(value) {
   if (value === null) return null;
@@ -180,7 +201,7 @@ const stateKey=(accountId,notebookId)=>accountId+':'+notebookId;
 const linkKey=(accountId,fingerprint)=>accountId+':'+fingerprint;
 const workingKey=fingerprint=>'working:'+fingerprint;
 async function saveState(session) { await writeStore('states',session.state); }
-async function stopSession(){active=null;epoch++;clearTimeout(timer);presentation=null;followPresenter=false;presentationPoll=false;presentationIndicator();if(running)await new Promise(resolve=>idleWaiters.push(resolve));}
+async function stopSession(){active=null;epoch++;cloudAck=null;pdfAck=null;pdfTransfer=null;renderSaveStatus();clearTimeout(timer);presentation=null;followPresenter=false;presentationPoll=false;presentationIndicator();if(running)await new Promise(resolve=>idleWaiters.push(resolve));}
 async function preserveDisplayed(displayed,local){
   if(!displayed?.stateKey||displayed.transition)return;
   const previous=await readStore('states',displayed.stateKey);if(!previous)return;
@@ -204,6 +225,7 @@ function restrictPending(state,snapshot,local=state.localBase){
 }
 
 function status(kind,message) {
+  cloudKind=kind;if(kind!=='synced')cloudAck=null;
   const label = kind === 'synced' ? t('연결됨','Connected') : kind === 'pending' ? t('저장 대기','Pending') :
     kind === 'syncing' ? t('동기화 중','Syncing') : kind === 'error' ? t('동기화 확인','Check sync') : t('동기화','Sync');
   if (button) {
@@ -215,6 +237,72 @@ function status(kind,message) {
   }
   if (message && lastStatus !== message) {live.textContent=message;lastStatus=message;}
   const node=dialog?.querySelector('[data-cloud-status]');if(node) node.textContent=message || '';
+  renderSaveStatus();
+}
+function deviceSaveSnapshot(){
+  const view=current();
+  if(!view||!Number.isInteger(view.documentGeneration)||!Number.isInteger(view.mutationRevision)||
+      !['ready','pending','saved','error'].includes(view.saveState)){
+    cloudAck=null;deviceSaveState='unknown';deviceSaveView=null;return null;
+  }
+  const snapshot={fingerprint:view.fingerprint,documentGeneration:view.documentGeneration,mutationRevision:view.mutationRevision,state:view.saveState};
+  if(snapshot.state!=='saved'||deviceSaveView?.fingerprint!==snapshot.fingerprint||
+      deviceSaveView?.mutationRevision!==snapshot.mutationRevision||deviceSaveView?.documentGeneration!==snapshot.documentGeneration)cloudAck=null;
+  deviceSaveState=snapshot.state;deviceSaveView=snapshot;return snapshot;
+}
+function sameSaveView(binding,snapshot=deviceSaveSnapshot()){
+  return Boolean(binding&&snapshot&&account?.id===binding.accountId&&authGeneration===binding.authGeneration&&
+    snapshot.fingerprint===binding.fingerprint&&binding.epoch===epoch&&
+    snapshot.documentGeneration===binding.documentGeneration);
+}
+function saveViewBinding(){const snapshot=deviceSaveSnapshot();return{accountId:account?.id||null,authGeneration,epoch,
+  fingerprint:current()?.fingerprint||null,documentGeneration:snapshot?.documentGeneration??null};}
+function confirmedCloud(){
+  const snapshot=deviceSaveSnapshot(),ack=cloudAck;
+  return Boolean(snapshot?.state==='saved'&&ack&&navigator.onLine!==false&&sameSaveView(ack,snapshot)&&matches(ack.session)&&
+    unchanged(ack.token,ack.session)&&!ack.session.dirty&&!ack.session.state.pending.length&&!ack.session.state.blockedLocal);
+}
+function confirmCloud(session,token){
+  const snapshot=deviceSaveSnapshot();
+  cloudAck=null;
+  if(matches(session)&&unchanged(token,session)&&!session.dirty&&!session.state.pending.length&&
+      !session.state.blockedLocal&&snapshot?.state==='saved'&&navigator.onLine!==false)
+    cloudAck={...saveViewBinding(),session,token};
+  return confirmedCloud();
+}
+function recordPDFConfirmation(session,metadata){
+  if(matches(session)&&metadata.id===session.state.notebookId&&metadata.fingerprint===session.state.fingerprint)
+    pdfAck={...saveViewBinding(),session,available:metadata.documentAvailable===true};
+}
+function renderSaveStatus(){
+  const cloud=document.getElementById('cloud-save-state'),pdf=document.getElementById('pdf-save-state');
+  if(!cloud||!pdf)return;
+  const view=current(),connected=matches(active),offline=navigator.onLine===false;
+  let kind='idle',message;
+  if(!view)message=t('노트 없음','No notebook');
+  else if(offline){kind='pending';message=t('오프라인 · 미확인','Offline · unconfirmed');}
+  else if(confirmedCloud()){kind='synced';message=t('서버 확인됨','Server confirmed');}
+  else if(cloudKind==='error'){kind='error';message=t('연결 확인 필요','Check connection');}
+  else if(connected){kind='pending';message=active.state.blockedLocal?t('미전송 필기 있음','Unsent notes'):t('서버 확인 대기','Awaiting server');}
+  else message=account?t('노트 미연결','No notebook linked'):t('로그인 안 됨','Signed out');
+  if(cloud.dataset.state!==kind)cloud.dataset.state=kind;if(cloud.textContent!==message)cloud.textContent=message;
+  let pdfKind='idle',pdfMessage;
+  const transfer=pdfTransfer&&sameSaveView(pdfTransfer)&&connected&&pdfTransfer.notebookId===active.state.notebookId?pdfTransfer:null;
+  if(!view)pdfMessage=t('PDF 없음','No PDF');
+  else if(view.publicId)pdfMessage=t('공개 PDF','Published PDF');
+  else if(transfer?.state==='uploading'){pdfKind='pending';pdfMessage=t('업로드 중','Uploading');}
+  else if(transfer?.state==='error'){pdfKind='error';pdfMessage=t('업로드 실패 · 기기 유지','Upload failed · kept locally');}
+  else if(offline)pdfMessage=t('기기에서 열림 · 오프라인','Open locally · offline');
+  else if(pdfAck&&sameSaveView(pdfAck)&&matches(pdfAck.session)&&pdfAck.available){pdfKind='synced';pdfMessage=t('서버 보관 확인','Cloud copy confirmed');}
+  else if(!features.documentStorage)pdfMessage=t('기기 PDF · 보관 미지원','Device PDF · upload unavailable');
+  else pdfMessage=t('기기에서 열림','Open on this device');
+  if(pdf.dataset.state!==pdfKind)pdf.dataset.state=pdfKind;if(pdf.textContent!==pdfMessage)pdf.textContent=pdfMessage;
+}
+function deviceSaveStateChanged(detail){
+  const snapshot=deviceSaveSnapshot();
+  if(!snapshot||!detail||Object.keys(snapshot).some(key=>snapshot[key]!==detail[key]))return;
+  if(detail.state!=='saved'&&matches(active))status('pending',t('클라우드 확인 대기','Awaiting cloud confirmation'));
+  else renderSaveStatus();
 }
 function help(cause) {
   if (cause?.name === 'NotAllowedError' || cause?.name === 'AbortError') return t('패스키 확인을 취소했습니다. 다시 시도할 수 있습니다.','Passkey confirmation was cancelled. You can try again.');
@@ -323,7 +411,7 @@ async function notebookDetails(notebook){
     actions.append(action(t('공유·구성원','Share & members'),()=>sharing(notebook)));
     if(!notebook.publicId&&!notebook.documentAvailable&&features.documentStorage&&current()?.fingerprint===notebook.fingerprint)actions.append(action(t('원본 PDF 클라우드 보관','Store original PDF in cloud'),async()=>{
       if(!confirm(t('이 원본 PDF를 클라우드에 보관할까요? 이 노트의 공유 구성원도 원본 파일을 열 수 있습니다. 공개 게시물로 발행되지는 않습니다.','Store this original PDF in the cloud? Members of this notebook can also open the file. This does not publish a public article.')))return;
-      await documentFile(notebook,{upload:true});notebook={...notebook,documentAvailable:true};if(matches(active)&&active.state.notebookId===notebook.id){active.state.metadata=notebook;await saveState(active);setReaderRole(notebook,active.state.remote,active.state.pending);}await notebookDetails(notebook);
+      const uploaded=await documentFile(notebook,{upload:true});notebook=safeMetadata(uploaded.notebook);if(matches(active)&&active.state.notebookId===notebook.id){active.state.metadata=notebook;await saveState(active);setReaderRole(notebook,active.state.remote,active.state.pending);}await notebookDetails(notebook);
     }));
     if(!notebook.publicId&&!notebook.documentAvailable)content.append(el('p',features.documentStorage?
       t('이 기기에서 원본을 연 뒤 이 화면의 ‘원본 PDF 클라우드 보관’을 선택하면 다른 기기에서도 파일을 열 수 있습니다.','Open the original on this device, then choose “Store original PDF in cloud” here to open it on other devices.'):
@@ -366,7 +454,8 @@ async function reauthenticate(){
 }
 async function accountSettings(){
   ensureDialog();if(!dialog.open)dialog.showModal();content.replaceChildren();feedbackText('');
-  const me=await api(path+'/me');account=safeAccount(me.account);features={...features,...me.features};storageUsage=me.usage||null;
+  const me=await api(path+'/me'),previousAccount=account?.id;account=safeAccount(me.account);features={...features,...me.features};storageUsage=me.usage||null;
+  if(previousAccount!==account?.id){cloudAck=null;pdfAck=null;pdfTransfer=null;}renderSaveStatus();
   if(!account){await render();return;}
   content.append(el('h3',account.displayName),el('p',t('현재 계정에 연결된 패스키를 관리합니다. 새 계정 만들기와 추가 패스키 등록은 서로 다른 동작입니다.','Manage passkeys attached to this account. Registering another passkey does not create a new account.'),'cloud-muted'));
   if(storageUsage)content.append(el('p',t('원본 PDF 보관: ','PDF originals: ')+Math.ceil(storageUsage.documentBytes/1024/1024)+' / '+Math.floor(storageUsage.quotaBytes/1024/1024)+' MB','cloud-file-state'));
@@ -621,6 +710,7 @@ async function openNotebook(notebook){
   status('pending',t('보관함에서 같은 원본 PDF 파일을 선택해 주세요. 클라우드 파일 보관은 별도로 선택합니다.','Choose the identical original PDF from the library. Cloud file storage is a separate choice.'));
 }
 window.addEventListener('atr:document-selection',event=>{
+  cloudAck=null;pdfAck=null;pdfTransfer=null;renderSaveStatus();
   notebookOpenGeneration++;
   if(selection?.fingerprint&&selection.fingerprint===event.detail?.fingerprint)return;
   selection=null;requestedId=null;
@@ -692,6 +782,7 @@ async function activate(notebook,{allowUpload=false,restorePosition=false}={}){
   }
   await writeStore('links',{...displayedNext,transition:false});
   const session={accountId:owner,state,epoch:++epoch,restorePosition,dirty:false,localGeneration:0};active=session;
+  recordPDFConfirmation(session,notebook);
   try{presentation=checkedPresentation(state.presentation||null,state.metadata);}catch{presentation=null;state.presentation=null;state.followPresenter=false;}
   followPresenter=Boolean(presentation&&state.followPresenter);presentationPoll=Boolean(presentation);
   if(!presentation){state.presentation=null;state.followPresenter=false;}
@@ -745,9 +836,11 @@ async function syncNow(){
   running=true;needSync=false;
   try{
     if(session.dirty)await capture(session);if(!matches(session))return;
-    if(session.state.pending.length||!session.state.remote)status('syncing',t('기기에 저장됨 · 클라우드 확인 중…','Saved on device · checking cloud…'));
+    let confirmationToken=workingToken(session);
+    if(session.state.pending.length||!session.state.remote)status('syncing',t('클라우드 확인 중…','Checking cloud…'));
     let remote=await refreshRemote(session),snapshot=remote.snapshot;
     if(!matches(session))return;const metadata=safeMetadata(snapshot.notebook);
+    recordPDFConfirmation(session,metadata);
     const roleChanged=session.state.metadata.role!==metadata.role;
     const blocked=restrictPending(session.state,snapshot);
     setReaderRole(metadata,snapshot,session.state.pending);
@@ -761,7 +854,8 @@ async function syncNow(){
       catch(cause){
         if(cause.status!==403)throw cause;
         session.state.blockedLocal=await exported();session.state.pending=[];
-        session.state.remote=null;session.state.remoteCursor=null;await saveState(session);lockReader();needSync=true;return;
+        cloudAck=null;session.state.remote=null;session.state.remoteCursor=null;await saveState(session);lockReader();needSync=true;
+        status('pending',t('미전송 필기 있음 · 동기화 화면에서 백업','Unsent notes · back up in Sync'));return;
       }
       const done=new Set(batch.map(operation=>operation.page+':'+(operation.type==='put'?operation.stroke.id:operation.id)));
       session.state.pending=session.state.pending.filter(operation=>!done.has(operation.page+':'+(operation.type==='put'?operation.stroke.id:operation.id)));
@@ -789,6 +883,7 @@ async function syncNow(){
       session.state.localBase=normalizeNotebook(merged);session.state.metadata=safeMetadata(snapshot.notebook);
       session.reconcile=false;
       setReaderRole(session.state.metadata,snapshot,session.state.pending);
+      confirmationToken=workingToken(session);
       if(session.restorePosition)session.state.lastSent={position:merged.position,bookmarks:merged.bookmarks};session.restorePosition=false;
       await saveState(session);
     }
@@ -796,12 +891,17 @@ async function syncNow(){
     catch(cause){
       if([403,404,410].includes(cause.status)){presentation=null;presentationPoll=false;followPresenter=false;session.state.presentation=null;session.state.followPresenter=false;presentationIndicator();await saveState(session);}
       else throw cause;
+      if([403,404].includes(cause.status)){
+        if(matches(session)){cloudAck=null;pdfAck=null;status('error',help(cause));}
+        return;
+      }
     }
-    status(session.state.pending.length?'pending':'synced',session.state.pending.length?
-      t('기기에 저장됨 · 클라우드 저장 대기','Saved on device · cloud save pending'):
-      roleLabel(session.state.metadata.role)+' · '+(session.state.blockedLocal?
-        t('전송되지 않은 필기는 동기화 화면에서 백업할 수 있습니다.','Export unsent device notes from the sync panel.'):
-        t('기기·클라우드에 저장됨 · 주기적으로 동기화','Saved on device and cloud · periodically synchronized')));
+    if(!matches(session))return;
+    const confirmed=confirmCloud(session,confirmationToken);
+    status(confirmed?'synced':'pending',session.state.blockedLocal?
+      t('전송되지 않은 필기는 동기화 화면에서 백업할 수 있습니다.','Export unsent device notes from the sync panel.'):
+      !confirmed?t('클라우드 확인 대기','Awaiting cloud confirmation'):
+      roleLabel(session.state.metadata.role)+' · '+t('현재 필기와 북마크의 서버 확인 완료','Server confirmed current ink and bookmarks'));
   }catch(cause){
     if(matches(session)){
       if(cause.status===401){account=null;active=null;epoch++;lockReader();}
@@ -957,6 +1057,7 @@ window.addEventListener('atr:presentation-action',()=>void runUI(async()=>{
 }));
 window.addEventListener('atr:document-open',()=>void documentOpened());
 window.addEventListener('atr:notes-saved',event=>{
+  cloudAck=null;
   workingGeneration++;
   if(active&&event.detail?.fingerprint===active.state.fingerprint){active.localGeneration++;active.dirty=true;needSync=true;status('pending',t('기기에 저장됨 · 클라우드 저장 대기','Saved on device · cloud save pending'));schedule(250);}
 });
@@ -964,7 +1065,9 @@ document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'){if(active)schedule(50);}
   else{clearTimeout(timer);if(active&&!running&&!current()?.drawing&&!current()?.busy)void capture(active).catch(()=>{});}
 });
-window.addEventListener('online',()=>{if(active)schedule(50);});
+window.addEventListener('atr:device-save-state',event=>deviceSaveStateChanged(event.detail));
+window.addEventListener('offline',()=>{cloudAck=null;renderSaveStatus();});
+window.addEventListener('online',()=>{cloudAck=null;renderSaveStatus();if(active)schedule(50);});
 window.addEventListener('pagehide',()=>{clearTimeout(timer);if(active&&!running&&!current()?.drawing&&!current()?.busy)void capture(active).catch(()=>{});});
 async function initializeCloud(){
   lockReader();try{await restoreDisplayedPermissions();}catch(cause){status('error',help(cause));}
@@ -979,4 +1082,5 @@ async function initializeCloud(){
   try{await resume();}catch(cause){status('error',help(cause));}
   if(requestedId||new URL(location.href).searchParams.get('library')==='1')try{await show();}catch(cause){feedbackText(help(cause),true);}
 }
+renderSaveStatus();
 await initializeCloud();

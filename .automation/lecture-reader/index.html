@@ -4,8 +4,8 @@
   <meta name="color-scheme" content="light"><meta name="robots" content="noindex,follow">
   <title>PDF 학습 노트 | Agentic Tech Review Letters</title>
   <meta name="description" content="PDF를 읽고 펜으로 필기하며 공부합니다. 필기와 읽던 위치를 이 기기에 자동 저장합니다.">
-  <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="./reader.css"><link rel="stylesheet" href="./cloud.css">
-  <script src="./vendor/pdf-lib.min.js" defer></script><script src="./vendor/webauthn.min.js" defer></script><script type="module" src="./reader.mjs?v=1634a46fdaf5"></script><script type="module" src="./cloud.mjs"></script>
+  <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="./reader.css"><link rel="stylesheet" href="./cloud.css?v=775a1fafe226">
+  <script src="./vendor/pdf-lib.min.js" defer></script><script src="./vendor/webauthn.min.js" defer></script><script type="module" src="./reader.mjs?v=f2de8fba03f7"></script><script type="module" src="./cloud.mjs?v=e421585acb4f"></script>
 </head><body>
   <svg class="icon-definitions" aria-hidden="true"><defs>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15l-1 5Z"/></symbol>
@@ -28,10 +28,15 @@
     <div class="document-bar">
       <a class="back-link" id="lecture-link" href="../"><svg aria-hidden="true"><use href="#i-left"/></svg><span data-i18n="lectures">렉처 노트</span></a>
       <div class="document-heading"><span class="eyebrow" data-i18n="studyNotebook">PDF 학습 노트</span><h1 id="document-title" data-i18n="choosePDF">공부할 PDF를 열어주세요</h1><p id="notebook-context" class="notebook-context" aria-live="polite"></p></div>
-      <div class="document-actions"><span id="save-state" class="save-state" role="status" aria-live="polite" data-state="ready" data-i18n="ready">준비됨</span>
+      <div class="document-actions">
         <button id="cloud-sync" class="icon-button cloud-button" type="button" data-i18n-title="cloud" title="로그인·동기화"><svg aria-hidden="true"><use href="#i-cloud"/></svg><span data-i18n="sync">로그인</span></button>
         <button id="open-library" class="icon-button" type="button" data-i18n-title="myLibrary" title="내 학습 공간"><svg aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="library">내 학습 공간</span></button>
         <button id="open-options" class="icon-button" type="button" data-i18n-title="options" title="저장·가져오기·도움말"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+      </div>
+      <div id="workspace-save-status" class="workspace-save-status" role="group" aria-label="저장 위치와 확인 상태">
+        <div><span id="device-save-label" class="workspace-save-label">기기</span><span id="save-state" class="save-state" role="status" aria-live="polite" aria-labelledby="device-save-label" data-state="ready" data-i18n="ready">준비됨</span></div>
+        <div><span id="cloud-save-label" class="workspace-save-label">필기 동기화</span><span id="cloud-save-state" role="status" aria-live="polite" aria-labelledby="cloud-save-label" data-state="idle">로그인 안 됨</span></div>
+        <div><span id="pdf-save-label" class="workspace-save-label">PDF 원본</span><span id="pdf-save-state" role="status" aria-live="polite" aria-labelledby="pdf-save-label" data-state="idle">PDF 없음</span></div>
       </div>
     </div>
     <div id="presentation-bar" class="presentation-bar" hidden aria-live="polite"><span id="presentation-description"></span><button id="presentation-action" type="button">발표 페이지</button></div>

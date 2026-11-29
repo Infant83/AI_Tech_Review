@@ -360,7 +360,7 @@ test('missing or failing existing workers cannot prevent a public PDF from openi
 
 function saveFeedbackHarness(options = {}) {
   let now = 20_000, nextTimer = 0, text = 'saved', painted = 'saved';
-  const timers = new Map(), callbacks = new Map(), writes = [], stored = [], events = [];
+  const timers = new Map(), callbacks = new Map(), writes = [], stored = [], events = [], deviceEvents = [];
   const clock = {
     setTimeout(callback, delay) { const id = ++nextTimer; timers.set(id, { callback, due: now + delay }); callbacks.set(id, callback); return id; },
     clearTimeout(id) { timers.delete(id); },
@@ -384,11 +384,12 @@ function saveFeedbackHarness(options = {}) {
     readerResizePending: false, scheduleReaderResize() {},
     saveFeedbackTimer: null, saveFeedbackEpoch: 0, saveFeedbackOwner: null, saveFeedbackGeneration: -1,
     saveFeedbackShownAt: 0, saveFeedbackWanted: 'ready',
+    deviceSaveOwner: null, deviceSaveGeneration: -1, deviceSaveState: null,
     saveTimer: null, writeQueue: Promise.resolve(true), metaVersion: 0, metaSaved: 0, mutationRevision: 0, lastStorageError: 0,
     versions: new Map(), dirty: new Map(), pages: new Map([[1, [stroke('saved-ink')]]]),
     $: id => id === 'save-state' ? node : { checked: false }, t: key => key, toast() {},
     clone: structuredClone, Date: ClockDate, setTimeout: clock.setTimeout, clearTimeout: clock.clearTimeout,
-    currentInfo: () => ({ fingerprint: ctx.current?.fingerprint }), signal: (type, detail) => events.push({ type, detail }),
+    currentInfo: () => ({ fingerprint: ctx.current?.fingerprint }), signal: (type, detail) => (type === 'atr:device-save-state' ? deviceEvents : events).push({ type, detail }),
     historyEntry() {}, state: () => ctx.pages.get(ctx.pageNumber), requestInk() {}, readerPositionTimer:null, readerScrollPending:false,queueReaderNeighbours(){}, inkCanvas: { releasePointerCapture() {}, style: {} },
     storage: {
       async savePage(fingerprint, number, strokes, meta) { stored.push(structuredClone({ type: 'page', fingerprint, number, strokes, meta })); await options.savePage?.(); },
@@ -400,8 +401,32 @@ function saveFeedbackHarness(options = {}) {
   vm.runInContext(section(feedbackStart, 'function toast(') + section('function storageFailure(', 'function currentInfo(') +
     section('function markDirty(', 'function drawStroke(') + section('function finishStroke(', 'function chooseTool('), ctx);
   ctx.status('saved'); writes.length = 0;
-  return { ctx, clock, node, writes, stored, events };
+  return { ctx, clock, node, writes, stored, events, deviceEvents };
 }
+
+test('raw device status invalidates cloud evidence before delayed visual feedback and ignores an old document', () => {
+  const qa=saveFeedbackHarness();qa.deviceEvents.length=0;
+  qa.ctx.markDirty();
+  assert.equal(qa.node.dataset.state,'saved','The existing 600ms visual stability stays unchanged');
+  assert.equal(qa.deviceEvents.at(-1).detail.state,'pending');
+  assert.equal(qa.deviceEvents.at(-1).detail.mutationRevision,qa.ctx.mutationRevision);
+  const count=qa.deviceEvents.length;
+  qa.ctx.status('saved',{fingerprint:'old'},qa.ctx.documentOpenGeneration);
+  qa.ctx.status('saved',qa.ctx.current,qa.ctx.documentOpenGeneration-1);
+  assert.equal(qa.deviceEvents.length,count);
+});
+
+test('current view exposes only the raw save state of its exact owner and document generation',()=>{
+  const qa=saveFeedbackHarness();qa.ctx.busy=false;qa.ctx.permissions={role:'local'};
+  vm.runInContext(section('function currentInfo()', 'function canAddInk()'),qa.ctx);
+  qa.ctx.markDirty();
+  assert.equal(qa.ctx.currentInfo().saveState,'pending');
+  assert.equal(qa.ctx.currentInfo().documentGeneration,qa.ctx.documentOpenGeneration);
+  assert.equal(qa.node.dataset.state,'saved','The raw snapshot does not depend on delayed visual feedback');
+  qa.ctx.current={...qa.ctx.current};assert.equal(qa.ctx.currentInfo().saveState,null);
+  qa.ctx.status('error');assert.equal(qa.ctx.currentInfo().saveState,'error');
+  qa.ctx.documentOpenGeneration++;assert.equal(qa.ctx.currentInfo().saveState,null);
+});
 
 test('fast ink saves retain the saved display without changing the 350ms write debounce or stored strokes', async () => {
   const qa = saveFeedbackHarness();

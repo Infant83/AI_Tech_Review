@@ -30,6 +30,8 @@ function baseContext(extra={}){
   context.presentation ??= null;context.presentationPoll ??= false;context.followPresenter ??= false;
   context.roleLabel ||= value=>value;
   context.safeMetadata ||= value=>value;
+  context.recordPDFConfirmation ||= ()=>{};context.renderSaveStatus ||= ()=>{};
+  context.confirmCloud ||= session=>!session.dirty&&!session.state.pending.length&&!session.state.blockedLocal;
   context.setReaderRole ||= ()=>{};context.restrictPending ||= (state,snapshot)=>{state.metadata=snapshot.notebook;return false;};
   context.matches=session=>context.active===session&&context.epoch===session.epoch&&context.account?.id===session.accountId&&context.current()?.fingerprint===session.state.fingerprint;
   return vm.createContext(context);
@@ -100,6 +102,41 @@ test('cached reopening preserves pending offline ink and progress while incorpor
   assert.equal(run.context.active.state.pending.length,0);assert.equal(run.status(),'synced');
 });
 function remoteNotebookForTest(snapshot){return core.remoteNotebook(snapshot).notebook;}
+
+for(const switchAccount of [false,true])test(`a late ${switchAccount?'account switch':'local mutation'} during the final network wait cannot become a cloud ACK`,async()=>{
+  let revision=0,lastStatus=null,confirmed=false;
+  const reached=deferred(),release=deferred(),view=notebook('base');
+  const metadata={id:'book',role:'owner',...doc,revision:0};
+  const snapshot={notebook:metadata,pages:view.pages,deleted:[],position:{page:1},bookmarks:[]};
+  const session={accountId:'owner',epoch:0,localGeneration:0,dirty:false,state:{notebookId:'book',fingerprint:doc.fingerprint,
+    localBase:view,pending:[],metadata,remote:snapshot,lastSent:{position:{page:1},bookmarks:[]}}};
+  const context=baseContext({active:session,current:()=>({...doc,drawing:false,busy:false,mutationRevision:revision}),
+    status:kind=>{lastStatus=kind;},refreshRemote:async()=>({snapshot,changed:false}),
+    updatePresenterPage:async()=>{reached.resolve();await release.promise;},
+    confirmCloud:(value,token)=>{confirmed=context.matches(value)&&context.unchanged(token,value);return confirmed;}});
+  vm.runInContext(tokenFunctions+captureAndSync,context);
+  const run=vm.runInContext('syncNow()',context);await reached.promise;
+  if(switchAccount)context.account={id:'other'};else revision++;
+  release.resolve();await run;
+  assert.equal(confirmed,false);
+  assert.equal(lastStatus,switchAccount?null:'pending');
+});
+
+for(const status of [403,404,410])test(`presentation ${status} ${status===410?'expiry preserves normal confirmation':'refusal invalidates ink and PDF confirmation'}`,async()=>{
+  let lastStatus=null,confirmed=false;
+  const view=notebook('base'),metadata={id:'book',role:'owner',...doc,revision:0};
+  const snapshot={notebook:metadata,pages:view.pages,deleted:[],position:{page:1},bookmarks:[]};
+  const session={accountId:'owner',epoch:0,localGeneration:0,dirty:false,state:{notebookId:'book',fingerprint:doc.fingerprint,
+    localBase:view,pending:[],metadata,remote:snapshot,lastSent:{position:{page:1},bookmarks:[]}}};
+  const context=baseContext({active:session,current:()=>({...doc,drawing:false,busy:false,mutationRevision:0}),
+    cloudAck:{previous:true},pdfAck:{previous:true},status:kind=>{lastStatus=kind;},help:()=> 'Access changed',
+    refreshRemote:async()=>({snapshot,changed:false}),saveState:async()=>{},
+    updatePresenterPage:async()=>{throw Object.assign(new Error('presentation refused'),{status});},
+    confirmCloud:()=>{confirmed=true;return true;}});
+  vm.runInContext(tokenFunctions+captureAndSync,context);await vm.runInContext('syncNow()',context);
+  assert.equal(confirmed,status===410);assert.equal(lastStatus,status===410?'synced':'error');
+  if(status!==410){assert.equal(context.cloudAck,null);assert.equal(context.pdfAck,null);}
+});
 
 for(const dispatchSaved of [true,false])test(`incoming apply preserves a stroke completed during IDB save (${dispatchSaved?'save event':'not yet flushed'})`,async()=>{
   let view=notebook('base'),revision=0,applies=0;

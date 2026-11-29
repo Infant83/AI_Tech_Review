@@ -62,6 +62,7 @@ let explicitSelection = false;
 let requestedLocalPDF = null;
 let documentOpenGeneration = 0, readerInkEpoch = 0;
 let saveFeedbackTimer = null, saveFeedbackEpoch = 0, saveFeedbackOwner = null, saveFeedbackGeneration = -1, saveFeedbackShownAt = 0, saveFeedbackWanted = 'ready';
+let deviceSaveOwner = null, deviceSaveGeneration = -1, deviceSaveState = null;
 let readerFocusGeneration = 0, readerNativeFullscreen = false, readerFocusReturn = null, readerResizePending = false, readerResizeAnchorPending = false, resizeTimer;
 let readerFocusAnchor = null, readerFocusInputEpoch = 0, readerExpectedNativeExit = 0;
 let permissions = { role: 'local', accountId: null, notebookId: null }, strokeAuthors = new Map(), suspendedTool = null;
@@ -86,6 +87,8 @@ function paintSaveStatus(kind) {
 }
 function status(kind, owner = current, generation = documentOpenGeneration) {
   if (owner !== current || generation !== documentOpenGeneration) return;
+  deviceSaveOwner = owner; deviceSaveGeneration = generation; deviceSaveState = kind;
+  signal('atr:device-save-state', { fingerprint: owner?.fingerprint || null, documentGeneration: generation, mutationRevision, state: kind });
   if (saveFeedbackOwner !== owner || saveFeedbackGeneration !== generation) {
     clearTimeout(saveFeedbackTimer); saveFeedbackTimer = null; saveFeedbackEpoch++;
     saveFeedbackOwner = owner; saveFeedbackGeneration = generation; saveFeedbackShownAt = 0; saveFeedbackWanted = 'ready';
@@ -117,7 +120,8 @@ function storageFailure(owner = current, generation = documentOpenGeneration) {
   status('error', owner, generation);
   if (Date.now() - lastStorageError > 12000) { toast(t('storageError'), 10000); lastStorageError = Date.now(); }
 }
-function currentInfo() { return current ? { fingerprint: current.fingerprint, title: current.title, pageCount: current.pageCount, page: pageNumber, publicId: current.publicId || null, isLocal: !current.publicId, drawing: Boolean(active), busy, mutationRevision, role: permissions.role } : null; }
+function currentInfo() { return current ? { fingerprint: current.fingerprint, title: current.title, pageCount: current.pageCount, page: pageNumber, publicId: current.publicId || null, isLocal: !current.publicId, drawing: Boolean(active), busy, mutationRevision, role: permissions.role,
+  documentGeneration: documentOpenGeneration, saveState: deviceSaveOwner === current && deviceSaveGeneration === documentOpenGeneration ? deviceSaveState : null } : null; }
 function canAddInk() { return permissions.role === 'local' || roleCapabilities(permissions.role).canAdd; }
 function canEditAllInk() { return permissions.role === 'local' || roleCapabilities(permissions.role).canEditAll; }
 function canEraseStroke(stroke, number = pageNumber) { return canEditAllInk() || (permissions.role === 'contributor' && strokeAuthors.get(strokeKey(number, stroke.id)) === permissions.accountId); }

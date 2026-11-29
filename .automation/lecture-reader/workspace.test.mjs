@@ -12,7 +12,159 @@ function base(extra={}){const content=node('content');return vm.createContext({c
   features:{documentStorage:true,drafts:true,presenter:true,additionalPasskeys:true},storageUsage:null,path:'/v1/study',en:false,URLSearchParams,
   t:key=>key,el:node,action:(text,handler)=>({...node('button',text),handler}),feedbackText(){},ensureDialog(){},confirm:()=>true,
   safeMetadata:value=>value,safeAccount:value=>value,roleLabel:value=>value,roleDescription:value=>value,
+  document:{getElementById:()=>null},navigator:{onLine:true},cloudAck:null,pdfAck:null,pdfTransfer:null,renderSaveStatus(){},
   current:()=>({fingerprint,page:1,pageCount:114}),active:null,matches:()=>false,render:async()=>{},error:(message,status=0)=>Object.assign(new Error(message),{status}),...extra});}
+
+function saveStatusContext(english=false){
+  const display=new Map(['cloud-save-state','pdf-save-state'].map(id=>[id,{dataset:{},textContent:''}]));
+  const view={fingerprint,page:1,pageCount:2,mutationRevision:0,drawing:false,busy:false,publicId:null,documentGeneration:1,saveState:'saved'};
+  const session={accountId:'member',epoch:0,localGeneration:0,dirty:false,
+    state:{notebookId:'book',fingerprint,pending:[],metadata:{id:'book',fingerprint,role:'owner'}}};
+  const ctx=base({active:session,current:()=>view,epoch:0,authGeneration:0,workingGeneration:0,
+    cloudAck:null,pdfAck:null,pdfTransfer:null,cloudKind:'idle',deviceSaveState:'saved',
+    deviceSaveView:{fingerprint,documentGeneration:1,mutationRevision:0,state:'saved'},
+    button:null,dialog:null,live:{},lastStatus:'',navigator:{onLine:true},
+    t:(ko,en)=>english?en:ko,document:{getElementById:id=>display.get(id)||null},
+    matches:value=>value===ctx.active&&ctx.account?.id===value?.accountId&&ctx.epoch===value?.epoch&&view.fingerprint===value?.state.fingerprint});
+  vm.runInContext(section('function workingToken(','async function exported(')+section('function status(','function help('),ctx);
+  return{ctx,view,session,display};
+}
+
+test('device saving and cloud ACK remain separate, with raw dirty immediately invalidating the ACK',()=>{
+  const {ctx,view,session,display}=saveStatusContext();
+  assert.equal(ctx.confirmCloud(session,ctx.workingToken(session)),true);ctx.renderSaveStatus();
+  assert.equal(display.get('cloud-save-state').dataset.state,'synced');
+  view.mutationRevision++;view.saveState='pending';
+  ctx.deviceSaveStateChanged({fingerprint,documentGeneration:1,mutationRevision:1,state:'pending'});
+  assert.equal(ctx.cloudAck,null);assert.equal(display.get('cloud-save-state').dataset.state,'pending');
+  view.saveState='saved';ctx.deviceSaveStateChanged({fingerprint,documentGeneration:1,mutationRevision:1,state:'saved'});
+  assert.equal(ctx.confirmedCloud(),false,'An IDB completion is not a server ACK');
+  assert.equal(ctx.confirmCloud(session,ctx.workingToken(session)),true);
+  ctx.navigator.onLine=false;ctx.renderSaveStatus();
+  assert.equal(ctx.confirmedCloud(),false);assert.match(display.get('cloud-save-state').textContent,/오프라인/);
+});
+
+test('account, notebook, document generation, unsent and dirty changes cannot reuse an old cloud ACK',()=>{
+  for(const change of [
+    run=>{run.ctx.account={id:'other'};},run=>{run.ctx.authGeneration++;},
+    run=>{run.ctx.epoch++;},run=>{run.view.fingerprint='b'.repeat(64);},
+    run=>{run.view.documentGeneration++;},run=>{run.ctx.active={...run.session};},
+    run=>{run.session.localGeneration++;},run=>{run.session.dirty=true;},
+    run=>{run.session.state.pending=[{type:'put'}];},run=>{run.session.state.blockedLocal={};},
+  ]){
+    const run=saveStatusContext();assert.equal(run.ctx.confirmCloud(run.session,run.ctx.workingToken(run.session)),true);
+    change(run);assert.equal(run.ctx.confirmedCloud(),false);
+  }
+});
+
+test('device errors and stale save events cannot show cloud confirmation or erase the current error',()=>{
+  const {ctx,view,session,display}=saveStatusContext();
+  ctx.confirmCloud(session,ctx.workingToken(session));
+  Object.assign(view,{documentGeneration:2,mutationRevision:1,saveState:'error'});
+  ctx.deviceSaveStateChanged({fingerprint,documentGeneration:2,mutationRevision:1,state:'error'});
+  ctx.deviceSaveStateChanged({fingerprint,documentGeneration:1,mutationRevision:0,state:'saved'});
+  assert.equal(ctx.deviceSaveState,'error');assert.equal(ctx.confirmedCloud(),false);
+  ctx.cloudKind='error';ctx.renderSaveStatus();assert.equal(display.get('cloud-save-state').dataset.state,'error');
+  assert.equal(ctx.confirmCloud(session,ctx.workingToken(session)),false);
+});
+
+test('cloud startup and ACK read the owner-bound raw snapshot when the earlier device event was missed',()=>{
+  for(const state of ['pending','error',null,undefined]){
+    const {ctx,view,session,display}=saveStatusContext();
+    ctx.deviceSaveView=null;ctx.deviceSaveState='ready';view.saveState=state;
+    ctx.renderSaveStatus();
+    assert.equal(ctx.confirmCloud(session,ctx.workingToken(session)),false);
+    assert.notEqual(display.get('cloud-save-state').dataset.state,'synced');
+    view.saveState='saved';
+    assert.equal(ctx.confirmCloud(session,ctx.workingToken(session)),true,'A current successful raw snapshot permits confirmation without relying on a delayed label');
+    view.documentGeneration++;view.saveState=null;
+    assert.equal(ctx.confirmedCloud(),false,'Same-fingerprint reopening cannot retain the previous generation ACK');
+  }
+});
+
+for(const state of ['pending','error'])test(`a missed initial ${state} event cannot become confirmed through actual syncNow`,async()=>{
+  const {ctx,view,session,display}=saveStatusContext();view.saveState=state;
+  ctx.deviceSaveState='ready';ctx.deviceSaveView=null;
+  const snapshot={notebook:{id:'book',fingerprint,role:'owner',documentAvailable:false}};
+  session.state.localBase={position:{page:1},bookmarks:[]};session.state.lastSent={position:{page:1},bookmarks:[]};session.state.remote=snapshot;
+  Object.assign(ctx,{running:false,needSync:false,timer:null,idleWaiters:[],path:'/v1/study',
+    setTimeout:()=>0,clearTimeout(){},setReaderRole(){},restrictPending:()=>false,
+    pendingAfterSnapshot:value=>value,operationBatches:()=>[],updatePresenterPage:async()=>{},followPresentation:async()=>{},
+    refreshRemote:async()=>({snapshot,changed:false}),help:()=> 'Connection unavailable'});
+  ctx.document.visibilityState='visible';
+  vm.runInContext(section('async function capture(','async function refreshRemote('),ctx);
+  await ctx.syncNow();
+  assert.equal(ctx.confirmedCloud(),false);assert.equal(display.get('cloud-save-state').dataset.state,'pending');
+  assert.equal(ctx.deviceSaveState,state);
+});
+
+test('PDF original location is independent of ink sync and does not infer storage from sign-in',()=>{
+  const {ctx,view,session,display}=saveStatusContext(true);
+  ctx.features.documentStorage=false;ctx.renderSaveStatus();
+  assert.match(display.get('pdf-save-state').textContent,/upload unavailable/);
+  ctx.confirmCloud(session,ctx.workingToken(session));ctx.renderSaveStatus();
+  assert.equal(display.get('cloud-save-state').dataset.state,'synced');
+  assert.equal(display.get('pdf-save-state').dataset.state,'idle');
+  ctx.recordPDFConfirmation(session,{id:'book',fingerprint,documentAvailable:true});ctx.renderSaveStatus();
+  assert.equal(display.get('pdf-save-state').textContent,'Cloud copy confirmed');
+  ctx.pdfTransfer={...ctx.saveViewBinding(),notebookId:'book',state:'error'};ctx.renderSaveStatus();
+  assert.equal(display.get('pdf-save-state').dataset.state,'error');assert.equal(ctx.confirmedCloud(),true);
+  view.publicId='lecture';ctx.renderSaveStatus();assert.equal(display.get('pdf-save-state').textContent,'Published PDF');
+});
+
+test('PDF upload requires the actual exact server ACK and a current account/document binding',async()=>{
+  for(const variant of ['valid','false','bad-json','wrong-notebook','wrong-fingerprint','wrong-size','mutable','switched','denied401','denied403','denied404']){
+    const {ctx,view,session,display}=saveStatusContext(true),size=123;
+    ctx.window={ATRNotebook:{pdfBlob:()=>({size})}};ctx.apiBase='https://example.invalid';ctx.AbortSignal=AbortSignal;
+    const metadata={id:'book',fingerprint,role:'owner',documentAvailable:true};
+    const ack={ok:true,notebook:metadata,document:{fingerprint,bytes:size,immutable:true}};
+    ctx.confirmCloud(session,ctx.workingToken(session));
+    ctx.fetch=async()=>({ok:!variant.startsWith('denied'),status:Number(variant.slice(6))||200,json:async()=>{
+      if(variant==='bad-json')throw Error('invalid response');
+      if(variant==='false')ack.ok=false;
+      if(variant==='wrong-notebook')ack.notebook={...metadata,id:'other'};
+      if(variant==='wrong-fingerprint')ack.document.fingerprint='b'.repeat(64);
+      if(variant==='wrong-size')ack.document.bytes++;
+      if(variant==='mutable')ack.document.immutable=false;
+      if(variant==='switched'){ctx.authGeneration++;view.mutationRevision++;}
+      return ack;
+    }});
+    vm.runInContext(section('async function documentFile(','function safeAccount('),ctx);
+    if(variant==='valid'){
+      await ctx.documentFile(metadata,{upload:true});assert.equal(ctx.pdfAck.available,true);
+      assert.equal(display.get('pdf-save-state').dataset.state,'synced');
+    }else{
+      await assert.rejects(ctx.documentFile(metadata,{upload:true}));assert.equal(ctx.pdfAck,null);
+      assert.notEqual(display.get('pdf-save-state').dataset.state,'synced');
+      if(variant.startsWith('denied'))assert.equal(ctx.confirmedCloud(),false,'An observed authorization refusal invalidates the earlier ink ACK');
+    }
+    assert.equal(session.state.pending.length,0,'Upload display does not alter ink sync');
+  }
+});
+
+test('save-location markup retains the existing device node, bilingual labels and noninteractive live status',async()=>{
+  const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
+  for(const id of ['save-state','cloud-save-state','pdf-save-state']){
+    assert.equal(html.match(new RegExp(`id="${id}"`,'g'))?.length,1);
+    assert.match(html,new RegExp(`id="${id}"[^>]*role="status"[^>]*aria-live="polite"`));
+    assert.match(html,new RegExp(`id="${id}"[^>]*aria-labelledby="[a-z-]+"`));
+  }
+  assert.match(html,/id="workspace-save-status"[^>]*role="group"/);
+  for(const language of [false,true]){
+    const {ctx,display}=saveStatusContext(language);ctx.renderSaveStatus();
+    assert.equal(display.get('cloud-save-state').textContent,language?'Awaiting server':'서버 확인 대기');
+  }
+});
+
+test('idle status rechecks do not rewrite unchanged live text or state',()=>{
+  const {ctx,display}=saveStatusContext();ctx.renderSaveStatus();let writes=0;
+  for(const value of display.values()){
+    let text=value.textContent,state=value.dataset.state;
+    Object.defineProperty(value,'textContent',{get:()=>text,set:next=>{text=next;writes++;}});
+    Object.defineProperty(value.dataset,'state',{get:()=>state,set:next=>{state=next;writes++;}});
+  }
+  ctx.renderSaveStatus();ctx.renderSaveStatus();assert.equal(writes,0);
+});
 
 test('the unified anonymous workspace exposes device notes, import and published material together',async()=>{
   let imported=0,chosen;
@@ -131,8 +283,10 @@ test('a direct notebook link resumes on a new signed-in device without a previou
 
 test('original document storage sends only the exact PDF Blob to the credentialed size-bounded endpoint',async()=>{
   const blob=new Blob(['%PDF-fixture'],{type:'application/pdf'});let request;
-  const ctx=base({apiBase:'https://api.example.test',AbortSignal,window:{ATRNotebook:{pdfBlob:()=>blob}},
-    fetch:async(url,args)=>{request={url,...args};return{ok:true,json:async()=>({ok:true})};}});
+  const {ctx}=saveStatusContext();ctx.apiBase='https://api.example.test';ctx.AbortSignal=AbortSignal;
+  ctx.window={ATRNotebook:{pdfBlob:()=>blob}};
+  ctx.fetch=async(url,args)=>{request={url,...args};return{ok:true,json:async()=>({ok:true,
+    notebook:{id:'book',fingerprint,documentAvailable:true},document:{fingerprint,bytes:blob.size,immutable:true}})};};
   vm.runInContext(section('async function documentFile(','function safeAccount('),ctx);await ctx.documentFile({id:'book',fingerprint},{upload:true});
   assert.equal(request.url,`https://api.example.test/v1/study/notebooks/book/document?size=${blob.size}`);
   assert.equal(request.credentials,'include');assert.equal(request.headers['Content-Type'],'application/pdf');assert.equal(request.body,blob);
