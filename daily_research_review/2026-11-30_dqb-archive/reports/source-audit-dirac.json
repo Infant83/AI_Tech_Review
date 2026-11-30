@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "reviewer": "dqb1130_dirac",
+  "role": "independent primary-source and reference review; not the briefing author",
+  "status": "checked_at_recorded_scopes_one_wording_clarification_required",
+  "checked_at_UTC": "2026-11-30T01:52:36.472783+00:00",
+  "guidelines": {
+    "EDITORIAL_POLICY.md": "5629de94b8e52da6fff696e9393d6899473d48faf0058e4994d938a7f42a4a03",
+    "EDITORIAL_METHOD.md": "b042a07de201c1c1a1e802eb87d45a2db2569963e71e6e7c6ed1ec0654adaf64",
+    "SCIENTIFIC_EXPLANATION_DIRECTION.md": "6e8997b59de5e72e52d7451513f8be0bd67791f3278688a33dd1c6be91196bfe",
+    "REFERENCE_STYLE.md": "758d7a4a9ae4b90e8580e0cd32e5a0c192259921495e127ed7562c189874b340",
+    ".automation/writing-style-audit-harness.md": "1d0d66527308dbefdf31f0329d093e8a30395226723ad0565ce97f2eeb9e464f"
+  },
+  "source": {
+    "title": "Native higher-order optimization with entropy quantum computing",
+    "authors": [
+      "Narendra N. Hegade",
+      "Pranav Chandarana",
+      "Sebastian Wagner",
+      "Bahman Qawami",
+      "Wesley Dyk"
+    ],
+    "arxiv_id": "2611.34429",
+    "version_read": "v1",
+    "first_submitted_at": "2026-11-25T14:16:10Z",
+    "latest_listed_version_on_check": "v1",
+    "publication_status": "arXiv preprint; no journal reference shown on the checked abs page",
+    "identifier_url": "https://arxiv.org/abs/2611.34429v1",
+    "HTML_url": "https://arxiv.org/html/2611.34429v1",
+    "license": "CC BY 4.0",
+    "license_URL": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence": "arXiv HTML license label and abs-page license link followed to the official CC deed",
+    "APS_reference": "N. N. Hegade, P. Chandarana, S. Wagner, B. Qawami, and W. Dyk, Native higher-order optimization with entropy quantum computing, arXiv:2611.34429v1 (2026)."
+  },
+  "read_scope": [
+    "arXiv abstract, full author list and submission history",
+    "HTML sections II.3, III, IV, V and VI",
+    "HTML Tables 2–6, especially all MVSK rows of Table VI",
+    "Data availability, Appendix A methods and Appendix B job timing paragraph",
+    "Selected Appendix C discussion of MVSK objective/reference certificates; no independent derivation or code execution"
+  ],
+  "not_performed": [
+    "PDF download, conversion or rendering",
+    "Visual inspection of source-paper figures",
+    "Raw device/sample data acquisition",
+    "Classical solver, statistical significance test, simulator or QPU execution",
+    "Independent reproduction of reported results"
+  ],
+  "claim_checks": {
+    "device": {
+      "kind": "hybrid photonic–electronic optimizer",
+      "mechanism": "광자수 검출값으로 FPGA가 다음 회차 손실을 계산한다. 광학 루프는 시간 bin의 표집과 계수 통계를 제공한다.",
+      "nonclassical_resource_claim": "저자들은 비고전 자원의 기여를 주장하지 않는다. gate-model QPU 실험이나 양자우위 결과로 바꾸지 않는다.",
+      "location": "III"
+    },
+    "run_scope": {
+      "instances": 6,
+      "samples_per_instance": 30,
+      "hardware_run_date": "2026-08-28",
+      "schedule": 3,
+      "all_returned_samples_feasible": true,
+      "all_returned_samples_distinct": true,
+      "all_returned_samples_reached_reference": false,
+      "qualification": "본문 주결과는 문제별 한 job이며 budget만 추가 반복. 교환가능성·독립성은 이 한 job으로 검증되지 않는다.",
+      "location": "V; Appendix B"
+    },
+    "MVSK": {
+      "assets": 35,
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data": "synthetic",
+      "capital_constraint": false,
+      "reference_value": -6867311,
+      "reference_status": "submitted rounded/pruned polynomial has a best-known value, not a certified global optimum",
+      "unrounded_relaxation_gap_percent": 2.7,
+      "raw_returned_best_relative_gap_percent": 0.32,
+      "returned_samples_before_authors_added_polish_reaching_reference": "0/30",
+      "location": "II.3; V; Table VI"
+    },
+    "matched_three_asset_descent": {
+      "device_seed_successes": 27,
+      "device_seed_count": 30,
+      "uniform_random_seed_successes": 26,
+      "uniform_random_seed_count": 30,
+      "device_seed_successful_path_steps": [
+        1,
+        8
+      ],
+      "random_seed_successful_path_steps": [
+        12,
+        20
+      ],
+      "rounded_relaxation_seed_successes": "1/1",
+      "rounded_relaxation_steps": 3,
+      "move_set": "best-improvement, up to three assets each changed by one lot; up to 54,810 candidate moves per step",
+      "post_hoc_design": true,
+      "statistical_superiority_established": false,
+      "total_time_to_target_advantage_established": false,
+      "location": "V, two paragraphs immediately preceding Table VI; Table VI"
+    },
+    "timings": {
+      "MVSK_device_seconds_per_job": 141.0,
+      "MVSK_wall_seconds_per_job": 761,
+      "MVSK_samples": 30,
+      "scope": "이 수치는 job 시간이며, 저자들의 추가 탐색을 포함한 동등 조건의 전체 실행시간 비교는 아니다.",
+      "location": "Appendix B"
+    },
+    "resource_estimates": {
+      "scope": "specified quadratization and graph mappings, not physical executions of the comparators",
+      "MVSK_degree15_embedding_lower_bound_physical_qubits": 147520,
+      "gate_counts_scope": "independent Pauli-string synthesis construction counts with simple routing; not universal lower bounds",
+      "alternative_encodings_or_circuits_excluded_from_bounds": true,
+      "location": "IV and Appendix D model descriptions"
+    }
+  },
+  "source_code": {
+    "paper_provided_public_repository": false,
+    "data_availability": "data and code available from corresponding authors on reasonable request",
+    "software_named": "eqc-models 0.21.0 used for hardware job submission",
+    "limit": "SDK version is not a public release of the study data/analysis code; no global claim that no related code exists",
+    "location": "Data availability; Appendix B"
+  },
+  "DQB_corrections": {
+    "numerical_corrections_required": false,
+    "wording_clarification_required": [
+      {
+        "existing": "후처리 전 기준값에 도달한 표본은 없었다",
+        "recommended": "저자들의 추가 탐색 전에는 반환 표본 중 기준값에 도달한 것이 없었다",
+        "reason": "§III는 매 sample의 장치 내장 보정 단계를 안내하지만 내용은 공개되지 않고, job record에는 sample당 반환 solution 하나만 있다. 저자들의 외부 국소탐색 전 반환값을 내장 보정 이전의 광자 raw 출력과 혼동하지 않는다."
+      }
+    ],
+    "preserve": [
+      "성공 사례에 한한 단계 수",
+      "같은 문제·같은 추가 국소탐색·각30개 초기해",
+      "best-known와 certified optimum의 구별",
+      "job timing 존재와 총시간 비교 부재의 구별",
+      "표 VI 재도표에는 원저자·원제·판본·표 번호·CC BY 4.0 링크·변경 표시를 유지"
+    ]
+  },
+  "editorial_interpretation": {
+    "viewpoint": "고차 목적함수를 표현하는 편의와 좋은 초기해의 값은 다른 비교다. 동일한 후속 탐색을 적용해 초기해의 기여를 확인하되, 탐색 규칙을 고른 과정과 장치 시간을 함께 계산해야 한다.",
+    "not_a_source_claim": "이 문장은 원전에서 확인한 대조군에 대한 편집 해석이다. 새로운 실험 결과가 아니다."
+  },
+  "related_existing_review": {
+    "id": "2026-09-04_quantum-advantage-evidence-ledger",
+    "title": "양자 우위의 경계는 계속 다시 그려진다",
+    "actual_URL": "https://infant83.io/AI_Tech_Review/reviews/2026-09-04_quantum-advantage-evidence-ledger/",
+    "HTTP_status": 200,
+    "read_scope": "actual H1, headings and selected comparison-cost/representation paragraphs",
+    "relationship": "같은 답·정확도에서 전후처리까지 비용을 맞추는 기존 논의를 구체적인 matched-start 대조군으로 잇는 병렬 근거",
+    "recommended_scope": "routine short bilingual briefing and interest-map continuity only; no existing-body expansion or new deep-review request required by this evidence alone"
+  },
+  "limits": [
+    "Observed counts 27/30 versus26/30 are not a demonstrated difference in population success probability.",
+    "This review reads selected HTML text/tables and author metadata; it does not certify complete source-PDF visual inspection or reproduce firmware correction.",
+    "The original DQB source remains private; no raw mail/attachment identifier or original full paper is copied into a public publication."
+  ],
+  "public_manuscript_written": false,
+  "public_files_modified": false,
+  "outgoing_messages": false,
+  "model_capture_record": "model-dirac-public.json"
+}

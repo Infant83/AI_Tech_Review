@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "reviewer": "dqb1130_tyxon",
+  "role": "independent primary-paper and pinned-code review; not the briefing author",
+  "checked_at_UTC": "2026-11-30T01:54:48.399980+00:00",
+  "status": "passed_at_recorded_scopes",
+  "paper": {
+    "title": "TyxonQ: A Workflow Layer for Quantum Computing in Chemistry",
+    "authors": [
+      "Xiaoran Li",
+      "Zhi Yin",
+      "Zhupeng Han",
+      "Zhengquan Pan",
+      "Kangyu Zheng"
+    ],
+    "version": "arXiv:2611.33883v1",
+    "submitted_UTC": "2026-11-25T06:58:52Z",
+    "latest_version_observed": "v1",
+    "peer_review_status": "preprint; no journal reference observed",
+    "url": "https://arxiv.org/html/2611.33883v1",
+    "abstract_record": "https://arxiv.org/abs/2611.33883v1",
+    "license": "arXiv perpetual non-exclusive distribution licence; not a blanket CC reuse licence",
+    "recommended_APS": "X. Li, Z. Yin, Z. Han, Z. Pan, and K. Zheng, TyxonQ: A Workflow Layer for Quantum Computing in Chemistry, arXiv:2611.33883v1 (2026)."
+  },
+  "source_read_scope": {
+    "paper": "Title/authors/version/license; abstract; sections 3.1–4.2, 5.2–6.5, 7–8, code availability, Appendices A–F; evaluation tables and captions as HTML. Full introductory/related-work text and original figure pixels were not separately audited.",
+    "source_figures_reused": false,
+    "paper_PDF_read_or_rendered": false,
+    "code": "Six official pinned files read statically; no package import, test execution, install, clone or hardware call. API tree metadata was read to select the files.",
+    "existing_articles": "Actual HTTPS manifest confirms three linked IDs; selected local passages were read, not a new full scientific audit of these articles."
+  },
+  "code": {
+    "repository": "https://github.com/QureGenAI-Biotech/TyxonQ",
+    "paper_commit": "e51d61dc8e1eb90c78941fe8c0da4990e2b0489d",
+    "paper_commit_resolved": true,
+    "pinned_commit_date_UTC": "2026-10-31T03:50:42Z",
+    "pinned_version_in_pyproject": "1.4.0",
+    "license_in_LICENSE_and_pyproject": "Apache-2.0",
+    "current_main_observed": "a0ef5c89f13a0c5b3943e68cb71a7425f0071e6d",
+    "current_main_date_UTC": "2026-11-23T02:21:16Z",
+    "current_main_used_as_paper_edition": false,
+    "files_and_hashes": "tyxon-code-files-read.json",
+    "pinned_URL": "https://github.com/QureGenAI-Biotech/TyxonQ/tree/e51d61dc8e1eb90c78941fe8c0da4990e2b0489d"
+  },
+  "validated_claims": {
+    "water": {
+      "system": "H2O/STO-3G",
+      "active_space": "4 electrons, 4 spatial orbitals; 8 spin orbitals/qubits",
+      "solver": "numerically evaluated UCCSD ansatz",
+      "energy_Ha": -74.9704540905,
+      "same_active_space_CASCI_Ha": -74.9704543778,
+      "reported_energy_difference_Ha": 2.9e-07,
+      "analytic_O_z_gradient_Ha_per_Bohr": -0.0740153863,
+      "central_difference_O_z_gradient_Ha_per_Bohr": -0.0740155408,
+      "central_difference_displacement_Bohr": 0.001,
+      "reported_gradient_difference_Ha_per_Bohr": 1.54e-07,
+      "interpretation": "한 기저·활성공간·geometry의 에너지 및 O-z 기울기 일관성 검사다. 완전 분자의 정확한 에너지나 강상관·OLED 정확도는 입증하지 않는다."
+    },
+    "hydrogen": {
+      "system": "H2/STO-3G/CAS(2,2)",
+      "device_config": {
+        "runtime": "device",
+        "provider": "simulator",
+        "device": "statevector",
+        "shots": 0
+      },
+      "energy_both_Ha": -1.1372838344885008,
+      "maximum_gradient_difference": 0.0,
+      "code_branch": "UCC.energy and energy_and_grad choose UCCNumericRuntime when runtime is numeric OR shots equals zero",
+      "interpretation": "서로 다른 물리 장치의 동등성을 측정한 결과가 아니다. 설정 호환성 확인이며 제출·컴파일·계수정렬 검증과 분리한다."
+    },
+    "hardware": {
+      "source_level_adapter_count": 5,
+      "providers": [
+        "tyxonq",
+        "qcos",
+        "quafu",
+        "lqcloud",
+        "guodun"
+      ],
+      "ibm_skeleton_counted": false,
+      "hardware_job_submitted_in_paper_evaluation": false,
+      "separate_author_SQD_runs_not_driver_evidence": true
+    },
+    "gradient_contract": {
+      "inputs": "bare arrays in Bohr; construction defaults may be Angstrom",
+      "outputs": "E Hartree, dE Hartree/Bohr; force has the negative sign",
+      "assembly": "QCScanner builds RHF for spin0 or ROHF otherwise, inserts the solver into CASCI, and delegates nuclear gradients to the PySCF gradient scanner.",
+      "response_scope": "SCF/Pulay response terms were not individually rederived or executed in this review; no claim of independent termwise completeness.",
+      "CASCI_SQD": "Frozen determinant subspace by default; refresh/adaptive need explicit discontinuity acceptance.",
+      "EWF": "Separate approximate gradient keeps bath/projectors/effective amplitudes fixed; it is not the full derivative of rebuilding and re-solving the embedding.",
+      "implication": "에너지·미분의 일관성과 시간에 따른 힘의 매끄러움, MD 안정성, 화학적 정확도는 서로 다른 검증 과제다."
+    }
+  },
+  "DQB_assessment": {
+    "material_numerical_correction_required": false,
+    "reported_numbers_match_selected_primary_sections": true,
+    "precision_edits": [
+      "장치 설정은 device-configured simulator/statevector, shots=0로 구체화한다.",
+      "물 검사는 STO-3G·CAS(4e,4 spatial orbitals) 조건과 O-z 한 성분의 수치미분 검산임을 남긴다.",
+      "기울기와 힘의 음의 부호·단위, 에너지 일관성과 분자 예측 정확도를 구별한다."
+    ],
+    "do_not_promote": [
+      "zero-shot equality to physical QPU execution",
+      "five source adapters to five validated hardware platforms",
+      "one small-system derivative check to all-force/Pulay completeness or MD stability",
+      "small water active-space agreement to OLED excited-state or device-property accuracy"
+    ]
+  },
+  "editorial_connection": {
+    "preferred_mode": "routine short editorial continuity; no new deep review or existing-body expansion",
+    "angle": "구조 최적화 프로그램은 에너지 값과 함께 원자를 움직일 방향을 받는다. 솔버를 교체할 때 같은 에너지 함수의 미분·단위·부호가 유지되는지를 먼저 점검하는 구체적 사례로 쓸 수 있다.",
+    "existing": [
+      {
+        "id": "2026-11-06_machine-learning-force-fields",
+        "title": "머신러닝 포스필드: 원자 사이의 힘에서 물질의 성질까지",
+        "read_scope": "§3의 에너지·기울기·MD 연결과 전체 좌표 의존성 미분 설명; 선택한 검증/총비용 논의",
+        "relationship": "이어받는 질문은 에너지에서 힘·운동으로 넘어갈 때 무엇을 검증하는가이다. TyxonQ는 학습 포텐셜이 아닌 활성공간 솔버 경계의 일관성 사례를 보탠다."
+      },
+      {
+        "id": "2026-11-10_qunova-hivqe-quantum-chemistry",
+        "title": "분자를 계산하는 두 컴퓨터: 양자 이득은 어디서 오는가",
+        "read_scope": "도입, 양자 표본·고전 부분공간 구성과 총비용을 나누는 선택 구간",
+        "relationship": "계산 분업을 이어 설명할 수 있으나 TyxonQ의 수치 워크플로 검사를 HI-VQE/QPU 성능 개선으로 연결하지 않는다."
+      },
+      {
+        "id": "2026-08-28_weekly-oled-inverse-design-mechanism-aware-labels",
+        "title": "OLED 분자 역설계를 위한 기작 중심 물성 라벨: 이성질체 ISC에서 확장형 DFT·ML까지",
+        "read_scope": "도입의 ISC/RISC·SOC·진동 및 라벨 설명",
+        "relationship": "ground-state 물 분자 에너지/기울기 검증이 OLED 여기상태·전이 기작 라벨의 정확도를 대신하지 않는다는 관심사 연결에 한정한다."
+      }
+    ],
+    "approval_status_change": false,
+    "new_proposal_required": false
+  },
+  "evidence_locations": {
+    "paper": [
+      "§4.1",
+      "§5.2/Fig2",
+      "§6.1 Tables4–6",
+      "§6.2",
+      "§6.4 Table7",
+      "§6.5",
+      "§8",
+      "Appendices A–D,F"
+    ],
+    "pinned_code": [
+      {
+        "path": "src/tyxonq/applications/chem/interfaces/scanner.py",
+        "lines": "192–290",
+        "point": "geometry, mean field, CASCI and nuclear-gradient assembly"
+      },
+      {
+        "path": "src/tyxonq/applications/chem/algorithms/vqe/ucc_base.py",
+        "lines": "417–499",
+        "point": "zero-shot numeric branch"
+      },
+      {
+        "path": "tests_applications_chem/test_qc_scanner_uccsd_device.py",
+        "point": "simulator-only source tests, not a report that this reviewer ran them"
+      }
+    ]
+  },
+  "model_record": "model-tyxon-public.json",
+  "not_performed": [
+    "local PDF extraction/conversion/render",
+    "package install/import",
+    "scientific simulations or new numerical validation",
+    "QPU jobs",
+    "mail mutation or sending",
+    "public repository edits"
+  ]
+}

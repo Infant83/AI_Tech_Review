@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "checked_at_UTC": "2026-11-30T01:54:59.852959+00:00",
+  "reviewer": "dqb1130_gas",
+  "role": "Independent primary-source and selected static-code inspection; not manuscript author, experimenter or human reviewer",
+  "status": "source_review_complete_at_recorded_scopes; original_DQB_needs_precision_edits",
+  "bibliography": {
+    "authors": [
+      "Alexis Ralli",
+      "Tim Weaving",
+      "Thomas M. Bickley",
+      "Peter V. Coveney",
+      "Peter J. Love"
+    ],
+    "title": "Quantum-Accelerated Self-Consistent Field: A Hybrid Algorithm",
+    "journal": "Journal of Chemical Theory and Computation",
+    "journal_DOI": "10.1021/acs.jctc.6c01429",
+    "journal_online_date": "2026-11-25",
+    "journal_volume_issue_pages": null,
+    "journal_metadata_source": "https://api.crossref.org/works/10.1021/acs.jctc.6c01429",
+    "arxiv": "2606.20176",
+    "first_submission": "2026-06-18",
+    "latest_arxiv_version": "v2",
+    "arxiv_version_date": "2026-07-15",
+    "arxiv_HTML_visible_internal_date": "August 24, 2026",
+    "version_date_note": "The arXiv record/version history is the submission/revision-date evidence; the distinct internal manuscript date was not treated as a new arXiv version.",
+    "APS_suggested": "A. Ralli, T. Weaving, T. M. Bickley, P. V. Coveney, and P. J. Love, Quantum-Accelerated Self-Consistent Field: A Hybrid Algorithm, J. Chem. Theory Comput. (2026), doi:10.1021/acs.jctc.6c01429.",
+    "claim_edition": "arXiv:2606.20176v2; no detailed VoR-version comparison claimed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2606.20176",
+      "read": "Abstract, authors, submission/version history and license link",
+      "access": "available"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.20176v2",
+      "read": "Main introduction; sections II.1-II.2 mechanism; III.1-III.2 molecular results; IV utility/runtime discussion; VI methods; VII conclusion; selected SI S.IV convergence rows/captions and S.V fault-tolerant compilation/table4",
+      "access": "full HTML available; selected scientific sections read",
+      "not_claimed": "Whole PDF visual review, every SI section/figure, author numerical rerun"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1021/acs.jctc.6c01429",
+      "read": "Publisher-deposited title/authors/journal-article type/online date/link/license-policy metadata",
+      "access": "available through ordinary HTTPS; web-tool fetch failed"
+    },
+    {
+      "url": "https://pubs.acs.org/jctcce/article/doi/10.1021/acs.jctc.6c01429/5476438/Quantum-Accelerated-Self-Consistent-Field-A-Hybrid",
+      "read": "Normal DOI navigation reached automatic security interstitial only",
+      "access": "Browser security check did not resolve in the inspected state; no CAPTCHA interaction, login, bypass or purchase",
+      "not_claimed": "Publisher abstract/full text or VoR SI read; no actual paywall access established"
+    },
+    {
+      "url": "https://github.com/qmatter-labs/GAS",
+      "read": "Paper-linked repository README/license/build metadata/tree plus selected example-notebook stored cells/outputs and O3 metadata",
+      "commit": "731b5fc3a1b891cfa76e2893ef14add368fb118a",
+      "access": "Public HTTPS/API, no clone/install/execution",
+      "not_claimed": "Complete core-code validation or reproduction"
+    }
+  ],
+  "mechanism": {
+    "physical_problem": "Hartree–Fock single-determinant SCF; boolean coordinates are spin-MO fermionic occupancies.",
+    "inner_search": "Fix molecular-orbital basis kappa; search correct alpha/beta-electron sector for a lower diagonal HF QUBO energy.",
+    "outer_step": "Classical orbital optimization; repeat with a new determinant/reference.",
+    "oracle": "Compute f(x)-y reversibly; phase-mark negative values with proper electron counts. Amplification increases their measurement probability.",
+    "input_options": [
+      "Uniform computational superposition with number-symmetry flagging",
+      "Dicke input restricted to valid alpha/beta occupations"
+    ],
+    "speedup_target": "Unstructured discrete search query complexity versus brute force; not a demonstrated end-to-end HF/KS-DFT wall-clock improvement.",
+    "oracle_overheads": [
+      "Cost-register precision/integer approximation",
+      "Reversible arithmetic and uncomputation",
+      "State preparation and amplification repetitions",
+      "Fault-tolerant gates/ancillas and the classical outer optimization"
+    ],
+    "not_FCI": "The search changes the best single determinant for fixed orbitals; it is not direct FCI/correlation-energy solution."
+  },
+  "three_statevector_examples": [
+    {
+      "molecule": "linear H3 anion",
+      "basis": "STO-3G",
+      "bond_Angstrom": 1.0,
+      "valid_bitstrings": 9,
+      "initialization": [
+        "uniform",
+        "Dicke"
+      ],
+      "purpose": "Small inner-step circuit/rounding demonstration; no classical convergence difficulty claimed"
+    },
+    {
+      "molecule": "LiH",
+      "basis": "STO-3G",
+      "bond_Angstrom": 1.5,
+      "valid_bitstrings": 225,
+      "initialization": [
+        "Dicke"
+      ],
+      "purpose": "Small inner-step circuit/rounding demonstration; no practical advantage claimed"
+    },
+    {
+      "molecule": "OH anion",
+      "basis": "6-31G",
+      "bond_Angstrom": 3.0,
+      "active_space": {
+        "spatial_orbitals": 6,
+        "alpha_electrons": 3,
+        "beta_electrons": 3
+      },
+      "valid_bitstrings": 400,
+      "QUBO_search_qubits": 12,
+      "total_simulated_qubits_including_ancillas": 26,
+      "marked_bitstrings_below_seed": 12,
+      "Grover_repetitions": 4,
+      "statevector_samples": 10000,
+      "RHF_seed_Ha": -75.073,
+      "integer_problem_seed": -780,
+      "largest_reported_improvement_eV_approx": 2.2,
+      "baseline_qualification": "Intentionally selected local-minimum PySCF RHF result. Authors acknowledge second-order/stability classical methods can improve it; this is not a best-tuned-classical comparison."
+    }
+  ],
+  "simulation_scope": {
+    "software": [
+      "PySCF",
+      "symmer",
+      "Qiskit"
+    ],
+    "method": "Classical statevector simulation",
+    "largest_total_circuit_qubits": 26,
+    "actual_quantum_hardware_used": false,
+    "integral_rounding": "Authors scaled/rounded coefficients and checked preservation of the ground eigenstate for these examples; not a universal rounding guarantee.",
+    "Grover_iteration_selection": "No adaptive strategy for choosing L implemented in this study.",
+    "overbalancing_condition": "A poor threshold marking more than half the Dicke-restricted search space can amplify unwanted states; H3 example discussed."
+  },
+  "ozone_classical_analysis": {
+    "geometry": "Linear triplet O3; each O-O bond 2 Angstrom",
+    "basis_register_sizes": [
+      {
+        "basis": "cc-pVDZ",
+        "spatial_orbitals": 42,
+        "occupation_search_register_qubits": 84
+      },
+      {
+        "basis": "cc-pVTZ",
+        "spatial_orbitals": 90,
+        "occupation_search_register_qubits": 180
+      },
+      {
+        "basis": "cc-pVQZ",
+        "spatial_orbitals": 165,
+        "occupation_search_register_qubits": 330
+      }
+    ],
+    "alpha_electrons": 13,
+    "beta_electrons": 11,
+    "ancillas_in_sizes": false,
+    "actual_330_qubit_GAS_circuit_execution_or_simulation": false,
+    "methods": "Classical ROHF and second-order ROHF, six initialization strategies, maximum500 SCF iterations, one internal stability check without restart. Alternative determinants came from MaxCut-SCF followed by one-minute symmetry-sector brute-force search.",
+    "improved_determinant_cases": 24,
+    "comparison_cases": 36,
+    "fixed_MO_basis": true,
+    "interpretation": "Large HF problem/register-size motivation and classical lower-energy determinant evidence. 330 is not a full fault-tolerant/physical-qubit resource budget.",
+    "same_wallclock_best_classical_comparison": "Not established by authors."
+  },
+  "rights": {
+    "preprint_license": "CC BY 4.0",
+    "preprint_license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "journal_open_reuse_license": "Not established; Crossref lists STM policy links rather than a CC grant.",
+    "repository_general_license": "CC BY-NC 4.0",
+    "repository_exception": "dicke.py incorporates Apache2.0-derived code and retains its terms.",
+    "current_reuse": "Only factual paraphrase/reference and edition/condition checks; no paper/repository figure, dataset, notebook payload or source code republished."
+  },
+  "DQB_corrections": [
+    {
+      "priority": "required_precision",
+      "location": "GAS-SCF opening",
+      "edit": "대상을 고정 분자궤도 기저의 Hartree–Fock 점유비트 탐색으로 명시. KS-DFT 전체 자기일관장 계산의 가속으로 해석하지 않도록 한다."
+    },
+    {
+      "priority": "required_precision",
+      "location": "330-qubit sentence",
+      "edit": "330은 cc-pVQZ 오존의 점유비트 검색 레지스터 수이며 보조큐비트를 제외한다고 명시. 큰 문제의 해는 고전 분석이고 330큐비트 GAS 회로를 실행·모사한 것이 아니다."
+    },
+    {
+      "priority": "recommended_if_discussing_improvement",
+      "location": "classical baseline comparison",
+      "edit": "OH−의 개선은 의도적으로 고른 RHF 국소해 기준임을 설명하고, 더 강한 고전 안정성·2차 방법과 같은 시간 예산의 비교는 미검증임을 보존."
+    }
+  ],
+  "editorial_interpretation": {
+    "possible_link": "초기 해를 고르는 문제와 그 초기 해를 개선하는 절차의 공헌을 분리한다. SCF 수렴 여부와 같은 시간 안에 얻는 해의 질도 별개로 평가한다.",
+    "existing_connections": [
+      {
+        "id": "2026-09-10_cash-qse-classical-quantum-chemistry",
+        "title": "분자 계산의 일을 나누는 법: CASH-QSE로 이해하는 고전·양자 협업",
+        "relation": "Classical reference quality and the cost assigned to the quantum subroutine; no algorithm equivalence."
+      },
+      {
+        "id": "2026-08-28_weekly-oled-inverse-design-mechanism-aware-labels",
+        "title": "OLED 분자 역설계를 위한 기작 중심 물성 라벨: 이성질체 ISC에서 확장형 DFT·ML까지",
+        "relation": "Future label/energy calculation consistency and matched orbital/basis/solver comparisons; no OLED GAS-SCF result."
+      }
+    ],
+    "allowed_today": "Routine DQB derivative correction and short bilingual editorial; no existing-body expansion or new deep-review publication."
+  },
+  "performed": [
+    "Public primary HTML/metadata reading",
+    "Selected static repository-source and stored-output reading",
+    "Private factual audit writing",
+    "One successful model capture with scientific-review enum"
+  ],
+  "not_performed": [
+    "Local PDF conversion or page rendering",
+    "Package installation or code clone",
+    "Notebook execution, SCF, GAS, QPU or numerical reproduction",
+    "Whole-payload scan/build/packaging",
+    "External messages/mail/publication"
+  ],
+  "model_record": "model-gas-public.json; private evidence separate in model-gas-private.json"
+}
