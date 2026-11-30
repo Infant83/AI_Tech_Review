@@ -192,6 +192,8 @@ test("invalid body fields and malformed JSON are failures rather than invented z
 test("the limited response is unavailable rather than a numeric count", async () => {
   const ui = await mounted({ fetchBehavior() { return response(good(null, { limited: true })); } });
   assert.equal(ui.root().dataset.state, "limited"); assert.equal(ui.value().textContent, "—"); assert.equal(ui.values.has(PULSE), false);
+  await ui.advance(299999); assert.equal(ui.fetches.length,1);
+  await ui.advance(1); assert.equal(ui.fetches.length,2);
 });
 
 test("an automatic failure preserves the previous count and check time with backoff", async () => {

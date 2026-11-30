@@ -121,7 +121,7 @@
       if (!validResult(result)) throw Error("invalid_presence");
       if (sequence !== generation || !foreground()) return;
       if (writing && !result.excluded && !result.limited) rememberPulse();
-      failures = 0; lastSuccess = result.generatedAt;
+      failures = result.limited ? 3 : 0; lastSuccess = result.generatedAt;
       value.textContent = result.limited ? "—" : new Intl.NumberFormat(english ? "en-US" : "ko-KR").format(result.activeBrowsers);
       root.dataset.state = result.limited ? "limited" : "ready";
       status.textContent = result.limited ? word("집계 한도에 도달해 접속 상태를 잠시 표시하지 않습니다.", "Presence is temporarily unavailable because its collection limit was reached.")
