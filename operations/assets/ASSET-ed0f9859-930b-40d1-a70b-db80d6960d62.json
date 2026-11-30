@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "ASSET-ed0f9859-930b-40d1-a70b-db80d6960d62",
-  "record_version": 3,
+  "record_version": 4,
   "asset_key": "reader-data",
   "name": "학습 데이터와 알림 큐",
   "status": "configured",
@@ -19,27 +19,31 @@
   ],
   "access_boundary": "Worker 바인딩을 사용; 공개 정적 사본으로 개인 데이터 복구를 대신하지 않음",
   "verification": {
-    "checked_at": "2026-11-09T01:38:21Z",
+    "checked_at": "2026-11-30T10:14:21.625536+00:00",
     "confirmed": [
-      "D1·Queue 바인딩과 마이그레이션 코드 확인"
+      "D1·Queue 바인딩과 마이그레이션 코드 확인",
+      "11/30 추가 migration과 기존 binding/runtime 보존·보호된 비공개 백업·격리 import 무결성 확인;원격 복원은 미실행"
     ],
     "not_verified": [
-      "운영 데이터 백업·내보내기·실제 복원",
+      "운영 DB의 실제 복원(비공개 export·격리 SQLite import 무결성은 확인)",
       "공급자 접근 정책·보존 기간 전체"
     ],
     "presence_refresh_candidate_20261130": {
       "run_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
-      "status": "source_prepared_not_yet_runtime_or_deployed",
+      "status": "active_verified_technical_delivery_usage_observation",
       "sources": [
         ".automation/cloudflare/reader-engagement/src/presence.js",
         ".automation/cloudflare/reader-engagement/migrations/0007_presence.sql"
       ],
-      "boundary": "기존 D1의 별도 단기 table/index와공개 aggregate route. URL/글별동선·계정·노트·원ID/IP 저장0. 180초활동window·기존10분정리·UTCday6000admission, rollback시잔여table행정리계획. 실제적용/복원/계정전체요금검증은후속결과전."
+      "boundary": "기존 D1의 별도 단기 table/index만 추가했다. 공개 API에 원ID/IP·계정·노트·URL/글별 동선은 없다.180초 활동 window·기존10분 정리·UTCday6000admission을 적용하며 내부 제외 POST는 저장하지 않는다. 실제 HTTPS·기존7binding/runtime·인가 보존을 확인했고 계정 전체 청구·모든profile·실제 복원은 미확인이다.",
+      "source_revision": "0883be830760a572aea93d98e159227a05b4257f",
+      "worker_version": "993c0d82-0942-4b33-9653-eeac116639ec",
+      "verified_at": "2026-11-30T10:13:24.474143+00:00"
     }
   },
   "lifecycle": {
     "retirement_trigger": "기능 종료·서비스 대체 시 의존 관계·데이터 보존·권한 회수를 확인",
     "recovery_reference": "SITE_OPERATIONS.md"
   },
-  "updated_at": "2026-11-30T09:30:01.299072+00:00"
+  "updated_at": "2026-11-30T10:13:24.474143+00:00"
 }
