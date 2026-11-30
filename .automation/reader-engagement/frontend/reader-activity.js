@@ -86,15 +86,14 @@
     var declared = response.headers && response.headers.get("Content-Length");
     if (declared && /^\d+$/.test(declared) && Number(declared) > 4096) throw Error("presence_too_large");
     if (response.body && typeof response.body.getReader === "function") {
-      var reader = response.body.getReader(), chunks = [], size = 0;
+      var reader = response.body.getReader(), decoder = new TextDecoder("utf-8", { fatal: true }), text = "", size = 0;
       try {
         while (true) {
           var next = await reader.read(); if (next.done) break;
-          size += next.value.byteLength; if (size > 4096) throw Error("presence_too_large"); chunks.push(next.value);
+          size += next.value.byteLength; if (size > 4096) throw Error("presence_too_large");
+          text += decoder.decode(next.value, { stream: true });
         }
-        var bytes = new Uint8Array(size), offset = 0;
-        chunks.forEach(function (chunk) { bytes.set(chunk, offset); offset += chunk.byteLength; });
-        return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+        return JSON.parse(text + decoder.decode());
       } catch (error) { try { await reader.cancel(); } catch (_) {} throw error; }
       finally { reader.releaseLock(); }
     }

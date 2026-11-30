@@ -255,3 +255,19 @@ test("a server-excluded browser switches to public reads instead of displaying a
   assert.equal(ui.value().textContent,"7");
   await ui.advance(60000);assert.equal(ui.fetches.at(-1).options.method,"GET");
 });
+
+test("bounded streaming decodes split UTF-8 and rejects malformed bytes while releasing the reader", async () => {
+  const bytes = new TextEncoder().encode(JSON.stringify(good(7, { note: "한" })));
+  const split = bytes.findIndex(byte => byte >= 128) + 1;
+  for (const [chunks, valid] of [[[bytes.slice(0, split), bytes.slice(split)], true], [[new Uint8Array([255])], false]]) {
+    let index = 0, cancelled = false, released = false;
+    const stream = { getReader() { return {
+      async read() { return index < chunks.length ? { done: false, value: chunks[index++] } : { done: true }; },
+      async cancel() { cancelled = true; }, releaseLock() { released = true; }
+    }; } };
+    const ui = await mounted({ fetchBehavior() { return response(good(), { stream }); } });
+    assert.equal(ui.root().dataset.state, valid ? "ready" : "stale");
+    assert.equal(ui.value().textContent, valid ? "7" : "—");
+    assert.equal(cancelled, !valid); assert.equal(released, true);
+  }
+});
