@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 6,
+  "record_version": 7,
   "title": "지연 검색 전송량 한도 재발과 무손실 검색 wire v2 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-11-29T10:16:05.470073+00:00",
+  "updated_at": "2026-11-30T04:46:25.685491+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -148,7 +148,7 @@
     }
   },
   "verification": {
-    "status": "Tuple-v2 f81의 기존 단일 배포·CI/HTTPS와 제한된 공개 브라우저 검증을 완료해 관찰 중이다. f81 당시192행/13필드·active93218B/여유6782B와 고정legacy99376B의 실제 측정은 보존한다. 이번 af3의 exact 검색 metadata195행/legacy192와 기존 codec·정상 CI 예산 gate만 확인했으며 현재gzip/browser검사를 반복하지 않았다. 초기687·최종guard후36/Node19·로컬200/공개2질의는 과거의 다른 검증 단계다.",
+    "status": "Tuple-v2 f81의 기존 단일 배포·CI/HTTPS와 제한된 공개 브라우저 검증을 완료해 관찰 중이다. f81 당시192행/13필드·active93218B/여유6782B와 고정legacy99376B는 당시 측정으로 보존한다. 이번 d992 정상 CI의 작은 validation JSON에서 active v2 gzip95415B·고정legacy99376B와 hard100000B 통과를 확인했다. af3의195행/legacy192와 gzip 미반복 문구는 직전 점검의 역사다. 이번 새 로컬 gzip/검색/브라우저 검사는 수행하지 않았다. 초기687·최종guard후36/Node19·로컬200/공개2질의는 과거의 다른 검증 단계다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -431,6 +431,18 @@
       "same_issue_reopen_threshold_active_v2_bytes": 98000,
       "new_search_product_change": false,
       "scope": "Current CI gzip recipe/gates; no current real-phone latency or new full browser search test."
+    },
+    "midday_20261130_current_CI": {
+      "run_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
+      "source": "d992846830bda7266bda1a64f34d78adee689a4f",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46340811786",
+      "small_validation_artifact_only": true,
+      "active_v2_gzip_bytes": 95415,
+      "fixed_legacy_v1_gzip_bytes": 99376,
+      "hard_gate_bytes": 100000,
+      "reopen_threshold_active_v2_bytes": 98000,
+      "active_hard_gate_headroom_bytes": 4585,
+      "new_local_search_or_phone_latency_test": false
     }
   },
   "observation": {
@@ -482,7 +494,7 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44870984847",
     "result": "The exact deployed artifact was packaged by the successful recovery-copy job. Publication-recovery artifact metadata, revision, digest and nonexpired state verified. No restore or rollback performed."
   },
-  "next_action": "기존 운영 회차에서 새 게시·피드백과 검색 metadata·CI gate delta를 확인한다. 현재 active v2 gzip 94,726B와 고정 legacy v1 99,376B를 구분하며 active 98,000B·새 거절/검색 회귀 때 같은 P1을 재평가한다. 다음 관찰 묶음은 11/30 18:30이며 새 예약·상주 감시나 같은 전체 검사를 반복하지 않는다.",
+  "next_action": "기존 회차에서 새 게시/피드백·metadata/CI gate delta를 본다. 현재 d992 CI의 active v2 gzip95,415B·고정 legacy99,376B를 구분하며 active98,000B·새 거절/검색 회귀 때 같은P1을 재평가한다. 다음 관찰은 기존11/30 18:30이며 상주 감시·새 예약·변화 없는 전체 검색/브라우저 검사는 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
@@ -493,8 +505,8 @@
     "next_review_at": "2026-11-30T18:30:00+09:00",
     "next_step_provisional": false,
     "scheduled_step": "새 정상 게시/피드백은 기존 회차에서 delta 확인;11/30 18:30 묶음 관찰",
-    "run_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
-    "replan_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
-    "replan_reason": "11/29 05:30에는 현재 gzip을 다시 계측하지 않고 metadata delta만 확인했다. 이번 18:30 리더 배포의 후보/정상 CI에서 active v2 94,726B·고정 legacy v1 99,376B와 100,000B gate를 확인했다. active 98,000B 재평가 기준 미만이고 새 검색 변경/회귀가 없어 기존 11/30 18:30 관찰을 유지한다. 새 중요 근거는 받은 회차에서 먼저 확인한다."
+    "run_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
+    "replan_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
+    "replan_reason": "새 L021/DQB의 정상 CI small validation JSON에서 active v2 95,415B·고정 legacy99,376B를 구분했다. hard100,000B 통과/active98,000B 재평가 미만이며 새 거절/회귀가 없어 기존11/30 18:30 묶음 관찰을 유지한다."
   }
 }
