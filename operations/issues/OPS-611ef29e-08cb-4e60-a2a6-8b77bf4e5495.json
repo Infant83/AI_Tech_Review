@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 25,
+  "record_version": 26,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-11-30T04:46:25.685491+00:00",
+  "updated_at": "2026-11-30T07:19:52.309054+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -63,7 +63,8 @@
     "operations/events/EVT-87924518-cd3e-4c6f-a9c8-d9916610bbd8.json",
     "operations/runs/20261120T020304Z-21502e5d-6ab6-447f-a839-605ca61b9b27.md",
     "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
-    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
+    "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
+    "operations/runs/20261130T071514Z-cbd1e2f0-8e6e-4d59-9058-9621b21657c0.md"
   ],
   "limitations": [
     "2026-11-10 최초 조사·기획 단계는 공개 페이지/API를 바꾸지 않았다.11/15 최소 기능의 실제 적용은 아래 변경·검증·관찰 기록으로 구분한다.",
@@ -415,6 +416,56 @@
       "publisher_QA_reused_not_new_acceptance": true,
       "result": "L021/일일 발행의 기존 PDF/모바일·필기 QA와 현재 reader source 보존은 인수했다. 실계정/물리 기기/Pencil·원래 전체화면 누적·배지/OS 수신/원래 동선의 새 직접 근거로 확대하지 않는다. 같은 상태/P와 기존11/30 18:30 관찰을 유지한다.",
       "next_planning_reassessment_at": "2026-12-01T13:30:00+09:00"
+    },
+    "refresh_freshness_assessment_20261130": {
+      "run_reference": "operations/runs/20261130T071514Z-cbd1e2f0-8e6e-4d59-9058-9621b21657c0.md",
+      "checked_at": "2026-11-30T07:19:52.309054+00:00",
+      "scope": "Read-only current source and public HTTPS assets/API; no event writes or implementation",
+      "independent_static_roles": [
+        "frontend collection/display lifecycle",
+        "backend transactional counters/cache/cron"
+      ],
+      "production_JS_matches_current_source": {
+        "reader-engagement.js": "a6a4ea1bcaa0d8176a011e0aa089f60661db3bfb36b11f50615197942e462e77",
+        "reader-insights.js": "23b47a1dd1544a1faa40aaf695545ecb54346cba40e0d2181399afca1efeb912"
+      },
+      "capture": "Visible eligible visit/open or share/copy submits event; awaited D1 batch and SQL triggers update counters before summary response; like PUT waits for write then returns count",
+      "display": "Summary updates on own relevant action/initial visit and BFcache restore; insights initial/period/manual refresh performs two GETs. No periodic refresh/server push in active clients.",
+      "daily_means_grouping_not_batch_delay": true,
+      "public_GET_validation": {
+        "metrics": "ok;private,no-store",
+        "insights_7d": "ok;public,max-age=30",
+        "discovery_7d": "ok;public,max-age=30",
+        "insights_generatedAt": "2026-11-30T07:17:54.160Z",
+        "same_current_active_articles": 101
+      },
+      "cron_and_queue": "10-minute cron performs cleanup/outbox recovery; queue handles notifications, not delayed visitor aggregation",
+      "currently_online_presence_supported": false,
+      "current_metrics_not_people_or_all_pageviews": true,
+      "proposal": {
+        "initial_refresh_seconds": 60,
+        "only_visible_online": true,
+        "tab_return_one_GET_cycle": true,
+        "avoid_overlap_and_duplicate_POST": true,
+        "preserve_previous_success_on_refresh_failure": true,
+        "timestamp": "last successful query, not last visitor event",
+        "filter_generation_backoff_and_KST_midnight_tests": true,
+        "new_backend_or_schema_needed_for_basic_refresh": false
+      },
+      "effort_estimate_not_delivery_promise": {
+        "insights_page_only_developer_days": "0.5–1",
+        "insights_plus_home_article_summaries_review_regression_deploy_verification_developer_days": "1–2",
+        "server_push_seconds": "separate multi-day architecture work; exact scope/load review required",
+        "currently_online": "separate presence/heartbeat/TTL/privacy design"
+      },
+      "incremental_GETs_per_open_insights_tab_per_hour": {
+        "60_seconds": 120,
+        "30_seconds": 240
+      },
+      "provider_billing_or_D1_read_row_cost_newly_verified": false,
+      "Search_Console": "Google report processing is separate and cannot be made instantaneous by changing site UI",
+      "implementation_runtime_or_deployment": 0,
+      "new_tracking_or_account_data_collection": 0
     }
   },
   "observation": {
@@ -511,7 +562,7 @@
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "Reuse delivered663b3aeb/normal46205338903 and actual HTTPS/UI proof. Existing12/1 13:30 planning includes scoped provider load/storage and private-workspace validation plan;11/30 18:30 observes new real-use feedback. No repeated full build/test/push or data re-collection solely for healthy observation.",
+  "next_action": "기존11/30 18:30 새 실사용 관찰과12/1 13:30 계획 점검을 유지한다. 이번 읽기 조사에서 수집/DB 집계는 이벤트 시 반영되지만 열린 화면 자동 갱신은 없음을 확인했다. 후속 최소 후보는 보이는 통계 화면60초 자동 GET·복귀 갱신·실패 시 이전값/조회시각 보존이며 홈/글 요약까지 포함해1~2개발일 추정이다. 구현·새 접속자 추적·SSE/유료 활성화를 완료/승인된 것으로 바꾸지 않고 기존 Q 슬롯과 개인 자료/집계 정의를 보존한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
@@ -523,10 +574,10 @@
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
     ],
-    "replan_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
-    "replan_reason": "11/30 13:30 계획 점검에서 새 직접 실사용/기기·원래 미완료의 새 근거는 없었다. 새 정상 L021/DQB 네 작업·공개 d992와 기존 게시 QA는 기술 근거로 인수했다. 기존 상태/우선순위/담당과 오늘18:30 관찰은 유지하고 다음 계획 재평가를12/1 13:30으로 연결한다. 새 중요 근거는 받은 기존 회차에서 먼저 확인한다.",
+    "replan_reference": "operations/runs/20261130T071514Z-cbd1e2f0-8e6e-4d59-9058-9621b21657c0.md",
+    "replan_reason": "사용자 요청에 따라 실시간성/개선 공수를 경량 조사했다. 수집/집계와 화면 재조회를 구분하고60초 자동 갱신을 최소 제안으로 기록했다. 구현 슬롯 재배정 없이 기존11/30 18:30 관찰·12/1 13:30 계획·P2를 유지한다.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
+    "run_reference": "operations/runs/20261130T071514Z-cbd1e2f0-8e6e-4d59-9058-9621b21657c0.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
