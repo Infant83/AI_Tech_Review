@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-0261423d-909a-4fb1-a33a-b0517c77d578",
   "uuid": "0261423d-909a-4fb1-a33a-b0517c77d578",
-  "record_version": 3,
+  "record_version": 4,
   "title": "Google 검색 발견을 위한 정규 사이트맵과 Search Console 소유권 연결",
   "type": "search_discovery",
   "created_at": "2026-11-28T11:33:01.778720+00:00",
-  "updated_at": "2026-11-30T00:55:27.381548+00:00",
+  "updated_at": "2026-11-30T07:04:28.687100+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -42,7 +42,9 @@
     "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
     "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
     "https://support.google.com/webmasters/answer/7440203",
-    "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"
+    "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+    "operations/runs/20261130T070232Z-cac6fe89-83c6-48bc-b17d-d64ec2e1ab30.md",
+    "https://support.google.com/webmasters/answer/7576553?hl=ko"
   ],
   "limitations": [
     "사이트맵 준비/배포·Search Console 소유권 확인/제출·실제 Google 색인은 각각 별도 단계이며 검색 노출이나 순위를 보장하지 않는다.",
@@ -91,7 +93,7 @@
     "deployment_revision": "8c962d2c9e75f91feefe47c39e0a0298f32b30ff"
   },
   "verification": {
-    "status": "11/30 Search Console 메일의 실제 제외 예시를 분류했다. 현재 기술 차단 오류는 확인한 범위에서 없으며 Classiq QAE 국문 live 검사 통과 뒤 색인 요청 접수, 과거 redirect5 재검증 시작을 확인했다. 최근 리뷰2·영문 렉처1은 이미 색인됐고 나머지 전체 색인/순위·검증 통과는 미확인이다.",
+    "status": "11/30 최신 공식 안내 메일로11/28부터 일부 검색어의 Google 검색 노출 수집 시작을 확인했다. redirect5는 검증 시작 안내이며 통과 메일은 이번 범위에서 없었다. 오전의 Classiq 국문 색인 요청 접수·정상 제외 분류는 보존하고, 전체 URL 색인/검증 완료·검색 실적 수치는 새로 확인하지 않았다.",
     "targeted_tests": {
       "tests": 81,
       "passed": 81,
@@ -253,12 +255,35 @@
       "new_site_source_changes": 0,
       "new_deployment_or_PDF_regeneration": false,
       "original_mail_accounts_private_GSC_links_or_screenshots_in_public_record": false
+    },
+    "Google_mail_followup_20261130": {
+      "run_reference": "operations/runs/20261130T070232Z-cac6fe89-83c6-48bc-b17d-d64ec2e1ab30.md",
+      "checked_at": "2026-11-30T07:04:28.687100+00:00",
+      "route": "Connected Gmail search/read only; no mailbox state changes",
+      "search_scope": "Search Console sender/topic since2026-11-28; four matching messages; end of pagination",
+      "official_sender_and_Google_DKIM_DMARC_pass": true,
+      "latest_notice_received_at": "2026-11-30T04:30:30Z",
+      "latest_notice_type": "Search performance collection started",
+      "reported_collection_start_date": "2026-11-28",
+      "reported_some_queries_show_site_pages": true,
+      "performance_counts_or_top_queries_read": false,
+      "redirect_notice_received_at": "2026-11-30T00:43:51Z",
+      "redirect_notice_type": "Validation started for Page with redirect",
+      "redirect_affected_pages_reported": 5,
+      "validation_passed_notice_in_search_scope": false,
+      "new_Search_Console_dashboard_or_URL_inspection": false,
+      "Classiq_KO_indexed_transition_newly_confirmed": false,
+      "all_URLs_indexed_or_all_alerts_resolved_claimed": false,
+      "new_indexing_or_validation_requests": 0,
+      "new_analytics_tracking_or_account_permission_changes": 0,
+      "raw_mail_private_links_identifiers_or_screenshots_in_public_record": false,
+      "management_reference": "SITE_OPERATIONS.md#검색-발견과-소유권-확인"
     }
   },
   "observation": {
-    "status": "실제 메일 분류·표적 색인 요청/redirect 검증 접수 완료, Google 최종 처리 관찰",
-    "run_reference": "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
-    "result": "메일 경고는 정상 canonical 별칭/리더 제외와 실제 미색인 본문을 함께 포함했다. 확인한 최근 리뷰2와 영문 Classiq 렉처는 Google에 이미 색인돼 있었고, 미색인 국문 렉처만 실시간 검사 후 우선 크롤링 요청이 접수됐다. 현재 정상인 과거 리디렉션5의 검증은 started다. 정상 제외를 없애거나 사이트 원문/PDF를 임의 변경하지 않았다.",
+    "status": "검색 노출 집계 시작의 공식 안내 수신;표적 색인/redirect 검증 최종 결과 관찰",
+    "run_reference": "operations/runs/20261130T070232Z-cac6fe89-83c6-48bc-b17d-d64ec2e1ab30.md",
+    "result": "11/30 13:30:30 KST 받은 안내는11/28부터 일부 검색어에 사이트 페이지가 나타나 검색 노출을 수집하기 시작했다는 내용이다. 별도09:43:51 KST 메일은redirect5 검증 시작 안내로, 검증 통과/전체 색인 완료와 구분한다. 메일에 실제 클릭/노출 수치나 상위 검색어는 없으며 이번에는 GSC 화면을 새로 조회하지 않았다. 향후 검색 실적 추세는 기존 주간 점검에 합치고 정상 제외·개인 자료/과학 콘텐츠는 보존한다.",
     "remote_validation_route": {
       "run_reference": "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
       "result": "기존workflow_dispatch의 non-main ref는 build/검증만 실행하고 main 조건의 배포·복구/알림은 실행하지 않는다. 로컬 큰 build를 겹치지 않는 지원 경로를 확인해 현재 사용자 작업에서 검증을 이어가며 정기 예약은 변경하지 않았다.",
@@ -270,17 +295,17 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46141758029",
     "result": "정상 단일 배포의 recovery-copy 작업 성공을 확인했다. 실제 롤백·복원 시험·개인 DB 복구는 수행하지 않았다."
   },
-  "next_action": "기존11/30 18:30 관찰에서 redirect 검증 상태와 Classiq QAE 국문의 실제 indexed 전환·새 오류만 확인한다. pending은 실패/완료로 바꾸지 않고 같은 검증·색인 요청을 반복하지 않는다. 다른393집계 전체의 색인 완료나 검색 순위 보장은 하지 않으며 새 재현 기술 오류가 있으면 같은 일감에서 수정한다.",
+  "next_action": "기존11/30 18:30에 새 검증 완료 알림과 Classiq 국문의 실제 indexed 전환 등 새 결과만 관찰한다. 같은 요청을 반복하지 않는다. 검색 실적의 선택 기간·갱신/예비 여부와 페이지/검색어/기기별 노출·클릭·CTR/순위 추세는 기존 주간 점검에서 확인하되 방문자·전체 조회수와 합산하지 않는다. 정상 noindex/canonical/동일PDF 제외를 유지하고 중요한 정규 본문의 새 기술 오류를 우선 조사한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "alert_triaged_target_index_request_and_redirect_validation_pending",
+    "state": "search_impression_collection_confirmed_target_validation_pending",
     "operating_order": null,
     "next_scheduled_step_at": "2026-11-30T18:30:00+09:00",
     "next_review_at": "2026-11-30T18:30:00+09:00",
-    "scheduled_step": "Google 검증·Classiq 국문 색인과 새 오류의 실제 결과만 기존18:30 회차에서 확인; pending 재요청/정상 제외의 일괄 색인 없음",
-    "run_reference": "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
-    "replan_reference": "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
-    "replan_reason": "새 사용자 요청에 따라 기존 연결/실제 영향 URL을 즉시 조사했다. 정상 제외·과거 집계와 현재 개별 색인 상태를 구분하고 Classiq 국문1개 색인 요청/redirect5 검증을 접수했다. 다음 관찰은 기존11/30 18:30을 유지하며 Q13:30·다른 주기/권한은 변경하지 않는다."
+    "scheduled_step": "기존18:30 새 Google 결과 관찰;검색 실적 추세는 기존 주간 사이트 점검에 통합, 중복 요청 없음",
+    "run_reference": "operations/runs/20261130T070232Z-cac6fe89-83c6-48bc-b17d-d64ec2e1ab30.md",
+    "replan_reference": "operations/runs/20261130T070232Z-cac6fe89-83c6-48bc-b17d-d64ec2e1ab30.md",
+    "replan_reason": "사용자 요청으로 최신 공식 메일을 읽기 전용 확인했다. 일부 검색어 노출 수집 시작과redirect5 검증 시작을 분리해 기록하고 기존11/30 18:30·주간 운영/다른 과제 일정은 유지한다. 새 예약·계정/과금·콘텐츠 변경은 없다."
   }
 }

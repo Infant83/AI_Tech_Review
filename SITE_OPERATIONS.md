@@ -135,6 +135,8 @@ Google Search Console은 기존 로그인과 이 사이트의 URL-prefix propert
 
 실제 배포의 네 작업·HTTPS sitemap 및 확인 파일 원본 일치를 확인한 뒤 Search Console의 소유권 VERIFY와 사이트맵 제출 결과를 확인한다. Google의 URL 검사·live test·필요한 소수 URL의 색인 요청과 실제 색인/검색 노출은 별도 결과다. 같은 URL의 재요청을 매회 반복하지 않으며 기존 운영 회차에서 새 보고서/오류 근거를 확인한다. 계정 주소·인증 자료·내부 스크린샷은 공용 기록에 넣지 않는다. [Google의 사이트맵 기준](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)을 따른다.
 
+Search Console 메일의 실적 수집 시작·검증 시작·검증 통과를 구분한다. 2026-11-30 받은 안내는11/28부터 일부 검색어의 실제 검색 노출이 집계됐다는 근거이며 전체 URL 색인·오류 해결 완료를 뜻하지 않는다. 기존 주간 사이트 점검에 검색 실적의 기간·데이터 갱신/예비 여부와 페이지·검색어·기기별 노출수·클릭수·CTR·평균 게재순위 추세를 연결한다. 노출은 검색 결과 표시, 클릭은 검색 결과에서의 클릭으로 해석하고 고유 방문자·사이트 전체 조회수와 합산하지 않는다. 검색어 원시 목록·계정 자료는 공개 기록에 복제하지 않는다. 정상 canonical 별칭·필기 리더 noindex·중복 PDF의 제외를 유지하고, 중요한 정규 본문의 실제 차단·새 오류와 의미 있는 실적 변화를 기존 운영 일감에서 먼저 확인한다. 변화 없는 전체 URL 재검사나 새 예약을 만들지 않는다. [실적 보고서 기준](https://support.google.com/webmasters/answer/7576553?hl=ko)과 [색인 보고서 기준](https://support.google.com/webmasters/answer/7440203?hl=ko)을 따른다.
+
 ## 조회 지표의 해석
 
 현재 자체 독자 지표는 브라우저 식별자의 중복제거 수와 브라우저·글·한국 날짜별 열람이다. [집계 기준](https://infant83.io/AI_Tech_Review/methods/#reader-metrics)에 따라 사람 수·전체 페이지뷰·순수 외부 방문자로 바꾸어 표시하지 않는다. 알려진 자동화 일부를 제외하더라도 운영자/내부·외부 유입 분리 자료가 없으면 이를 소급해 만들어내지 않는다. Cloudflare Web Analytics의 visits/pageviews와 자체 집계도 합산하지 않는다. 조회 요청에는 기간·확인시각·수집 정의와 미수집 범위를 함께 보고하고 방문자ID/IP·원시 응답을 공용 기록에 복제하지 않는다.
