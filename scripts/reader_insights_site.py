@@ -73,6 +73,8 @@ def render_page(articles: list[dict], language: str, *, asset_versions: dict[str
 <link rel="alternate" hreflang="ko" href="https://infant83.io{SCOPE}insights/">
 <link rel="alternate" hreflang="en" href="https://infant83.io{SCOPE}en/insights/">
 <link rel="stylesheet" href="{SCOPE}assets/reader-insights.css?v={asset_versions['reader-insights.css']}">
+<link rel="stylesheet" href="{SCOPE}assets/reader-activity.css?v={asset_versions.get('reader-activity.css', '')}">
+<script defer src="{SCOPE}assets/reader-activity.js?v={asset_versions.get('reader-activity.js', '')}"></script>
 <script id="reader-insights-config" type="application/json">{data}</script>
 <script defer src="{SCOPE}assets/reader-insights.js?v={asset_versions['reader-insights.js']}"></script>
 </head><body>
@@ -109,7 +111,7 @@ def render_page(articles: list[dict], language: str, *, asset_versions: dict[str
 def generate(site_dir: Path, articles: list[dict], *, asset_payloads: dict[str, bytes]) -> int:
     site_dir = Path(site_dir)
     versions = {name: hashlib.sha256(asset_payloads["assets/" + name]).hexdigest()[:12]
-                for name in ("reader-insights.js", "reader-insights.css")}
+                for name in ("reader-insights.js", "reader-insights.css", "reader-activity.js", "reader-activity.css")}
     metadata = catalogs(site_dir, articles)
     changed = 0
     for language in ("ko", "en"):

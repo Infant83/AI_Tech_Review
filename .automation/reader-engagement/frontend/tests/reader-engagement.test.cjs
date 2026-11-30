@@ -284,7 +284,7 @@ function frontendHarness(options = {}) {
     } },
     PushManager: function () {}, isSecureContext: true,
     atob: value => Buffer.from(value, 'base64').toString('binary'),
-    setTimeout: options.clock ? options.clock.setTimeout : setTimeout,
+    setTimeout: options.clock ? options.clock.setTimeout : (callback, delay) => { const timer = setTimeout(callback, delay); if (delay >= 60000) timer.unref(); return timer; },
     clearTimeout: options.clock ? options.clock.clearTimeout : clearTimeout,
     fetch: async (url, init) => {
       calls.push({ url, init }); events.push(new URL(url).pathname);
@@ -307,6 +307,7 @@ function frontendHarness(options = {}) {
   context.navigator.doNotTrack = options.dnt || null;
   context.scrollY = 1780;
   context.scrollX = 0;
+  if (options.useClockDate) context.Date = class extends Date { constructor(...args) { super(...(args.length ? args : [1760000000000 + options.clock.now()])); } static now() { return 1760000000000 + options.clock.now(); } };
   context.scrollTo = (x, y) => { context.restoredScroll = [x, y]; };
   context.self = context;
   context.top = options.iframe ? {} : context;
@@ -321,7 +322,7 @@ function frontendHarness(options = {}) {
   context.window = context;
   const initializer = source.lastIndexOf('\n  mount();');
   assert.ok(initializer > 0, 'test harness must suppress automatic DOM mounting');
-  const testSource = source.slice(0, initializer) + '\n  window.__readerTest = { state: state, subscribe: subscribeFromGesture, unsubscribe: unsubscribe, ensureDevice: ensureDevice, mount: mount, open: openDialog, close: closeDialog, like: like, share: share, copy: copyLink, loadLikes: loadLikes, updateButtons: updateButtons, prepare: prepare, render: renderDialog, deviceGuide: deviceGuide, offerInstall: offerInstall, installedApp: installedApp, install: installFromGesture, refreshHistory: refreshNotificationState, refreshTitles: refreshNotificationTitles, foregroundNotifications: refreshForegroundNotifications, validateTitleCatalog: notificationTitleCatalog, acknowledgeArticle: typeof acknowledgeCurrentArticle === "function" ? acknowledgeCurrentArticle : null, markAllRead: markAllNotificationsRead, sanitizeHistory: notificationList, notificationHint: notificationHint, action: handleAction, startMetrics: startMetrics, refreshMetrics: refreshMetrics, recordMetrics: recordMetrics, applyMetrics: applyMetrics, metricsRoot: function () { return metricsRoot; }, metricsVisitor: metricsVisitorId, metricsPageShow: metricsPageShow };\n})();';
+  const testSource = source.slice(0, initializer) + '\n  window.__readerTest = { state: state, subscribe: subscribeFromGesture, unsubscribe: unsubscribe, ensureDevice: ensureDevice, mount: mount, open: openDialog, close: closeDialog, like: like, share: share, copy: copyLink, loadLikes: loadLikes, updateButtons: updateButtons, prepare: prepare, render: renderDialog, deviceGuide: deviceGuide, offerInstall: offerInstall, installedApp: installedApp, install: installFromGesture, refreshHistory: refreshNotificationState, refreshTitles: refreshNotificationTitles, foregroundNotifications: refreshForegroundNotifications, validateTitleCatalog: notificationTitleCatalog, acknowledgeArticle: typeof acknowledgeCurrentArticle === "function" ? acknowledgeCurrentArticle : null, markAllRead: markAllNotificationsRead, sanitizeHistory: notificationList, notificationHint: notificationHint, action: handleAction, startMetrics: startMetrics, refreshMetrics: refreshMetrics, recordMetrics: recordMetrics, applyMetrics: applyMetrics, metricsRoot: function () { return metricsRoot; }, metricsVisitor: metricsVisitorId, metricsPageShow: metricsPageShow, resumeMetrics: resumeMetrics, scheduleMetrics: scheduleMetrics };\n})();';
   vm.runInNewContext(testSource, context);
   const api = context.__readerTest;
   api.state.preparing = false;
@@ -339,6 +340,7 @@ function fakeClock() {
   return {
     setTimeout: (callback, delay) => { const id = ++next; timers.set(id, { callback, at: now + delay }); return id; },
     clearTimeout: id => timers.delete(id),
+    now: () => now,
     advance: milliseconds => {
       now += milliseconds;
       for (const [id, timer] of Array.from(timers.entries())) {
@@ -1346,7 +1348,7 @@ test('public metrics use browser storage separately from auth and do not create 
   assert.equal(harness.api.metricsRoot().dataset.state, 'ready');
   assert.match(harness.api.metricsRoot().textContent, /이 글 열람11/);
   assert.match(harness.api.metricsRoot().textContent, /공유·복사5/);
-  assert.doesNotMatch(harness.api.metricsRoot().textContent, /방문자수/);
+  assert.doesNotMatch(harness.api.metricsRoot().textContent, /방문 브라우저/);
   harness.api.startMetrics();
   await flushPromises();
   assert.equal(harness.calls.length, 1, 'focus/pageshow must not count the same page again');
@@ -1458,7 +1460,7 @@ test('a late metrics read cannot overwrite counts from a newer completed share',
 test('English hub metrics keep compact labels with a reading insights link', () => {
   const harness = frontendHarness({ english: true });
   harness.api.mount(); harness.api.applyMetrics(metricsSummary());
-  assert.match(harness.api.metricsRoot().textContent, /Visitors42/);
+  assert.match(harness.api.metricsRoot().textContent, /Visitor browsers42/);
   assert.match(harness.api.metricsRoot().textContent, /Shares · copies12/);
   assert.match(harness.api.metricsRoot().textContent, /Alert subscriptions3 devices/);
   assert.equal(harness.api.metricsRoot().querySelectorAll("details").length, 0);
@@ -1470,7 +1472,7 @@ test('English hub paths mount public statistics in the dedicated footer slot wit
     const harness = frontendHarness({ english: true, pathname, hubPage: true, metricsSlot: true, legacyMetricsAnchor: true });
     harness.api.mount(); harness.api.applyMetrics(metricsSummary());
     assert.equal(harness.api.metricsRoot().parentNode, harness.metricsSlot);
-    assert.match(harness.metricsSlot.textContent, /Visitors42/);
+    assert.match(harness.metricsSlot.textContent, /Visitor browsers42/);
     assert.equal(harness.legacyMetricsAnchor.adjacent, undefined, 'dedicated placement wins over the legacy hero anchor');
   }
   const legacy = frontendHarness({ legacyMetricsAnchor: true }); legacy.api.mount();
@@ -1720,7 +1722,7 @@ test('BFcache refresh waits for a pending metrics write and cannot replace its c
   assert.equal(harness.calls.length, 1, 'GET must wait for the in-flight open POST');
   releaseWrite(metricsSummary()); await flushPromises(); await flushPromises();
   assert.deepEqual(harness.calls.map(call => call.init.method), ['POST', 'GET']);
-  assert.match(harness.api.metricsRoot().textContent, /방문자수43/);
+  assert.match(harness.api.metricsRoot().textContent, /방문 브라우저43/);
 });
 
 
@@ -1738,13 +1740,13 @@ test('supplementary grid pages never mount counters or modify their main layout'
 test('the review hub keeps compact visitor labels while articles have only article counters', () => {
   for (const pathname of ['/AI_Tech_Review/', '/AI_Tech_Review/index.html']) {
     const hub = frontendHarness({ pathname }); hub.api.mount(); hub.api.applyMetrics(metricsSummary());
-    assert.match(hub.api.metricsRoot().textContent, /방문자수42/);
+    assert.match(hub.api.metricsRoot().textContent, /방문 브라우저42/);
     assert.equal(hub.api.metricsRoot().querySelectorAll('details').length, 0);
   }
   const article = frontendHarness({ article: { id: 'example' }, pathname: '/AI_Tech_Review/reviews/example/' });
   article.api.mount(); article.api.applyMetrics(metricsSummary('example'));
   assert.match(article.api.metricsRoot().textContent, /이 글 열람11/);
-  assert.doesNotMatch(article.api.metricsRoot().textContent, /방문자수|집계 기준|통계 안내/);
+  assert.doesNotMatch(article.api.metricsRoot().textContent, /방문 브라우저|집계 기준|통계 안내/);
 });
 
 test('compact top controls follow an existing headline and synchronize view counters without another request', () => {
@@ -1806,4 +1808,39 @@ test('a headline that is a direct grid item keeps its original grid siblings', (
   assert.equal(harness.headline.adjacent, undefined, 'the top row must not become another item in the title grid');
   assert.deepEqual(harness.header.children.slice(0, before.length), before);
   assert.match(harness.header.adjacent[0].element.className, /atr-reader-actions-top/);
+});
+
+
+test('visible summaries refresh every minute with GET only and pause while hidden or offline',async()=>{
+  const clock=fakeClock(),h=frontendHarness({clock,useClockDate:true,metricsStorage:true,responseJSON:()=>metricsSummary()});
+  h.api.mount();h.api.startMetrics();await flushPromises();
+  assert.equal(h.calls.length,1);assert.equal(h.calls[0].init.method,'POST');
+  clock.advance(59999);await flushPromises();assert.equal(h.calls.length,1);
+  clock.advance(1);await flushPromises();await flushPromises();assert.equal(h.calls.length,2);assert.equal(h.calls[1].init.method,'GET');
+  h.document.visibilityState='hidden';h.api.resumeMetrics();clock.advance(180000);await flushPromises();assert.equal(h.calls.length,2);
+  h.document.visibilityState='visible';h.api.resumeMetrics();await flushPromises();assert.equal(h.calls.length,3);
+  h.context.navigator.onLine=false;h.api.resumeMetrics();clock.advance(180000);await flushPromises();assert.equal(h.calls.length,3);
+  h.context.navigator.onLine=true;h.api.resumeMetrics();await flushPromises();assert.equal(h.calls.length,4);
+  assert.equal(h.calls.filter(c=>c.init.method==='POST').length,1);
+});
+
+test('automatic summary refresh failure preserves the last counts and backs off instead of inventing zero',async()=>{
+  const clock=fakeClock();let fail=false;
+  const h=frontendHarness({clock,useClockDate:true,metricsStorage:true,responseJSON:()=>{if(fail)throw Error('synthetic outage');return metricsSummary();}});
+  h.api.mount();h.api.startMetrics();await flushPromises();assert.match(h.api.metricsRoot().textContent,/방문 브라우저42/);
+  fail=true;clock.advance(60000);await flushPromises();await flushPromises();
+  assert.equal(h.api.metricsRoot().dataset.state,'stale');assert.match(h.api.metricsRoot().textContent,/방문 브라우저42/);assert.match(h.api.metricsRoot().textContent,/갱신 지연/);
+  const calls=h.calls.length;clock.advance(119999);await flushPromises();assert.equal(h.calls.length,calls);
+  fail=false;clock.advance(1);await flushPromises();await flushPromises();assert.equal(h.api.metricsRoot().dataset.state,'ready');
+});
+
+test('explicit internal mode and recognized browser automation suppress new metrics and like writes while keeping totals readable',async()=>{
+  for(const mode of ['internal','automation']) {
+    const storage=new Map(mode==='internal' ? [['atr-metrics-excluded:/AI_Tech_Review/','1']] : []);
+    const h=frontendHarness({storage,metricsStorage:true,article:{id:'test-review'},responseJSON:()=>metricsSummary('test-review')});
+    if(mode==='automation')h.context.navigator.webdriver=true;
+    h.api.mount();h.api.startMetrics();await flushPromises();await h.api.like();await h.api.recordMetrics('copy');
+    assert.equal(h.calls.length,1);assert.equal(h.calls[0].init.method,'GET');assert.equal(h.calls[0].init.credentials,'omit');
+    assert.equal(h.api.metricsRoot().dataset.state,'ready');assert.ok(h.articleElement.adjacent[0].element.querySelectorAll('button').some(b=>b.dataset.readerAction==='like' && b.disabled));
+  }
 });

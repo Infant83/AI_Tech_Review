@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "ASSET-ca085b84-418c-4200-8bdd-ff3bb000b6c4",
-  "record_version": 5,
+  "record_version": 6,
   "asset_key": "reader-api",
   "name": "동적 독자·학습 API",
   "status": "active",
@@ -13,7 +13,8 @@
   ],
   "data_classification": [
     "계정·세션·필기·공유 권한",
-    "공개 글 ID별·KST 일별 집계 열람과 현재 좋아요; 개인 식별정보 제외"
+    "공개 글 ID별·KST 일별 집계 열람과 현재 좋아요; 개인 식별정보 제외",
+    "최근180초 활동 추정을 위한 UTCday별 별도 해시·단기 만료값; 공개에는 숫자/정의/조회시각만"
   ],
   "source_references": [
     ".automation/cloudflare/reader-engagement/src/worker.js",
@@ -54,11 +55,20 @@
       "existing_access_boundary": "config200·익명me200/accountnull·notebooks401의 전후 응답 해시 동일",
       "preservation": "7개 binding metadata/runtime/handlers 동일·etag만 변경, 비밀값 요청/검사 아님",
       "database_migration_or_direct_write": false
+    },
+    "presence_refresh_candidate_20261130": {
+      "run_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
+      "status": "source_prepared_not_yet_runtime_or_deployed",
+      "sources": [
+        ".automation/cloudflare/reader-engagement/src/presence.js",
+        ".automation/cloudflare/reader-engagement/migrations/0007_presence.sql"
+      ],
+      "boundary": "기존 D1의 별도 단기 table/index와공개 aggregate route. URL/글별동선·계정·노트·원ID/IP 저장0. 180초활동window·기존10분정리·UTCday6000admission, rollback시잔여table행정리계획. 실제적용/복원/계정전체요금검증은후속결과전."
     }
   },
   "lifecycle": {
     "retirement_trigger": "기능 종료·서비스 대체 시 의존 관계·데이터 보존·권한 회수를 확인",
     "recovery_reference": "SITE_OPERATIONS.md"
   },
-  "updated_at": "2026-11-15T07:58:19.390049Z"
+  "updated_at": "2026-11-30T09:30:01.299072+00:00"
 }

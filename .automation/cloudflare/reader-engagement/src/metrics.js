@@ -44,10 +44,12 @@ async function limit(env,key,window,maximum,now) {
   if (!Number(result.meta?.changes || 0)) throw new ApiError('rate_limited',429);
 }
 
-function excludedRequest(request) {
+export function excludedAutomation(request) {
   const purpose=`${request.headers.get('Sec-Purpose') || ''} ${request.headers.get('Purpose') || ''}`;
-  return /prefetch|prerender/i.test(purpose) || /bot\b|spider|crawler|headlesschrome|lighthouse|facebookexternalhit|preview/i.test(request.headers.get('User-Agent') || '') ||
-    request.headers.get('Sec-GPC')==='1' || request.headers.get('DNT')==='1';
+  return request.headers.get('X-ATRL-Internal')==='1' || /prefetch|prerender/i.test(purpose) || /bot\b|spider|crawler|headlesschrome|lighthouse|facebookexternalhit|preview/i.test(request.headers.get('User-Agent') || '');
+}
+export function excludedRequest(request) {
+  return excludedAutomation(request) || request.headers.get('Sec-GPC')==='1' || request.headers.get('DNT')==='1';
 }
 
 export async function recordMetrics(request,env) {

@@ -35,6 +35,8 @@ LECTURE_READER_PAGE = "lectures/reader/index.html"
 FRONTEND_DIR = ROOT / ".automation/reader-engagement/frontend"
 ASSET_EXCEPTIONS = ROOT / ".automation/reader-engagement/public-asset-exceptions.json"
 ASSETS = {
+    "reader-activity.js": "assets/reader-activity.js",
+    "reader-activity.css": "assets/reader-activity.css",
     "reader-engagement.js": "assets/reader-engagement.js",
     "reader-updates.js": "assets/reader-updates.js",
     "reader-engagement.css": "assets/reader-engagement.css",
@@ -165,10 +167,12 @@ def enrich_html(text: str, relative_path: str, article: dict | None,
         return html.escape(prefix + "assets/" + name + suffix, quote=True)
     head = (f'<!-- {BLOCKS[0]} -->\n'
             f'<link rel="manifest" href="{html.escape(prefix, quote=True)}app.webmanifest">\n'
+            f'<link rel="stylesheet" href="{asset_href("reader-activity.css")}">\n'
             f'<link rel="stylesheet" href="{asset_href("reader-engagement.css")}">\n'
             f'<!-- End {BLOCKS[0]} -->\n')
     controls = (f'<!-- {BLOCKS[1]} -->\n'
                 f'<script type="application/json" id="reader-engagement-config">{json_script(config)}</script>\n'
+                f'<script defer src="{asset_href("reader-activity.js")}"></script>\n'
                 f'<script defer src="{asset_href("reader-engagement.js")}"></script>\n'
                 f'<script defer src="{asset_href("reader-updates.js")}"></script>\n'
                 f'<!-- End {BLOCKS[1]} -->\n')
@@ -345,7 +349,7 @@ def enrich_site(site_dir: Path, *, revision: str | None = None, frontend_dir: Pa
     updates = build_updates(site_dir, previous)
     validate_updates(updates)
     asset_versions = {name: hashlib.sha256(payloads[ASSETS[name]]).hexdigest()[:12]
-                      for name in ("reader-engagement.js", "reader-engagement.css", "reader-updates.js")}
+                      for name in ("reader-engagement.js", "reader-engagement.css", "reader-updates.js", "reader-activity.js", "reader-activity.css")}
     for target, payload in payloads.items():
         write_changed(site_dir / target, payload)
     content_versions = {path: item["revision"] for item in updates["articles"] for path in item["paths"]}

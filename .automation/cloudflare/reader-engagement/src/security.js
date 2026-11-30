@@ -73,7 +73,7 @@ export function responseHeaders(request, env) {
     headers.set('Access-Control-Allow-Origin', origin);
     headers.set('Access-Control-Allow-Credentials', 'true');
     headers.set('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
-    headers.set('Access-Control-Allow-Headers', 'Content-Type');
+    headers.set('Access-Control-Allow-Headers', 'Content-Type, X-ATRL-Internal');
     headers.set('Access-Control-Max-Age', '600');
   }
   return headers;

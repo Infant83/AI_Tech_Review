@@ -37,7 +37,8 @@ class InsightsSiteTests(unittest.TestCase):
             self.assertEqual(lecture["path"], "/AI_Tech_Review/archive/files/lecture-one.pdf")
 
     def test_generation_is_deterministic_escaped_and_not_instrumented(self):
-        payloads = {"assets/reader-insights.js": b"test js", "assets/reader-insights.css": b"test css"}
+        payloads = {"assets/reader-insights.js": b"test js", "assets/reader-insights.css": b"test css",
+                    "assets/reader-activity.js": b"presence js", "assets/reader-activity.css": b"presence css"}
         self.assertEqual(insights.generate(self.root, self.articles, asset_payloads=payloads), 2)
         self.assertEqual(insights.generate(self.root, self.articles, asset_payloads=payloads), 0)
         for name in insights.PAGES:
@@ -45,6 +46,8 @@ class InsightsSiteTests(unittest.TestCase):
             self.assertIn("reader-insights-config", html)
             self.assertNotIn("<제목>", html)
             self.assertNotIn("reader-engagement.js", html)
+            self.assertIn("reader-activity.js?v=", html)
+            self.assertIn("reader-activity.css?v=", html)
             self.assertEqual(reader.enrich_html(html, name, None), html)
             self.assertIn("<table>", html)
             self.assertIn("methods/#reader-metrics", html)
@@ -61,7 +64,8 @@ class InsightsSiteTests(unittest.TestCase):
         (self.root / "insights").mkdir()
         (self.root / "insights/index.html").symlink_to(self.root / self.review["href"])
         with self.assertRaises(ValueError):
-            insights.generate(self.root, self.articles, asset_payloads={"assets/reader-insights.js": b"js", "assets/reader-insights.css": b"css"})
+            insights.generate(self.root, self.articles, asset_payloads={"assets/reader-insights.js": b"js", "assets/reader-insights.css": b"css",
+                "assets/reader-activity.js": b"presence js", "assets/reader-activity.css": b"presence css"})
 
 
 if __name__ == "__main__":

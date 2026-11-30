@@ -675,7 +675,7 @@ test('metric writes validate Origin, strict fields, UUIDs, article catalog and b
 test('prefetch, common crawlers and browser privacy opt-outs do not inflate metrics',async t=>{
   const f=await fixture(t);
   await f.sync();
-  for(const headers of [{'Sec-Purpose':'prefetch;prerender'},{Purpose:'prefetch'},{'User-Agent':'Googlebot/2.1'},{'User-Agent':'HeadlessChrome/123'},{'Sec-GPC':'1'},{DNT:'1'}]) {
+  for(const headers of [{'Sec-Purpose':'prefetch;prerender'},{Purpose:'prefetch'},{'User-Agent':'Googlebot/2.1'},{'User-Agent':'HeadlessChrome/123'},{'Sec-GPC':'1'},{DNT:'1'},{'X-ATRL-Internal':'1'}]) {
     assert.equal((await postMetric(f,metricEvent(item().id),{headers})).status,200);
   }
   const summary=await (await f.request('/v1/metrics')).json();
@@ -940,4 +940,19 @@ test('discovery migration recovers retained actual days and likes without invent
   assert.equal(historical.articles[0].periodOpens,0,'unknown historical daily opens remain unfilled');
   assert.equal(historical.articles[0].periodLikes,1,'existing current like has its actual creation date');
   assert.equal((await f.db.prepare('SELECT opens FROM metrics_state').first()).opens,10,'daily baseline did not replay all-time triggers');
+});
+
+
+test('internal and known automated likes do not change retained likes; ordinary privacy choice still permits an explicit like',async t=>{
+  const f=await fixture(t);await f.sync();const who=await f.register();
+  const path=`/v1/articles/${item().id}/like`;
+  for(const headers of [{'X-ATRL-Internal':'1'},{'User-Agent':'HeadlessChrome/150'},{'User-Agent':'Googlebot/2.1'}]) {
+    const response=await f.request(path,{method:'PUT',cookie:who.cookie,body:{liked:true},headers});
+    assert.equal(response.status,200);const body=await response.json();assert.equal(body.excluded,true);assert.equal(body.count,0);assert.equal(body.liked,false);
+  }
+  assert.equal((await f.db.prepare('SELECT COUNT(*) n FROM likes').first()).n,0);
+  const ordinary=await f.request(path,{method:'PUT',cookie:who.cookie,body:{liked:true},headers:{DNT:'1'}});
+  assert.equal(ordinary.status,200);assert.equal((await ordinary.json()).count,1);
+  const preserve=await f.request(path,{method:'PUT',cookie:who.cookie,body:{liked:false},headers:{'X-ATRL-Internal':'1'}});
+  assert.equal((await preserve.json()).count,1,'opting out does not silently delete historical likes');
 });

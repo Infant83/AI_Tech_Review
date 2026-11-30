@@ -122,13 +122,14 @@ test("a retained daily zero from non-open activity is valid and remains zero in 
 
 // Run the shipped startup and change handlers against a small DOM, rather than
 // calling summarize directly: a failed derived total must hide an earlier scope.
-async function mountedInsights(insightsValue, discoveryValue, { summaryMarkup = true } = {}) {
+async function mountedInsights(insightsValue, discoveryValue, { summaryMarkup = true, visibility = "visible", online = true, fetchBehavior } = {}) {
   class Element {
     constructor() { this.children = []; this.dataset = {}; this.style = {}; this.attributes = {}; this.listeners = new Map(); this.textContent = ""; this.value = ""; }
     setAttribute(key, value) { this.attributes[key] = String(value); }
     getAttribute(key) { return this.attributes[key] || null; }
     appendChild(child) { this.children.push(child); return child; }
     replaceChildren(...children) { this.children = children; }
+    contains(child) { return this === child || this.children.some(item => item && typeof item.contains === "function" && item.contains(child)); }
     addEventListener(type, listener) { this.listeners.set(type, listener); }
     emit(type) { return this.listeners.get(type)?.({ preventDefault() {} }); }
     get selectedIndex() { return this.options.findIndex(option => option.value === this.value); }
@@ -146,23 +147,46 @@ async function mountedInsights(insightsValue, discoveryValue, { summaryMarkup = 
   ]) {
     const select = get("insights-" + id); select.options = options.map(value => ({ value, textContent: value })); select.value = selected;
   }
-  const fetches = [];
+  for (const id of ["popular", "categories", "daily", "article-table", "category-table", "daily-table"]) get("insights-results").appendChild(get("insights-" + id));
+  const fetches = [], timers = new Map(), windowListeners = new Map(), documentListeners = new Map();
+  let now = 0, timerID = 0;
+  const later = (callback, delay = 0) => { const id = ++timerID; timers.set(id, { at: now + delay, callback }); return id; };
+  const clear = id => timers.delete(id);
+  const flush = () => new Promise(resolve => setImmediate(resolve));
+  async function advance(milliseconds) {
+    const target = now + milliseconds;
+    while (true) {
+      const due = [...timers].filter(([, timer]) => timer.at <= target).sort((a, b) => a[1].at - b[1].at || a[0] - b[0])[0];
+      if (!due) break;
+      now = due[1].at; timers.delete(due[0]); due[1].callback(); await flush();
+    }
+    now = target; await flush();
+  }
+  class ClockDate extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return now; } }
+  const listen = target => (type, callback) => { if (!target.has(type)) target.set(type, []); target.get(type).push(callback); };
+  const emit = (target, type, event = {}) => { for (const listener of target.get(type) || []) listener(event); };
+  const reply = body => ({ ok: true, headers: { get() { return null; } }, text: async () => JSON.stringify(body) });
   const optionalSummary = new Set(["insights-total-opens", "insights-total-likes", "insights-total-articles"]);
   const find = id => !summaryMarkup && optionalSummary.has(id) ? null : get(id);
   const context = {
-    document: { readyState: "complete", documentElement: new Element(), getElementById: find, createElement: () => new Element(), createElementNS: () => new Element() },
-    window: { addEventListener() {} }, localStorage: { getItem() { return null; }, setItem() {} },
+    document: { readyState: "complete", visibilityState: visibility, prerendering: false, activeElement: null, documentElement: new Element(), getElementById: find, createElement: () => new Element(), createElementNS: () => new Element(), addEventListener: listen(documentListeners) },
+    window: { addEventListener: listen(windowListeners) }, navigator: { onLine: online }, localStorage: { getItem() { return null; }, setItem() {} },
     location: { href: "https://infant83.io/AI_Tech_Review/insights/?kind=review" }, history: { replaceState() {} },
-    URL, TextEncoder, TextDecoder, AbortController, Intl, setTimeout, clearTimeout,
+    URL, TextEncoder, TextDecoder, AbortController, Intl, Date: ClockDate, setTimeout: later, clearTimeout: clear,
     fetch: async (url, options) => {
       fetches.push({ url, options });
+      if (fetchBehavior) {
+        const custom = fetchBehavior(url, options, fetches.length, reply);
+        if (custom !== undefined) return await custom;
+      }
       const body = url.includes("/v1/insights?") ? insightsValue : discoveryValue;
-      return { ok: true, headers: { get() { return null; } }, text: async () => JSON.stringify(body) };
+      return reply(typeof body === "function" ? body(url) : body);
     }
   };
   vm.runInNewContext(fs.readFileSync(require.resolve("../reader-insights.js"), "utf8"), context);
-  await new Promise(resolve => setImmediate(resolve));
-  return { get: id => find("insights-" + id), fetches };
+  await flush();
+  return { get: id => find("insights-" + id), fetches, advance, flush, reply, context, timers,
+    emitWindow: (type, event) => emit(windowListeners, type, event), emitDocument: (type, event) => emit(documentListeners, type, event) };
 }
 
 test("kind and ranking change handlers hide stale scope after likes or opens sum overflow", async () => {
@@ -211,4 +235,128 @@ test("cached earlier insights markup keeps charts working without the new summar
   failed.get("kind").value = "all"; assert.doesNotThrow(() => failed.get("kind").emit("change"));
   assert.equal(failed.get("status").dataset.state, "error"); assert.equal(failed.get("results").hidden, true);
   assert.equal(ui.fetches.length, 2); assert.equal(failed.fetches.length, 2);
+});
+
+
+test("visible online statistics refresh once per minute using only aggregate GETs", async () => {
+  const ui = await mountedInsights(clone(raw), clone(discoveryRaw));
+  assert.equal(ui.fetches.length, 2);
+  await ui.advance(59999); assert.equal(ui.fetches.length, 2);
+  await ui.advance(1); assert.equal(ui.fetches.length, 4);
+  await ui.advance(60000); assert.equal(ui.fetches.length, 6);
+  assert.ok(ui.fetches.every(({ options }) => options.method === "GET" && options.credentials === "omit" && options.cache === "no-store" && options.body === undefined));
+});
+
+test("hidden, offline and pagehide views stop refresh; returning events coalesce into one query", async () => {
+  const ui = await mountedInsights(clone(raw), clone(discoveryRaw));
+  await ui.advance(1000);
+  ui.context.document.visibilityState = "hidden"; ui.emitDocument("visibilitychange");
+  await ui.advance(180000); assert.equal(ui.fetches.length, 2);
+  ui.context.document.visibilityState = "visible";
+  ui.emitDocument("visibilitychange"); ui.emitWindow("focus"); ui.emitWindow("pageshow"); await ui.flush();
+  assert.equal(ui.fetches.length, 4);
+  ui.context.navigator.onLine = false; ui.emitWindow("offline");
+  await ui.advance(180000); assert.equal(ui.fetches.length, 4);
+  ui.context.navigator.onLine = true; ui.emitWindow("online"); ui.emitWindow("focus"); await ui.flush();
+  assert.equal(ui.fetches.length, 6);
+  ui.emitWindow("pagehide"); await ui.advance(180000); assert.equal(ui.fetches.length, 6);
+  ui.emitWindow("pageshow", { persisted: true }); ui.emitWindow("focus"); await ui.flush();
+  assert.equal(ui.fetches.length, 8);
+});
+
+test("initially hidden or offline views wait until eligible without recording events", async () => {
+  for (const state of [{ visibility: "hidden" }, { online: false }]) {
+    const ui = await mountedInsights(clone(raw), clone(discoveryRaw), state);
+    assert.equal(ui.fetches.length, 0); await ui.advance(180000); assert.equal(ui.fetches.length, 0);
+    ui.context.document.visibilityState = "visible"; ui.context.navigator.onLine = true;
+    ui.emitDocument("visibilitychange"); ui.emitWindow("online"); await ui.flush();
+    assert.equal(ui.fetches.length, 2); assert.equal(ui.get("status").dataset.state, "ready");
+  }
+});
+
+test("automatic failures retain the last successful values and time with bounded backoff", async () => {
+  let fail = false;
+  const ui = await mountedInsights(clone(raw), clone(discoveryRaw), { fetchBehavior() { if (fail) throw Error("offline"); } });
+  const total = ui.get("total-opens").textContent, range = ui.get("range").textContent;
+  fail = true; await ui.advance(60000);
+  assert.equal(ui.fetches.length, 4); assert.equal(ui.get("results").hidden, false);
+  assert.equal(ui.get("total-opens").textContent, total); assert.equal(ui.get("range").textContent, range);
+  assert.equal(ui.get("status").dataset.state, "stale"); assert.match(ui.get("status").textContent, /마지막 조회 결과/);
+  ui.get("ranking").value = "likes"; ui.get("ranking").emit("change");
+  assert.equal(ui.get("status").dataset.state, "stale", "a filter render must retain the stale warning");
+  await ui.advance(119999); assert.equal(ui.fetches.length, 4);
+  fail = false; await ui.advance(1); assert.equal(ui.fetches.length, 6);
+  assert.equal(ui.get("status").dataset.state, "ready");
+  await ui.advance(60000); assert.equal(ui.fetches.length, 8);
+});
+
+test("automatic queries do not clear results in flight and cannot overlap", async () => {
+  const waiting = [];
+  const ui = await mountedInsights(clone(raw), clone(discoveryRaw), { fetchBehavior(url, options, index) {
+    if (index > 2) return new Promise(resolve => waiting.push({ url, options, resolve }));
+  } });
+  const range = ui.get("range").textContent;
+  await ui.advance(60000); assert.equal(waiting.length, 2);
+  ui.emitWindow("focus"); ui.emitDocument("visibilitychange"); await ui.flush();
+  assert.equal(ui.fetches.length, 4); assert.equal(ui.get("results").hidden, false);
+  assert.equal(ui.get("range").textContent, range);
+  for (const row of waiting) row.resolve(ui.reply(row.url.includes("/v1/insights?") ? clone(raw) : clone(discoveryRaw)));
+  await ui.flush(); assert.equal(ui.get("status").dataset.state, "ready");
+});
+
+test("focused result links remain intact until focus leaves before an automatic redraw", async () => {
+  const discovery = clone(discoveryRaw);
+  const ui = await mountedInsights(clone(raw), discovery);
+  const link = ui.get("popular").children[0].children[0].children[0].children[0];
+  ui.context.document.activeElement = link;
+  const total = ui.get("total-likes").textContent, range = ui.get("range").textContent;
+  discovery.articles[0].likes = 8;
+  await ui.advance(60000);
+  assert.equal(ui.get("total-likes").textContent, total); assert.equal(ui.get("range").textContent, range);
+  assert.equal(ui.get("popular").children[0].children[0].children[0].children[0], link);
+  ui.context.document.activeElement = null; ui.get("results").emit("focusout"); await ui.advance(0);
+  assert.equal(ui.get("total-likes").textContent, "8");
+  assert.equal(ui.get("status").dataset.state, "ready");
+});
+
+test("filter changes abort an older query and late responses cannot restore its scope", async () => {
+  const waiting = [];
+  const ui = await mountedInsights(clone(raw), clone(discoveryRaw), { fetchBehavior(url, options, index) {
+    if (index > 2 && index <= 4) return new Promise(resolve => waiting.push({ url, options, resolve }));
+    if (index > 4) {
+      const range = { period: "30d", from: "2026-10-17", to: "2026-11-15" };
+      return ui.reply(url.includes("/v1/insights?") ? { ...clone(raw), range } : { ...clone(discoveryRaw), range });
+    }
+  } });
+  await ui.advance(60000); assert.equal(waiting.length, 2);
+  ui.get("period").value = "30d"; await ui.get("period").emit("change");
+  assert.ok(waiting.every(row => row.options.signal.aborted));
+  assert.match(ui.get("range").textContent, /2026-10-17/);
+  for (const row of waiting) row.resolve(ui.reply(row.url.includes("/v1/insights?") ? clone(raw) : clone(discoveryRaw)));
+  await ui.flush(); assert.match(ui.get("range").textContent, /2026-10-17/);
+  assert.equal(ui.fetches.length, 6);
+});
+
+test("a fresh KST day updates the range without a new page load", async () => {
+  let changed = false;
+  const nextRange = { period: "7d", from: "2026-11-10", to: "2026-11-16" };
+  const ui = await mountedInsights(() => changed ? { ...clone(raw), range: nextRange, generatedAt: "2026-11-15T15:00:01Z" } : clone(raw), () => changed ? { ...clone(discoveryRaw), range: nextRange } : clone(discoveryRaw));
+  changed = true; await ui.advance(60000);
+  assert.equal(ui.get("status").dataset.state, "ready");
+  assert.match(ui.get("range").textContent, /2026-11-10 — 2026-11-16/);
+});
+
+
+test("a hidden in-flight initial query is cancelled and eligible return retries immediately", async () => {
+  const waiting = [];
+  const ui = await mountedInsights(clone(raw), clone(discoveryRaw), { fetchBehavior(url, options, index) {
+    if (index <= 2) return new Promise(resolve => waiting.push({ url, options, resolve }));
+  } });
+  assert.equal(ui.fetches.length, 2); await ui.advance(100);
+  ui.context.document.visibilityState = "hidden"; ui.emitDocument("visibilitychange");
+  assert.ok(waiting.every(row => row.options.signal.aborted));
+  ui.context.document.visibilityState = "visible"; ui.emitDocument("visibilitychange"); await ui.flush();
+  assert.equal(ui.fetches.length, 4); assert.equal(ui.get("status").dataset.state, "ready");
+  for (const row of waiting) row.resolve(ui.reply(row.url.includes("/v1/insights?") ? { ...clone(raw), articles: [] } : clone(discoveryRaw)));
+  await ui.flush(); assert.equal(ui.get("status").dataset.state, "ready");
 });

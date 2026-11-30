@@ -266,7 +266,7 @@ npx wrangler deploy
 
 ### 글 카드와 기간별 인기순 탐색
 
-`0003_review_discovery.sql` 적용 후 `GET /v1/discovery`를 사용한다. 기존 글·아이콘·GitHub Pages 구성은 바꾸지 않는다. 이 경로는 공개된 활성 카탈로그의 글 ID와 집계 숫자만 반환하고, 개인별 좋아요 여부나 읽은 글 이력을 공개하지 않는다. 쿠키가 필요 없으며 기기 세션을 만들거나 갱신하지 않는다. 응답은 `Cache-Control: public, max-age=30`, `Vary: Origin`으로 최대 30초의 브라우저 캐시를 허용한다. 이는 별도 서버 캐시나 새로운 Cloudflare 유료 서비스를 추가한 것이 아니다. 클라이언트의 `no-store` 요청은 새 읽기를 수행할 수 있다.
+`0003_review_discovery.sql` 적용 후 `GET /v1/discovery`를 사용한다. 기존 글·아이콘·GitHub Pages 구성은 바꾸지 않는다. 이 경로는 공개된 활성 카탈로그의 글 ID와 집계 숫자만 반환하고, 개인별 좋아요 여부나 읽은 글 이력을 공개하지 않는다. 쿠키가 필요 없으며 기기 세션을 만들거나 갱신하지 않는다. 응답은 `Cache-Control: public, max-age=30`, `Vary: Origin`으로 최대 30초의 브라우저 캐시를 허용한다. 2026-11-30 자동 갱신부터7/30/90일 공개 집계에 PoP별30초 Cache API도 사용한다. 캐시에는 허용된 집계 body만 저장하고 Cookie/인증·CORS 응답은 저장하지 않는다. `all`/custom 범위는 기존 직접 조회를 유지한다. 자동/수동 조회 결과는 최대30초 이전 snapshot일 수 있어 generatedAt을 표시한다. 새 유료 서비스는 추가하지 않는다.
 
 ```json
 {
@@ -362,3 +362,16 @@ D1 outbox가 원본이며 Queue 메시지에는 이벤트·기기 식별자만 �
 현재 HTML 호스팅과 API가 나뉘어 있어, 추후 Cloudflare 정적 호스팅이나 다른 프레임워크로 옮길 때도 기존 URL·아이콘·API 계약을 유지할 수 있다. D1 데이터는 내보내어 이전할 수 있지만 endpoint·구독키·세션 해시도 개인정보로 보호해야 한다. 푸시 구독은 origin·service worker scope·VAPID 공개키에 연결되므로 이 세 가지를 바꾸면 사용자 재구독이 필요할 수 있다. 계정, 검색, 댓글, AI는 같은 API 뒤에 별도 기능과 권한 체계로 추가한다.
 
 공식 근거: [Workers 요금](https://developers.cloudflare.com/workers/platform/pricing/), [D1 요금](https://developers.cloudflare.com/d1/platform/pricing/), [D1 한도와 batch 예외](https://developers.cloudflare.com/d1/platform/limits/), [Queues 요금](https://developers.cloudflare.com/queues/platform/pricing/).
+
+## 2026-11-30 자동 갱신·활동 상태·내부 이용 제외
+
+공개 화면은 보이는 온라인 상태에서60초마다 통계 GET을 갱신하며 숨김/오프라인·중복 요청·오류 backoff·이전 정상값/조회시각을 보존한다. `reader-activity.js`는 지원되는 공개 HTML에만 연결하고 개인/로컬 PDF 리더에는 넣지 않는다. presence는 같은 브라우저 난수ID를 탭끼리 공유하지만 서버에는 UTCday별 별도 hash·seen/expiry만 저장한다.
+
+- `POST /v1/presence` `{visitorId}`: Origin/512B/UUID를 검사한60초 신호,50초 같은ID cooldown·180초 TTL. 개인정보/알려진 자동화·`X-ATRL-Internal:1` 제외는 DB접근 전에 반환한다.
+- `GET /v1/presence`: 인자 없이 `{ok,activeBrowsers,windowSeconds:180,generatedAt,limited}` 공개 집계만 반환한다. 미확인/제한일 때 `activeBrowsers:null`이며0명으로 꾸미지 않는다. 표시는 최근3분 활동 브라우저 추정으로 정의한다.
+- admission은 UTCday별6000, 회전IP hash별600/hour, active guard1000이다.6000은 전체Worker 요청·D1요금의hard cap이 아니고 동시 race/거절도 소모할 수 있는 보수적 수집 예산이다. 하루 종일 활동한 브라우저 약4개 수준에서 종료될 수 있으며 필요하면 기존 회차에서 실제 사용량/비용과 함께 재평가한다. 같은NAT의 여러 이용·누락 신호/제외/캐시 때문에 완전한 사람 수나 동시연결 수로 해석하지 않는다.
+- 새0007 migration은 단기 table/index만 추가한다. 기존10분 cron에 만료 행 삭제를 합치며 누적 통계·개인 자료를 건드리지 않는다.
+
+하단 ‘집계·내 이용 설정’의 기기별 제외는 새방문/열람·공유/복사·presence와 새좋아요 입력을 막는 자기선언이며 직원 인증이나 관리자 권한이 아니다. `X-ATRL-Internal:1`도 제외용일 뿐 접근권한을 부여하지 않는다. 수집용 API는GET/읽기와POST/쓰기의경계를 유지한다. DNT/GPC만으로 명시적좋아요 기능을 막지는 않는다. 기존좋아요/알림구독은 유지하고 과거내부이용을 임의로차감하지 않는다. 원문/계정/노트·ID/IP를 공개하지 않는다.
+
+**되돌림:** 기존Pages/Worker판본과 비공개DB백업을 적용전 보존한다. 구Worker로돌리면 새presenceroute가없어 신호수집은중단되지만 prune도없어진다. 담당자는 동시에 새임시 `metrics_presence`행만 정리해 잔여일별hash가 방치되지 않게 한다. 기존통계/개인DB를복원하거나 table/schema·migration이력을삭제하지 않는다. 새table은구코드와호환되게남기고 재적용전조회한다.

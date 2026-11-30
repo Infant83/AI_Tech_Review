@@ -152,13 +152,14 @@
   var readAllRequest = null;
   var metricsRoot = null, metricsFields = {}, metricsStatus = null, metricsRequest = null, metricsRefreshQueued = false, metricsWrites = 0, metricsGeneration = 0, metricsOpenStarted = false;
   var metricsVisitor = null, metricsStorageChecked = false;
+  var metricsTimer = null, metricsFailures = 0, metricsLastSuccess = null, metricsLastAttempt = 0, metricsSuspended = false;
   var reviewHub = !article && (location.pathname === scope || location.pathname === scope + "index.html" || location.pathname === scope.slice(0, -1) || location.pathname === scope + "en/" || location.pathname === scope + "en/index.html");
   var metricsText = english ? {
-    title: "Reader activity", visitors: "Visitors", opens: "Article opens", shares: "Shares · copies",
+    title: "Reader activity", visitors: "Visitor browsers", opens: "Article opens", shares: "Shares · copies",
     subscribers: "Alert subscriptions", articleOpens: "This article opened", articleShares: "Shared · copied",
     unavailable: "Counts temporarily unavailable", deviceUnit: " devices"
   } : {
-    title: "독자 활동", visitors: "방문자수", opens: "글 열람", shares: "공유·복사",
+    title: "독자 활동", visitors: "방문 브라우저", opens: "글 열람", shares: "공유·복사",
     subscribers: "알림 구독", articleOpens: "이 글 열람", articleShares: "공유·복사",
     unavailable: "통계를 잠시 불러올 수 없어요", deviceUnit: "기기"
   };
@@ -573,9 +574,11 @@
     var controller = typeof AbortController === "function" ? new AbortController() : null;
     var timer = controller ? window.setTimeout(function () { controller.abort(); }, 12000) : null;
     try {
+      var headers = body === undefined ? { Accept: "application/json" } : { Accept: "application/json", "Content-Type": "application/json" };
+      if (internalTraffic() && method && method !== "GET") headers["X-ATRL-Internal"] = "1";
       var response = await fetch(apiBase + path, {
         method: method || "GET", mode: "cors", credentials: credentials || "include", cache: "no-store",
-        headers: body === undefined ? { Accept: "application/json" } : { Accept: "application/json", "Content-Type": "application/json" },
+        headers: headers,
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: controller ? controller.signal : undefined
       });
@@ -593,7 +596,11 @@
     } finally { if (timer !== null) window.clearTimeout(timer); }
   }
   function metricsTracked() {
-    return navigator.globalPrivacyControl !== true && !/^(1|yes)$/i.test(String(navigator.doNotTrack || window.doNotTrack || ""));
+    return !internalTraffic() && navigator.webdriver !== true && navigator.globalPrivacyControl !== true && !/^(1|yes)$/i.test(String(navigator.doNotTrack || window.doNotTrack || ""));
+  }
+  function internalTraffic() {
+    if (navigator.webdriver === true) return true;
+    try { return window.ATRLTraffic ? window.ATRLTraffic.excluded() : localStorage.getItem("atr-metrics-excluded:" + scope) === "1"; } catch (_) { return false; }
   }
 
   function metricsUUID() {
@@ -687,7 +694,9 @@
     Object.keys(metricsFields).forEach(function (key) { metricsFields[key].forEach(function (field) { field.textContent = new Intl.NumberFormat(english ? "en-US" : "ko-KR").format(values[key]); }); });
 
     if (metricsRoot) { metricsRoot.dataset.state = "ready"; metricsRoot.removeAttribute("title"); }
-    if (metricsStatus) metricsStatus.textContent = "";
+    metricsFailures = 0; metricsLastSuccess = Date.now();
+    if (metricsStatus) metricsStatus.textContent = (english ? "Checked " : "조회 ")
+      + new Date(metricsLastSuccess).toLocaleTimeString(english ? "en-GB" : "ko-KR", { hour12: false });
   }
   async function metricsCall(type) {
     var generation, writing = false;
@@ -701,15 +710,23 @@
         body = { type: type, visitorId: visitorId, eventId: eventId, articleId: article ? article.id : null };
       }
       generation = ++metricsGeneration;
+      metricsLastAttempt = Date.now();
       if (body) { writing = true; metricsWrites += 1; }
       var result = await withDeadline(request(path, body ? "POST" : "GET", body, "omit"), 5000, "metrics_timeout");
       if (generation === metricsGeneration) applyMetrics(result);
     } catch (_) {
-      if (generation === metricsGeneration && metricsRoot && metricsRoot.dataset.state !== "ready") {
-        metricsRoot.dataset.state = "error"; metricsRoot.setAttribute("title", metricsText.unavailable);
-        if (metricsStatus) metricsStatus.textContent = metricsText.unavailable;
+      if (generation === metricsGeneration && metricsRoot) {
+        metricsFailures++;
+        if (metricsLastSuccess !== null) {
+          metricsRoot.dataset.state = "stale";
+          if (metricsStatus) metricsStatus.textContent = (english ? "Update delayed · last check " : "갱신 지연 · 마지막 조회 ")
+            + new Date(metricsLastSuccess).toLocaleTimeString(english ? "en-GB" : "ko-KR", { hour12: false });
+        } else {
+          metricsRoot.dataset.state = "error"; metricsRoot.setAttribute("title", metricsText.unavailable);
+          if (metricsStatus) metricsStatus.textContent = metricsText.unavailable;
+        }
       }
-    } finally { if (writing) { metricsWrites -= 1; flushMetricsRefresh(); } }
+    } finally { if (writing) { metricsWrites -= 1; flushMetricsRefresh(); } scheduleMetrics(); }
   }
   function flushMetricsRefresh() {
     if (metricsRefreshQueued && !metricsRequest && metricsWrites === 0) { metricsRefreshQueued = false; void refreshMetrics(); }
@@ -720,6 +737,7 @@
     metricsRequest = metricsCall().finally(function () {
       metricsRequest = null;
       flushMetricsRefresh();
+      scheduleMetrics();
     });
     return metricsRequest;
   }
@@ -729,14 +747,29 @@
     return metricsCall(type);
   }
   function startMetrics() {
-    if (!metricsRoot || !metricsForeground() || metricsOpenStarted) return;
+    if (!metricsRoot || !metricsOnline() || metricsOpenStarted) return;
     metricsOpenStarted = true;
     if (metricsVisitorId()) void recordMetrics("open");
     else void refreshMetrics();
   }
   function metricsPageShow(event) {
-    if (event && event.persisted && metricsRoot && metricsForeground()) { void refreshMetrics(true); return; }
+    if (event && event.persisted && metricsRoot && metricsOnline()) { void refreshMetrics(true); return; }
     startMetrics();
+  }
+  function clearMetricsTimer() { if (metricsTimer !== null) { window.clearTimeout(metricsTimer); metricsTimer = null; } }
+  function metricsOnline() { return !metricsSuspended && navigator.onLine !== false && metricsForeground(); }
+  function scheduleMetrics() {
+    clearMetricsTimer(); if (!metricsRoot || !metricsOnline()) return;
+    metricsTimer = window.setTimeout(function () {
+      metricsTimer = null; if (!metricsOnline()) return;
+      void refreshMetrics(); if (article && !state.likeBusy) void loadLikes(true);
+    }, Math.min(300000, 60000 * Math.pow(2, Math.min(metricsFailures, 3))));
+  }
+  function resumeMetrics() {
+    if (!metricsRoot || !metricsOnline()) { clearMetricsTimer(); return; }
+    if (!metricsOpenStarted) { startMetrics(); return; }
+    if (metricsRequest || metricsWrites > 0 || Date.now() - metricsLastAttempt < 1000) { scheduleMetrics(); return; }
+    clearMetricsTimer(); void refreshMetrics(); if (article && !state.likeBusy) void loadLikes(true);
   }
   function ensureDevice() {
     if (deviceSessionKnown) return Promise.resolve();
@@ -781,7 +814,7 @@
   function updateButtons() {
     subscriptionButtons.forEach(subscriptionButtonLabel);
     likeButtons.forEach(function (element) {
-      element.disabled = state.likeBusy;
+      element.disabled = state.likeBusy || internalTraffic();
       element.setAttribute("aria-busy", state.likeBusy ? "true" : "false");
       element.setAttribute("aria-pressed", state.liked ? "true" : "false");
       element.setAttribute("aria-label", state.liked ? text.unlike : text.like);
@@ -1144,7 +1177,7 @@
     updateButtons();
     renderDialog();
   }
-  async function loadLikes() {
+  async function loadLikes(quiet) {
     if (!article || !likeButton || state.likeBusy) return;
     var revision = likeRevision;
     try {
@@ -1155,15 +1188,16 @@
       state.liked = result.liked;
       updateButtons();
       if (articleStatus && articleStatus.dataset.readerStatusAction === "load-likes") articleMessage("");
-    } catch (_) { if (revision === likeRevision) articleMessage(text.likeLoadFailed, "load-likes"); }
+    } catch (_) { if (!quiet && revision === likeRevision) articleMessage(text.likeLoadFailed, "load-likes"); }
   }
   function validateLike(result, desired) {
     if (!result || result.ok !== true || typeof result.liked !== "boolean" || typeof result.count !== "number"
       || !Number.isSafeInteger(result.count) || result.count < 0 || (desired !== undefined && result.liked !== desired)) throw apiError("invalid_like_response");
   }
   async function persistLike(desired, active) {
+    if (internalTraffic()) throw apiError("like_expired");
     await ensureDevice();
-    if (!active()) throw apiError("like_expired");
+    if (!active() || internalTraffic()) throw apiError("like_expired");
     if (pendingLikeWrite) {
       var previous = pendingLikeWrite;
       if (previous.desired === desired) return previous.promise;
@@ -1177,7 +1211,7 @@
     return pending.promise;
   }
   async function like(retry) {
-    if (!article || state.likeBusy) return;
+    if (!article || state.likeBusy || internalTraffic()) return;
     var previous = { liked: state.liked, count: state.count };
     var desired = retry === true && typeof state.likeRetryDesired === "boolean" ? state.likeRetryDesired : !previous.liked;
     var active = true;
@@ -1280,9 +1314,13 @@
   if (typeof window.addEventListener === "function") {
     window.addEventListener("beforeinstallprompt", offerInstall);
     window.addEventListener("appinstalled", installedApp);
-    window.addEventListener("pageshow", function (event) { refreshForegroundNotifications(); metricsPageShow(event); });
+    window.addEventListener("pageshow", function (event) { metricsSuspended = false; refreshForegroundNotifications(); metricsPageShow(event); resumeMetrics(); });
     window.addEventListener("focus", refreshForegroundNotifications);
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { refreshForegroundNotifications(); startMetrics(); } });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { refreshForegroundNotifications(); resumeMetrics(); } else clearMetricsTimer(); });
+    window.addEventListener("offline", clearMetricsTimer);
+    window.addEventListener("online", resumeMetrics);
+    window.addEventListener("pagehide", function () { metricsSuspended = true; clearMetricsTimer(); });
+    window.addEventListener("atr:traffic-change", function () { updateButtons(); clearMetricsTimer(); resumeMetrics(); });
     document.addEventListener("prerenderingchange", startMetrics);
     if ("serviceWorker" in navigator && typeof navigator.serviceWorker.addEventListener === "function") {
       navigator.serviceWorker.addEventListener("controllerchange", function () { void refreshNotificationState(true); void refreshNotificationTitles(true); void acknowledgeCurrentArticle(); });

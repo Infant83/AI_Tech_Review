@@ -4,10 +4,12 @@ import {
   responseHeaders, sessionCookie, sha256, topics, validArticleId,
 } from './security.js';
 import {webPushRequest} from './web-push.js';
-import {metricsArticleQuery,metricsSummary,pruneMetrics,recordMetrics} from './metrics.js';
+import {metricsArticleQuery,metricsSummary,pruneMetrics,recordMetrics,excludedAutomation} from './metrics.js';
 import {discoveryRange,reviewDiscovery} from './discovery.js';
 import {insightsRange,readingInsights} from './insights.js';
 import {studyRoute,pruneStudy} from './study.js';
+import {recordPresence,presenceSummary,prunePresence} from './presence.js';
+import {cachedAggregate,invalidateDiscovery} from './aggregate-cache.js';
 
 const PUBLIC_FEED = `${SITE_ORIGIN}${SITE_ROOT}reader-publications.json`;
 const MAX_CATALOG = 500;
@@ -91,10 +93,13 @@ async function likes(request,env,id) {
   if (request.method === 'PUT') {
     const body = object(await readJson(request,256),['liked']);
     if (typeof body.liked !== 'boolean') throw new ApiError('invalid_liked');
+    // A self-declared exclusion grants no role; it only suppresses this write.
+    if(excludedAutomation(request)) return json(request,env,{...await likeState(env,id,current?.id),excluded:true});
     await limit(env,`like:${current.id}`,HOUR,120);
     await ipLimit(request,env,'like-ip',HOUR,300);
-    if (body.liked) await run(env,'INSERT OR IGNORE INTO likes(article_id,device_id,user_id,created_at) VALUES(?,?,?,?)',id,current.id,current.user_id,Date.now());
-    else await run(env,'DELETE FROM likes WHERE article_id=? AND device_id=?',id,current.id);
+    const mutation = body.liked ? await run(env,'INSERT OR IGNORE INTO likes(article_id,device_id,user_id,created_at) VALUES(?,?,?,?)',id,current.id,current.user_id,Date.now())
+      : await run(env,'DELETE FROM likes WHERE article_id=? AND device_id=?',id,current.id);
+    if(changed(mutation)) await invalidateDiscovery();
   }
   return json(request,env,await likeState(env,id,current?.id));
 }
@@ -404,12 +409,22 @@ export default {
       if (url.pathname === '/v1/devices' && request.method === 'POST') return await registerDevice(request,env);
       if (url.pathname === '/v1/discovery' && request.method === 'GET') {
         if (request.body) throw new ApiError('invalid_body');
-        return json(request,env,await reviewDiscovery(env,discoveryRange(url)),200,{'Cache-Control':'public, max-age=30'});
+        const range=discoveryRange(url);
+        const value=['7d','30d','90d'].includes(range.period)
+          ? await cachedAggregate(`discovery/${range.period}/${range.to}`,()=>reviewDiscovery(env,range)) : await reviewDiscovery(env,range);
+        return json(request,env,value,200,{'Cache-Control':'public, max-age=30'});
       }
       if (url.pathname === '/v1/insights' && request.method === 'GET') {
         if (request.body) throw new ApiError('invalid_body');
         const now=Date.now();
-        return json(request,env,await readingInsights(env,insightsRange(url,now),now),200,{'Cache-Control':'public, max-age=30'});
+        const range=insightsRange(url,now);
+        return json(request,env,await cachedAggregate(`insights/${range.period}/${range.to}`,()=>readingInsights(env,range,now)),200,{'Cache-Control':'public, max-age=30'});
+      }
+      if(url.pathname==='/v1/presence' && ['GET','POST'].includes(request.method)) {
+        if(url.search) throw new ApiError('invalid_fields');
+        if(request.method==='POST') return json(request,env,await recordPresence(request,env));
+        if(request.body) throw new ApiError('invalid_body');
+        return json(request,env,await cachedAggregate('presence',()=>presenceSummary(env)),200,{'Cache-Control':'public, max-age=30'});
       }
       if (url.pathname === '/v1/metrics' && request.method === 'GET') return json(request,env,await metricsSummary(env,metricsArticleQuery(url)));
       if (url.pathname === '/v1/metrics/events' && request.method === 'POST') {
@@ -453,6 +468,7 @@ export default {
       // Test notification history is disposable; publication history remains durable.
       await run(env,"DELETE FROM publication_events WHERE kind='test' AND created_at<?",Date.now()-7*DAY);
       await pruneMetrics(env);
+      await prunePresence(env);
       await pruneStudy(env);
     })());
   },

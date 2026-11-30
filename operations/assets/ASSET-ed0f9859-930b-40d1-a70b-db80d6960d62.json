@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "ASSET-ed0f9859-930b-40d1-a70b-db80d6960d62",
-  "record_version": 2,
+  "record_version": 3,
   "asset_key": "reader-data",
   "name": "학습 데이터와 알림 큐",
   "status": "configured",
@@ -10,7 +10,8 @@
   "purpose": "학습 데이터와 알림 큐의 책임·접근 경계·확인 범위 관리",
   "public_locations": [],
   "data_classification": [
-    "개인 계정·필기·알림 구독"
+    "개인 계정·필기·알림 구독",
+    "최근180초 활동 추정을 위한 UTCday별 별도 해시·단기 만료값; 공개에는 숫자/정의/조회시각만"
   ],
   "source_references": [
     ".automation/cloudflare/reader-engagement/wrangler.jsonc",
@@ -25,11 +26,20 @@
     "not_verified": [
       "운영 데이터 백업·내보내기·실제 복원",
       "공급자 접근 정책·보존 기간 전체"
-    ]
+    ],
+    "presence_refresh_candidate_20261130": {
+      "run_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
+      "status": "source_prepared_not_yet_runtime_or_deployed",
+      "sources": [
+        ".automation/cloudflare/reader-engagement/src/presence.js",
+        ".automation/cloudflare/reader-engagement/migrations/0007_presence.sql"
+      ],
+      "boundary": "기존 D1의 별도 단기 table/index와공개 aggregate route. URL/글별동선·계정·노트·원ID/IP 저장0. 180초활동window·기존10분정리·UTCday6000admission, rollback시잔여table행정리계획. 실제적용/복원/계정전체요금검증은후속결과전."
+    }
   },
   "lifecycle": {
     "retirement_trigger": "기능 종료·서비스 대체 시 의존 관계·데이터 보존·권한 회수를 확인",
     "recovery_reference": "SITE_OPERATIONS.md"
   },
-  "updated_at": "2026-11-09T01:46:51Z"
+  "updated_at": "2026-11-30T09:30:01.299072+00:00"
 }

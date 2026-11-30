@@ -1,8 +1,9 @@
-/* Read-only aggregate insights. No reader session, event writes or polling. */
+/* Read-only aggregate insights. Visible, online views refresh once per minute. */
 (function () {
   "use strict";
   const SCOPE = "/AI_Tech_Review/", API = "https://api.infant83.io";
   const PERIODS = { "7d": 7, "30d": 30, "90d": 90 };
+  const REFRESH_MS = 60000, MAX_REFRESH_MS = 300000;
   const ID = /^[A-Za-z0-9][A-Za-z0-9:_-]{0,179}$/;
   function validDay(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -138,7 +139,8 @@
     const format = value => new Intl.NumberFormat(en ? "en-US" : "ko-KR").format(value);
     const node = (tag, text, cls) => { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (cls) element.className = cls; return element; };
     const status = get("status"), results = get("results"), period = get("period"), kind = get("kind"), ranking = get("ranking"), refresh = get("refresh");
-    let theme = "light", generation = 0, pending, snapshot;
+    let theme = "light", generation = 0, pending, snapshot, queuedSnapshot, staleError = null;
+    let refreshTimer = null, focusTimer = null, failures = 0, pageActive = true, lastRequestStarted = -Infinity;
     try { const saved = localStorage.getItem("atr.reader.theme.v1"); if (saved === "dark") theme = saved; } catch (_) {}
     function applyTheme() { document.documentElement.dataset.theme = theme; get("theme").setAttribute("aria-checked", String(theme === "dark")); get("theme").title = theme === "dark" ? word("밝은 화면으로 전환", "Switch to light theme") : word("어두운 화면으로 전환", "Switch to dark theme"); }
     applyTheme();
@@ -216,27 +218,99 @@
       status.textContent = error.message === "catalog_changed" ? word("글 목록이 변경되었습니다. 페이지를 새로 연 뒤 다시 조회해 주세요.", "The article catalog has changed. Reload this page, then refresh the statistics.") : word("통계를 불러오지 못했습니다. 새로 조회해 주세요. 미확인 값은 0으로 표시하지 않습니다.", "Statistics could not be loaded. Try Refresh. Unconfirmed values are not shown as zero.");
     }
     function render() {
-      try { renderResults(); } catch (error) { showFailure(error); }
+      try { renderResults(); if (snapshot && staleError) showRefreshFailure(staleError); } catch (error) { showFailure(error); }
     }
-    async function load() {
+    function available() {
+      return pageActive && document.visibilityState === "visible" && document.prerendering !== true &&
+        (typeof navigator === "undefined" || navigator.onLine !== false);
+    }
+    function clearRefresh() { if (refreshTimer !== null) { clearTimeout(refreshTimer); refreshTimer = null; } }
+    function scheduleRefresh() {
+      clearRefresh();
+      if (!available() || pending) return;
+      const delay = Math.min(MAX_REFRESH_MS, REFRESH_MS * Math.pow(2, failures));
+      refreshTimer = setTimeout(() => { refreshTimer = null; if (available() && !pending) void load({ automatic: true }); }, delay);
+    }
+    function resultHasFocus() {
+      return !!document.activeElement && typeof results.contains === "function" && results.contains(document.activeElement);
+    }
+    function applyQueuedSnapshot() {
+      if (!queuedSnapshot || !available() || resultHasFocus()) return;
+      const next = queuedSnapshot; queuedSnapshot = null;
+      if (next.insights.range.period !== period.value) return;
+      try {
+        summarize(catalog, next.insights, next.discovery, kind.value);
+        snapshot = next; renderResults(); if (staleError) showRefreshFailure(staleError);
+      } catch (error) { showFailure(error); }
+    }
+    function showRefreshFailure(error) {
+      status.dataset.state = "stale";
+      status.textContent = error.message === "catalog_changed" ?
+        word("글 목록이 변경되었습니다. 마지막 조회 결과를 표시합니다. 페이지를 새로 열어 주세요.", "The article catalog changed. Showing the last successful result. Reload this page.") :
+        word("자동 갱신이 지연되고 있습니다. 마지막 조회 결과를 표시하며 다시 시도합니다.", "Automatic refresh is delayed. Showing the last successful result and retrying.");
+    }
+    async function load(options = {}) {
+      const automatic = options.automatic === true;
+      if (automatic && (!available() || pending)) return;
+      clearRefresh();
+      const selected = period.value, keepPrevious = automatic && snapshot && snapshot.insights.range.period === selected;
       const sequence = ++generation; if (pending) pending.abort();
-      const controller = new AbortController(); pending = controller;
-      const timeout = setTimeout(() => controller.abort(), 8000), selected = period.value;
-      snapshot = null; results.hidden = true; get("range").textContent = ""; status.dataset.state = "loading"; status.textContent = word("통계를 불러오는 중입니다.", "Loading statistics."); refresh.disabled = true; saveFilters();
+      const controller = new AbortController(); pending = controller; lastRequestStarted = Date.now();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      if (!keepPrevious) {
+        snapshot = null; queuedSnapshot = null; staleError = null; results.hidden = true; get("range").textContent = "";
+        status.dataset.state = "loading"; status.textContent = word("통계를 불러오는 중입니다.", "Loading statistics.");
+      }
+      refresh.disabled = !automatic; saveFilters();
       try {
         const request = async (path, maximum) => jsonResponse(await fetch(API + path + "?period=" + selected, { method: "GET", credentials: "omit", cache: "no-store", redirect: "error", headers: { Accept: "application/json" }, signal: controller.signal }), maximum);
         const values = await Promise.all([request("/v1/insights", 750000), request("/v1/discovery", 300000)]);
         if (sequence !== generation) return;
         const insights = validateInsights(values[0], selected, catalog), discovery = validateDiscovery(values[1], insights, catalog);
-        snapshot = { insights, discovery }; render();
+        const next = { insights, discovery };
+        // Validate derived totals before replacing the last successful snapshot.
+        summarize(catalog, insights, discovery, kind.value);
+        failures = 0; staleError = null;
+        if (automatic && resultHasFocus()) {
+          queuedSnapshot = next;
+          status.dataset.state = "ready";
+          status.textContent = word("새 통계가 있습니다. 현재 항목에서 이동하면 표시됩니다.", "Updated statistics are available and will appear after you leave the current item.");
+        } else { queuedSnapshot = null; snapshot = next; renderResults(); }
       } catch (error) {
         if (sequence !== generation) return;
-        controller.abort(); showFailure(error);
-      } finally { clearTimeout(timeout); if (sequence === generation) { refresh.disabled = false; pending = null; } }
+        controller.abort(); failures = Math.min(failures + 1, 3);
+        if (keepPrevious) { staleError = error; showRefreshFailure(error); } else showFailure(error);
+      } finally {
+        clearTimeout(timeout);
+        if (sequence === generation) { refresh.disabled = false; pending = null; scheduleRefresh(); }
+      }
     }
+    function pauseRefresh() {
+      clearRefresh();
+      if (focusTimer !== null) { clearTimeout(focusTimer); focusTimer = null; }
+      if (pending) { generation++; pending.abort(); pending = null; refresh.disabled = false; }
+    }
+    function resumeRefresh() {
+      if (!available()) { pauseRefresh(); return; }
+      if (pending) return;
+      // pageshow, visibility and focus commonly arrive together on tab return.
+      if (snapshot && Date.now() - lastRequestStarted < 1000) { scheduleRefresh(); return; }
+      void load({ automatic: true });
+    }
+    results.addEventListener("focusout", () => {
+      if (focusTimer !== null) clearTimeout(focusTimer);
+      focusTimer = setTimeout(() => { focusTimer = null; applyQueuedSnapshot(); }, 0);
+    });
+    document.addEventListener("visibilitychange", resumeRefresh);
+    window.addEventListener("online", resumeRefresh);
+    window.addEventListener("offline", pauseRefresh);
+    window.addEventListener("focus", resumeRefresh);
+    window.addEventListener("pagehide", () => { pageActive = false; pauseRefresh(); });
+    window.addEventListener("pageshow", () => { pageActive = true; resumeRefresh(); });
     get("filters").addEventListener("submit", event => event.preventDefault());
     period.addEventListener("change", load); kind.addEventListener("change", () => { saveFilters(); render(); }); ranking.addEventListener("change", () => { saveFilters(); render(); }); refresh.addEventListener("click", load);
-    saveFilters(); load();
+    saveFilters(); if (available()) void load();
+
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true }); else start();
 })();
