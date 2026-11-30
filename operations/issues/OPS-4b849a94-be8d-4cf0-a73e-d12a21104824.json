@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 43,
+  "record_version": 44,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-11-30T10:13:24.474143+00:00",
+  "updated_at": "2026-11-30T20:55:18.668701+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -107,7 +107,7 @@
       "c7b643e8c9eea99a99788637583f5b92e353ee31",
       "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d"
     ],
-    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/tree/75497454864305aafae1e5c0573d34b976ebb966",
+    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/7d7395621e73bf36ca25478b9334fc9b2355a9f6",
     "deployment_reference": null,
     "local_readonly_candidate": {
       "source_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -638,10 +638,31 @@
         "tests/test_admin_projection_request_query.py"
       ],
       "status": "bounded_read_only_source_slice_integrated_not_operational_activation"
-    }
+    },
+    "diagnostic_CLI_candidate_20261201": {
+      "state": "first_candidate_locally_validated_independent_boundary_PASS_formal_pending",
+      "run_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
+      "base_main": "5fc8abfa7a512b85ac9057604273552581353e29",
+      "branch": "codex/q-diagnostic-cli-20261201",
+      "owned_files": [
+        "scripts/admin_projection_request_query.py",
+        "tests/test_admin_projection_request_query.py"
+      ],
+      "candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
+      "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/7d7395621e73bf36ca25478b9334fc9b2355a9f6",
+      "candidate_ready_at": "2026-11-30T20:55:18.668701+00:00",
+      "source_file_sha256": {
+        "scripts/admin_projection_request_query.py": "e8d73795dccd8e593ab634974101c64924c0fbb0854664e345c52ac0f055319d",
+        "tests/test_admin_projection_request_query.py": "66b0a0ce79828115c3d60478b56c60361d9e339516da3916b6d3246829fc038a"
+      },
+      "main_source_integration_or_production_activation": false,
+      "isolated_CLI_runtime": true,
+      "new_provider_or_publication_deployment": false
+    },
+    "previous_candidate_reference_before_diagnostic_CLI": "https://github.com/Infant83/AI_Tech_Review/tree/75497454864305aafae1e5c0573d34b976ebb966"
   },
   "verification": {
-    "status": "Q 고정 요청의 읽기 전용 역사 조회 지원 slice를 전용20·독립23/5군·관련 전체 Python 회귀 뒤 두 파일만 소스통합했다. 기존 writer/형식·역사 코드 경로와 무변경 지원 범위는 유지한다. 동일Q2파일의후속non-mainPR discover 성공은관찰했으며 standalone/main배포·운영 caller/API·native두ref/full changed/claim/receipt·원본/서버/발행 활성화는 미완료다.",
+    "status": "기존 Q bytes API의 정식 인수·소스통합은 유지한다. 후속 Q 진단 CLI 첫 후보7d739562는 전용39·관련75·독립 좁은 전후 반례를 통과했으며12/1 13:30 정식 준비 범위 검토·최신main 소스통합은 미완료다. 기존 writer/형식/역사·native 두ref/full changed/claim/receipt·원본/서버/발행 활성화 미완료를 보존한다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -1770,6 +1791,48 @@
       "new_CLI_implementation_or_runtime_or_operating_activation": false,
       "important_boundary": "Regular stdout can overwrite store/control/code, even when different from stdin; the minimal CLI permits only TTY/FIFO and uses pinned private dup output.",
       "remaining": "Native two refs/full changed/claim/receipt, current source/external continuity, server/API/original/publication remain incomplete."
+    },
+    "diagnostic_CLI_first_candidate_20261201": {
+      "run_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
+      "candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
+      "status": "bounded_first_candidate_validated_not_formal_acceptance",
+      "initial_Q_tests": {
+        "total": 37,
+        "passed": 34,
+        "failures": 2,
+        "errors": 1
+      },
+      "corrected_Q_tests": {
+        "total": 39,
+        "passed": 39,
+        "seconds": 22.246
+      },
+      "related_regression": {
+        "total": 75,
+        "passed": 75,
+        "seconds": 84.573,
+        "modules": [
+          "test_admin_projection_authority.py",
+          "test_admin_projection_jobs.py",
+          "test_admin_requests.py"
+        ]
+      },
+      "independent_counterexample": {
+        "before": "late inherited stdin replacement after final code pass incorrectly returnedexit0/oktrue",
+        "after": "same case refused withobservation_changed;normalcontrol succeeded",
+        "CLI_children_before": 2,
+        "CLI_children_after": 2,
+        "preserved": "synthetic source/store/projection/input canary,old12 andexact2sourceSHA",
+        "scope": "one independently reproduced boundary;not fullformal5gate completion"
+      },
+      "preserved": "public4argument bytesAPI/oneparse/onepayloadcharge,6helper andold12/format/historicaltoolmap;no P/ref/reservation/state/receipt writes",
+      "limits": [
+        "actual supported localPOSIX FD path;no Windows/operating API/userdata execution",
+        "readcounter exactcap/1Bbelow and deadline boundaries validated dynamically;independent control literalnumeric accounting was not retained",
+        "one outer budget and cooperative syscall checks;no hard OS cancellation guarantee",
+        "fully delivered JSON requires exit0;errors/partialwrite/close/deadline failures returnnonzero withoutfallback",
+        "rootsource/main integration,fullformalreview andproduction activation remainpending"
+      ]
     }
   },
   "observation": {
@@ -1867,14 +1930,14 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "통계 개선의 검증/인수 뒤 기존12/1 05:30에 현재 Q 모듈/검사 두 파일의 첫 CLI 후보를 이어가고13:30 준비 범위 정식 검토를 목표로 한다. 기존 bytes API/old12·형식·역사 및 native 두ref/full changed/권위 미완료와중단 지점은그대로보존한다.",
+  "next_action": "기존12/1 13:30에 정확 후보7d739562와 최신main 차이·5군 종료 근거를 독립 검토한다. 새 실제 read 계상값을 보존하고 필요한 관련/통합 회귀 뒤 검증된 두 파일만 소스통합한다. 후보 branch를 유지하며 운영 writer/API·native 두ref/full changed/claim/receipt·발행 완료로 확대하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "Q_diagnostic_CLI_contract_adopted_implementation_pending",
-    "next_scheduled_step_at": "2026-12-01T05:30:00+09:00",
+    "state": "Q_diagnostic_CLI_first_candidate_validated_formal_review_pending",
+    "next_scheduled_step_at": "2026-12-01T13:30:00+09:00",
     "next_review_at": "2026-12-01T13:30:00+09:00",
-    "scheduled_step": "사용자 통계 개선 선행 인수 뒤12/1 05:30 첫 두 파일 후보·13:30 준비 범위 독립 검토 목표",
+    "scheduled_step": "첫 후보7d739562의 준비 범위 정식 독립 검토·필요한 최신main 통합 검증",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
@@ -1883,7 +1946,7 @@
     "replan_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
     "replan_reason": "사용자통계의검증/배포인수종료로Q를다음주요순번1로복원한다.두파일/계약·미완료범위와12/1 05:30후보·13:30준비범위감수목표는같다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
+    "run_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -1947,8 +2010,14 @@
     "b2b2_query_first_candidate_and_ready_scope_review_target": "2026-11-29T13:30:00+09:00",
     "b2b2_query_formal_completed_at": "2026-11-29T04:51:42.070919+00:00",
     "b2b2_query_source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
-    "diagnostic_CLI_first_candidate_target": "2026-11-30T18:30:00+09:00",
+    "diagnostic_CLI_first_candidate_target": "2026-12-01T05:30:00+09:00",
     "diagnostic_CLI_formal_review_target": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-01T13:30:00+09:00"
+    "next_planning_reassessment_at": "2026-12-01T13:30:00+09:00",
+    "diagnostic_CLI_implementation_started_at": "2026-11-30T20:31:38.210038+00:00",
+    "diagnostic_CLI_previous_first_candidate_target": "2026-11-30T18:30:00+09:00",
+    "diagnostic_CLI_initial_candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
+    "diagnostic_CLI_initial_candidate_ready_at": "2026-11-30T20:55:18.668701+00:00",
+    "diagnostic_CLI_initial_local_validation_completed_at": "2026-11-30T20:55:18.668701+00:00",
+    "diagnostic_CLI_formal_review_completed_at": null
   }
 }

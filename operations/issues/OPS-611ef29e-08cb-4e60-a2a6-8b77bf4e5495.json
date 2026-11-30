@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 28,
+  "record_version": 29,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-11-30T10:13:24.474143+00:00",
+  "updated_at": "2026-11-30T20:39:49.432573+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -596,6 +596,14 @@
       "status": "technical_delivery_verified_usage_observation",
       "result": "실제 공개 source와 주요 asset SHA·카탈로그·recency·PDF 보존 metadata의 일치, 국문 공개 UI·내부 제외·기존 인가를 확인했다. 장기 외부 이용·모든 profile 설정·계정 전체 실청구 확인과 구분한다.",
       "next_review_at": "2026-12-01T05:30:00+09:00"
+    },
+    "dawn_20261201": {
+      "run_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
+      "checked_at": "2026-11-30T20:32:56.921597+00:00",
+      "result": "새 정상DRB/Jev 공개0ce1에서도reader4asset SHA는0883인수와같다. 공개 GET presence/metrics/insights200·limitedfalse와 새D1행 읽기/쓰기 metadata만 확인했다. 새 브라우저/실물기기·모든profile설정·장기유입분류·전체계정청구를 검증하지 않았다.",
+      "new_direct_device_or_user_feedback": false,
+      "event_posts_or_like_writes": 0,
+      "next_review_at": "2026-12-01T13:30:00+09:00"
     }
   },
   "recovery": {
@@ -603,14 +611,14 @@
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "기존12/1 05:30 회차에서 새 이용·오류·한도 변화와 내부 profile 설정 피드백을 관찰한다. 외부·내부·알려진 자동화와 향후 인증 에이전트 과금을 구분하며 과거 혼합 집계의 임의 차감·새 유료 plan·사업 API의 자동 활성화는 하지 않는다. 다음 주요 작업 Q의05:30 후보·13:30 준비 범위 검토 목표를 유지한다.",
+  "next_action": "기존12/1 13:30 계획 점검에서 새 이용·오류·한도와 내부profile 설정 피드백만 관찰한다. 사이트 자체 브라우저 지표·Cloudflare 별도 분석·향후 인증 agent 사용량/청구와 과거 혼합 수치를 구분하며 새 유료plan·사업API를 자동 시작하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_usage_observation",
-    "next_scheduled_step_at": "2026-12-01T05:30:00+09:00",
-    "next_review_at": "2026-12-01T05:30:00+09:00",
-    "scheduled_step": "새 이용·한도·피드백을 기존 회차에서 관찰;다음 주요 구현은 Q",
+    "next_scheduled_step_at": "2026-12-01T13:30:00+09:00",
+    "next_review_at": "2026-12-01T13:30:00+09:00",
+    "scheduled_step": "기존13:30 계획 점검에서 새 이용/한도·내부profile 피드백의 delta만 관찰",
     "implementation_start_target": "2026-11-15T11:00:00+09:00",
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
@@ -618,12 +626,12 @@
     "replan_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
     "replan_reason": "사용자의 실제 적용 요청을 기존 주요 제품 슬롯에 우선 배정했다. Q 두 파일/계약·중단 지점을 그대로 보존하고 Q 첫 후보를기존12/1 05:30으로 연결하며12/1 13:30 준비 범위 검토 목표는 유지한다.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
+    "run_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
     "technical_delivery_complete": true,
-    "next_review_if_no_new_evidence": "2026-12-01T05:30:00+09:00",
+    "next_review_if_no_new_evidence": "2026-12-01T13:30:00+09:00",
     "planning_reassessment_at": "2026-11-30T13:30:00+09:00",
     "historical_minimum_delivery_complete": true,
     "next_planning_reassessment_at": "2026-12-01T13:30:00+09:00"
