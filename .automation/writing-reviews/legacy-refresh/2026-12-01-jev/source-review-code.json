@@ -1,0 +1,492 @@
+{
+  "review_role": "ATRL 편집부(AEDAUT), independent code/data source review",
+  "reviewed_at_utc": "2026-11-30T16:08:25.769145+00:00",
+  "historical_evidence_cutoff": "2026-09-21",
+  "later_source_access_audit": "Pinned historical material accessed 2026-12-01 Asia/Seoul (2026-11-30 UTC); this is a source access and integrity audit, not a latest-product update.",
+  "public_files_edited_by_this_reviewer": false,
+  "model_capture": {
+    "public_record": {
+      "version": 1,
+      "system": "OpenAI Codex",
+      "scope": "recorded_editorial_work",
+      "checked_on": "2026-11-30",
+      "roles": [
+        {
+          "role": "source-review",
+          "model_id": "gpt-6.1-sol",
+          "reasoning_effort": "ultra",
+          "evidence_kind": "turn_context"
+        }
+      ]
+    },
+    "requested_since": "2026-11-30T16:02:26Z",
+    "scope": "Current review only; no historical authoring model is inferred."
+  },
+  "actual_scope": {
+    "local_read": [
+      "README.md",
+      "reports/review_ko.html",
+      "reports/review_en.html",
+      "benchmark_summary.csv",
+      "build.py (static read only)",
+      "all five original SVG files as XML/text plus their available publication copies"
+    ],
+    "external_read": "Pinned GitHub tree/commit metadata and listed raw text/JSON source files only. Web fetch of GitHub tree URLs was restricted; supported direct GET of api.github.com metadata and raw.githubusercontent.com files succeeded.",
+    "computations": "Small Python standard-library arithmetic over saved aggregate/measurement JSON; CSV ratios; matched-run median recomputation; source SHA-256 comparisons. No repository module imported.",
+    "not_done": [
+      "No Jev/OpenRouter/LangSmith API calls",
+      "No benchmark or agent execution",
+      "No QPU calls",
+      "No installation or clone",
+      "No rendering/build/package/test suite",
+      "No source code behavior or security assurance inferred from static reads",
+      "No real browser or simulator operation",
+      "No trading evaluation"
+    ]
+  },
+  "pinned_sources": [
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "canonical_readme_title": "Jev as a judge for agent evals",
+      "attribution": "Daniel Shea",
+      "commit_date_utc": "2026-09-19T17:20:47Z",
+      "bibliographic_date_boundary": "Pin snapshot date, not asserted publication date for every file."
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "canonical_readme_title": "Jev Ultrafast",
+      "attribution": "Browser Use",
+      "performance_doc_title": "Faster on the real web",
+      "commit_date_utc": "2026-09-18T16:28:35Z",
+      "bibliographic_date_boundary": "Organizational repository attribution; pin snapshot date, not asserted sole authorship by pin committer."
+    },
+    {
+      "repository": "standardagents/jevpilot",
+      "pin": "e1beeb13b9a928fb76f167f86af584f4ce9cf180",
+      "canonical_readme_title": "JevPilot",
+      "attribution": "Standard Agents",
+      "commit_date_utc": "2026-09-17T21:21:05Z",
+      "bibliographic_date_boundary": "Organizational repository attribution; pin snapshot date, not asserted sole authorship by pin committer."
+    }
+  ],
+  "reported_judge_table_check": {
+    "result": "Existing CSV and benchmark.svg labels match the pinned README reported mean latency/cost values and accuracy.json agreement figures.",
+    "distinct_frozen_cases": 5,
+    "repetitions_per_case": 100,
+    "binary_predictions_per_judge": {
+      "Jev": 500,
+      "GPT-5.6 Luna": 500,
+      "GPT-5.6 Terra": 500,
+      "Claude Sonnet 4.6": 500
+    },
+    "agreement_percent": {
+      "Jev": 100.0,
+      "GPT-5.6 Luna": 96.39999999999999,
+      "GPT-5.6 Terra": 99.8,
+      "Claude Sonnet 4.6": 80.0
+    },
+    "ratio_arithmetic_from_rounded_csv": {
+      "GPT-5.6 Luna": {
+        "latency_relative_to_jev": 5.681818181818182,
+        "cost_relative_to_jev": 1.1142857142857143
+      },
+      "GPT-5.6 Terra": {
+        "latency_relative_to_jev": 6.431818181818182,
+        "cost_relative_to_jev": 8.257142857142858
+      },
+      "Claude Sonnet 4.6": {
+        "latency_relative_to_jev": 4.909090909090909,
+        "cost_relative_to_jev": 80.31428571428572
+      }
+    },
+    "mean_within_case_quality_variance_jev": 1.4943570505050491e-05,
+    "reported_aggregate_variance_ratios": {
+      "claude_sonnet": 91.68291794934854,
+      "gpt_luna": 432.89806983508134,
+      "gpt_terra": 912.9589868006349
+    },
+    "variance_definition": "unbiased sample variance within each frozen case",
+    "accuracy_boundary": "Agreement with one human reviewer on five fixed runs, 500 repetitions per signal/judge; not 500 independent tasks. Quality-score repeatability is separate from binary agreement and calibration.",
+    "mean_vs_median": "Judge-table numbers are source-reported means; flight matched-runtime comparison uses medians. Keep these distinct.",
+    "recalculation_boundary": "benchmark.json contains aggregate summaries and frozen agent outputs, not individual repeated judge draws, latency traces, or costs. Agreement percentages are cross-checked against published accuracy.json; latency/cost values against README, not independently remeasured.",
+    "run_code_boundary": "Archived experiment metadata records revision_id 41d821f-dirty (git dirty=true), while the review pin identifies the published archive. No claim of exact executable reconstruction from the archive pin.",
+    "exact_source_metadata_fields": {
+      "experiment.started_at": "2026-09-18T17:53:25.864477+00:00",
+      "experiment.metadata.num_repetitions": 100,
+      "experiment.metadata.revision_id": "41d821f-dirty",
+      "experiment.metadata.git.commit": "41d821fc025a3471f1a890d18601fd1f1c013009",
+      "experiment.metadata.git.dirty": true,
+      "experiment.metadata.git.commit_time": "1789670779",
+      "analysis.analysis.variance_definition": "unbiased sample variance within each frozen case",
+      "analysis.analysis.bootstrap_unit": "frozen case"
+    }
+  },
+  "flight_check": {
+    "single_recording": {
+      "elapsed_ms": 7073,
+      "jev_requests": 17,
+      "helper_calls": 2,
+      "input_tokens": 90558,
+      "interactions_excluding_wait": 10,
+      "explicit_wait": 1
+    },
+    "models": {
+      "decision": [
+        "jev-1.13.0"
+      ],
+      "text": [
+        "inception/mercury-2.5"
+      ]
+    },
+    "jev_estimated_cost_at_historical_price_usd": 0.0038034360000000003,
+    "helper_reported_cost_usd": 6.272e-05,
+    "estimated_combined_cost_usd": 0.0038661560000000004,
+    "timing_boundary": "First prediction after initial homepage observation through final DONE; setup and independent final verification excluded.",
+    "cost_boundary": "Jev charge calculated from historical documented price, helper charge reported in JSON; no browser/hosting/development cost. No new billing or API call.",
+    "matched_arms": {
+      "baseline": {
+        "runs": 3,
+        "passed": 3,
+        "median_elapsed_ms": 9450,
+        "median_cdp_calls": 1092,
+        "median_jev_requests": 22
+      },
+      "candidate": {
+        "runs": 3,
+        "passed": 3,
+        "median_elapsed_ms": 7092,
+        "median_cdp_calls": 101,
+        "median_jev_requests": 17
+      }
+    },
+    "median_time_reduction_fraction": 0.24952380952380954,
+    "scope": "Three alternating pairs of one task in one existing Chrome profile, 1120x780 viewport. All attempts included. Same goal, independent checker, models, and budgets. Live site/network/caches not controlled.",
+    "baseline_commit": "68c077bf79caca4e817b8e8a5854b2efa0c81ff6",
+    "source_version_note": "After timing and recording, added stop-on-interruption handling for native SELECT. It changes a failure path not exercised by Flights. Covered by offline fault-injection and local browser checks.",
+    "recording_hash_comparison_to_pin": {
+      "questions.py": true,
+      "__init__.py": true,
+      "model.py": true,
+      "browser.py": false,
+      "snapshot.js": true,
+      "agent.py": true,
+      "demo.py": true
+    },
+    "static_code_result": "model.py constructs operation and compatible target questions in one call and only selected branch can execute; agent.py invokes separate field_text helper for fills and refreshes stale pages. DONE remains a policy termination, not independent task proof.",
+    "exact_source_version_fields": {
+      "flights-measurement.json.source_hashes.browser.py": "6ef6c0cf9041f648c49bb09adf6b83d73ba301de5e87ffdeb03b0a4ce9e487ab",
+      "publication_pin_browser.py_sha256": "ee08dafa93d731bd292aa0263a578a29c8001cf22eef3c59fe44a159649155ee",
+      "full-speed-measurement.json.baseline_commit": "68c077bf79caca4e817b8e8a5854b2efa0c81ff6",
+      "full-speed-measurement.json.final_source_note": "The author reports a post-measurement native-SELECT interruption-handler change outside the measured flight path; the author’s additional checks were not rerun in this review."
+    }
+  },
+  "jevpilot_check": {
+    "result": "README and static request/server code support bounded simulation description: compact candidate/state tables; singleton criteria resolved locally; input/selection validation; nonzero-speed imminent-collision candidate rejection.",
+    "cadence": "decisionInterval returns 250ms near relevant conditions and 650ms otherwise, matching README up to4/s and about1.5/s configured cadence, not measured throughput.",
+    "model_alias_boundary": "Request uses jev-latest alias; no exact served model version inferred for unrecorded simulator operation.",
+    "limits": "No candidate-generation exhaustiveness audit, camera perception, road-safety validation, real-world driving execution or reliability measurement."
+  },
+  "necessary_corrections_or_disclosures": [
+    {
+      "priority": "scope-clarification",
+      "target": "Flight runtime comparison and reproducibility disclosure",
+      "finding": "Published pin contains final browser.py modified after timed recording/matched runs. Recording hashes match6/7 checked source files; browser.py differs, consistent with source author note.",
+      "precise_change_ko": "측정 뒤 native SELECT의 중단 처리 경로가 보강됐으며, 항공편 검색은 이 경로를 사용하지 않았다는 작성자의 설명도 함께 남긴다. 수치는 당시 기록의 보고값으로 유지한다.",
+      "precise_change_en": "The author reports tightening native-SELECT interruption handling after the timed runs; Flights did not exercise that path. Treat timings as recorded-run reports rather than measurements of every line at the publication pin."
+    },
+    {
+      "priority": "provenance-clarification",
+      "target": "Reproducibility/method scope",
+      "finding": "Benchmark archive pin is not proof of exact run source, because metadata says41d821f-dirty.",
+      "precise_change": "Record this limitation in the audit/method record; do not claim independent reconstruction or exact pinned-code benchmark reproduction."
+    },
+    {
+      "priority": "no-numerical-change",
+      "target": "Existing reported data and SVG figures",
+      "finding": "No arithmetic error identified in currently published numbers.",
+      "precise_change": "Preserve values, case/sample boundaries and figure bytes; update prose/disclosure only where needed."
+    }
+  ],
+  "figure_credit_and_provenance": {
+    "benchmark.svg": "AI Tech Review code redraw of reported mean values from Daniel Shea’s pinned Jev as a judge for agent evals repository. No new API data or invented uncertainty bars; zero baseline retained.",
+    "decision_flow_ko.svg_and_en": "Original AI Tech Review conceptual harness proposal; not Jev internal neural architecture.",
+    "action_loop_ko.svg_and_en": "Original AI Tech Review conceptual reconstruction of Browser Use Jev Ultrafast; not external screenshot or performance measurement.",
+    "image_hero": "Not regenerated or edited; existing OpenAI imagegen credit left unchanged.",
+    "preservation": "This reviewer did not modify any SVG, hero, CSV, build script, HTML or other public file. Text/XML inspection and hashes only; no visual rendering QA claimed.",
+    "observed_svg_hashes": [
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/action_loop_en.svg",
+        "sha256": "bb77bc5e72fac552789f9d5d72a927b65216f6d6d54852f7eec618020049a89a"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/action_loop_ko.svg",
+        "sha256": "d94fe84ee6e201545e7044fa1b63fcfdeb602ab408808430d030583a9a8fb313"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/benchmark.svg",
+        "sha256": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/decision_flow_en.svg",
+        "sha256": "b787792ec728f9fbff596f2f0060d6a1b0e71045291bd3157dabe1c33d20bc26"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/decision_flow_ko.svg",
+        "sha256": "121fda27e799d2c047f9e08a654f0c48c35dca20c8f17ceac810fb55fa1730f1"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/action_loop_ko.svg",
+        "sha256": "d94fe84ee6e201545e7044fa1b63fcfdeb602ab408808430d030583a9a8fb313"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/benchmark.svg",
+        "sha256": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/decision_flow_ko.svg",
+        "sha256": "121fda27e799d2c047f9e08a654f0c48c35dca20c8f17ceac810fb55fa1730f1"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/action_loop_en.svg",
+        "sha256": "bb77bc5e72fac552789f9d5d72a927b65216f6d6d54852f7eec618020049a89a"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/benchmark.svg",
+        "sha256": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/decision_flow_en.svg",
+        "sha256": "b787792ec728f9fbff596f2f0060d6a1b0e71045291bd3157dabe1c33d20bc26"
+      },
+      {
+        "path": "site/reviews/2026-09-21_jev-structured-decisions-agent-harnesses/action_loop_ko.svg",
+        "sha256": "d94fe84ee6e201545e7044fa1b63fcfdeb602ab408808430d030583a9a8fb313"
+      },
+      {
+        "path": "site/reviews/2026-09-21_jev-structured-decisions-agent-harnesses/benchmark.svg",
+        "sha256": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159"
+      },
+      {
+        "path": "site/reviews/2026-09-21_jev-structured-decisions-agent-harnesses/decision_flow_ko.svg",
+        "sha256": "121fda27e799d2c047f9e08a654f0c48c35dca20c8f17ceac810fb55fa1730f1"
+      },
+      {
+        "path": "site/reviews/2026-09-21_jev-structured-decisions-agent-harnesses/en/action_loop_en.svg",
+        "sha256": "bb77bc5e72fac552789f9d5d72a927b65216f6d6d54852f7eec618020049a89a"
+      },
+      {
+        "path": "site/reviews/2026-09-21_jev-structured-decisions-agent-harnesses/en/benchmark.svg",
+        "sha256": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159"
+      },
+      {
+        "path": "site/reviews/2026-09-21_jev-structured-decisions-agent-harnesses/en/decision_flow_en.svg",
+        "sha256": "b787792ec728f9fbff596f2f0060d6a1b0e71045291bd3157dabe1c33d20bc26"
+      }
+    ]
+  },
+  "primary_file_manifest": [
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/README.md",
+      "sha256": "a812178ec5a60077f6639f59b9c661b3234e26457ca01598160ebca0745602ad",
+      "bytes": 9514
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "assets/benchmark-jev-luna-terra-sonnet/6d08df72-c878-458c-b7c5-a7824ee6e721/benchmark.json",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/assets/benchmark-jev-luna-terra-sonnet/6d08df72-c878-458c-b7c5-a7824ee6e721/benchmark.json",
+      "sha256": "cf1abb1318484df26e494142de5ec2dc33b08381bcf307780c198c0792b82a92",
+      "bytes": 123626
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "src/evals/judge_reliability.py",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/src/evals/judge_reliability.py",
+      "sha256": "43b5f9141026f51135a1964027494c0254500453376a8b75d28393fa4ddde0d8",
+      "bytes": 11338
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "src/evals/judges/llm.py",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/src/evals/judges/llm.py",
+      "sha256": "adb22469ec88e8c93980c64a74f5b7675090825feef60592c8f23555f704be37",
+      "bytes": 3598
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "src/evals/judges/system_one.py",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/src/evals/judges/system_one.py",
+      "sha256": "ad60769b78919392b28afa74a091b98188c74066b456db917abccb82202b22b5",
+      "bytes": 3404
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "src/evals/model.py",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/src/evals/model.py",
+      "sha256": "b68ad1c56aeb01c6457e4d1ca69b62b77485486cfe61da40d66f7f6ed68570a9",
+      "bytes": 1007
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "src/evals/dataset.py",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/src/evals/dataset.py",
+      "sha256": "716818053f65c71a84a8d0550cbd8d9c33fbfbe8c25ed245831c5aed9cd9d972",
+      "bytes": 1827
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "analysis/common.py",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/analysis/common.py",
+      "sha256": "e6e3e6b9eb101c9b34bf2860fc961ba33c52118821667d0fc6efe797a24d597b",
+      "bytes": 5016
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "analysis/query_trace_metrics.py",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/analysis/query_trace_metrics.py",
+      "sha256": "455bfe34be8821994b620c13f99d9a66dab9849ae9c618198208a19dd0de094a",
+      "bytes": 5961
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/README.md",
+      "sha256": "29f5276b3e6295cabe322cda598e354a9e053dbfd9d831d20f09d0cca279a379",
+      "bytes": 8650
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "jev_ultrafast/agent.py",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/agent.py",
+      "sha256": "aaf8b271cb0ee6643fe7beb525328ab80de8568c7ac044d02b9c6721161e7c8b",
+      "bytes": 7880
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "jev_ultrafast/questions.py",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/questions.py",
+      "sha256": "66a7054b85040b949e1757311257ea0c5a843c635f9a40c99f6d15ad660fb422",
+      "bytes": 2048
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "jev_ultrafast/model.py",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/model.py",
+      "sha256": "a85ada8458d23642c5c8a4095acf0565e6268f81dcda26f6308942b653e9c9f3",
+      "bytes": 8469
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "docs/flights-measurement.json",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/docs/flights-measurement.json",
+      "sha256": "ee28bcd9a232f43e6d6c819dd6bb0ba834d5ec60419fce86ba43d8368d0aa5de",
+      "bytes": 6950
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "docs/performance.md",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/docs/performance.md",
+      "sha256": "266a6d6203bd834de8dddfb8f23968d7d9d6bf7fec1655c34c1ddaccdd857d15",
+      "bytes": 6701
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "docs/full-speed-measurement.json",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/docs/full-speed-measurement.json",
+      "sha256": "110548bae432c2edc38d24d6c05597639a68b73fede42716ae3e18af62ee8974",
+      "bytes": 31411
+    },
+    {
+      "repository": "standardagents/jevpilot",
+      "pin": "e1beeb13b9a928fb76f167f86af584f4ce9cf180",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/standardagents/jevpilot/e1beeb13b9a928fb76f167f86af584f4ce9cf180/README.md",
+      "sha256": "ec386a81e12c1a4a93420980851cdcaf592ee2fdf764dd84988ac0f2cd7f6fcd",
+      "bytes": 3558
+    },
+    {
+      "repository": "standardagents/jevpilot",
+      "pin": "e1beeb13b9a928fb76f167f86af584f4ce9cf180",
+      "path": "src/jev-request.js",
+      "url": "https://raw.githubusercontent.com/standardagents/jevpilot/e1beeb13b9a928fb76f167f86af584f4ce9cf180/src/jev-request.js",
+      "sha256": "a98efbffa1a7c9564ccc3b2326d73393d0792ade39335008cedc949730a3f29c",
+      "bytes": 14462
+    },
+    {
+      "repository": "standardagents/jevpilot",
+      "pin": "e1beeb13b9a928fb76f167f86af584f4ce9cf180",
+      "path": "server/jev.js",
+      "url": "https://raw.githubusercontent.com/standardagents/jevpilot/e1beeb13b9a928fb76f167f86af584f4ce9cf180/server/jev.js",
+      "sha256": "b9a58d01b9d8587300f884da80eb4f4d1d07dd19ceb33fe9ab4559a18c07e69f",
+      "bytes": 7598
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "jev_ultrafast/browser.py",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/browser.py",
+      "sha256": "ee08dafa93d731bd292aa0263a578a29c8001cf22eef3c59fe44a159649155ee",
+      "bytes": 9266
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "jev_ultrafast/snapshot.js",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/snapshot.js",
+      "sha256": "e50473501c8fb8e70f3b21866d987393e3f2315c639d638bd477d170e81ed78d",
+      "bytes": 6490
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "jev_ultrafast/__init__.py",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/__init__.py",
+      "sha256": "60f025b8d24465e2c0f7a3547d43b8020fd8843de7b6cb3f892ef63f5548cf63",
+      "bytes": 146
+    },
+    {
+      "repository": "browser-use/jev-ultrafast",
+      "pin": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "path": "jev_ultrafast/demo.py",
+      "url": "https://raw.githubusercontent.com/browser-use/jev-ultrafast/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/demo.py",
+      "sha256": "a0cfb10909b370efb284cbbe16bdb4b7e7e06ba6385827404169027645a1d8a4",
+      "bytes": 5062
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "assets/benchmark-jev-luna-terra-sonnet-oracle/6d08df72-c878-458c-b7c5-a7824ee6e721/accuracy.json",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/assets/benchmark-jev-luna-terra-sonnet-oracle/6d08df72-c878-458c-b7c5-a7824ee6e721/accuracy.json",
+      "sha256": "c06e3655246116505abc3f61324645e5d30015b50e6651cc902394832df99cfc",
+      "bytes": 7160
+    },
+    {
+      "repository": "danielgshea/jev-as-a-judge",
+      "pin": "adfea74905f721ea2594e22804c8c8edf1693163",
+      "path": "assets/benchmark-jev-luna-terra-sonnet/6d08df72-c878-458c-b7c5-a7824ee6e721/oracle-labels.json",
+      "url": "https://raw.githubusercontent.com/danielgshea/jev-as-a-judge/adfea74905f721ea2594e22804c8c8edf1693163/assets/benchmark-jev-luna-terra-sonnet/6d08df72-c878-458c-b7c5-a7824ee6e721/oracle-labels.json",
+      "sha256": "287c7871dfb119248566b9728b7ffd0f7abf10c2b78be1c8fece47300725f7a3",
+      "bytes": 3371
+    }
+  ],
+  "recommendation": "Existing numerical and conceptual figures pass this limited static-source/data review. Preserve historical cutoff and credit; add exact measurement/code-version boundaries and separate current audit provenance from historical authoring."
+}

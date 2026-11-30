@@ -60,3 +60,9 @@ Publication copyediting audit:
 - Replaced broad novelty/speed rhetoric with the concrete model/executor division.
 - Preserved source sample sizes, models, timing exclusions, price units and simulation boundaries.
 - Remaining uncertainty: out-of-task reliability, deployment cost, broad calibration and trading outcomes; no independent rerun or separate verification agent.
+
+## Editorial revision · 2026-12-01
+
+The bilingual prose was revised to connect decision latency, calibration and executor behavior more directly. Historical publication/evidence remains September 21, 2026; later inspection of changed live documentation is distinguished from an immutable historical snapshot. A first-use-ordered, paired APS bibliography now contains 27 entries, including ModernBERT’s ACL 2025 publication and its authoritative PDF author list. Pinned aggregate/run-code distinctions and the author-disclosed post-timing native-SELECT failure-path change are stated without altering the reported numbers.
+
+The original exact model remains unrecorded. Current authoring and independent review use the saved role-setting provenance in the [revision record](../.automation/writing-reviews/legacy-refresh/2026-12-01-jev/README.md); builds read that frozen public record rather than the host’s settings. No new API, benchmark, simulator or trading execution, separate human review or reader study was performed. Existing figures and all image aliases are preserved. The default source build copies existing reviewed figure files; `--regenerate-figures` explicitly regenerates the existing deterministic chart/decision diagrams and requires renewed review. No new cover, PDF or video was made.

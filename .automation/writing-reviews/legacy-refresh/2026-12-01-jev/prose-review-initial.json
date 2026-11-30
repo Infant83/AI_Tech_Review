@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "review_stage": "initial",
+  "reviewer_role": "AEDAUT independent prose/editorial reviewer",
+  "reviewed_at_utc": "2026-11-30T16:08:01.814873+00:00",
+  "scope": {
+    "article": "2026-09-21_jev-structured-decisions-agent-harnesses",
+    "files": [
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_ko.html",
+        "sha256": "fc6d69fd540b484704326b3c01a08025a0f21a601d2e248a59bff0e49bb8dc9d"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_en.html",
+        "sha256": "a9648beb96f13ccd2607f2e42d9ab545b5f816f238813447c7adf0519512b7de"
+      }
+    ],
+    "source_fact_check": false,
+    "browser_or_render_review": false,
+    "manuscript_edits": false,
+    "human_reader_testing": false
+  },
+  "guides_read": [
+    "AGENTS.md",
+    ".automation/writing-style-audit-harness.md",
+    ".automation/editorial-reference-pool.md",
+    "SCIENTIFIC_EXPLANATION_DIRECTION.md"
+  ],
+  "interpretation": {
+    "no_blanket_word_bans": true,
+    "no_fixed_paragraph_formula": true,
+    "no_automatic_shortening_or_expansion": true,
+    "historical_model_unknown_remains_unknown": true,
+    "current_review_provenance_separate": true
+  },
+  "assessment": "needs targeted prose revision before final review; the core technical narrative and numerical conditions should be retained",
+  "reader_reconstruction": {
+    "question": "Can a model dedicated to bounded semantic decisions lower the latency and cost of repeated judgments inside an agent harness?",
+    "answer": "It is a plausible component to compare, while the surrounding code still constructs candidates, executes actions, updates state and checks completion. The relevant operational outcome is a task completed at the required quality, not a decision-call price alone.",
+    "evidence_understood": "Vendor interface/training claims, a five-response repeated-judge evaluation, and public browser/simulator implementations with different measurement boundaries.",
+    "where_flow_breaks": "Repeated generic denials after already-bounded descriptions; dense RLCD restatements; abstract threshold/ordinal/observation-mode phrasing; an inventory of review actions interrupting the explanation."
+  },
+  "preserve_as_working_prose": [
+    {
+      "ko_lines": [
+        1
+      ],
+      "reason": "Concrete repeated-agent decisions explain the need without a canned hook."
+    },
+    {
+      "ko_lines": [
+        17,
+        47
+      ],
+      "reason": "Focused questions and the click/type fan-out example connect interface to actual operations."
+    },
+    {
+      "ko_lines": [
+        25,
+        26
+      ],
+      "reason": "The 0.8/80% calibration example and confidence warning explain a real possible error."
+    },
+    {
+      "ko_lines": [
+        38,
+        52,
+        53,
+        54
+      ],
+      "reason": "Five distinct cases and precise timing/usage boundaries materially change the interpretation."
+    },
+    {
+      "ko_lines": [
+        79,
+        103,
+        104
+      ],
+      "reason": "Semantic error and total task cost are the author’s substantive judgment, not generic caveats."
+    },
+    {
+      "ko_lines": [
+        85
+      ],
+      "reason": "“논문을 읽고 설명하는 모델” describes actual reading and should not be altered merely because 읽다 is on a contextual watchlist."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "P01",
+      "priority": "high",
+      "location": {
+        "ko_lines": [
+          2,
+          4,
+          56,
+          62,
+          81,
+          88,
+          108
+        ],
+        "en_lines": [
+          2,
+          4,
+          56,
+          62,
+          81,
+          88,
+          108
+        ]
+      },
+      "finding": "실행·출처 공개가 여러 절에서 반복돼 기술 설명의 호흡을 끊는다. 특히 첫 판정문의 “범용 추론·과학 계산의 우위를 입증한 논문으로 취급하지 않습니다”는 앞에서 제기하지 않은 성과를 부정한다. 본문은 문서·공개 코드 리뷰라는 자신의 근거를 이미 밝힌다.",
+      "recommendation": "자료 대조, 집계값 재계산, API 미실행, 직접 결제 없음 등 검토자의 수행 범위는 기존 작성·검증 정보에 정확히 모은다. 개별 수치의 해석을 바꾸는 측정 경계(예: 7.073초의 시작·종료, 요금에 포함한 항목)는 해당 수치 곁에 남긴다. 기존 판정 형식은 프로젝트 관례에 맞춰 유지하되 대상이 불분명한 반박을 줄인다.",
+      "ko_example": "판정문에서는 “짧은 의미 판단을 반복하는 에이전트 하네스에서 시간과 비용을 줄일 후보입니다”처럼 검토 대상을 분명히 한 뒤, 검증 범위는 작성 정보에서 기술한다.",
+      "en_note": "Avoid the opening hypothetical superiority claim. Retain a precise authoring/verification statement, and retain per-result denominators where needed.",
+      "preserve": [
+        "API와 벤치마크 미실행 공개",
+        "자료 대조·공개 집계값 재계산의 실제 수행 범위",
+        "측정 구간·비용 포함 항목"
+      ]
+    },
+    {
+      "id": "P02",
+      "priority": "medium",
+      "location": {
+        "ko_lines": [
+          7,
+          8,
+          13
+        ],
+        "en_lines": [
+          7,
+          8,
+          13
+        ]
+      },
+      "finding": "인터페이스 설명에서 “일반적인 LLM”과의 대비, 뇌 재현·게임 시각 인지에 대한 경계가 연속해 등장한다. 구조화 출력 LLM도 뒤의 비교표에 나오므로 첫 대비가 너무 넓게 들릴 수 있다. 13행의 “같은 임계값을 공유하지 않아야”는 어떤 값끼리 혼동하는지 독자가 추론해야 한다.",
+      "recommendation": "Jev의 입력과 답 범위를 먼저 구체적으로 설명한다. System One은 개발사의 명칭이라는 사실을 살리고, 게임·주행 시연의 입력 경계는 그 시연을 해설하는 자리와 대조한다. 13행은 Choice/Score의 confidence와 Noul의 참일 확률이 서로 다른 값임을 구체적으로 짚는다. 이는 모든 대비를 없애라는 제안이 아니다.",
+      "ko_example": "“Jev는 state에 담긴 자료에 대해 questions의 질문을 평가하고, 질문마다 미리 정한 범위에서 답을 반환합니다.” / “Noul의 값은 명제가 참일 확률이고, Choice·Score의 confidence는 분포의 집중도를 요약하므로 같은 의미의 수치로 해석할 수 없습니다.”",
+      "en_note": "Explain the answer space directly; avoid implying that all LLM interfaces necessarily produce open-ended prose. Make the threshold warning concrete.",
+      "preserve": [
+        "state/questions 역할",
+        "텍스트만 받는 입력 범위",
+        "Choice 최대 255개",
+        "Noul에 별도 confidence 없음",
+        "개발사 명칭과 정식 학술 개념의 구분"
+      ]
+    },
+    {
+      "id": "P03",
+      "priority": "medium",
+      "location": {
+        "ko_lines": [
+          19,
+          20
+        ],
+        "en_lines": [
+          19,
+          20
+        ]
+      },
+      "finding": "처리시간의 구성과 f, s 수식은 전체 시스템 가속을 이해시키는 좋은 설명이다. 마지막 “병목의 위치부터 측정해야 하는 이유”는 직전에 계산한 20%의 뜻보다 추상적인 교훈으로 끝난다.",
+      "recommendation": "수식과 1.25배 예시는 유지하고, 도입 전에 실제로 측정할 양을 문장으로 이어 준다. “병목”은 금칙어가 아니며 다른 자리의 명확한 성능 제한을 설명할 때는 그대로 사용할 수 있다.",
+      "ko_example": "“따라서 도입 전에는 판단 호출이 전체 실행시간에서 차지하는 비율부터 측정해야 합니다.”",
+      "en_note": "Replace the abrupt imperative “Measure where time is spent first” with a conclusion tied to f and the actual decision stage if that better fits the revised paragraph.",
+      "preserve": [
+        "다른 비용 고정 가정",
+        "f와 s의 정의",
+        "20%·100배·약 1.25배",
+        "모델 호출과 전체 작업 시간의 구분"
+      ]
+    },
+    {
+      "id": "P04",
+      "priority": "high",
+      "location": {
+        "ko_lines": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "en_lines": [
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "finding": "RLCD 문단은 같은 목표를 “확률과 결과의 대응”, “형식만으로 설명 불가”, “형식에 더해 확률이 결과와 맞는지”로 되풀이한다. 곧바로 재구현 불가·구조 추정 금지까지 이어져 핵심 개념의 초점이 분산된다. Score에서 분자 에너지·위험량은 아직 도입하지 않은 대상이다.",
+      "recommendation": "개발사가 제시한 RLCD의 목표와 공개된 학습 정보의 범위를 나누어 명료하게 기술한다. 0.8→80%의 보정 예시와 confidence=0.9의 오독 방지는 남긴다. Score의 순서척도 문제는 표의 “무관·간접·직접” 등급에 연결하면 처음 읽는 독자도 평균값의 뜻을 이해할 수 있다. 에너지 예시는 뒤의 DFT 적용과 연결할 필요가 있을 때 선택한다.",
+      "ko_example": "“앞 표에서 무관·간접·직접에 0·1·2를 부여하면 Score는 그 번호의 확률가중 평균입니다. 번호가 2라고 해서 근거가 1인 경우보다 두 배 강하다는 뜻은 아닙니다.”",
+      "en_note": "Keep the distinction among calibration, concentration-based confidence and ordinal means. Remove redundant restatements of the RLCD aim; do not strengthen the limited training disclosure into a factual claim about architecture.",
+      "preserve": [
+        "RLCD는 개발사의 학습법 명칭이라는 귀속",
+        "모델 규모·보상·학습 절차의 공개 범위",
+        "calibration의 집단 수준 예시",
+        "confidence의 계산식 미공개",
+        "Score의 Σ k·pₖ 및 순서척도 조건"
+      ]
+    },
+    {
+      "id": "P05",
+      "priority": "high",
+      "location": {
+        "ko_lines": [
+          30,
+          31,
+          38,
+          40,
+          41
+        ],
+        "en_lines": [
+          30,
+          31,
+          38,
+          40,
+          41
+        ]
+      },
+      "finding": "제목의 “유망하지만”부터 본문이 성과·반박의 틀을 먼저 세운다. “상단 수준의 수치”는 최대치인지 대표 홍보치인지 뜻이 불명확하다. 38행의 일관되게 틀릴 수 있다는 문장과 41행의 정확도·보정 부정이 같은 경계를 반복한다.",
+      "recommendation": "개발사 평가와 LangChain 평가가 무엇을 비교했는지 먼저 밝히고, 각 결과가 답하는 질문을 설명한다. five cases/500 repeated calls, low within-case variance versus calibration은 중요한 과학 정보이므로 남긴다. “모든 분야의 우위” 같은 새 주장을 세우는 대신 다음 실험에서 추가할 독립 사례·평가자·설정이 왜 필요한지 이어 준다. 개발사 수치의 성격은 원출처 검토에 맞는 정확한 용어로 바꾼다.",
+      "ko_example": "“LangChain의 실험은 다섯 응답을 반복 평가할 때 판정과 점수가 얼마나 흔들리는지 비교했습니다. 새 사례에서의 정확도와 확률 보정을 평가하려면 서로 다른 정답 사례를 추가해야 합니다.”",
+      "en_note": "The sample-size boundary is substantive, not a generic caveat. Preserve it while reducing repeated generic warnings. Prefer a heading naming the actual evaluation over an obligatory promising-but contrast.",
+      "preserve": [
+        "개발사 참조값·경쟁 모델 출력 조건",
+        "사람 1명·고정 응답 5개·모델당 100회",
+        "서비스 버전·sampling 설정 미보존",
+        "모든 표 수치와 ratio",
+        "분산과 확률 보정의 차이"
+      ]
+    },
+    {
+      "id": "P06",
+      "priority": "medium",
+      "location": {
+        "ko_lines": [
+          18,
+          46,
+          47,
+          48,
+          49
+        ],
+        "en_lines": [
+          18,
+          46,
+          47,
+          48,
+          49
+        ]
+      },
+      "finding": "항공편 fan-out 설명은 구체적인 예와 동작이 잘 연결된다. 46행의 “이를 따라 확인한”은 조사 경로를 앞세우고, 49행의 검색어 생성 부정은 바로 앞에 밝힌 두 모델의 역할을 다시 말한다. 두 도식의 캡션은 “내부 신경망이 아님”이라는 같은 경계로 끝난다.",
+      "recommendation": "DOM 목록→동작별 후보→선택한 분기 실행의 설명을 살린다. 텍스트 모델은 실제 생성한 문자열과 함께 주체로 명시하고, Jev가 선택한 동작·대상과 연결한다. 캡션은 공개 인터페이스/구현을 바탕으로 재구성했다는 성격과 그림에 보이는 제어 관계를 설명한다. 신경망 구조로 오해될 구체적인 요소가 남으면 그 경계는 유지한다.",
+      "ko_example": "“입력할 Zurich와 London은 inception/mercury-2.5가 생성하고, Jev는 입력 동작과 대상을 선택했습니다.”",
+      "en_note": "Keep both models and the generation split explicit. Retain stale-state checks and the separate completion check; these explain actual system behavior.",
+      "preserve": [
+        "관찰된 DOM 기반 후보",
+        "speculative fan-out의 한 요청·왕복 절감 원리",
+        "inception/mercury-2.5의 기여",
+        "stale target 재관찰",
+        "DONE와 독립 성공 확인의 구분",
+        "도식은 리뷰 재구성임"
+      ]
+    },
+    {
+      "id": "P07",
+      "priority": "high",
+      "location": {
+        "ko_lines": [
+          56,
+          57,
+          58
+        ],
+        "en_lines": [
+          56,
+          57,
+          58
+        ]
+      },
+      "finding": "요금 계산과 실행기 비교는 이 리뷰의 중요한 통찰이다. 현재 문단은 정확한 수치 뒤에 비용/실행/비교대상의 부정을 여러 번 붙이고, 58행도 다시 빠른 판단만으로 신뢰할 수 없다는 경계로 닫는다.",
+      "recommendation": "$0.0039가 어떤 사용량과 단가를 합한 값인지, 실제 청구값이 아닌 계산값임을 한 흐름으로 설명한다. 실행기 비교는 같은 모델과 같은 과업에서 코드 변경을 비교했다는 조건을 수치와 함께 명시한다. 58행은 후보 준비·의미 판단·실행 검사의 역할을 연구 하네스에 적용하는 저자의 제안으로 발전시킨다. 비용에서 빠진 브라우저·호스팅·개발은 전체 비용과 혼동하지 않도록 보존한다.",
+      "ko_example": "“두 버전은 같은 모델로 같은 항공편 검색을 수행했으며, 바꾼 대상은 실행기 코드입니다. 이 비교에서 중앙값은 …”처럼 비교 대상을 먼저 특정한다.",
+      "en_note": "The seven-second run and the three-per-arm runtime comparison answer different questions. Preserve this separation while avoiding another broad cannot-conclude sentence at every paragraph end.",
+      "preserve": [
+        "7.073초의 측정 경계",
+        "17회·2회·10회·WAIT 1회",
+        "90,558토큰 및 정확한 계산",
+        "Jev 요금은 추정값",
+        "동일 두 모델·교대 3회·3/3",
+        "9.450→7.092초 및 1,092→101회",
+        "사이트 전체 성공률 평가와의 실제 범위 차이"
+      ]
+    },
+    {
+      "id": "P08",
+      "priority": "medium",
+      "location": {
+        "ko_lines": [
+          62,
+          63,
+          64,
+          65
+        ],
+        "en_lines": [
+          62,
+          63,
+          64,
+          65
+        ]
+      },
+      "finding": "주행·거래 절은 각 시연마다 “무엇을 안 했다/입증하지 않았다”로 닫혀 표본과 구현을 읽는 리듬이 반복된다. 특히 “빠른 방향 반환과 수익성은 별개”는 dry run·연결 대기라는 실제 관찰 뒤에 일반론을 덧붙인다.",
+      "recommendation": "주행은 Three.js 상태표·후보 경로·충돌 계산의 주체를 구체적으로 유지한다. README 설정은 보고 주체를 문장 안에서 밝혀 자체 측정과 구별한다. 거래는 실제 확인한 dry run·연결 대기 상태와 확보하지 못한 체결/요금 자료까지 정확히 기록한다. 추가 경계는 소개 게시물이 실제로 주장하거나 독자가 혼동할 대상에 맞춰 선택한다. 배율은 앞의 세 비교가 각기 무엇을 분모로 삼는지 설명해 연결한다.",
+      "ko_example": "“README는 교통·회전 구간에서 초당 최대 4회, 한산한 도로에서 약 1.5회 요청하도록 설정했다고 설명합니다.”",
+      "en_note": "Keep the simulator and author-reported frequency explicit. Do not turn sparse inspection into a claim that no live trading occurred; state exactly what was observed and unavailable.",
+      "preserve": [
+        "Three.js 시뮬레이터",
+        "선택지 하나는 로컬 처리",
+        "기하·제어·충돌 계산은 코드",
+        "보고된 요청 빈도의 귀속",
+        "dry run·연결 대기의 열람 사실",
+        "실거래·손익·수수료 미검증",
+        "상이한 배율의 비교대상·단위"
+      ]
+    },
+    {
+      "id": "P09",
+      "priority": "medium",
+      "location": {
+        "ko_lines": [
+          68,
+          69,
+          75
+        ],
+        "en_lines": [
+          68,
+          69,
+          75
+        ]
+      },
+      "finding": "“기술의 위치가 보입니다”는 무엇을 판단할 수 있는지 추상적이다. “새로운 학습 원리의 독창성이 증명되지 않는다”는 본문에 구체적으로 제시하지 않은 새로움 주장을 반박한다. “실험이 자연스럽다”도 실행할 비교를 직접 말하는 편이 명확하다.",
+      "recommendation": "규칙·인코더 분류기·구조화 출력 LLM과 비교할 조건을 표의 앞에서 설명한다. Jev의 질문별 인터페이스·확률·병렬 평가·서비스를 평가할 대상으로 명시하는 저자의 관점을 보존한다. 분류기의 안정적인 범주·라벨 조건과 Jev의 호출별 질문 조건을 연결하면 비교표를 읽을 목적이 분명해진다.",
+      "ko_example": "제목 후보: “Jev를 비교할 기준선”. 마지막 문장 후보: “기존 생성 모델을 유지하고 반복되는 판단 단계만 교체하면, 같은 작업에서 시간·비용·오류율이 어떻게 달라지는지 비교할 수 있습니다.”",
+      "en_note": "Do not imply an experimentally established ranking from this table. Keep the table as selection criteria and state the actual replacement experiment directly.",
+      "preserve": [
+        "ModernBERT 등 효율적인 분류 baseline",
+        "선택 기준표의 비실측 성격",
+        "TypeSafeClassifier 통합 귀속",
+        "생성 모델 유지·일부 판단 교체라는 제안"
+      ]
+    },
+    {
+      "id": "P10",
+      "priority": "high",
+      "location": {
+        "ko_lines": [
+          79,
+          80,
+          81,
+          85,
+          86,
+          87,
+          88,
+          103,
+          104
+        ],
+        "en_lines": [
+          79,
+          80,
+          81,
+          85,
+          86,
+          87,
+          88,
+          103,
+          104
+        ]
+      },
+      "finding": "스키마 준수와 판단 정확성의 차이는 회사의 “환각 없음” 주장에 대한 실제 쟁점이므로 남겨야 한다. 다만 “실패를 성공으로 바꾸어서는”, “보안 제품 검증이 아니라”, “전자구조 계산기나 물성 예측기로 볼 근거 없음”은 적용 역할을 구체화한 뒤 다시 더 큰 역할을 부정한다. “관찰 모드”, “낮은 부담의 분류”는 독자에게 생소하고 실행 조건이 불명확하다.",
+      "recommendation": "허용된 선택지의 오선택, 숫자·날짜·여사건 확률의 알려진 약점은 유지한다. 80행의 “논리적으로 하나인 사건”은 명확한 여사건 설명으로 다듬는다. 연구 예시는 Jev가 분류할 오류 서술과 수치 코드가 검사할 수렴·에너지·힘의 기준을 실제 역할로 연결한다. 최종 제안에서는 관찰 모드가 실제 실행에 영향을 주지 않고 기존 판단과 함께 기록하는 평가라는 뜻을 짧게 풀고, 오분류의 결과가 제한된 첫 적용을 구체화한다.",
+      "ko_example": "“어떤 사건의 확률을 p로 정했다면 그 여사건의 확률은 코드에서 1−p로 계산할 수 있습니다.” / “처음에는 Jev의 판정을 기존 절차와 나란히 기록하되 실행에는 반영하지 않고, 오류의 종류와 손실을 확인한 뒤 문서 선별 같은 작업부터 적용할 수 있습니다.”",
+      "en_note": "Keep the real schema-versus-semantics contrast and objective verification responsibilities. The phrase “observation without changing execution” should identify how predictions are recorded and compared. Clarify abstention/escalation only to the depth needed for the proposed experiment.",
+      "preserve": [
+        "no hallucinations 주장과 실제 선택 오류의 차이",
+        "객관적 검사는 코드·권한은 명시적 정책",
+        "상보 사건의 확률 공리",
+        "문서 선별·로그 분류의 구체 예",
+        "jev-1.13.0·가격·token limit·영어 중심 조건",
+        "요청 예는 미실행 예제",
+        "대표 사례의 사람 라벨·동일 입력·반복/독립 사례 구별",
+        "요구 품질을 만족한 최종 작업당 비용이라는 저자의 핵심 판단"
+      ]
+    }
+  ],
+  "provenance": {
+    "current_review_public_record": "model-prose-public.json",
+    "recorded_role": "independent-review",
+    "historical_article_model": "not inferred by this review"
+  },
+  "next_review": "Read the revised Korean and English continuously and confirm both the retained scientific conditions and the reduction of repetitive unsupported refutations; do not score by negative-word counts."
+}

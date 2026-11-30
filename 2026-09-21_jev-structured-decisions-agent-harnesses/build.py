@@ -4,9 +4,13 @@ from html import escape
 import csv
 import re
 import shutil
+import json
+import sys
 
 P = Path(__file__).resolve().parent
-BASE = 'https://infant83.github.io/AI_Tech_Review/'
+BASE = 'https://infant83.io/AI_Tech_Review/'
+REVISION = '2026-12-01'
+PROVENANCE = P.parent / '.automation/writing-reviews/legacy-refresh/2026-12-01-jev/ai-model-provenance-final.json'
 META = {
  'ko': {'title':'에이전트의 작은 판단을 빠르게: Jev의 구조화된 결정과 적용 한계', 'subtitle':'System One 모델의 인터페이스·확률 보정·초기 평가를 읽고 연구 하네스의 적용 조건을 살피다', 'description':'TypeSafe Jev의 Choice·Score·Noul, RLCD와 확률 보정, LangChain의 5개 사례 반복 평가를 분석합니다. 항공편 검색·주행 데모의 코드와 측정 범위를 대조하고 연구·코딩 하네스의 적용 조건을 제안합니다.', 'alt':'비정형 자료가 분류 장치를 지나 서로 다른 형태로 정돈되는 판단 모델의 개념 일러스트', 'caption':'그림 1. 자료를 정해진 형태의 판단으로 바꾸는 과정을 표현한 생성 일러스트입니다. 실제 장치·신경망 구조·측정 데이터가 아닙니다. OpenAI imagegen 제작.', 'label':'번외 심층 리뷰 · 에이전트 시스템 · 초기 실험 분석'},
  'en': {'title':'Fast Decisions Inside Agents: Jev’s Structured Outputs and Practical Limits', 'subtitle':'Examining System One interfaces, calibration and early evaluations for research harnesses', 'description':'A review of TypeSafe Jev, its decision primitives and calibration claims, a five-case repeated-judge experiment, flight-search and driving implementations, and practical limits for research harnesses.', 'alt':'Conceptual illustration of unstructured material passing through a sorting apparatus into distinct organized forms', 'caption':'Figure 1. AI-generated metaphor for turning material into bounded decisions. It depicts no real apparatus, neural architecture or measured data. Created with OpenAI imagegen.', 'label':'Special review · Agent systems · Early experiment analysis'}
@@ -47,21 +51,34 @@ def chart():
  fig.savefig(P/'artifacts'/'benchmark.svg',metadata={'Date':None,'Creator':'AI Tech Review','Description':'Reconstruction of reported mean latency values. Source: danielgshea/jev-as-a-judge, pinned in README. No new API measurements.'})
  plt.close(fig)
 
-def build():
- chart()
+def build(regenerate_figures=False):
+ sys.path.insert(0, str(P.parent))
+ from scripts.ai_model_provenance import validate_public_provenance, render_disclosure
+ provenance = validate_public_provenance(json.loads(PROVENANCE.read_text()))
+ if regenerate_figures:
+  chart()
  for lang,m in META.items():
   dist=P/'dist'/('en' if lang=='en' else '')
   dist.mkdir(parents=True,exist_ok=True)
-  (P/'artifacts'/f'decision_flow_{lang}.svg').write_text(diagram(lang))
+  if regenerate_figures:
+   (P/'artifacts'/f'decision_flow_{lang}.svg').write_text(diagram(lang))
   for f in ['jev_hero.webp','review.css','benchmark.svg',f'decision_flow_{lang}.svg',f'action_loop_{lang}.svg']:
    shutil.copy2(P/'artifacts'/f,dist/f)
   body=(P/'reports'/f'review_{lang}.html').read_text()
+  if body.count('{{AI_MODEL_DISCLOSURE}}') != 1:
+   raise ValueError('Exactly one saved-model disclosure token required')
+  disclosure=escape(render_disclosure(provenance,lang))
+  disclosure=re.sub(r'`([^`]+)`',r'<code>\1</code>',disclosure)
+  body=body.replace('{{AI_MODEL_DISCLOSURE}}',disclosure)
   toc=''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in re.findall(r'<section id="([^"]+)"><h2>(.*?)</h2>',body))
   canonical=f'{BASE}reviews/{P.name}/'+('en/' if lang=='en' else '')
   alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}reviews/{P.name}/{s}">' for l,s in [('ko',''),('en','en/'),('x-default','')])
   links=' · '.join(f'<a lang="{l}" hreflang="{l}" href="{BASE}reviews/{P.name}/{s}" '+('aria-current="page" ' if lang==l else '')+f'>{label}</a>' for l,s,label in [('ko','','한국어'),('en','en/','English')])
-  date='김현중 책임 편집 · AI 보조 · 근거 기준일 2026-09-21' if lang=='ko' else 'Responsible editor: Hyun-Jung Kim · AI-assisted · Evidence cutoff 2026-09-21'
-  html=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(m['title'])}</title><meta name="description" content="{escape(m['description'],quote=True)}"><meta name="author" content="Hyun-Jung Kim"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{escape(m['title'],quote=True)}"><meta property="og:description" content="{escape(m['description'],quote=True)}"><meta property="og:type" content="article"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{canonical}jev_hero.webp"><meta property="og:image:alt" content="{m['alt']}"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-09-21"><meta property="article:modified_time" content="2026-09-21"><link rel="stylesheet" href="review.css"></head><body><nav class="top"><a href="{BASE}">AI Tech Review Letters</a><span>{links}</span></nav><div class="wrap"><header><div class="kicker">{m['label']}</div><h1>{m['title']}</h1><p class="subtitle">{m['subtitle']}</p><p class="date">{date}</p></header><figure class="hero"><img src="jev_hero.webp" width="1672" height="941" alt="{m['alt']}" fetchpriority="high"><figcaption>{m['caption']}</figcaption></figure><main><nav class="toc" aria-label="Contents"><ul>{toc}</ul></nav><article>{body}</article></main><footer><a href="{BASE}">AI Tech Review Letters</a> · <a href="{BASE}methods/">{'작성·검증 원칙' if lang=='ko' else 'Editorial methods'}</a></footer></div></body></html>'''
+  date=f'김현중 책임 편집 · AI 보조 · 원 발행 2026-09-21 · 편집 개정 {REVISION} · 당시 근거 2026-09-21' if lang=='ko' else f'Responsible editor: Hyun-Jung Kim · AI-assisted · Published 2026-09-21 · Edited {REVISION} · Original evidence through 2026-09-21'
+  html=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(m['title'])}</title><meta name="description" content="{escape(m['description'],quote=True)}"><meta name="author" content="Hyun-Jung Kim"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:title" content="{escape(m['title'],quote=True)}"><meta property="og:description" content="{escape(m['description'],quote=True)}"><meta property="og:type" content="article"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{canonical}jev_hero.webp"><meta property="og:image:alt" content="{m['alt']}"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-09-21"><meta property="article:modified_time" content="{REVISION}"><link rel="stylesheet" href="review.css"></head><body><nav class="top"><a href="{BASE}">Agentic Tech Review Letters</a><span>{links}</span></nav><div class="wrap"><header><div class="kicker">{m['label']}</div><h1>{m['title']}</h1><p class="subtitle">{m['subtitle']}</p><p class="date">{date}</p></header><figure class="hero"><img src="jev_hero.webp" width="1672" height="941" alt="{m['alt']}" fetchpriority="high"><figcaption>{m['caption']}</figcaption></figure><main><nav class="toc" aria-label="Contents"><ul>{toc}</ul></nav><article>{body}</article></main><footer><a href="{BASE}">Agentic Tech Review Letters</a> · <a href="{BASE}methods/">{'작성·검증 원칙' if lang=='ko' else 'Editorial methods'}</a></footer></div></body></html>'''
   (dist/'index.html').write_text(html)
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+ import argparse
+ p=argparse.ArgumentParser();p.add_argument('--regenerate-figures',action='store_true');a=p.parse_args()
+ build(regenerate_figures=a.regenerate_figures)

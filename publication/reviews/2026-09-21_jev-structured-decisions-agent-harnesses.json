@@ -6,7 +6,7 @@
     "title": "에이전트의 작은 판단을 빠르게: Jev의 구조화된 결정과 적용 한계",
     "subtitle": "System One 모델의 인터페이스·확률 보정·초기 평가를 읽고 연구 하네스의 적용 조건을 살피다",
     "date": "2026-09-21",
-    "updated": "2026-09-21",
+    "updated": "2026-12-01",
     "category": "Agent Systems",
     "tags": [
       "Jev",
@@ -26,37 +26,59 @@
     ],
     "responsible_editor": "김현중",
     "responsible_editor_en": "Hyun-Jung Kim",
-    "ai_system": "OpenAI Codex Work Mode",
-    "ai_system_ko": "OpenAI Codex Work Mode",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_system": "OpenAI Codex",
+    "ai_system_ko": "OpenAI Codex",
+    "ai_model": "Current editorial revision: GPT-6.1 Sol (gpt-6.1-sol), reasoning effort ultra; original exact model not retained",
+    "ai_model_ko": "이번 편집 개정: GPT-6.1 Sol (gpt-6.1-sol), 추론 강도 ultra; 초판 정확한 모델 미보존",
     "agents": [
       {
         "name": "Codex",
-        "role": "primary-source review, bilingual writing, scientific copyediting, original figures, aggregate arithmetic and publication checks",
-        "role_ko": "1차 자료 대조·한영 집필·과학 감수·그림 제작·집계값 산술과 게시 검사"
+        "role": "Original September 21 edition: source review, bilingual writing and figures; exact model not retained",
+        "role_ko": "2026-09-21 초판: 원전 대조·한영 집필·그림 제작; 당시 정확한 모델 미보존"
+      },
+      {
+        "name": "root",
+        "role": "December 1 bilingual editing, source integration and publication verification",
+        "role_ko": "2026-12-01 한영 문체 개정·근거 통합·공개 검증"
+      },
+      {
+        "name": "legacy1201_primary",
+        "role": "Independent official-source, historical-document and formal bibliography review",
+        "role_ko": "공식 원전·과거 문서 상태·정식 서지의 독립 감수"
+      },
+      {
+        "name": "legacy1201_code",
+        "role": "Pinned code, aggregate and small arithmetic review; no API execution",
+        "role_ko": "저장소 판본·집계값·작은 산술의 독립 감수; API 실행 없음"
+      },
+      {
+        "name": "legacy1201_prose",
+        "role": "Independent bilingual prose, explanation and preservation review",
+        "role_ko": "한영 문체·설명·과학 조건 보존의 독립 감수"
       }
     ],
     "agent_roles": [],
     "agent_roles_ko": [],
     "verification_scope": [
-      "TypeSafe documentation and release, LangChain experiment and public repository pinned at adfea74905f721ea2594e22804c8c8edf1693163",
-      "reported means, public JSON aggregate variance ratios and five-case/100-repeat design; no live API or benchmark reproduction",
-      "shared LinkedIn post; Jev Ultrafast 1231850 and JevPilot e1beeb1 documentation/code; flight cost arithmetic; trader public page only, no demo execution",
-      "bilingual HTML, generated hero, deterministic SVGs, metadata and local assets; one agent with no independent verification agent"
+      "Original September 21 evidence cutoff and initial single-agent record retained; mutable documentation rechecked December 1 is not a recovered historical snapshot",
+      "Official launch and LangChain pages, formal Guo/ModernBERT bibliographies; authoritative ModernBERT PDF byline versus landing metadata distinguished",
+      "Pinned evaluation, browser and simulator code plus reported aggregates and limited arithmetic; final browser source differs from recorded timing as disclosed by author",
+      "Paired manuscripts, first-use APS references and existing figure bytes; publication/HTTPS/browser checks recorded separately",
+      "No benchmark, Jev API, flight/driving/trading demo, model training or separate human-reader study executed"
     ],
     "verification_scope_ko": [
-      "TypeSafe 공식 문서·발표, LangChain 실험과 adfea74905f721ea2594e22804c8c8edf1693163 시점 공개 저장소",
-      "보고 평균값·공개 JSON 집계 분산 비율·5개 사례 및 100회 반복 설계; API 호출·벤치마크 재현 없음",
-      "공유 LinkedIn 게시물, Jev Ultrafast 1231850·JevPilot e1beeb1 문서·코드, 항공편 요금 산술; 거래 데모 공개 화면만 확인, 데모 실행 없음",
-      "한영 HTML·생성 표지·결정론적 SVG·metadata·로컬 자산; 단일 에이전트, 독립 검증 에이전트 없음"
+      "원 근거 기준일 2026-09-21과 초판 단일 에이전트 이력 보존; 12월 1일의 가변 문서 재열람은 과거 화면 복원이 아님",
+      "공식 발표·LangChain 원문·Guo/ModernBERT 정식 서지; ModernBERT PDF 저자와 웹 메타데이터 차이 구분",
+      "평가·브라우저·시뮬레이터의 저장소 판본과 집계값·제한된 산술; 최종 브라우저 코드와 시간 기록의 차이 구분",
+      "한영 원고·APS 최초 인용순·기존 그림 바이트; 후보·실제 HTTPS·브라우저 검수는 별도 기록",
+      "벤치마크·Jev API·항공편/주행/거래 데모·모델 학습·별도 사람 독자 평가 미수행"
     ],
     "primary_sources_checked": true,
     "evidence_cutoff": "2026-09-21",
     "human_review_level": "topic and conditional publication requested; no separate line-by-line human review",
     "human_review_level_ko": "주제와 가치 판단 후 게시 요청 확인; 별도 문장 단위 사람 검토 없음",
-    "disclosure_note_ko": "공식 문서와 초기 실험을 대조한 기술 리뷰입니다. API 성능을 새로 측정하지 않았습니다. 코드로 보고값 비율과 그림을 계산했으며 하네스 적용안은 리뷰 제안입니다. scientific-stop-slop-ko 출판 감수를 적용했습니다. 정확한 작성 모델 식별자는 미보존입니다.",
-    "disclosure_note_en": "A technical review of official documentation and an early experiment, without new API measurements. Code computes reported-value ratios and figures; harness applications are reviewer proposals. scientific-stop-slop-ko publication copyediting applied. Exact authoring-model identifier not retained."
+    "disclosure_note_ko": "2026-12-01 편집 개정에는 현재 역할의 턴 설정 기록을 사용했습니다. 원 발행일과 2026-09-21 근거를 유지하며 당시 작성 모델을 소급 추정하지 않습니다. 문서·코드·집계값을 실제 읽은 범위에서 대조했고 API 성능을 새로 측정하지 않았습니다. 모델 기록은 동결된 공개 JSON에서 빌드합니다.",
+    "disclosure_note_en": "The December 1 editorial revision uses current-role turn-setting records, without inferring the original model. Original publication and September 21 evidence remain distinct from later source checks. Documents, code and aggregates were checked at recorded scopes; no new API performance was measured. Builds use the saved public model record."
   },
   "source_sha256": "953d9e86f1224e5ee5226d7a599ab162e8a3349af45c1b4562188599ec2ca4b5"
 }

@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "task": "2026-12-01 one-article legacy refresh",
+  "article": "2026-09-21_jev-structured-decisions-agent-harnesses",
+  "role": "scientific-review/source-review",
+  "review_date_kst": "2026-12-01",
+  "review_date_utc": "2026-11-30",
+  "evidence_cutoff": "2026-09-21",
+  "reviewed_files": [
+    "REFERENCE_STYLE.md",
+    "2026-09-21_jev-structured-decisions-agent-harnesses/README.md",
+    "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_ko.html",
+    "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_en.html",
+    "2026-09-21_jev-structured-decisions-agent-harnesses/build.py"
+  ],
+  "scope": "Independent source and bibliography inspection only; no manuscript/public edits, Jev calls, benchmark execution, installs, build, packaging, tests or local rendering.",
+  "required_changes": [
+    {
+      "id": "R1",
+      "priority": "required",
+      "issue": "No formal references list in either manuscript; existing numbered outbound links jump 12 to 17 before 13 first appears.",
+      "recommendation": "Add bilingual APS-style bibliography and renumber all first appearances including captions/tables; use shared source mapping."
+    },
+    {
+      "id": "R2",
+      "priority": "required",
+      "issue": "Current/fixed-model/text-only/formula-availability statements cite mutable docs that now differ.",
+      "recommendation": "Preserve the September 21 cutoff, explicitly date historical specs/price and original observations; remove unqualified claim confidence formula is unavailable. Disclose no immutable September 21 documentation snapshot was newly obtained. Do not retrofit October 14 features."
+    },
+    {
+      "id": "R3",
+      "priority": "required",
+      "issue": "ModernBERT points to preprint despite ACL 2025 publication.",
+      "recommendation": "Use published DOI/proceedings; all 14 authors from authoritative PDF; record HTML metadata discrepancy privately."
+    },
+    {
+      "id": "R4",
+      "priority": "required",
+      "issue": "Sergii discovery link unnumbered in article body, if retained.",
+      "recommendation": "Include as another references-list item or keep discovery history in README and omit unsupported new reading claim. This pass did not reopen the LinkedIn page."
+    }
+  ],
+  "scientific_assessment": "Core scientific distinctions are already sound: schema compliance vs correctness; distribution concentration vs calibrated correctness; repeated-case variance vs calibration/general accuracy; vendor workflow ratio vs full-agent speedup; bounded model decision vs executor. Keep these and narrow recommendations to concrete corrections.",
+  "numerical_assessment": {
+    "vendor_headlines": "Supported as vendor reported upper-end workflow comparisons; exact 193.6/444.6 visible in launch text.",
+    "langchain": "Methods, agreement percentages and variance ratios supported in primaryblog text. Per-call mean table and exact aggregate arithmetic are within separate code-source reviewer remit; not independently rerun here.",
+    "illustrative_amdahl": "Article labels20%-stage/100-times example as illustrative arithmetic. Formula 1/[(1-f)+f/s] gives 1.24688, consistent with about 1.25.",
+    "non_claims": [
+      "No independent scientific accuracy claim",
+      "No Jev architecture inferred",
+      "No independent human review claimed"
+    ]
+  },
+  "sources": [
+    {
+      "id": "typesafe-launch",
+      "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+      "title": "Introducing System One Models & Jev",
+      "actual_read_scope": "Rendered public HTML: byline/date; introduction; comparison table; workflow evaluation and nuance; type-safety qualification; Doom/Wikiracing nuance; naming FAQ. Did not authenticate to early-access console or run workflow evals.",
+      "status": "read",
+      "author": "Diogo Almeida",
+      "publisher": "TypeSafe AI",
+      "publication_date": "2026-09-15",
+      "supports": [
+        "Launch and name origin",
+        "RLCD as vendor-described training objective",
+        "193.6-times speed and 444.6-times cost are upper-end vendor workflow comparisons",
+        "External-model average reference probabilities and probability-bearing wrapper condition",
+        "Doom demonstration receives text-structured state, not images"
+      ],
+      "boundary": "Vendor reporting; live public page, not an immutable September 21 capture. No independent Jev performance evaluation."
+    },
+    {
+      "id": "typesafe-system-one",
+      "url": "https://docs.typesafe.ai/concepts/system-one",
+      "title": "System One",
+      "actual_read_scope": "Rendered public HTML: complete short page, including primitive table and current image support.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation",
+      "supports": [
+        "State plus typed questions, constrained answers",
+        "Probability calibration is a group-level property"
+      ],
+      "drift": "Current page includes images and Box; must not retrofit this into the September 21 manuscript."
+    },
+    {
+      "id": "typesafe-choice",
+      "url": "https://docs.typesafe.ai/primitives/choice",
+      "title": "Choice",
+      "actual_read_scope": "Rendered public HTML introduction, request/response sections, good-practice paragraph and option limit; examples only as returned excerpt, not exhaustive full-page reading.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation; examples use jev-1.14.0",
+      "supports": [
+        "Choice option, probabilities, confidence",
+        "255-option limit",
+        "Additional questions cost input tokens, evaluated in parallel"
+      ],
+      "boundary": "Does not prove historical September 21 page state."
+    },
+    {
+      "id": "typesafe-noul",
+      "url": "https://docs.typesafe.ai/primitives/noul",
+      "title": "Noul",
+      "actual_read_scope": "Rendered public HTML introduction, request structure, response structure and Reading a Noul sections; not all subsequent page examples.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation; examples use jev-1.14.0",
+      "supports": [
+        "A yes/no probability in [0,1]",
+        "No separate confidence field",
+        "Optional true/false criteria and model-independent question ids"
+      ],
+      "boundary": "Reading scope is interface evidence; no API call."
+    },
+    {
+      "id": "typesafe-introduction",
+      "url": "https://docs.typesafe.ai/introduction",
+      "title": "Introduction",
+      "actual_read_scope": "Rendered public HTML complete short page including atomic questions, parallel evaluation and code composition.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation",
+      "supports": [
+        "Each question evaluated in isolation against shared state",
+        "Additional questions barely change response time as vendor claim"
+      ],
+      "boundary": "No statistical independence or logical consistency guarantee follows."
+    },
+    {
+      "id": "typesafe-primer",
+      "url": "https://docs.typesafe.ai/introduction/machine-learning-primer",
+      "title": "AI primer",
+      "actual_read_scope": "Rendered public HTML complete short page: three post-training approaches and RLCD/calibration explanation.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation",
+      "supports": [
+        "RLCD is the vendor name for decision/calibration training intent",
+        "Returned probability is not correctness guarantee for individual cases"
+      ],
+      "boundary": "No detailed reward function, training recipe or network architecture verified."
+    },
+    {
+      "id": "guo-publisher",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "title": "On Calibration of Modern Neural Networks",
+      "actual_read_scope": "Publisher landing page: complete bibliographic record, abstract and BibTeX.",
+      "status": "read",
+      "author": [
+        "Chuan Guo",
+        "Geoff Pleiss",
+        "Yu Sun",
+        "Kilian Q. Weinberger"
+      ],
+      "publication_year": 2017,
+      "version": "Published ICML 2017, PMLR 70:1321-1330",
+      "supports": [
+        "Four authors and order",
+        "Exact title",
+        "Published conference source",
+        "Temperature scaling and calibration background"
+      ],
+      "boundary": "Background research; not a Jev evaluation. No DOI supplied on publisher record."
+    },
+    {
+      "id": "guo-pdf",
+      "url": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+      "title": "On Calibration of Modern Neural Networks",
+      "actual_read_scope": "Browser text extraction of title/byline, abstract, introduction, calibration definitions and returned parts of Observing Miscalibration, approximately printed pp.1321-1324. No claim of complete paper or supplement reading.",
+      "status": "read",
+      "author": [
+        "Chuan Guo",
+        "Geoff Pleiss",
+        "Yu Sun",
+        "Kilian Q. Weinberger"
+      ],
+      "publication_year": 2017,
+      "version": "Published conference PDF, 10 pages",
+      "supports": [
+        "Probability calibration conditional on predictions differs from accuracy",
+        "Calibration evaluated on groups and finite-sample binning",
+        "Temperature scaling background"
+      ],
+      "boundary": "No new calibration computation performed."
+    },
+    {
+      "id": "typesafe-confidence",
+      "url": "https://docs.typesafe.ai/confidence",
+      "title": "Confidence",
+      "actual_read_scope": "Rendered public HTML: introduction, distinction from probabilities, thresholds and exact formula sections for Choice/Score/Noul.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation",
+      "supports": [
+        "Confidence summarizes the returned distribution and differs from correctness probability"
+      ],
+      "drift": "Live page now publishes exact Choice and Score formulas. Original manuscript unqualified claim that page provides no exact formula is no longer true of current source. Recommend removing formula-availability sentence or explicitly dating original observation; do not add new formulas to historical review without scope approval."
+    },
+    {
+      "id": "typesafe-score",
+      "url": "https://docs.typesafe.ai/primitives/score",
+      "title": "Score",
+      "actual_read_scope": "Rendered public HTML introduction, levels, request/response structure and Reading a Score sections; not all later examples.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation; examples use jev-1.14.0",
+      "supports": [
+        "Score is probability-weighted mean of zero-based level numbers",
+        "Ordered descriptions do not make a physical regression scale"
+      ],
+      "boundary": "No API evaluation, no physical-quantity accuracy claim."
+    },
+    {
+      "id": "langchain-eval",
+      "url": "https://www.langchain.com/blog/jev-agent-evals-langsmith",
+      "title": "Jev-as-a-Judge for Agent Evals",
+      "actual_read_scope": "Rendered public HTML: bylines/date, experiment methods, accuracy, variance, cost interpretation, caveats and reproducibility. Numeric graph images were not independently digitized.",
+      "status": "read",
+      "author": [
+        "Daniel Shea",
+        "Seán Roche"
+      ],
+      "publisher": "LangChain",
+      "publication_date": "2026-09-20",
+      "supports": [
+        "Five frozen weather-agent responses, 100 repeats each",
+        "One human reviewer, binary agreement separate from continuous-score variance",
+        "Jev 500/500 agreement, Terra 99.8%, Luna 96.4%, Claude 80%",
+        "Jev mean within-case variance about 0.0000149 and reported 92–913 times competitor ratio",
+        "Temperature/top-p/seed/max tokens unset; Jev service version unavailable in metadata"
+      ],
+      "boundary": "500 repeated judgments of only 5 distinct cases, not 500 independent tasks. No causal proof that RLCD caused lower variance; not broad calibration validation. Full numerical repository/aggregate audit handled by separate code-source reviewer."
+    },
+    {
+      "id": "typesafe-fanout",
+      "url": "https://docs.typesafe.ai/patterns/fan-out",
+      "title": "Speculative fan-out",
+      "actual_read_scope": "Rendered public HTML complete short page: support-ticket example, route in code and round-trip explanation.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation",
+      "supports": [
+        "Ask potential branches together; code chooses relevant branch and ignores others",
+        "Can save subsequent round trip"
+      ],
+      "boundary": "Not a proof of statistical independence."
+    },
+    {
+      "id": "modernbert-arxiv",
+      "url": "https://arxiv.org/abs/2412.13663",
+      "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+      "actual_read_scope": "Abstract page: title, full byline, abstract and submission history.",
+      "status": "read",
+      "author": [
+        "Benjamin Warner",
+        "Antoine Chaffin",
+        "Benjamin Clavié",
+        "Orion Weller",
+        "Oskar Hallström",
+        "Said Taghadouini",
+        "Alexis Gallagher",
+        "Raja Biswas",
+        "Faisal Ladhak",
+        "Tom Aarsen",
+        "Nathan Cooper",
+        "Griffin Adams",
+        "Jeremy Howard",
+        "Iacopo Poli"
+      ],
+      "version": "arXiv:2412.13663v2, 2024-12-19; v1 submitted2024-12-18",
+      "supports": [
+        "Existing encoder/retrieval/classification baseline family"
+      ],
+      "boundary": "Published ACL 2025 version located; recommend citing publication rather than this preprint. No direct Jev comparison."
+    },
+    {
+      "id": "modernbert-publisher",
+      "url": "https://aclanthology.org/2025.acl-long.127/",
+      "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+      "actual_read_scope": "Publisher landing page: title/byline, abstract, formal proceedings, page range, DOI and BibTeX; metadata-correction notice.",
+      "status": "read",
+      "publication_year": 2025,
+      "version": "ACL 2025 Vol. 1: Long Papers, pp. 2526–2547, DOI 10.18653/v1/2025.acl-long.127",
+      "supports": [
+        "Published before September 21 cutoff",
+        "Proceedings/publisher/pages/DOI"
+      ],
+      "discrepancy": "HTML/BibTeX lists 13 authors and Griffin Thomas Adams, omitting Nathan Cooper; authoritative published PDF and arXiv v2 list 14 including Nathan Cooper and Griffin Adams. ACL page explicitly states PDFs are authoritative. Use actual PDF byline for credit."
+    },
+    {
+      "id": "modernbert-pdf",
+      "url": "https://aclanthology.org/2025.acl-long.127.pdf",
+      "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+      "actual_read_scope": "Browser text extraction of first-page printed title/byline/date/page header, abstract and introduction through the beginning of methods on printed pp. 2526–2527. No complete 22-page reading claimed. Browser screenshot call attempted; did not use its returned representation for a visual/full-text claim.",
+      "status": "read",
+      "author": [
+        "Benjamin Warner",
+        "Antoine Chaffin",
+        "Benjamin Clavié",
+        "Orion Weller",
+        "Oskar Hallström",
+        "Said Taghadouini",
+        "Alexis Gallagher",
+        "Raja Biswas",
+        "Faisal Ladhak",
+        "Tom Aarsen",
+        "Nathan Cooper",
+        "Griffin Adams",
+        "Jeremy Howard",
+        "Iacopo Poli"
+      ],
+      "publication_year": 2025,
+      "version": "Published ACL 2025 PDF, 22 pages, printed 2526–2547",
+      "supports": [
+        "Fourteen-author original byline",
+        "Encoder-only model efficiency/classification/retrieval context",
+        "Exact published title"
+      ],
+      "boundary": "No Jev comparison; do not infer Jev architecture from shared category output."
+    },
+    {
+      "id": "langchain-harness",
+      "url": "https://www.langchain.com/blog/building-a-harness-with-jev",
+      "title": "Building a Harness with Jev",
+      "actual_read_scope": "Rendered public HTML: bylines/date, TypeSafeClassifier integration, model-routing example and use-case limits.",
+      "status": "read",
+      "author": [
+        "Sydney Runkle",
+        "Hunter Lovell"
+      ],
+      "publisher": "LangChain",
+      "publication_date": "2026-09-17",
+      "supports": [
+        "TypeSafeClassifier integration",
+        "Using a generation LLM alongside bounded decision model",
+        "Multi-question latency claim as vendor/interface description"
+      ],
+      "boundary": "Integration example, not independent benchmark or validated security control."
+    },
+    {
+      "id": "typesafe-limitations",
+      "url": "https://docs.typesafe.ai/model-jaggedness/jev-1.13",
+      "title": "Model jaggedness",
+      "actual_read_scope": "Requested historical1.13 path redirects to unversioned /model-jaggedness. Rendered current HTML: failure-mode table; literal reading, math/counting, date comparison and indirection sections plus returned remaining-page text.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live unversioned documentation",
+      "final_url": "https://docs.typesafe.ai/model-jaggedness",
+      "supports": [
+        "Present vendor disclosures about numeric precision, dates, indirection, long irrelevant context and adversarial inputs"
+      ],
+      "drift": "No immutable September21Jev1.13-specific page newly obtained. Current excerpt does not establish old cross-question-complement warning verbatim. Basic distinction that separate questions do not enforce probability identities is mathematically valid and should be presented as review reasoning if historical text cannot be pinned."
+    },
+    {
+      "id": "typesafe-models",
+      "url": "https://docs.typesafe.ai/models",
+      "title": "Models",
+      "actual_read_scope": "Rendered public HTML: current model table, context budgets, prices, input, aliases and later data-handling/customization sections.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Live page includes jev-1.14.0 released2026-10-14 and jev-1.13.0",
+      "supports": [
+        "Current baseline price remains $0.042/Mtok, input only",
+        "Default per-request 64k and per-question 32k context definitions",
+        "Aliases can move"
+      ],
+      "drift": "Now lists text/images for 1.13 and 1.14, 262k opt-in long context, new Box primitive. Original text-only/currentfixedmodel/English-primary wording must be dated to original cutoff, not affirmed as current. Historical September 21 snapshot not newly obtained."
+    },
+    {
+      "id": "typesafe-index",
+      "url": "https://docs.typesafe.ai/llms.txt",
+      "title": "TypeSafe",
+      "actual_read_scope": "Documentation index skimmed to locate official changelog and confirm page titles/paths; no cookbook execution.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": null,
+      "version": "Undated live documentation index",
+      "boundary": "Discovery/navigation only, not article evidence."
+    },
+    {
+      "id": "typesafe-changelog",
+      "url": "https://docs.typesafe.ai/changelog",
+      "title": "Model changelog",
+      "actual_read_scope": "Rendered complete short public HTML entry for Jev 1.14.",
+      "status": "read",
+      "author": "TypeSafe AI",
+      "publication_date": "2026-10-14",
+      "version": "Post-cutoff release entry",
+      "supports": [
+        "Image support and opt-in 262k context are described in October 14 release, also applicable to 1.13"
+      ],
+      "boundary": "Read only to diagnose drift; do not introduce post-cutoff capabilities into historical article."
+    },
+    {
+      "id": "aps-basics",
+      "url": "https://journals.aps.org/authors/style-basics",
+      "title": "APS Journals - Style Basics",
+      "actual_read_scope": "Rendered References and subsidiary remarks bullets; surrounding page headings returned by search.",
+      "status": "read",
+      "author": "American Physical Society",
+      "version": "Current public web guidance",
+      "supports": [
+        "Consecutive first-use order",
+        "One list includingURLs",
+        "Author credit and primary-publication preference"
+      ],
+      "boundary": "Used to audit editorial style, not scientific evidence."
+    },
+    {
+      "id": "aps-guide",
+      "url": "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf",
+      "title": "APS Journals Style Guide for Authors",
+      "actual_read_scope": "Browser PDF text: cover date/table of contents; II.G.2(a), current II.S.1–3, 7–10, 13 reference rules; no complete 107-page reading.",
+      "status": "read",
+      "author": "American Physical Society",
+      "version": "URL labeled February 2026 in the repository now serves a November 2026 PDF",
+      "supports": [
+        "First-use numbering, final list, sentence-case roman unquoted titles",
+        "All authors up to 10; 11–20 may all be included",
+        "Conference bibliography and published-source preference"
+      ],
+      "drift": "CurrentURLcontent/version differs from repo label; record actual version without a broad policy edit."
+    },
+    {
+      "id": "typesafe-wrong-changelog-path",
+      "url": "https://docs.typesafe.ai/model-changelog",
+      "title": "Model changelog path attempt",
+      "actual_read_scope": "web open returned inaccessible; correct /changelog located via official llms.txt.",
+      "status": "inaccessible"
+    }
+  ],
+  "recommended_bibliography": [
+    {
+      "source_id": "typesafe-launch",
+      "entry": "D. Almeida, Introducing System One models & Jev, TypeSafe AI (September 15, 2026).",
+      "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+    },
+    {
+      "source_id": "guo-publisher",
+      "entry": "C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, On calibration of modern neural networks, in Proceedings of the 34th International Conference on Machine Learning, edited by D. Precup and Y. W. Teh, Proceedings of Machine Learning Research 70 (PMLR, 2017), pp. 1321–1330.",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html"
+    },
+    {
+      "source_id": "langchain-eval",
+      "entry": "D. Shea and S. Roche, Jev-as-a-judge for agent evals, LangChain (September 20, 2026).",
+      "url": "https://www.langchain.com/blog/jev-agent-evals-langsmith"
+    },
+    {
+      "source_id": "modernbert-pdf",
+      "entry": "B. Warner, A. Chaffin, B. Clavié, O. Weller, O. Hallström, S. Taghadouini, A. Gallagher, R. Biswas, F. Ladhak, T. Aarsen, N. Cooper, G. Adams, J. Howard, and I. Poli, Smarter, better, faster, longer: A modern bidirectional encoder for fast, memory efficient, and long context finetuning and inference, in Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), edited by W. Che, J. Nabende, E. Shutova, and M. T. Pilehvar (Association for Computational Linguistics, 2025), pp. 2526–2547.",
+      "url": "https://doi.org/10.18653/v1/2025.acl-long.127"
+    },
+    {
+      "source_id": "langchain-harness",
+      "entry": "S. Runkle and H. Lovell, Building a harness with Jev, LangChain (September 17, 2026).",
+      "url": "https://www.langchain.com/blog/building-a-harness-with-jev"
+    },
+    {
+      "source_id": "typesafe-system-one",
+      "entry": "TypeSafe AI, System One (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/concepts/system-one"
+    },
+    {
+      "source_id": "typesafe-choice",
+      "entry": "TypeSafe AI, Choice (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/primitives/choice"
+    },
+    {
+      "source_id": "typesafe-noul",
+      "entry": "TypeSafe AI, Noul (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/primitives/noul"
+    },
+    {
+      "source_id": "typesafe-introduction",
+      "entry": "TypeSafe AI, Introduction (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/introduction"
+    },
+    {
+      "source_id": "typesafe-primer",
+      "entry": "TypeSafe AI, AI primer (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/introduction/machine-learning-primer"
+    },
+    {
+      "source_id": "typesafe-confidence",
+      "entry": "TypeSafe AI, Confidence (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/confidence"
+    },
+    {
+      "source_id": "typesafe-score",
+      "entry": "TypeSafe AI, Score (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/primitives/score"
+    },
+    {
+      "source_id": "typesafe-fanout",
+      "entry": "TypeSafe AI, Speculative fan-out (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/patterns/fan-out"
+    },
+    {
+      "source_id": "typesafe-models",
+      "entry": "TypeSafe AI, Models (accessed December 1, 2026; undated live documentation).",
+      "url": "https://docs.typesafe.ai/models"
+    }
+  ],
+  "unresolved_access": [
+    "No immutable September 21 TypeSafe web documentation snapshot was newly obtained.",
+    "The historical Jev 1.13 limitations URL now redirects to an unversioned page.",
+    "No early-access console, model API or vendor workflow execution.",
+    "Pinned benchmark/data audit delegated to a separate code-source agent; no full repeated-judgment recomputation.",
+    "No LinkedIn social source was newly read in this primary-source pass."
+  ],
+  "provenance": {
+    "command": "python3 scripts/capture_ai_model_provenance.py --role scientific-review --since 2026-11-30T16:02:26Z --output <R>/model-primary-public.json --private-evidence <R>/model-primary-private.json",
+    "status": "success",
+    "public_record": "model-primary-public.json",
+    "evidence": "Current turn_context captured gpt-6.1-sol, ultra reasoning; not inferred from a prior review."
+  },
+  "human_review": "Not performed or claimed by this agent.",
+  "manuscript_edits": "None. Recommendations sent to root for implementation."
+}

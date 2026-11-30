@@ -1,0 +1,343 @@
+{
+  "role": "ATRL 편집부(AEDAUT), independent code/data preservation final review",
+  "reviewed_at_utc": "2026-11-30T16:14:24.067403+00:00",
+  "result": "pass",
+  "scope": "Static read and saved-source comparisons, standard-library hash/JSON/HTML/AST data inspection only. No target code execution, API/network call, benchmark, rebuild, render or tests. This review wrote only this private report.",
+  "source_hashes": {
+    "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_ko.html": "aaff940e77efa16930d3a670679c876582879563ca10c1796efd48ec42bb8255",
+    "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_en.html": "fecc7a5ebec8d04150e7c9c672e7b6315b76557eb20989aa528e51159977f116",
+    "2026-09-21_jev-structured-decisions-agent-harnesses/build.py": "6ef6498bfe2c9d583839fe10eb9b3585ab60a8a3a0423b41948f1538d8f91e7d",
+    "2026-09-21_jev-structured-decisions-agent-harnesses/benchmark_summary.csv": "339612dee8786a8d662a03acb3904cb9962512d6a87b74779ad1ad5466b93f8e",
+    "publication/reviews/2026-09-21_jev-structured-decisions-agent-harnesses.json": "d50df67fff292f5b7e023d1f0e1f307ac0a8089407c4143f7088c1bdd87d46d4",
+    ".automation/writing-reviews/legacy-refresh/2026-12-01-jev/ai-model-provenance-final.json": "123b5c89fdba92e5d292f3f270301fb72f4d3447e4d172b674672685627178bc"
+  },
+  "checks": {
+    "protected_asset_hashes": [
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/review.css",
+        "expected": "4e3cdfff2df4dac68d10a0ab5f1e1c6df6da1683efb9583555d740ed2221406e",
+        "actual": "4e3cdfff2df4dac68d10a0ab5f1e1c6df6da1683efb9583555d740ed2221406e",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/decision_flow_ko.svg",
+        "expected": "121fda27e799d2c047f9e08a654f0c48c35dca20c8f17ceac810fb55fa1730f1",
+        "actual": "121fda27e799d2c047f9e08a654f0c48c35dca20c8f17ceac810fb55fa1730f1",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/action_loop_en.svg",
+        "expected": "bb77bc5e72fac552789f9d5d72a927b65216f6d6d54852f7eec618020049a89a",
+        "actual": "bb77bc5e72fac552789f9d5d72a927b65216f6d6d54852f7eec618020049a89a",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/action_loop_ko.svg",
+        "expected": "d94fe84ee6e201545e7044fa1b63fcfdeb602ab408808430d030583a9a8fb313",
+        "actual": "d94fe84ee6e201545e7044fa1b63fcfdeb602ab408808430d030583a9a8fb313",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/benchmark.svg",
+        "expected": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159",
+        "actual": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/decision_flow_en.svg",
+        "expected": "b787792ec728f9fbff596f2f0060d6a1b0e71045291bd3157dabe1c33d20bc26",
+        "actual": "b787792ec728f9fbff596f2f0060d6a1b0e71045291bd3157dabe1c33d20bc26",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/artifacts/jev_hero.webp",
+        "expected": "4aeed2bfe84c501ed8694df106c8ad010212b7769e18635b61f23c2c41c8b1a4",
+        "actual": "4aeed2bfe84c501ed8694df106c8ad010212b7769e18635b61f23c2c41c8b1a4",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/review.css",
+        "expected": "4e3cdfff2df4dac68d10a0ab5f1e1c6df6da1683efb9583555d740ed2221406e",
+        "actual": "4e3cdfff2df4dac68d10a0ab5f1e1c6df6da1683efb9583555d740ed2221406e",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/decision_flow_ko.svg",
+        "expected": "121fda27e799d2c047f9e08a654f0c48c35dca20c8f17ceac810fb55fa1730f1",
+        "actual": "121fda27e799d2c047f9e08a654f0c48c35dca20c8f17ceac810fb55fa1730f1",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/action_loop_ko.svg",
+        "expected": "d94fe84ee6e201545e7044fa1b63fcfdeb602ab408808430d030583a9a8fb313",
+        "actual": "d94fe84ee6e201545e7044fa1b63fcfdeb602ab408808430d030583a9a8fb313",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/benchmark.svg",
+        "expected": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159",
+        "actual": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/jev_hero.webp",
+        "expected": "4aeed2bfe84c501ed8694df106c8ad010212b7769e18635b61f23c2c41c8b1a4",
+        "actual": "4aeed2bfe84c501ed8694df106c8ad010212b7769e18635b61f23c2c41c8b1a4",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/review.css",
+        "expected": "4e3cdfff2df4dac68d10a0ab5f1e1c6df6da1683efb9583555d740ed2221406e",
+        "actual": "4e3cdfff2df4dac68d10a0ab5f1e1c6df6da1683efb9583555d740ed2221406e",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/action_loop_en.svg",
+        "expected": "bb77bc5e72fac552789f9d5d72a927b65216f6d6d54852f7eec618020049a89a",
+        "actual": "bb77bc5e72fac552789f9d5d72a927b65216f6d6d54852f7eec618020049a89a",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/benchmark.svg",
+        "expected": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159",
+        "actual": "94329971fd11c352ab6bb7007964ea26b4933d2305fc3aec711d01dca85ec159",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/decision_flow_en.svg",
+        "expected": "b787792ec728f9fbff596f2f0060d6a1b0e71045291bd3157dabe1c33d20bc26",
+        "actual": "b787792ec728f9fbff596f2f0060d6a1b0e71045291bd3157dabe1c33d20bc26",
+        "unchanged": true
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/dist/en/jev_hero.webp",
+        "expected": "4aeed2bfe84c501ed8694df106c8ad010212b7769e18635b61f23c2c41c8b1a4",
+        "actual": "4aeed2bfe84c501ed8694df106c8ad010212b7769e18635b61f23c2c41c8b1a4",
+        "unchanged": true
+      }
+    ],
+    "registration_preserved": {
+      "folder": {
+        "before": "2026-09-21_jev-structured-decisions-agent-harnesses",
+        "after": "2026-09-21_jev-structured-decisions-agent-harnesses",
+        "unchanged": true
+      },
+      "title": {
+        "before": "에이전트의 작은 판단을 빠르게: Jev의 구조화된 결정과 적용 한계",
+        "after": "에이전트의 작은 판단을 빠르게: Jev의 구조화된 결정과 적용 한계",
+        "unchanged": true
+      },
+      "subtitle": {
+        "before": "System One 모델의 인터페이스·확률 보정·초기 평가를 읽고 연구 하네스의 적용 조건을 살피다",
+        "after": "System One 모델의 인터페이스·확률 보정·초기 평가를 읽고 연구 하네스의 적용 조건을 살피다",
+        "unchanged": true
+      },
+      "date": {
+        "before": "2026-09-21",
+        "after": "2026-09-21",
+        "unchanged": true
+      },
+      "summary": {
+        "before": "에이전트가 검색 결과를 고르고 실패한 작업을 재시도할 때마다 긴 답변을 생성한다면, 작은 판단이 전체 작업을 늦출 수 있습니다. Jev는 그 판단을 짧은 함수 호출처럼 돌려주려는 접근입니다. 공개 초기 실험과 시연을 읽으며 모델의 응답 속도가 실제 작업 한 건의 속도와 비용으로 이어지는 조건을 살펴봅니다.",
+        "after": "에이전트가 검색 결과를 고르고 실패한 작업을 재시도할 때마다 긴 답변을 생성한다면, 작은 판단이 전체 작업을 늦출 수 있습니다. Jev는 그 판단을 짧은 함수 호출처럼 돌려주려는 접근입니다. 공개 초기 실험과 시연을 읽으며 모델의 응답 속도가 실제 작업 한 건의 속도와 비용으로 이어지는 조건을 살펴봅니다.",
+        "unchanged": true
+      },
+      "translations": {
+        "before": [
+          {
+            "language": "en",
+            "subdir": "en",
+            "label": "English"
+          }
+        ],
+        "after": [
+          {
+            "language": "en",
+            "subdir": "en",
+            "label": "English"
+          }
+        ],
+        "unchanged": true
+      }
+    },
+    "registration_top_level_preserved": {
+      "version": {
+        "before": 1,
+        "after": 1,
+        "unchanged": true
+      },
+      "legacy_position": {
+        "before": 24,
+        "after": 24,
+        "unchanged": true
+      }
+    },
+    "registration_evidence_cutoff": "2026-09-21",
+    "registration_updated_date": "2026-12-01",
+    "ko_tables_byte_identical": true,
+    "ko_preformatted_request_unchanged": true,
+    "ko_formulas_preserved": {
+      "1 / [(1 − f) + f / s]": true,
+      "Σ k·pₖ": true,
+      "1 − p": true
+    },
+    "ko_critical_number_strings_present": {
+      "1.494": true,
+      "92–913": true,
+      "1.11": true,
+      "8.26": true,
+      "80.31": true,
+      "90,558": true,
+      "0.042": true,
+      "0.003803436": true,
+      "0.003866": true,
+      "0.0039": true,
+      "9.450": true,
+      "7.092": true,
+      "1,092": true,
+      "101": true,
+      "3/3": true,
+      "7.073": true,
+      "17": true,
+      "0.00006272": true
+    },
+    "ko_model_disclosure_tokens": 1,
+    "ko_source_version_paragraphs": [
+      "측정 기록과 공개 코드의 판본에도 차이가 있습니다. 작성자는 측정 뒤에 native SELECT 실행이 중단됐을 때 멈추는 오류 처리 경로를 보강했다고 밝혔으며, 항공편 작업에는 이 동작이 없었다고 설명했습니다. 따라서 공개된 최종 코드를 검토한 결과와 그 이전 실행시간 기록을 구분합니다. [18]",
+      "초판의 인터페이스·가격과 과학적 판단의 근거 기준일은 2026-09-21로 유지합니다. 현재 재확인에서는 변경된 문서와 고정 코드·정식 출판 서지를 구분했습니다. 공개 평가의 집계에는 41d821f-dirty라는 실행 소스 표식이 있어 저장소 보관 커밋만으로 당시 실행 작업 사본을 완전히 복원할 수 없습니다. 항공편·주행·거래 데모나 Jev API·벤치마크를 새로 실행하거나 결제하지 않았고, 별도 사람의 문장 단위 검토나 독자 평가도 수행하지 않았습니다. 기존 표지·그림·수식·보고 수치는 보존했습니다."
+    ],
+    "en_tables_byte_identical": true,
+    "en_preformatted_request_unchanged": true,
+    "en_formulas_preserved": {
+      "1 / [(1 − f) + f / s]": true,
+      "Σ k·pₖ": true,
+      "1 − p": true
+    },
+    "en_critical_number_strings_present": {
+      "1.494": true,
+      "92–913": true,
+      "1.11": true,
+      "8.26": true,
+      "80.31": true,
+      "90,558": true,
+      "0.042": true,
+      "0.003803436": true,
+      "0.003866": true,
+      "0.0039": true,
+      "9.450": true,
+      "7.092": true,
+      "1,092": true,
+      "101": true,
+      "3/3": true,
+      "7.073": true,
+      "17": true,
+      "0.00006272": true
+    },
+    "en_model_disclosure_tokens": 1,
+    "en_source_version_paragraphs": [
+      "The recorded run and published code also differ in version. The author states that native-SELECT stop-on-interruption handling was tightened after the measurements, and that the flight task did not exercise that operation. Inspection of the final published code is therefore distinguished from the earlier timing record. [18]",
+      "The original interface, pricing and scientific assessment retain an evidence cutoff of September 21, 2026. Current checking distinguishes changed documentation, pinned code and formal publication records. The evaluation metadata labels its run source 41d821f-dirty; the repository archive commit alone cannot fully reconstruct that working checkout. No flight, driving or trading demo, Jev API call or benchmark was newly executed or paid for, and no separate line-by-line human review or reader study was conducted. Existing covers, figures, formulas and reported numbers were preserved."
+    ],
+    "csv_byte_identical_to_git_head": true,
+    "csv_sha256": "339612dee8786a8d662a03acb3904cb9962512d6a87b74779ad1ad5466b93f8e",
+    "build_meta_unchanged": true,
+    "build_static_audit": {
+      "build_default": "regenerate_figures=False",
+      "chart_called_only_under_opt_in": true,
+      "diagram_written_only_under_opt_in": true,
+      "copies_existing_assets": true,
+      "flag_action": "store_true",
+      "frozen_public_provenance_path": ".automation/writing-reviews/legacy-refresh/2026-12-01-jev/ai-model-provenance-final.json",
+      "provenance_guard_present": true,
+      "no_model_capture_at_build": true
+    },
+    "frozen_provenance_matches_role_capture_union": true,
+    "frozen_provenance": {
+      "version": 1,
+      "system": "OpenAI Codex",
+      "scope": "recorded_editorial_work",
+      "checked_on": "2026-11-30",
+      "roles": [
+        {
+          "role": "authoring",
+          "model_id": "gpt-6.1-sol",
+          "reasoning_effort": "ultra",
+          "evidence_kind": "turn_context"
+        },
+        {
+          "role": "independent-review",
+          "model_id": "gpt-6.1-sol",
+          "reasoning_effort": "ultra",
+          "evidence_kind": "turn_context"
+        },
+        {
+          "role": "scientific-review",
+          "model_id": "gpt-6.1-sol",
+          "reasoning_effort": "ultra",
+          "evidence_kind": "turn_context"
+        },
+        {
+          "role": "source-review",
+          "model_id": "gpt-6.1-sol",
+          "reasoning_effort": "ultra",
+          "evidence_kind": "turn_context"
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "conclusion": "Reported table data, request JSON, formulas, CSV and17 protected assets remain preserved as previously checked. Original registration identity, title/subtitle/summary/date and build metadata remain unchanged. Current model provenance remains separate from historical model uncertainty. Dirty-run-source and exact post-timing native SELECT failure-path qualifications are present; documented later prose/credit edits preserve numerical content.",
+  "delta_verification": {
+    "manifest": "final-review-deltas.json",
+    "scope": "Only documented text deltas, current manuscript hashes and unchanged previously checked source hashes rechecked. No network/build/test/render.",
+    "checks": {
+      "ko": {
+        "all_documented_replacements_applied": true,
+        "old_documented_sentences_absent": true,
+        "tables_still_identical": true,
+        "request_still_identical": true,
+        "formulas_preserved": true,
+        "correct_social_credit_present": true,
+        "old_inferred_social_initial_absent": true
+      },
+      "en": {
+        "all_documented_replacements_applied": true,
+        "old_documented_sentences_absent": true,
+        "tables_still_identical": true,
+        "request_still_identical": true,
+        "formulas_preserved": true,
+        "correct_social_credit_present": true,
+        "old_inferred_social_initial_absent": true
+      },
+      "2026-09-21_jev-structured-decisions-agent-harnesses/build.py": {
+        "source_unchanged_since_prior_review": true
+      },
+      "2026-09-21_jev-structured-decisions-agent-harnesses/benchmark_summary.csv": {
+        "source_unchanged_since_prior_review": true
+      },
+      "publication/reviews/2026-09-21_jev-structured-decisions-agent-harnesses.json": {
+        "source_unchanged_since_prior_review": true
+      },
+      ".automation/writing-reviews/legacy-refresh/2026-12-01-jev/ai-model-provenance-final.json": {
+        "source_unchanged_since_prior_review": true
+      },
+      "delta_content_numbers_preserved": {
+        "ko": true,
+        "en": true
+      }
+    },
+    "manuscript_hash_updates": [
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_ko.html",
+        "previous_sha256": "33a40098218ec2acc9d74508430ff2fc32d8bd64e72829f5f43eca373250612a",
+        "current_sha256": "aaff940e77efa16930d3a670679c876582879563ca10c1796efd48ec42bb8255"
+      },
+      {
+        "path": "2026-09-21_jev-structured-decisions-agent-harnesses/reports/review_en.html",
+        "previous_sha256": "48c04ee48f5b55872543d88a09732339a1408cab1d78b260f7f495cd35509b02",
+        "current_sha256": "fecc7a5ebec8d04150e7c9c672e7b6315b76557eb20989aa528e51159977f116"
+      }
+    ],
+    "prior_optional_note_status": "Applied in both languages: exact native SELECT stop-on-interruption failure-path scope now stated."
+  }
+}
