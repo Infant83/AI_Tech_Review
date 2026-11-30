@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-0261423d-909a-4fb1-a33a-b0517c77d578",
   "uuid": "0261423d-909a-4fb1-a33a-b0517c77d578",
-  "record_version": 2,
+  "record_version": 3,
   "title": "Google 검색 발견을 위한 정규 사이트맵과 Search Console 소유권 연결",
   "type": "search_discovery",
   "created_at": "2026-11-28T11:33:01.778720+00:00",
-  "updated_at": "2026-11-28T12:31:41.509664+00:00",
+  "updated_at": "2026-11-30T00:55:27.381548+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -39,7 +39,10 @@
   "evidence": [
     "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
     "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
-    "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md"
+    "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
+    "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
+    "https://support.google.com/webmasters/answer/7440203",
+    "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"
   ],
   "limitations": [
     "사이트맵 준비/배포·Search Console 소유권 확인/제출·실제 Google 색인은 각각 별도 단계이며 검색 노출이나 순위를 보장하지 않는다.",
@@ -88,7 +91,7 @@
     "deployment_revision": "8c962d2c9e75f91feefe47c39e0a0298f32b30ff"
   },
   "verification": {
-    "status": "Technical deployment/HTTPS and Google verified ownership/sitemap Success308 completed; homepage is indexed. Broader indexing and performance remain observation.",
+    "status": "11/30 Search Console 메일의 실제 제외 예시를 분류했다. 현재 기술 차단 오류는 확인한 범위에서 없으며 Classiq QAE 국문 live 검사 통과 뒤 색인 요청 접수, 과거 redirect5 재검증 시작을 확인했다. 최근 리뷰2·영문 렉처1은 이미 색인됐고 나머지 전체 색인/순위·검증 통과는 미확인이다.",
     "targeted_tests": {
       "tests": 81,
       "passed": 81,
@@ -156,7 +159,7 @@
       "scope": "Complete bounded metadata and two small new files; no complete binary/PDF redownload, local heavy build or restore. Artifact inventory and content snapshot are separate scopes."
     },
     "independent_closing_record_review": "PASS: technical deployment vs pending Google owner/submit/indexing, exact public footprint, V restored slot and existing observation/private-data boundaries reviewed read-only.",
-    "Google_indexing_scope": "Homepage only: URL is on Google / Page is indexed. Not all308URLs or ranking.",
+    "Google_indexing_scope": "Historical11/28 confirmation was homepage only, not all308 URLs or ranking. Current11/30 individual review/lecture results are recorded separately in Google_alert_triage_20261130.",
     "Google_Search_Console": {
       "ownership_method": "Exact existing HTML file",
       "ownership": "verified after current user confirmation",
@@ -165,12 +168,97 @@
       "homepage": "URL is on Google; Page is indexed",
       "performance_reports": "processing; no zero-traffic claim",
       "run_reference": "operations/runs/20261128T123104Z-b3819f09-c3e0-43db-9476-d76061838515.md"
+    },
+    "Google_alert_triage_20261130": {
+      "run_reference": "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
+      "checked_at": "2026-11-30T00:55:27.381548+00:00",
+      "mail_alert_reasons": [
+        "Alternate page with proper canonical tag",
+        "Excluded by noindex tag",
+        "Page with redirect",
+        "Duplicate without user-selected canonical"
+      ],
+      "aggregate_report": "Processing data; last update display11/27/26; examples crawled11/29. Individual indexed results may be newer.",
+      "all_examples_classified": {
+        "noindex": {
+          "total": 54,
+          "lecture_reader": 54,
+          "intentional": true
+        },
+        "alternate": {
+          "total": 74,
+          "index_html_aliases": 70,
+          "filter_query_aliases": 4,
+          "canonical_exclusion_retained": true
+        },
+        "duplicate_PDF": {
+          "total": 5,
+          "current_seal_equal_bytes_SHA_pairs": 5,
+          "Google_selected_equal_PDF_alias_sample": 1,
+          "all_five_Google_canonical_individually_inspected": false
+        },
+        "redirect": {
+          "total": 5,
+          "current_original_and_canonical_200": true,
+          "noindex_or_refresh": false,
+          "Google_validation": "started",
+          "validation_passed": false
+        },
+        "crawled_not_indexed": {
+          "aggregate_total": 393,
+          "PDF": 129,
+          "JSON": 2,
+          "other_HTML_URLs": 262,
+          "all_HTML_individually_inspected": false
+        }
+      },
+      "current_sitemap": {
+        "URLs": 320,
+        "unique": 320,
+        "index_html_or_query_or_reader_or_PDF": 0,
+        "resubmission": false
+      },
+      "individual_current_results": [
+        {
+          "path": "reviews/2026-11-28_fock-space-state-preparation-readout/",
+          "Google_indexed": true,
+          "Google_canonical": "Inspected URL",
+          "user_canonical_self": true,
+          "Google_fetch_success": true,
+          "crawl_indexing_allowed": true,
+          "sitemap_recognized": true
+        },
+        {
+          "path": "reviews/2026-11-27_foundational-potentials-research-workflows/",
+          "Google_indexed": true
+        },
+        {
+          "path": "lectures/classiq-qae-onboarding/",
+          "Google_indexed": false,
+          "reason": "Crawled - currently not indexed",
+          "Google_canonical": "Inspected URL",
+          "user_canonical_self": true,
+          "Google_fetch_success": true,
+          "crawl_indexing_allowed": true,
+          "live_test": "URL is available to Google; Page can be indexed",
+          "live_test_display_KST": "2026-11-30 09:40",
+          "request_indexing": "confirmed: Indexing requested; priority crawl queue"
+        },
+        {
+          "path": "lectures/classiq-qae-onboarding/en/",
+          "Google_indexed": true,
+          "new_request": false
+        }
+      ],
+      "new_site_source_changes": 0,
+      "new_deployment_or_PDF_regeneration": false,
+      "original_mail_accounts_private_GSC_links_or_screenshots_in_public_record": false
     }
   },
   "observation": {
-    "status": "Google ownership and sitemap complete; actual homepage index confirmed",
-    "run_reference": "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
-    "result": "Current user confirmed the scoped owner action. VERIFY succeeded, sitemap submission succeeded and Google discovered308 pages. Homepage inspection reports indexed. No repeated indexing request was sent for the already indexed homepage.",
+    "status": "실제 메일 분류·표적 색인 요청/redirect 검증 접수 완료, Google 최종 처리 관찰",
+    "run_reference": "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
+    "result": "메일 경고는 정상 canonical 별칭/리더 제외와 실제 미색인 본문을 함께 포함했다. 확인한 최근 리뷰2와 영문 Classiq 렉처는 Google에 이미 색인돼 있었고, 미색인 국문 렉처만 실시간 검사 후 우선 크롤링 요청이 접수됐다. 현재 정상인 과거 리디렉션5의 검증은 started다. 정상 제외를 없애거나 사이트 원문/PDF를 임의 변경하지 않았다.",
     "remote_validation_route": {
       "run_reference": "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
       "result": "기존workflow_dispatch의 non-main ref는 build/검증만 실행하고 main 조건의 배포·복구/알림은 실행하지 않는다. 로컬 큰 build를 겹치지 않는 지원 경로를 확인해 현재 사용자 작업에서 검증을 이어가며 정기 예약은 변경하지 않았다.",
@@ -182,17 +270,17 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46141758029",
     "result": "정상 단일 배포의 recovery-copy 작업 성공을 확인했다. 실제 롤백·복원 시험·개인 DB 복구는 수행하지 않았다."
   },
-  "next_action": "Observe new Google processing/errors in existing combined review 2026-11-30T18:30+09:00. Do not repeat ownership/submit/home-index requests or interpret pending reports as zero traffic.",
+  "next_action": "기존11/30 18:30 관찰에서 redirect 검증 상태와 Classiq QAE 국문의 실제 indexed 전환·새 오류만 확인한다. pending은 실패/완료로 바꾸지 않고 같은 검증·색인 요청을 반복하지 않는다. 다른393집계 전체의 색인 완료나 검색 순위 보장은 하지 않으며 새 재현 기술 오류가 있으면 같은 일감에서 수정한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "Google_sitemap_success_home_indexed_observing",
+    "state": "alert_triaged_target_index_request_and_redirect_validation_pending",
     "operating_order": null,
     "next_scheduled_step_at": "2026-11-30T18:30:00+09:00",
     "next_review_at": "2026-11-30T18:30:00+09:00",
-    "scheduled_step": "New Google error/indexing/performance evidence only",
-    "run_reference": "operations/runs/20261128T123104Z-b3819f09-c3e0-43db-9476-d76061838515.md",
-    "replan_reference": "operations/runs/20261128T123104Z-b3819f09-c3e0-43db-9476-d76061838515.md",
-    "replan_reason": "User confirmed the scoped Google owner action; actual ownership verified, sitemap Success308 and homepage indexed observed. Move to existing2026-11-30T18:30+09:00 combined observation for new evidence only; preserve V2026-11-29T05:30 and all existing schedules. No repeated confirmation/submit/index requests."
+    "scheduled_step": "Google 검증·Classiq 국문 색인과 새 오류의 실제 결과만 기존18:30 회차에서 확인; pending 재요청/정상 제외의 일괄 색인 없음",
+    "run_reference": "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
+    "replan_reference": "operations/runs/20261130T003157Z-eaea5bde-8959-4be8-929e-45610396234b.md",
+    "replan_reason": "새 사용자 요청에 따라 기존 연결/실제 영향 URL을 즉시 조사했다. 정상 제외·과거 집계와 현재 개별 색인 상태를 구분하고 Classiq 국문1개 색인 요청/redirect5 검증을 접수했다. 다음 관찰은 기존11/30 18:30을 유지하며 Q13:30·다른 주기/권한은 변경하지 않는다."
   }
 }
