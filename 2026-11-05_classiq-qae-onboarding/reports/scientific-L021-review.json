@@ -1,0 +1,152 @@
+{
+  "lesson": "L021",
+  "review_date": "2026-11-30",
+  "status": "checked_with_recorded_open_items",
+  "blocking_scientific_issues": [],
+  "check_groups": 101,
+  "passed": 101,
+  "failed": 0,
+  "maximum_dense_dimension": 4,
+  "tolerance": 1e-12,
+  "maximum_identity_residual": 6.661338147750939e-16,
+  "manuscript_review": {
+    "original_pages": 22,
+    "read_scope": "Complete educational text, all eight exercises and worked answers, all 44 glossary concepts and six reference entries. Actual PDF page roles and named concept destinations were inspected; visual layout review belongs to PDF production.",
+    "exercise_page": 17,
+    "answer_page": 18,
+    "glossary_pages": [19, 20, 21],
+    "reference_page": 22,
+    "glossary_count_evidence": "44 TeX definition targets and 44 actual PDF L021-DEF named destinations; repeated table headings are excluded.",
+    "essential_conditions": [
+      "The variational upper bound concerns normalized physical states and the same Hermitian Hamiltonian; individual estimates and corrected finite outcomes need not obey it.",
+      "The two-term independent-setting variance is distinguished from Hamiltonian quantum variance and from an SDK grouping contract.",
+      "A standard global parameter shift requires the specified single gate occurrence; a shared variable requires occurrence-wise differentiation or an appropriate changed-frequency rule.",
+      "Zero gradient does not establish a minimum; the exact one-qubit descent calculation is not a general noisy VQE convergence guarantee.",
+      "Known-variance shot allocation assumes positive weighted standard deviations; zero-variance and zero-denominator cases are handled separately.",
+      "The Hoeffding bound is conditional on a fixed selected candidate, fresh independent fixed-count samples and the stated measurement model; adaptive training minima do not inherit it automatically.",
+      "The ground-population inequality additionally requires a valid ground-energy reference, known nondegenerate spectral gap and physical state.",
+      "Barren-plateau statements retain their ensemble, independence, design and operator-scaling assumptions; the small example is not their numerical demonstration."
+    ]
+  },
+  "independent_recomputation": {
+    "script": "artifacts/recompute_l021.py",
+    "results": "reports/l021-independent-classical-checks.json",
+    "code_sha256": "514cf2e10ff8692f570fd72be309281fc33d8bbc18de2e28c37ab4eab913af4d",
+    "groups": 101,
+    "passed": 101,
+    "failed": 0,
+    "runtime": {"implementation": "CPython", "version": "3.9.6"},
+    "maximum_dense_dimension": 4,
+    "tolerance": 1e-12,
+    "maximum_identity_residual": 6.661338147750939e-16,
+    "residual_interpretation": "Largest absolute residual among the explicitly tested floating-point identity quantities. Inequality checks are separately Boolean. This is neither interval arithmetic nor an all-input or general VQE certificate.",
+    "scope": [
+      "One-qubit Ry energy, derivatives, exact minimum, Rz-only representation gap and two-coordinate Bloch energy.",
+      "Four Bell eigenvectors of -ZZ-0.6XX, product-state bound and attaining state, entangled Ry-CNOT energy and local versus global commutation.",
+      "Hamiltonian quantum variance versus independent Pauli estimator variance, standard error and Hadamard readout.",
+      "Known-variance continuous and neighboring-integer shot allocation, positive-weight conditions and coefficient-based worst-case allocation.",
+      "Single-occurrence X/Y/Z parameter shifts checked against a commutator derivative on a nontrivial mixed state; shared-variable counterexample and occurrence-wise rule.",
+      "Central finite-difference sinc bias and fixed-budget variance amplification.",
+      "Selected exact-gradient descent bounds, a separately implemented phase-form loop with 89 updates and 90 gradient evaluations, a stationary maximum and a two-point theoretical noisy-gradient expectation.",
+      "Depolarizing mixed-state energies, anisotropic readout coefficients and changed optimum, expectation correction versus variance and nonphysical finite corrected outcomes.",
+      "Finite theoretical Pauli count distributions at N=2 per setting, nine count pairs per candidate and 81 two-candidate selection pairs; selection bias and a fresh holdout mean.",
+      "Fixed-candidate Hoeffding algebra, known-gap population relation, invalid below-ground confidence endpoint diagnostic and nominal evaluation/shot accounting.",
+      "All eight worked exercise targets, with their stated physical, statistical and execution conditions."
+    ],
+    "finite_support_rows_per_candidate": 9,
+    "two_candidate_selection_pairs": 81,
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0,
+    "source_author_full_suite_or_cross_Python_reproduction_rerun": false,
+    "SDK_import_model_synthesis_backend_QPU_DFT_physical_executed": false,
+    "general_theorem_proof_or_all_input_certificate": false
+  },
+  "exercise_review": [
+    {"id": "EX01", "page": 18, "result": "PASS", "verified": "E=-0.2+sin(theta)+0.7cos(theta); minimum -0.2-sqrt(1.49); Rz-only energy 0.5 and gap 0.7+sqrt(1.49)."},
+    {"id": "EX02", "page": 18, "result": "PASS", "verified": "Ground -1.6, product minimum -1, gap 0.6; Ry-CNOT reaches -1.6 at theta=pi/2."},
+    {"id": "EX03", "page": 18, "result": "PASS", "verified": "Ground quantum variance zero; independent-setting estimator variance 0.98/(1.49*1000), approximately 0.0006577181, with standard error approximately 0.0256460."},
+    {"id": "EX04", "page": 18, "result": "PASS", "verified": "For the repeated Ry variable, F'(0)=2; naive global pi/2 rule gives zero; the pi/4 rule and occurrence-wise sum give the correct derivative."},
+    {"id": "EX05", "page": 18, "result": "PASS", "verified": "Starting at gamma stops at a stationary maximum. A descent upper bound does not exclude initialization at that maximum."},
+    {"id": "EX06", "page": 18, "result": "PASS", "verified": "Depolarizing p=0.1 minimum -0.2-0.9sqrt(1.49); readout coefficients 0.9 and 0.49 alter the minimizing angle. Linear mean correction does not remove variance, calibration error or nonphysical finite estimates."},
+    {"id": "EX07", "page": 18, "result": "PASS", "verified": "B=1.7sqrt(2log(80)/1000), approximately 0.1591481; population lower bound uses the energy upper confidence endpoint and known gap, conditional on fresh validation of the selected fixed state."},
+    {"id": "EX08", "page": 18, "result": "PASS", "verified": "20*(1+2*3)+1=141 energy evaluations and 282000 nominal shots for two settings of 1000 each; actual SDK grouping, retries, stopping and calibration remain additional contracts."}
+  ],
+  "source_author_record_separate": {
+    "reported_grouped_checks": 28,
+    "reported_primary_Python": "3.12.14",
+    "reported_copy_Python": "3.9.6",
+    "reported_primary_maximum_matching_identity_residual": 2.886579864025407e-15,
+    "reported_cross_Python_byte_identical": false,
+    "reported_cross_Python_difference": "Five probability-sum floating-point fields differ by at most 4.440892098500626e-16; both reports pass their declared checks.",
+    "reported_same_author_separate_method": "Separate scalar phase-displacement formula for all 90 gradient-descent rows and binomial generating-function first/second moments; recorded as the source author's other-method cross-check.",
+    "reported_finite_distribution": "N=4 per Pauli setting, 25 count pairs and 625 two-batch pairs.",
+    "archiver_reran_source_program_two_environment_comparison_or_separate_crosscheck": false,
+    "distinction": "The archival 101-check program is a separate finite implementation and does not turn inspected author records into newly executed checks."
+  },
+  "primary_source_checks": [
+    {
+      "reference": "R01",
+      "url": "https://arxiv.org/abs/1304.3061v1",
+      "edition": "arXiv:1304.3061v1 (2013), distinguished from the 2014 Nature Communications publication and its photonic title",
+      "selected_physical_pages": [2],
+      "reviewed_claims": "Hybrid expectation-value/classical-update architecture and Rayleigh-Ritz argument. Historical broad speedup language is not a result of this tutorial.",
+      "access_limit": "The publisher identity-provider redirect did not establish access to the published full text; the fixed public arXiv original was read."
+    },
+    {
+      "reference": "R02",
+      "url": "https://arxiv.org/abs/1811.11184v1",
+      "edition": "arXiv:1811.11184v1, distinguished from Physical Review A 99, 032331 (2019)",
+      "selected_physical_pages": [3, 4],
+      "reviewed_claims": "Two-eigenvalue gate-generator shift, scale/prefactor and product rule when one circuit variable occurs in multiple gates. The official APS abstract was also checked."
+    },
+    {
+      "reference": "R03",
+      "url": "https://arxiv.org/abs/1803.11173v1",
+      "edition": "arXiv:1803.11173v1, distinguished from Nature Communications 9, 4812 (2018)",
+      "selected_physical_pages": [2, 3, 6],
+      "reviewed_claims": "Independent circuit portions, first-design zero-mean versus second-design variance conditions, concentration and operator-scaling assumptions.",
+      "access_limit": "The publisher identity-provider redirect did not establish access to the published full text; the fixed public arXiv original was read."
+    },
+    {
+      "reference": "R04",
+      "url": "https://docs.classiq.io/user-guide/execution/observe",
+      "version_url": "https://pypi.org/project/classiq/1.37.1/",
+      "edition": "Classiq 1.37.1, released 2026-11-29; selected official documentation and archived wheel plaintext read statically",
+      "reviewed_claims": "Plural observables and parameter inputs in observe; estimate and num_shots boundaries; standalone variational_minimize lacks a num_shots argument while the session method has an override; simple_quantum_gradient uses central finite differences rather than automatic parameter shifts; SDK Python requirement >=3.10,<3.14.",
+      "execution_limit": "No SDK import, object construction, model creation, synthesis, optimizer execution, backend request or installation-absence probe. The classical CPython 3.9.6 run does not establish SDK runtime compatibility."
+    },
+    {
+      "reference": "R05/R06",
+      "reviewed_claims": "Prerequisite-definition attribution and source-author tutorial derivations, all exercises, worked answers and cost conventions were compared directly. No new external experimental result is introduced."
+    }
+  ],
+  "rights_and_source_scope": {
+    "source": "Authorized continuation of the user's independently authored educational series. Private delivery, original attachments and raw source-access records remain excluded from public artifacts.",
+    "figures": "Three source-author TikZ/analytic tutorial diagrams; no copied external paper figure panels were found or added by archival scientific review.",
+    "external_text": "Mathematical definitions and claims are explained in the tutorial's own exposition with edition-specific references. No new verbatim article passage or whole external source is added by this review.",
+    "license": "No blanket license grant, exclusive-rights assertion or republication of archived proprietary SDK source is added.",
+    "source_boundaries": "Official Classiq training or certification, third-party endorsement, human manuscript review and external peer review are not claimed."
+  },
+  "open_items": [
+    {
+      "id": "R001",
+      "state": "retained",
+      "scope": "Actual SDK/runtime, model, synthesis, optimizer, backend/provider, cloud/QPU, DFT/materials or physical execution remain unperformed. Measurement grouping, physical noise, runtime convergence and application performance are unverified. Finite floating-point checks are not all-input formal certification."
+    },
+    {
+      "id": "R002",
+      "state": "retained",
+      "scope": "No human manuscript review, external peer review or official Classiq certification was performed; actual agent review and responsibility are distinguished."
+    },
+    {
+      "id": "R003",
+      "state": "source_corrected",
+      "scope": "Source corrections to prerequisite attribution/links, the target of the variational bound, conditional independent validation, contradictory confidence endpoints, zero-variance allocation and typesetting were inspected. No new blocking scientific discrepancy was found."
+    }
+  ],
+  "publication_prose_review": {
+    "KO_EN_summary": "Approved: small-matrix energy/gradient/shot/noise examples, training minimum versus independent selected-candidate validation, and nominal cost accounting accurately describe the content.",
+    "no_general_convergence_quantum_advantage_or_device_execution_claim": true,
+    "next_lecture": "L022 is planned for linear systems/HHL and CFD basics; no received, reviewed or published L022 material is claimed."
+  }
+}

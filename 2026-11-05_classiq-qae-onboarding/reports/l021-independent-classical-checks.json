@@ -1,0 +1,616 @@
+{
+  "lesson": "L021",
+  "role": "independent archival scientific review",
+  "scope": "Finite deterministic classical matrices, analytic derivatives and tiny theoretical probability sums; separate from the source author’s28-group program.",
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.9.6"
+  },
+  "tolerance": 1e-12,
+  "maximum_dense_dimension": 4,
+  "random_draws": 0,
+  "physical_or_synthetic_shots": 0,
+  "finite_support_rows_per_candidate": 9,
+  "two_candidate_selection_pairs": 81,
+  "source_author_full_suite_or_cross_Python_reproduction_rerun": false,
+  "SDK_import_model_synthesis_backend_QPU_DFT_physical_executed": false,
+  "checks": [
+    {
+      "name": "State0 norm",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State0 matrix energy versus analytic expression",
+      "kind": "identity",
+      "residual": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "name": "State0 X expectation",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State0 Z expectation",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State0 variational upper bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "State1 norm",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State1 matrix energy versus analytic expression",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "State1 X expectation",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State1 Z expectation",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State1 variational upper bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "State2 norm",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "State2 matrix energy versus analytic expression",
+      "kind": "identity",
+      "residual": 1.6653345369377348e-16,
+      "passed": true
+    },
+    {
+      "name": "State2 X expectation",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State2 Z expectation",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "State2 variational upper bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "State3 norm",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State3 matrix energy versus analytic expression",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State3 X expectation",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "State3 Z expectation",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "State3 variational upper bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX01 exact ansatz minimum",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX01 Rz-only representation gap",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Two-coordinate Bloch energy",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "Rz-only coordinate does not change energy",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "H2 Bell0 eigenvector",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "H2 Bell1 eigenvector",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "H2 Bell2 eigenvector",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "H2 Bell3 eigenvector",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX02 product minimum attained",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX02 product bound singular value",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    },
+    {
+      "name": "EX02 ansatz representation gap",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "Entangled0 circuit state energy",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Entangled1 circuit state energy",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Entangled2 circuit state energy",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX03 Hamiltonian quantum variance at ground",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "EX03 separate-Pauli estimator variance",
+      "kind": "identity",
+      "residual": 4.336808689942018e-19,
+      "passed": true
+    },
+    {
+      "name": "EX03 standard error",
+      "kind": "identity",
+      "residual": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "name": "X-basis readout via Hadamard",
+      "kind": "identity",
+      "residual": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "ZZ andXX commute globally",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    },
+    {
+      "name": "X andZ fail local commuting rule",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Known-variance continuous shot allocation minimum",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Optimal allocation improves equal allocation in selected case",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Integer allocation respects budget and continuous lower bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Worst-case coefficient allocation bound0",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Worst-case coefficient allocation bound1",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Worst-case coefficient allocation bound2",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Ground weighted standard deviations are equal",
+      "kind": "identity",
+      "residual": 6.661338147750939e-16,
+      "passed": true
+    },
+    {
+      "name": "Single-occurrence parameter shift for Pauli0",
+      "kind": "identity",
+      "residual": 5.003707553108401e-17,
+      "passed": true
+    },
+    {
+      "name": "Single-occurrence parameter shift for Pauli1",
+      "kind": "identity",
+      "residual": 1.6653345369377348e-16,
+      "passed": true
+    },
+    {
+      "name": "Single-occurrence parameter shift for Pauli2",
+      "kind": "identity",
+      "residual": 5.721958498152797e-17,
+      "passed": true
+    },
+    {
+      "name": "Single-gate shift at zero",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX04 naive shared-variable shift cancels",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "EX04 shared-variable derivative not zero",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX04 special double-angle correct shift",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "EX04 occurrence-wise chain rule",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "EX04 derivative at zero",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Finite-difference exact sinc factor0",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "Finite-difference exact sinc factor1",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "Shift gradient independent energy variance",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Reducing finite-difference step amplifies fixed-budget variance",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Exact-gradient descent bound0",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Exact-gradient descent bound1",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Exact-gradient descent bound2",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Independent GD stop-count check",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    },
+    {
+      "name": "Independent exact GD descent and near-ground endpoint",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX05 maximum is stationary",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX05 maximum energy",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "EX05 maximum has negative curvature",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Finite two-point noisy-gradient expectation bound0",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Finite two-point noisy-gradient expectation bound1",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Depolarizing physical-state energy0",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Depolarizing state remains above ground0",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Depolarizing physical-state energy1",
+      "kind": "identity",
+      "residual": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "Depolarizing state remains above ground1",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Depolarizing physical-state energy2",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Depolarizing state remains above ground2",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX06 depolarization p0.1 minimum",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX06 readout sine coefficient",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX06 readout cosine coefficient",
+      "kind": "identity",
+      "residual": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "name": "Anisotropic readout changes minimizing angle",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Known readout correction restores expectation",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Readout correction increases finite mean variance",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Corrected finite outcome need not satisfy variational bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Finite support0 probability mass",
+      "kind": "identity",
+      "residual": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "Finite support0 unbiased energy",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Finite support0 estimator variance",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Finite support1 probability mass",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Finite support1 unbiased energy",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Finite support1 estimator variance",
+      "kind": "identity",
+      "residual": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "name": "Finite Pauli estimator can fall below true ground",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "All-minus estimate",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Two-candidate finite selection probability mass",
+      "kind": "identity",
+      "residual": 3.3306690738754696e-16,
+      "passed": true
+    },
+    {
+      "name": "Selection chooses favorable estimation noise",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Fresh holdout mean equals selected true-energy mean",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX07 per-term Hoeffding failure budget",
+      "kind": "identity",
+      "residual": 1.0408340855860843e-17,
+      "passed": true
+    },
+    {
+      "name": "Known-gap population relation for two-level physical mixture",
+      "kind": "identity",
+      "residual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "EX07 confidence energy upper endpoint gives conservative population bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Upper energy endpoint below ground diagnoses invalid confidence event",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX08 nominal gradient energy evaluations",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    },
+    {
+      "name": "EX08 nominal shot total",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    },
+    {
+      "name": "Independent GD nominal gradient-only budget",
+      "kind": "identity",
+      "residual": 0,
+      "passed": true
+    }
+  ],
+  "check_groups": 101,
+  "passed": 101,
+  "failed": 0,
+  "maximum_identity_residual": 6.661338147750939e-16,
+  "ground_energy": -1.4206555615733703,
+  "spectral_gap": 2.4413111231467406,
+  "ground_Pauli_estimator_variance_N1000_each": 0.0006577181208053695,
+  "independent_GD_updates": 89,
+  "independent_GD_gradient_evaluations": 90,
+  "finite_selection_reported_mean": -1.6801352814391373,
+  "finite_selected_true_energy_mean": -1.4043248721992785,
+  "finite_independent_holdout_mean": -1.4043248721992785,
+  "Hoeffding_radius_N1000_each_failure0_05": 0.15914808810794753,
+  "limits": [
+    "Finite floating-point residuals are not a formal all-input certificate.",
+    "The theoretical finite distributions were enumerated, not sampled.",
+    "No large-random-circuit barren-plateau simulation or general VQE convergence proof was performed.",
+    "No measurement coverage, optimizer performance or physical device operation was verified."
+  ],
+  "code_sha256": "514cf2e10ff8692f570fd72be309281fc33d8bbc18de2e28c37ab4eab913af4d"
+}

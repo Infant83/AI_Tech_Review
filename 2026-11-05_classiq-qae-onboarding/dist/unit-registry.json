@@ -2,13 +2,13 @@
   "format": "ai-tech-review-course-registry",
   "version": 1,
   "series_id": "classiq-qae-onboarding",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "Classiq QAE 온보딩 시리즈",
   "title_en": "Classiq QAE Onboarding Series",
   "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정과 에너지 최적화, 계산 비용과 프로그램 실행을 회차별 PDF의 유도·문제·해설로 익히고 직접 필기할 수 있습니다.",
   "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Learn about states, measurement, energy optimization, computation costs and program execution through Korean PDFs with derivations, exercises and worked answers, and annotate them as you study.",
   "official_Classiq_course": false,
-  "latest_unit": "L020",
+  "latest_unit": "L021",
   "units": [
     {
       "id": "L001",
@@ -569,12 +569,40 @@
       "answer_pdf_page": 18,
       "glossary_pdf_page": 19,
       "reference_pdf_page": 22
+    },
+    {
+      "id": "L021",
+      "date": "2026-11-30",
+      "title": "에너지를 낮추는 반복을 언제 믿을 수 있는가",
+      "title_en": "VQE optimization, gradients and validation",
+      "archive_id": "2026-11-30-classiq-qae-l021-notes-ko",
+      "summary": "회로가 만들 수 있는 상태와 기울기·샷·잡음이 VQE의 에너지 최소화에 미치는 영향을 작은 행렬 모형으로 살핍니다. 학습 중 최솟값과 고른 후보의 독립 검증을 구별하고, 측정·최적화·검증에 드는 평가 횟수와 명목 샷 예산을 계산합니다.",
+      "summary_en": "Use small matrices and exact classical calculations to examine how circuit expressivity, gradients, shots and noise affect VQE energy minimization. Distinguish the lowest estimate seen during optimization from independent validation of the selected candidate, and account for evaluation counts and nominal shot budgets.",
+      "status": "available",
+      "language": "ko",
+      "pdf": "2026-11-30-classiq-qae-l021-notes-ko.pdf",
+      "public_pages": 23,
+      "original_pages": 22,
+      "sha256": "9fe2a602e619ce17075f9fafe3e9323fb1c601c673c317ba2f0e37e9518ff7b9",
+      "topics": [
+        "상태족·표현 격차",
+        "VQE·변분 상한",
+        "기울기·공유 매개변수",
+        "측정·샷 배분",
+        "잡음·독립 검증",
+        "전체 비용·SDK 계약"
+      ],
+      "exercises": 8,
+      "exercise_pdf_page": 17,
+      "answer_pdf_page": 18,
+      "glossary_pdf_page": 19,
+      "reference_pdf_page": 22
     }
   ],
   "planned_next": {
-    "id": "L021",
+    "id": "L022",
     "status": "planned-not-published",
-    "topic": "변분·하이브리드 알고리즘"
+    "topic": "HHL 선형계 원리와 CFD 기초 실습"
   },
   "source_zip_available": false,
   "original_validation_suite_independently_rerun": false
