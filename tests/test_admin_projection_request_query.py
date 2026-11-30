@@ -5,13 +5,17 @@ import hashlib
 import json
 import math
 import os
+import pty
 from pathlib import Path
 import select
 import shutil
+import socket
 import stat
 import subprocess
 import sys
 import tempfile
+import textwrap
+import time
 import unittest
 from unittest.mock import patch
 import uuid
@@ -439,8 +443,9 @@ class ProjectionRequestQueryTests(unittest.TestCase):
             return native(value)
         with patch.object(query, "_raw", side_effect=fail_report):
             self.reject("outcome_unknown")
-        self.assertFalse(hasattr(query, "main"))
-        self.assertFalse(hasattr(query, "_emit"))
+        self.assertEqual(query.query_recorded_request.__code__.co_argcount, 4)
+        self.assertEqual(set(query._code_paths()), {"query", "inspector", "requests",
+                                                  "jobs", "projection", "intake"})
 
     def test_actual_flock_blocking_child_termination_and_fresh_retry_preserve_store(self):
         before = self.snapshot(self.store)
@@ -480,6 +485,456 @@ print(result['disposition'], flush=True)
         with self.read_only():
             self.assert_report(self.call())
         self.assertEqual(before, self.snapshot(self.store))
+
+
+    def cli(self, payload=None, *, arguments=None, setup="", stdin=None, stdout=None):
+        """Exercise the real process boundary with inherited regular input."""
+        request = Path(self.working.name) / "cli-request.json"
+        self._last_cli_payload = self.payload if payload is None else payload
+        if stdin is None:
+            request.write_bytes(self._last_cli_payload)
+        command = [sys.executable, "-m", "scripts.admin_projection_request_query"]
+        if setup:
+            program = """import sys, os, stat, math, json
+from pathlib import Path
+from contextlib import contextmanager
+from scripts import admin_projection_request_query as query
+from scripts import admin_projection_authority as authority
+from scripts import admin_requests
+""" + textwrap.dedent(setup) + "\nraise SystemExit(query.main(sys.argv[1:]))\n"
+            command = [sys.executable, "-c", program]
+        command += arguments if arguments is not None else ["--store", str(self.store),
+            "--repository-id", self.repository, "--principal", self.principal]
+        with ExitStack() as stack:
+            source = stdin if stdin is not None else stack.enter_context(request.open("rb"))
+            return subprocess.run(command, stdin=source,
+                stdout=subprocess.PIPE if stdout is None else stdout, stderr=subprocess.PIPE,
+                cwd=Path(__file__).resolve().parents[1], timeout=15)
+
+    def cli_report(self, result, disposition="matching_recorded_no_change"):
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, b"")
+        report = json.loads(result.stdout)
+        self.assertIs(report["ok"], True)
+        self.assertEqual(report["status"], "recorded_request_diagnostic_local")
+        self.assertIs(report["exitStatusRequired"], True)
+        self.assertIsNone(report["sourceAdvanced"])
+        self.assertIs(report["continuityEstablished"], False)
+        self.assert_report(report["observation"], disposition)
+        costs = report["accounting"]
+        self.assertEqual(costs["initialRequestReadBytes"], len(self._last_cli_payload))
+        self.assertEqual(costs["queryReturnCumulativeReadBytes"],
+                         report["observation"]["observedReadBytes"])
+        self.assertEqual(costs["outerReadBytes"], costs["queryReturnCumulativeReadBytes"]
+                         + costs["finalTransportReadBytes"])
+        self.assertGreater(costs["finalTransportReadBytes"], len(self.payload))
+        self.assertLessEqual(len(result.stdout), authority.MAX_STDOUT_BYTES)
+        for private in [str(self.parent), self.repository, self.principal,
+                        json.loads(self.payload)["idempotencyKey"],
+                        json.loads(self.payload)["patch"]["summary"]]:
+            self.assertNotIn(private.encode(), result.stdout)
+        return report
+
+    def cli_refused(self, result, reason=None):
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stderr, b"")
+        if reason is not None:
+            self.assertEqual(json.loads(result.stdout)["reason"], reason)
+        if result.stdout:
+            for private in [str(self.parent), self.repository, self.principal,
+                            json.loads(self.payload)["idempotencyKey"]]:
+                self.assertNotIn(private.encode(), result.stdout)
+
+    def test_cli_real_pipe_matching_absence_conflict_and_missing_state_are_read_only(self):
+        before = self.snapshot(self.store)
+        first = self.cli_report(self.cli())
+        self.assertEqual(before, self.snapshot(self.store))
+        request = json.loads(self.payload)
+        request["idempotencyKey"] = str(uuid.uuid4())
+        request["patch"]["summary"] = "Unaccepted different text"
+        self.cli_report(self.cli(projection._raw(request)), "key_absent_current_store")
+        request = json.loads(self.payload); request["patch"]["summary"] += " changed"
+        self.cli_refused(self.cli(projection._raw(request)), "idempotency_conflict")
+        state = self.store / "states" / (self.key + ".json"); state.unlink()
+        missing = self.snapshot(self.store)
+        report = self.cli_report(self.cli())
+        self.assertEqual(report["observation"]["missingDerivedStateCount"], 1)
+        self.assertNotEqual(first["observation"]["observedEvidenceDigest"],
+                            report["observation"]["observedEvidenceDigest"])
+        self.assertEqual(missing, self.snapshot(self.store)); self.assertFalse(state.exists())
+
+    def test_cli_rejects_unrelated_partial_history_and_normal_lock_exit_failure(self):
+        path = self.store / "tombstones" / (self.other_key + ".json")
+        original = path.read_bytes(); path.unlink()
+        broken = self.snapshot(self.store)
+        self.cli_refused(self.cli(), "outcome_unknown")
+        self.assertEqual(broken, self.snapshot(self.store))
+        path.write_bytes(original); path.chmod(0o600)
+        self.cli_refused(self.cli(setup="""
+            native = query.projection._locked
+            @contextmanager
+            def locked(store):
+                with native(store):
+                    yield
+                raise OSError('private lock exit')
+            query.projection._locked = locked
+        """), "outcome_unknown")
+
+    def test_cli_exact_options_no_duplicate_abbreviation_help_or_extra_paths(self):
+        valid = ["--store", str(self.store), "--repository-id", self.repository,
+                 "--principal", self.principal]
+        for arguments in [[], ["--help"], valid + ["--principal", "other"],
+                          ["--sto", str(self.store), *valid[2:]],
+                          valid + ["--request", str(self.request_path)],
+                          ["--store", "--principal", self.principal, *valid[2:]],
+                          ["--store=" + str(self.store), "--store=other", "--principal=x"]]:
+            with self.subTest(arguments=arguments):
+                self.cli_refused(self.cli(arguments=arguments), "invalid_arguments")
+        equals = ["--store=" + str(self.store), "--repository-id=" + self.repository,
+                  "--principal=" + self.principal]
+        self.cli_report(self.cli(arguments=equals))
+
+    def test_cli_pins_six_codes_before_arguments_and_parses_once_without_public_wrapper(self):
+        self.cli_report(self.cli(setup="""
+            labels, parses, budgets = [], [], []
+            native_budget = authority._Budget
+            def budget():
+                budgets.append(1)
+                if len(budgets) != 1: os._exit(78)
+                return native_budget()
+            authority._Budget = budget
+            read_code, arguments, parse = query._read_code, query._arguments, admin_requests.parse_request
+            def observed(fd, path, label, budget):
+                value = read_code(fd, path, label, budget); labels.append(label); return value
+            def checked_arguments(argv, budget):
+                if labels != sorted(query._code_paths()):
+                    raise OSError('initial code pins missing')
+                return arguments(argv, budget)
+            def parsed(payload):
+                parses.append(payload)
+                if len(parses) != 1:
+                    raise OSError('request parsed twice')
+                return parse(payload)
+            def forbidden(*args, **kwargs):
+                raise OSError('nested public wrapper/writer')
+            query._read_code, query._arguments = observed, checked_arguments
+            admin_requests.parse_request = parsed
+            query.query_recorded_request = forbidden
+            query.jobs.apply_no_change = forbidden
+            query.jobs.stage_base = forbidden
+        """))
+
+    def test_cli_bounded_pread_preserves_inherited_offset_and_exact_request_size(self):
+        request = Path(self.working.name) / "input-offset.json"
+        request.write_bytes(self.payload)
+        with request.open("rb") as source:
+            self.cli_report(self.cli(stdin=source))
+            self.assertEqual(source.tell(), 0)
+            source.seek(1)
+            self.cli_refused(self.cli(stdin=source), "invalid_request")
+            self.assertEqual(source.tell(), 1)
+        exact = self.payload + b" " * (admin_requests.MAX_REQUEST_BYTES - len(self.payload))
+        result = self.cli(exact)
+        self.assertEqual(result.returncode, 0); self.assertEqual(result.stderr, b"")
+        report = json.loads(result.stdout)
+        self.assertIs(report["ok"], True)
+        self.assertEqual(report["accounting"]["initialRequestReadBytes"], len(exact))
+        self.cli_refused(self.cli(exact + b" "), "request_limit")
+        self.cli_refused(self.cli(b"{private invalid request}"), "invalid_request")
+
+    def test_cli_nonregular_stdin_pipe_tty_socket_is_refused_without_blocking(self):
+        read_fd, write_fd = os.pipe()
+        try:
+            os.write(write_fd, self.payload); os.close(write_fd); write_fd = None
+            self.cli_refused(self.cli(stdin=read_fd), "invalid_request")
+        finally:
+            os.close(read_fd)
+            if write_fd is not None: os.close(write_fd)
+        master, slave = pty.openpty()
+        try:
+            self.cli_refused(self.cli(stdin=slave), "invalid_request")
+        finally:
+            os.close(master); os.close(slave)
+        left, right = socket.socketpair()
+        try:
+            self.cli_refused(self.cli(stdin=left), "invalid_request")
+        finally:
+            left.close(); right.close()
+
+    def test_cli_tty_stdout_success_and_borrowed_descriptors_stay_open(self):
+        master, slave = pty.openpty()
+        request = Path(self.working.name) / "tty-input.json"; request.write_bytes(self.payload)
+        program = """import os, sys
+from scripts import admin_projection_request_query as query
+native = query._Output.close
+def closed(self):
+    native(self)
+    os.fstat(0); os.fstat(1)
+query._Output.close = closed
+raise SystemExit(query.main(sys.argv[1:]))
+"""
+        child = None
+        try:
+            with request.open("rb") as source:
+                child = subprocess.Popen([sys.executable, "-c", program, "--store", str(self.store),
+                    "--repository-id", self.repository, "--principal", self.principal], stdin=source,
+                    stdout=slave, stderr=subprocess.PIPE, cwd=Path(__file__).resolve().parents[1])
+                chunks, deadline = [], time.monotonic() + 15
+                # Drain while the child is writing: a PTY can fill before a
+                # 16KiB envelope completes, unlike communicate() on a pipe.
+                while child.poll() is None:
+                    if time.monotonic() > deadline:
+                        self.fail("diagnostic PTY child did not finish")
+                    if select.select([master], [], [], .1)[0]:
+                        chunks.append(os.read(master, 65536))
+                while select.select([master], [], [], .1)[0]:
+                    chunks.append(os.read(master, 65536))
+                _, errors = child.communicate(timeout=5)
+                self.assertEqual(source.tell(), 0)
+            self.assertEqual(child.returncode, 0); self.assertEqual(errors, b"")
+            value = json.loads(b"".join(chunks))
+            self.assertIs(value["ok"], True)
+            self.assertEqual(value["observation"]["disposition"], "matching_recorded_no_change")
+        finally:
+            if child is not None and child.poll() is None:
+                child.kill(); child.communicate(timeout=5)
+            os.close(master); os.close(slave)
+
+    def test_cli_regular_stdout_rejects_before_request_or_code_and_preserves_canaries(self):
+        request = Path(self.working.name) / "input-output.json"; request.write_bytes(self.payload)
+        code = Path(self.working.name) / "code.py"; code.write_bytes(b"# preserved disposable code\n")
+        for target in [request, self.store / "identity.json", self.store / "lock", code]:
+            with self.subTest(target=target.name):
+                before, source = target.read_bytes(), request.read_bytes()
+                with request.open("rb") as stdin, target.open("r+b") as stdout:
+                    result = self.cli(stdin=stdin, stdout=stdout, setup="""
+                        def forbidden(*args, **kwargs):
+                            os._exit(77)
+                        query._current_codes = forbidden
+                        query._Input = forbidden
+                    """)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stderr, b"")
+                    self.assertEqual(stdin.tell(), 0); self.assertEqual(stdout.tell(), 0)
+                self.assertEqual(target.read_bytes(), before); self.assertEqual(request.read_bytes(), source)
+        left, right = socket.socketpair()
+        try:
+            result = self.cli(stdout=left)
+            self.cli_refused(result)
+            self.assertEqual(select.select([right], [], [], .1)[0], [])
+        finally:
+            left.close(); right.close()
+        with open(os.devnull, "wb") as output:
+            self.cli_refused(self.cli(stdout=output))
+
+    def test_cli_input_changes_or_borrowed_fd_replacement_are_not_a_new_request(self):
+        request = Path(self.working.name) / "cli-request.json"
+        replacement = Path(self.working.name) / "replacement.json"; replacement.write_bytes(self.payload)
+        for change in ["contents", "replace", "offset"]:
+            with self.subTest(change=change):
+                setup = """
+                    done = []
+                    def checkpoint(stage):
+                        if stage != 'before_final_transport' or done: return
+                        done.append(stage)
+                        if CHANGE == 'contents':
+                            path = Path(REQUEST)
+                            path.write_bytes(path.read_bytes()+b' ')
+                        elif CHANGE == 'replace':
+                            fd = os.open(REPLACEMENT, os.O_RDONLY)
+                            os.dup2(fd,0); os.close(fd)
+                        else:
+                            os.lseek(0,1,os.SEEK_SET)
+                    query._checkpoint = checkpoint
+                """.replace("CHANGE", repr(change)).replace("REQUEST", repr(str(request))).replace(
+                    "REPLACEMENT", repr(str(replacement)))
+                self.cli_refused(self.cli(setup=setup), "observation_changed")
+
+    def test_cli_input_swapped_by_the_last_code_pass_cannot_return_success(self):
+        replacement = Path(self.working.name) / "last-code-input.json"
+        replacement.write_bytes(self.payload)
+        setup = """
+            native, calls = query._final_codes, []
+            def final(codes, budget):
+                value = native(codes, budget)
+                calls.append(1)
+                if len(calls) == 2:
+                    fd = os.open(PATH, os.O_RDONLY)
+                    os.dup2(fd,0); os.close(fd)
+                return value
+            query._final_codes = final
+        """.replace("PATH", repr(str(replacement)))
+        before = self.snapshot(self.store)
+        self.cli_refused(self.cli(setup=setup), "observation_changed")
+        self.assertEqual(before, self.snapshot(self.store))
+
+    def test_cli_initial_input_identity_survives_the_code_pin_phase(self):
+        replacement = Path(self.working.name) / "pin-phase-input.json"
+        replacement.write_bytes(self.payload)
+        setup = """
+            native, changed = query._read_code, []
+            def read(fd, path, label, budget):
+                value = native(fd,path,label,budget)
+                if not changed:
+                    changed.append(1)
+                    other = os.open(PATH,os.O_RDONLY)
+                    os.dup2(other,0); os.close(other)
+                return value
+            def forbidden(payload): os._exit(77)
+            query._read_code = read
+            admin_requests.parse_request = forbidden
+        """.replace("PATH", repr(str(replacement)))
+        self.cli_refused(self.cli(setup=setup), "observation_changed")
+
+    def test_cli_late_code_change_after_the_original_lock_is_not_success(self):
+        fake = Path(self.working.name) / "held-query-copy.py"
+        setup = """
+            fake = Path(FAKE)
+            fake.write_bytes(Path(query.__file__).read_bytes())
+            paths = query._code_paths(); paths['query'] = fake
+            query._code_paths = lambda: paths
+            def checkpoint(stage):
+                if stage == 'after_lock_exit':
+                    fake.write_bytes(fake.read_bytes()+b'# late mutation\\n')
+            query._checkpoint = checkpoint
+        """.replace("FAKE", repr(str(fake)))
+        before = self.snapshot(self.store)
+        self.cli_refused(self.cli(setup=setup), "observation_changed")
+        self.assertEqual(before, self.snapshot(self.store))
+
+    def test_cli_closed_input_and_output_fd_have_no_native_stderr_or_fallback(self):
+        self.cli_refused(self.cli(setup="""
+            os.close(0)
+            def forbidden(*args, **kwargs): os._exit(77)
+            query._diagnostic = forbidden
+            native = query._Output.close
+            def closed(self):
+                native(self)
+                try: os.fstat(0)
+                except OSError: return
+                os._exit(78)
+            query._Output.close = closed
+        """), "outcome_unknown")
+        result = self.cli(setup="os.close(1)")
+        self.cli_refused(result); self.assertEqual(result.stdout, b"")
+
+    def test_cli_owned_input_or_code_close_failure_prevents_success_output(self):
+        for kind in ["input", "code"]:
+            with self.subTest(kind=kind):
+                setup = """
+                    native, done = os.close, []
+                    input_identity = (os.fstat(0).st_dev, os.fstat(0).st_ino)
+                    code_identity = (os.stat(query.__file__).st_dev, os.stat(query.__file__).st_ino)
+                    def close(fd):
+                        info = os.fstat(fd)
+                        identity = (info.st_dev, info.st_ino)
+                        target = input_identity if KIND == 'input' else code_identity
+                        native(fd)
+                        if identity == target and fd not in (0,1,2) and not done:
+                            done.append(fd)
+                            raise OSError('private owned close failure')
+                    os.close = close
+                """.replace("KIND", repr(kind))
+                self.cli_refused(self.cli(setup=setup), "outcome_unknown")
+
+    def test_cli_short_zero_bad_and_epipe_output_has_no_second_write(self):
+        for kind in ["short", "zero", "bool", "oversized", "epipe"]:
+            with self.subTest(kind=kind):
+                setup = """
+                    native, calls = os.write, []
+                    def write(fd, raw):
+                        calls.append(fd)
+                        if len(calls) != 1: os._exit(77)
+                        if KIND == 'short': return native(fd, raw[:7])
+                        if KIND == 'zero': return 0
+                        if KIND == 'bool': return True
+                        if KIND == 'oversized': return len(raw)+1
+                        raise BrokenPipeError('private output detail')
+                    os.write = write
+                """.replace("KIND", repr(kind))
+                result = self.cli(setup=setup)
+                self.cli_refused(result)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(len(result.stdout), 7 if kind == "short" else 0)
+
+    def test_cli_output_fd_replacement_is_refused_before_any_success_bytes(self):
+        other = Path(self.working.name) / "output-canary"; other.write_bytes(b"preserved output\n")
+        setup = """
+            def checkpoint(stage):
+                if stage == 'before_stdout_write':
+                    fd = os.open(PATH, os.O_RDWR)
+                    os.dup2(fd,1); os.close(fd)
+            query._checkpoint = checkpoint
+        """.replace("PATH", repr(str(other)))
+        result = self.cli(setup=setup)
+        self.cli_refused(result); self.assertEqual(result.stdout, b"")
+        self.assertEqual(other.read_bytes(), b"preserved output\n")
+
+    def test_cli_output_close_or_post_write_deadline_is_nonzero_even_with_complete_json(self):
+        for kind in ["close", "deadline"]:
+            with self.subTest(kind=kind):
+                if kind == "close":
+                    setup = """
+                        native = os.close
+                        def close(fd):
+                            info = os.fstat(fd)
+                            native(fd)
+                            if fd not in (0,1,2) and stat.S_ISFIFO(info.st_mode):
+                                raise OSError('private output close')
+                        os.close = close
+                    """
+                else:
+                    setup = """
+                        now, native = [100.0], authority._Budget
+                        authority.time.monotonic = lambda: now[0]
+                        def budget():
+                            value = native(); value.deadline = 100.0; return value
+                        authority._Budget = budget
+                        def checkpoint(stage):
+                            if stage == 'after_stdout_write': now[0] = math.nextafter(100.0, math.inf)
+                        query._checkpoint = checkpoint
+                    """
+                result = self.cli(setup=setup)
+                self.cli_refused(result)
+                self.assertIs(json.loads(result.stdout)["ok"], True)
+                self.assertIs(json.loads(result.stdout)["exitStatusRequired"], True)
+
+    def test_cli_actual_read_budget_and_output_cap_equal_boundary_and_one_less(self):
+        first = self.cli_report(self.cli(setup="""
+            consumed, envelope = [0], []
+            read, pread, raw = os.read, os.pread, query._raw
+            def counted_read(fd, maximum):
+                value = read(fd, maximum); consumed[0] += len(value); return value
+            def counted_pread(fd, maximum, offset):
+                value = pread(fd, maximum, offset); consumed[0] += len(value); return value
+            def encoded(value):
+                if isinstance(value,dict) and value.get('status') == 'recorded_request_diagnostic_local' and value.get('ok'):
+                    if value['accounting']['outerReadBytes'] != consumed[0]:
+                        raise AssertionError('actual reads differ from outer counter')
+                return raw(value)
+            os.read, os.pread, query._raw = counted_read, counted_pread, encoded
+        """))
+        required = first["accounting"]["outerReadBytes"]
+        self.cli_report(self.cli(setup="authority.MAX_READ_BYTES = " + str(required)))
+        self.cli_refused(self.cli(setup="authority.MAX_READ_BYTES = " + str(required - 1)))
+        baseline = self.cli(); self.cli_report(baseline)
+        size = len(baseline.stdout)
+        self.cli_report(self.cli(setup="authority.MAX_STDOUT_BYTES = " + str(size)))
+        self.cli_refused(self.cli(setup="authority.MAX_STDOUT_BYTES = " + str(size - 1)), "stdout_limit")
+
+    def test_cli_deadline_exact_and_just_after_are_one_outer_budget(self):
+        for late in [False, True]:
+            setup = """
+                native = authority._Budget
+                now = math.nextafter(100.0, math.inf) if LATE else 100.0
+                authority.time.monotonic = lambda: now
+                def budget():
+                    value = native(); value.deadline = 100.0; return value
+                authority._Budget = budget
+            """.replace("LATE", repr(late))
+            result = self.cli(setup=setup)
+            if late: self.cli_refused(result)
+            else: self.cli_report(result)
 
 
 if __name__ == "__main__":
