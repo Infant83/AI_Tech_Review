@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 68,
+  "record_version": 69,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-11-30T04:46:25.685491+00:00",
+  "updated_at": "2026-12-01T05:12:58.401127+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -218,6 +218,29 @@
       "old344_PDF_metadata_exact": true,
       "original_DQB_not_closed_by_new_green": true,
       "scope": "Selected own delivery only; last full mail/API09:32 checkpoints remain unchanged."
+    },
+    "planning_reassessment_20261201_midday": {
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "result": "새 정상 DQB와 별도로 원DQB의 incomplete_metadata 안전 거절·삭제시도0을 확인했다. 당시 응답/개수와 동일실패입력 복구는 미확정이며 관찰 상태를 유지한다.",
+      "new_direct_device_or_original_input_evidence": false,
+      "status_priority_owner_preserved": true,
+      "next_review_at": "2026-12-01T18:30:00+09:00"
+    },
+    "original_DQB_failure_category_20261201": {
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/45532017728",
+      "attempt": 1,
+      "source_revision": "e3e16c2f058aa7f3e07593cceb5043cbd2ea1806",
+      "confirmed_reason": "incomplete_metadata",
+      "status": "safe_refusal_before_deletion",
+      "packaging_and_upload_success": true,
+      "deletion_attempts": 0,
+      "confirmed_deletions": 0,
+      "unconfirmed_deletions": 0,
+      "remaining": "실제 API응답/페이지/개수와 최초/삭제직전 목록 구분은 미보존이므로 어느 완전성 조건·발생 원인인지 미확정. 색인 지연/사본 유실로 단정하지 않는다.",
+      "later_diagnostic_commit": "6f25773f19cc283b8878aa46d474ec842046ac28",
+      "same_failed_input_recovery_or_original_trigger_fix_confirmed": false,
+      "raw_failure_log_published_or_saved": false
     }
   },
   "monitoring_baseline": {
@@ -539,21 +562,24 @@
       "replay": "not_printed"
     },
     "last_successful_checks": {
-      "mail": "2026-11-29T04:36:00.851Z",
-      "full_api": "2026-11-29T04:35:46.290642Z",
-      "jobs": "2026-11-29T04:35:50.679799Z",
-      "active_states": "2026-11-29T04:35:46.290642Z",
-      "controls": "2026-11-27T09:34:02.266025Z",
-      "active_states_scope": "현재 전체 Actions API33실행/1페이지 끝에서 활성0. 다른 대화의 상태나 작업 완료를 뜻하지 않는다.",
-      "jobs_scope": "새·변경4attempt의 작업4개씩과 원래DQB attempt1 작업을 별도로 조회했다. 기존 게시 QA는 재사용하며 로컬 검사/빌드·원시 CI로그·PDF 재열람은 하지 않았다.",
-      "new_normal_jobs": "2026-11-29T04:35:49.441090Z",
-      "known_failure_jobs": "2026-11-29T04:35:50.679799Z",
-      "public_metadata": "2026-11-29T04:35:56.469903Z",
+      "mail": "2026-12-01T04:34:47.169Z",
+      "full_api": "2026-12-01T04:34:21.481915Z",
+      "jobs": "2026-12-01T04:34:22.592025Z",
+      "active_states": "2026-12-01T04:34:21.271597Z",
+      "controls": "2026-12-01T04:34:24.404825Z",
+      "active_states_scope": "현재 새 전체 Actions API17실행/1페이지 끝에서 활성0. 다른 대화 상태/작업 완료와 구분한다.",
+      "jobs_scope": "새 DQB attempt1 네 작업과 원래 미확정 DQB attempt1은 별도 조회했다. 실제 게시 QA는 재사용한다.",
+      "new_normal_jobs": "2026-12-01T04:34:22.592025Z",
+      "known_failure_jobs": "2026-12-01T04:34:23.946033Z",
+      "public_metadata": "2026-12-01T04:37:10.614740+00:00",
       "artifact_general_cardinality": "2026-11-27T09:34:01.752243Z",
       "artifact_recovery_filtered_cardinality": "2026-11-27T04:37:18.635735Z",
       "selected_article_HTTPS": "2026-11-27T09:37:48.425627Z",
-      "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
-      "other_checks_scope": "controls/artifact/selected_article_HTTPS는 마지막 직접 확인의 역사 시각을 유지한다. 이번에는 기존 게시 QA의 복구 보존·기사/PDF/브라우저 근거를 재사용하며 직접 artifact 전체개수/개별 기사본문/복원은 새로 확인하지 않았다."
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "other_checks_scope": "GitHub controls·메일/API·공개metadata는 새 직접 확인이며 전체artifact 개수/개별본문/실기기·CF청구는 별도다. filtered recovery3 보존은 기존 정상게시 QA를 인수했다.",
+      "new_unresolved_failures": 0,
+      "raw_mail_or_logs_published": false,
+      "known_failure_job_metadata_supplement": "2026-12-01T04:47:06.076231Z"
     },
     "checkpoint_20261117_15": {
       "run_reference": "operations/runs/20261117T060508Z-a6fd37f5-bcd3-4950-a792-62e8dc7268eb.md",
@@ -2100,5 +2126,5 @@
     "execution_reference": null,
     "result": "사이트·DB·글·PDF·CI 코드 변경이나 실제 롤백 없음"
   },
-  "next_action": "기존18:30에 새 변경·정상 게시/원래 미해결 실행과 준비된 Q 진단 CLI 후보를 인수한다. 현재29/새2는48시간 이동 구간의 수량이다. 원래DQB 원인/같은 실패입력은 별도 미확정으로 유지하며 정상 관찰용 재실행·로그/PDF 전체 재다운로드·테스트 푸시는 만들지 않는다."
+  "next_action": "기존18:30/다음 자연 보존 실패에서 새 count 진단과 동일입력 근거를 연결한다. 원DQB는 incomplete_metadata 안전 거절·삭제0으로 범주를 좁혔으나 실제 발생조건/같은실패입력 복구는 미확정이다. 다른 정상green/이번월간복원으로 닫거나 관찰용 rerun·수동삭제를 하지 않는다."
 }

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 8,
+  "record_version": 9,
   "title": "지연 검색 전송량 한도 재발과 무손실 검색 wire v2 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-11-30T20:39:49.432573+00:00",
+  "updated_at": "2026-12-01T05:12:58.401127+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -457,6 +457,19 @@
       "new_rejection_or_direct_mobile_feedback": false,
       "new_build_or_browser_test": false,
       "result": "기존 실제 CI 작은 validation JSON의 두 closure metadata를 인수했다. P1 관찰을 유지하고 Q를 선점할 새 차단 근거는 없다."
+    },
+    "planning_reassessment_20261201_midday": {
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46561108260",
+      "source_revision": "6e7c4125abb66e8a7754a35b4e120098db1da0ed",
+      "active_v2_gzip_bytes": 95949,
+      "fixed_legacy_v1_gzip_bytes": 99376,
+      "active_growth_bytes": 275,
+      "active_hard_headroom_bytes": 4051,
+      "active_reassessment_threshold_bytes": 98000,
+      "hard_limit_bytes": 100000,
+      "result": "기존 정확 CI의 작은 validation metadata만 인수. 새 한도 거절/회귀 근거가 없어 P1 관찰 유지; Q를 선점할 새 차단 근거 없음.",
+      "new_build_or_browser_test": false
     }
   },
   "observation": {
@@ -508,18 +521,18 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44870984847",
     "result": "The exact deployed artifact was packaged by the successful recovery-copy job. Publication-recovery artifact metadata, revision, digest and nonexpired state verified. No restore or rollback performed."
   },
-  "next_action": "기존13:30 계획 점검과 새 자연 발행에서 active98,000B 이상·hard거절/회귀·실제모바일 지연 제보를 재평가한다. generic max99,376을active로 오독하지 않고 같은 전체 검색/브라우저 검사를 반복하지 않는다.",
+  "next_action": "기존18:30과 새 자연발행에서 active98,000B 이상·hard거절/검색회귀·실제모바일 제보를 확인한다. generic max99,376을active로 바꾸거나 같은 전체검색 검사를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "P1_tuple_v2_delivered_scoped_validation_complete_observing",
     "current_scheduled_step_at": "2026-11-28T18:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-01T13:30:00+09:00",
-    "next_review_at": "2026-12-01T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-01T18:30:00+09:00",
+    "next_review_at": "2026-12-01T18:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "기존13:30 계획 점검/새 자연발행에서 active98,000 이상·거절/회귀 여부 재평가",
-    "run_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
-    "replan_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
-    "replan_reason": "12/1 실제 새Jev CI의active95,674/고정legacy99,376은 기존기준미만이다.11/30 회차완료로 소급하지 않고 현재delta를 기록해 다음기존13:30에 연결한다."
+    "scheduled_step": "기존18:30/새 자연발행에서 active98,000 이상·hard거절/회귀 재평가",
+    "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+    "replan_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+    "replan_reason": "새active95,949는98,000 재평가 미만이다. 같은P1을 유지하고 기존18:30/새 자연발행에서 delta를 확인한다."
   }
 }

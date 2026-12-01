@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f",
   "uuid": "846020d7-4bc2-44c9-b21e-6a023f44d71f",
-  "record_version": 20,
+  "record_version": 21,
   "title": "렉처 PDF의 읽기·필기 모드별 링크와 세로 연속 스크롤 개선",
   "type": "reader_usability",
   "created_at": "2026-11-10T01:55:24Z",
-  "updated_at": "2026-11-30T04:46:25.685491+00:00",
+  "updated_at": "2026-12-01T05:12:58.401127+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -366,6 +366,13 @@
       "publisher_QA_reused_not_new_acceptance": true,
       "result": "L021/일일 발행의 기존 PDF/모바일·필기 QA와 현재 reader source 보존은 인수했다. 실계정/물리 기기/Pencil·원래 전체화면 누적·배지/OS 수신/원래 동선의 새 직접 근거로 확대하지 않는다. 같은 상태/P와 기존11/30 18:30 관찰을 유지한다.",
       "next_planning_reassessment_at": "2026-12-01T13:30:00+09:00"
+    },
+    "planning_reassessment_20261201_midday": {
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "result": "새 정상 DQB·공용 인계·접근 가능한 메일/API를 대조했으며, 원래 실기기·원판·권한/적용입력의 새 직접 근거가 없어 기존 미완료 범위를 유지한다.",
+      "new_direct_device_or_original_input_evidence": false,
+      "status_priority_owner_preserved": true,
+      "next_review_at": "2026-12-01T18:30:00+09:00"
     }
   },
   "observation": {
@@ -460,7 +467,7 @@
       "private_db_or_device_data_restore": false
     }
   },
-  "next_action": "새 의미 있는 직접 제보·실패는 받은 기존05:30/13:30/18:30 회차에서 먼저 확인한다. 다음 공식 관찰 묶음은11/30 18:30, 장기 대기 재평가는12/1 13:30이다. 기존 상태/P/담당·각 일감의 원래 미완료를 보존하며 정상 CI·PDF metadata를 실제 사용 완료로 확대하지 않는다. 테스트 푸시·메일·관찰용 재실행이나 변화 없는 전체 검사를 반복하지 않는다.",
+  "next_action": "새 의미 있는 직접 제보·실패는 받은 기존05:30/13:30/18:30 회차에서 먼저 확인한다. 다음 공식 관찰 묶음은12/1 18:30, 장기 대기 재평가는12/2 13:30이다. 기존 상태/P/담당·각 일감의 원래 미완료를 보존하며 정상 CI·PDF metadata를 실제 사용 완료로 확대하지 않는다. 테스트 푸시·메일·관찰용 재실행이나 변화 없는 전체 검사를 반복하지 않는다.",
   "design": {
     "interaction_rule": "입력 장치보다 현재 선택한 도구로 사용 의도를 판단한다. 펜·마우스·손가락을 사용했다는 이유만으로 도구를 자동 전환하지 않는다. 현재 선택과 전환 방법을 화면·접근성 이름으로 명확히 알린다.",
     "mode_matrix": [
@@ -503,15 +510,15 @@
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technically_deployed_device_observation_pending",
-    "next_scheduled_step_at": "2026-11-30T18:30:00+09:00",
-    "next_review_at": "2026-11-30T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-01T18:30:00+09:00",
+    "next_review_at": "2026-12-01T18:30:00+09:00",
     "scheduled_step": "새 공유 실기기 근거 묶음 검토",
-    "run_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
+    "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
     "technical_predecessor_satisfied": true,
-    "replan_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
-    "replan_reason": "11/30 13:30 계획 점검에서 새 직접 실사용/기기·원래 미완료의 새 근거는 없었다. 새 정상 L021/DQB 네 작업·공개 d992와 기존 게시 QA는 기술 근거로 인수했다. 기존 상태/우선순위/담당과 오늘18:30 관찰은 유지하고 다음 계획 재평가를12/1 13:30으로 연결한다. 새 중요 근거는 받은 기존 회차에서 먼저 확인한다.",
+    "replan_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+    "replan_reason": "12/1 계획 점검에서 새 직접 근거가 없어 기존 상태·우선순위·담당을 유지한다. 같은 실행 기록에 검토 근거와 다음 기존 회차를 연결했다.",
     "next_review_if_no_new_evidence": "2026-11-30T18:30:00+09:00",
-    "planning_reassessment_at": "2026-11-30T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-01T13:30:00+09:00"
+    "planning_reassessment_at": "2026-12-01T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-02T13:30:00+09:00"
   }
 }

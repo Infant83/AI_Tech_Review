@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 60,
+  "record_version": 61,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-11-30T20:39:49.432573+00:00",
+  "updated_at": "2026-12-01T05:12:58.401127+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -919,6 +919,70 @@
       "new_cleanup_or_restore_operations": 0,
       "monthly_review_scope": "월경계에 새 정상 게시의 최근3개 사본 보존 metadata를 인수했다. 직전 공개 이미지 복구/HTTPS 기록은 일반 백업 복원 시험·개인 DB 복원과 구분한다. 이번달 별도 복원/보존 검토는 기존13:30 계획에서 이어가며 이번 회차 새 전체 복원 시험·개인 DB 운영 복원 완료가 아니다.",
       "billing": "추가 유료 구독/사용량 과금 결정 없음. 기존 월1.5만원 권고/3만원 재검토는 승인·자동 청구상한이 아니다."
+    },
+    "planning_reassessment_20261201_midday": {
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "result": "새 정상 DQB·공용 인계·접근 가능한 메일/API를 대조했으며, 원래 실기기·원판·권한/적용입력의 새 직접 근거가 없어 기존 미완료 범위를 유지한다.",
+      "new_direct_device_or_original_input_evidence": false,
+      "status_priority_owner_preserved": true,
+      "next_review_at": "2026-12-02T13:30:00+09:00"
+    },
+    "current_public_metadata_20261201": {
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "source_revision": "6e7c4125abb66e8a7754a35b4e120098db1da0ed",
+      "artifact_files": 2954,
+      "artifact_file_bytes": 981636185,
+      "release_metadata_bytes": 1515677,
+      "logical_total_bytes": 983151862,
+      "PDFs": 350,
+      "editions": 26,
+      "catalog_articles": 101,
+      "update_articles": 209,
+      "not_provider_quota_or_physical_reclamation": true
+    },
+    "monthly_public_restore_20261201": {
+      "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+      "source_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46561108260",
+      "source_revision": "6e7c4125abb66e8a7754a35b4e120098db1da0ed",
+      "status": "actual_isolated_public_static_restore_verified_not_deployed",
+      "provider_ZIP_bytes": 886448053,
+      "provider_ZIP_sha256": "230343b83b5719267029febea3db6c061a2e05c60ac418dd8bf405edcfc611c0",
+      "inner_archive_bytes": 886447885,
+      "inner_archive_sha256": "aecdd92b0a18548b84479bc9c276e7693b40c4c77a15c86bda63429f0df6c5aa",
+      "restored_files_including_release": 2955,
+      "restored_logical_bytes": 983151862,
+      "all_restored_file_hashes_and_inventory_verified": true,
+      "representative_local_paths_verified": 6,
+      "actual_public_release_metadata_SHA_bound": true,
+      "initial_collection": {
+        "own_timeout_seconds": 300,
+        "partial_bytes": 418807808,
+        "integrity_or_restore_was_not_run_on_partial": true
+      },
+      "ranged_continuation": {
+        "HTTP_status": 206,
+        "appended_bytes": 467640245,
+        "exact_Content_Range_length_encoding_and_complete_digest_verified": true,
+        "collection_verification_restore_seconds": 485.392243839,
+        "whole_artifact_redownload_or_automatic_retry_loop": false
+      },
+      "independent_review": "helper static and saved result/source boundary reviewed without repeat restore",
+      "cleanup": {
+        "local_recreatable_files_removed": 2956,
+        "logical_bytes_removed": 1869599915,
+        "physical_reclamation_exactly_attributable": false,
+        "retained_single_rolling_public_baseline_bytes": 886447885,
+        "retained_until": "next monthly review and verified replacement",
+        "tracked_public_originals_or_provider_artifacts_deleted": 0
+      },
+      "production_rollback_or_personal_DB_restore": false,
+      "new_R2_or_paid_service_activation": false,
+      "limits": [
+        "Selected public static recovery copy only, not all three independent restorations",
+        "Hash/representative path preservation is not all-PDF visual/readability or original-damaged-PDF recovery",
+        "Local retained baseline is not automatic external backup or private-account/device recovery"
+      ],
+      "next_monthly_review_existing_slot": "2027-01-01T13:30:00+09:00"
     }
   },
   "observation": {
@@ -2020,7 +2084,7 @@
   "recovery": {
     "plan_reference": "SITE_OPERATIONS.md",
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43166664442",
-    "result": "기존단일Pages배포·공개복구사본생성/미만료metadata확인. 실제외부이전·원격객체복원·운영롤백·개인DB복원·원본삭제는미실행.",
+    "result": "12/1 최근 공개 정적 사본을 새 독립 폴더에 실제 복원해 전체2,955파일/해시·대표경로와 HTTPS release 결속을 확인했다. 원래 운영파일은 변경하지 않았고 자기 검증용 ZIP/tree만 정리했다. 외부이전·원격객체 복원·운영롤백·개인DB 복원·공개 원본 삭제는 미실행이다.",
     "preparation_delivery_20261115_07": {
       "run_reference": "operations/runs/20261114T215909Z-eae47062-7c95-48fc-a731-3fce7733e995.md",
       "public_static_copy": {
@@ -2036,19 +2100,20 @@
       "configured_retention_days": 30,
       "actual_restore_or_rollback": false,
       "private_db_restore": false
-    }
+    },
+    "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "다음 기존12/1 13:30에 새 사용자 결정·실제 계정 요금제/포함량·현재 용량과 원격 봉인/복원 선행 근거를 검토한다. 권고 월1.5만원/재검토3만원은 신규 구독/과금 승인이나 자동 청구 상한이 아니다. 그 전에도 새 실제 용량 거절/공개 영향은 받은 회차에서 먼저 확인한다. 주간12/4·개인 자료 제외와 기존 보존 절차를 유지한다.",
+  "next_action": "다음 기존12/2 13:30에 새 사용자 결정·실제 계정 요금제/포함량·현재 용량과 원격 봉인/복원 선행 근거를 검토한다. 권고 월1.5만원/재검토3만원은 신규 구독/과금 승인이나 자동 청구 상한이 아니다. 그 전에도 새 실제 용량 거절/공개 영향은 받은 회차에서 먼저 확인한다. 주간12/4·개인 자료 제외와 기존 보존 절차를 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "new_R2_usage_billing_decision_pending_PR_wording_unintegrated",
-    "next_scheduled_step_at": "2026-12-01T13:30:00+09:00",
-    "next_review_at": "2026-12-01T13:30:00+09:00",
-    "scheduled_step": "기존12/1 13:30에 새 결정·실제 계정 요금제/포함량·용량·월간 복원/보존 범위와 이전 선행 근거를 검토한다. 권고 예산을 신규 구독/사용량 과금 승인으로 취급하지 않는다.",
-    "replan_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md",
-    "replan_reason": "현재 d992의 정상 게시/용량과 기존 예산 권고를 검토했다. 새 명시적 구독/사용량 과금 결정·원격 이전 선행 근거가 없어 현상 보존/P2를 유지하고 다음 기존12/1 13:30에 새 결정을 본다. 같은 대기 질문·R2 활성화·수동 삭제·복원은 수행하지 않는다.",
-    "run_reference": "operations/runs/20261130T203138Z-c21cca24-7e0d-45ad-bd70-73a7d2820468.md",
+    "next_scheduled_step_at": "2026-12-02T13:30:00+09:00",
+    "next_review_at": "2026-12-02T13:30:00+09:00",
+    "scheduled_step": "기존12/2 13:30에 새 구독/과금 결정·실제 계정 포함량과 원격 이전 선행 근거를 검토한다. 월1.5만원 권고/3만원 재검토는 과금 승인·자동 청구상한이 아니다.",
+    "replan_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+    "replan_reason": "12/1 공개 정적 사본의 월간 실제 복원/보존 검토와 자기 임시사본 정리를 마쳤다. R2 신규 과금 승인·실제 계정 포함량/원격 이전 선행은 미완료이므로 같은P2를 유지하고 기존12/2 13:30 계획에서 새 근거를 본다.",
+    "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -2060,9 +2125,11 @@
     "integration_pending": false,
     "local_minimum_delivery_completed": true,
     "weekly_structure_review_at": "2026-12-04T13:30:00+09:00",
-    "external_storage_next_review_at": "2026-12-01T13:30:00+09:00",
+    "external_storage_next_review_at": "2026-12-02T13:30:00+09:00",
     "retention_guard_next_observation": "next_existing_normal_publication_or_new_failure",
     "retention_guard_first_actual_CI_observation_reference": "operations/runs/20261122T015838Z-3ba14e8e-9790-4e31-8554-905ccfcb168d.md",
-    "current_footprint_reference": "verification/latest_public_footprint (current publisher proof reused); last_ADOPT_independent_footprint_932 is historical"
+    "current_footprint_reference": "verification/latest_public_footprint (current publisher proof reused); last_ADOPT_independent_footprint_932 is historical",
+    "monthly_public_restore_last_completed_at": "2026-12-01T05:05:27.108413+00:00",
+    "next_monthly_review_existing_slot": "2027-01-01T13:30:00+09:00"
   }
 }
