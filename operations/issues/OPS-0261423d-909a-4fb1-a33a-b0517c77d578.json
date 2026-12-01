@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-0261423d-909a-4fb1-a33a-b0517c77d578",
   "uuid": "0261423d-909a-4fb1-a33a-b0517c77d578",
-  "record_version": 5,
+  "record_version": 6,
   "title": "Google 검색 발견을 위한 정규 사이트맵과 Search Console 소유권 연결",
   "type": "search_discovery",
   "created_at": "2026-11-28T11:33:01.778720+00:00",
-  "updated_at": "2026-12-01T05:12:58.401127+00:00",
+  "updated_at": "2026-12-01T10:02:15.093265+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -285,6 +285,14 @@
       "new_direct_device_or_original_input_evidence": false,
       "status_priority_owner_preserved": true,
       "next_review_at": "2026-12-01T18:30:00+09:00"
+    },
+    "evening_20261201": {
+      "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+      "result": "연결SearchConsole 검색은 끝페이지까지 성공했고 기존메시지 metadata3건·신규0이다. 새 검증완료/전체색인 결과나 재제출은 없으며 기존 정상 제외·노출 시작/진행 상태를 유지한다.",
+      "new_physical_device_or_original_path_evidence": false,
+      "new_test_push_or_user_profile_mutation": false,
+      "next_observation_bundle_at": "2026-12-03T18:30:00+09:00",
+      "planning_reassessment_at": "2026-12-02T13:30:00+09:00"
     }
   },
   "observation": {
@@ -302,17 +310,17 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46141758029",
     "result": "정상 단일 배포의 recovery-copy 작업 성공을 확인했다. 실제 롤백·복원 시험·개인 DB 복구는 수행하지 않았다."
   },
-  "next_action": "기존12/1 18:30에 새 검증 완료 알림과 Classiq 국문의 실제 indexed 전환 등 새 결과만 관찰한다. 같은 요청을 반복하지 않는다. 검색 실적의 선택 기간·갱신/예비 여부와 페이지/검색어/기기별 노출·클릭·CTR/순위 추세는 기존 주간 점검에서 확인하되 방문자·전체 조회수와 합산하지 않는다. 정상 noindex/canonical/동일PDF 제외를 유지하고 중요한 정규 본문의 새 기술 오류를 우선 조사한다.",
+  "next_action": "기존12/3 18:30에 새 검증 완료 알림과 Classiq 국문의 실제 indexed 전환 등 새 결과만 관찰한다. 같은 요청을 반복하지 않는다. 검색 실적의 선택 기간·갱신/예비 여부와 페이지/검색어/기기별 노출·클릭·CTR/순위 추세는 기존 주간 점검에서 확인하되 방문자·전체 조회수와 합산하지 않는다. 정상 noindex/canonical/동일PDF 제외를 유지하고 중요한 정규 본문의 새 기술 오류를 우선 조사한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "search_impression_collection_confirmed_target_validation_pending",
     "operating_order": null,
-    "next_scheduled_step_at": "2026-12-01T18:30:00+09:00",
-    "next_review_at": "2026-12-01T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-03T18:30:00+09:00",
+    "next_review_at": "2026-12-03T18:30:00+09:00",
     "scheduled_step": "기존18:30 새 Google 결과 관찰;검색 실적 추세는 기존 주간 사이트 점검에 통합, 중복 요청 없음",
-    "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
-    "replan_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
-    "replan_reason": "12/1 계획 점검에서 새 직접 근거가 없어 기존 상태·우선순위·담당을 유지한다. 같은 실행 기록에 검토 근거와 다음 기존 회차를 연결했다."
+    "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+    "replan_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+    "replan_reason": "12/1 18:30 Search Console의 동일 안내 metadata를 재사용했으며 새 색인/redirect 검증의 최종 결과는 없다. 상태/P/담당·미완료를 보존해 12/3 18:30 관찰 묶음으로 잇고 12/2 13:30 계획을 유지한다. 새 중요 직접 근거는 받은 기존 회차에서 먼저 본다."
   }
 }

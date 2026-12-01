@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 45,
+  "record_version": 46,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-01T05:12:58.401127+00:00",
+  "updated_at": "2026-12-01T10:02:15.093265+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -676,10 +676,19 @@
       },
       "production_caller_writer_API_or_publication_activation": false,
       "new_provider_or_publication_deployment": false
+    },
+    "N0_design_20261201_evening": {
+      "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+      "decision_reference": "operations/decisions/DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1.md#b2b2-n0--native-두-ref-접합의-일회-판정-계획",
+      "status": "conditional_feasibility_plan_adopted_not_native_acceptance",
+      "product_source_or_test_edits": false,
+      "new_native_or_changed_runtime": false,
+      "single_authority_v2_adopted": false,
+      "source_file_assignment": "none before N0 safety/accounting preflight"
     }
   },
   "verification": {
-    "status": "Q public bytes API와 후속 regular stdin 진단 CLI 지원 slice를 정식 독립5군·최신main 전체Python 뒤 두 파일만 소스통합했다. 전체관리UI·운영 writer/API·원래native 두ref/full changed/claim/receipt·현재source/외부연속성·원본/서버/발행 활성화는 미완료다.",
+    "status": "Q bytes API/진단 CLI의 한정 정식 소스통합과 첫 자연CI 성공을 유지한다. 후속 N0는 다음 한 회차의 조건부 feasibility 계획만 채택했으며 native쓰기·실제changed/claim/receipt·원본/서버/발행은 미완료다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -1909,6 +1918,38 @@
         "Cooperative deadline, no hard syscall cancellation or same-UID/ABA guarantee",
         "Native two refs/full changed/claim/receipt and external continuity/current source/server/original/publication remain incomplete"
       ]
+    },
+    "Q_first_natural_CI_20261201": {
+      "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46595365987",
+      "source_revision": "d992c5d10fdba958c5076376516daaca9827854c",
+      "Q_source_integration_revision": "7dcbc3b70f904936c3986ce7c2cbcaaa20de1365",
+      "Q_two_file_bytes_SHA_preserved": true,
+      "actual_default_python_discovery_step_success": true,
+      "step_completed_at": "2026-12-01T07:06:06Z",
+      "test_module_method_count": 39,
+      "method_skip_decorators": 0,
+      "scope": "source ancestry/exact bytes and actual successful natural CI discovery; no new local runtime or per-test timing claim"
+    },
+    "N0_design_review_20261201_evening": {
+      "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+      "source_main": "0f19371a62c37b9dbd0ede3c25a406d4a2ff2d3c",
+      "result": "two source/design roles and coordinator accepted conditional N0 plan only",
+      "six_groups": [
+        "native transaction",
+        "FD/intermediate path safety",
+        "actual failed/transient accounting",
+        "interruption/authority",
+        "one-budget lifecycle/output",
+        "bounded go/no-go"
+      ],
+      "gate_zero": "prevent unintended child writes and prove failure-inclusive transient bounds/actual accounting using current supported mechanisms; otherwise no native writes and preflight no-go",
+      "current_G0_mechanism_demonstrated": false,
+      "product_or_test_runtime_this_cycle": 0,
+      "original_native_two_ref_full_changed_complete": false,
+      "v1_no_change_V_Q_format_and_history_preserved": true,
+      "future_v2_scope": "explicit alternative format comparison only if needed; not adopted or activated",
+      "DEC_review_sha256": "20c2f78f9a35d46588877340a6e76d706f2e2c36f2f343881ac646b6d040751d"
     }
   },
   "observation": {
@@ -2006,23 +2047,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "기존12/1 18:30에 관리 후속의 원래 native 두ref/full changed 선행·최소수용범위를 독립 검토한다. 완료한 Q 진단 CLI와 exact 두파일/old12를 재사용하며 운영 writer/API·원본/서버·발행을 자동 활성화하거나 같은 검사를 반복하지 않는다.",
+  "next_action": "기존12/2 05:30에 N0의 예방적 경로 제한·실패 포함 실제 계상 수단부터 확인한다. 입증 수단이 없으면 native쓰기0 preflight NO-GO로 종결하고 같은 알려진 probe/지원층을 반복하지 않는다. 새 근거가 있을 때만 보호 합성 fixture의6군을 한 회차에 확인하며13:30에 결과/다음 형식을 인수한다. v2·운영 migration/API·발행을 자동 채택하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "Q_diagnostic_CLI_formal_source_integrated_followup_scope_pending",
-    "next_scheduled_step_at": "2026-12-01T18:30:00+09:00",
-    "next_review_at": "2026-12-01T18:30:00+09:00",
-    "scheduled_step": "기존18:30에 관리 후속의 원래 두ref/full changed 선행·최소수용범위를 독립 검토",
+    "state": "N0_conditional_feasibility_plan_adopted_runtime_pending",
+    "next_scheduled_step_at": "2026-12-02T05:30:00+09:00",
+    "next_review_at": "2026-12-02T13:30:00+09:00",
+    "scheduled_step": "N0 G0 선제조건 확인; 미입증이면 native쓰기0 no-go/반복종료, 입증 시에만 보호 합성6군",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
-    "replan_reason": "Q 진단 CLI 지원 slice의 정식 검토·최신main 소스통합을 마쳤다. 같은 관리P2/순번1을 유지하고 다음 기존18:30에서 후속 최소계약을 검토한다. 운영API·발행 활성화는 없다.",
+    "replan_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+    "replan_reason": "18:30 후속 범위 검토를 마쳐 원래native 요구를 유지하는 일회 N0 계획을 채택했다. 같은P2/순번1로 다음기존05:30 조건판정·13:30 결과인수에 잇는다. 제품helper나운영인가·발행은 추가하지 않았다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
+    "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2096,6 +2137,10 @@
     "diagnostic_CLI_initial_local_validation_completed_at": "2026-11-30T20:55:18.668701+00:00",
     "diagnostic_CLI_formal_review_completed_at": "2026-12-01T04:47:46.291471+00:00",
     "diagnostic_CLI_source_integration_revision": "7dcbc3b70f904936c3986ce7c2cbcaaa20de1365",
-    "diagnostic_CLI_source_integration_completed_at": "2026-12-01T04:47:46.291471+00:00"
+    "diagnostic_CLI_source_integration_completed_at": "2026-12-01T04:47:46.291471+00:00",
+    "N0_first_feasibility_target": "2026-12-02T05:30:00+09:00",
+    "N0_result_review_target": "2026-12-02T13:30:00+09:00",
+    "N0_actual_runtime_completed_at": null,
+    "Q_first_natural_CI_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46595365987"
   }
 }
