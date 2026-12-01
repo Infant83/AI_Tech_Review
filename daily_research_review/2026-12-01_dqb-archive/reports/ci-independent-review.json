@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "checked_at_UTC": "2026-12-01T02:43:59.228928+00:00",
+  "status": "passed_independent_captured_CI_small_artifact_and_focused_live_evidence_crosscheck",
+  "reviewer": "dqb1201_source_checkpoint",
+  "source_revision": "6e7c4125abb66e8a7754a35b4e120098db1da0ed",
+  "workflow_run": 46561108260,
+  "workflow_attempt": 1,
+  "workflow_URL": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46561108260",
+  "actual_read_scope": [
+    "Root CI publication summary and metadata/small-artifact review",
+    "Captured provider run/job/current-run artifact metadata",
+    "Captured build-log test summaries,release/full-validator lines;deploy revision line;notify-reader result;recovery archive verification and retention-result lines",
+    "Both complete small metadata ZIPs and all four JSON members,compared with corresponding candidate reports/catalog",
+    "Five captured source blobs compared byte-for-byte with git blobs at the exact published revision",
+    "Complete filtered recovery listing and recovery rows within both captured unfiltered pages;no full general-inventory verification",
+    "Saved live-verification and root browser-live review records",
+    "Saved actual release-before/after JSON;selected sealed file rows;actual counts in review/archive/catalog metadata;four saved actual response files including PDF;PDF metadata page count via pdfinfo"
+  ],
+  "four_jobs": [
+    {
+      "name": "build",
+      "id": 142348506896,
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy",
+      "id": 142351534419,
+      "conclusion": "success"
+    },
+    {
+      "name": "notify-readers",
+      "id": 142351745627,
+      "conclusion": "success"
+    },
+    {
+      "name": "recovery-copy",
+      "id": 142351745716,
+      "conclusion": "success"
+    }
+  ],
+  "test_totals_recomputed_from_captured_log": {
+    "total": 1372,
+    "pass": 1363,
+    "fail": 0,
+    "skip": 9
+  },
+  "full_validator_from_CI_log": {
+    "files": 2955,
+    "articles": 101
+  },
+  "release_counts": {
+    "archive": 212,
+    "reviews": 62,
+    "catalog": 101
+  },
+  "small_artifacts": [
+    {
+      "name": "publication-validation",
+      "provider_id": 15446835033,
+      "zip_bytes": 6176,
+      "zip_sha256": "0affd458a17e08fb0a3fabf58aac1c86234b4fe67969aef9a8f40d928b8141c2",
+      "provider_digest_matches": true,
+      "members": [
+        {
+          "name": "report.json",
+          "bytes": 10308,
+          "sha256": "07c2b51c7256360523fda7b403c059ffb9ae9b42de3ddca8c2a49abb9426d9dc",
+          "candidate_differing_keys": [
+            "revision"
+          ]
+        },
+        {
+          "name": "release-check.json",
+          "bytes": 3131,
+          "sha256": "a9ca15e7db0705d6d8d605fe417bd192f693a37742e822710c54c895393eb4d4",
+          "candidate_differing_keys": []
+        },
+        {
+          "name": "payload-check.json",
+          "bytes": 75378,
+          "sha256": "79001b56960f5bf20030c79a5347324e3112583345eb5bc7443a55bf2d780197",
+          "candidate_differing_keys": []
+        }
+      ]
+    },
+    {
+      "name": "reader-publication-catalog",
+      "provider_id": 15446003900,
+      "zip_bytes": 6658,
+      "zip_sha256": "409f352a5352d88fe305352dd91906b28a29def16151d427bb107ccb6aa1c306",
+      "provider_digest_matches": true,
+      "members": [
+        {
+          "name": "reader-publications.json",
+          "bytes": 31772,
+          "sha256": "1b0f0b3afd13588766243a943562d2936bd765e6e297e81291c5129bb49c0d07",
+          "candidate_differing_keys": [
+            "revision"
+          ]
+        }
+      ]
+    }
+  ],
+  "small_ZIP_total_bytes": 12834,
+  "source_bindings": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "sha256": "c13c905dca9df1843e32b7d6d91c9ff3021631fb889ad733a5b53af7758645fd",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_backup.py",
+      "sha256": "bdc70fc97b4a75bc5a38597ce4d0ba0f2b2d584ae5493f4a8fa9e4e9c22f1d8f",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_artifact_retention.py",
+      "sha256": "7be88b248e19921f2584c3895352084b273d9c1ef83aaa61c4f881cfc4675354",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/reader_engagement_publish.py",
+      "sha256": "f2942288002234a7abecf50156bd6ca3b8a32e970cea8c10a05ce8046aa9a674",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/requirements-listing-images.txt",
+      "sha256": "91479c3a6f15a6895a3cb1543ef75a17d86899b818ecb22f799af9eda0e66228",
+      "exact_commit_blob_matches": true
+    }
+  ],
+  "focused_actual_file_bindings": [
+    {
+      "path": "archive/files/2026-12-01-daily-quantum-brief.pdf",
+      "bytes": 169826,
+      "sha256": "2ce93d83b5127acca312e154e158f78187223933b21ffd39497e60f78865aad8",
+      "sealed_release_row_matches": true
+    },
+    {
+      "path": "briefings/2026-12-01/index.html",
+      "bytes": 9693,
+      "sha256": "fd32cb885aa0644338d8cc8a9ffdcd32b9d0a7bdafe4855d2b462cd6f533ad67",
+      "sealed_release_row_matches": true
+    },
+    {
+      "path": "briefings/2026-12-01/en/index.html",
+      "bytes": 9652,
+      "sha256": "af8177f53cee574ce35f23560b1b96396fb3059d7c642bd69199b154ff883d31",
+      "sealed_release_row_matches": true
+    },
+    {
+      "path": "reader-publications.json",
+      "bytes": 31772,
+      "sha256": "1b0f0b3afd13588766243a943562d2936bd765e6e297e81291c5129bb49c0d07",
+      "sealed_release_row_matches": true
+    }
+  ],
+  "live_release": {
+    "before_after_byte_identical": true,
+    "revision": "6e7c4125abb66e8a7754a35b4e120098db1da0ed",
+    "release_sha256": "d6b2f0afae6efa9748dddc87c97cbdfb8d661ce04e457fb82d3da1cef9edf671",
+    "own_PDF_pages": 5,
+    "own_PDF_bytes": 169826,
+    "own_PDF_sha256": "2ce93d83b5127acca312e154e158f78187223933b21ffd39497e60f78865aad8",
+    "root_record_actual_https_unique_routes": 30,
+    "scope": "Focused saved actual responses were independently hash-checked;this reviewer made no new network/browser request."
+  },
+  "reader_sync_from_actual_CI_log": {
+    "synced": 101,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "revision": "6e7c4125abb66e8a7754a35b4e120098db1da0ed"
+  },
+  "recovery": {
+    "filtered_declared_total": 3,
+    "filtered_received_rows": 3,
+    "filtered_complete": true,
+    "all_filtered_rows_equal_received_unfiltered_recovery_rows": true,
+    "retained_latest_three_ids": [
+      15445984485,
+      15399942328,
+      15392198049
+    ],
+    "current_artifact_revision": "6e7c4125abb66e8a7754a35b4e120098db1da0ed",
+    "current_artifact_id": 15445984485,
+    "all_three_unexpired": true,
+    "actual_retention_log_currentArtifactVerified": true,
+    "CI_inner_archive_verified_files": 2955,
+    "CI_inner_archive_SHA256": "aecdd92b0a18548b84479bc9c276e7693b40c4c77a15c86bda63429f0df6c5aa",
+    "provider_outer_ZIP_digest": "230343b83b5719267029febea3db6c061a2e05c60ac418dd8bf405edcfc611c0",
+    "outer_ZIP_and_inner_archive_digest_are_distinct": true,
+    "unfiltered_metadata": {
+      "pages": 2,
+      "declared_totals_per_page": [
+        145,
+        145
+      ],
+      "received_rows": 144,
+      "shortfall_from_declared_total": 1,
+      "complete_general_artifact_metadata_claimed": false,
+      "limit": "This is the actual AFTER capture. Exact recovery-only coverage is checked separately;the general-artifact metadata discrepancy remains unresolved."
+    }
+  },
+  "browser_evidence_attribution": {
+    "reviewer": "root",
+    "record_status": "passed",
+    "independent_browser_observation_by_this_reviewer": false,
+    "root_recorded_PDF_download_matches_independent_saved_actual_digest": true
+  },
+  "remaining_limits": [
+    "Captured evidence review,not a fresh provider/browser/network verification.",
+    "No general-artifact metadata completeness claim;AFTER captured total145 differs from144received rows.",
+    "Recovery inner archive verification/hash is the CI result;no independent full recovery download,hash,restore or complete site inventory.",
+    "Root browser observations remain root observations;pdfinfo page count is not a five-page visual-layout review.",
+    "Existing payload warnings remain:lazy search gzip growth and public artifact above800MB;this review does not remove those warnings.",
+    "No local tests,build,render,repackage,CIrerun,API mutation,retention deletion,reader sync,notification or scientific experiment performed."
+  ],
+  "public_safe_summary": true,
+  "contains_private_absolute_paths": false,
+  "contains_raw_QA_or_logs": false
+}

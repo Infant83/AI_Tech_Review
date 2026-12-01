@@ -13,3 +13,9 @@
 PDF 빌더는 원본 해시·독립 파서·선언 영역 밖 144dpi 픽셀·원 도표 이미지 제거·URI 수와 위치·메타데이터·첨부·실행 동작·글리프를 검사하고 전체 페이지를 렌더링한다. 재빌드는 시각·독립 감수를 대기 상태로 돌린다. 원 메일·원 첨부·개인 문맥·내부 경로·QA 화면은 공개 배포물에 포함하지 않는다. 등록·후보 검사·배포·실제 URL 확인은 별도 단계이며 실제 완료 뒤 아래에 결과를 기록한다.
 
 후보 검증은 실제 이전 공개판 `0ce1b6f49fc4ab1195ec4a0a09285d9fb4fa6bc8`와 대조했다. 기존 리뷰 62편·아카이브 211건·독자 카탈로그 101건과 PDF 349경로의 바이트를 유지하고, 새 PDF와 한영 편집글 3경로만 추가했다. release·payload·seal·공개 전체 2,955파일 검사와 독립 정적 감수, 기본 화면·390px 한영 배치·날짜·모델 공개·검색을 확인했다. 임시 미리보기 서버와 탭은 종료하고 화면 크기를 복원했다. 이는 로컬 후보의 통과이며 실제 배포 결과는 아래에 별도로 기록한다.
+
+실제 배포 커밋은 `6e7c4125abb66e8a7754a35b4e120098db1da0ed`이며 [Pages 실행 46561108260](https://github.com/Infant83/AI_Tech_Review/actions/runs/46561108260)의 build·deploy·recovery-copy·notify-readers가 모두 성공했다. 실제 CI 검사는 1,372건 중 1,363건 통과·9건 제외·실패 0건이다. 실제 공개 HTTPS 30개 경로·한영 기본 화면·390px 모바일·달력·목록·검색과 PDF 열기·다운로드를 확인했다. [한글 편집글](https://infant83.io/AI_Tech_Review/briefings/2026-12-01/)·[English](https://infant83.io/AI_Tech_Review/briefings/2026-12-01/en/)·[공개 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-01-daily-quantum-brief.pdf)가 반영됐고, PDF는 5쪽·169,826바이트·SHA-256 `2ce93d83b5127acca312e154e158f78187223933b21ffd39497e60f78865aad8`다.
+
+공개 아카이브는 212건(DQB 99건), 리뷰 62편, 독자 카탈로그 101건이다. 이번 DQB는 새 카탈로그 항목이나 알림 이벤트를 만들지 않았다. 두 작은 메타데이터 ZIP 12,834바이트의 제공자 digest와 검토 후보를 대조했고, 실제 CI의 복구 검증·최신 3개 보존을 확인했다. 전체 복구 파일의 로컬 다운로드·복원은 수행하지 않았다. 저장소 전체 아티팩트 목록의 선언 건수와 받은 행 수 차이는 기록하고, 정확한 필터 목록의 복구 3건과 받은 비필터 목록의 해당 항목만 교차 대조한 범위를 유지한다. [공개 완료 기록](reports/publication-completion.json)과 동반 CI·HTTPS·브라우저 감수의 실제 범위를 따른다.
+
+[실제 CI 근거의 독립 교차 확인](reports/ci-independent-review.json)과 [완료 메타데이터 감수](reports/completion-metadata-review.json)를 마쳤다. 이 완료 기록은 과학 입력·한영 원고·공개 PDF·문서 등록과 배포 페이로드를 바꾸지 않는 후속 메타데이터다.
