@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 10,
+  "record_version": 11,
   "title": "지연 검색 전송량 한도 재발과 무손실 검색 wire v2 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-01T10:02:15.093265+00:00",
+  "updated_at": "2026-12-01T20:39:17.987418+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -148,7 +148,7 @@
     }
   },
   "verification": {
-    "status": "Tuple-v2 f81의 기존 단일 배포·CI/HTTPS와 제한된 공개 브라우저 검증을 완료해 관찰 중이다. f81 당시 192행/13필드·active 93,218B와 여유 6,782B는 역사로 보존한다. 현재 L022 d992c5d1의 정상 CI validation JSON은 active v2 gzip 96,232B·고정 legacy v1 99,376B이며 active hard 100,000B까지 여유 3,768B다. active 98,000B 재평가 기준까지는 1,768B가 남는다. 11/30 d9928468의 95,415B는 과거 측정이다. 이번 새 로컬 gzip·검색·브라우저 검사는 수행하지 않았으며 P1 관찰을 유지한다.",
+    "status": "Tuple-v2의 기존 배포·검증을 유지하며 P1 관찰 중이다. 현재 DRB 6d50b123의 작은 CI validation을 정확한 source/digest/CRC에 결속해 active v2 gzip 96,779B(+547)·고정 legacy v1 99,376B를 확인했다. active 98,000B 재평가까지 1,221B, 100,000B hard까지 3,221B가 남는다. 실패/새 거절은 없고 기존 경고 2개를 유지한다. 새 로컬 gzip·검색·브라우저 검사는 없다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -484,24 +484,28 @@
       "new_threshold_reached_or_rejection": false,
       "new_local_build_or_full_browser_test": false
     },
-    "historical_status_before_20261201_evening": "Tuple-v2 f81의 기존 단일 배포·CI/HTTPS와 제한된 공개 브라우저 검증을 완료해 관찰 중이다. f81 당시192행/13필드·active93218B/여유6782B와 고정legacy99376B는 당시 측정으로 보존한다. 이번 d992 정상 CI의 작은 validation JSON에서 active v2 gzip95415B·고정legacy99376B와 hard100000B 통과를 확인했다. af3의195행/legacy192와 gzip 미반복 문구는 직전 점검의 역사다. 이번 새 로컬 gzip/검색/브라우저 검사는 수행하지 않았다. 초기687·최종guard후36/Node19·로컬200/공개2질의는 과거의 다른 검증 단계다."
+    "historical_status_before_20261201_evening": "Tuple-v2 f81의 기존 단일 배포·CI/HTTPS와 제한된 공개 브라우저 검증을 완료해 관찰 중이다. f81 당시192행/13필드·active93218B/여유6782B와 고정legacy99376B는 당시 측정으로 보존한다. 이번 d992 정상 CI의 작은 validation JSON에서 active v2 gzip95415B·고정legacy99376B와 hard100000B 통과를 확인했다. af3의195행/legacy192와 gzip 미반복 문구는 직전 점검의 역사다. 이번 새 로컬 gzip/검색/브라우저 검사는 수행하지 않았다. 초기687·최종guard후36/Node19·로컬200/공개2질의는 과거의 다른 검증 단계다.",
+    "historical_status_before_20261202_dawn": "Tuple-v2 f81의 기존 단일 배포·CI/HTTPS와 제한된 공개 브라우저 검증을 완료해 관찰 중이다. f81 당시 192행/13필드·active 93,218B와 여유 6,782B는 역사로 보존한다. 현재 L022 d992c5d1의 정상 CI validation JSON은 active v2 gzip 96,232B·고정 legacy v1 99,376B이며 active hard 100,000B까지 여유 3,768B다. active 98,000B 재평가 기준까지는 1,768B가 남는다. 11/30 d9928468의 95,415B는 과거 측정이다. 이번 새 로컬 gzip·검색·브라우저 검사는 수행하지 않았으며 P1 관찰을 유지한다.",
+    "dawn_20261202": {
+      "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+      "checked_at": "2026-12-01T20:35:22.430096Z",
+      "source_revision": "6d50b123f6c07ba47abb75bd926173c44e1268b9",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46675804625",
+      "small_validation_source_digest_CRC_match": true,
+      "active_v2_gzip_bytes": 96779,
+      "legacy_v1_gzip_bytes": 99376,
+      "active_delta_bytes": 547,
+      "review98000_headroom_bytes": 1221,
+      "hard100000_headroom_bytes": 3221,
+      "new_failure_or_refusal": false,
+      "local_gzip_search_browser_tests": 0
+    }
   },
   "observation": {
-    "status": "f81 delivery and scoped production-browser validation complete; ordinary use/growth observation continues",
-    "period": "Subsequent ordinary ADOPT publication and maintenance checks; reopen on a search regression or renewed admission-limit failure.",
+    "status": "기술 배포 유지·현재 active 용량 P1 관찰",
+    "period": "2026-12-01T20:35:22.430096Z",
     "result_scope": "Historical completed vendor minification; current candidate observations are separate below.",
-    "result": {
-      "source_revision": "fce9bcc7d5d04ec6caa417f721d3159ab9f1e986",
-      "deferred_search_gzip_bytes": 88900,
-      "unchanged_hard_limit_bytes": 100000,
-      "headroom_bytes": 11100,
-      "actual_search_UI_cases": 80,
-      "catalog_records_in_minification_comparison": 169,
-      "full_sealed_metadata_files": 2709,
-      "full_sealed_metadata_bytes": 818211801,
-      "CI_preseal_artifact_bytes": 816828763,
-      "inventory_scope": "Actual HTTPS sealed metadata inventory. This does not mean every public asset was redownloaded or provider billing/storage was measured."
-    },
+    "result": "Tuple-v2의 기존 배포·검증을 유지하며 P1 관찰 중이다. 현재 DRB 6d50b123의 작은 CI validation을 정확한 source/digest/CRC에 결속해 active v2 gzip 96,779B(+547)·고정 legacy v1 99,376B를 확인했다. active 98,000B 재평가까지 1,221B, 100,000B hard까지 3,221B가 남는다. 실패/새 거절은 없고 기존 경고 2개를 유지한다. 새 로컬 gzip·검색·브라우저 검사는 없다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -528,25 +532,43 @@
       "actual_device_and_universal_old_cache_freshness_confirmed": false,
       "new_refusal_or_regression": false,
       "scope": "Fresh bounded metadata GET only; earlier f81 active93218/headroom6782 and fixedlegacy99376 are historical measured values, not relabeled af3 active numbers."
-    }
+    },
+    "historical_current_header_before_20261202_dawn": {
+      "status": "f81 delivery and scoped production-browser validation complete; ordinary use/growth observation continues",
+      "period": "Subsequent ordinary ADOPT publication and maintenance checks; reopen on a search regression or renewed admission-limit failure.",
+      "result": {
+        "source_revision": "fce9bcc7d5d04ec6caa417f721d3159ab9f1e986",
+        "deferred_search_gzip_bytes": 88900,
+        "unchanged_hard_limit_bytes": 100000,
+        "headroom_bytes": 11100,
+        "actual_search_UI_cases": 80,
+        "catalog_records_in_minification_comparison": 169,
+        "full_sealed_metadata_files": 2709,
+        "full_sealed_metadata_bytes": 818211801,
+        "CI_preseal_artifact_bytes": 816828763,
+        "inventory_scope": "Actual HTTPS sealed metadata inventory. This does not mean every public asset was redownloaded or provider billing/storage was measured."
+      },
+      "run_reference": null
+    },
+    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md"
   },
   "recovery": {
     "plan_reference": "SITE_OPERATIONS.md",
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44870984847",
     "result": "The exact deployed artifact was packaged by the successful recovery-copy job. Publication-recovery artifact metadata, revision, digest and nonexpired state verified. No restore or rollback performed."
   },
-  "next_action": "기존12/2 05:30과 새 자연발행에서 active98,000B 이상·hard거절/회귀·직접모바일 지연 제보를 본다. legacy99,376을active로 바꾸거나 전체검색/브라우저 검사를 반복하지 않는다.",
+  "next_action": "기존 12/2 13:30 및 새 자연 발행에서 active 98,000B 이상·hard 거절/검색 회귀·직접 모바일 지연 제보를 본다. legacy 99,376B를 active로 바꾸거나 같은 로컬 압축/전체 검색·브라우저 검사를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "P1_tuple_v2_delivered_scoped_validation_complete_observing",
     "current_scheduled_step_at": "2026-11-28T18:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-02T05:30:00+09:00",
-    "next_review_at": "2026-12-02T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-02T13:30:00+09:00",
+    "next_review_at": "2026-12-02T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "기존05:30/새 자연CI에서 active98,000 이상·hard거절/검색회귀 재평가",
-    "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
-    "replan_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
-    "replan_reason": "새 L022 active96,232는98,000 재평가 미만이다. P1 관찰을 유지하고 다음기존05:30/새자연CI에서delta를확인한다."
+    "scheduled_step": "기존 13:30/새 자연 CI에서 active 98,000B 이상·hard 거절/회귀 재평가",
+    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+    "replan_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+    "replan_reason": "새 DRB active 96,779B는 98,000B 재평가 미만이며 hard 여유 3,221B다. P1 관찰을 유지하고 다음 기존 13:30/새 자연 CI의 delta를 확인한다."
   }
 }

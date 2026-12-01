@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 62,
+  "record_version": 63,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-01T10:02:15.093265+00:00",
+  "updated_at": "2026-12-01T20:39:17.987418+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -271,7 +271,7 @@
     }
   },
   "verification": {
-    "status": "현재 L022 d992c5d1의 HTTPS metadata는 artifact 2,958파일/982,452,374B이며 release JSON을 포함한 전체 공개 파일은 2,959개/논리 983,970,284B다. PDF 352경로·카탈로그 102건과 기존 편집부 게시 검증을 인수했다. 선택 6e7의 12/1 월간 격리 복원은 앞 회차의 완료 근거를 재사용한다. 현재 L022 전체 본문/PDF를 새로 검증하거나 실제 서비스·개인 DB를 복원한 것은 아니다. R2 신규 구독/과금 결정은 미수신이며 PR15 미통합·활성화/정적 제외/공개 절감 0을 유지한다.",
+    "status": "현재 DRB 6d50b123의 artifact 2,964파일/983,724,021B와 release 포함 전체 2,965파일/논리 985,245,019B·354 PDF 경로·26 판본 경로·102 카탈로그를 직접 확인했다. filtered recovery는 DRB/DQE/L022 3개 모두 미만료다. 이는 전체 artifact 개수·공급자 사용량/청구·현재 source 전체 복원 검증이 아니다. 12/1 선택 6e7의 월간 실제 격리 복원과 보호 기준본을 재사용하고 이번 새 복원/수동 삭제·공개 절감은 0이다. R2 신규 과금/계정 포함량·원격 이전 선행은 미완료다.",
     "checks": [
       "기존 후보 정리 도구 dry-run 성공; 계획·실제 삭제 0",
       "초기조사: 출판 원본·공개 파일·정리 도구·CI 코드 변경 없음",
@@ -392,25 +392,25 @@
       "provider_connection": "19시 기존 인계 화면은 여전히 정상 공급자 로그인/암호 입력 필요. 앞선 CLI 거절 뒤 계정/R2 접근·사용량/청구 복원을 확인한 새 근거 없음. 재시도·새 권한·인증 변경 없이 인계 유지."
     },
     "latest_public_footprint": {
-      "source_revision": "d992c5d10fdba958c5076376516daaca9827854c",
-      "checked_at": "2026-12-01T09:39:17.063759+00:00",
-      "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
-      "artifact_files": 2958,
-      "artifact_bytes": 982452374,
-      "release_metadata_bytes": 1517910,
-      "public_files": 2959,
-      "public_bytes": 983970284,
+      "source_revision": "6d50b123f6c07ba47abb75bd926173c44e1268b9",
+      "checked_at": "2026-12-01T20:33:44.273943+00:00",
+      "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+      "artifact_files": 2964,
+      "artifact_bytes": 983724021,
+      "release_metadata_bytes": 1520998,
+      "public_files": 2965,
+      "public_bytes": 985245019,
       "file_count_scope": "artifact 파일 수는 publication-release.json을 제외하며 public_files/public_bytes는 release JSON을 포함한 논리 합계다. 공급자 저장 사용량/청구/중복 객체 실측이 아니다.",
-      "pdf_paths": 352,
+      "pdf_paths": 354,
       "retained_edition_paths": 26,
       "catalog_articles": 102,
-      "archive_documents": 213,
+      "archive_documents": 215,
       "reviews": 62,
-      "basis": "현재 HTTPS 봉인 metadata를 직접 확인하고 정확한 source의 기존 편집부 CI/HTTPS·보존 검증을 재사용했다.",
-      "publisher_reference": "2026-11-05_classiq-qae-onboarding/README.md",
+      "basis": "현재 HTTPS release/catalog/updates SHA 결속 및 해당 source의 정상 CI/작은 validation을 직접 확인했다. 월간 복원은 앞 회차의 선택 공개 사본 완료 근거를 재사용했다.",
+      "publisher_reference": "daily_research_review/2026-11-30_dqe-archive/README.md",
       "unique_PDF_objects_freshly_measured": false,
       "fresh_whole_original_or_PDF_body_validation": false,
-      "excess_over_internal_800MB_bytes": 183970284,
+      "excess_over_internal_800MB_bytes": 185245019,
       "actual_provider_quota_remaining_or_physical_savings_established": false
     },
     "editorial_pdf_exclusion_boundary": {
@@ -1027,12 +1027,48 @@
       "fresh_whole_original_or_PDF_body_validation": false,
       "excess_over_internal_800MB_bytes": 182075382,
       "actual_provider_quota_remaining_or_physical_savings_established": false
+    },
+    "historical_status_before_20261202_dawn": "현재 L022 d992c5d1의 HTTPS metadata는 artifact 2,958파일/982,452,374B이며 release JSON을 포함한 전체 공개 파일은 2,959개/논리 983,970,284B다. PDF 352경로·카탈로그 102건과 기존 편집부 게시 검증을 인수했다. 선택 6e7의 12/1 월간 격리 복원은 앞 회차의 완료 근거를 재사용한다. 현재 L022 전체 본문/PDF를 새로 검증하거나 실제 서비스·개인 DB를 복원한 것은 아니다. R2 신규 구독/과금 결정은 미수신이며 PR15 미통합·활성화/정적 제외/공개 절감 0을 유지한다.",
+    "historical_public_footprint_20261201_evening": {
+      "source_revision": "d992c5d10fdba958c5076376516daaca9827854c",
+      "checked_at": "2026-12-01T09:39:17.063759+00:00",
+      "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+      "artifact_files": 2958,
+      "artifact_bytes": 982452374,
+      "release_metadata_bytes": 1517910,
+      "public_files": 2959,
+      "public_bytes": 983970284,
+      "file_count_scope": "artifact 파일 수는 publication-release.json을 제외하며 public_files/public_bytes는 release JSON을 포함한 논리 합계다. 공급자 저장 사용량/청구/중복 객체 실측이 아니다.",
+      "pdf_paths": 352,
+      "retained_edition_paths": 26,
+      "catalog_articles": 102,
+      "archive_documents": 213,
+      "reviews": 62,
+      "basis": "현재 HTTPS 봉인 metadata를 직접 확인하고 정확한 source의 기존 편집부 CI/HTTPS·보존 검증을 재사용했다.",
+      "publisher_reference": "2026-11-05_classiq-qae-onboarding/README.md",
+      "unique_PDF_objects_freshly_measured": false,
+      "fresh_whole_original_or_PDF_body_validation": false,
+      "excess_over_internal_800MB_bytes": 183970284,
+      "actual_provider_quota_remaining_or_physical_savings_established": false
+    },
+    "dawn_20261202": {
+      "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+      "checked_at": "2026-12-01T20:33:44.273943+00:00",
+      "source_revision": "6d50b123f6c07ba47abb75bd926173c44e1268b9",
+      "public_logical_growth_from_prior_bytes": 1274735,
+      "filtered_recovery_checked_at": "2026-12-01T20:35:21.149872Z",
+      "filtered_recovery_count": 3,
+      "all_three_unexpired": true,
+      "latest_recovery_ZIP_bytes": 888077159,
+      "monthly_completed_proof_reused": true,
+      "new_restore_or_manual_DELETE": 0,
+      "R2_subscription_upload_static_exclusion_or_billing_activation": false
     }
   },
   "observation": {
-    "status": "현재 용량 metadata와 기존 월간 공개 복원 인수·신규 과금 결정 대기 유지",
-    "period": "2026-12-01T09:39:17.063759+00:00",
-    "result": "현재 L022 d992c5d1의 HTTPS metadata는 artifact 2,958파일/982,452,374B이며 release JSON을 포함한 전체 공개 파일은 2,959개/논리 983,970,284B다. PDF 352경로·카탈로그 102건과 기존 편집부 게시 검증을 인수했다. 선택 6e7의 12/1 월간 격리 복원은 앞 회차의 완료 근거를 재사용한다. 현재 L022 전체 본문/PDF를 새로 검증하거나 실제 서비스·개인 DB를 복원한 것은 아니다. R2 신규 구독/과금 결정은 미수신이며 PR15 미통합·활성화/정적 제외/공개 절감 0을 유지한다.",
+    "status": "최신 공개 용량/filtered 보존 인수·기존 과금 결정 대기",
+    "period": "2026-12-01T20:33:44.273943+00:00",
+    "result": "현재 DRB 6d50b123의 artifact 2,964파일/983,724,021B와 release 포함 전체 2,965파일/논리 985,245,019B·354 PDF 경로·26 판본 경로·102 카탈로그를 직접 확인했다. filtered recovery는 DRB/DQE/L022 3개 모두 미만료다. 이는 전체 artifact 개수·공급자 사용량/청구·현재 source 전체 복원 검증이 아니다. 12/1 선택 6e7의 월간 실제 격리 복원과 보호 기준본을 재사용하고 이번 새 복원/수동 삭제·공개 절감은 0이다. R2 신규 과금/계정 포함량·원격 이전 선행은 미완료다.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -1655,7 +1691,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -2129,6 +2165,12 @@
       "period": "2026-11-30T04:46:25.685491+00:00",
       "result": "현재 d992·2,947파일/982,075,382B/348PDF/101카탈로그는 HTTPS metadata와 편집부의 기존 검증을 인수했다. 마지막 ADOPT 독립932 전체 확인은 역사로 보존한다. R2 신규 구독/과금 결정은 미수신이며 PR15 미통합·활성화/정적 제외/실절감0을 유지한다.",
       "run_reference": "operations/runs/20261130T043142Z-8c9d7955-d415-4218-be01-d616a417f6e7.md"
+    },
+    "historical_current_header_before_20261202_dawn": {
+      "status": "현재 용량 metadata와 기존 월간 공개 복원 인수·신규 과금 결정 대기 유지",
+      "period": "2026-12-01T09:39:17.063759+00:00",
+      "result": "현재 L022 d992c5d1의 HTTPS metadata는 artifact 2,958파일/982,452,374B이며 release JSON을 포함한 전체 공개 파일은 2,959개/논리 983,970,284B다. PDF 352경로·카탈로그 102건과 기존 편집부 게시 검증을 인수했다. 선택 6e7의 12/1 월간 격리 복원은 앞 회차의 완료 근거를 재사용한다. 현재 L022 전체 본문/PDF를 새로 검증하거나 실제 서비스·개인 DB를 복원한 것은 아니다. R2 신규 구독/과금 결정은 미수신이며 PR15 미통합·활성화/정적 제외/공개 절감 0을 유지한다.",
+      "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md"
     }
   },
   "recovery": {
@@ -2163,7 +2205,7 @@
     "scheduled_step": "기존12/2 13:30에 새 구독/과금 결정·실제 계정 포함량과 원격 이전 선행 근거를 검토한다. 월1.5만원 권고/3만원 재검토는 과금 승인·자동 청구상한이 아니다.",
     "replan_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md",
     "replan_reason": "12/1 공개 정적 사본의 월간 실제 복원/보존 검토와 자기 임시사본 정리를 마쳤다. R2 신규 과금 승인·실제 계정 포함량/원격 이전 선행은 미완료이므로 같은P2를 유지하고 기존12/2 13:30 계획에서 새 근거를 본다.",
-    "run_reference": "operations/runs/20261201T093537Z-83245580-be61-4927-affe-e248adf21931.md",
+    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
