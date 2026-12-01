@@ -1,0 +1,167 @@
+{
+  "issue_date": "2026-11-30",
+  "evidence_access_date": "2026-11-30",
+  "review_team": "AEDAUT",
+  "independent_reviewer_role": "Scientific calculation, primary-reference, bilingual editorial and listing review",
+  "human_line_by_line_review_established": false,
+  "scientific_result": "pass",
+  "exercise_read_scope": "All three actual original PDF pages directly extracted and read, including the common-reactant scheme, error model, two diagrams, timing assumptions, adoption criteria and source notes. Visual and technical PDF review is separately recorded.",
+  "calculation": {
+    "script": "verify_exercise.py",
+    "results": "calculations.json",
+    "method": "Python standard-library scalar/Fraction calculations. No electronic Hamiltonian, CI solver, VQE circuit, device model or QPU was executed.",
+    "checks": [
+      "The same reactant free energy cancels in the difference of the two activation barriers. Equal prefactors and irreversible competing single steps give kA/kB=exp(d/kBT) and S=1/[1+exp(−d/kBT)].",
+      "The initial gap is 0.080 eV; the specified corrections increase it to 0.100 eV, giving central model selectivity 0.9655548043. The exact 90% threshold is 0.030 ln(9)=0.0659167373 eV; the exercise's ln(9)≈2.20 gives 0.066 eV. These precisions give the same decisions.",
+      "The 0.018 eV bias bound applies once to d, not separately to both state energies. Independent final measurements give variance of the difference equal to the sum of the two variances.",
+      "At 10000 shots per structure, each SE is 0.010 eV and two SE of the difference is 0.0282842712 eV. At 40000 shots, these decrease by a factor of two.",
+      "The guarded gap bounds are CI 0.082 eV, VQE10000 0.0537157288 eV and VQE40000 0.0678578644 eV. Their total assumed times are 160, 530 and 1130 seconds. CI passes both conditions; the first VQE plan passes time only, and the second passes the gap condition only.",
+      "For the specified 40000-shot plan, fixed quantum-path costs total 330 seconds, leaving 270 seconds for 80000 final shots. The required rate is 8000/27≈296.2963 shots/s, or at least 297 for an integer rate. This changes no other cost or accuracy assumption.",
+      "The 40000-shot guarded result has about 1.9 meV of additional downward-bias allowance before the selectivity threshold. This remains a model/measurement budget, not an experimental chemical guarantee.",
+      "Four spatial orbitals give eight spin orbitals and eight direct Jordan–Wigner data qubits. The fixed four-electron space contains at most choose(8,4)=70 determinants before additional spin-sector restrictions; 70 is not a count of spin-adapted singlet functions.",
+      "A transition state is a nuclear-coordinate saddle. Under the stipulated single ground-state Born–Oppenheimer surface, each fixed geometry can still use an electronic ground-state calculation. Photochemical or state-crossing cases require reconsidering the electronic state.",
+      "For each structure, CI and VQE must solve the same fixed-orbital active-space Hamiltonian, basis and spin target. The two transition-state geometries need not have identical Hamiltonian coefficients. A larger active space requires a newly validated model-bias bound.",
+      "The optional scalar feasibility check finds the exact-log threshold requires at least 30928 shots per structure under the assumed SE law, while the assumed 100 shots/s permits at most 13500 within 600 seconds. This is arithmetic under the supplied law, not a device benchmark."
+    ],
+    "file_bindings": [
+      {
+        "path": "verify_exercise.py",
+        "bytes": 7083,
+        "sha256": "58db93602fe09c0f8e787bb95720ffddad32f5896aa59c5263b874ef7ef4e235"
+      },
+      {
+        "path": "calculations.json",
+        "bytes": 3719,
+        "sha256": "41c7f30862ede3881b3360a9f28528599d46bb6dfb518f14af09a6491ef0cc83"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "reference": 1,
+      "bibliography": "VASP Software GmbH, Part 1: Basic transition states, VASP Tutorials (accessed 30 November 2026).",
+      "url": "https://vasp.at/tutorials/latest/transition_states/part1/",
+      "displayed_title": "Part 1: Basic transition states",
+      "source_type": "Official VASP tutorial",
+      "version": "The latest tutorial route as accessed; no tutorial release number or publication date asserted.",
+      "actual_read_scope": "Direct official text: NEB task/introduction, selected calculation and energy-profile explanation, plus improved-dimer introduction on a nuclear saddle and imaginary mode. The Si-vacancy and H2/Cu examples were read as method context; the full input listings and all remaining exercises were not audited or run.",
+      "claim_boundary": "Supports reaction-path/saddle-search context. No VASP geometry, vibrational analysis, reaction barrier or timing was recomputed for this DQE."
+    },
+    {
+      "reference": 2,
+      "bibliography": "PySCF developers, Multi-configuration self-consistent field (MCSCF), PySCF 2.15 documentation (accessed 30 November 2026).",
+      "url": "https://pyscf.org/user/mcscf.html",
+      "displayed_title": "Multi-configuration self-consistent field (MCSCF)",
+      "source_type": "Official PySCF documentation",
+      "version": "2.15, identified by the official page's docsearch:version metadata; not an installed runtime claim.",
+      "actual_read_scope": "Introduction, CASCI/CASSCF descriptions and examples, external CI solver interfaces and active-space selection text. Fixed-orbital CASCI is distinguished from orbital-optimized CASSCF. The interface descriptions include DMRG and selected-CI alternatives.",
+      "claim_boundary": "Supports the same-model classical baseline and active-space definitions. No PySCF calculation or software timing was executed."
+    },
+    {
+      "reference": 3,
+      "bibliography": "P. J. J. O'Malley et al., Scalable quantum simulation of molecular energies, Phys. Rev. X 6, 031007 (2016).",
+      "url": "https://doi.org/10.1103/PhysRevX.6.031007",
+      "original_source_url": "https://arxiv.org/abs/1512.06860",
+      "technical_text_url": "https://arxiv.org/pdf/1512.06860v2",
+      "metadata_url": "https://api.crossref.org/works/10.1103/PhysRevX.6.031007",
+      "author_count_in_publisher_registered_metadata": 32,
+      "author_rule": "More than twenty authors: first author and et al. under the repository APS rule.",
+      "published_online": "2016-07-18",
+      "preprint_history": "v1 submitted 21 December 2015; v2 revised 4 February 2017, correcting identity coefficients in Table I according to the arXiv record. The revision date is not the journal publication year.",
+      "actual_read_scope": "Official arXiv record and v2 PDF pages 1–4 of thirteen: hardware/algorithm introduction, two-qubit H2 representation, variational principle, Pauli-energy measurement, parameter scan and energy-curve/error discussion. Final bibliography and author count checked against publisher-deposited Crossref. Remaining appendices and full PEA experiment were not audited.",
+      "claim_boundary": "Prior superconducting H2 hardware research, not a catalyst or transition-state experiment. The toy active space, independent-SE law, model-bias limit and throughput assumptions are not taken from the paper, and no experiment was independently reproduced."
+    }
+  ],
+  "evidence_separation": [
+    "The chemical company, energies, model-bias bound, timing and measurement standard errors are educational synthetic assumptions.",
+    "Two-SE subtraction uses the exercise's normal-approximation convention; it is not an independently established confidence guarantee for catalyst selectivity.",
+    "The bias bound concerns the barrier gap and remains when final shot noise decreases. Other biases are set to zero by assumption; a real implementation must evaluate them.",
+    "Low-conversion molar selectivity A/(A+B), conversion and isolated yield are distinct quantities. The logistic two-path model does not establish actual experimental yield.",
+    "Exact active-space arithmetic and a converged electronic solver do not remove model/geometry/thermal or kinetic assumptions.",
+    "CI adoption in this example and the later hardware/catalyst validation plan are decisions under the stated assumptions and proposed future tests, not measured quantum advantage."
+  ],
+  "related_readings_reviewed": [
+    {
+      "title": "16 November DQE: catalyst barrier ranking",
+      "ko_url": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-11-16/",
+      "actual_read_scope": "Both complete language guide sources, including barrier-difference error budget, fixed-geometry electronic states, same-model FCI/DMRG baseline and execution-time discussion.",
+      "connection": "That exercise compares barrier ranks for two catalysts; the present exercise derives branching selectivity from two paths leaving one common intermediate. Earlier numerical errors and time budgets are not reused.",
+      "en_url": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-11-16/en/"
+    },
+    {
+      "title": "Qunova HI-VQE quantum chemistry review",
+      "ko_url": "https://infant83.io/AI_Tech_Review/reviews/2026-11-10_qunova-hivqe-quantum-chemistry/index.html",
+      "en_url": "https://infant83.io/AI_Tech_Review/reviews/2026-11-10_qunova-hivqe-quantum-chemistry/en/index.html",
+      "actual_read_scope": "Korean source lines 13–45 and 69–99; corresponding English lines 15–47 and 71–101: occupation-number encoding, ordinary VQE versus configuration sampling/classical subspace diagonalization, model size and energy precision, matched-H comparisons and total workflow cost.",
+      "connection": "A different quantum/classical division of work helps identify what the energy solver and chosen active space each contribute. Reported molecular resources and accuracy are not substituted for the present toy's error law or timing. Underlying experiments were not rerun."
+    }
+  ],
+  "editorial_review": {
+    "status": "pass",
+    "files": [
+      {
+        "language": "ko",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-11-30_dqe-archive/reports/briefing_ko.md",
+        "link": "../../reports/briefing_ko.md",
+        "bytes": 8828,
+        "sha256": "64286a08acf5e112e587c6634649b19a6ba9960f0cc58418144353f5aa37d33c"
+      },
+      {
+        "language": "ko",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-11-30_dqe-archive/reports/briefing_ko.html",
+        "link": "../../reports/briefing_ko.html",
+        "bytes": 9227,
+        "sha256": "bd623b03259dbd8a61d12c422f2332af19a4cdc251d8308d1787ce5ff7036542"
+      },
+      {
+        "language": "en",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-11-30_dqe-archive/reports/briefing_en.md",
+        "link": "../../reports/briefing_en.md",
+        "bytes": 8858,
+        "sha256": "229261c28d396105fed2176d846614a955cb67af9548355453e639896b9ac539"
+      },
+      {
+        "language": "en",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-11-30_dqe-archive/reports/briefing_en.html",
+        "link": "../../reports/briefing_en.html",
+        "bytes": 9265,
+        "sha256": "bb5b6326831c19c5ca0e1189a9a3f70d99dff3f149db603e35287cdc5603f897"
+      }
+    ],
+    "title_ko": "촉매 선택도를 판별할 에너지 정밀도",
+    "title_en": "Energy precision for deciding catalyst selectivity",
+    "listing_summary_ko": "반응이 잘 진행돼도 부산물이 많이 생기면 촉매를 채택하기 어렵다. 두 경로의 장벽 차이로 목표물 선택도를 계산하고, 실험 한 자리를 배정할 만큼 정확한 답을 제때 얻을 수 있는지 고전 CI와 VQE로 비교한다.",
+    "listing_summary_en": "A reaction can proceed readily yet produce too much by-product. Use the barrier difference between two pathways to judge product selectivity, then compare whether classical CI and VQE can deliver a sufficiently precise answer before the experimental decision is due.",
+    "checks": [
+      "Both complete language editions were independently read. The opening connects competing reaction paths to product ratio, then distinguishes nuclear geometry from the fixed-geometry electronic problem before calculating the precision/time decision.",
+      "The titles and separate listing summaries communicate the scientific/operating question without numerical answers or adoption verdicts. The final English listing uses a reaction, rather than the catalyst, as the subject of proceeding readily.",
+      "One initially closed details element in each compiled edition contains the solved threshold, corrected gap, qubit/determinant count, guarded bounds, timing, throughput and pilot decision. Problem and solution page locations are given first.",
+      "Both editions preserve the common-reactant cancellation, equal-prefactor/two-path assumptions, one ground electronic surface, fixed orbitals, difference-level bias bound and independent-measurement variance.",
+      "CI refers to the matched active-space electronic model, not exact chemistry. Seventy is the maximum particle-number-only determinant count. Logical data qubits are distinguished from complete device resources.",
+      "The exercise two-SE convention is not claimed as an established catalyst confidence guarantee. Selectivity, conversion and measured yield remain distinct. Synthetic times and the 297 shots/s conditional threshold are not described as hardware performance.",
+      "References occur in first-use order 1–3. The exact VASP Part 1 title, PySCF documentation version, original paper title words, 2016 publication and et-al. credit agree across languages.",
+      "The Nov16 related exercise compares two catalysts; today compares competing paths from one intermediate. The HI-VQE paragraph identifies a different measurement/classical-subspace role and does not transfer the present shot-to-SE law.",
+      "The compiled AI paragraphs agree with the saved four-role turn-setting record: gpt-6.1-sol and reasoning effort ultra. No private participant identity is included."
+    ],
+    "context_refinement": "The English listing opening was corrected to A reaction can proceed readily rather than attributing reacting readily to a catalyst; both the final listing input and this review contain the accepted wording. No manuscript numerical content changed.",
+    "AI_model_provenance": {
+      "link": "../ai-model-provenance.json",
+      "bytes": 737,
+      "sha256": "eabf26cdaf11521c486313c4d4786b037e7791f0552c04989255f07d3960aef3",
+      "scope": "Four named editorial roles and recorded client settings; no private participant identifiers."
+    },
+    "review_limit": "Agent scientific/editorial review is distinct from human reader testing, PDF visual inspection, browser layout QA and final live publication verification.",
+    "final_review_completed_at_utc": "2026-11-30T13:38:39Z",
+    "PDF_reference_check": {
+      "path": "../../dist/2026-11-30-daily-quantum-exercise.pdf",
+      "bytes": 647247,
+      "sha256": "2146f1cb1878babc6da93ccd14bfae1a5b7a8886af86f7c3f7c52ac467e08a76",
+      "scope": "Public appendix page four directly extracted/read. All three bibliography strings, versions, title words and institutional credits match both web editions. Original VASP, PySCF and arXiv entry URIs plus the published DOI are retained. Displayed gpt-6.1-sol/ultra editorial settings match the saved four-role model JSON. CAS(4-electron) text extraction was checked; visual and technical PDF QA are separately recorded.",
+      "completed_at_utc": "2026-11-30T13:41:29Z"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "issue_date": "2026-11-30",
+  "execution": "Tiny scalar/Fraction arithmetic only; no CI, VQE, molecular simulation or QPU execution.",
+  "uncorrected_gap_eV": "2/25",
+  "corrected_gap_eV": "1/10",
+  "common_reactant_cancellation": "(GB−GR)−(GA−GR)=GB−GA for the same reactant reference.",
+  "equal_prefactor_rate_ratio": 28.03162489452614,
+  "central_selectivity": 0.9655548043337889,
+  "ninety_percent_gap_eV_using_log9": 0.06591673732008659,
+  "ninety_percent_gap_eV_using_printed_log9_2_20": "33/500",
+  "central_downward_error_budget_eV": 0.03408326267991342,
+  "model_bias_bound_on_gap_eV": "9/500",
+  "CI_case": {
+    "gap_lower_bound_eV": "41/500",
+    "selectivity_at_gap_lower_bound": 0.938965148927008,
+    "total_time_seconds": 160,
+    "passes_both_stipulated_criteria": true
+  },
+  "VQE_cases": [
+    {
+      "shots_per_structure": 10000,
+      "SE_each_eV": 0.01,
+      "SE_difference_eV": 0.01414213562373095,
+      "two_SE_difference_eV": 0.0282842712474619,
+      "barrier_gap_lower_bound_eV": 0.053715728752538106,
+      "selectivity_at_gap_lower_bound": 0.8569915441910371,
+      "total_time_seconds": 530,
+      "passes_selectivity_model_threshold": false,
+      "passes_600_second_limit": true,
+      "remaining_additional_bias_budget_eV": -0.01220100856754848,
+      "remaining_bias_budget_using_printed_threshold_eV": -0.012284271247461898
+    },
+    {
+      "shots_per_structure": 40000,
+      "SE_each_eV": 0.005,
+      "SE_difference_eV": 0.007071067811865475,
+      "two_SE_difference_eV": 0.01414213562373095,
+      "barrier_gap_lower_bound_eV": 0.06785786437626905,
+      "selectivity_at_gap_lower_bound": 0.9056745349601122,
+      "total_time_seconds": 1130,
+      "passes_selectivity_model_threshold": true,
+      "passes_600_second_limit": false,
+      "remaining_additional_bias_budget_eV": 0.0019411270561824623,
+      "remaining_bias_budget_using_printed_threshold_eV": 0.0018578643762690444
+    }
+  ],
+  "mapping": {
+    "active_electrons": 4,
+    "spatial_orbitals": 4,
+    "spin_orbitals": 8,
+    "direct_Jordan_Wigner_data_qubits": 8,
+    "four_electron_determinants_before_extra_spin_symmetry": 70,
+    "scope": "At most choose(8,4) determinants before additional spin-sector reduction; direct mapping excludes hardware and optional symmetry-reduction overhead. No actual Hamiltonian was constructed."
+  },
+  "VQE_fixed_total_seconds": 330,
+  "VQE_available_final_measurement_seconds": 270,
+  "minimum_effective_rate_for_40k_shots_per_structure": "8000/27",
+  "minimum_integer_rate_for_40k_shots_per_structure": 297,
+  "minimum_integer_N_from_exact_log9_and_assumed_SE_law": 30928,
+  "maximum_N_within_600_seconds_at_100_shots_per_second": 13500,
+  "time_accuracy_intersection_at_assumed_100_shots_per_second": false,
+  "statistical_scope": "Independent zero-covariance final measurements and 1/sqrt(N) standard-error scaling are assumptions. The bias bound applies once to the barrier difference. Subtracting two SE is the exercise's normal-approximation convention, not an independently established confidence procedure for the catalyst.",
+  "chemical_scope": "The logistic selectivity applies to the stipulated irreversible competing single steps with common reactant and equal prefactors. Fixed-geometry electronic ground states may be used on one Born–Oppenheimer ground-state surface; a nuclear saddle is not necessarily an electronic excited state. Model selectivity is distinct from experimental yield.",
+  "baseline_scope": "For each structure, compare solvers on the same fixed-orbital active-space Hamiltonian, geometry, basis and spin target. Larger-space DMRG or selected-CI comparisons require convergence and revalidation of the model-bias bound."
+}
