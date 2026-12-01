@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-01",
+  "reviewer_role": "Independent primary-source review for AEDAUT; not author of Dec1 original DQB; no public edits",
+  "status": "complete_with_qualifications",
+  "source": {
+    "title": "Quantum Algorithm for Direct Estimation of Energy-Level Differences via Quantum Dynamics Simulation",
+    "authors": [
+      "Norifumi Matsumoto",
+      "Yuya O. Nakagawa",
+      "Shota Kanasugi",
+      "Yuichiro Hidaka",
+      "Kazunori Maruyama",
+      "Hirotaka Oshima"
+    ],
+    "arxiv_id": "2611.34266",
+    "version": "v1",
+    "current_version_checked": "2026-12-01",
+    "first_submitted": "2026-11-25T12:27:31Z",
+    "PDF_internal_date": "2026-11-26",
+    "HTML_internal_date": "2026-11-25",
+    "publication_state": "arXiv preprint; no journal publication record shown on reached current record",
+    "pages": 34,
+    "figures": 8,
+    "primary_url": "https://arxiv.org/abs/2611.34266",
+    "version_url": "https://arxiv.org/abs/2611.34266v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.34266",
+    "doi": "10.48550/arXiv.2611.34266",
+    "aps_reference": "N. Matsumoto, Y. O. Nakagawa, S. Kanasugi, Y. Hidaka, K. Maruyama, and H. Oshima, Quantum algorithm for direct estimation of energy-level differences via quantum dynamics simulation, arXiv:2611.34266v1 (2026)."
+  },
+  "fresh_checks": {
+    "metadata": "Official unversioned arXiv record read on Dec1; submission history has v1 only, 25 Nov2026 12:27:31 UTC. Full ordered author list and full title read.",
+    "HTML": "Official v1 HTML abstract/introduction and preliminaries read; document truncates within II.3.1 and is not a complete full-text source.",
+    "PDF_identity": "Official current PDF downloaded Dec1; exactly byte-identical to Nov29 v1 PDF, 1395096 bytes, SHA256 904cc90243893489904c143a6ea5906a4d9bd9b0610c0246363ad3a1d064667b.",
+    "original_DQB": "Dec1 extracted 3-page text read; item02 p2 and force/DFT contextual recommendations p3 checked.",
+    "license": "Official record license link followed and actual arXiv non-exclusive distribution license read."
+  },
+  "reused_evidence": {
+    "prior_audit": "repo/daily_research_review/2026-11-29_dqb-archive/reports/source-audit-energy-difference-public.json",
+    "prior_audit_sha256": "d86565329bcf0f52ace24bcc4cffe4d5e1d0f558966e9dc506cb64e25ff758cd",
+    "prior_PDF": "[private evidence path omitted]",
+    "prior_extraction": "[private evidence path omitted]",
+    "prior_extraction_sha256": "8b74a5c1b6136e6f56aace673da56556201470b7ff38a9e652132034aca6595e",
+    "what_is_reused": "Previously obtained full-PDF text extraction and bounded Nov29 primary-source audit. Exact current PDF byte match justifies reuse of that extraction; no new PDF extraction, rendering, full-paper reading or numerical reproduction.",
+    "new_selected_rereading": "PDF extraction selected passages: pp6-11 circuit, target-state assignment, perturbative/gap assumptions, truncation/sample scaling and gradient budget; pp15-18 numerical setup, exact-diagonalization comparison and Fig5/6 captions; pp20-25 selected STAR/time-step/resource-assumption/comparator passages and TableII caption. Appendix details and entire resource optimizer not independently reaudited."
+  },
+  "claims": [
+    {
+      "claim": "Two time evolutions in one circuit directly estimate a small energy difference",
+      "status": "supported",
+      "where": "Abstract; PDF pp6-8, Eqs14-20, Fig3 caption",
+      "qualification": "Modified Hadamard interference probes <psi|exp(+i H_shift t) exp(-i H t)|psi>. Nonadaptive sampled Fourier reconstruction is essential. Single-level assignment requires dominant target overlap; when several levels overlap, joint energy/difference estimation is needed."
+    },
+    {
+      "claim": "Relevant scale changes from full-Hamiltonian norm to derivative norm and displacement",
+      "status": "supported_only_for_declared_truncation_and_sampling_cost",
+      "where": "PDF pp8-9, Eqs22-25 and TableI",
+      "qualification": "d scales as ||dH/dlambda|| delta-lambda / epsilon for a linear parameter, or a supremum derivative norm over the interval generally. Sample repetitions scale O(log^2(d)/eta^2). Full Hamiltonian norm and compilation still enter evolution cost. Maximum coherent evolution remains O(1/epsilon); reduced d is not shallower circuits."
+    },
+    {
+      "claim": "Local displacement terminology",
+      "status": "prefer_more_general_parameter_shift",
+      "where": "PDF pp8-10 and pp15-16",
+      "qualification": "Nuclear-coordinate displacement is an application. The demonstrated Hubbard lambda=h or U is a global coupling, not a local lattice displacement. Prefer “작은 매개변수 변화와 해밀토니안 미분의 크기” for the general algorithm."
+    },
+    {
+      "claim": "Finite-difference force error and cost conditions",
+      "status": "supported_as_conditional_analysis_not_molecular_demonstration",
+      "where": "PDF pp10-11, Eqs27-32; subsequent cost paragraph",
+      "qualification": "Force/gradient precision must be distinguished from difference precision: gradient error bound (epsilon_alg+epsilon_TE)/delta-lambda + epsilon_fd; forward-difference bias is O(delta-lambda). With relaxed tau and matched implementation, algorithmic gradient-error contribution can be shift-independent, but Tmax grows as 1/(epsilon_gradient*delta-lambda), and mitigation overhead grows for smaller shifts. Use largest shift consistent with bias, with target-state preparation and gap conditions retained."
+    },
+    {
+      "claim": "Numerical demonstrations show gains over two-step SPE",
+      "status": "supported_as_authors_numerical_report",
+      "where": "PDF pp15-18, SectionIV and Fig5/6 captions",
+      "qualification": "Classical numerical simulation: 1D six-site/six-electron half-filled periodic Hubbard model, exact diagonalization reference, difference target1e-3, noninteracting initial state, Trotterized evolutions. Fig6 reports d reduction7.5 to about3900 and sample reduction2.8 to about17 over shifts0.002-0.2. No QPU execution or OLED force measurement. This reviewer did not rerun simulation."
+    },
+    {
+      "claim": "FT resource estimates demonstrate advantage",
+      "status": "supported_against_two_step_SPE_under_assumptions",
+      "where": "PDF pp20-25, SectionV/TableII",
+      "qualification": "2D half-filled square Hubbard h=1,U=4, STAR partially fault-tolerant architecture, difference precision1e-2, initial fidelity0.9 assumed, code cycle1us, physical-qubit budget500000. TableII excludes initial state preparation. Serial runtime reduction about4-5.2 versus two-step SPE depends on physical error assumptions; 1e-3 cases include impractical/out-of-budget entries."
+    },
+    {
+      "claim": "Classical advantage or actual molecular-force readiness",
+      "status": "not_established",
+      "where": "PDF p25 comparator caveats and molecular extension future-work paragraph",
+      "qualification": "Once a classical Hubbard ground state is known, this local derivative is available at negligible additional cost; authors explicitly do not claim quantum advantage for that observable. Molecular resource analysis remains future work. No DFT analytical-force benchmark, OLED molecular calculation or hardware demonstration was verified."
+    },
+    {
+      "claim": "Compare with DFT analytical forces at same unit/error",
+      "status": "editorial_followup_suggestion",
+      "where": "Dec1 DQB p2-3",
+      "qualification": "Reasonable prospective evaluation criterion, not a benchmark performed by this paper. Ha/Bohr applies to nuclear-coordinate force; Hubbard h/U derivative has other units."
+    }
+  ],
+  "rights": {
+    "license": "arXiv.org perpetual, non-exclusive license to distribute",
+    "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
+    "open_CC_license_verified": false,
+    "figure_reuse": "No original figure or table selected/reproduced. Link and scientific paraphrase only. Do not infer general third-party figure reuse permission from arXiv availability."
+  },
+  "recommended_editorial_wording_ko": "두 해밀토니안의 시간진화를 간섭시키고 에너지 차이의 분포를 복원하면, 작은 변화에서 필요한 표본 반복을 줄일 수 있다. 이 절감은 전체 해밀토니안 대신 그 미분의 크기와 매개변수 변화가 정하는 절단 차수에서 나온다. 가장 긴 시간진화는 요구 정밀도에 따라 길어지며, 목표 상태와의 겹침 및 에너지 간격 조건도 필요하다.",
+  "exclusions": [
+    "No new complete paper reading",
+    "No new PDF visual review, render, build or heavy simulation",
+    "No circuit or resource-estimator reproduction",
+    "No QPU, DFT, OLED calculation or experimental validation",
+    "No independent audit of the OBrien molecular-force norm results cited by this paper",
+    "No public source/body edit; private audit and evidence only"
+  ],
+  "model_provenance": {
+    "public_record": "model-energy-public.json",
+    "private_record": "model-energy-private.json",
+    "captured_by_requested_script": true
+  },
+  "input_fingerprints": {
+    "original_DQB_text_sha256": "356e5eb66a13f212d34997709e0ee321a3f9cbb056110de5ea92bb10ab702300",
+    "current_primary_PDF_sha256": "904cc90243893489904c143a6ea5906a4d9bd9b0610c0246363ad3a1d064667b",
+    "model_public_sha256": "0a17fe912d3a48e216ee8ef09200eafa67b897d26567b7ebe10584c98d4f316d"
+  }
+}

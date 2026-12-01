@@ -1,0 +1,161 @@
+{
+  "audit_kind": "independent_bilingual_editorial_review",
+  "reviewer": "dqb1201_excited_states",
+  "checked_at_utc": "2026-12-01T02:11:10.007330+00:00",
+  "result": "Core narrative and Korean–English scientific equivalence pass at the text-read scope. Suggestions below; no public edits made.",
+  "scope": {
+    "full_text_read": [
+      "reports/briefing_ko.md",
+      "reports/briefing_en.md",
+      "artifacts/public-archive-manifest.json"
+    ],
+    "proposed_title_ko": "회로를 조정하기 전에 드는 학습 비용",
+    "proposed_title_en": "The training cost before circuit optimization",
+    "proposed_summary_ko": "6정점 MaxCut 모사에서 강화학습은 평가 중 목표 도달을 앞당겼다. 같은 문제의 사전 학습을 포함하자 회로 호출이 크게 늘었다. 학습 재사용과 전체 계산 예산이 실용성을 가르는 이유를 살펴본다.",
+    "proposed_summary_en": "In a six-vertex MaxCut simulation, reinforcement learning reached the evaluation target sooner. Training on that same instance substantially increased circuit calls. The result highlights the importance of reuse and the full computational budget.",
+    "guides_read": "SCIENTIFIC_EXPLANATION_DIRECTION.md; writing-style-audit-harness.md core purpose, readability, paragraph-context and hub-summary sections (54–107), and selected title/translation references; whole-harness initial output was truncated.",
+    "evidence_context": "source-audit-sharma.json read; earlier independent original primary-source excited-state audit retained. This pass did not independently reopen Sharma primary text or re-verify the Nov30 article.",
+    "snapshots": [
+      {
+        "file": "reports/briefing_ko.md",
+        "sha256": "56b30b09b85fe25e3c4f5881b12518984006c9c8cae2aacd168b84d4890beebc"
+      },
+      {
+        "file": "reports/briefing_en.md",
+        "sha256": "c1dabfd3582219a26a99a53081931370d2d5c0abd6fba793f1dc5ba6be113d11"
+      },
+      {
+        "file": "artifacts/public-archive-manifest.json",
+        "sha256": "9f246fa730eb7f7ac5e5efdff8de1ab74ad65a8c4859ea89c23f044a51e03d05"
+      }
+    ]
+  },
+  "reader_restatement": {
+    "main_question": "Does a learned controller reduce the full cost of optimizing this noisy MaxCut circuit once its own training is counted?",
+    "evidence_and_answer": "On one six-vertex graph, capped evaluation iteration counts favor the reinforcement-learning controller, but the authors report many more circuit calls after its same-instance training is included. The deeper-circuit sweep also favors QAOA under the fixed training budget.",
+    "practical_implication": "Evaluation iterations and total training-plus-evaluation resources answer different questions. Reuse is a possible amortization route, still untested across graphs here."
+  },
+  "scientific_and_bilingual_checks": [
+    {
+      "topic": "Same instance and paired trials",
+      "result": "Pass",
+      "reason": "Both versions explicitly retain same graph/circuit and later same-instance training/evaluation. Twelve paired trials are not described as twelve independent graphs."
+    },
+    {
+      "topic": "Capped target count and nonhit rates",
+      "result": "Pass",
+      "reason": "29.5/41.0, 60-iteration censoring and25%/58% nonhit rates correspond across languages. Both identify the simulation/noise/shots conditions and avoid device-runtime claims."
+    },
+    {
+      "topic": "Total circuit accounting",
+      "result": "Pass with wording suggestion",
+      "reason": "7,260 versus300 are attributed to authors. Briefing calls them circuit executions/calls, not runtime or independently reproduced resources. Change required120 to reported/trained120 as below."
+    },
+    {
+      "topic": "Depth sweep",
+      "result": "Pass",
+      "reason": "Both call it a separate sweep with a fixed training budget and depths2–4. The six-trial sweep is not combined with the twelve-trial main estimate."
+    },
+    {
+      "topic": "Generalization and reuse",
+      "result": "Pass",
+      "reason": "Body makes reuse conditional and explicitly says other-graph transfer was untested. Summary emphasis on reuse is an editorial implication, not an observed transfer result."
+    },
+    {
+      "topic": "Excited-state manifest",
+      "result": "Pass with one precision suggestion",
+      "reason": "Common unitary, orthogonal references, lowest10 including ground, Figure4 max-state error/median/IQR/21sets, necessary-versus-sufficient distinction and prospective OLED tests agree with primary audit. Each target should be explicit in overlap condition."
+    },
+    {
+      "topic": "Figure/title scope",
+      "result": "Pass at text scope",
+      "reason": "The separate web editorial focuses on Sharma and does not attribute a Figure4 eigenstate plot to circuit-training results. The manifest identifies Figure4 only in its excited-state note. No figure or actual rendered title/card was inspected in this pass."
+    },
+    {
+      "topic": "Reading flow and translation",
+      "result": "Pass",
+      "reason": "Task definition leads to evaluation metric, training budget, reuse limitation, then comparison with the previous briefing. English preserves the scientific conditions without a word-for-word Korean syntax. No need to restructure paragraphs."
+    }
+  ],
+  "suggestions": [
+    {
+      "priority": "medium",
+      "location": "Proposed bilingual title",
+      "issue": "Before circuit optimization/회로를 조정하기 전에 can imply circuit-angle adjustments begin only after training; training itself consumes circuit evaluations and may adjust circuit angles. The actual boundary is training versus evaluation.",
+      "suggestion_ko": "강화학습으로 회로를 조정하는 비용",
+      "suggestion_en": "The cost of reinforcement-learning circuit optimization",
+      "alternative_ko": "평가에 앞서 드는 제어기 학습 비용",
+      "alternative_en": "The cost of training a circuit-optimization controller",
+      "required_for_science": "Prefer a title that distinguishes training from evaluation; present title is understandable from the body but imprecise in isolation."
+    },
+    {
+      "priority": "medium",
+      "location": "KO paragraph3 / EN paragraph3",
+      "current_ko": "평가 전에 강화학습에는 같은 문제의 에피소드 120개가 필요했다.",
+      "current_en": "Before evaluation, the controller required 120 training episodes on that same instance.",
+      "issue": "필요했다/required can sound like a demonstrated minimum requirement. The evidence is the authors selected and used this training budget.",
+      "suggestion_ko": "평가 전에 제어기를 같은 문제에서 120개 에피소드로 학습시켰다.",
+      "suggestion_en": "Before evaluation, the controller was trained for 120 episodes on that same instance."
+    },
+    {
+      "priority": "medium",
+      "location": "Manifest excited-state edition note",
+      "current": "초기 부분공간이 목표 상태와 겹쳐야 한다는 필요조건",
+      "issue": "The necessary overlap condition applies to every target eigenstate, not merely one unspecified target or the target subspace as a whole.",
+      "suggestion": "초기 부분공간이 각 목표 고유상태와 겹쳐야 한다는 필요조건"
+    },
+    {
+      "priority": "low",
+      "location": "Proposed bilingual summary last sentence",
+      "issue": "실용성을 가르는 이유를 살펴본다 / highlights the importance are generic editorial-preview phrases after two specific findings. Current wording is scientifically acceptable, but the concrete unresolved transfer question would make the third sentence more informative.",
+      "optional_suggestion_ko": "제어기를 다른 그래프에도 재사용해 학습 비용을 나눌 수 있는지는 아직 시험하지 않았다.",
+      "optional_suggestion_en": "Whether the controller can be reused across graphs to spread that training cost remains untested.",
+      "note": "Do not impose this limit sentence if it crowds the card; the first two summary sentences already deliver the central contrast."
+    },
+    {
+      "priority": "low",
+      "location": "EN paragraph2",
+      "current": "a capped evaluation statistic, with neither universal success nor device runtime established",
+      "issue": "Accurate but more abstract and bureaucratic than the surrounding prose. Censoring and failures are already clearly defined in the preceding sentences.",
+      "optional_suggestion": "These figures compare iteration counts in this noisy-circuit simulation; they do not measure hardware speed."
+    },
+    {
+      "priority": "low",
+      "location": "Authorship and verification, both languages",
+      "current_ko": "편집부(AEDAUT)의 root가",
+      "current_en": "The editorial department (AEDAUT), through root,",
+      "issue": "root is an internal agent-role name and through root reads unnaturally. The detailed role identifier can stay in companion provenance; reader-facing prose can name the editorial department.",
+      "optional_suggestion_ko": "편집부(AEDAUT)가 원 DQB 3쪽 전체와 앞선 한영 편집글을 확인하고 집필했다.",
+      "optional_suggestion_en": "The editorial department (AEDAUT) read all three original DQB pages and the preceding bilingual editorial, then wrote this briefing."
+    },
+    {
+      "priority": "low",
+      "location": "Authorship and verification, scope statement",
+      "issue": "기록의 실제 범위를 따른다 / records state the actual scope leaves the reader to discover which text was actually reviewed. Once review ends, a direct statement of the completed scope is clearer.",
+      "optional_suggestion_ko": "별도 감수자가 한영 본문과 제안 제목·요약을 읽고 주장·조건의 대응을 확인했다.",
+      "optional_suggestion_en": "A separate reviewer read both language versions and the proposed titles and summaries, checking that their claims and conditions matched.",
+      "note": "Only use after incorporating the actual completed review; do not imply rendered-card inspection or human-reader evaluation."
+    }
+  ],
+  "retained_strengths": [
+    "Concrete MaxCut definition before method names.",
+    "The capped mean and nonhit rates are explained immediately, where readers interpret29.5iterations.",
+    "Same-instance training and untested transfer sit next to the reuse proposal.",
+    "The Nov30 connection uses a concrete earlier control comparison rather than a broad AI or quantum slogan.",
+    "No decorative metaphor, generic revolution narrative, invented empirical result or source-figure reproduction claim appears."
+  ],
+  "limitations": [
+    "Text-only agent review; no HTML/card/mobile/PDF rendering, browser reading, layout test, build, publication or user study.",
+    "Sharma scientific numbers were checked against the separate primary-source audit supplied in the worktree; this pass was not a second independent Sharma source audit.",
+    "Suggested replacements are recommendations; public files and manifest were not changed.",
+    "AI_MODEL_DISCLOSURE remains a template placeholder in source and was not evaluated as final rendered disclosure."
+  ],
+  "model_provenance": {
+    "model_id": "gpt-6.1-sol",
+    "reasoning_effort": "ultra",
+    "evidence": "Earlier model-excited-public.json/model-excited-private.json capture in this same agent session"
+  },
+  "public_files_modified": false,
+  "scientific_experiments_performed": false,
+  "heavy_render_or_build_performed": false
+}

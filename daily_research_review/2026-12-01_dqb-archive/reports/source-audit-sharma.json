@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "checked_at_UTC": "2026-12-01T02:05:08.840239+00:00",
+  "reviewer": "dqb1201_source_checkpoint",
+  "role": "independent focused primary-source scientific review; not author or experimenter",
+  "status": "headline_facts_verified_at_read_scopes_rights_route_requires_independent_fact_reporting",
+  "source": {
+    "title": "Convergence-guided quantum combinatorial optimization via deep Q-network reinforcement learning and adaptive Kalman filtering under simulated NISQ noise",
+    "authors": [
+      "Sanjay Sharma",
+      "Amanjot Kaur Lamba",
+      "Govind Murari Upadhyay",
+      "Shyam Akashe"
+    ],
+    "DOI": "10.1140/epjqt/s40507-026-00577-w",
+    "URL": "https://link.springer.com/article/10.1140/epjqt/s40507-026-00577-w",
+    "journal": "EPJ Quantum Technology",
+    "journal_abbreviation": "EPJ Quantum Technol.",
+    "volume": 13,
+    "article_number": 127,
+    "year": 2026,
+    "received": "2026-04-19",
+    "accepted": "2026-10-09",
+    "published": "2026-11-25",
+    "version_of_record_date": "2026-11-25",
+    "version_read": "current retrieved publisher HTML on 2026-12-01; not a comparison of historic versions",
+    "current_version_limit": "Publisher About this article shows VOR 25 November 2026. Body calls the depth result a corrected-study finding and withdraws an earlier fourfold-shot-savings statement. No independent historical change log or corrigendum search was completed.",
+    "APS_reference": "S. Sharma, A. K. Lamba, G. M. Upadhyay, and S. Akashe, Convergence-guided quantum combinatorial optimization via deep Q-network reinforcement learning and adaptive Kalman filtering under simulated NISQ noise, EPJ Quantum Technol. 13, 127 (2026)."
+  },
+  "actual_read_scope": [
+    "Original private original-text.txt, all three extracted PDF pages; original PDF not rendered or visually inspected in this pass",
+    "Publisher HTML title, complete four-author order, publication metadata and version-of-record date",
+    "Sections 3.1–3.2 metric and noise definitions (HTML L111–159)",
+    "Sections 4.1–4.4 selected state/action, DQN and scalar Kalman-filter description (HTML L185–245)",
+    "Selected theoretical limits and gradient-surrogate discussion (HTML L340–371); not a line-by-line proof audit",
+    "Sections 6.1–6.13 relevant result/method paragraphs and all displayed figure captions (HTML L373–496), including Fig.1 caption and §6.2",
+    "Sections 7.1–7.3, conclusion, Data availability and Code availability (HTML L497–520)",
+    "Publisher Rights and permissions and About this article (HTML L612–629); official CC BY-NC-ND4.0 deed",
+    "Publisher Figure1 page text/caption; source raster figure itself not visually inspected",
+    "Project editorial policy/method excerpts and scientific explanation/reference guidance; initial combined policy/method tool output truncated"
+  ],
+  "not_performed": [
+    "Full paper read",
+    "Source-PDF download/render or source-raster visual inspection",
+    "Training, simulation, quantum-hardware execution, raw-data statistical analysis or reproduction",
+    "Repository/code release verification",
+    "New public writing, build, rendering, deployment or state.json mutation",
+    "Human-reader study or legal permission clearance"
+  ],
+  "main_instance": {
+    "task": "signed-weight Max-Cut",
+    "n": 6,
+    "graph": "one random Erdos–Renyi instance, edge probability0.6; weights uniform[-1,1]",
+    "instance_seed": 20260418,
+    "depth": 1,
+    "paired_trials": 12,
+    "paired_trial_definition": "matched instance, initialization and seeds across methods; not 12 independent graph instances",
+    "initial_angles": "uniform[0,pi]^(2p), shared across methods",
+    "simulator": "purpose-built NumPy state-vector simulator; Python3.12; single CPU core; no GPU",
+    "hardware_result": false,
+    "location": "§6.1"
+  },
+  "noise": {
+    "depolarizing_probability": 0.01,
+    "depolarizing_location": "each participating qubit after each two-qubit ZZ cost gate; independently",
+    "readout_bit_flip_probability": 0.02,
+    "shots_per_circuit_evaluation": 1024,
+    "Pauli_trajectories_per_evaluation": 12,
+    "note": "12 Monte-Carlo trajectories per evaluation and 12 paired optimization trials are distinct counts",
+    "location": "§3.2;§6.1;Fig.1 caption"
+  },
+  "metric_and_target": {
+    "name": "normalized cost c_bar; lower is better",
+    "definition": "(C(theta)+Cut_max)/(Cut_max-Cut_min);0 at maximum cut,1 at minimum cut",
+    "depth1_ansatz_optimum": 0.256,
+    "added_tolerance": 0.05,
+    "common_threshold": 0.306,
+    "horizon": 60,
+    "nonhit_handling": "nonhits counted/censored at60 in the reported mean; this is a capped count, not a successful-runs-only hitting-time mean",
+    "location": "§3.1;§6.1"
+  },
+  "main_rows": [
+    {
+      "method": "RL-FBQO",
+      "final_normalized_cost_mean": 0.304,
+      "final_normalized_cost_SD": 0.08,
+      "mean_iterations_capped_at60": 29.5,
+      "nonhit_censoring_percent": 25
+    },
+    {
+      "method": "finite-difference QAOA",
+      "final_normalized_cost_mean": 0.321,
+      "final_normalized_cost_SD": 0.036,
+      "mean_iterations_capped_at60": 41.0,
+      "nonhit_censoring_percent": 58
+    },
+    {
+      "method": "FBQO",
+      "final_normalized_cost_mean": 0.371,
+      "final_normalized_cost_SD": 0.076,
+      "mean_iterations_capped_at60": 41.3,
+      "nonhit_censoring_percent": 67
+    }
+  ],
+  "main_row_scope": "§6.2/Fig.1:12 paired trials; spreads one across-trial SD; percentages rounded in source;25/58/67 are NONHIT rates, not success rates. No paired-difference significance test was independently performed.",
+  "figure1_panel_mapping": {
+    "a": "mean normalized-cost trajectories±1SD",
+    "b": "final-cost box plots",
+    "c": "iterations to threshold, censored60",
+    "d": "exact gradient norm",
+    "e": "cross-trial variance",
+    "note": "Original DQB independently plots reported means±SD and correctly identifies Fig.1b and §6.2 as numerical sources, but the new diagram is not the source boxplot."
+  },
+  "training_and_resources": {
+    "training_episodes": 120,
+    "training_horizon_each": 60,
+    "training_and_evaluation_same_instance": true,
+    "cross_instance_transfer_demonstrated": false,
+    "QAOA_reference": "central-difference gradient descent on raw shot-noisy costs, no filtering;1+4p circuit evaluations per iteration",
+    "full_optimization_reported_counts": {
+      "RL_FBQO": {
+        "circuit_executions": 7260,
+        "shots": 7434240
+      },
+      "QAOA": {
+        "circuit_executions": 300,
+        "shots": 307200
+      },
+      "FBQO": {
+        "circuit_executions": 60,
+        "shots": 61440,
+        "additional": "one commutator measurement setting per execution is also stated"
+      }
+    },
+    "qualification": "Authors report roughly24x QAOA executions for RL once training included. Counts quoted as paper reporting; not independently reconciled with commutator-setting accounting or code. Evaluation-only iteration advantage is not an end-to-end single-instance saving.",
+    "location": "§6.1;§6.5;§6.12"
+  },
+  "depth_sweep": {
+    "separate_from_main12trial_study": true,
+    "depths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "paired_trials_each": 6,
+    "n": 6,
+    "training_budget_fixed": true,
+    "per_depth_threshold": "depth-p ansatz optimum+0.05, recomputed",
+    "QAOA_mean_final_cost_p2_to4": [
+      0.367,
+      0.342,
+      0.484
+    ],
+    "RL_FBQO_mean_final_cost_p2_to4": [
+      0.468,
+      0.496,
+      0.528
+    ],
+    "result": "finite-difference QAOA lower final costs at depths2–4 under this fixed training budget",
+    "limit": "Depth-sweep depth1 numbers0.391vs0.518 belong to6-trial sweep; do not combine with main12-trial costs.",
+    "location": "§6.7;Fig.6"
+  },
+  "important_limits": [
+    "All results are classical noisy-circuit simulations; no hardware performance demonstration.",
+    "One graph per size, small systems n<=10; no asymptotic scaling evidence.",
+    "Training per instance; no held-out transfer and no supported training amortization.",
+    "No convergence theorem for implemented deep learner; surrogate-gradient and tabular results have explicit restricted assumptions.",
+    "Scalar Kalman filter acts on a classical cost time series, not a quantum state; steady-state gain0.5 is equivalent to EMA.",
+    "No Kalman-specific improvement beyond a suitable fixed-gain smoother or measurable covariance-step-size benefit resolved.",
+    "Noise model has independent depolarizing/readout errors; coherent/correlated device errors untested.",
+    "Shot-budget sweep does not establish multiplicative shot savings; paper withdraws earlier fourfold statement.",
+    "Current prose says code/seeds/data released, but Code availability still promises future public deposit and provides no checked public repository link; do not call code independently verified available.",
+    "Data availability says no datasets generated/analysed despite simulation/per-run-data prose. This source disclosure inconsistency is unresolved; no raw-data availability claim should be made.",
+    "Ablation §6.11 full-method mean0.288 differs from main§6.2 mean0.304; treat as separate reported configuration/result and do not substitute it into main-study table without further data."
+  ],
+  "DQB_check": {
+    "headline_numerical_error_found": false,
+    "scope": "Allthree original-text pages read; focused scientific audit only Sharma p1, no Matsumoto/Aghaei/Pritchard validation claimed.",
+    "retain": [
+      "evaluation versus pretraining separation",
+      "fixed-budget depth reversal",
+      "capped60 handling/nonhit rates",
+      "simulator/noise/shots conditions",
+      "variance comparison from actual SDs0.080vs0.036"
+    ],
+    "public_bibliography_correction": "Replace shortened original reference title with full formal title and all four authors in new editorial bibliography; do not silently rewrite preserved original."
+  },
+  "rights": {
+    "license": "Creative Commons Attribution-NonCommercial-NoDerivatives4.0 International",
+    "license_URL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "evidence": "publisher Rights and permissions L612–615; official CC deed inspected",
+    "article_adaptation_permission_under_license": false,
+    "source_figure_reuse_or_adaptation_cleared": false,
+    "independent_reporting_route": "Report verified numerical facts in a fresh independently typeset table or own prose, without source image, source figure design/layout, or copied article phrasing; keep exact factual credit and change record. This route is distinguished from permission to adapt the licensed figure, not a blanket legal clearance.",
+    "suggested_table_columns": [
+      "Method",
+      "Final normalized cost(mean±1SD)",
+      "Mean iterations to common target(capped60)",
+      "Nonhit rate by60"
+    ],
+    "suggested_caption_scope": "Own independent factual table from publisher §6.1–6.2 numerical reporting;12 paired trials,n6,p1,dep0.01,readout0.02,M1024,target0.306; original DQB chart replaced for public derivative; do not label table an adaptation authorised by CC licence.",
+    "verbatim_prose_for_public_reuse_recommended": false,
+    "third_party_credit_limit": "Publisher says images included unless credit line states otherwise; raster figure/credit line was not visually inspected, so no image-specific clearance.",
+    "quote_limit": "Audit notes paraphrase primary prose. No source-prose excerpt beyond bibliographic title is proposed for public copying."
+  },
+  "model_provenance": {
+    "public": "model-sharma-public.json",
+    "private": "model-sharma-private.json",
+    "capture_command_completed": true,
+    "since_UTC": "2026-12-01T01:48:07Z"
+  },
+  "public_files_modified": false,
+  "state_json_modified": false
+}

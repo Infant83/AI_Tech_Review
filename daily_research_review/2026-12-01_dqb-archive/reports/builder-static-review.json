@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-01",
+  "review_role": "Independent static builder/manifest review by prior energy-source reviewer; suggestions only",
+  "status": "static_review_complete_pending_render_and_report_verification",
+  "execution_scope": "Read current builder and manifest, Nov30 builder diff, current public source-audit-energy and provenance, existing private original-layout extraction and original PDF hash. Did not import/run builder, render, build or edit public files.",
+  "input_sha256": {
+    "daily_research_review/2026-12-01_dqb-archive/artifacts/build_public_archive.py": "fad2d5b8b1ece3434fbc39fbee0c00ac69bc00669ad3edf2d559e3c4f81daef1",
+    "daily_research_review/2026-12-01_dqb-archive/artifacts/public-archive-manifest.json": "9f246fa730eb7f7ac5e5efdff8de1ab74ad65a8c4859ea89c23f044a51e03d05",
+    "daily_research_review/2026-12-01_dqb-archive/artifacts/ai-model-provenance.json": "5088811e9e3a0ea4882f6e78ae09f58732daf06c8bdc5760608673c92e8fe35f",
+    "daily_research_review/2026-12-01_dqb-archive/reports/source-audit-energy.json": "d17c5c5e6032bab684d0ee8d8af0ddf96c58183ba63a0de6d63fe5a9dbf06b17",
+    "daily_research_review/2026-11-30_dqb-archive/artifacts/build_public_archive.py": "fb0037e32f8c5e8ff996b5435e9e1f1c7ce932a5d52e9e7b9065d59dbe53c082"
+  },
+  "source_hash_check": {
+    "manifest": "6624a372c2fca26b7e520a749791fd7b5f8743f1e9dba25e81c6efa31c4284fc",
+    "actual_private_original": "6624a372c2fca26b7e520a749791fd7b5f8743f1e9dba25e81c6efa31c4284fc",
+    "builder_constant_matches": true
+  },
+  "static_findings": {
+    "three_page_adaptation": "All former source-page range(2), final[:2], appendix page3 and expected source+2 uses were adapted to manifest source_pages3. Footer numbering begins4. Runtime length/date checks cover all3 original pages.",
+    "table_fact_route": "Private existing layout shows one page1 PNG at bbox[44,308,551.276,483]; first declared redaction encloses it. images=1 is restricted to page1. New table/fact caption elements are positioned within the two declared page1 edit rectangles. Numeric prose labels mean±SD, lower cost, capped60 and nonhit correctly. This does not establish final typography/glyphs or independently recheck Sharma statistics beyond its accompanying audit.",
+    "private_collection_redaction": "Private layout places p3 collection heading/body at y297.2-427.76, within declared[43,294,553,432]. Science bibliography begins444.2 and is outside. Classiq text/link lies x107.14-191.61,y534-546.12 within declared[103,533.8,194,546] apart from annotation lower0.12pt; any overlap should remove link, and runtime exact URI check will catch failure.",
+    "URI_counts": {
+      "original": 11,
+      "omitted": [
+        "https://www.classiq.io/events-and-webinars"
+      ],
+      "retained_count": 10,
+      "declared_count": 10,
+      "retained_unique": 8,
+      "expected_total_with_appendix_references": 15
+    },
+    "URI_annotations": "Restoration uses original rects; exact Counter and per-page URI+rect predicates should catch unexpected retained/removed links. For this source, each same-page URI occurs once, so URI-only restoration deduplication does not cause a current omission.",
+    "public_sanitization": "No actual /Users,/home,/private,/tmp filesystem path found in public reports/manifest. Builder regex containing these names is an intentional detector, not a leaked path. Energy public audit substitutes private evidence paths.",
+    "provenance": "Saved public provenance has authoring, independent-review, scientific-review, source-review role records, all gpt-6.1-sol/ultra. Exactly one disclosure token is replaced through the saved validated input. Energy role matches own saved record. Static review does not independently authenticate the other3 sessions.",
+    "energy_one_line_replacement": "Original previous line ends 규; replacement starts 모는, producing 규모는. General small parameter shift replaces misleading generic local displacement. It explicitly restricts sampling gains versus total cost. No mathematical reversal identified. Final width and glyph safety require render.",
+    "energy_reference": "Reference2 retains full title, all6 ordered authors and v1. First submission25Nov and PDF internal26Nov remain correctly separated in notes.",
+    "energy_limits": "Current note preserves O(1/epsilon) longest evolution and fixed-force smaller-shift time cost, separates six-site classical simulation from STAR resource estimate, and states fidelity0.9/state-preparation exclusion. Associated source audit preserves precise sample/gap/overlap limits and no classical advantage claim for Hubbard derivative."
+  },
+  "required_scientific_suggestions": [
+    {
+      "severity": "medium",
+      "target": "artifacts/public-archive-manifest.json edition_notes Matsumoto paragraph",
+      "issue": "Narrative does not retain target-state overlap and nondegenerate/resolved-gap conditions, though they are in associated source audit. These affect whether a rise can be assigned to the requested level.",
+      "suggestion_ko": "목표 상태와의 충분한 겹침과 분해 가능한 에너지 간격이 필요하며, 준축퇴 상태에는 별도 처리가 필요하다."
+    },
+    {
+      "severity": "low",
+      "target": "Same Matsumoto paragraph",
+      "issue": "이번 원본의 해시 can be read as original DQB hash, while the exact-match evidence is current primary v1 PDF versus Nov29 primary PDF.",
+      "suggestion_ko": "11월 29일에 확인한 v1 PDF와 이번에 다시 받은 v1 PDF의 해시가 같아 선택된 근거를 재사용했다."
+    },
+    {
+      "severity": "low",
+      "target": "Same Matsumoto paragraph",
+      "issue": "DFT와의 실측 비교 suggests physical measurement, while analytical DFT forces are a computational comparator.",
+      "suggestion_ko": "분자 자원 추정·OLED 힘 측정·DFT 해석적 힘과의 동일 오차 비교는 남아 있다."
+    }
+  ],
+  "nonblocking_builder_robustness_suggestions": [
+    "The manifest source_sha256 field is not itself compared with SOURCE_SHA256; both currently match actual input. Explicit equality would prevent future stale manifest reporting.",
+    "Omitted URI set affects restoration/expected counts but is not proactively deleted. Current Classiq annotation overlaps redaction and exact count checks should enforce deletion. Explicit delete_link for omitted URIs would make intent robust to future rect edits.",
+    "Energy sanitized report retains private_record:model-energy-private.json and public_record:model-energy-public.json basenames although those files are not in public report tree. Consider point public provenance to ../artifacts/ai-model-provenance.json and label private evidence unpublished, avoiding apparent dangling evidence references."
+  ],
+  "blocking_code_bug_identified": false,
+  "must_be_checked_after_actual_build": [
+    "Final replacement/table width and glyphs",
+    "Actual all-original-except-Classiq URI annotation Counter and coordinates",
+    "All source-page pixels identical outside declared rectangles",
+    "Source plot image absent; table and both source captions legible",
+    "Appendix page fit, scientific source citations and saved model disclosure",
+    "Private-context and metadata scans plus independent visual/review status"
+  ],
+  "public_edits_performed": false,
+  "builder_executed": false,
+  "render_performed": false,
+  "approval_or_publication_asserted": false,
+  "model_provenance": "model-energy-public.json"
+}

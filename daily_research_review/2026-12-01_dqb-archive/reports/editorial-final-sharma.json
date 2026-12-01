@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "checked_at_UTC": "2026-12-01T02:14:02.810871+00:00",
+  "reviewer": "dqb1201_source_checkpoint",
+  "role": "independent final paired canonical science, prose, title and summary recheck",
+  "status": "passed_at_recorded_text_scopes_no_required_change_remaining",
+  "inputs": {
+    "briefing_ko.md": {
+      "sha256": "c2cc36d978c0164d8676d8feae7fbc5eab5c3a81b4a6b85d16244b89918cae6c",
+      "bytes": 3862
+    },
+    "briefing_en.md": {
+      "sha256": "83c245b7fe1954a1329b70dea97bf75a733c6510004028a0c2f7f52c6fae2fb8",
+      "bytes": 3776
+    }
+  },
+  "review_scope": [
+    "Complete revised canonical Korean and English short manuscripts, references and verification disclosures",
+    "Final titles and summaries supplied by root in task message; not browser/card/layout output",
+    "Prior direct primary-source audit source-audit-sharma.json and initial editorial-review-sharma.json reused; no new primary full-paper read"
+  ],
+  "resolved_required_changes": [
+    {
+      "id": "normalized-target",
+      "resolution": "Both languages identify0.306 as normalized cost and explicitly say lower is better. Neither claims this target is a certified/global optimum. A short editorial need not add the complete optimum-plus-tolerance construction once the scale and target role are clear."
+    },
+    {
+      "id": "full-horizon-resource-split",
+      "resolution": "Both languages identify training120episodes×60steps plus full60-step evaluation behind7260, compare with full60-step QAOA evaluation300, and distinguish these full-horizon totals from calls up to the target."
+    },
+    {
+      "id": "exact-reference2-title",
+      "resolution": "English reference2 now exactly uses Starting solutions and follow-up search in35-asset optimization, consistent with Nov30 metadata/published title."
+    }
+  ],
+  "other_recommendations_status": [
+    {
+      "id": "configured-budget-not-necessity",
+      "resolution": "Both languages now say trained/학습했다 with120episodes rather than stating a proven training requirement."
+    },
+    {
+      "id": "direct-censoring-prose",
+      "resolution": "Redundant final paragraph2 disclaimer removed. Simulation, capped60 means and25/58% nonhit rates remain directly in the numerical paragraph."
+    },
+    {
+      "id": "title-summary-option",
+      "resolution": "Earlier optional wording suggestions superseded by the final supplied title/summary pair, reviewed and accepted; no compulsory rewrite imposed."
+    }
+  ],
+  "paired_science": {
+    "main_counts": "29.5vs41.0 evaluation iterations;nonhits counted as60;nonhit rates25%vs58%;12paired trials;n6,p1,dep0.01,q0.02,M1024 preserved in both.",
+    "resource_counts": "7260vs300 denotes full horizons; evaluation-to-target statistic and total training-inclusive accounting are now explicitly separate.",
+    "depth_transfer": "Separate fixed-training-budget depth2–4 result correctly favors QAOA final costs; same-instance training/evaluation and untested cross-graph transfer retained.",
+    "view_vs_fact": "Potential reuse/amortization and equal-time classical-solver comparison remain conditional editorial reasoning, not tests claimed to have been performed.",
+    "reference_disclosure": "Four Sharma authors/full title/published bibliography, exact prior-briefing titles,language links,citation order and bounded verification disclosure remain consistent."
+  },
+  "final_titles": {
+    "ko": "강화학습으로 회로를 조정하는 비용",
+    "en": "The cost of reinforcement-learning circuit optimization",
+    "verdict": "Specific cost/optimization subject, no unsupported speedup, transfer or hardware promise; Korean and English focus match."
+  },
+  "final_summaries": {
+    "ko": "6정점 MaxCut 모사에서 강화학습은 학습 후 평가의 반복을 줄였지만, 사전 학습까지 포함한 회로 호출은 QAOA보다 많았다. 같은 시간에 얻을 수 있는 해를 비교하려면 학습 비용과 재사용 가능성도 함께 따져야 한다.",
+    "en": "In a six-vertex MaxCut simulation, reinforcement learning reduced evaluation iterations, but including training required more circuit calls than QAOA. Comparing solution quality under equal time limits also requires accounting for training cost and possible reuse.",
+    "verdict": "Accepted. Both localize the result to a six-vertex simulation, distinguish post-training evaluation from training-inclusive calls, and present reuse as possible. Evaluation-iteration reduction is the reported capped statistic; canonical body explicitly includes nonhits at60, so no successful-trials-only or universal-success meaning is introduced. Equal-time solution comparison is an editorial criterion, not a measured claim.",
+    "forced_rewrite_required": false
+  },
+  "prose_verdict": "Revised pair remains readable and scientifically scoped. No stock-question/reversal/conclusion template, word-count rule, or new prose overhaul is required. No remaining scientific or translation correction identified at text scope.",
+  "required_changes": [],
+  "model_provenance": "model-sharma-public.json",
+  "not_performed": [
+    "Manuscript edits",
+    "Build,render,PDF or browser output verification",
+    "Statistical test,training,simulation or device execution",
+    "Human-reader evaluation"
+  ],
+  "public_files_modified": false,
+  "state_json_modified": false,
+  "private_audit_only_written": true
+}

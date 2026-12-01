@@ -1,0 +1,115 @@
+{
+  "audit_kind": "independent_primary_source_audit",
+  "checked_at_utc": "2026-12-01T02:04:42.837725+00:00",
+  "target": {
+    "document": "original-text.txt",
+    "page": 2,
+    "item": "03 여기상태",
+    "reference": "arXiv:2611.34871"
+  },
+  "verdict": "Core claims supported; add orthonormality to the shared-unitary sentence for precision. OLED transfer checks are editorial proposals, not reported validation.",
+  "bibliographic": {
+    "title": "Simultaneous computation of multiple excited states via double bracket flows",
+    "authors": [
+      "Reyhaneh Aghaei Saem",
+      "Mehrad Sahebi",
+      "Zoë Holmes",
+      "Yudai Suzuki"
+    ],
+    "equal_contribution": [
+      "Reyhaneh Aghaei Saem",
+      "Mehrad Sahebi"
+    ],
+    "status": "arXiv preprint; no journal-publication status established by this audit",
+    "current_version_at_check": "v1; only v1 listed in arXiv submission history",
+    "submission_timestamp_utc": "2026-11-25T18:34:47Z",
+    "submission_date_for_brief": "2026-11-25",
+    "date_discrepancy": {
+      "arxiv_abstract_and_html_version_date": "2026-11-25",
+      "html_manuscript_date": "2026-11-25",
+      "pdf_title_page_dated": "2026-11-26",
+      "implication": "Keep the explicit 최초 제출 11월25일 wording; do not conflate PDF manuscript date with submission date."
+    },
+    "license_name": "arXiv.org perpetual non-exclusive license",
+    "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
+    "license_limit": "Not identified as CC BY; this audit does not establish permission for unrestricted figure republication."
+  },
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/abs/2611.34871",
+      "read_scope": "Title, complete author list, abstract, comments, submission history and license link; arXiv page lines 6–39."
+    },
+    {
+      "url": "https://arxiv.org/html/2611.34871v1",
+      "read_scope": "Metadata; main-text sections I–VI with emphasis on II–V; Methods Algorithms 1–2 and numerical-validation paragraphs; Appendix B notation; Appendix E.1 convergence/overlap statement (not a full proof verification); selected Appendix I.1–I.3 scheduling/weight statements; Appendix J introduction/Table1 and J.4 adaptive method/Algorithm3/setup and limitations; figure4 caption; targeted literal searches OLED, singlet, hardware."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.34871v1",
+      "read_scope": "PDF title-page date; main-text figure4 and its caption on physical page6 visually inspected from a single crop; selected searchable PDF text for main-text scheduling/discussion, Table1 and AppendixJ.4. This was not a complete line-by-line read of all54 pages.",
+      "pdf_pages": 54,
+      "sha256": "5440bcb33957c21cddada14b3c955d7247c65655a72355513f7a257acc6cd759"
+    },
+    {
+      "url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
+      "read_scope": "License destination followed from actual abstract-page license link."
+    }
+  ],
+  "claim_checks": [
+    {
+      "claim": "A shared transformation drives several initial states to different eigenstates, avoiding sequential deflation.",
+      "assessment": "Supported with essential initial-state qualification.",
+      "evidence": "SectionII and Figure1 specify r orthonormal reference states and one common unitary; positive strictly descending mixture weights associate references with the r lowest eigenstates. Algorithms1–2 return U_K applied to each reference.",
+      "recommended_precision_edit": "여러 초기 상태에 같은 변환을 → 서로 직교하는 여러 초기 상태에 같은 변환을"
+    },
+    {
+      "claim": "Convergence guarantees depend on initial conditions.",
+      "assessment": "Supported; the brief does not overstate a universal guarantee.",
+      "evidence": "SectionII Eq6 and AppendixE.1 require nonzero overlap of the initial reference SUBSPACE with every target eigenstate: <lambda_i|P_r|lambda_i> >0. This is necessary, not sufficient; it does not require every individual reference to overlap its corresponding target. Theorem1 gives exponential convergence when initial weighted energy excess is below gamma_min, with step restrictions for discrete/product flows. The base setup assumes distinct eigenvalues and descending positive weights.",
+      "avoid": "Do not equate orthonormality with the nonzero-overlap condition or claim that overlap alone guarantees convergence."
+    },
+    {
+      "claim": "Classical numerical study of the lowest10 states of a10-qubit transverse-field Ising chain.",
+      "assessment": "Supported.",
+      "evidence": "SectionV adaptive paragraph and Fig4: open-chain N=10, r=10; Table1 uses uniform J=h=1 and full 2^10-dimensional space, normalized then scaled by c=0.9474 drawn from U(0.8,1). Lowest10 includes the ground state and nine excited states. These are numerical simulations, not device runs."
+    },
+    {
+      "claim": "Adaptive weights and step sizes use measured energies and converge similarly to parameters from the exact spectrum.",
+      "assessment": "Supported for the reported Figure4 experiment, with limits.",
+      "evidence": "SectionV and Algorithm3 update energy-gap estimates from tracked-state expectation energies, use inverse-gap weights and a constant/Chebyshev schedule, and compare with exact-spectrum weights/steps. The adaptive algorithm assumes ||H||<=1, floors gaps at10^-3, and estimates the first untracked gap using the smallest measured gap. AppendixJ.4 reports main-text alpha=1,L=5. It does not establish general noisy-measurement robustness.",
+      "avoid": "Do not turn measured energies into a claim of QPU measurement execution or total-runtime advantage."
+    },
+    {
+      "claim": "Figure4 shows median and interquartile range over21 random initial-state sets.",
+      "assessment": "Supported by caption and actual visual inspection.",
+      "evidence": "21 independent sets of Haar-random orthonormal reference states. Solid=adaptive, dashed=full knowledge; blue=m1, magenta=m8; product-formula order4. Figure uses log normalized max_i DeltaE_i against iteration k. The band is IQR, not an error bar or confidence interval.",
+      "visual_observation": "In the inspected panel, adaptive/exact curves broadly track one another; m8 reaches a numerical precision floor while m1 decreases more slowly. No point digitization was performed."
+    },
+    {
+      "claim": "OLED singlet/triplet symmetry and near-degenerate state identity need checks when transferring the method.",
+      "assessment": "Editorial proposal, not a source result.",
+      "evidence": "No OLED or singlet literal matches in the inspected complete HTML. Discussion explicitly leaves degenerate/closely-spaced spectra and quantum implementation/resource accounting for future work. The paper reports TFIM numerical studies, not molecular luminescence, OLED singlet–triplet gaps or QPU wall time.",
+      "wording_assessment": "Current prospective OLED로 옮기려면...확인해야 한다 plus explicit validation limitation correctly signals a transfer checklist."
+    }
+  ],
+  "important_limitations": [
+    "Independent source reading only; no scientific simulation, reproduction, benchmarking, theorem proof verification, code execution, or raw-data reanalysis performed.",
+    "Only bounded figure inspection was rendered, privately. The source PDF and inspection image must not be included in public deployment.",
+    "Figure4 iteration comparisons do not measure QPU execution time or complete cost; AppendixJ.4 excludes block-start energy-measurement cost from its Hamiltonian-evolution accounting.",
+    "AppendixJ.4 reports an m4 full-knowledge instability at fourth product-formula order; similar convergence of the selected Fig4 m1/m8 curves is not a universal algorithm guarantee.",
+    "The no-OLED result is supported by inspected study/discussion scope and literal searches, not an assertion that every bibliography entry was semantically audited."
+  ],
+  "actions": {
+    "public_edits": false,
+    "heavy_render_or_build": false,
+    "scientific_experiments": false,
+    "private_visual_inspection": "excited-figure4-inspection.private.png",
+    "private_source_copy": "excited-primary-v1.private.pdf"
+  },
+  "model_provenance": {
+    "public": "model-excited-public.json",
+    "capture_role": "independent-review",
+    "since": "2026-12-01T01:48:07Z",
+    "captured_model_id": "gpt-6.1-sol",
+    "captured_reasoning_effort": "ultra"
+  }
+}
