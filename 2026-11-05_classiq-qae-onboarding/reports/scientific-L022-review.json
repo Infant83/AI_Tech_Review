@@ -1,0 +1,307 @@
+{
+  "lesson": "L022",
+  "review_date": "2026-12-01",
+  "status": "checked_with_recorded_open_items",
+  "blocking_scientific_issues": [],
+  "check_groups": 118,
+  "passed": 118,
+  "failed": 0,
+  "maximum_dense_dimension": 4,
+  "tolerance": 1e-12,
+  "maximum_identity_residual": 7.105427357601002e-15,
+  "pdf_disclosure_scope": "작은 선형계의 부호·정규화, 이상적 역수 필터, 유한 QPE의 flag/phase-0 성공률·coherence, Hermitian 확장, Poisson 해·잔차·이산화 오차·전처리 및 8개 해설의 계산을 별도 표준 라이브러리 코드로 대조했다. 최대 dense 행렬은 4차원, 위상 벡터는 8성분, Thomas 벡터는 9성분이며 joint gate statevector를 구성하지 않았다.",
+  "manuscript_review": {
+    "original_pages": 21,
+    "read_scope": "Complete educational Markdown text corresponding to the 20 frozen manuscript inputs, all eight exercises and worked answers, 40 glossary concepts and R01–R06. Selected original TeX equations and source-author verification/access records were compared. All-page visual PDF QA was performed separately by the PDF reviewer; this scientific reviewer did not render or visually inspect the PDF.",
+    "exercise_page": 17,
+    "answer_page": 18,
+    "glossary_pages": [
+      19,
+      20
+    ],
+    "reference_page": 21,
+    "glossary_count_evidence": "40 L022-DEF identifiers in the full text; the separate PDF review reports 40 actual named destinations on physical pages 19–20.",
+    "essential_conditions": [
+      "A is invertible Hermitian and b is nonzero; the classical b, normalized input b_n, y=A^-1 b_n and original x=||b|| y are distinct. A normalized state does not freely reveal every signed component, its scale or a classical phase reference.",
+      "Ideal reciprocal rotation requires C>0 and |C/lambda_j|<=1 throughout the declared support. Signed eigenvalues must retain their relative phases. The ideal success p=C^2||y||^2 depends on the RHS spectral overlap; kappa^-2 is a worst-case lower bound when C=min|lambda|.",
+      "The sign of e^(+iAt), turns convention, signed decoding interval and Nyquist value are fixed together. Half-grid eigenvalue bounds apply to a nonwrapping deterministic rounding surrogate, not to every QPE output.",
+      "Exact-grid ideal inversion, deterministic rounded reciprocal substitution and finite coherent QPE are separate models. In finite QPE, a successful flag can leave phase-register garbage and a mixed data state; flag-only and flag/phase-zero postselection have different probabilities.",
+      "Hermitian dilation uses B-adjoint, not B-transpose, with the RHS in the upper block and B^-1 b in the lower block. Singular values determine the condition of a nonnormal B; normal equations square its 2-norm condition.",
+      "The Poisson example is a dimensionless one-dimensional four-interior-point Dirichlet problem. Boundary terms change the assembled RHS and its normalization. Quadratic stencil exactness is special; a vanishing linear-system residual does not eliminate PDE discretization error.",
+      "Scale and a consistent phase representative must be restored before comparing a solution state with the original vector residual. Congruence preconditioning preserves Hermitian positive definiteness but changes preparation and reconstruction costs; constant-diagonal Jacobi does not reduce this Poisson condition number.",
+      "The separate unexecuted SDK toy has positive unsigned phase decoding and is not the signed Nyquist model or a run of the Poisson system. Static API reading and syntax checks do not verify SDK binding, model synthesis, backend postselection or runtime behavior.",
+      "The original HHL cost bound retains efficient sparse access/input preparation, scaled spectral promises, target state error, simulation assumptions and the original clock/filter construction. It does not certify present SDK runtime, full-vector output or industrial CFD advantage.",
+      "The cost example counts QPE and its inverse, retries for the selected success event and successful observation shots. It excludes unpriced input/model/arithmetic/output work. Amplitude amplification requires a changed coherent cost model rather than an extra original 1/p retry factor."
+    ]
+  },
+  "independent_recomputation": {
+    "script": "artifacts/recompute_l022.py",
+    "results": "reports/l022-independent-classical-checks.json",
+    "code_sha256": "466d5f55c3854d79369d69066c4a3c851d09917566c0d6c8527112f7557294e2",
+    "groups": 118,
+    "passed": 118,
+    "failed": 0,
+    "runtime": {
+      "implementation": "CPython",
+      "version": "3.9.6"
+    },
+    "maximum_dense_dimension": 4,
+    "maximum_phase_vector_length": 8,
+    "maximum_Thomas_vector_length": 9,
+    "tolerance": 1e-12,
+    "maximum_identity_residual": 7.105427357601002e-15,
+    "residual_interpretation": "Largest absolute residual of the explicitly tested floating-point identities, including four-point eigenvector residuals. Exact Fraction identities and Boolean bounds are separately reported. Finite cases are not interval arithmetic, general theorem proofs or all-input certificates.",
+    "scope": [
+      "Two-component direct solves for both RHS choices, original residuals, signed solution-state X/Z expectations, ideal C scaling and eigenvectors.",
+      "Signed reciprocal rotation domain and norm, signed phase decoding including Nyquist, and a non-deterministic off-grid QPE probability.",
+      "Classical Fourier/Walsh-kernel evaluation of Q_j and Q_j-adjoint at m=2 and m=3, with C=1/2, spectral period 8, f_0=0 and signed Nyquist -4; no dense phase matrix or joint circuit statevector is constructed.",
+      "Flag and flag/phase-zero probabilities, per-eigenbranch filter moments and leakage, reduced-state trace, purity and fidelity; comparison to exact-grid values and m=2 radical probability identities.",
+      "Signed diagonal-system counterexample, RHS-dependent success at selected fixed condition numbers, and the exercise four two-output leakage example.",
+      "Exact Fraction Thomas solutions and stencil equations for n=4 and n=9 quadratic/quartic manufactured problems; discrete residuals and exact nodal errors are compared without a 9-by-9 dense matrix.",
+      "Four-point Poisson spectrum and eigenvectors, condition number, input and solution norms, ideal success, changed boundary RHS, restored residual, error bounds and constant Jacobi scaling.",
+      "Real and complex Hermitian dilation block placement, adjoint-versus-transpose, a nonnormal singular-value condition example, and a nontrivial congruence preconditioning/reconstruction example.",
+      "Expected retry and base-U accounting, selected deterministic reciprocal and normalized-vector perturbation bounds, and the separate unsigned SDK toy ideal success formula.",
+      "All eight worked exercise numerical/algebraic targets under their stated assumptions. The surrogate uses an explicitly equal-overlap eigenbasis RHS, distinct from the source author's (0.6,0.8) surrogate RHS."
+    ],
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0,
+    "joint_gate_statevector_constructed": false,
+    "source_author_full_suite_or_cross_Python_reproduction_rerun": false,
+    "SDK_import_model_synthesis_backend_QPU_DFT_industrial_CFD_executed": false,
+    "general_theorem_proof_or_all_input_certificate": false,
+    "selected_results": {
+      "toy": {
+        "condition_number": 3,
+        "ideal_C1_success": 0.5555555555555556
+      },
+      "finite_QPE_kernel": [
+        {
+          "m": 2,
+          "signed_filter": [
+            0,
+            0.25,
+            -0.125,
+            -0.25
+          ],
+          "p_flag": 0.03515625,
+          "p_flag_phase_zero": 0.003753072021980098,
+          "phase_leakage": 0.031403177978019906,
+          "fidelity_to_ideal": 0.37429212778905796,
+          "purity": 0.5524691358024686
+        },
+        {
+          "m": 3,
+          "signed_filter": [
+            0,
+            0.5,
+            0.25,
+            0.16666666666666666,
+            -0.125,
+            -0.16666666666666666,
+            -0.25,
+            -0.5
+          ],
+          "p_flag": 0.1388888888888889,
+          "p_flag_phase_zero": 0.1388888888888889,
+          "phase_leakage": 0.0,
+          "fidelity_to_ideal": 0.9999999999999997,
+          "purity": 0.9999999999999996
+        }
+      ],
+      "Poisson": {
+        "eigenvalues": [
+          9.549150281252627,
+          34.54915028125263,
+          65.45084971874736,
+          90.45084971874736
+        ],
+        "condition_number": 9.47213595499958,
+        "ideal_constant_rhs_success": 0.9483372193770501,
+        "original_vector_norm": 0.4079215610874228,
+        "unit_state_raw_residual": 5.8058067569092024,
+        "restored_vector_residual": 1.041481514324134e-15,
+        "quartic": {
+          "4": {
+            "h": 0.2,
+            "max_quartic_nodal_error": 0.0096
+          },
+          "9": {
+            "h": 0.1,
+            "max_quartic_nodal_error": 0.0025
+          }
+        }
+      },
+      "deterministic_surrogate": {
+        "true_eigenvalues": [
+          1.1,
+          3.1
+        ],
+        "estimated_eigenvalues": [
+          1.0,
+          3.0
+        ],
+        "normalized_rhs_eigenbasis": [
+          0.7071067811865475,
+          0.7071067811865475
+        ],
+        "reciprocal_error": 0.09090909090909094,
+        "reciprocal_bound": 0.09090909090909098,
+        "normalized_state_error": 0.019228102878509158
+      }
+    }
+  },
+  "exercise_review": [
+    {
+      "id": "EX01",
+      "page": 18,
+      "result": "PASS",
+      "verified": "Changed RHS gives x=(-1,2)/3, state=(-1,2)/sqrt(5), p=5/9, <X>=-4/5 and <Z>=-3/5. Computational probabilities omit the relative sign."
+    },
+    {
+      "id": "EX02",
+      "page": 18,
+      "result": "PASS",
+      "verified": "Halving positive C preserves the ideal conditional state, divides p by four and multiplies independent expected retries by four. |C/lambda| cannot exceed one on the declared support."
+    },
+    {
+      "id": "EX03",
+      "page": 18,
+      "result": "PASS",
+      "verified": "For m=3 the phase integers are 1,3,6, signed integers 1,3,-2 and decoded values 1,3,-2. The m=2 eigenvalue 1 produces a distribution rather than a certain nearest grid point."
+    },
+    {
+      "id": "EX04",
+      "page": 18,
+      "result": "PASS",
+      "verified": "The two phase-output example gives p_flag=1/2, g=1/2, joint p=1/4 and leakage 1/4."
+    },
+    {
+      "id": "EX05",
+      "page": 18,
+      "result": "PASS",
+      "verified": "Changed boundary gives RHS=(27,2,2,2) and discrete values=(.96,.84,.64,.36); its RHS norm is sqrt(741), not 4. Zero-boundary norm and y retain the .0104 success coefficient."
+    },
+    {
+      "id": "EX06",
+      "page": 18,
+      "result": "PASS",
+      "verified": "Quartic discrete error is exactly -h^2 z(1-z), with maximum .0096 for n=4 and .0025 for n=9. The original vector residual requires norm and consistent phase reconstruction."
+    },
+    {
+      "id": "EX07",
+      "page": 18,
+      "result": "PASS",
+      "verified": "The dilation sends (0,x) to (Bx,0). B-adjoint makes the complex dilation Hermitian; B-transpose fails. Constant Jacobi scaling preserves this Poisson condition number."
+    },
+    {
+      "id": "EX08",
+      "page": 18,
+      "result": "PASS",
+      "verified": "1000 successful states at p=1/4 require 4000 expected attempts. QPE and inverse use 14 base U/U-adjoint calls per attempt, totaling 56000 expected calls in the specified repetition model."
+    }
+  ],
+  "source_author_record_separate": {
+    "reported_grouped_checks": 26,
+    "reported_primary_Python": "3.12.14",
+    "reported_copy_Python": "3.9.6",
+    "reported_primary_maximum_matching_identity_residual": 1.5631940186722204e-13,
+    "reported_tolerance": 1e-12,
+    "reported_maximum_dense_dimension": 8,
+    "reported_maximum_joint_statevector_dimension": 32,
+    "reported_cross_Python_JSON_equal_except_environment": true,
+    "reported_same_author_separate_method": "Recorded radical m=2 probabilities and Fraction manufactured-stencil checks; same-author alternate-method verification, not another person's independent experiment.",
+    "archiver_reran_source_program_two_environment_comparison_or_source_crosscheck": false,
+    "distinction": "The archival 118-check implementation is separately written and run in CPython 3.9.6. Inspected author records are not represented as new archival executions. Counted groups are finite checks, not independent theorem or experimental counts."
+  },
+  "primary_source_checks": [
+    {
+      "reference": "R01",
+      "url": "https://arxiv.org/pdf/0811.3171v3",
+      "edition": "arXiv:0811.3171v3 (2009-09-30), 15 physical pages; published PRL 103, 150502 (2009) bibliography checked separately.",
+      "selected_physical_pages": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "reviewed_claims": "Normalized solution output, signed reciprocal/postselection, correct Hermitian block orientation, sparse-access/input promises, clock/filter distinction, runtime terms and conditional error statements.",
+      "publisher_url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.103.150502",
+      "access_limit": "APS title/authors/DOI/date/abstract available; article text requires authorization. Public fixed arXiv selected passages used, not publisher full-text access or a reproduction of the full error proof."
+    },
+    {
+      "reference": "R01 QPE supplement",
+      "url": "https://arxiv.org/pdf/quant-ph/9708016v1",
+      "edition": "quant-ph/9708016v1 (1997), distinguished from the 1998 publication DOI 10.1098/rspa.1998.0164.",
+      "selected_physical_pages": [
+        10,
+        11
+      ],
+      "reviewed_claims": "Section 5 and equations (5.1)–(5.4): controlled powers, exact-grid inversion and general-phase Fourier amplitudes; no deterministic closest-value guarantee.",
+      "access_limit": "The publisher DOI returned HTTP 403 in this review. The public fixed arXiv edition was read."
+    },
+    {
+      "reference": "R02",
+      "url": "https://math.mit.edu/classes/18.086/2006/am35.pdf",
+      "edition": "Gilbert Strang, section 3.5, Finite Differences and Fast Poisson Solvers, MIT 18.086 (2006), 7-page official excerpt.",
+      "selected_physical_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reviewed_claims": "Second-difference structure, boundary values entering the RHS, sine eigenvectors/eigenvalues and structured classical Poisson solvers. Four-point and quartic examples are tutorial derivations."
+    },
+    {
+      "reference": "R03",
+      "url": "https://docs.classiq.io/explore/algorithms/quantum_linear_solvers/hhl/hhl",
+      "version_url": "https://pypi.org/project/classiq/1.37.1/",
+      "edition": "Official HHL documentation and Classiq 1.37.1 package metadata, accessed 2026-12-01.",
+      "reviewed_claims": "The hhl signature declares rhs_vector while state preparation uses the outer amplitudes variable. QPE callback powers, positive-spectrum unsigned demonstration and finite-precision estimator-reset caveat were read. PyPI Python constraint is >=3.10,<3.14.",
+      "execution_limit": "Only static reading; no SDK import/object/model/synthesis/backend request. The standard-library Python 3.9.6 checks do not establish SDK compatibility."
+    },
+    {
+      "reference": "R04",
+      "url": "https://github.com/Classiq/classiq-library/blob/2cb08c3b6f4a29af6fed620f66f1a405066d42f3/applications/CFD/QLS_for_hybrid_solvers/qls_qsvt.ipynb",
+      "helper_url": "https://github.com/Classiq/classiq-library/blob/2cb08c3b6f4a29af6fed620f66f1a405066d42f3/applications/CFD/QLS_for_hybrid_solvers/classical_functions_be.py",
+      "edition": "Pinned official Library commit, selected cells 3,4,11,17 and the small helper read statically.",
+      "reviewed_claims": "QSVT linear-solver hook uses a dense classical SVD, RHS normalization, filtered statevector components, scale restoration and classical-solution sign alignment. This is distinct from HHL and from a verified complete CFD outer loop.",
+      "access_limit": "Canonical CFD HTML and .md URLs were inaccessible through the web tool; the pinned official raw notebook/helper URLs were accessible. Stored source/output was not run."
+    },
+    {
+      "reference": "R05/R06",
+      "reviewed_claims": "Prerequisite definition attribution and source-author derivations, eight answers and 40 glossary entries were compared in the full current manuscript. Actual preceding-PDF destinations are also covered by the separate archival PDF link QA; no new QPU or experimental application result is introduced."
+    }
+  ],
+  "rights_and_source_scope": {
+    "source": "Authorized archival continuation of the user's independently authored educational series. Received attachments, private delivery and raw source-access evidence remain outside public artifacts.",
+    "figures": "Two source-author TikZ/analytic tutorial diagrams identified in the original manuscript. No external paper figure or copied experimental panel is added by archival scientific review.",
+    "external_text": "Selected primary sources support the tutorial's own exposition; no full external paper, notebook, SDK source or extended verbatim passage is added to the public review.",
+    "license": "No blanket license, exclusive-rights assertion or official Classiq endorsement is inferred."
+  },
+  "open_items": [
+    {
+      "id": "R001",
+      "state": "retained",
+      "scope": "SDK imports/types/model synthesis/backend filter semantics/resources/provider/QPU and industrial CFD/DFT execution remain unperformed. Finite small classical calculations do not establish general HHL complexity, interval certification, large-system speedup or physical performance."
+    },
+    {
+      "id": "R002",
+      "state": "retained",
+      "scope": "No human manuscript review, external peer review or official Classiq certification was performed. Source-author agent writing, prior cross-reading, archival scientific checks and PDF QA are distinct activities."
+    },
+    {
+      "id": "R003",
+      "state": "source_corrected",
+      "scope": "Source corrections to the inverse/unitary exception, signed/unsigned and cutoff contracts, original HHL promises, RHS flow, citation roles and result rounding were read in the final text. No new blocking scientific discrepancy was found."
+    }
+  ],
+  "publication_prose_review": {
+    "KO_EN_summary": "The proposed introduction about a two-component system and four-interior-point Poisson problem, state/vector scale and sign, linear residual versus discretization error, and total input-to-output cost accurately reflects the lecture.",
+    "english_title_recommendation": "What Changes When a Linear-System Solution Is a Quantum State?",
+    "no_general_quantum_advantage_or_device_execution_claim": true,
+    "next_lecture": "L023 remains unwritten; no received, reviewed or published L023 material is claimed."
+  }
+}

@@ -1,0 +1,877 @@
+{
+  "lesson": "L022",
+  "review_type": "independent finite classical recomputation",
+  "program_sha256": "466d5f55c3854d79369d69066c4a3c851d09917566c0d6c8527112f7557294e2",
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.9.6"
+  },
+  "check_groups": 118,
+  "passed": 118,
+  "failed": 0,
+  "tolerance": 1e-12,
+  "maximum_identity_residual": 7.105427357601002e-15,
+  "maximum_dense_dimension": 4,
+  "execution_scope": {
+    "maximum_dense_matrix_dimension": 4,
+    "maximum_phase_vector_length": 8,
+    "maximum_Thomas_vector_length": 9,
+    "joint_gate_statevector_constructed": false,
+    "QPE_kernel_evaluated_classically": true,
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0,
+    "source_author_suite_rerun": false,
+    "SDK_provider_QPU_industrial_CFD_DFT_executed": false,
+    "all_input_formal_or_interval_certificate": false
+  },
+  "selected_results": {
+    "toy": {
+      "condition_number": 3,
+      "ideal_C1_success": 0.5555555555555556
+    },
+    "finite_QPE_kernel": [
+      {
+        "m": 2,
+        "signed_filter": [
+          0,
+          0.25,
+          -0.125,
+          -0.25
+        ],
+        "p_flag": 0.03515625,
+        "p_flag_phase_zero": 0.003753072021980098,
+        "phase_leakage": 0.031403177978019906,
+        "fidelity_to_ideal": 0.37429212778905796,
+        "purity": 0.5524691358024686
+      },
+      {
+        "m": 3,
+        "signed_filter": [
+          0,
+          0.5,
+          0.25,
+          0.16666666666666666,
+          -0.125,
+          -0.16666666666666666,
+          -0.25,
+          -0.5
+        ],
+        "p_flag": 0.1388888888888889,
+        "p_flag_phase_zero": 0.1388888888888889,
+        "phase_leakage": 0.0,
+        "fidelity_to_ideal": 0.9999999999999997,
+        "purity": 0.9999999999999996
+      }
+    ],
+    "Poisson": {
+      "eigenvalues": [
+        9.549150281252627,
+        34.54915028125263,
+        65.45084971874736,
+        90.45084971874736
+      ],
+      "condition_number": 9.47213595499958,
+      "ideal_constant_rhs_success": 0.9483372193770501,
+      "original_vector_norm": 0.4079215610874228,
+      "unit_state_raw_residual": 5.8058067569092024,
+      "restored_vector_residual": 1.041481514324134e-15,
+      "quartic": {
+        "4": {
+          "h": 0.2,
+          "max_quartic_nodal_error": 0.0096
+        },
+        "9": {
+          "h": 0.1,
+          "max_quartic_nodal_error": 0.0025
+        }
+      }
+    },
+    "deterministic_surrogate": {
+      "true_eigenvalues": [
+        1.1,
+        3.1
+      ],
+      "estimated_eigenvalues": [
+        1.0,
+        3.0
+      ],
+      "normalized_rhs_eigenbasis": [
+        0.7071067811865475,
+        0.7071067811865475
+      ],
+      "reciprocal_error": 0.09090909090909094,
+      "reciprocal_bound": 0.09090909090909098,
+      "normalized_state_error": 0.019228102878509158
+    }
+  },
+  "checks": [
+    {
+      "name": "rhs10_solve",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs10_residual",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs10_ideal_success",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs10_pauli_X",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.1102230246251565e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs10_pauli_Z",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs10_half_C_success",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs01_solve",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs01_residual",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs01_ideal_success",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs01_pauli_X",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.1102230246251565e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs01_pauli_Z",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rhs01_half_C_success",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "toy_eigenvalue_1",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "toy_eigenvalue_3",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "toy_condition_number",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rotation_signed_-2",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 5.551115123125783e-17,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rotation_unit_norm_-2",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rotation_signed_1",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rotation_unit_norm_1",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rotation_signed_3",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rotation_unit_norm_3",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "rotation_C_above_min_is_not_valid_on_whole_support",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "signed_decode_1",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "signed_decode_3",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "signed_decode_-2",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "Nyquist_decodes_minus_Lambda",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "offgrid_probability_is_not_deterministic",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 5.551115123125783e-17,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m2_eigen0_distribution",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m2_eigen0_uncompute_norm",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 6.938893903907228e-18,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m2_eigen0_phase_zero_moment",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.3877787807814457e-17,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m2_eigen0_nonnegative_leakage",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "qpe_m2_eigen1_distribution",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m2_eigen1_uncompute_norm",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.3877787807814457e-17,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m2_eigen1_phase_zero_moment",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 6.938893903907228e-18,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m2_eigen1_nonnegative_leakage",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "qpe_m2_reduced_state_trace",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 4.440892098500626e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m3_eigen0_distribution",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m3_eigen0_uncompute_norm",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m3_eigen0_phase_zero_moment",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m3_eigen0_nonnegative_leakage",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "qpe_m3_eigen1_distribution",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m3_eigen1_uncompute_norm",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m3_eigen1_phase_zero_moment",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "qpe_m3_eigen1_nonnegative_leakage",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "qpe_m3_reduced_state_trace",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 2.220446049250313e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "offgrid_flag_probability_radical",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "offgrid_joint_probability_radical",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 8.673617379884035e-19,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "offgrid_fidelity_reported_digits",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 2.7755575615628914e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "offgrid_purity",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 5.551115123125783e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "exact_grid_flag_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "exact_grid_joint_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "exact_grid_leakage",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "exact_grid_fidelity",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 3.3306690738754696e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "EX04_flag",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "EX04_joint",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "EX04_leakage",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "signed_matrix_success",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.1102230246251565e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "signed_matrix_X",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.1102230246251565e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "wrong_absolute_inverse_changes_X_sign",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.1102230246251565e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "kappa1_uniform_rhs_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 2.220446049250313e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "kappa1_high_mode_worst_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "kappa3_uniform_rhs_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 2.220446049250313e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "kappa3_high_mode_worst_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "kappa10_uniform_rhs_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.1102230246251565e-16,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "kappa10_high_mode_worst_probability",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.734723475976807e-18,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_n4_exact_quadratic_solution",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n4_exact_quadratic_stencil",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n4_quartic_exact_error",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n4_quartic_exact_discrete_residual",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n4_quartic_max_error",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_n9_exact_quadratic_solution",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n9_exact_quadratic_stencil",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n9_quartic_exact_error",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n9_quartic_exact_discrete_residual",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_n9_quartic_max_error",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_norm_u_squared_exact",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_norm_y_squared_exact",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "poisson_rhs_norm",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_kappa_cotangent",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_kappa_radical",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_residual_1",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 2.6645352591003757e-15,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_norm_1",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_residual_2",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 3.552713678800501e-15,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_norm_2",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_residual_3",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 7.105427357601002e-15,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_norm_3",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_residual_4",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 7.105427357601002e-15,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_eigen_norm_4",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_ideal_success",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_high_mode_success",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "poisson_success_inside_spectral_bounds",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX05_changed_boundary_solution",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX05_changed_boundary_stencil",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX05_changed_rhs_norm",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "EX05_changed_rhs_norm_is_not_four",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "unit_state_requires_scale_for_original_residual",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "restored_original_residual",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.041481514324134e-15,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "residual_absolute_error_bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "residual_relative_error_bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "Jacobi_constant_scaling_keeps_condition",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "dilation_RHS_upper_solution_lower",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "nonnormal_B_condition_from_singular_values",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 1.7763568394002505e-15,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "nonnormal_B_eigenvalue_ratio_not_condition",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX07_adjoint_dilation_is_Hermitian",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX07_transpose_dilation_not_Hermitian",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "EX07_complex_dilation_solution",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "congruence_Cholesky_identity_row0",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "congruence_Cholesky_identity_row1",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "congruence_transformed_equation",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "congruence_solution_reconstruction",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "EX08_expected_attempts",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "EX08_calls_per_attempt",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "EX08_expected_base_U_calls",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "name": "retry_bound_0.25",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "retry_bound_0.5555555555555556",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "deterministic_reciprocal_bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "deterministic_normalized_vector_bound",
+      "kind": "condition",
+      "passed": true
+    },
+    {
+      "name": "unsigned_SDK_toy_success_both_modes",
+      "kind": "identity",
+      "passed": true,
+      "absolute_residual": 0.0,
+      "tolerance": 1e-12
+    }
+  ]
+}
