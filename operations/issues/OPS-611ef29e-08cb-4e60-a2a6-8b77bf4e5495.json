@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 32,
+  "record_version": 33,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-12-01T20:39:17.987418+00:00",
+  "updated_at": "2026-12-02T10:13:49.299861+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -178,7 +178,7 @@
     }
   },
   "verification": {
-    "status": "11/30 자동 갱신·활동 브라우저·기기별 내부 제외의 기술 배포 완료를 유지한다. 12/2 05:30 현재 공개 6d50b123의 reader 4개 asset SHA와 카탈로그/봉인 결속을 직접 확인했으며 presence/metrics/insights GET은 모두 200·limited false다. 새 입력/브라우저·실물 기기 시험은 0이며 과거 혼합 이용을 순수 외부 사람이나 모든 관리 profile 제외로 소급 판정하지 않는다.",
+    "status": "기존 60초 갱신·최근 180초 활동 브라우저·기기별 내부 제외의 기술 배포를 유지한다. 12/2 저녁 현재 L023 fb6d57ec의 reader 4개 asset SHA·release/catalog/updates 결속과 presence/metrics/insights GET 200·limited false를 확인했다. 과거 혼합 수치를 순수 외부 사람/모든 관리 profile 제외로 바꾸지 않으며 새 이벤트/좋아요 입력·브라우저/실물 기기 검사는 없다.",
     "checks": [
       "D1 집계: 구독 환경3·별도endpoint3·계정 연결0; 개인 식별값 출력 없음",
       "공개 API 스냅샷: 누적 방문 브라우저24·열람48·활성구독3; 표본이 작음을 기획에 반영",
@@ -535,12 +535,34 @@
       "server_article_notifications_sent": 143,
       "event_posts_like_writes_new_browser_or_physical_tests": 0,
       "scope": "GET snapshot and exact public asset bindings; not people, all-profile exclusion, OS delivery or whole-account billing"
+    },
+    "historical_status_before_20261202_evening": "11/30 자동 갱신·활동 브라우저·기기별 내부 제외의 기술 배포 완료를 유지한다. 12/2 05:30 현재 공개 6d50b123의 reader 4개 asset SHA와 카탈로그/봉인 결속을 직접 확인했으며 presence/metrics/insights GET은 모두 200·limited false다. 새 입력/브라우저·실물 기기 시험은 0이며 과거 혼합 이용을 순수 외부 사람이나 모든 관리 profile 제외로 소급 판정하지 않는다.",
+    "evening_20261202": {
+      "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+      "checked_at": "2026-12-02T09:59:10.343230+00:00",
+      "source_revision": "fb6d57ecf01d5981c0571a83edc9ebda7b7991de",
+      "reader4_SHA_preserved": true,
+      "GET_status": [
+        200,
+        200,
+        200
+      ],
+      "limited": false,
+      "activeBrowsers": 0,
+      "windowSeconds": 180,
+      "browser_total": 574,
+      "today_browsers": 1,
+      "opens": 617,
+      "server_article_notifications_sent": 146,
+      "catalog_articles": 103,
+      "event_or_like_writes_new_browser_physical_tests": 0,
+      "actual_people_external_only_all_profile_exclusion_or_billing_verified": false
     }
   },
   "observation": {
-    "status": "통계 기술 배포 유지·현재 경량 관찰 정상",
-    "period": "2026-12-01T20:33:44.273943+00:00",
-    "result": "11/30 자동 갱신·활동 브라우저·기기별 내부 제외의 기술 배포 완료를 유지한다. 12/2 05:30 현재 공개 6d50b123의 reader 4개 asset SHA와 카탈로그/봉인 결속을 직접 확인했으며 presence/metrics/insights GET은 모두 200·limited false다. 새 입력/브라우저·실물 기기 시험은 0이며 과거 혼합 이용을 순수 외부 사람이나 모든 관리 profile 제외로 소급 판정하지 않는다.",
+    "status": "기존 60초 갱신·최근 180초 활동 브라우저·기기별 내부 제외의 기술 배포를 유지한다. 12/2 저녁 현재 L023 fb6d57ec의 reader 4개 asset SHA·release/catalog/updates 결속과 presence/metrics/insights GET 200·limited false를 확인했다. 과거 혼합 수치를 순수 외부 사람/모든 관리 profile 제외로 바꾸지 않으며 새 이벤트/좋아요 입력·브라우저/실물 기기 검사는 없다.",
+    "period": "2026-12-02T09:59:10.343230+00:00",
+    "result": "기존 60초 갱신·최근 180초 활동 브라우저·기기별 내부 제외의 기술 배포를 유지한다. 12/2 저녁 현재 L023 fb6d57ec의 reader 4개 asset SHA·release/catalog/updates 결속과 presence/metrics/insights GET 200·limited false를 확인했다. 과거 혼합 수치를 순수 외부 사람/모든 관리 profile 제외로 바꾸지 않으며 새 이벤트/좋아요 입력·브라우저/실물 기기 검사는 없다.",
     "handoff_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "result": "15시 최소 기능 근거 검토 뒤 공개 전체/갱신/알림 카탈로그 raw bytes와 공유 피드백의 새 delta가 없다. 기존 정상 API/한영 근거를 재사용해 API/브라우저 검사를 반복하지 않았고 실사용/실기기 관찰을 유지한다."
@@ -594,7 +616,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "통계 최소 배포·기존 실제 CI 근거는 유지한다. 새 독자 이용/분류·실기기 근거는 없으며 같은 catalog의 목록 수를 이용/수신 증거로 만들지 않는다.",
@@ -645,6 +667,12 @@
       "period": "2026-11-30T10:14:21.625536+00:00",
       "result": "60초 foreground 조회·최근180초 활동 브라우저·기기별 내부 제외를 운영에 적용했다. 실제 공개 asset SHA·348PDF/26판본·101카탈로그·글 recency 보존과 정상 네 작업을 확인했다. 과거 혼합 트래픽의 임의 차감·신규 유료 계약·사업 API·개인 자료 변경은 없다. 모든 profile 설정·장기 이용/한도·전체 실청구·실제 개인 DB 복원은 후속이다.",
       "run_reference": "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md"
+    },
+    "historical_current_header_before_20261202_evening": {
+      "status": "통계 기술 배포 유지·현재 경량 관찰 정상",
+      "period": "2026-12-01T20:33:44.273943+00:00",
+      "result": "11/30 자동 갱신·활동 브라우저·기기별 내부 제외의 기술 배포 완료를 유지한다. 12/2 05:30 현재 공개 6d50b123의 reader 4개 asset SHA와 카탈로그/봉인 결속을 직접 확인했으며 presence/metrics/insights GET은 모두 200·limited false다. 새 입력/브라우저·실물 기기 시험은 0이며 과거 혼합 이용을 순수 외부 사람이나 모든 관리 profile 제외로 소급 판정하지 않는다.",
+      "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md"
     }
   },
   "recovery": {
@@ -652,29 +680,29 @@
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "기존 12/2 13:30에 새 이용·오류/한도·내부 profile 피드백과 장기 계획을 본다. 과거 혼합 수치 차감·순수 외부 사람 판정·유료 plan/사업 API 활성화나 같은 브라우저 전체검사는 반복하지 않는다.",
+  "next_action": "다음 기존 12/3 05:30에 새 이용/한도·오류·내부 profile 근거 delta를 본다. 장기 계획은 13:30에 잇고 같은 전체 브라우저 검사는 반복하지 않는다. 과거 이용의 임의 차감·실제 계정 청구/개인 DB 복원 완료나 사업 API 활성화로 확대하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_usage_observation",
-    "next_scheduled_step_at": "2026-12-02T13:30:00+09:00",
-    "next_review_at": "2026-12-02T13:30:00+09:00",
-    "scheduled_step": "기존 13:30 새 이용/한도·내부 profile 근거 delta와 계획 검토",
+    "next_scheduled_step_at": "2026-12-03T05:30:00+09:00",
+    "next_review_at": "2026-12-03T05:30:00+09:00",
+    "scheduled_step": "다음 기존 05:30 새 이용·오류/한도·내부 제외 근거 delta 관찰",
     "implementation_start_target": "2026-11-15T11:00:00+09:00",
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
     ],
-    "replan_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
-    "replan_reason": "05:30 실제 GET 3종과 새 공개 reader 자산 결속이 정상이고 새 실사용/한도 제보는 없다. 상태/P/담당을 유지해 기존 13:30에서 다음 delta와 계획을 본다.",
+    "replan_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+    "replan_reason": "저녁 현재 GET/reader 자산 결속이 정상이고 새 직접 오류/한도 근거가 없다. 이른 13:25의 미수행 계획을 이번에 회복했으며 상태/P/담당을 유지한다.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
     "technical_delivery_complete": true,
-    "next_review_if_no_new_evidence": "2026-12-02T13:30:00+09:00",
+    "next_review_if_no_new_evidence": "2026-12-03T05:30:00+09:00",
     "planning_reassessment_at": "2026-11-30T13:30:00+09:00",
     "historical_minimum_delivery_complete": true,
-    "next_planning_reassessment_at": "2026-12-02T13:30:00+09:00"
+    "next_planning_reassessment_at": "2026-12-03T13:30:00+09:00"
   }
 }

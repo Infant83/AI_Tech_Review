@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 47,
+  "record_version": 48,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-01T20:39:17.987418+00:00",
+  "updated_at": "2026-12-02T10:13:49.299861+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -693,10 +693,20 @@
       "native_runtime_accepted": false,
       "source_file_assignment": "none",
       "operational_migration_API_publication": false
+    },
+    "synthetic_v2_contract_20261202_evening": {
+      "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+      "status": "contract_only_not_implemented",
+      "planned_owned_files": [
+        "scripts/admin_projection_journal_v2.py",
+        "tests/test_admin_projection_journal_v2.py"
+      ],
+      "new_code_tests_or_provider_deployment": false,
+      "operational_admission_API_publication": false
     }
   },
   "verification": {
-    "status": "12/2 05:30 N0의 G0를 독립 읽기 대조해 native 쓰기 0의 preflight NO-GO로 종료했다. 현재 지원된 예방적 경로 제한·실패/transient 실제 계상 수단은 미입증이다. 합성 6군·제품 helper/검사는 실행하지 않았고 같은 조건의 재실험을 배정하지 않는다. Q bytes API/진단 CLI의 정식 소스통합·첫 자연 CI는 유지한다. 원래 native/full changed·claim/result receipt와 운영 원본/서버/API/발행은 미완료며 v2는 미채택 대안이다.",
+    "status": "N0의 native 쓰기 0 preflight NO-GO와 원래 native/full changed 미완료를 보존한다. 실제 12/2 18:55 검토에서 합성 전용 단일-head v2 변경 경로의 두 파일 실험 계약만 독립 정적 감수 후 채택했다. 현재 제품 코드/fixture/runtime은 0이다. 고정 genesis는 초기 bridge/descendant 자기정합만 확인하며 이후 전체 rollback도 검출하지 못한다. 모든 결과/오류 소비는 continuityEstablished:false이며 실제 접수·운영 v2/migration/API/발행은 미채택/미완료다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -723,7 +733,7 @@
     ],
     "remaining_limits": [
       "현재지원은명시초기화/base준비·무변경요청기록/역사재시도뿐이다.실제변경candidate/claim receipt/CAS는미구현이며키예약전에거절한다.",
-      "기존 no_change·FD의 완료/CI 근거는 당시 범위로 재사용한다. 새 읽기 전용 V는 독립5군·최신710/CLI5 뒤 c7b643e8로 두파일 소스통합했으나 V의 실제 새CI는 아직 관찰하지 않았다. 이 근거를 full changed/native두ref 종료로 합산하지 않는다.",
+      "기존 no_change·P/V/Q·진단 CLI의 정식 소스통합과 각 당시 한정 실제 CI 근거를 재사용한다. 새 합성 전용 v2는 계약만 채택했으며 아직 제품 코드/검증 결과가 없다. 어느 범위도 원래 native 두 ref/full changed·최신 외부 연속성/실제 접수권위 완료로 합산하지 않는다.",
       "자기격리fixture만사용했으며실제사용자요청/운영writer·관리HTTP/API/인가·DB·발행·원격통합·전체복원을활성화하지않았다.",
       "제어된로컬부모/동일UID·첫open전namespace한계와운영자의물리배치확인조건을유지한다.",
       "읽기예산과7→8검사는bounded API가반환한논리bytes누계이며OS page-cache/read-ahead·물리I/O8B보장이아니다."
@@ -1981,12 +1991,42 @@
       "v1_keys_exact_bytes_tool_history_V_Q_preserved": true,
       "single_authority_v2_adopted": false,
       "next": "existing 12/2 13:30 outcome and explicit alternative-format comparison; no implementation or migration promise"
+    },
+    "historical_status_before_20261202_evening": "12/2 05:30 N0의 G0를 독립 읽기 대조해 native 쓰기 0의 preflight NO-GO로 종료했다. 현재 지원된 예방적 경로 제한·실패/transient 실제 계상 수단은 미입증이다. 합성 6군·제품 helper/검사는 실행하지 않았고 같은 조건의 재실험을 배정하지 않는다. Q bytes API/진단 CLI의 정식 소스통합·첫 자연 CI는 유지한다. 원래 native/full changed·claim/result receipt와 운영 원본/서버/API/발행은 미완료며 v2는 미채택 대안이다.",
+    "historical_remaining_limits_before_20261202_evening": [
+      "현재지원은명시초기화/base준비·무변경요청기록/역사재시도뿐이다.실제변경candidate/claim receipt/CAS는미구현이며키예약전에거절한다.",
+      "기존 no_change·FD의 완료/CI 근거는 당시 범위로 재사용한다. 새 읽기 전용 V는 독립5군·최신710/CLI5 뒤 c7b643e8로 두파일 소스통합했으나 V의 실제 새CI는 아직 관찰하지 않았다. 이 근거를 full changed/native두ref 종료로 합산하지 않는다.",
+      "자기격리fixture만사용했으며실제사용자요청/운영writer·관리HTTP/API/인가·DB·발행·원격통합·전체복원을활성화하지않았다.",
+      "제어된로컬부모/동일UID·첫open전namespace한계와운영자의물리배치확인조건을유지한다.",
+      "읽기예산과7→8검사는bounded API가반환한논리bytes누계이며OS page-cache/read-ahead·물리I/O8B보장이아니다."
+    ],
+    "synthetic_v2_contract_20261202_evening": {
+      "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+      "source_main": "b7e80f673bee1525fd8cd66c355af15994b5f582",
+      "decision_reference": "operations/decisions/DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1.md#합성-전용-v2-변경-경로-계약--2026-12-02",
+      "status": "synthetic_experiment_contract_adopted_after_two_role_static_review",
+      "DEC_exact_review_sha256": "5b2bd95f654a26d0945f8fb6c8b3d288b4a98fc589e1064808bbd1370f6ae503",
+      "source_files_planned": [
+        "scripts/admin_projection_journal_v2.py",
+        "tests/test_admin_projection_journal_v2.py"
+      ],
+      "adjacent_generation_allowed_delta_checked": true,
+      "fresh_synthetic_A_live_context_same_outer_and_lock_required": true,
+      "write_reservations_and_actual_return_counts_separate": true,
+      "total_keys_including_legacy": 8,
+      "total_bases_including_legacy": 4,
+      "total_generations_including_partial": 21,
+      "continuityEstablished": false,
+      "fixed_genesis_anchor_cannot_detect_later_whole_snapshot_rollback": true,
+      "original_native_full_changed_complete": false,
+      "operational_v2_format_or_migration_adopted": false,
+      "new_product_files_fixtures_runtime": 0
     }
   },
   "observation": {
-    "status": "N0 선제 판정 종료·형식 대안 비교 전",
-    "period": "2026-12-01T20:34:49.969866+00:00",
-    "result": "12/2 05:30 N0의 G0를 독립 읽기 대조해 native 쓰기 0의 preflight NO-GO로 종료했다. 현재 지원된 예방적 경로 제한·실패/transient 실제 계상 수단은 미입증이다. 합성 6군·제품 helper/검사는 실행하지 않았고 같은 조건의 재실험을 배정하지 않는다. Q bytes API/진단 CLI의 정식 소스통합·첫 자연 CI는 유지한다. 원래 native/full changed·claim/result receipt와 운영 원본/서버/API/발행은 미완료며 v2는 미채택 대안이다.",
+    "status": "N0의 native 쓰기 0 preflight NO-GO와 원래 native/full changed 미완료를 보존한다. 실제 12/2 18:55 검토에서 합성 전용 단일-head v2 변경 경로의 두 파일 실험 계약만 독립 정적 감수 후 채택했다. 현재 제품 코드/fixture/runtime은 0이다. 고정 genesis는 초기 bridge/descendant 자기정합만 확인하며 이후 전체 rollback도 검출하지 못한다. 모든 결과/오류 소비는 continuityEstablished:false이며 실제 접수·운영 v2/migration/API/발행은 미채택/미완료다.",
+    "period": "2026-12-02T10:13:49.299861+00:00",
+    "result": "N0의 native 쓰기 0 preflight NO-GO와 원래 native/full changed 미완료를 보존한다. 실제 12/2 18:55 검토에서 합성 전용 단일-head v2 변경 경로의 두 파일 실험 계약만 독립 정적 감수 후 채택했다. 현재 제품 코드/fixture/runtime은 0이다. 고정 genesis는 초기 bridge/descendant 자기정합만 확인하며 이후 전체 rollback도 검출하지 못한다. 모든 결과/오류 소비는 continuityEstablished:false이며 실제 접수·운영 v2/migration/API/발행은 미채택/미완료다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -2040,7 +2080,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -2077,6 +2117,12 @@
       "period": "2026-11-29T04:51:16.686138+00:00",
       "result": "d7814a4f의 새 두 파일을 전용20·독립23/5군·전체741(740통과/기존1skip)·기존128추적소스 보존 뒤 인수했다. 현재 Q 역사 관측만 지원하며 새CI/원본·writer/API/native두ref/full changed/receipt·발행 활성화는 미완료다. 다음 주요 제품은 기존18:30 개인 공간 최소 표시 후보, 관리 후속은11/30 05:30 읽기 검토다.",
       "run_reference": "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md"
+    },
+    "historical_current_header_before_20261202_evening": {
+      "status": "N0 선제 판정 종료·형식 대안 비교 전",
+      "period": "2026-12-01T20:34:49.969866+00:00",
+      "result": "12/2 05:30 N0의 G0를 독립 읽기 대조해 native 쓰기 0의 preflight NO-GO로 종료했다. 현재 지원된 예방적 경로 제한·실패/transient 실제 계상 수단은 미입증이다. 합성 6군·제품 helper/검사는 실행하지 않았고 같은 조건의 재실험을 배정하지 않는다. Q bytes API/진단 CLI의 정식 소스통합·첫 자연 CI는 유지한다. 원래 native/full changed·claim/result receipt와 운영 원본/서버/API/발행은 미완료며 v2는 미채택 대안이다.",
+      "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md"
     }
   },
   "recovery": {
@@ -2084,23 +2130,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "기존 12/2 13:30에서 N0 preflight NO-GO 결과를 인수하고 native 정본 유지에 따른 현재 중단과 미채택 journal v2를 비교한다. 단일 권위·v1 전체 키/역사 bridge·writer 밖 anchor·write fence/cutover/복원·한 결합 changed 후보 조건을 정리한다. 같은 조건의 N1/N2·지원 helper를 늘리거나 v2/운영 이전/API/발행을 자동 채택하지 않는다.",
+  "next_action": "다음 기존 12/3 05:30에 합성 전용 v2의 두 파일 결합 후보를 착수하고 13:30에 준비 범위의 독립 검토를 잇는다. 실제 구간/다른 무거운 작업과 검색 P1의 새 거절·98,000B 이상 근거를 먼저 확인한다. 전체 legacy·fresh A 같은 문맥·인접 세대 delta·실제 반환량·6군을 같은 후보에 묶는다. continuity:false·원래 native/실제 접수권위·운영 v2 이전 미완료를 유지하며 새 helper/CLI·운영 API/발행을 추가하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "N0_G0_preflight_NO_GO_alternative_format_review_pending",
-    "next_scheduled_step_at": "2026-12-02T13:30:00+09:00",
-    "next_review_at": "2026-12-02T13:30:00+09:00",
-    "scheduled_step": "N0 종료 인수·미채택 형식 대안의 권위/역사/이전·복구/결합 수용 조건 비교",
+    "state": "synthetic_v2_experiment_contract_adopted_implementation_pending",
+    "next_scheduled_step_at": "2026-12-03T05:30:00+09:00",
+    "next_review_at": "2026-12-03T13:30:00+09:00",
+    "scheduled_step": "합성 전용 v2 두 파일의 한 결합 후보 착수·13:30 준비 범위 독립 검토",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
-    "replan_reason": "계획한 G0를 읽기만으로 판정해 수단 미입증/native 쓰기 0 NO-GO로 종료했다. 합성 6군·제품 파일은 배정하지 않으며 같은 P2/순번 1의 후속은 기존 13:30 형식 비교다.",
+    "replan_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+    "replan_reason": "이른 13:25 회차의 미수행 검토를 실제 저녁에 회복했다. native 중단과 P 두 번/보상 기각을 유지하며 한정 합성 실험 계약만 선택했다. 같은 P2/순번 1, 다음 기존 회차 목표이며 운영 형식/실제 접수/이전 승인이 아니다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md",
+    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2166,7 +2212,7 @@
     "b2b2_query_source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
     "diagnostic_CLI_first_candidate_target": "2026-12-01T05:30:00+09:00",
     "diagnostic_CLI_formal_review_target": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-02T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-03T13:30:00+09:00",
     "diagnostic_CLI_implementation_started_at": "2026-11-30T20:31:38.210038+00:00",
     "diagnostic_CLI_previous_first_candidate_target": "2026-11-30T18:30:00+09:00",
     "diagnostic_CLI_initial_candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
@@ -2181,6 +2227,10 @@
     "Q_first_natural_CI_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46595365987",
     "N0_preflight_completed_at": "2026-12-01T20:34:49.969866+00:00",
     "N0_preflight_result": "NO_GO",
-    "N0_native_write_runtime_count": 0
+    "N0_native_write_runtime_count": 0,
+    "N0_result_review_completed_at": "2026-12-02T10:13:49.299861+00:00",
+    "synthetic_v2_contract_adopted_at": "2026-12-02T10:13:49.299861+00:00",
+    "synthetic_v2_first_candidate_target": "2026-12-03T05:30:00+09:00",
+    "synthetic_v2_prepared_scope_review_target": "2026-12-03T13:30:00+09:00"
   }
 }
