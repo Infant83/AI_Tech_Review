@@ -1,0 +1,184 @@
+{
+  "issue_date": "2026-12-02",
+  "evidence_access_date": "2026-12-02",
+  "review_team": "AEDAUT",
+  "independent_reviewer_role": "Scientific probability, primary-reference, bilingual editorial and listing review",
+  "human_line_by_line_review_established": false,
+  "scientific_result": "pass",
+  "exercise_read_scope": "All three actual original PDF pages directly extracted and read: sequential decision flow, Bernoulli and common-cause assumptions, two diagrams, risk/ASN solutions, IQAE setup, synthetic timing, adoption conditions and source notes. Visual and technical PDF review is separately recorded.",
+  "scientific_errata": [],
+  "copy_text_normalization": "The source shipping formula visually contains coefficient 2, confirmed by the separate PDF reviewer. Its extracted digit uses a private-use character. Copy/search mapping normalization preserves the rendered coefficient and is not a scientific erratum.",
+  "calculation": {
+    "script": "verify_exercise.py",
+    "results": "calculations.json",
+    "method": "Python standard-library Fraction arithmetic enumerating eight binary triples under each of two conditional lot types and two joint distributions. No physical inspection, IQAE, circuit simulator or QPU was executed.",
+    "checks": [
+      "On all eight triples, stopping after agreeing first two results yields exactly the same decision as all-three majority. This pathwise equivalence does not assume independence.",
+      "For IID defect probability p and q=1−p, shipping probability q²+2pq² equals q³+3pq². ASN is 2+2pq. At p=.1, alpha=.028 and ASN2.18; at p=.8, beta=.104 and ASN2.32.",
+      "Alpha is P(reject|good lot), producer risk; beta is P(accept|bad lot), consumer risk. They are conditional decision-error rates, not posterior probabilities of lot quality. No type prevalence or overall mixed-type ASN is supplied.",
+      "The 90% IID/10% all-same mixture preserves every single-specimen marginal p. Exact alpha=.0352 and beta=.1136 both exceed the supplied limits. Pairwise correlation is .1; type-specific ASNs are2.162 and2.288.",
+      "The specified joint95% half-width .010 gives upper bounds .038 and .114. This is uncertainty in reporting a fixed model probability, not an increase in physical inspection risk.",
+      "At stipulated exact centers, margins to the limits are .002 for alpha and .006 for beta. A common half-width≤.002 is sufficient under the stated simultaneous-coverage assumption.",
+      "The classical synthetic total is2+.1=2.1s. The quantum total is2+3+2×1200×.004=14.6s. Under10s, 2400 unchanged equivalent calls and5s fixed cost permit at most1/480s≈2.08333ms per call.",
+      "Three pairwise-AND terms combined by XOR produce majority on every triple. This is a Boolean truth-table check of a possible reversible marking construction, not a synthesized, compiled or timed quantum circuit."
+    ],
+    "file_bindings": [
+      {
+        "path": "verify_exercise.py",
+        "bytes": 7404,
+        "sha256": "6a220bcba7f26b7264075408a63c497df4e74a2a5320c5e87120b186e021dd06"
+      },
+      {
+        "path": "calculations.json",
+        "bytes": 10978,
+        "sha256": "56b2507aafa07e7650d6a7691b689ac9851984ec4c204e050921184830f711d2"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "reference": 1,
+      "bibliography": "NIST/SEMATECH, What is multiple sampling?, NIST/SEMATECH e-Handbook of Statistical Methods, Sec. 6.2.5 (accessed 2 December 2026).",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc25.htm",
+      "displayed_title": "What is Multiple Sampling?",
+      "source_type": "Official statistical handbook",
+      "version": "Current official page as accessed; no page release number or publication date asserted.",
+      "actual_read_scope": "Complete original multiple-sampling page: acceptance/rejection/continuation boundaries, cumulative defect counts and average sample number. The handbook home title was verified. Supplemental double-sampling stopping/ASN prose was read; its numerical design tables were not independently audited.",
+      "supporting_official_url": "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc24.htm",
+      "claim_boundary": "Supports sequential sampling and ASN definitions; this three-specimen policy and its clustered probabilities are the exercise’s synthetic model, not a NIST-certified plan."
+    },
+    {
+      "reference": 2,
+      "bibliography": "NIST/SEMATECH, How do you choose a single sampling plan?, NIST/SEMATECH e-Handbook of Statistical Methods, Sec. 6.2.3 (accessed 2 December 2026).",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc23.htm",
+      "displayed_title": "How do you Choose a Single Sampling Plan?",
+      "source_type": "Official statistical handbook",
+      "version": "Current official page as accessed; no page release number or publication date asserted.",
+      "actual_read_scope": "Complete original single-plan overview. Supplemental OC-design text on binomial acceptance and the two producer/consumer-risk points was read. AOQ/ATI material and its tables were not audited.",
+      "supporting_official_url": "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc232.htm",
+      "claim_boundary": "Risk definitions are conditional on specified incoming quality. Independence/large-lot binomial assumptions do not establish the validity of the exercise’s clustered model in a factory."
+    },
+    {
+      "reference": 3,
+      "bibliography": "D. Grinko, J. Gacon, C. Zoufal, and S. Woerner, Iterative quantum amplitude estimation, npj Quantum Inf. 7, 52 (2021).",
+      "url": "https://doi.org/10.1038/s41534-021-00379-1",
+      "original_source_url": "https://arxiv.org/abs/1912.05559",
+      "technical_text_url": "https://arxiv.org/pdf/1912.05559v3",
+      "published_pdf_url": "https://www.nature.com/articles/s41534-021-00379-1.pdf",
+      "metadata_url": "https://api.crossref.org/works/10.1038/s41534-021-00379-1",
+      "authors": [
+        "Dmitry Grinko",
+        "Julien Gacon",
+        "Christa Zoufal",
+        "Stefan Woerner"
+      ],
+      "published_online": "2021-03-19",
+      "preprint_history": "v1 submitted11December2019; v3 revised19April2021. The PDF displays20April2021. The HTML conversion dateline is not used as a publication date.",
+      "actual_read_scope": "Official arXiv record; selected v3 PDF pages1–6: A/A† and Grover setup, Algorithms1–2, Theorem1 statement/query bound, Bernoulli/Qiskit numerical comparisons and figure captions. Published PDF pages1–3 were read for metadata and the same setup/theorem. Appendices and convergence proof were not audited. Formal metadata was checked against publisher-deposited Crossref.",
+      "claim_boundary": "IQAE uses an ideal coherent-access model and confidence-controlled queries. Selected numerical comparisons do not establish this exercise’s factory model, simultaneous two-risk interval,1200-call budget or device runtime; no paper experiment was independently reproduced."
+    }
+  ],
+  "evidence_separation": [
+    "The thin-film company, conditional defect probabilities, 10% common-cause weight, risk limits, confidence intervals and time/call costs are educational synthetic inputs.",
+    "Identical marginal defect rates cannot identify the joint three-specimen distribution. Paired specimen outcomes by lot and location, with independent lot-quality labels, are needed for the proposed held-out risk validation.",
+    "Early stopping preserves the original decision for every possible result sequence. It can save specimens while both the original and shortened rules still violate a changed joint-model risk limit.",
+    "The simultaneous95% interval is stipulated. Two separate95% intervals do not automatically provide95% joint coverage; a real resource plan must allocate the joint failure budget.",
+    "The3 input qubits and event flag are a logical representation. Workspace, decomposition, preparation/inverse, depth and physical hardware resources require a separate implementation.",
+    "A correlated input can retain an orthogonal common-cause selector and controlled preparation branches. Copying computational-basis information with controlled gates is not cloning an arbitrary unknown quantum state; omitting the selector can incorrectly introduce interference.",
+    "The IQAE precision change requires recalculating iteration powers, queries, confidence budget and full costs. The unchanged-count2.08333ms condition is hypothetical and does not guarantee superiority over the2.1s exact classical baseline.",
+    "A larger inspection plan should also be compared with exact recursion/dynamic programming at the same distribution, rule and accuracy. Proposed held-out factory tests and future quantum trials have not been performed."
+  ],
+  "related_readings_reviewed": [
+    {
+      "title": "26November DQE: procurement with shared supplier disruption",
+      "ko_url": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-11-26/",
+      "en_url": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-11-26/en/",
+      "actual_read_scope": "Both complete guide sources: shared-hub scenarios, marginal quantity versus full-service probability, common decisions and held-out disruption validation.",
+      "connection": "Both exercises need joint/common-cause observations rather than separate marginal rates. Procurement costs, probabilities and solver timings are not transferred to inspection."
+    },
+    {
+      "title": "QML Lecture17: fault-tolerant quantum machine learning",
+      "ko_url": "https://infant83.io/AI_Tech_Review/lectures/quantum-machine-learning/lectures-17-fault-tolerant-qml.html",
+      "language": "ko",
+      "actual_read_scope": "Korean source selected lines104–119: amplitude-estimation example, coherent preparation/inverse and success marking, query versus short-measurement cost, logical resources and error-budget separation.",
+      "connection": "Clarifies why fewer ideal coherent queries are not a measured wall-clock advantage. This lecture has a Korean-only route; English guide should label it accordingly."
+    }
+  ],
+  "editorial_review": {
+    "status": "pass",
+    "files": [
+      {
+        "language": "ko",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-12-02_dqe-archive/reports/briefing_ko.md",
+        "link": "../../reports/briefing_ko.md",
+        "bytes": 9516,
+        "sha256": "47fa9a3aa3a8b8bf0e294ff04a407e78ad72209e7bb401461c0e5b1bc86d31d2"
+      },
+      {
+        "language": "ko",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-12-02_dqe-archive/reports/briefing_ko.html",
+        "link": "../../reports/briefing_ko.html",
+        "bytes": 9915,
+        "sha256": "d1181a895c8503d79f89b7ce1c2ce11376a65712f6cfa25bf7bc82964785d49b"
+      },
+      {
+        "language": "en",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-12-02_dqe-archive/reports/briefing_en.md",
+        "link": "../../reports/briefing_en.md",
+        "bytes": 9381,
+        "sha256": "927b1db0455159e0660d3608a7c513bab3ba3337dc4076a8e4da6f82fdc674cf"
+      },
+      {
+        "language": "en",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-12-02_dqe-archive/reports/briefing_en.html",
+        "link": "../../reports/briefing_en.html",
+        "bytes": 9788,
+        "sha256": "ab7d0b38e0b4c137a46c0e73e66df6f9f6276c78be7d2efbfc40d49d355ccf4f"
+      }
+    ],
+    "title_ko": "검사를 줄이는 규칙과 출하 위험",
+    "title_en": "Stopping inspection and checking shipment risk",
+    "listing_summary_ko": "시편을 소모하는 접착력 시험의 조기 종료를 검토한다. 로트 안에서 결함이 함께 나타날 때의 출하 위험을 계산하고, 고전 확률 계산과 양자 진폭 추정이 필요한 정밀도를 시간 안에 얻는지 비교한다.",
+    "listing_summary_en": "Destructive adhesion tests consume a specimen each time. Compare early stopping with the existing shipment rule, examine how defects clustered within a lot change decision risk, and ask whether classical probability calculations or quantum amplitude estimation can meet the required precision and deadline.",
+    "registered_listing": {
+      "path": "archive/entries/2026-12-02-daily-quantum-exercise.json",
+      "link": "../../../../archive/entries/2026-12-02-daily-quantum-exercise.json",
+      "bytes": 1091,
+      "sha256": "4f4c1b9e6ebdf7769d6c67055b119c2e5cb729ce976b685012edbce7b7c86009",
+      "scope": "Actual registered KO/EN titles and summaries exactly match the independently reviewed final listing input; original issue date and ID remain December2."
+    },
+    "checks": [
+      "Both complete language manuscripts were independently read. Destructive inspection and decision risk motivate the exercise before the optional probability/circuit solution.",
+      "Titles and separate listing summaries explain specimen cost, clustered risk and precision/time comparison without numerical answers or adoption verdicts. Registered metadata matches the reviewed input exactly.",
+      "Each final compiled edition contains one initially closed details element. Numerical solutions, pathwise early-stop proof, quantum state/flag construction, risk limits and adoption decisions are inside it; problem and solution page guidance appears first.",
+      "Both languages preserve conditional lot types, identical three-specimen outcome comparison, equal marginals under the mixture, and separate posterior-probability prevalence requirements. Cluster ASN2.162/2.288 correctly shows fewer tests can accompany higher risk.",
+      "The retained common-cause branch register and A/A† formulation are consistent with coherent preparation of a mixture. Fanout refers to basis information in the common branch, not cloning arbitrary unknown states. Logical input/flag counts do not claim full hardware resources.",
+      "Joint95% coverage is stipulated, and uncertainty in a probability estimate is distinguished from physical decision risk and model bias. The tighter half-width and unchanged-count call-time bound are conditional future requirements, not an IQAE guarantee.",
+      "The2.1s exact-classical baseline and14.6s quantum cost are synthetic. Crossing the10s deadline alone would not establish superiority over exact classical summation. No field data, circuit simulator or QPU run is claimed.",
+      "First-use source order is1–3. Both NIST title words/institutional credits and the four-author2021 journal citation agree with the public PDF appendix. Original arXiv and published DOI are retained separately.",
+      "The Nov26 connection concerns joint/common-cause observations. The Korean-only QML17 link is labeled in English and distinguishes its phase-estimation example from IQAE.",
+      "Compiled model paragraphs agree with the frozen four-role client-setting JSON: gpt-6.1-sol and reasoning effort ultra, with no private identities."
+    ],
+    "context_refinement": "The final Korean scope was corrected from two mixture models to two probability models: the base model is IID and the clustered alternative is a mixture. No numerical content changed.",
+    "AI_model_provenance": {
+      "link": "../ai-model-provenance.json",
+      "bytes": 737,
+      "sha256": "907b2ee252d6dcc7006cae0de9b9d1f3993143fdfd72cabe50fc426b8fd4a83d",
+      "scope": "Four actual editorial role/client-setting records; no private participant identifiers."
+    },
+    "PDF_reference_check": {
+      "path": "../../dist/2026-12-02-daily-quantum-exercise.pdf",
+      "bytes": 451165,
+      "sha256": "da87e2d318301467e22395f8213502d7711cb0ce6b0862a0be5e169cab7718a6",
+      "scope": "Public appendix page4 directly extracted/read; all three exact bibliography strings and original NIST/arXiv plus published DOI targets match. The repaired coefficient2 copy mapping and four-role model disclosure were checked. Visual and technical PDF QA are separately recorded.",
+      "completed_at_utc": "2026-12-02T13:47:02Z"
+    },
+    "review_limit": "Independent agent scientific/editorial review is distinct from human reader testing, whole-PDF visual QA, browser layout QA and final live publication verification.",
+    "final_review_completed_at_utc": "2026-12-02T13:47:02Z"
+  },
+  "scientific_review_completed_at_utc": "2026-12-02T13:42:56.064184+00:00"
+}
