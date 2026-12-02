@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 48,
+  "record_version": 49,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-02T10:13:49.299861+00:00",
+  "updated_at": "2026-12-02T21:07:09.089592+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -703,10 +703,24 @@
       ],
       "new_code_tests_or_provider_deployment": false,
       "operational_admission_API_publication": false
+    },
+    "synthetic_v2_candidate_20261203_dawn": {
+      "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+      "state": "two_file_draft_separate_branch_not_integrated",
+      "base_main": "cb06ed509bb13caa725cd167f7741671f5e05b2a",
+      "owned_files": [
+        "scripts/admin_projection_journal_v2.py",
+        "tests/test_admin_projection_journal_v2.py"
+      ],
+      "candidate_revision": "d86db2ad372700ff64da0dfa4711659e8752684e",
+      "product_main_integration": false,
+      "provider_CI_or_publication_deployment": false,
+      "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/d86db2ad372700ff64da0dfa4711659e8752684e",
+      "candidate_branch_pushed": true
     }
   },
   "verification": {
-    "status": "N0의 native 쓰기 0 preflight NO-GO와 원래 native/full changed 미완료를 보존한다. 실제 12/2 18:55 검토에서 합성 전용 단일-head v2 변경 경로의 두 파일 실험 계약만 독립 정적 감수 후 채택했다. 현재 제품 코드/fixture/runtime은 0이다. 고정 genesis는 초기 bridge/descendant 자기정합만 확인하며 이후 전체 rollback도 검출하지 못한다. 모든 결과/오류 소비는 continuityEstablished:false이며 실제 접수·운영 v2/migration/API/발행은 미채택/미완료다.",
+    "status": "합성 전용 v2의 한 결합 후보를 최신cb06 기준 별도branch의 두 새파일로 착수했다. 초기 정적 검토에서 작은 한도 선제검사·head 전 전체검증·코드/입력 수명·출력/부분상태 경계를 정적 보완했고 두 파일의 구문 검사만 수행했다. 실제05:49 다른예약의 PDF 변환/렌더 진행을 확인해 fixture·동작검사는0으로 인계한다. 정식6군·main/API/운영 이전·발행과 실제 연속성은 미완료다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -2021,12 +2035,49 @@
       "original_native_full_changed_complete": false,
       "operational_v2_format_or_migration_adopted": false,
       "new_product_files_fixtures_runtime": 0
+    },
+    "synthetic_v2_candidate_20261203_dawn": {
+      "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+      "base_main": "cb06ed509bb13caa725cd167f7741671f5e05b2a",
+      "branch": "codex/journal-v2-synthetic-20261203",
+      "owned_files": [
+        "scripts/admin_projection_journal_v2.py",
+        "tests/test_admin_projection_journal_v2.py"
+      ],
+      "state": "static_corrected_draft_syntax_only_runtime_unverified",
+      "planned_dedicated_test_methods": 21,
+      "runtime_fixture_test_execution": 0,
+      "formal_six_groups_complete": false,
+      "actual_child_kill_or_two_process_lock_validation": false,
+      "production_source_integration_or_activation": false,
+      "continuityEstablished": false,
+      "runtime_defer_reason": "실제05:49 다른예약의 로컬 PDF v2 변환/렌더 진행을 확인했다. 대기poll 없이 다음기존회차로 인계한다.",
+      "source_file_sha256": {
+        "scripts/admin_projection_journal_v2.py": "cc63b4f8e6f422231b78c6267bf0220983a3588e1d6c966aa7c2175ab86f6c86",
+        "tests/test_admin_projection_journal_v2.py": "ece4c7f9916a90c9fdff8d4c0c435b5e133372aadcaa74f3be5def8754662790"
+      },
+      "source_file_bytes": {
+        "scripts/admin_projection_journal_v2.py": 60458,
+        "tests/test_admin_projection_journal_v2.py": 21348
+      },
+      "syntax_compile_only": true,
+      "root_output_static_read_scope": "출력 계상·동일FD/코드수명 구조의 정적 읽기; 동작검증 아님",
+      "independent_final_static_review": "conditional_static_readiness_only; stage pre-read blocker structurally corrected, no new contradiction in narrow diff; no runtime/21-method/six-group PASS",
+      "candidate_revision": "d86db2ad372700ff64da0dfa4711659e8752684e",
+      "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/d86db2ad372700ff64da0dfa4711659e8752684e",
+      "candidate_branch_pushed": true,
+      "syntax_only": {
+        "command": "python3 -m py_compile scripts/admin_projection_journal_v2.py tests/test_admin_projection_journal_v2.py",
+        "completed_at": "2026-12-02T21:06:05.909224+00:00",
+        "exit_code": 0
+      },
+      "first_smoke_command": "python3 -m unittest discover -s tests -p test_admin_projection_journal_v2.py -k test_changed_real_single_registration_exact_commit_and_replay -v"
     }
   },
   "observation": {
-    "status": "N0의 native 쓰기 0 preflight NO-GO와 원래 native/full changed 미완료를 보존한다. 실제 12/2 18:55 검토에서 합성 전용 단일-head v2 변경 경로의 두 파일 실험 계약만 독립 정적 감수 후 채택했다. 현재 제품 코드/fixture/runtime은 0이다. 고정 genesis는 초기 bridge/descendant 자기정합만 확인하며 이후 전체 rollback도 검출하지 못한다. 모든 결과/오류 소비는 continuityEstablished:false이며 실제 접수·운영 v2/migration/API/발행은 미채택/미완료다.",
-    "period": "2026-12-02T10:13:49.299861+00:00",
-    "result": "N0의 native 쓰기 0 preflight NO-GO와 원래 native/full changed 미완료를 보존한다. 실제 12/2 18:55 검토에서 합성 전용 단일-head v2 변경 경로의 두 파일 실험 계약만 독립 정적 감수 후 채택했다. 현재 제품 코드/fixture/runtime은 0이다. 고정 genesis는 초기 bridge/descendant 자기정합만 확인하며 이후 전체 rollback도 검출하지 못한다. 모든 결과/오류 소비는 continuityEstablished:false이며 실제 접수·운영 v2/migration/API/발행은 미채택/미완료다.",
+    "status": "합성후보 정적 보완·동작검증 전, 기존 공개/운영 기능 유지",
+    "period": "2026-12-03 05:30 회차",
+    "result": "합성 전용 v2의 한 결합 후보를 최신cb06 기준 별도branch의 두 새파일로 착수했다. 초기 정적 검토에서 작은 한도 선제검사·head 전 전체검증·코드/입력 수명·출력/부분상태 경계를 정적 보완했고 두 파일의 구문 검사만 수행했다. 실제05:49 다른예약의 PDF 변환/렌더 진행을 확인해 fixture·동작검사는0으로 인계한다. 정식6군·main/API/운영 이전·발행과 실제 연속성은 미완료다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -2080,7 +2131,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -2130,23 +2181,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "다음 기존 12/3 05:30에 합성 전용 v2의 두 파일 결합 후보를 착수하고 13:30에 준비 범위의 독립 검토를 잇는다. 실제 구간/다른 무거운 작업과 검색 P1의 새 거절·98,000B 이상 근거를 먼저 확인한다. 전체 legacy·fresh A 같은 문맥·인접 세대 delta·실제 반환량·6군을 같은 후보에 묶는다. continuity:false·원래 native/실제 접수권위·운영 v2 이전 미완료를 유지하며 새 helper/CLI·운영 API/발행을 추가하지 않는다.",
+  "next_action": "다음 기존12/3 13:30에 검색P1의98,000B/새거절과 실제 다른무거운작업을 먼저 확인한다. 허용되면 보존한 두 파일의 첫 init/stage/changed/replay 한 개smoke부터 직렬로 수행하고 실패를 고친 뒤 준비된21대상과 정식6군의 부족범위를 잇는다. 실제child종료/협력2프로세스·2base·모든정확cap·전체회귀는 아직미실시다. 코드초안/구문과동작PASS를구분하고 기존v1/P/V/Q·key/옛도구·continuity:false·운영API/이전/발행 미완료를 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "synthetic_v2_experiment_contract_adopted_implementation_pending",
-    "next_scheduled_step_at": "2026-12-03T05:30:00+09:00",
+    "state": "synthetic_v2_draft_static_ready_runtime_pending_load",
+    "next_scheduled_step_at": "2026-12-03T13:30:00+09:00",
     "next_review_at": "2026-12-03T13:30:00+09:00",
-    "scheduled_step": "합성 전용 v2 두 파일의 한 결합 후보 착수·13:30 준비 범위 독립 검토",
+    "scheduled_step": "P1/실제 부하 확인 뒤 같은 두 파일의 첫 init/stage/changed/replay smoke·준비 범위 독립검토",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
-    "replan_reason": "이른 13:25 회차의 미수행 검토를 실제 저녁에 회복했다. native 중단과 P 두 번/보상 기각을 유지하며 한정 합성 실험 계약만 선택했다. 같은 P2/순번 1, 다음 기존 회차 목표이며 운영 형식/실제 접수/이전 승인이 아니다.",
+    "replan_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "replan_reason": "05:30 첫 소스 착수는 수행했다. 첫 동작검사 직전05:49 타예약의 로컬 PDF 변환/렌더가 실제 진행되어 fixture/runtime0으로 보존하고 다음 기존13:30으로 옮겼다. P2/순번1·기존하루3회는 유지하며 검색P1 새근거가 우선한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2231,6 +2282,8 @@
     "N0_result_review_completed_at": "2026-12-02T10:13:49.299861+00:00",
     "synthetic_v2_contract_adopted_at": "2026-12-02T10:13:49.299861+00:00",
     "synthetic_v2_first_candidate_target": "2026-12-03T05:30:00+09:00",
-    "synthetic_v2_prepared_scope_review_target": "2026-12-03T13:30:00+09:00"
+    "synthetic_v2_prepared_scope_review_target": "2026-12-03T13:30:00+09:00",
+    "synthetic_v2_first_source_started_in_run": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "synthetic_v2_first_runtime_target": "2026-12-03T13:30:00+09:00"
   }
 }

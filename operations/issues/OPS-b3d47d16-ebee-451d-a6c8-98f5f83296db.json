@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 12,
+  "record_version": 13,
   "title": "지연 검색 전송량 한도 재발과 무손실 검색 wire v2 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-02T10:13:49.299861+00:00",
+  "updated_at": "2026-12-02T20:37:22.745413+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -148,7 +148,7 @@
     }
   },
   "verification": {
-    "status": "현재 L023 fb6d57ec의 정상 CI small validation을 정확한 source/digest/CRC에 결속했다. active v2 gzip 97,158B(+379)·고정 legacy v1 99,376B이며 active 98,000B 재평가까지 842B·100,000B hard까지 2,842B가 남는다. 실패/새 거절은 없고 기존 경고 2개다. P1 관찰을 유지하며 새 로컬 gzip/검색·브라우저 검사를 반복하지 않았다.",
+    "status": "현재 DRB cb06ed50의 정상 CI small validation을 정확 source/digest/CRC에 결속했다. active v2 gzip97,918B(+760)·고정 legacy99,376B, active98,000B 검토선까지82B·100,000B hard까지2,082B다. 기준 미도달·새 거절/실패0이며 P1 관찰을 유지한다. 다음 자연 CI와 기존13:30에 먼저 확인하며 새 로컬 압축/검색/브라우저 검사0이다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -514,13 +514,26 @@
       "hard100000_headroom_bytes": 2842,
       "new_failure_or_refusal": false,
       "new_local_gzip_search_browser_tests": 0
+    },
+    "dawn_20261203": {
+      "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+      "checked_at": "2026-12-02T20:33:39.163262Z",
+      "source_revision": "cb06ed509bb13caa725cd167f7741671f5e05b2a",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46912022947",
+      "active_v2_gzip_bytes": 97918,
+      "legacy_v1_gzip_bytes": 99376,
+      "review98000_headroom_bytes": 82,
+      "hard_headroom_bytes": 2082,
+      "source_digest_CRC_bound": true,
+      "new_failure_or_refusal": false,
+      "local_gzip_search_browser_tests": 0
     }
   },
   "observation": {
-    "status": "현재 L023 fb6d57ec의 정상 CI small validation을 정확한 source/digest/CRC에 결속했다. active v2 gzip 97,158B(+379)·고정 legacy v1 99,376B이며 active 98,000B 재평가까지 842B·100,000B hard까지 2,842B가 남는다. 실패/새 거절은 없고 기존 경고 2개다. P1 관찰을 유지하며 새 로컬 gzip/검색·브라우저 검사를 반복하지 않았다.",
-    "period": "2026-12-02T09:58:06.752406Z",
+    "status": "현재 DRB cb06ed50의 정상 CI small validation을 정확 source/digest/CRC에 결속했다. active v2 gzip97,918B(+760)·고정 legacy99,376B, active98,000B 검토선까지82B·100,000B hard까지2,082B다. 기준 미도달·새 거절/실패0이며 P1 관찰을 유지한다. 다음 자연 CI와 기존13:30에 먼저 확인하며 새 로컬 압축/검색/브라우저 검사0이다.",
+    "period": "2026-12-02T20:33:39.163262Z",
     "result_scope": "Historical completed vendor minification; current candidate observations are separate below.",
-    "result": "현재 L023 fb6d57ec의 정상 CI small validation을 정확한 source/digest/CRC에 결속했다. active v2 gzip 97,158B(+379)·고정 legacy v1 99,376B이며 active 98,000B 재평가까지 842B·100,000B hard까지 2,842B가 남는다. 실패/새 거절은 없고 기존 경고 2개다. P1 관찰을 유지하며 새 로컬 gzip/검색·브라우저 검사를 반복하지 않았다.",
+    "result": "현재 DRB cb06ed50의 정상 CI small validation을 정확 source/digest/CRC에 결속했다. active v2 gzip97,918B(+760)·고정 legacy99,376B, active98,000B 검토선까지82B·100,000B hard까지2,082B다. 기준 미도달·새 거절/실패0이며 P1 관찰을 유지한다. 다음 자연 CI와 기존13:30에 먼저 확인하며 새 로컬 압축/검색/브라우저 검사0이다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -565,7 +578,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -578,18 +591,18 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44870984847",
     "result": "The exact deployed artifact was packaged by the successful recovery-copy job. Publication-recovery artifact metadata, revision, digest and nonexpired state verified. No restore or rollback performed."
   },
-  "next_action": "다음 기존 12/3 05:30과 새 자연 CI에서 active 98,000B 이상·hard 거절/검색 회귀·직접 모바일 지연 근거를 먼저 본다. 기준을 넘으면 같은 일감의 가장 빠른 안전 슬롯으로 재평가하며 관리 합성 후보의 중단 위치/후속 검증 일정도 함께 보존한다. 고정 legacy를 active로 바꾸거나 변화 없는 전체 검색/압축/브라우저 검사를 반복하지 않는다.",
+  "next_action": "다음 자연 CI와 기존12/3 13:30에 active98,000B 이상·hard 거절/검색 회귀를 우선 확인한다. 기준을 넘으면 가장 빠른 안전 슬롯으로 재평가하고 관리 합성 후보의 중단 지점·후속 검증을 보존한다. 아직 기준 미도달이며 고정 legacy를 active 수치로 바꾸거나 변화 없는 전체 검사를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "P1_tuple_v2_delivered_scoped_validation_complete_observing",
     "current_scheduled_step_at": "2026-11-28T18:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-03T05:30:00+09:00",
-    "next_review_at": "2026-12-03T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-03T13:30:00+09:00",
+    "next_review_at": "2026-12-03T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "다음 기존 05:30/새 자연 CI에서 active 98,000B 이상·hard 거절/검색 회귀 우선 재평가",
-    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
-    "replan_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
-    "replan_reason": "새 active 97,158B는 재평가 기준 미만이나 여유가 842B로 줄었다. P1 관찰/기준을 유지하고 새 거절/기준 도달 시 같은 기존 슬롯의 선행 확인으로 연결한다."
+    "scheduled_step": "다음 자연 CI/기존13:30의 active98,000B 기준·새 거절/검색 회귀 우선 점검",
+    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "replan_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "replan_reason": "새97,918B는 재평가 기준 미만이나 검토선 여유82B다. P1 관찰과 기존 기준을 유지하며 실제 기준 도달/새 거절 때 관리 후보의 안전 경계와 함께 재배정한다."
   }
 }
