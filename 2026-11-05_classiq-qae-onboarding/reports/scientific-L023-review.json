@@ -1,0 +1,377 @@
+{
+  "lesson": "L023",
+  "review_date": "2026-12-02",
+  "status": "checked_with_recorded_open_items",
+  "blocking_scientific_issues": [],
+  "check_groups": 91,
+  "passed": 91,
+  "failed": 0,
+  "exact_rational_checks": true,
+  "arithmetic": "fractions.Fraction and exact integers",
+  "tolerance": null,
+  "maximum_identity_residual": 0,
+  "maximum_dense_dimension": 3,
+  "execution_scope": {
+    "full_binary_labels": 64,
+    "reduced_assignments": 8,
+    "LP_dimension": 3,
+    "LP_active_triples": 56,
+    "LP_distinct_feasible_vertices": 10,
+    "LP_method": "exact three-by-three Cramer determinants and a separate affine certificate",
+    "maximum_dense_matrix_dimension": 3,
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0,
+    "source_author_suite_rerun": false,
+    "SDK_Pyomo_external_solver_provider_QPU_industry_DFT_executed": false,
+    "general_MILP_performance_or_all_input_certificate": false
+  },
+  "pdf_disclosure_scope": "여섯 비트의 64개 문자열과 같은 결정을 나타내는 8개 배정을 열거하고, 3변수 LP의 56개 활성 제약 조합에서 얻은 10개 정점을 정확한 유리수와 별도 하한 항등식으로 대조했다. 비용·배출의 교환비, 강건 가능성, 선언한 확률분포의 지표, 시설 개설과 사용의 차이 및 8개 해설을 검산했으며, 수치 허용오차·난수·실제 또는 합성 샷을 쓰지 않았다.",
+  "manuscript_review": {
+    "original_pages": 21,
+    "read_scope": "Complete educational Markdown text corresponding to all 20 frozen manuscript inputs, all eight exercises and worked answers, 40 glossary concepts and six reference entries. Source-author final computation/cross-reading records and selected official SDK plaintext were read statically. Actual all-page visual PDF QA belongs to the separate PDF reviewer; this scientific reviewer did not render or visually inspect the PDF.",
+    "exercise_page": 17,
+    "answer_page": 18,
+    "glossary_pages": [
+      19,
+      20
+    ],
+    "reference_page": 21,
+    "glossary_count_evidence": "40 L023-DEF identifiers in the full manuscript; the separate PDF reviewer confirmed 40 actual destinations on physical pages 19–20.",
+    "essential_conditions": [
+      "The problem contract distinguishes decision variables, input parameters, domains, objectives, equality/inequality constraints, units and acceptance. Optimality of a specified mathematical model does not establish customer relevance or input validity.",
+      "The exact-one reduction maps eight direct assignments bijectively to the valid-assignment subset of 64 six-bit labels. Workload, capacity, job-total cost and emissions have separate declared units. SDK/raw measurement ordering is not inferred from the tutorial MSB serialization.",
+      "Only the two assignments (0,0,1) and (1,1,0) satisfy the original capacities. Greedy cost seven and the omitted-all cost zero violate the original assignment/capacity contract.",
+      "For minimization, enlarging the feasible set gives a lower bound. The LP certificate is nonnegative on its declared feasible region and attained at (1,0,1/3); the fractional point is not a deployable indivisible assignment. The bound gap 2/3 and its defined relative value 1/12 differ from the actual error zero of the exact integer incumbent.",
+      "Pareto optimality from scalarization requires strictly positive weights. Nonconvex attainable objective sets can have unsupported Pareto points. The cost/emission conversion coefficient has units and rescales with the cost and emission units; the zero-weight tie case needs separate treatment.",
+      "Robust optimization fixes one assignment before the workload is known. The upper endpoint is worst only because the workload dependence is linear and the assignment coefficients are nonnegative. Capacities (4,4) are robust-infeasible; increasing to (5,4) changes the requirements and yields two robust-feasible assignments, not a unique one.",
+      "The known finite probability tables are exact educational distributions, not observed or synthetic shots. Conditional feasible metrics require positive feasible mass. The iid success formula assumes repeated independent trials with the same fixed success probability; tuning samples do not automatically constitute final independent evaluation.",
+      "The penalty guarantee assumes a nonempty feasible set, a finite objective range, nonnegative penalties zero on feasible points and a positive infeasible penalty gap. The strict sufficient inequality guarantees the global penalized minimizer is feasible, not that a practical optimizer finds it. No actual QUBO transformation or QAOA run is performed here.",
+      "The facility product constraint counts used facilities. Opening exactly P facilities with assignment<=opening allows idle opened facilities, so the stated two-facility counterexample has different feasible sets and minima zero versus ten.",
+      "Classiq 1.38.0 API and normalized-cost/trace behavior were examined statically. Model construction, synthesis, optimization parameters, sampled candidates and original business quality are distinct contracts. The two-choice unexecuted SDK toy is separate from this supply-chain model and the official P-Median dataset.",
+      "Classical comparison must use the same decision space, quality target and budget, including an efficient direct assignment representation. Whole cost includes input, formulation, encoding, compilation, tuning, final sampling, decoding and verification without double counting."
+    ]
+  },
+  "independent_recomputation": {
+    "script": "artifacts/recompute_l023.py",
+    "results": "reports/l023-independent-classical-checks.json",
+    "code_sha256": "2fcaa7697667a9acea8ec7314649c29276c8bf098e0918955294b377bcf61613",
+    "groups": 91,
+    "passed": 91,
+    "failed": 0,
+    "runtime": {
+      "implementation": "CPython",
+      "version": "3.9.6"
+    },
+    "exact_rational_checks": true,
+    "arithmetic": "fractions.Fraction and exact integers",
+    "tolerance": null,
+    "maximum_identity_residual": 0,
+    "maximum_dense_dimension": 3,
+    "residual_interpretation": "Exact Fraction/integer identities have zero residual and Boolean comparisons are exact. No floating-point numerical tolerance is used. This finite review is not a general MILP theorem, performance benchmark, proof-assistant certificate or external-solver execution.",
+    "scope": [
+      "Independent enumeration of 64 original binary labels and eight direct assignments, one-hot mapping, original feasibility, all eight cost/emission/load table rows and serialized labels 41/22.",
+      "Exact integer optimum, greedy infeasibility and the at-most-one omission counterexample.",
+      "Exact Cramer determinants for the 56 active triples of a three-variable LP, ten distinct feasible vertices, the optimum 22/3 at (1,0,1/3), and an independently evaluated affine coefficient certificate.",
+      "Incumbent upper/lower bounds, defined relative gap, actual exact optimization error, invalid rounding and positive/negative objective scaling.",
+      "Weighted cost/emission tie 3/8, preference on either side, cost-unit scaling and emission cap five; selected zero-weight and unsupported-Pareto logical counterexamples.",
+      "Capacity and workload changes, indivisibility subset sums, four nominal expanded-capacity assignments, two robust endpoint assignments and a changed-cost-argument counterexample.",
+      "Known uniform and skewed finite distributions, feasible/optimal probabilities and conditional means, zero-feasible-mass and invalid-table handling, plus a finite iid three-trial probability identity. No draws or shots.",
+      "Two-facility/two-customer opening-versus-use enumeration, product counting of unused facility rows, objective range zero to nineteen, strict penalty sufficient condition and a declared indicator-penalty example. The indicator example is not a constructed QUBO.",
+      "All eight worked exercise targets under the stated mathematical and execution conditions."
+    ],
+    "full_binary_labels": 64,
+    "reduced_assignments": 8,
+    "LP_dimension": 3,
+    "LP_active_triples": 56,
+    "LP_distinct_feasible_vertices": 10,
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0,
+    "source_author_full_suite_or_cross_Python_reproduction_rerun": false,
+    "SDK_Pyomo_model_synthesis_external_solver_backend_QPU_industry_DFT_executed": false,
+    "general_MILP_performance_or_all_input_certificate": false,
+    "selected_results": {
+      "original_feasible_labels": [
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "feasible_cost_emission_pairs": [
+        [
+          "11",
+          "3"
+        ],
+        [
+          "8",
+          "11"
+        ]
+      ],
+      "LP_value": "22/3",
+      "LP_optimizers": [
+        [
+          "1",
+          "0",
+          "1/3"
+        ]
+      ],
+      "LP_vertices": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1/2",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1/3"
+        ],
+        [
+          "0",
+          "1",
+          "2/3"
+        ],
+        [
+          "1/2",
+          "0",
+          "1"
+        ],
+        [
+          "1/2",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1/3"
+        ],
+        [
+          "1",
+          "0",
+          "2/3"
+        ],
+        [
+          "1",
+          "1/2",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "bound_gap": "2/3",
+      "defined_relative_bound_gap": "1/12",
+      "true_incumbent_error": "0",
+      "weighted_tie_mu": "3/8",
+      "robust_capacity_5_4_assignments": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "uniform_distribution": {
+        "raw_mean": "19/2",
+        "feasible_probability": "1/32",
+        "optimal_probability": "1/64",
+        "conditional_feasible_mean": "19/2",
+        "conditional_optimal_probability": "1/2"
+      },
+      "skewed_distribution": {
+        "raw_mean": "2/25",
+        "feasible_probability": "1/100",
+        "optimal_probability": "1/100",
+        "conditional_feasible_mean": "8",
+        "conditional_optimal_probability": "1"
+      },
+      "facility_opened_minimum": 0,
+      "facility_used_minimum": 10
+    }
+  },
+  "exercise_review": [
+    {
+      "id": "EX01",
+      "page": 18,
+      "result": "PASS",
+      "verified": "At-most-one permits the all-zero assignment with cost zero; it is not feasible for the original exactly-one problem."
+    },
+    {
+      "id": "EX02",
+      "page": 18,
+      "result": "PASS",
+      "verified": "The two feasible left assignments are (0,0,1), cost11/emission3, and (1,1,0), cost8/emission11. Greedy cost7 gives right workload5 and violates capacity4."
+    },
+    {
+      "id": "EX03",
+      "page": 18,
+      "result": "PASS",
+      "verified": "The affine certificate equals f-22/3, is nonnegative on the declared LP region and vanishes at (1,0,1/3). Bound gap2/3 and defined relative gap1/12 differ from the exact incumbent error0."
+    },
+    {
+      "id": "EX04",
+      "page": 18,
+      "result": "PASS",
+      "verified": "The weighted tie is mu=3/8 CU/EU. Multiplying cost by100 requires mu multiplied by100 for the same preferences. Emission cap5 retains cost11/emission3 only."
+    },
+    {
+      "id": "EX05",
+      "page": 18,
+      "result": "PASS",
+      "verified": "Workload(3,2,3) has no subset sum4, so capacities(4,4) cannot fit all tasks even though total load equals total capacity. Changing left capacity to5 permits AB-left; BC-left is also robust-feasible, and no uniqueness is claimed."
+    },
+    {
+      "id": "EX06",
+      "page": 18,
+      "result": "PASS",
+      "verified": "The skewed declared distribution has raw mean2/25=.08, feasible mass1/100 and conditional feasible mean8. Uniform64 has optimal mass1/64, feasible mass1/32 and conditional optimal mass1/2."
+    },
+    {
+      "id": "EX07",
+      "page": 18,
+      "result": "PASS",
+      "verified": "Exactly two opened facilities with idle use allowed gives minimum0; exactly two used facilities gives minimum10 in the stated two-customer counterexample."
+    },
+    {
+      "id": "EX08",
+      "page": 18,
+      "result": "PASS",
+      "verified": "20*1>19-0 satisfies the strict sufficient bound only when the original feasible set is nonempty. Original cost, constants, units, normalization, penalties and decoding must be restored before comparison."
+    }
+  ],
+  "source_author_record_separate": {
+    "reported_grouped_checks": 26,
+    "reported_primary_Python": "3.12.14",
+    "reported_copy_Python": "3.9.6",
+    "reported_exact_rational_checks": true,
+    "reported_numerical_tolerance": null,
+    "reported_maximum_matching_identity_residual": "0",
+    "reported_full_binary_labels": 64,
+    "reported_reduced_assignments": 8,
+    "reported_LP_dimension": 3,
+    "reported_LP_active_triples": 56,
+    "reported_cross_Python_JSON_equal_except_environment": true,
+    "reported_initial_correction": "The source author retained an initial25/26 result in which a newly added robust-uniqueness assertion was wrong. The final check correctly retains both AB-left and BC-left as robust-feasible under capacities(5,4). The final manuscript does not assert uniqueness.",
+    "reported_same_author_separate_method": "Recorded subset/difference-cost enumeration, LP primal/coefficient certificate, robust endpoint, facility and exact distribution/gap identities. These are same-author alternate-method checks, not a different person's independent experiment.",
+    "archiver_reran_source_program_two_environment_comparison_or_source_crosscheck": false,
+    "distinction": "The archival91-check program was separately written and executed once in CPython3.9.6. Inspected author records and prior read-only reviews are not claimed as new archival executions; finite check counts are not theorem or experimental counts."
+  },
+  "primary_source_checks": [
+    {
+      "reference": "R01",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "edition": "Stephen Boyd and Lieven Vandenberghe, Convex Optimization, Cambridge University Press(2004), official714-page PDF; seventh printing with corrections2009.",
+      "selected_physical_pages": [
+        4,
+        141,
+        142,
+        143,
+        144,
+        145,
+        160,
+        161,
+        191,
+        192,
+        193,
+        208
+      ],
+      "reviewed_claims": "Section4.1 terminology and equivalent scaling, section4.3 LP, sections4.7.3–4.7.4 Pareto/scalarization and Exercise4.15 Boolean LP relaxation. The lower-bound certificate is the tutorial's own algebra; the exercise is not represented as a printed full proof. Only selected passages were read, not the complete book."
+    },
+    {
+      "reference": "R02",
+      "url": "https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2014.00005/pdf",
+      "edition": "Andrew Lucas, Ising formulations of many NP problems, Frontiers in Physics2,5(2014), DOI10.3389/fphy.2014.00005.",
+      "selected_physical_pages": [
+        1,
+        2,
+        5
+      ],
+      "reviewed_claims": "QUBO/Ising terminology, auxiliary representation costs and section3 equations21–23 equality penalties with a sign convention for a profit objective. The tutorial's stated sufficient penalty bound is separately reasoned; mapping is not a solver or speedup guarantee.",
+      "access_limit": "The official HTML page opened, but later targeted HTML retrieval timed out; the official published PDF selected passages were accessible."
+    },
+    {
+      "reference": "R02 QAOA supplement",
+      "url": "https://arxiv.org/pdf/1411.4028v1",
+      "edition": "Edward Farhi, Jeffrey Goldstone and Sam Gutmann, A Quantum Approximate Optimization Algorithm, arXiv:1411.4028v1(2014-11-14),16pages; arXiv DOI distinguished from a journal DOI.",
+      "selected_physical_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reviewed_claims": "Diagonal objective, cost/mixing unitaries, parameterized state, expected objective and measurement. The source maximizes clause satisfaction; minimizing tutorial cost requires the declared sign convention. Ideal optimization over angles does not guarantee practical finite-budget progress."
+    },
+    {
+      "reference": "R03",
+      "url": "https://docs.classiq.io/user-guide/applications/optimization/problem-formulation",
+      "modeling_url": "https://docs.classiq.io/user-guide/applications/optimization/supported-modeling",
+      "version_url": "https://pypi.org/project/classiq/1.38.0/",
+      "edition": "Classiq1.38.0 released2026-12-01, documentation and selected archived distribution plaintext checked2026-12-02.",
+      "reviewed_claims": "Pyomo variables/constraints/objective, limited supported domains and expressions; CombinatorialProblem model/synthesis/optimized-parameter/sample boundaries and normalized_cost/cost_scale/cost_trace were statically read in selected archived1.38.0 source.",
+      "selected_source_ranges": "combinatorial_problem.py199–440; no import or execution.",
+      "access_limit": "The /optimization/index URL was inaccessible through the web tool; the canonical /optimization/ route and the two focused modeling pages were accessible. Python>=3.10,<3.14 is SDK metadata, not a claim of SDK compatibility for the CPython3.9 standard-library calculation."
+    },
+    {
+      "reference": "R04",
+      "url": "https://docs.classiq.io/explore/applications/logistics/facility_location/facility_location",
+      "edition": "Official Facility Location Problem(P-Median) documentation; pinned Library commit2cb08c3b6f4a29af6fed620f66f1a405066d42f3 attribution retained.",
+      "reviewed_claims": "Customer assignment and the product facility-count equation count actual use; the opening-variable alternative permits idle opened facilities. The lecture's two-customer counterexample correctly distinguishes them. Official stored example output is not this review's execution."
+    },
+    {
+      "reference": "R05/R06",
+      "reviewed_claims": "Current prerequisite attribution, source-author derivations, eight answers and40glossary entries compared in the complete text. The separate PDF reviewer checks actual public-link destinations; no new external industrial or physical result is introduced."
+    }
+  ],
+  "rights_and_source_scope": {
+    "source": "Authorized archival continuation of the independently authored educational series; private delivery and raw source-access evidence are excluded from public artifacts.",
+    "figures": "Two author-made tutorial diagrams: assignment network and the two-point objective space. This scientific review adds no external paper figure or experimental panel.",
+    "external_text": "The tutorial's own exposition is checked against selected primary sources; complete external papers, books, notebooks and SDK source are not added to public artifacts.",
+    "license": "No blanket license, exclusive-rights assertion or official Classiq endorsement is inferred."
+  },
+  "open_items": [
+    {
+      "id": "R001",
+      "state": "retained",
+      "scope": "SDK/Pyomo imports, model construction, synthesis, optimizer/backend/provider/QPU behavior, industrial customer optimization, materials/DFT and external-solver benchmarks remain unperformed. Small exact finite calculations do not certify general MILP performance or quantum advantage."
+    },
+    {
+      "id": "R002",
+      "state": "retained",
+      "scope": "No human manuscript review, external peer review or official Classiq certification is claimed. Agent authoring, prior cross-reading, archival exact checks and visual PDF QA are separate activities."
+    },
+    {
+      "id": "R003",
+      "state": "source_corrected",
+      "scope": "Final text preserves the source corrections to units, strictly positive versus zero scalarization weights and the absence of a robust-uniqueness claim. Initial source-author assertion failure and its correction remain attributed to that author's record. No new blocking scientific discrepancy found."
+    }
+  ],
+  "publication_prose_review": {
+    "KO_EN_summary": "Accurate framing: a small assignment model shows why feasible decisions, original units and objectives, certified bounds, preference choices and independent output validation must be specified before choosing an algorithm.",
+    "english_title_recommendation": "What Should We Optimize to Solve the Customer’s Problem?",
+    "no_general_quantum_advantage_or_device_execution_claim": true,
+    "next_lecture": "L024 remains unwritten and planned; this lecture does not claim an executed QUBO/Ising transformation."
+  }
+}

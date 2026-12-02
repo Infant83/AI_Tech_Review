@@ -1,0 +1,666 @@
+{
+  "lesson": "L023",
+  "review_type": "independent finite exact classical recomputation",
+  "program_sha256": "2fcaa7697667a9acea8ec7314649c29276c8bf098e0918955294b377bcf61613",
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.9.6"
+  },
+  "check_groups": 91,
+  "passed": 91,
+  "failed": 0,
+  "exact_rational_checks": true,
+  "arithmetic": "fractions.Fraction and exact integers",
+  "tolerance": null,
+  "maximum_identity_residual": 0,
+  "maximum_dense_dimension": 3,
+  "execution_scope": {
+    "full_binary_labels": 64,
+    "reduced_assignments": 8,
+    "LP_dimension": 3,
+    "LP_active_triples": 56,
+    "LP_distinct_feasible_vertices": 10,
+    "LP_method": "exact three-by-three Cramer determinants and a separate affine certificate",
+    "maximum_dense_matrix_dimension": 3,
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0,
+    "source_author_suite_rerun": false,
+    "SDK_Pyomo_external_solver_provider_QPU_industry_DFT_executed": false,
+    "general_MILP_performance_or_all_input_certificate": false
+  },
+  "selected_results": {
+    "original_feasible_labels": [
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "feasible_cost_emission_pairs": [
+      [
+        "11",
+        "3"
+      ],
+      [
+        "8",
+        "11"
+      ]
+    ],
+    "LP_value": "22/3",
+    "LP_optimizers": [
+      [
+        "1",
+        "0",
+        "1/3"
+      ]
+    ],
+    "LP_vertices": [
+      [
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1/2",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "1/3"
+      ],
+      [
+        "0",
+        "1",
+        "2/3"
+      ],
+      [
+        "1/2",
+        "0",
+        "1"
+      ],
+      [
+        "1/2",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1/3"
+      ],
+      [
+        "1",
+        "0",
+        "2/3"
+      ],
+      [
+        "1",
+        "1/2",
+        "0"
+      ],
+      [
+        "1",
+        "1",
+        "0"
+      ]
+    ],
+    "bound_gap": "2/3",
+    "defined_relative_bound_gap": "1/12",
+    "true_incumbent_error": "0",
+    "weighted_tie_mu": "3/8",
+    "robust_capacity_5_4_assignments": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "uniform_distribution": {
+      "raw_mean": "19/2",
+      "feasible_probability": "1/32",
+      "optimal_probability": "1/64",
+      "conditional_feasible_mean": "19/2",
+      "conditional_optimal_probability": "1/2"
+    },
+    "skewed_distribution": {
+      "raw_mean": "2/25",
+      "feasible_probability": "1/100",
+      "optimal_probability": "1/100",
+      "conditional_feasible_mean": "8",
+      "conditional_optimal_probability": "1"
+    },
+    "facility_opened_minimum": 0,
+    "facility_used_minimum": 10
+  },
+  "checks": [
+    {
+      "name": "64_binary_labels_and_8_direct_assignments",
+      "passed": true
+    },
+    {
+      "name": "exact_one_hot_bijection",
+      "passed": true
+    },
+    {
+      "name": "exactly_two_original_feasible_labels",
+      "passed": true
+    },
+    {
+      "name": "original_reduced_feasible_sets_match",
+      "passed": true
+    },
+    {
+      "name": "feasible_reduced_points",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_000",
+      "passed": true,
+      "actual": "10",
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_000",
+      "passed": true,
+      "actual": "7",
+      "expected": 7,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_000",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_001",
+      "passed": true,
+      "actual": "11",
+      "expected": 11,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_001",
+      "passed": true,
+      "actual": "3",
+      "expected": 3,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_001",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_010",
+      "passed": true,
+      "actual": "11",
+      "expected": 11,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_010",
+      "passed": true,
+      "actual": "8",
+      "expected": 8,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_010",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_011",
+      "passed": true,
+      "actual": "12",
+      "expected": 12,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_011",
+      "passed": true,
+      "actual": "4",
+      "expected": 4,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_011",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_100",
+      "passed": true,
+      "actual": "7",
+      "expected": 7,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_100",
+      "passed": true,
+      "actual": "10",
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_100",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_101",
+      "passed": true,
+      "actual": "8",
+      "expected": 8,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_101",
+      "passed": true,
+      "actual": "6",
+      "expected": 6,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_101",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_110",
+      "passed": true,
+      "actual": "8",
+      "expected": 8,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_110",
+      "passed": true,
+      "actual": "11",
+      "expected": 11,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_110",
+      "passed": true
+    },
+    {
+      "name": "cost_reduction_111",
+      "passed": true,
+      "actual": "9",
+      "expected": 9,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "emission_reduction_111",
+      "passed": true,
+      "actual": "7",
+      "expected": 7,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "load_reduction_111",
+      "passed": true
+    },
+    {
+      "name": "optimal_cost",
+      "passed": true,
+      "actual": "8",
+      "expected": "8",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "optimal_emission",
+      "passed": true,
+      "actual": "11",
+      "expected": "11",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "alternative_cost",
+      "passed": true,
+      "actual": "11",
+      "expected": "11",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "alternative_emission",
+      "passed": true,
+      "actual": "3",
+      "expected": "3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "optimal_serialized_integer",
+      "passed": true,
+      "actual": 41,
+      "expected": 41,
+      "exact_identity_residual": 0
+    },
+    {
+      "name": "alternative_serialized_integer",
+      "passed": true,
+      "actual": 22,
+      "expected": 22,
+      "exact_identity_residual": 0
+    },
+    {
+      "name": "greedy_lower_cost_but_infeasible",
+      "passed": true
+    },
+    {
+      "name": "EX01_omission_changes_problem",
+      "passed": true
+    },
+    {
+      "name": "LP_active_triples",
+      "passed": true,
+      "actual": 56,
+      "expected": 56,
+      "exact_identity_residual": 0
+    },
+    {
+      "name": "LP_distinct_vertices",
+      "passed": true,
+      "actual": 10,
+      "expected": 10,
+      "exact_identity_residual": 0
+    },
+    {
+      "name": "LP_unique_vertex_minimizer",
+      "passed": true
+    },
+    {
+      "name": "LP_value",
+      "passed": true,
+      "actual": "22/3",
+      "expected": "22/3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "LP_point_emission",
+      "passed": true,
+      "actual": "26/3",
+      "expected": "26/3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "affine_certificate_coefficient_zero",
+      "passed": true,
+      "actual": "8/3",
+      "expected": "8/3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "affine_certificate_coefficient_a",
+      "passed": true,
+      "actual": "-1/3",
+      "expected": "-1/3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "affine_certificate_coefficient_b",
+      "passed": true,
+      "actual": "11/3",
+      "expected": "11/3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "affine_certificate_coefficient_c",
+      "passed": true,
+      "actual": "11/3",
+      "expected": "11/3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "LP_certificate_nonnegative_all_vertices",
+      "passed": true
+    },
+    {
+      "name": "LP_certificate_attained",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "incumbent_bound_gap",
+      "passed": true,
+      "actual": "2/3",
+      "expected": "2/3",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "defined_relative_bound_gap",
+      "passed": true,
+      "actual": "1/12",
+      "expected": "1/12",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "incumbent_true_optimization_error",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "LP_rounding_both_directions_infeasible",
+      "passed": true
+    },
+    {
+      "name": "reduced_cost_constant_is_retained",
+      "passed": true
+    },
+    {
+      "name": "positive_affine_scaling_preserves_optimizer",
+      "passed": true,
+      "actual": "807",
+      "expected": "807",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "negative_scaling_reverses_preference",
+      "passed": true
+    },
+    {
+      "name": "EX04_weighted_tie",
+      "passed": true,
+      "actual": "97/8",
+      "expected": "97/8",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "weighted_preference_either_side",
+      "passed": true
+    },
+    {
+      "name": "EX04_cost_unit_scale_changes_mu",
+      "passed": true,
+      "actual": "2425/2",
+      "expected": "2425/2",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "EX04_emission_cap_five",
+      "passed": true
+    },
+    {
+      "name": "two_nondominated_Pareto_points",
+      "passed": true
+    },
+    {
+      "name": "zero_weight_dominated_tie_counterexample",
+      "passed": true
+    },
+    {
+      "name": "unsupported_Pareto_point_counterexample",
+      "passed": true
+    },
+    {
+      "name": "capacity_three_three_infeasible",
+      "passed": true
+    },
+    {
+      "name": "EX05_indivisibility_subset_sums",
+      "passed": true
+    },
+    {
+      "name": "EX05_total_capacity_not_sufficient",
+      "passed": true
+    },
+    {
+      "name": "nominal_expanded_capacity_four_assignments",
+      "passed": true
+    },
+    {
+      "name": "robust_two_assignments_not_unique",
+      "passed": true
+    },
+    {
+      "name": "robust_AB_assignment_cost_loads",
+      "passed": true
+    },
+    {
+      "name": "robust_BC_assignment_cost_loads",
+      "passed": true
+    },
+    {
+      "name": "capacity_increase_preserves_old_feasible_set",
+      "passed": true
+    },
+    {
+      "name": "changed_cost_input_changes_optimizer",
+      "passed": true
+    },
+    {
+      "name": "uniform_feasible_probability",
+      "passed": true,
+      "actual": "1/32",
+      "expected": "1/32",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "uniform_optimal_probability",
+      "passed": true,
+      "actual": "1/64",
+      "expected": "1/64",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "uniform_conditional_optimal_probability",
+      "passed": true,
+      "actual": "1/2",
+      "expected": "1/2",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "uniform_conditional_cost",
+      "passed": true,
+      "actual": "19/2",
+      "expected": "19/2",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "EX06_skewed_raw_cost",
+      "passed": true,
+      "actual": "2/25",
+      "expected": "2/25",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "EX06_skewed_feasible_probability",
+      "passed": true,
+      "actual": "1/100",
+      "expected": "1/100",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "EX06_skewed_conditional_cost",
+      "passed": true,
+      "actual": "8",
+      "expected": "8",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "conditional_metrics_undefined_without_feasible_mass",
+      "passed": true
+    },
+    {
+      "name": "invalid_probability_table_rejected_negative",
+      "passed": true
+    },
+    {
+      "name": "invalid_probability_table_rejected_unnormalized",
+      "passed": true
+    },
+    {
+      "name": "iid_three_trial_at_least_one_probability",
+      "passed": true,
+      "actual": "37/64",
+      "expected": "37/64",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "EX07_opened_exact_two_minimum",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "exact_identity_residual": 0
+    },
+    {
+      "name": "EX07_used_exact_two_minimum",
+      "passed": true,
+      "actual": 10,
+      "expected": 10,
+      "exact_identity_residual": 0
+    },
+    {
+      "name": "used_facility_product_counts_empty_rows",
+      "passed": true
+    },
+    {
+      "name": "raw_cost_minimum",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "raw_cost_maximum",
+      "passed": true,
+      "actual": "19",
+      "expected": "19",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "EX08_penalty_twenty_sufficient",
+      "passed": true
+    },
+    {
+      "name": "finite_indicator_penalty_global_minimizer_feasible",
+      "passed": true
+    },
+    {
+      "name": "penalty_does_not_create_missing_feasible_points",
+      "passed": true
+    },
+    {
+      "name": "squared_boundary_is_not_inequality_penalty",
+      "passed": true
+    }
+  ]
+}
