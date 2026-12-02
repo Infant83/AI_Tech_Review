@@ -23,3 +23,5 @@ T 게이트와 H–위상–H 회로의 확률은 자체 상태벡터 계산으�
 
 - 문서 ID: `2026-12-02-t-gate-cost-explainer-en`
 - [영문판 읽기·필기](https://infant83.io/AI_Tech_Review/lectures/reader/?id=2026-12-02-t-gate-cost-explainer-en&lang=en) · [영문 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-02-t-gate-cost-explainer-en.pdf)
+
+영어·한국어 렉처 목록과 검색, 데스크톱·모바일 필기 화면에서 영문판을 확인했다. 공개한 두 PDF의 해시는 검토한 자료와 일치했다. [조판·번역 검수](reports/production-review-en.md)와 [공개본 검증](reports/live-publication-review-en.json)에 증거를 남긴다.
