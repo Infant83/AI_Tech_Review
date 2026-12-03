@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "review_role": "source_pasqal",
+  "public_editorial_role": "source-review",
+  "owner": "AEDAUT",
+  "checked_on": "2026-12-03",
+  "status": "primary_source_review_complete_with_public_data_access_limitation",
+  "independent_reproduction": false,
+  "review_scope": [
+    "Attached 2026-12-02 brief text and public source links",
+    "Full 47-page arXiv v1 retrieved; main text and claim-relevant appendices D, E, G, I checked",
+    "Official repository documentation, Table 4 reference CSV and current commit inspected without executing research code",
+    "Official company release and NeurIPS listing/poster record checked",
+    "Existing reviews and interest map read for bounded editorial connections"
+  ],
+  "paper": {
+    "title": "Neutral-atom quantum features as complementary structural encodings for graph learning",
+    "authors": [
+      "Mathieu Garrigues",
+      "Igor O. Sokolov",
+      "Matthias Hecker",
+      "Lorenzo Moro",
+      "Shaheen Acheche"
+    ],
+    "equal_contributors": [
+      "Mathieu Garrigues",
+      "Igor O. Sokolov"
+    ],
+    "affiliation": "Pasqal",
+    "version": "arXiv:2611.08821v1",
+    "submitted_utc": "2026-11-06T00:24:27Z",
+    "url": "https://arxiv.org/abs/2611.08821v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.08821v1",
+    "pdf_sha256": "44042c243f83ef950e4b5fe92156d644d1c10a02798040e45904e0f74b5c6131",
+    "page_count": 47,
+    "publication_status": "Accepted at NeurIPS 2026, supported by author record and official conference title/poster listing. Final proceedings publication date, volume/pages and individual OpenReview decision were not independently confirmed.",
+    "aps_reference": "M. Garrigues, I. O. Sokolov, M. Hecker, L. Moro, and S. Acheche, Neutral-atom quantum features as complementary structural encodings for graph learning, arXiv:2611.08821v1 (2026).",
+    "aps_author_rule": "All five authors; repository default is all authors up to 20."
+  },
+  "sources": [
+    {
+      "id": "paper",
+      "url": "https://arxiv.org/html/2611.08821v1",
+      "locations": [
+        "Secs. 2.2–2.5, 4.1–4.2 and 6",
+        "Table 4 (PDF p. 9)",
+        "Apps. D.1/D.3/D.4, E.2/E.5, G, I.2–I.5"
+      ]
+    },
+    {
+      "id": "code",
+      "url": "https://github.com/pasqal-io/Quantum-Graph-Features",
+      "commit": "ec00573c1ac34c2ea0f079e9cd1cfd515a27fd5a",
+      "commit_date_utc": "2026-11-06T11:17:09Z"
+    },
+    {
+      "id": "esa_protocol",
+      "url": "https://github.com/pasqal-io/Quantum-Graph-Features/blob/ec00573c1ac34c2ea0f079e9cd1cfd515a27fd5a/experiments/esa/README.md"
+    },
+    {
+      "id": "esa_numbers",
+      "url": "https://github.com/pasqal-io/Quantum-Graph-Features/blob/ec00573c1ac34c2ea0f079e9cd1cfd515a27fd5a/experiments/esa/expected/mutag_summary.csv"
+    },
+    {
+      "id": "stats",
+      "url": "https://github.com/pasqal-io/Quantum-Graph-Features/blob/ec00573c1ac34c2ea0f079e9cd1cfd515a27fd5a/experiments/stats/README.md"
+    },
+    {
+      "id": "company",
+      "url": "https://investors.pasqal.com/news-releases/news-release-details/pasqal-researchers-show-neutral-atom-quantum-computing-can-add",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "conference_listing",
+      "url": "https://neurips.cc/Downloads/2026"
+    },
+    {
+      "id": "conference_poster",
+      "url": "https://neurips.cc/virtual/2026/loc/paris/poster/154642",
+      "observed": "HTTP 200 through direct HTTPS; generic poster URL redirects to Paris record. Web extraction tool could not parse this record."
+    },
+    {
+      "id": "conference_dates",
+      "url": "https://neurips.cc/Conferences/2026"
+    },
+    {
+      "id": "paper_license",
+      "url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html"
+    },
+    {
+      "id": "code_license",
+      "url": "https://github.com/pasqal-io/Quantum-Graph-Features/blob/ec00573c1ac34c2ea0f079e9cd1cfd515a27fd5a/LICENSE.md"
+    }
+  ],
+  "table4": {
+    "dataset": "MUTAG, 188 molecular graphs; mutagenicity classification",
+    "backbone": "Edge Set Attention (ESA)",
+    "classical_features": "RWSE* = random walk structural encoding plus ring-membership features; original atom/bond attributes retained",
+    "metric": "positive-class binary F1 (Table 2 instead uses macro F1)",
+    "evaluation": "10 stratified folds × seeds 1–5 = 50 trials; same fixed folds across feature sets; test fold k, validation fold k+1; standardization and checkpoint selection use training/validation data",
+    "uncertainty": "Mean ± population standard deviation over 50 trials (ddof=0), not SEM or confidence interval",
+    "rows": [
+      {
+        "method": "RWSE* baseline",
+        "fusion": "baseline",
+        "mean": 0.905,
+        "sd": 0.045,
+        "reference_csv_mean": 0.905433,
+        "reference_csv_sd_ddof0": 0.045069
+      },
+      {
+        "method": "RWSE* + HW-AFM",
+        "fusion": "concatenation",
+        "mean": 0.907,
+        "sd": 0.047,
+        "reference_csv_mean": 0.906892,
+        "reference_csv_sd_ddof0": 0.047296
+      },
+      {
+        "method": "RWSE* + HW-AFM",
+        "fusion": "gated fusion",
+        "mean": 0.92,
+        "sd": 0.044,
+        "reference_csv_mean": 0.9197,
+        "reference_csv_sd_ddof0": 0.044238
+      },
+      {
+        "method": "RWSE* + AFM + FM (emulated)",
+        "fusion": "gated fusion",
+        "mean": 0.922,
+        "sd": 0.042
+      }
+    ],
+    "critical_protocol_note": "Whole hardware acquisition used four times. Official ESA documentation says Table 4 HW rows use only three released time coordinates, 305/512/4000 ns (715 ns omitted), in ZZ=4C convention with clipping to [-1,1]. Do not identify the .920 ESA result with a four-time ESA input.",
+    "interpretation_ko": "단순 연결의 0.907과 학습형 게이트 결합의 0.920을 함께 보여 주면 특징 취득과 고전 학습의 역할을 구별할 수 있다. 0.015 상승은 해당 SD보다 작으며, SD 크기만으로 별도의 유의성 검정을 대신하지 않는다.",
+    "caption_consistency_check": {
+      "actual_paper_pdf_sha256": "44042c243f83ef950e4b5fe92156d644d1c10a02798040e45904e0f74b5c6131",
+      "actual_paper_location": "arXiv:2611.08821v1, PDF page 9, Table 4",
+      "actual_caption_metric": "binary F1",
+      "official_code_note": "The pinned ESA README retains a comment contrasting actual binary F1 with a macro-F1 caption. That stale comment is not evidence that the currently retrieved v1 caption still says macro-F1.",
+      "final_pdf_wording": "원 논문 표 4와 공식 ESA 문서의 실제 지표는 양성 클래스의 이진 F1이다.",
+      "final_wording_verified": true
+    }
+  },
+  "hardware_and_cost": {
+    "device": "Pasqal Fresnel neutral-atom QPU",
+    "graphs": 188,
+    "quench_regime": "AFM only on hardware",
+    "acquisition_times": 4,
+    "reported_total_shots_approx": 650000,
+    "reported_wall_time_qpu_days_approx": 7.5,
+    "effective_rate_hz_approx": 1,
+    "rate_includes": [
+      "register loading",
+      "rearrangement",
+      "readout"
+    ],
+    "typical_shots_per_graph_time": 874,
+    "shot_budget_basis": "CLT estimate, empirical maximal variance .06, absolute correlation tolerance .03, simultaneous confidence target 95%; not a model-accuracy confidence interval",
+    "cost_boundary": "QPU feature acquisition time is not full end-to-end research elapsed time, energy cost or monetary cost. Layout, classical training and model selection need separate accounting.",
+    "transfer_check": "Compressed RRWP+HW-AFM_stat differs from the analogous emulated hybrid by no more than .01 macro F1 on all six MUTAG backbones. Full series differs by no more than .014 on five of six; GCN differs by .041.",
+    "no_hardware_evidence_for": [
+      "FM features",
+      "ZINC benchmark sweep",
+      "OLED excited-state energies",
+      "quantum speed or energy advantage"
+    ]
+  },
+  "emulation_boundary": {
+    "datasets": [
+      "MUTAG",
+      "ZINC* subset: 11368 graphs; train/validation/test 9475/946/947"
+    ],
+    "regimes": [
+      "AFM",
+      "FM"
+    ],
+    "sampling": "20 times from .1 to 4 microseconds; 1000 sampled shots per time; dynamics noiseless but features shot-sampled",
+    "backend": "State vector for N<25; MPS for larger graphs with controlled truncation",
+    "reported_compute": "About 14 A100 GPU-days for MUTAG and 800 A100 GPU-days for the two-regime ZINC* run; different workload from hardware MUTAG/AFM/four-time acquisition, so not a speedup ratio",
+    "headline_10_of_12": "Fixed classical RRWP champion versus compressed AFM+FM emulation hybrid across six backbones and two datasets; not 12 QPU trials. Most cell gaps are within cross-fold variation and architectures share splits.",
+    "geometry": "QPU encodes graph topology through a specified 2D register layout; it does not encode bond type or measure the molecule’s electronic density. Alternative valid placements change features."
+  },
+  "dates_and_public_availability": {
+    "arxiv_submission": "2026-11-06",
+    "company_release": "2026-12-01",
+    "sydney_main_conference": "2026-12-06 through 2026-12-12",
+    "paris_satellite_conference": "2026-12-09 through 2026-12-13",
+    "paris_presentation": "2026-12-10, scheduled according to company release; actual presentation has not yet occurred at check date",
+    "poster_metadata": "Official poster JSON-LD lists datePublished 2026-09-25 and dateModified 2026-11-30; neither establishes first public accessibility or final proceedings date.",
+    "code": "Public repository and reference CSV are accessible at the recorded commit",
+    "data": "README names Zenodo DOI 10.5281/zenodo.23099924 and says downloads work once published. Direct API request returned 404 on check date; large feature/raw-data downloads were not established as publicly available.",
+    "zenodo_api": "https://zenodo.org/api/records/23099924"
+  },
+  "rights_review": {
+    "paper": "arXiv.org perpetual non-exclusive distribution license; no CC reuse license was established for the paper or its original figures.",
+    "software": "PASQAL OPEN-SOURCE SOFTWARE LICENSE AGREEMENT (MIT-derived), with retained notice and research/academic-only patent grant language; do not label simply MIT.",
+    "data": "README says Zenodo data use the same Pasqal license, but record was not accessible for independent inspection.",
+    "recommended_display": "Use an independently laid-out compact factual table with the three selected ESA means/SDs and an APS paper reference plus the pinned code-protocol source. Identify it as an editorial table of reported values; do not imply original-figure reuse permission, CC licensing or independent experimental reproduction.",
+    "original_brief": "The attached source text describes its plot as a redraw of Table 4. The arXiv license alone is not evidence of permission for unrestricted republication of third-party expressive content; retain only necessary reported facts and original editorial expression."
+  },
+  "editorial_focus": {
+    "title_ko": "양자 측정 특징을 분자 분류기에 섞는 법과 그 비용",
+    "title_en": "Combining measured quantum features with a molecular classifier",
+    "focus_ko": "0.905→0.907→0.920의 세 행으로 측정 특징의 존재와 학습형 결합의 효과를 나누어 설명한다. 작은 점수 상승을 약 65만 샷·7.5 QPU일의 취득과 연결하고, 같은 입력·골격 분할·총비용으로 다음 비교를 제안한다.",
+    "focus_en": "The useful comparison is baseline, concatenation and gated fusion: .905, .907 and .920 binary F1. It shows how a classical model uses fixed measured descriptors, while the gain remains small relative to fold-and-seed variation. The acquisition budget sets a concrete next question for matched-input, scaffold-held-out evaluation.",
+    "existing_connections": [
+      {
+        "id": "2026-09-04_quantum-advantage-evidence-ledger",
+        "url": "https://infant83.io/AI_Tech_Review/reviews/2026-09-04_quantum-advantage-evidence-ledger/",
+        "relation": "Parallel evidence: compare a defined output and its whole acquisition cost; do not turn feature concordance into time advantage."
+      },
+      {
+        "id": "2026-09-09_quantum-resource-aware-workflows",
+        "url": "https://infant83.io/AI_Tech_Review/reviews/2026-09-09_quantum-resource-aware-workflows/",
+        "relation": "Follow the existing matched-input ML question; .015 binary F1 and QPU acquisition are separate evidence dimensions."
+      },
+      {
+        "id": "2026-10-20_quantum-machine-learning-lecture-series",
+        "url": "https://infant83.io/AI_Tech_Review/lectures/quantum-machine-learning/lectures-10-generalization-and-benchmarking.html",
+        "relation": "Explain shared folds, matched feature inputs and uncertainty; scaffold split is a proposed extension, not this paper’s performed protocol."
+      }
+    ],
+    "interest_map_effect": "Adds a measured-feature case to the existing question about useful output at matched input and total budget; no priority change or new deep review is required.",
+    "proposed_oled_extension": "A matched-input, molecule-scaffold-held-out comparison for an excited-state target is an editorial proposal. This study supplies no OLED property result."
+  },
+  "required_editorial_fixes": [
+    "Label Table 4 values as ESA binary F1 and ±SD; do not conflate with six-backbone macro F1.",
+    "Separate four-time QPU acquisition from three-time ESA hardware inputs.",
+    "Describe the .922 emulator AFM+FM result separately from the .920 hardware AFM result.",
+    "Do not call the 10-of-12 emulation comparison 12 QPU wins.",
+    "Distinguish announced data DOI from verified public data availability.",
+    "Use all five paper authors in the formal bibliography and arXiv v1 unless final proceedings metadata is actually confirmed.",
+    "Keep original issue date, new editorial date, arXiv submission, company release and future event dates distinct.",
+    "Do not claim speed, energy or general molecular-learning advantage; preserve layout dependence and the small-effect caveat."
+  ],
+  "validation_limits": [
+    "No local PDF rendering",
+    "No research software installation or experiment execution",
+    "No raw multi-GB dataset downloaded",
+    "No hardware use or independent reproduction",
+    "No legal reuse permission beyond observed source notices established"
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "review_date": "2026-12-03",
+  "team": "Agentic Editorial and Authoring Team (AEDAUT)",
+  "role": "scientific-review",
+  "scope": {
+    "source_original": "2026-12-03.original.pdf: all 2 pages; original.txt and all six original-links.json entries read and independently checked against PDF link annotations",
+    "primary_sources": "arXiv v1 abstract, HTML, PDF main text, figure captions and axis text, computational details and availability statements for both chemistry papers; official license links; arXiv dated recent list; official Zenodo API metadata",
+    "existing_reviews_read": [
+      "2026-09-10_cash-qse-classical-quantum-chemistry/reports/final_review.md: complete Korean body, §§1–8 and references",
+      "2026-10-21_sparse-reference-quantum-chemistry/reports/2026-10-21_sparse-reference-quantum-chemistry_final_review.md: complete Korean body, §§1–12 and references"
+    ],
+    "not_performed": [
+      "Independent reproduction of source calculations",
+      "QPU execution",
+      "Local rendering, builds or experiments",
+      "Human scientific review",
+      "Changes to existing articles"
+    ],
+    "figure_review_limit": "PDF text/caption/axis extraction only; rendered figure and final publication layout review remains with ADOPT/root."
+  },
+  "model_provenance": {
+    "public_file": "model-chemistry-public.json",
+    "captured_from": "own CODEX_THREAD_ID via capture_ai_model_provenance.py",
+    "requested_role_source_chemistry": "Unsupported public editorial role; no output written on that attempt. Successful capture uses allowed scientific-review role.",
+    "recorded_model_id": "gpt-6.1-sol",
+    "recorded_reasoning_effort": "ultra",
+    "evidence_kind": "turn_context",
+    "limit": "Client-setting record only; no inference about backend weights or original DQB authorship."
+  },
+  "overall_verdict": {
+    "original_chemistry_core_claims": "Supported by the two source preprints. No substantive numerical or execution-level correction needed for the original chemistry summaries.",
+    "editorial_clarifications": [
+      "Define electronic configurations as distinct accepted occupation bitstrings, rather than individual bits, qubits or total shots.",
+      "Define the 50% reference as the fixed-electron-number, zero-magnetization sector used in Lanczos, rather than the entire qubit Hilbert space.",
+      "Name ibm-phoenix for the Nighthawk r2 comparison; keep its Fig.3 results separate from ibm-kingston AQC tests.",
+      "Describe the existing 3%/17% bars as a separate presentation of approximate numbers reported in the authors’ prose; the figure is not an independent result.",
+      "Keep OLED/material extensions as AEDAUT proposals rather than demonstrated molecular or device results."
+    ]
+  },
+  "papers": [
+    {
+      "id": "2612.00460v1",
+      "url": "https://arxiv.org/abs/2612.00460v1",
+      "pdf": "https://arxiv.org/pdf/2612.00460v1",
+      "html": "https://arxiv.org/html/2612.00460v1",
+      "authors": [
+        "Matthew Bruenning",
+        "Amarnath Chakraborty",
+        "Pontus Laurell"
+      ],
+      "title": "Benchmarking sample-based Krylov quantum diagonalization for Hubbard models on near-term superconducting quantum computers",
+      "aps_reference": "M. Bruenning, A. Chakraborty, and P. Laurell, Benchmarking sample-based Krylov quantum diagonalization for Hubbard models on near-term superconducting quantum computers, arXiv:2612.00460v1 (2026).",
+      "first_submission_utc": "2026-11-30T22:21:25Z",
+      "announcement_list_date": "2026-12-02",
+      "announcement_evidence": "https://arxiv.org/list/quant-ph/pastweek?show=2000 : Wed, 2 Dec 2026 section, entry [119]",
+      "pdf_printed_date": "2 December 2026",
+      "html_printed_date": "November 30, 2026",
+      "version_note": "Only v1 is listed; printed date difference is not evidence of v2. No journal reference is shown.",
+      "rights": {
+        "paper_license": "arXiv perpetual, non-exclusive license to distribute",
+        "paper_license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
+        "figure_permission": "No general downstream figure reuse grant established by this license.",
+        "data_doi": "10.5281/zenodo.24665600",
+        "data_license": "CC BY 4.0",
+        "data_license_evidence": "https://zenodo.org/api/records/24665600 : metadata.license.id=cc-by-4.0",
+        "data_publication_date": "2026-11-29",
+        "software_url": "https://github.com/mbruenning/SKQD_FermiHubbard",
+        "software_license": "No explicit repository license identified on the root page; no software was reused."
+      },
+      "checked_findings_ko": [
+        {
+          "claim": "8격자점, U/t=4의 반충전 사슬에서 기준 대칭부문 50%가량으로 대각화할 때 상대오차는 무잡음 Aer 약3%, Nighthawk r2 약17%, 차이는 약14%p다.",
+          "location": "PDF p5 §III; Fig.3(c) p6; HTML §III paragraphs after Fig.3"
+        },
+        {
+          "claim": "기준 차원은 D_exact=C(8,4)^2=4,900이다. 16큐비트 전체 65,536차원과 다르다. 50%는 약2,450개의 서로 다른 점유기저다.",
+          "location": "PDF pp2–3 §II; Fig.3 caption p6; numerical dimensions are elementary evaluation of the source formula"
+        },
+        {
+          "claim": "회로당 샷 M, Krylov 차원 K, 후선택 후 고유 비트열 수 D_proj는 다르다. K를 고정하면 샷 증가가 수렴에 유리하지만 D_proj에 따른 수렴은 크게 달라지지 않았다.",
+          "location": "PDF p3 Eqs.(2)–(5); p5 §III; Fig.3/4 p6"
+        },
+        {
+          "claim": "Fig.3의 Nighthawk r2는 ibm-phoenix다. 사용한 다른 기기는 ibm-kingston(Heron r2), ibm-boston(Heron r3)이며, Kingston AQC 비교는 L=10의 Fig.5다.",
+          "location": "PDF p4 §II iv; Fig.5 p7"
+        }
+      ],
+      "important_source_precision": "원문 §II의 Hamming weight=L/2는 각 spin block에 해당한다. 전체2L비트열의 해밍가중치는 L이다. N_up=N_down=L/2를 고정하는 것은 총스핀 S² 보존을 직접 검증한 것과 같지 않으므로 공개 설명은 전자수·스핀 z성분 부문으로 쓴다.",
+      "original_dqb_judgment": "3/17%와14%p,8격자점,50% 및 샷/고유배치의 구분은 맞다. 50%의 분모와 실제 기기ID를 새 편집글에서 명료하게 쓰면 충분하다. 원문 그림3(c)는 PDF p6, 본문 수치 p5로 기존 링크는 맞다.",
+      "independent_bar_chart_judgment": "본문의 두 근삿값을 별도 막대로 표시한 것은 원 Fig.3(c) 곡선 자체의 복제와 구별해야 한다. 캡션에 저자 보고·근삿값·조건·자체 표시를 밝히고 원그림 복제/새 실험/정확한 그래프 digitization이라고 부르지 않는다. 권리 판단을 단순화하려면 사실표를 사용한다. 데이터 재도표를 실제로 한다면 데이터셋의 별도 CC BY 4.0 크레딧을 붙인다."
+    },
+    {
+      "id": "2612.00335v1",
+      "url": "https://arxiv.org/abs/2612.00335v1",
+      "pdf": "https://arxiv.org/pdf/2612.00335v1",
+      "html": "https://arxiv.org/html/2612.00335v1",
+      "authors": [
+        "Ella L. Turtle",
+        "Maria-Andreea Filip",
+        "Hugh G. A. Burton"
+      ],
+      "title": "Quantum adiabatic state preparation for double excitations",
+      "aps_reference": "E. L. Turtle, M.-A. Filip, and H. G. A. Burton, Quantum adiabatic state preparation for double excitations, arXiv:2612.00335v1 (2026).",
+      "first_submission_utc": "2026-11-30T20:45:01Z",
+      "announcement_list_date": "2026-12-02",
+      "announcement_evidence": "https://arxiv.org/list/quant-ph/pastweek?show=2000 : Wed, 2 Dec 2026 section, entry [121]",
+      "pdf_printed_date": "December 2, 2026",
+      "html_printed_date": "November 30, 2026",
+      "version_note": "Only v1 is listed; no journal reference is shown.",
+      "rights": {
+        "paper_license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "paper_license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "figure_note": "No external figure is reproduced in this review. Credit, source/license link and changes would be required for reuse; no third-party exception was identified in the captions read.",
+        "data_doi": "10.5281/zenodo.24664825",
+        "data_license": "CC BY 4.0",
+        "data_license_evidence": "https://zenodo.org/api/records/24664825 : metadata.license.id=cc-by-4.0",
+        "data_publication_date": "2026-11-29"
+      },
+      "checked_findings_ko": [
+        {
+          "claim": "4준위의 가상 광자 모드(n=0,1,2,3)는 보조2큐비트로 표현하며, 이중여기를 향한 초기 광자수는 n=2다. 실제 광학 실험을 수행한 뜻이 아니다.",
+          "location": "PDF p2 Eqs.(4)–(8), following paragraph"
+        },
+        {
+          "claim": "에틸렌(ethene)은 CAS-SCF aug-cc-pVDZ의 (4e,4o)=(σ,π,π*,σ*) 활성공간이다. 목표는 (π)^2→(π*)^2 이중여기다.",
+          "location": "PDF p6 Molecular double excitation in ethene; Fig.4 caption"
+        },
+        {
+          "claim": "T>300원자단위에서 F>95%는 무잡음 Trotter 시간진화의 수치 모사 보고다. T는 장치 벽시계 실행시간이 아니다. QPE는 후속 용도이며 여기서 실행하지 않았다.",
+          "location": "PDF p7, paragraph immediately before Conclusions; Fig.4(b) p6"
+        },
+        {
+          "claim": "실제 QPU 실행은4큐비트 허버드 이량체의 ibm_kingston(Heron R2) 실험이며, 최종 전자에너지는 완전혼합상태 근처다. 분자 QPU 성공 결과로 읽으면 안 된다.",
+          "location": "PDF pp5–6 Fig.3 and text; Computational details p7"
+        },
+        {
+          "claim": "Kingston은156큐비트 칩이며4큐비트 회로33복제에 각303측정을 사용해 실행당총9,999샷이다. 이 복제수와 샷수는 분자의 활성공간이나 충실도가 아니다.",
+          "location": "PDF p7 Computational details, final paragraph"
+        }
+      ],
+      "original_dqb_judgment": "원DQB는 무잡음 분자 모사와 잡음에 약한 모형 QPU 결과, QPE 미실행을 이미 정확히 나눈다. 단순화한 이중여기 설명은 π²→π*²로 표기하면 더 명료하다. Fig.3은PDF p5, Fig.4는p6이므로 기존#page=6은분자그림을 정확히가리킨다."
+    }
+  ],
+  "reuse_policy_evidence": [
+    {
+      "url": "https://info.arxiv.org/help/license/reuse.html",
+      "location": "Can I reuse figures from an arXiv paper?; Do I need arXiv’s permission to repost the full text?",
+      "finding": "arXiv 비독점 라이선스 자체는 후속 이용허락을 부여하지 않는다. 논문 라이선스와 데이터셋 라이선스를 분리했다."
+    }
+  ],
+  "connections_to_existing_reviews": [
+    {
+      "article": "2026-09-10_cash-qse-classical-quantum-chemistry",
+      "url": "https://infant83.io/AI_Tech_Review/reviews/2026-09-10_cash-qse-classical-quantum-chemistry/",
+      "sections": "§§2–6,8",
+      "connection": "CASH-QSE는 고전 블록을 재측정하지 않고 유용한 보정과 측정분산을 설계한다. SKQD는 측정에서 얻은 점유기저로 고전 행렬을 줄인다. 함께 읽으면 회로·샷·고전 대각화 비용을 별도로 묻는 이유가 분명해진다. 서로 같은 알고리즘이거나 자동 결합되는 파이프라인으로 표현하지 않는다."
+    },
+    {
+      "article": "2026-10-21_sparse-reference-quantum-chemistry",
+      "url": "https://infant83.io/AI_Tech_Review/reviews/2026-10-21_sparse-reference-quantum-chemistry/",
+      "sections": "§§3–4,6–8,10",
+      "connection": "희소 기준과 혼합 추정량 리뷰는 제출샷·후선택 수락률·상태 준비·확률에서 에너지로의 변환을 분리한다. 12/3에서는 그 관점을 고유비트열 수와 목표상태 충실도에 적용할 수 있다. 기존 추정량의 고유상태·부호 조건을 일반 들뜬상태 EXASP와 동일시하지 않는다."
+    }
+  ],
+  "suggested_editorial_focus": {
+    "ko": "양자화학의 계산비용은 측정을 몇 번 했는지에서 끝나지 않는다. 같은 수의 서로 다른 전자배치를 확보했을 때 유용한 부분공간을 얼마나 만들었는지, 그 결과를 읽기 전에 목표상태를 실제로 준비했는지를 함께 물을 수 있다. SKQD의14%p 격차와 EXASP의무잡음·QPU차이는 이 두 단계를 구체화한다. 기존 CASH-QSE·희소기준 리뷰의 비용 분담 논의에 연결하되, 세 방법의 가속률을 합치거나 OLED성능으로 확대하지 않는다.",
+    "en": "A quantum chemistry cost comparison must track what the measurements contribute: which distinct occupation configurations enter the classical subspace, and whether the intended electronic state can be prepared on hardware. The SKQD hardware gap and the different simulation/hardware outcomes of multi-photon EXASP make these two questions concrete. Link the existing CASH-QSE and sparse-reference reviews through their accounting of preparation, measurement and classical work; do not imply that the methods have been combined or that OLED performance has been demonstrated."
+  },
+  "evidence_files": [
+    {
+      "file": "2612.00335v1.pdf",
+      "sha256": "5cb6ca399a5c49a52f98c7b0311bb52b86048b2ce625faf4ccec289e65b50a13"
+    },
+    {
+      "file": "2612.00335v1.txt",
+      "sha256": "390eb61ce92dde0331e2f815f3cc0936f13e15f8f73e3493d2ade170f2640af4"
+    },
+    {
+      "file": "2612.00460v1.pdf",
+      "sha256": "6d9c97a6b717f78170a642bb03bcf1ba0643b2c282a5cf4140d51caf7e1d8e4f"
+    },
+    {
+      "file": "2612.00460v1.txt",
+      "sha256": "167c51c16a097d48932afd3a94936579876139b1b5681538dc4662bc1c5891ed"
+    },
+    {
+      "file": "arxiv-nonexclusive.html",
+      "sha256": "1991765e2079370736d4dedf217375799ad19aab6700ebdf42ae3dd84690067a"
+    },
+    {
+      "file": "arxiv-reuse.html",
+      "sha256": "04cc8e9b175abe189d5278f4318763271373aa5d6c9ae8df4fb69d44f6308e96"
+    },
+    {
+      "file": "original-independent-extraction.txt",
+      "sha256": "1f0fcdf5ab360dcd2c65cbeb82fa4f7cb436a96b0d6b5685543655888bea87e0"
+    },
+    {
+      "file": "quant-ph-pastweek.html",
+      "sha256": "d33f480747b30dc41190287666a86a59f4156ad5777f1341bc5e9722c9bb39ef"
+    },
+    {
+      "file": "skqd-abs.html",
+      "sha256": "4b69efccaa3f393e11441f956692a4ea63221d42a1628118d85bc41abe303c09"
+    },
+    {
+      "file": "skqd-html.html",
+      "sha256": "dd00eeb945eb9ecd70bdf0bc09853b4281fbc9c686d37841a0b9d79fd868a0f9"
+    },
+    {
+      "file": "turtle-abs.html",
+      "sha256": "678a80a2b0162b20f01b998a78fa2caf628053cd0608083b88d855f530b142bd"
+    },
+    {
+      "file": "turtle-html.html",
+      "sha256": "500f04865f218e31486ba73716938923ab75a5c0846d9b778db51cf9c90861ff"
+    },
+    {
+      "file": "zenodo-24664825.json",
+      "sha256": "37dd0828b55c6b59e5b6de4103109c0491c35d72fa9fb21a85d2a3348edf7d3e"
+    },
+    {
+      "file": "zenodo-24665600.json",
+      "sha256": "7c1dd0a8c206afc677242c60ebc0948bbca527d6ddc6292e4a2055518a49d82d"
+    }
+  ],
+  "original_pdf_sha256": "426d85b40a82804175fd423fc41b48925ad1ee26b06c6e0607c1e4661612fcee",
+  "publication_status": "Research handoff only. No publication, rendering, scientific reproduction or human audit claimed."
+}

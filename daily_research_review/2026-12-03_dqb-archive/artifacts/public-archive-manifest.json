@@ -1,0 +1,121 @@
+{
+  "issue_date": "2026-12-03",
+  "edition_date": "2026-12-03",
+  "source_pages": 2,
+  "source_sha256": "426d85b40a82804175fd423fc41b48925ad1ee26b06c6e0607c1e4661612fcee",
+  "source_audit_complete": true,
+  "source_name": "Daily Quantum Brief",
+  "original_uri_count": 6,
+  "omitted_original_uris": [],
+  "ai_provenance": "artifacts/ai-model-provenance.json",
+  "reproduction_performed": false,
+  "redaction_regions": {
+    "0": [
+      [
+        43,
+        482.5,
+        553,
+        496.5
+      ],
+      [
+        43,
+        673.5,
+        553,
+        701.5
+      ]
+    ],
+    "1": [
+      [
+        43,
+        655.5,
+        553,
+        669.5
+      ]
+    ]
+  },
+  "text_replacements": [
+    {
+      "page": 0,
+      "origin": [
+        44,
+        493
+      ],
+      "font_size": 9.2,
+      "replacement": "그림 1 | Bruenning 외 본문 5쪽의 근삿값을 DQB에서 자체 표시했다. 원 그림 3(c)는 6쪽이다.",
+      "redaction_rectangle": [
+        43,
+        482.5,
+        553,
+        496.5
+      ],
+      "color": [
+        0.12549,
+        0.215686,
+        0.27843
+      ]
+    },
+    {
+      "page": 0,
+      "origin": [
+        44,
+        683.4
+      ],
+      "font_size": 9.0,
+      "replacement": "판본: 세 원고는 11월 30일 UTC 최초 제출, 12월 2일 arXiv 신규 목록 공개. 동료평가 게재는 미확인이다.",
+      "redaction_rectangle": [
+        43,
+        673.5,
+        553,
+        701.5
+      ],
+      "color": [
+        0.12549,
+        0.215686,
+        0.27843
+      ]
+    }
+  ],
+  "pdf_subject": "Configuration quality in sampled Krylov diagonalization, double-excitation preparation and feasibility-aware coverage optimization",
+  "edition_notes": [
+    "12월 3일 Daily Quantum Brief 원 2쪽·호 날짜·과학 URI 6개를 유지하고 수집·메일·검색 경위를 실제 삭제했다. 첫 쪽 막대는 논문 본문의 두 근삿값을 DQB가 자체 표시한 것으로, 원 그림 3(c)의 곡선·디자인을 복제하지 않았다. 수치·막대·배치는 보존하고 캡션에서 본문 5쪽과 원 그림 6쪽을 구분했다. 공개 편집·추가 근거 기준일은 12월 3일이다.",
+    "Bruenning 등의 비교[1]는 8격자점 반충전 허버드 사슬, U/t=4, 위·아래 스핀 전자 수 각각 4개인 부문을 기준으로 한다. 기준 차원은 C(8,4)^2=4,900으로 16큐비트 전체 공간 65,536과 다르다. 같은 부분공간 비율 약 50%에서 바닥상태 에너지 상대오차는 무잡음 모사 약 3%, ibm-phoenix(Nighthawk r2) 표본 약 17%다. 약 14%p 차이는 저자 본문 근삿값의 차이며 해당 두 요약값의 신뢰구간은 제시되지 않았다.",
+    "SKQD의 회로당 샷 M, 시간진화 상태의 수 K, 후선택 뒤 서로 다른 점유 비트열 수 D_proj는 서로 다른 양이다[1]. K를 고정한 회로 집합에서 샷을 늘리면 에너지가 수렴하지만, D_proj를 기준으로 비교하면 샷 수에 따른 곡선 차이는 작다. 전자 수를 스핀별로 고정한 부문은 총스핀 S²를 직접 검증한 것과 다르다. 기존 CASH-QSE와의 연결은 유용한 작은 공간을 고른다는 질문이며 두 알고리즘이 같은 구성이라는 뜻은 아니다.",
+    "Turtle 등의 에틸렌 결과[2]는 aug-cc-pVDZ에서 전자 4개·공간 궤도 4개를 선택한 무잡음 Trotter 시간진화 모사다. 가상의 4준위 광자 모드를 보조 2큐비트로 표현하고 π²에서 π*²로의 이중 여기 상태를 준비한다. T>300 원자단위에서 충실도 95% 초과는 이 모사의 보고값이며 장치의 벽시계 시간이 아니다. ibm_kingston에서의 실제 실행은 별도 허버드 이량체 모형이고 최종 전자에너지는 완전 혼합상태 근처였다. 분자 QPU 성공이나 QPE 실행으로 기록하지 않는다.",
+    "de Andrade 등의 7개 커버 문제[3]는 4·9·12·16·18·20·24변수에서 원 커버 조건을 모두 만족하고 Optimi의 최소 선택 개수 2·3·4·4·5·6·7과 일치했다. 보고된 해의 추가 greedy repair는 없었다. 다만 이상적 상태벡터의 전체 확률을 얻어 정렬한 뒤 후보를 고전 검사했으며, 4·9변수는 모든 비트열을 검사한다. 일부 사례에서는 알려진 고전 최적 개수를 참고해 회로 깊이를 조정했다. 같은 조건의 사전 고정 비교와 구별한다.",
+    "24변수의 p=2·200회 설정에서 50만은 전체 확률표 생성의 상한이 아니라 검사할 상위 후보 수다[3]. 모사와 후처리 총시간은 46.17시간, Optimi는 9.085초로 보고됐으나 실행 환경·포함 범위가 달라 속도비로 해석하지 않는다. 실제 장치에서 유한 표본만 이용하는 성능은 여기서 검증되지 않았다. 세 프리프린트는 11월 30일 UTC 제출, 12월 2일 신규 목록 공개이며 확인 시 v1만 존재했다."
+  ],
+  "rights_note": "첫 쪽은 [1] 본문 근삿값 두 개를 자체 막대로 표시한 DQB의 기존 도표이며 원 Fig. 3(c)의 곡선·디자인을 복제하지 않았다. 비독점 arXiv 배포 라이선스를 원그림 재사용 허가로 확대하지 않는다. 별도 SKQD 데이터셋은 CC BY 4.0이지만 이번 두 근삿값을 그 데이터에서 재계산한 것으로 표시하지 않는다. [2,3] 원고는 CC BY 4.0이다. 이번에는 어떤 원 논문의 그림·전문·코드·데이터 묶음도 배포하지 않고 원문 링크와 자체 설명만 제공한다.",
+  "figure_provenance": [
+    {
+      "item": "Figure 1",
+      "kind": "Existing DQB independent bars of two approximate values reported in source text p5",
+      "source_reference": 1,
+      "source_figure_copied": false,
+      "scope_of_noncopy_claim": "No original Fig3c graphical curves or design reproduced; underlying reported numerical facts credited",
+      "numerical_data_and_plot_placement_preserved": true,
+      "caption_changed": true
+    }
+  ],
+  "references": [
+    {
+      "number": 1,
+      "citation": "M. Bruenning, A. Chakraborty, and P. Laurell, Benchmarking sample-based Krylov quantum diagonalization for Hubbard models on near-term superconducting quantum computers, arXiv:2612.00460v1 (2026).",
+      "locator": "arXiv:2612.00460v1",
+      "url": "https://arxiv.org/abs/2612.00460v1"
+    },
+    {
+      "number": 2,
+      "citation": "E. L. Turtle, M.-A. Filip, and H. G. A. Burton, Quantum adiabatic state preparation for double excitations, arXiv:2612.00335v1 (2026).",
+      "locator": "arXiv:2612.00335v1",
+      "url": "https://arxiv.org/abs/2612.00335v1"
+    },
+    {
+      "number": 3,
+      "citation": "M. F. de Andrade, A. K. F. Iwakami, F. S. Luiz, M. C. de Oliveira, and S. S. V. Vianna, Feasibility-aware hybrid quantum optimization for engineering coverage problems: A unified set covering and dominating set framework, arXiv:2612.00353v1 (2026).",
+      "locator": "arXiv:2612.00353v1",
+      "url": "https://arxiv.org/abs/2612.00353v1"
+    }
+  ],
+  "editorial_credit": "공개판 책임 편집: 김현중 · AI 보조 · 편집·추가 근거 기준일 2026-12-03",
+  "production_disclosure": "책임 편집자는 김현중이다. {{AI_MODEL_DISCLOSURE}} root는 원 DQB 전체 본문·그림·링크를 확인하고 공개 편집판과 별도 한영 편집글을 작성했다. dqb1203_chemistry는 SKQD·이중 여기 원고의 관련 본문·그림·실험 조건을, dqb1203_secondary는 커버 최적화 원고의 방법·표·후처리 조건을 독립 대조했다. 한영 원고·제목·별도 요약과 전체 PDF의 실제 검토 범위는 동반 감수 기록에 남긴다. 연구 코드·모델 학습·상태벡터·분자·QPU 실험을 새로 재현하거나 별도 사람 심사·독자 평가를 실시하지 않았다. 이 모델 기록은 이번 공개 편집 작업에 해당하며 외부 원 DQB의 작성 모델은 미보존이다."
+}

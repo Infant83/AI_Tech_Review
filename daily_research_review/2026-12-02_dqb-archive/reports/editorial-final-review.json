@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "checked_on": "2026-12-03",
+  "reviewer": "dqb1203_secondary",
+  "public_editorial_role": "independent-review",
+  "status": "pass_text_reviewed_current_snapshot",
+  "reviewed_sha256": {
+    "2026-12-02": {
+      "briefing_ko.md": "e18c140783529d895f4388b18697288c8cc6c4593ad02efa4317f9b3e8ef6a3c",
+      "briefing_en.md": "6e0c25d31e1c857dcfed253d790fd68b4a1cc008c761388099aa839be996258e",
+      "editorial-metadata.json": "6793f9384fb9d582ee9ccb3619404b7cf6ee371799ed5c77e132ea5b1ef637f7"
+    },
+    "2026-12-03": {
+      "briefing_ko.md": "25ebaf2ad91e1ad6fcae90fee6f57a33814d33bfbbd6637e6d6cf39f5546aa82",
+      "briefing_en.md": "89bbcb586c56ee6f1106b3ec13a7e732bdd96b4ba1ecbec5f50c4825e64a906d",
+      "editorial-metadata.json": "7e32d366f2005f448036a03a8a958e80dacef6d1f5cab767623e66a0eb09f6ce"
+    }
+  },
+  "scope": "두 날짜의 한영 본문·제목·별도 요약·참고문헌·작성검증 문구 총6파일을 현행 판본으로 다시 연속해서 읽었다. 기존 독립 감수의 원문·서지·한영 링크·최근11월30일/12월1일 전개 비교를 기준으로 수정사항을 재확인했다. 렌더·빌드·원고 수정은 수행하지 않았다.",
+  "verdict": {
+    "D2": "핵심 논지는 장치의 그래프 상관 특징을 고전 분류기에 추가할 때 결합 방법이 점수에 영향을 준다는 것이다. 점수·시행간 편차·취득비용과 새로운 분자에 필요한 재측정이 연결된다. 한영의 대상·수치·조건·제안 강도는 일치한다.",
+    "D3": "같은 수의 점유배치로 구성한 작은 행렬이라도 유용한 물리 정보를 담는 정도에 따라 에너지 오차가 달라진다는 논지가 명확하다. 회로 집합 고정과 고유배치 수 비교가 구별되고, 분자 여기상태 비교는 편집부 제안으로 표시된다. 한영 조건·수치는 일치한다.",
+    "style": "도입의 구체적 대상과 중심 비교가 달라 두 글의 목소리를 구별할 수 있다. 수정된 종결은 이전의 미검증 부정 반복을 덜고 실제 비교 대상으로 끝난다. 추상적인 공통점 선언·격언·새 반박을 추가하지 않았다. 특정 문단 수나 단어 교체를 통과 조건으로 쓰지 않았다."
+  },
+  "confirmed_revisions": [
+    "D2의 상관 대상은 정해진 시점의 원자 들뜸 결과로 수정되어 시간에 따른 확률 변화끼리의 상관으로 읽힐 위험을 줄였다.",
+    "D2의 고전 입력은 원자·결합 속성과 고리·random walk 특징을 함께 유지한다고 밝혔다. 0.905/0.907/0.920과 SD 0.045/0.047/0.044,10겹×5시드가 한영에서 맞는다.",
+    "D2 제목·별도 요약은 0.920이 학습형 결합 결과라는 점과 이진 F1을 반영한다. 네 취득 시점/세 ESA 입력 시점·650000샷·7.5QPU일 및 같은 그래프의 재사용/새 분자 재취득을 구별한다.",
+    "D2 공식 ESA README의 실제 원제와 확인한 전체 commit 링크를 한영 서지에 추가했다. README 원제·binary positive-class F1·3시점 조건을 직접 원출처와 대조했다.",
+    "D3의 비교는8격자점·U/t=4·각spin전자4개·4900개 허용 점유배치의 약절반·ground-state 상대오차3%/17%·저자 근삿값·ibm-phoenix로 한영이 일치한다.",
+    "D3는 회로 집합을 고정해 샷을 늘린 경우와 같은 수의 고유 점유배치로 비교한 경우를 문장 안에서 구별한다. 제안한 분자 비교는 같은 배치 수에서 groundstate와 singlet-triplet gap을 함께 검토하도록 구체화했다."
+  ],
+  "bibliographic_checks": {
+    "D2": "본문 최초 인용순은 [1] 원논문 → [2] 공식 ESA README → [3] 기작 중심 라벨 리뷰이다. 세 번호의 앵커와 실제 서지·URL이 대응하고 한영 기존 리뷰 링크는 언어별로 맞는다.",
+    "D3": "[1] Bruenning 전저자 3명·원제·v1, [2] CASH-QSE 리뷰의 실제 제목·날짜·개정일·언어 링크가 대응한다.",
+    "related_https": "앞선 동일 감수에서 기존 리뷰 KO/EN 4개 URL의 HTTPS 200·h1 제목을 확인했으며 현재 6파일은 같은 목적지 URL을 사용한다.",
+    "official_readme": "https://raw.githubusercontent.com/pasqal-io/Quantum-Graph-Features/ec00573c1ac34c2ea0f079e9cd1cfd515a27fd5a/experiments/esa/README.md"
+  },
+  "remaining_recommendation": {
+    "severity": "nonblocking_citation_precision",
+    "location": "D2한영본문2문단 끝",
+    "actual": "이진 F1과 SD 결과 문단은 현재[1]만 인용한다. 공식 README[2]는 다음 문단에서 처음 인용된다.",
+    "reason": "현재 arXiv v1 Table 4 캡션과 열 머리글은 이미 binary F1을 명시한다. 공식 ESA README는 양성 클래스 이진 F1·표준편차 계산·평가 구현 조건을 상세히 설명하므로 [1,2] 병기는 두 원출처를 함께 추적하는 보강이다.",
+    "suggestion": "D2한영2문단 끝 인용을[1,2]로 보강. 최초인용순은1→2→3으로 유지된다.",
+    "limit": "현재 원문과 공식 README 모두 이진 지표를 뒷받침한다. [1,2] 추가는 지표·평가 구현 추적의 보강이며 원 논문 캡션 오류를 정정한 작업이 아니다.",
+    "status": "resolved",
+    "correction_of_review_reason": "앞선 감수에서는 README의 과거 macro-F1 캡션 언급을 현재 arXiv v1의 상태로 잘못 해석했다. 현재 원문 §4.2 Table 4를 직접 재확인하여 이를 바로잡았다. 원 논문의 현재 캡션을 정정해야 한다는 주장은 철회한다."
+  },
+  "disclosure_check": "작성·검증 문구는 현재 공개 편집의 역할과 외부 DQB 작성 모델을 구별하며 원 연구 재현·사람 독자 평가를 주장하지 않는다. AI_MODEL_DISCLOSURE는 소스의 빌드 치환 토큰으로 남아 있으므로 최종 출력에서의 치환 여부는 실제 빌드 감수 범위다.",
+  "limitations": [
+    "최종 PDF·HTML의 줄바꿈·서식·도표·치환 결과는 이 텍스트 재감수의 통과 범위가 아니다.",
+    "ESA 약어 확장·점유배치의 한 구절 정의는 앞서 선택 보강으로 제안했으며 현재 미반영을 실패나 추가 고정 형식 요구로 취급하지 않는다.",
+    "이전 PDF 보조연구의 저자명·rank 교정·시설계획 편집주가 실제 PDF에 반영됐는지는 최종 출력 담당 검수와 구별한다."
+  ],
+  "initial_status": "pass_text_with_nonblocking_citation_recommendation",
+  "resolution": {
+    "checked_on": "2026-12-03",
+    "item": "D2 한영 이진 F1·SD 결과 문단의 인용 위치",
+    "actual_change": "양 언어의 본문 2문단 끝에 [1,2]가 실제 반영되었다. 현재 원논문의 binary F1 표기와 공식 ESA README의 양성 클래스·평가 구현 설명을 함께 추적할 수 있으며 최초 인용순 1→2→3을 유지한다.",
+    "recommendation_preserved": true,
+    "current_reviewed_sha256": {
+      "2026-12-02": {
+        "briefing_ko.md": "e18c140783529d895f4388b18697288c8cc6c4593ad02efa4317f9b3e8ef6a3c",
+        "briefing_en.md": "6e0c25d31e1c857dcfed253d790fd68b4a1cc008c761388099aa839be996258e",
+        "editorial-metadata.json": "6793f9384fb9d582ee9ccb3619404b7cf6ee371799ed5c77e132ea5b1ef637f7"
+      },
+      "2026-12-03": {
+        "briefing_ko.md": "25ebaf2ad91e1ad6fcae90fee6f57a33814d33bfbbd6637e6d6cf39f5546aa82",
+        "briefing_en.md": "89bbcb586c56ee6f1106b3ec13a7e732bdd96b4ba1ecbec5f50c4825e64a906d",
+        "editorial-metadata.json": "7e32d366f2005f448036a03a8a958e80dacef6d1f5cab767623e66a0eb09f6ce"
+      }
+    },
+    "status": "resolved",
+    "primary_caption_recheck": {
+      "url": "https://arxiv.org/html/2611.08821v1",
+      "location": "§4.2 Table 4 caption and header",
+      "observed": "Mean binary F1 and binary column heading",
+      "prior_review_reason_corrected": true,
+      "official_readme_interpretation": "과거 macro-F1 캡션에 대한 기록은 현재 원문 캡션과 구별한다."
+    }
+  }
+}

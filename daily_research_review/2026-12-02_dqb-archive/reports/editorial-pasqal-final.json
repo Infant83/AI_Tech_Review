@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-03",
+  "review_role": "independent_pasqal_editorial_review",
+  "status": "pass",
+  "audited_inputs": [
+    {
+      "filename": "briefing_ko.md",
+      "sha256": "e18c140783529d895f4388b18697288c8cc6c4593ad02efa4317f9b3e8ef6a3c"
+    },
+    {
+      "filename": "briefing_en.md",
+      "sha256": "6e0c25d31e1c857dcfed253d790fd68b4a1cc008c761388099aa839be996258e"
+    },
+    {
+      "filename": "editorial-metadata.json",
+      "sha256": "6793f9384fb9d582ee9ccb3619404b7cf6ee371799ed5c77e132ea5b1ef637f7"
+    }
+  ],
+  "associated_pdf_sha256": "60a0ef68835765d42d790edfab082f6330bfcd2b23a00d76bfb703c6cf6b57fb",
+  "passes": [
+    "Both languages explicitly identify ESA binary F1 and retain all three means/SDs.",
+    "Both baseline descriptions retain atom/bond attributes and ring/random-walk encodings.",
+    "The official three-time ESA protocol is cited as reference 2 with the exact source title and commit.",
+    "Both languages limit reuse to another prediction task on the same molecular graphs and require acquisition for new molecules.",
+    "The final summaries preserve learned fusion, binary F1, across-trial variation and 7.5 QPU-days of acquisition.",
+    "The original issue date, editorial/evidence date and no-reproduction disclosure remain distinct.",
+    "The OLED connection matches the existing mechanism-aware label review and describes held-out-scaffold/descriptors work as a future comparison.",
+    "Paper author order, all-five-author APS display, original title and arXiv v1 are correct.",
+    "Citations [1,2] support paragraph 2 and paragraph 3, while [1,3] supports the proposed OLED connection.",
+    "Korean and English titles, separate summaries and prose preserve the same claims and conditions."
+  ],
+  "open_required_changes": [],
+  "caption_consistency": {
+    "actual_paper_pdf_sha256": "44042c243f83ef950e4b5fe92156d644d1c10a02798040e45904e0f74b5c6131",
+    "actual_paper_location": "arXiv:2611.08821v1, PDF page 9, Table 4",
+    "actual_caption_metric": "binary F1",
+    "official_code_note": "The pinned ESA README retains a comment contrasting actual binary F1 with a macro-F1 caption. That stale comment is not evidence that the currently retrieved v1 caption still says macro-F1.",
+    "final_pdf_wording": "원 논문 표 4와 공식 ESA 문서의 실제 지표는 양성 클래스의 이진 F1이다.",
+    "final_wording_verified": true
+  },
+  "dotplot": "Existing independent data display retained; no copied-design evidence found; source/method caption verified.",
+  "verification_scope": "Final source Markdown, metadata and existing five-page QA images plus strict PDF/link inspection. No manuscript edits, rendering or builds performed by this reviewer.",
+  "independent_research_reproduction": false
+}

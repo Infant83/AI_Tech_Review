@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "checked_on": "2026-12-03",
+  "担当": "source_secondary",
+  "public_role": "source-review",
+  "scope": "12월 2일·3일 DQB 텍스트 및 링크를 원문 arXiv v1의 관련 본문·표·부록, 공식 저장소의 문서·CSV와 정적으로 대조했다. 원 연구 실험·시뮬레이션·회로·모델은 독립 재실행하지 않았다. PDF의 시각적 배치와 출판본 제작은 검토 범위에 포함하지 않는다.",
+  "overall": "핵심 수치와 비교 방향은 원문과 일치한다. 저자 철자·rank 번역은 정정하고, 24변수 최적화의 사전 기준선 활용·사례별 설정 및 작은 두 사례의 전수검사 범위를 보강할 것을 권한다.",
+  "bibliographic_rule": "원저자 20명 이하 전원 표기, 원제의 단어 유지 및 sentence case, 실제 읽은 arXiv v1 링크를 사용한다. 현재 세 논문의 학술지 게재·동료평가 기록은 arXiv 서지에서 확인되지 않았다.",
+  "papers": [
+    {
+      "id": "2611.37725v1",
+      "title": "Exact Quantum Search for Standard Quadratic Programming: Explicit Reversible Oracles and Resource Counts",
+      "authors_pdf_order": ["Francesco Cesarone", "Massimiliano Corradini", "Andrea Scozzari"],
+      "aps_reference": "F. Cesarone, M. Corradini, and A. Scozzari, Exact quantum search for standard quadratic programming: Explicit reversible oracles and resource counts, arXiv:2611.37725v1 (2026).",
+      "url": "https://arxiv.org/abs/2611.37725v1",
+      "pdf": "https://arxiv.org/pdf/2611.37725v1",
+      "submitted_utc": "2026-11-27T16:40:51Z",
+      "arxiv_list_date": "2026-11-30",
+      "list_date_source": "https://arxiv.org/list/quant-ph/pastweek?show=2000#item334",
+      "status": "프리프린트 v1; 제출일과 신규 목록 날짜를 구별한다.",
+      "author_discrepancy": "arXiv abs·목록은 Ceasarone으로 표기하지만 원 PDF 첫 쪽과 저자 공식 홈페이지는 Cesarone이다. 원저자 표기는 PDF 기준 Cesarone으로 바로잡는다.",
+      "author_name_source": "https://francescocesarone.com/",
+      "verified": [
+        {"claim": "유리수 입력을 정수 부호 판정으로 처리하고 지정 성공확률에서 정확한 유리수 전역 최적해를 반환하는 구성이다.", "location": "§3, §5; PDF pp.8–12, 19–24"},
+        {"claim": "연속 배합비를 격자화하지 않고 양의 성분 집합을 탐색한다. K 또는 convexity graph의 clique-number 상한 U가 n과 무관하게 고정될 때 자원 상한이 다항식이다. 같은 조건의 전수탐색도 다항식이며 양자 기여는 층별 후보 조회 수 감소이다.", "location": "§1 Scope and positioning; §5.4; PDF pp.5, 23–24"},
+        {"claim": "102개는 17개 n=4,5,6 인스턴스에서 생성한 비교 오라클 회로이다. NOT/CNOT/Toffoli 가역회로의 50,128 입력·현 후보 쌍을 비트 단위로 모사하여 출력·입력 보존·작업공간 초기화를 확인했다.", "location": "§6.2; Appendix E.3; PDF pp.24–25, 38–39"}
+      ],
+      "original_pdf_changes": [
+        {"kind": "bibliographic_correction", "original": "Ceasarone 외", "proposed": "Cesarone 외", "reason": "PDF 원저자 크레딧과 공식 저자명 일치"},
+        {"kind": "precision", "original": "생성한 회로 102개를 계산으로 검증", "proposed": "생성한 비교 오라클 회로 102개의 동작과 작업공간 초기화를 고전 비트 모사로 확인", "reason": "실제 QPU 실증과 구별할 수 있도록 검증 방법을 특정"}
+      ],
+      "rights": {"observed_license": "arXiv non-exclusive distribution license 1.0", "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html", "recommendation": "이는 arXiv에 부여한 배포권이다. 논문 PDF·원 그림의 공개 재배포 허락으로 간주하지 않고 원문 링크와 자체 설명을 사용한다."},
+      "code_availability": "§6은 재현 패키지를 합리적 요청 시 제공한다고 밝힌다. 공개 코드 저장소는 이 원문에서 확인되지 않았다."
+    },
+    {
+      "id": "2611.39645v1",
+      "title": "Quantum jump flux guides adaptive-rank variational simulation of open systems",
+      "authors_pdf_order": ["Yu-Hao Chen", "Renata Wong"],
+      "aps_reference": "Y.-H. Chen and R. Wong, Quantum jump flux guides adaptive-rank variational simulation of open systems, arXiv:2611.39645v1 (2026).",
+      "url": "https://arxiv.org/abs/2611.39645v1",
+      "pdf": "https://arxiv.org/pdf/2611.39645v1",
+      "submitted_utc": "2026-11-29T13:04:18Z",
+      "arxiv_list_date": "2026-12-01",
+      "list_date_source": "https://arxiv.org/list/quant-ph/pastweek?show=2000#item232",
+      "verified": [
+        {"claim": "4·6·8·10큐비트 소산 Ising 사슬의 pulse 모사에서, 시간 평균 trace distance를 맞추도록 고정 기저 비용을 보간했다. 사후 기저 대비 설정 수 비율은 2.0·1.9·2.0·2.1이다.", "location": "§III.B,F; §IV.C; Table II; PDF pp.4–5, 7–8"},
+        {"claim": "사후 기저는 적응형 궤적을 먼저 얻은 뒤 성분의 시간 적분 가중치로 정한다. 비교 도중 기저 라벨은 고정한다.", "location": "§III.B; PDF p.4"},
+        {"claim": "측정 설정 한 건은 overlap primitive 평가이며 반복 샷 수와 무관하게 센다. 논문에는 별도의 finite-shot·weighted-allocation 고전 모사가 있으나 1.9–2.1배는 해당 샷 절감 지표가 아니다.", "location": "§III.C,E; §IV.H–I; PDF pp.4–5, 8–9"}
+      ],
+      "original_pdf_changes": [
+        {"kind": "scientific_terminology", "original": "순위가 고정된 근사 / 고정 순위 기준선", "proposed": "혼합 기저상태 수를 고정한 근사 / 고정 랭크 기준선", "reason": "rank는 순서·순위가 아니라 밀도행렬 근사에 유지하는 혼합 성분 수를 뜻한다."}
+      ],
+      "rights": {"observed_license": "arXiv non-exclusive distribution license 1.0", "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html", "recommendation": "원문 링크·자체 해설을 사용한다. 원 PDF·그림의 공개 재배포 허락은 확인되지 않았다."},
+      "official_code": {
+        "url": "https://github.com/plain12356/adaptive-rank-variational-simulation",
+        "checked_commit": "985981ce9c3941db2ae1b8cd5f3b082d2222e533",
+        "reading_scope": "README·pyproject·파일 목록·Fig3a.csv 정적 열람. 실행 없음.",
+        "csv_url": "https://github.com/plain12356/adaptive-rank-variational-simulation/blob/985981ce9c3941db2ae1b8cd5f3b082d2222e533/csv/figure_data/Fig3a.csv",
+        "hindsight_savings_csv": {"4": 2.022290912521374, "6": 1.9339792666993065, "8": 1.9752539634134678, "10": 2.1311802468972836},
+        "license_observation": "조회 당시 GitHub API license=null이며 재귀 파일 목록에 LICENSE가 없고 pyproject에도 라이선스 필드가 없다. 공개 열람 가능성과 재배포·수정 허락을 구별한다."
+      }
+    },
+    {
+      "id": "2612.00353v1",
+      "title": "Feasibility-Aware Hybrid Quantum Optimization for Engineering Coverage Problems: A Unified Set Covering and Dominating Set Framework",
+      "authors_pdf_order": ["Matheus Felix de Andrade", "Arthur Kenzo Feltrin Iwakami", "Fabrício Souza Luiz", "Marcos Cesar de Oliveira", "Sávio Souza Venâncio Vianna"],
+      "aps_reference": "M. F. de Andrade, A. K. F. Iwakami, F. S. Luiz, M. C. de Oliveira, and S. S. V. Vianna, Feasibility-aware hybrid quantum optimization for engineering coverage problems: A unified set covering and dominating set framework, arXiv:2612.00353v1 (2026).",
+      "url": "https://arxiv.org/abs/2612.00353v1",
+      "pdf": "https://arxiv.org/pdf/2612.00353v1",
+      "submitted_utc": "2026-11-30T20:54:51Z",
+      "arxiv_list_date": "2026-12-02",
+      "list_date_source": "https://arxiv.org/list/quant-ph/pastweek?show=2000#item86",
+      "verified": [
+        {"claim": "4·9·12·16·18·20·24변수의 정방 커버 행렬 7개에서 전 범위를 덮고 Optimi 최적 개수 2·3·4·4·5·6·7과 일치했다. 보고된 최종해에는 greedy repair가 없었다.", "location": "§4.1; Tables 6–7; PDF pp.24–26, 43, 45"},
+        {"claim": "이상적 상태벡터 전체 확률을 정렬한 뒤 4–20변수는 min(2000,2^N), 24변수는 500,000개 후보를 고전 검사했다. 4·9변수는 모든 비트열을 검사한다.", "location": "§4.5; PDF pp.30–31"},
+        {"claim": "24변수 설정은 p=2·200회·초기확률 0.28·학습률 0.01·커버 가중치 2.0이다. 깊이 선택은 Optimi 최적 개수 도달 여부를 보며 조정했고 24변수에는 다른 설정도 바뀌었다.", "location": "§4.3–4.5; PDF pp.28–31"},
+        {"claim": "Table 8은 전체 모사·고전 처리 166217.23초(46.17시간), Optimi 9.085초를 보고한다. 절차와 실행 조건이 동등하게 통제되지 않았다.", "location": "§5.4–5.5; Table 8; PDF pp.45–47"}
+      ],
+      "original_pdf_changes": [
+        {"kind": "important_context", "original": "7개 사례 모두 고전 솔버 Optimi와 같은 최소 개수", "proposed": "사례별 설정을 조정한 7개 계산에서 Optimi의 최적 개수와 일치했으며, 가장 작은 두 사례는 모든 후보를 고전 검사했다.", "reason": "일괄 설정의 블라인드 비교·QAOA 단독 최적성 보장으로 오독될 가능성을 줄인다."},
+        {"kind": "comparison_precision", "original": "최대 사례에서 후보 검사 한도는 50만 개", "proposed": "24변수에서는 전체 상태벡터 확률표를 구한 뒤 상위 50만 후보를 검사", "reason": "후처리 한도는 전체 확률표 생성·정렬의 계산량 상한이 아니다."}
+      ],
+      "timing_environment": "QAOA 모사는 PennyLane default.qubit, Ubuntu 24.04.4 LTS, AMD EPYC 9534 64코어 CPU 2개·RAM 125 GiB의 Euler 클러스터에서 수행했다(§4.4, PDF p.30). Optimi 실행 조건의 동일성은 확인되지 않았다. 실행시간에는 입력·해밀토니안·변분 최적화·확률표 처리·후보 검사·출력 저장이 포함된다.",
+      "rights": {"observed_license": "Creative Commons Attribution 4.0 International", "license_url": "https://creativecommons.org/licenses/by/4.0/", "recommendation": "원저자·원문·라이선스를 크레딧하고 변경 여부를 표시하는 조건을 따른다. 제3자 자료가 있다면 해당 권리를 별도 확인한다."},
+      "code_availability": "Data availability statement(PDF p.52)은 기초 행렬·구현 스크립트 문의를 corresponding author에게 하도록 안내한다. 공개 코드·행렬 패키지는 이 원문에서 확인되지 않았다."
+    }
+  ],
+  "style_audit": {
+    "harness_read": "writing-style-audit-harness 전체(2026-11-27 개정)",
+    "level": "D2·D3 기존 텍스트의 연속 독해 및 보조연구 문맥 검토. 새 원고·영문판·최종 출력 검토는 아님.",
+    "preserve": ["D3은 약 14%p의 구체적 차이로 시작해 SKQD에서 배치 선택의 의미를 설명한다. 이 도입을 별도 공통점 선언으로 늦출 필요가 없다.", "측정 설정·샷·실제 장치, 모사·시간 비교의 실제 차이는 해석에 필요하므로 유지한다."],
+    "watch": [
+      {"passage": "분자의 이중 여기와 설비 배치 연구도 목표 상태나 최적해를 얻는 데 어떤 계산이 필요했는지 보여준다.", "issue": "초록의 둘째 문장이 두 주제를 목록처럼 압축하고 비용이라는 넓은 말로 묶는다. 첫 연구의 관찰을 충분히 설명한 뒤 각 연구의 구체적 질문으로 넘어가도 된다."},
+      {"passage": "각 연구 소개 뒤 OLED 적용 제안·검증 체크리스트로 반복 종결", "issue": "D2의 배합·OLED 소광·분자 분류와 D3의 SKQD·여기상태·설비배치가 매번 한계 뒤 실무 제안으로 끝나면 연구 차이가 약해진다. 제안이 본문에서 설명한 새 관계를 진전시키는 경우에만 두고, 모든 연구에 동일한 종결을 요구하지 않는다."},
+      {"passage": "에너지 비용과 전체 시간의 우위는 입증되지 않았다 / 분자 QPU 실증이나 QPE 실행 결과는 아니다", "issue": "측정·모사 범위나 비교 지표를 바꾸는 필요한 정보이다. 부정형이라는 이유로 일괄 삭제하거나, 모든 문단 뒤 같은 일반화 금지 문장으로 늘리지 않는다."}
+    ]
+  },
+  "related_review_suggestions": [
+    {"folder": "2026-11-24_quantum-algorithms-principles-applications", "title": "양자 알고리즘은 어떻게 문제를 바꾸는가", "proposed_url": "https://infant83.io/AI_Tech_Review/reviews/2026-11-24_quantum-algorithms-principles-applications/", "connection": "StQP 후보 조회·오라클 비용과 설비 QAOA의 후보 생성·고전 판정을 설명할 때 기존 Grover·QAOA 원리로 연결", "basis": "저장소의 게시 메타데이터와 dist 정본 확인. 현재 HTTPS 연결 재검증은 통합 담당 범위."},
+    {"folder": "2026-06-11_QC-based-inverse-design", "title": "양자컴퓨팅은 재료 역설계의 어디를 바꿀 수 있는가", "proposed_url": "https://infant83.io/AI_Tech_Review/reviews/2026-06-11_QC-based-inverse-design/", "connection": "배합 선택·측정·고전 처리 비용을 재료 역설계 파이프라인 전체 비용과 연결", "basis": "저장소 게시 메타데이터 확인. 새 논문이 OLED에서 검증되었다고 주장하지 않는다."},
+    {"folder": "2026-08-31_thermal-quantum-states-exciton-validation", "title": "뜨거운 양자상태를 만들고, 엑시톤을 따라간다", "proposed_url": "https://infant83.io/AI_Tech_Review/reviews/2026-08-31_thermal-quantum-states-exciton-validation/", "connection": "adaptive-rank에서 혼합상태의 시간 변화·소산 검증을 설명할 때 관련 개념 확장 읽기", "basis": "저장소 게시 메타데이터·기존 dist 정본 확인. 서로 다른 물리 모형임을 유지."}
+  ]
+}
