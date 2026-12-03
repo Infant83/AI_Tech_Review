@@ -282,3 +282,5 @@ qae_l024_science는 본문 유도·문제와 해설·용어·참고문헌을 검
 qae_l024_pdf가 공개판 정제와 선수 링크·전체 조판 검수를 담당했고 qae_l024_bundle은 한영 소개와 회차 선택 화면을 준비했다. root가 등록·발행을 통합한다. 원 작성 설정 및 아카이빙 설정은 `artifacts/ai-model-provenance-L024-source-author.json`과 `artifacts/ai-model-provenance-L024-archive.json`에 각각 기록한다.
 
 신규 ID는 `2026-12-03-classiq-qae-l024-notes-ko`이다. 기존 L001–L023의 PDF, 발행일, ID, 필기 주소와 고정 L003 앵커를 유지하며 최신 `notes.pdf`는 L024에 연결한다. L025 「QAOA 원리와 MaxCut」는 다음 계획 회차다. 배포의 완료 여부는 실제 작업과 HTTPS 검수 기록에 남긴다.
+
+2026-12-03 배포 확인. 출판 커밋 `62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0`의 [GitHub Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/47050256597)에서 빌드, 배포, 복구 사본, 독자 카탈로그 동기화가 완료됐다. 실제 HTTPS에서 50개 PDF 주소의 SHA-256과 48개 한영 필기 주소를 대조했다. L024의 공개판은 22쪽이며 누적 24회차·449쪽이다. 모바일 Chrome에서 접힌 한영 카드의 시리즈 소개와 펼친 회차별 링크를 확인했다. L024 PDF의 마지막 페이지가 표시됐고 새로고침 뒤 테스트 책갈피가 복원됐다. 검증에는 별도 브라우저 프로필의 통계 제외 설정과 공개 HTTP 조회를 사용했다.
