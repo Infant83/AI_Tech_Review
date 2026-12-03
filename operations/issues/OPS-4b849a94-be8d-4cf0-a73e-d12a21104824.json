@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 50,
+  "record_version": 51,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-03T10:58:56.880803+00:00",
+  "updated_at": "2026-12-03T21:02:36.849342+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -717,10 +717,24 @@
       "provider_CI_or_publication_deployment": false,
       "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/d86db2ad372700ff64da0dfa4711659e8752684e",
       "candidate_branch_pushed": true
+    },
+    "synthetic_v2_runtime_20261204": {
+      "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
+      "base_main": "ca3cf24f32eaf45eeaf95ac0e32b6fbdaa8910c1",
+      "preserved_original_candidate": "d86db2ad372700ff64da0dfa4711659e8752684e",
+      "latest_candidate": "a03366b9b101a2cd9d6b537049c39004656fc303",
+      "owned_files": [
+        "scripts/admin_projection_journal_v2.py",
+        "tests/test_admin_projection_journal_v2.py"
+      ],
+      "source_main_integrated": true,
+      "public_deployment_or_API_migration": false,
+      "source_main_integration_revision": "a03366b9b101a2cd9d6b537049c39004656fc303",
+      "source_main_push_confirmed": true
     }
   },
   "verification": {
-    "status": "합성 전용 v2의 한 결합 후보를 최신cb06 기준 별도branch의 두 새파일로 착수했다. 초기 정적 검토에서 작은 한도 선제검사·head 전 전체검증·코드/입력 수명·출력/부분상태 경계를 정적 보완했고 두 파일의 구문 검사만 수행했다. 실제05:49 다른예약의 PDF 변환/렌더 진행을 확인해 fixture·동작검사는0으로 인계한다. 정식6군·main/API/운영 이전·발행과 실제 연속성은 미완료다.",
+    "status": "12/4 첫 smoke의 fanout 부재 오류를 FD 상대 폴더 준비 순서로 수정하고 a03366b9의 두 파일을 소스통합했다. 수정후smoke1·작성21·독립6군과 전체794(793통과/기존선택1skip,387.666초)을 인수했다. 선정24파일과 모든 다른 게시 입력을 보존했으며 합성 실험 범위만 완료다. 새 실제CI·운영 접수/외부연속성·이전/API/발행은 미완료다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -746,11 +760,11 @@
       "operations/runs/20261121T020447Z-ca65ea00-417f-470c-95a9-9f3cee29dca0.md"
     ],
     "remaining_limits": [
-      "현재지원은명시초기화/base준비·무변경요청기록/역사재시도뿐이다.실제변경candidate/claim receipt/CAS는미구현이며키예약전에거절한다.",
-      "기존 no_change·P/V/Q·진단 CLI의 정식 소스통합과 각 당시 한정 실제 CI 근거를 재사용한다. 새 합성 전용 v2는 계약만 채택했으며 아직 제품 코드/검증 결과가 없다. 어느 범위도 원래 native 두 ref/full changed·최신 외부 연속성/실제 접수권위 완료로 합산하지 않는다.",
-      "자기격리fixture만사용했으며실제사용자요청/운영writer·관리HTTP/API/인가·DB·발행·원격통합·전체복원을활성화하지않았다.",
-      "제어된로컬부모/동일UID·첫open전namespace한계와운영자의물리배치확인조건을유지한다.",
-      "읽기예산과7→8검사는bounded API가반환한논리bytes누계이며OS page-cache/read-ahead·물리I/O8B보장이아니다."
+      "기존 v1 지원은 명시 초기화/base준비·no_change와 역사 재시도다. 새 changed 경로는 명시 합성 fixture용 내부 driver이며 운영 writer/접수권위로 연결하지 않는다.",
+      "합성 v2의 첫 코드·독립6군을 확인했으나 고정 genesis는 유효한 과거 전체 snapshot rollback을 검출하지 못한다. 실제 최신 외부 연속성·v1/v2 fence/cutover·운영 이전과 원래 native 두ref/full changed는 미완료다.",
+      "자기 격리 fixture만 사용했으며 실제 사용자 요청/운영 원본·관리 HTTP/API/인가·DB·발행·개인 DB 복원을 활성화하지 않았다.",
+      "제어된 로컬 부모/동일 UID·첫 open 전 namespace 한계와 운영자의 물리배치 확인 조건을 유지한다.",
+      "읽기/쓰기 한도는 API/syscall이 반환한 논리 payload 계상이다. 물리 I/O·커널 read-ahead·멈춘 syscall의 hard 취소·전원차단 내구성을 보장하지 않는다."
     ],
     "fresh_data_intake_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
@@ -2072,12 +2086,80 @@
         "exit_code": 0
       },
       "first_smoke_command": "python3 -m unittest discover -s tests -p test_admin_projection_journal_v2.py -k test_changed_real_single_registration_exact_commit_and_replay -v"
+    },
+    "synthetic_v2_runtime_20261204": {
+      "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
+      "candidate": "a03366b9b101a2cd9d6b537049c39004656fc303",
+      "first_smoke": {
+        "tests": 1,
+        "errors": 1,
+        "test_seconds": 6.246
+      },
+      "finding": "New loose-object fanout parent absent during inherited exists() probe; initial isolated candidate error after claimed head.",
+      "correction": "Move existing FD-anchored owned fanout directory preparation before existence probe; no guard bypass.",
+      "corrected_smoke": {
+        "tests": 1,
+        "passed": 1,
+        "test_seconds": 9.509
+      },
+      "authored_tests": {
+        "tests": 21,
+        "passed": 21,
+        "test_seconds": 132.699,
+        "skipped": 0
+      },
+      "independent_formal_groups": 6,
+      "independent_formal_result": "PASS_bounded_synthetic_scope",
+      "independent_final_group_seconds": 209.102,
+      "actual_own_child_SIGKILL_cases": 9,
+      "actual_cooperative_processes": 2,
+      "actual_fixed_counts": {
+        "bases": 4,
+        "keys": 8,
+        "generations": 21
+      },
+      "selected_tiny_tree_paths": 6,
+      "exact_changed_registration_paths": 1,
+      "resealed_illegal_descendants_refused": 4,
+      "offline_replay_kinds": 4,
+      "replay_writes": 0,
+      "exact_output_bytes": 933,
+      "exact_output_cap": 933,
+      "output_cap_minus_one_refused": 932,
+      "read_write_exact_test_bytes": 17,
+      "read_write_boundary_tests_used_reduced_limits": true,
+      "full_regression_result": {
+        "tests": 794,
+        "passed": 793,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skip_reason": "unchanged optional Python-Markdown not installed",
+        "test_seconds": 387.666,
+        "exit_code": 0,
+        "completed_at": "2026-12-03T21:00:41.472422+00:00"
+      },
+      "formal_scope_excludes_native_real_admission_migration_API_publication": true,
+      "continuityEstablished": false,
+      "valid_whole_snapshot_rollback_detected": false,
+      "file_sha256": {
+        "scripts/admin_projection_journal_v2.py": "555391c5fd2d5ec83aa288b6e7a86d2e82f20845cd7c65690e4096960ff59b20",
+        "tests/test_admin_projection_journal_v2.py": "ece4c7f9916a90c9fdff8d4c0c435b5e133372aadcaa74f3be5def8754662790"
+      },
+      "protected_source_test_document_files_exact": 24,
+      "all_other_source_paths_unchanged_from_base": true,
+      "source_main_integration_revision": "a03366b9b101a2cd9d6b537049c39004656fc303",
+      "source_main_push_confirmed": true,
+      "new_CI_for_synthetic_v2_observed": false,
+      "post_push_catalog_source": "ad906c3e5e82e6699da4c4b2941d9e0a53310545",
+      "post_push_catalog_SHA_unchanged": true,
+      "post_push_selected_check_at": "2026-12-03T21:03:15.890729+00:00"
     }
   },
   "observation": {
-    "status": "합성후보 정적 보완·동작검증 전, 기존 공개/운영 기능 유지",
-    "period": "2026-12-03 05:30 회차",
-    "result": "합성 전용 v2의 한 결합 후보를 최신cb06 기준 별도branch의 두 새파일로 착수했다. 초기 정적 검토에서 작은 한도 선제검사·head 전 전체검증·코드/입력 수명·출력/부분상태 경계를 정적 보완했고 두 파일의 구문 검사만 수행했다. 실제05:49 다른예약의 PDF 변환/렌더 진행을 확인해 fixture·동작검사는0으로 인계한다. 정식6군·main/API/운영 이전·발행과 실제 연속성은 미완료다.",
+    "status": "12/4 첫 smoke의 fanout 부재 오류를 FD 상대 폴더 준비 순서로 수정하고 a03366b9의 두 파일을 소스통합했다. 수정후smoke1·작성21·독립6군과 전체794(793통과/기존선택1skip,387.666초)을 인수했다. 선정24파일과 모든 다른 게시 입력을 보존했으며 합성 실험 범위만 완료다. 새 실제CI·운영 접수/외부연속성·이전/API/발행은 미완료다.",
+    "period": "2026-12-03T21:02:36.849342+00:00",
+    "result": "12/4 첫 smoke의 fanout 부재 오류를 FD 상대 폴더 준비 순서로 수정하고 a03366b9의 두 파일을 소스통합했다. 수정후smoke1·작성21·독립6군과 전체794(793통과/기존선택1skip,387.666초)을 인수했다. 선정24파일과 모든 다른 게시 입력을 보존했으며 합성 실험 범위만 완료다. 새 실제CI·운영 접수/외부연속성·이전/API/발행은 미완료다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -2131,7 +2213,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -2181,23 +2263,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "다음 기존12/4 05:30에 현재 main·배정 구간·다른작업/진행파일과 보존d86 브랜치를 다시 확인해 첫 합성 init/stage/changed/replay smoke를 수행하고13:30 준비범위 검토로 잇는다. 이번 회차 admin runtime0·21작성검사 미실행·정식6군 잔여와 continuityEstablished:false, 원래native/실제접수·운영이전/API/발행 미완료를 유지한다.",
+  "next_action": "다음 기존12/4 13:30에 완료한 합성 범위를 인수하고 실제 접수권위/이동 외부 anchor·v1/v2 fence/cutover·복원의 남은 조건과 최소 후속을 검토한다. 원래 native NO-GO를 같은 조건으로 재실험하거나 지원 helper를 먼저 늘리지 않는다. Google 정규주소 신호의 최소 기술 범위와 장기대기/주간 검토도 기존 회차에 연결한다. 다음 자연 CI의 정확한 두 파일 실행은 별도로 관찰하며 운영 API/이전·발행을 자동 활성화하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "synthetic_v2_candidate_runtime_deferred_search_P1",
-    "next_scheduled_step_at": "2026-12-04T05:30:00+09:00",
+    "state": "synthetic_scope_source_integrated_operational_authority_pending",
+    "next_scheduled_step_at": "2026-12-04T13:30:00+09:00",
     "next_review_at": "2026-12-04T13:30:00+09:00",
-    "scheduled_step": "검색P1 배포 확인 뒤 기존05:30 첫 합성smoke·13:30 준비 범위 검토",
+    "scheduled_step": "13:30 합성 인수/남은 권위 조건·준비된 최소 후속 범위 검토",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
-    "replan_reason": "검색v3의 CI/HTTPS/공개Chrome 확인을 마쳐 다음 기존 회차 주제품순번1을 복원한다. d86 후보/원브랜치·소유·runtime0을 유지한다.",
+    "replan_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
+    "replan_reason": "첫 실제 smoke 수정·독립6군·전체 회귀와 정확두파일 소스통합을 완료해 초기 runtime0 재개 목표를 종료했다. 같은P2/순번1과 기존13:30을 남은 실제권위/이전 범위 검토로 잇는다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2284,6 +2366,10 @@
     "synthetic_v2_first_candidate_target": "2026-12-03T05:30:00+09:00",
     "synthetic_v2_prepared_scope_review_target": "2026-12-03T13:30:00+09:00",
     "synthetic_v2_first_source_started_in_run": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
-    "synthetic_v2_first_runtime_target": "2026-12-03T13:30:00+09:00"
+    "synthetic_v2_first_runtime_target": "2026-12-03T13:30:00+09:00",
+    "synthetic_v2_first_runtime_completed_at": "2026-12-03T20:44:48.840777+00:00",
+    "synthetic_v2_formal_review_completed_at": "2026-12-03T20:52:57Z",
+    "synthetic_v2_source_integration_revision": "a03366b9b101a2cd9d6b537049c39004656fc303",
+    "synthetic_v2_full_regression_completed_at": "2026-12-03T21:00:41.472422+00:00"
   }
 }

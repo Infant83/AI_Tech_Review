@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 14,
+  "record_version": 15,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-03T10:58:56.880803+00:00",
+  "updated_at": "2026-12-03T20:46:49.293351+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -750,13 +750,28 @@
       "initial_lazy_requests": 0,
       "live_lazy_responses_HTTP200": 8,
       "new_restore_or_rollback": false
+    },
+    "dawn_20261204": {
+      "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47153171599",
+      "source": "ad906c3e5e82e6699da4c4b2941d9e0a53310545",
+      "small_validation_provider_digest_source_CRC_members_match": true,
+      "current_v3_gzip_bytes": 95386,
+      "delta_bytes": 240,
+      "legacy_v1": 99376,
+      "legacy_v2": 98661,
+      "hard_limit": 100000,
+      "hard_headroom": 4614,
+      "review98000_headroom": 2614,
+      "hard_exceeded": false,
+      "new_local_build_or_search_tests": 0
     }
   },
   "observation": {
-    "status": "V3 delivered and scoped CI/HTTPS/live Chrome verified; ordinary use and growth observation remains open",
-    "period": "2026-12-03T10:58:56.880803+00:00",
+    "status": "새 정상 DRB/OLED 게시의 정확ad906 소형검증에서 active v3 95,386B(+240), hard여유4,614B·98k검토여유2,614B를 확인했다. 기존v1 99,376/v2 98,661B·loader/codec/core와 현재 공개 reader4는 보존됐고 새자료만 갱신됐다. hard통과와80KB/800MB성장경고를 구분하며 장기용량 완료로 닫지 않는다.",
+    "period": "2026-12-03T20:42:35.735917Z",
     "result_scope": "Historical completed vendor minification; current candidate observations are separate below.",
-    "result": "cd089d22/attempt1의 네 작업과 실제 Pages·복구보존·HTTPS 후 등록이 성공했다. 실제 CI v1/v2/v3는99,376/98,661/95,146B·84초기화면은57,914–99,030B로 기존 한도를 통과했다. HTTPS 전체2,990파일 목록은 후보와 일치하고 카탈로그 상위source만달라졌다. 16개 실제파일(선택PDF3 포함)과 reader4·219개article/전체pages 보존을 확인했다. 공개Chrome158에서 v3·한영/T-gate·OLED 첫10주소순서와 제외설정을 확인했다. API쓰기0·통상실사용/장기용량은 관찰한다.",
+    "result": "새 정상 DRB/OLED 게시의 정확ad906 소형검증에서 active v3 95,386B(+240), hard여유4,614B·98k검토여유2,614B를 확인했다. 기존v1 99,376/v2 98,661B·loader/codec/core와 현재 공개 reader4는 보존됐고 새자료만 갱신됐다. hard통과와80KB/800MB성장경고를 구분하며 장기용량 완료로 닫지 않는다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -801,7 +816,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -828,17 +843,17 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음 자연 게시와 기존12/4 05:30에서 active v3의98000B 검토선/100000B hard, 초기 화면과 고정v1/v2·새검색회귀를 관찰한다. 같은 전체검사/배포는 반복하지 않는다. 일반 게시/내용 권한과 현재기록을 유지하며 관리 합성 후보의 다음 첫smoke 순번1을 복원한다.",
+  "next_action": "다음 기존12/4 13:30 계획·18:30 관찰에서 자연 게시의 성장과 새 회귀만 확인한다. 고정v1/v2와 현재v3 전체자료·랭킹을 보존하며 유한한 여유를 장기용량 해결로 표시하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "v3_deployed_scoped_validation_complete_observing",
     "current_scheduled_step_at": "2026-12-03T18:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-04T05:30:00+09:00",
-    "next_review_at": "2026-12-04T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-04T13:30:00+09:00",
+    "next_review_at": "2026-12-04T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "다음 자연 게시/기존05:30에서 v3 용량·캐시/검색 새 회귀만 관찰",
-    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "scheduled_step": "Existing 13:30 growth review; 18:30 new-use observation",
+    "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md",
     "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
     "replan_reason": "조기13:28은 경량 조회만 수행했고 98k 검토선 초과를 알렸다. 실제18:30에 최신L02498,661B·hard여유1,339B를 확인해 기존P1을 주제품1로 배정한다. hard실패/검색회귀가 확정된 것은 아니다."
   },

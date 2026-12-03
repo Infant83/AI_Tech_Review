@@ -9,8 +9,8 @@
 ## 글·검색·렉처
 
 - 목록은 리뷰 6건, 아카이브·브리핑 12건씩 실제 HTML 페이지로 만든다. JavaScript가 없어도 페이지 링크로 과거 글에 접근한다. 검색은 전체 자료를 대상으로 한다. 주제·정렬 필터가 전체 목록을 필요로 할 때만 다른 목록 페이지를 읽는다.
-- 검색 엔진과 자료는 검색창 사용 시 불러온다. 현재 생성 페이지의 v2 전송은 같은 행의 제목·요약 참조를 풀어 기존13필드를 정확히 복원한 뒤 기존 코어에 넘긴다. 복원·정규화·색인 생성을 작은 비동기 묶음으로 나눠 화면에 실행 기회를 돌려준다. `scripts/site_payload_budget.py`는 codec·자료·의존성을 포함한 각 완전한 v1/v2 로딩 경로를 같은100KB gzip 한도로 검사하고80KB부터 성장 경고를 낸다. 두 형식 사이의 자동 fallback은 없으며 새 자료를 일부만 받은 결과로 성공하지 않는다. 초기 HTML·JS·CSS의 기존 페이지 한도·증가 한도와 썸네일 검사도 유지한다.
-- 캐시된 구 로더의 `assets/search-records.json`은 [검증된 전환 시점192행](publication/search-compatibility/README.md)을 유지한다. 이는 구 형식의 열람 호환이며 이후 새 게시물의 최신 검색 범위를 제공하는 경로는 아니다. 현재 목록 페이지를 새로 불러오면 버전이 지정된 v2가 전체 최신 자료를 읽는다. 현재 생성 HTML의 형식·legacy/active/codec 버전 표식과 원본 pin을 검증하며, 구 캐시 호환을 최신 자료의 coverage 보존으로 표시하지 않는다.
+- 검색 엔진과 자료는 검색창 사용 시 불러온다. 현재 생성 페이지의 v3 전송은 같은 행의 앞선 전체 문자열을 참조하는 평평한 조각을 풀어 기존13필드를 정확히 복원한 뒤 기존 코어에 넘긴다. 복원·정규화·색인 생성을 작은 비동기 묶음으로 나눠 화면에 실행 기회를 돌려준다. `scripts/site_payload_budget.py`는 codec·자료·의존성을 포함한 각 완전한 v1/v2/v3 로딩 경로를 같은100,000B gzip 한도로 검사하고80KB부터 성장 경고를 낸다. 형식 사이의 자동 fallback은 없으며 새 자료를 일부만 받은 결과로 성공하지 않는다. 초기 HTML·JS·CSS의 기존 페이지 한도·증가 한도와 썸네일 검사도 유지한다.
+- 캐시된 구 로더의 `assets/search-records.json` 192행과 `assets/search-records-v2.json` 206행은 [검증된 각 전환 시점의 정확한 bytes](publication/search-compatibility/README.md)를 유지한다. 이는 구 형식의 열람 호환이며 이후 새 게시물의 최신 검색 범위를 제공하는 경로는 아니다. 현재 목록 페이지를 새로 불러오면 별도 v3 로더·codec·자료가 전체 최신 자료를 읽는다. 현재 생성 HTML의 형식·legacy/active/codec 버전 표식과 원본 pin을 검증하며, 구 캐시 호환을 최신 자료의 coverage 보존으로 표시하지 않는다. 전송량 감소는 유한한 개선이며 기존 재평가·한도 관찰을 계속한다.
 - QML 원본은 `2026-10-20_quantum-machine-learning-lecture-series/dist/index.html` 한 곳이다. 공개 후보 생성 시 원본 섹션을 회차와 부록 페이지로 나눈다. 본문·수식 SVG를 다시 쓰지 않고 링크만 해당 회차로 연결한다. 기존 코스 URL·앵커·PDF·문서 ID를 유지한다. 코스 전체 인쇄본은 기존 PDF다. 공개된 회차 파일을 직접 수정하지 않는다.
 - 허브 요약·부제·분류·태그 편집과 본문 개정의 구분은 [글 등록 안내](PUBLICATION_WORKFLOW.md)를 따른다. 같은 문서의 동시에 시작한 편집은 기존 버전 토큰·입력 해시로 확인한다.
 
@@ -132,6 +132,8 @@ python3 scripts/release_backup.py restore --archive output/release.tar.gz --outp
 게시기의 마지막 단계는 등록된 공개 HTML·한영 번역·기존 목록 페이지의 실제 canonical을 대조해 `sitemap.xml`을 생성한다. `noindex`·refresh·비공개/비등록 경로·PDF를 넣지 않으며 근거 없는 수정시각을 `lastmod`로 만들지 않는다. 호스트 root의 `robots.txt`은 이 저장소의 `/AI_Tech_Review/` 배포 바깥이므로 하위 robots 파일로 root 설정 완료를 주장하지 않는다.
 
 Google Search Console은 기존 로그인과 이 사이트의 URL-prefix property를 재사용한다. [공개 소유권 확인 파일](publication/search-console/README.md)은 고정 파일명·원본 bytes/SHA만 허용하고 다음 빌드에도 유지한다. 이 파일은 reader 보강·갱신 목록·사이트맵에 포함하지 않는다. 기존 workflow는 non-main ref의 독립 후보 검증을 지원하며 main 조건의 배포·복구·알림은 분리한다. 로컬 무거운 작업을 겹치지 않아야 할 때 이 기존 원격 경로를 사용할 수 있다.
+
+2026-12-04에는 연결된 Chrome의 원격 DOM 제어로 [Search Console](https://search.google.com/search-console/)의 기존 로그인과 URL-prefix property를 재사용해 Pages → Page with redirect → see details의 실패·대기 목록을 읽었다. 새 로그인·권한 확대·MFA는 필요하지 않았다. 별도 연결 도구가 없을 때 이 지원 경로를 먼저 다시 확인하며, 이전 성공만으로 현재 세션 유지를 가정하지 않는다. URL inspection의 저장된 Google Index 결과와 Test live URL·Request indexing·start new validation은 구분한다. 읽기 조사의 성공을 재검증·색인 요청 실행으로 기록하지 않으며, 실제 인증 단계가 필요할 때만 그 단계의 사용자 조작을 요청한다. 계정·쿠키·개인화 검사 주소는 보존하지 않는다.
 
 실제 배포의 네 작업·HTTPS sitemap 및 확인 파일 원본 일치를 확인한 뒤 Search Console의 소유권 VERIFY와 사이트맵 제출 결과를 확인한다. Google의 URL 검사·live test·필요한 소수 URL의 색인 요청과 실제 색인/검색 노출은 별도 결과다. 같은 URL의 재요청을 매회 반복하지 않으며 기존 운영 회차에서 새 보고서/오류 근거를 확인한다. 계정 주소·인증 자료·내부 스크린샷은 공용 기록에 넣지 않는다. [Google의 사이트맵 기준](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)을 따른다.
 
