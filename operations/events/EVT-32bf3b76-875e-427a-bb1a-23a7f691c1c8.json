@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "EVT-32bf3b76-875e-427a-bb1a-23a7f691c1c8",
+  "issue_id": "OPS-0261423d-909a-4fb1-a33a-b0517c77d578",
+  "created_at": "2026-12-03T12:13:22.756837+00:00",
+  "base_record_version": 8,
+  "observation": "12/3 18:35:57 KST 공식 메일에서 Page with redirect 수정 검증의 일부 실패를 확인했다. 11/30에5개 URL 대상으로 시작한 검증의 후속이며 새 실패 URL/잔여 개수는 메일에 없다. 기존5개 원주소와 정규주소는 현재 일반GET 모두200·canonical/사이트맵 일치·HTTP redirect/noindex/refresh 미검출이다. Google의 실제 실패 URL/검증 시점·원인은 아직 미확인이고 콘솔 로그 직접 조회도 완료하지 못했다. 전체 색인 실패나 현재 배포 원인으로 단정하지 않는다.",
+  "verification": {
+    "received_at": "2026-12-03T09:35:57Z",
+    "received_at_KST": "2026-12-03T18:35:57+09:00",
+    "official_notice": "Some fixes failed",
+    "reason": "Page with redirect",
+    "reported_validation_state": "failed_some_instances_remain",
+    "previous_validation_start_notice_at": "2026-11-30T00:43:51Z",
+    "original_affected_pages_reported": 5,
+    "latest_failed_URLs": null,
+    "latest_remaining_count": null,
+    "exact_failure_list_in_mail": false,
+    "checked_at": "2026-12-03T12:13:22.756837+00:00",
+    "read_via_connected_Gmail": true,
+    "mail_body_or_account_or_private_link_recorded": false,
+    "current_public_GET": {
+      "checked_at": "2026-12-03T12:09:56.564959+00:00",
+      "ordinary_client_only_not_Googlebot": true,
+      "original_paths": [
+        "briefings/page/4/index.html",
+        "briefings/page/6/index.html",
+        "briefings/page/10/index.html",
+        "briefings/page/2/index.html",
+        "briefings/page/3/index.html"
+      ],
+      "canonical_paths": [
+        "briefings/page/4/",
+        "briefings/page/6/",
+        "briefings/page/10/",
+        "briefings/page/2/",
+        "briefings/page/3/"
+      ],
+      "all10_HTTP200": true,
+      "all10_canonical_matches": true,
+      "no_HTTP_redirect_noindex_refresh_observed": true,
+      "all5_targets_in_sitemap_no_index_aliases": true,
+      "sitemap_URLs": 340
+    },
+    "Console_failure_log_direct_read": false,
+    "Google_live_test_or_final_indexing_verified": false,
+    "same_validation_or_indexing_resubmission": 0,
+    "source_or_public_site_or_normal_exclusions_changed": 0,
+    "mail_state_changes": 0,
+    "reference": "operations/events/EVT-32bf3b76-875e-427a-bb1a-23a7f691c1c8.json"
+  },
+  "evidence": [
+    "https://support.google.com/webmasters/answer/7440203?hl=en",
+    "https://infant83.io/AI_Tech_Review/briefings/page/4/index.html",
+    "https://infant83.io/AI_Tech_Review/briefings/page/6/index.html",
+    "https://infant83.io/AI_Tech_Review/briefings/page/10/index.html",
+    "https://infant83.io/AI_Tech_Review/briefings/page/2/index.html",
+    "https://infant83.io/AI_Tech_Review/briefings/page/3/index.html"
+  ],
+  "proposed_next_action": "기존12/4 05:30 경량 점검에서 지원되는 기존 로그인 경로의 실패 URL/검증 로그를 먼저 대조한다. 정상 별칭/제외는 유지하고 원인이 확인되기 전 같은 재검증을 반복하지 않는다. 13:30 계획·18:30 공식 관찰과 관리 첫smoke 배정은 유지한다."
+}

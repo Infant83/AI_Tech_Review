@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-0261423d-909a-4fb1-a33a-b0517c77d578",
   "uuid": "0261423d-909a-4fb1-a33a-b0517c77d578",
-  "record_version": 8,
+  "record_version": 9,
   "title": "Google 검색 발견을 위한 정규 사이트맵과 Search Console 소유권 연결",
   "type": "search_discovery",
   "created_at": "2026-11-28T11:33:01.778720+00:00",
-  "updated_at": "2026-12-03T09:43:52.924926+00:00",
+  "updated_at": "2026-12-03T12:13:22.756837+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -44,7 +44,8 @@
     "https://support.google.com/webmasters/answer/7440203",
     "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
     "operations/runs/20261130T070232Z-cac6fe89-83c6-48bc-b17d-d64ec2e1ab30.md",
-    "https://support.google.com/webmasters/answer/7576553?hl=ko"
+    "https://support.google.com/webmasters/answer/7576553?hl=ko",
+    "operations/events/EVT-32bf3b76-875e-427a-bb1a-23a7f691c1c8.json"
   ],
   "limitations": [
     "사이트맵 준비/배포·Search Console 소유권 확인/제출·실제 Google 색인은 각각 별도 단계이며 검색 노출이나 순위를 보장하지 않는다.",
@@ -93,7 +94,7 @@
     "deployment_revision": "8c962d2c9e75f91feefe47c39e0a0298f32b30ff"
   },
   "verification": {
-    "status": "11/30 최신 공식 안내 메일로11/28부터 일부 검색어의 Google 검색 노출 수집 시작을 확인했다. redirect5는 검증 시작 안내이며 통과 메일은 이번 범위에서 없었다. 오전의 Classiq 국문 색인 요청 접수·정상 제외 분류는 보존하고, 전체 URL 색인/검증 완료·검색 실적 수치는 새로 확인하지 않았다.",
+    "status": "12/3 18:35:57 KST 공식 메일에서 Page with redirect 수정 검증의 일부 실패를 확인했다. 11/30에5개 URL 대상으로 시작한 검증의 후속이며 새 실패 URL/잔여 개수는 메일에 없다. 기존5개 원주소와 정규주소는 현재 일반GET 모두200·canonical/사이트맵 일치·HTTP redirect/noindex/refresh 미검출이다. Google의 실제 실패 URL/검증 시점·원인은 아직 미확인이고 콘솔 로그 직접 조회도 완료하지 못했다. 전체 색인 실패나 현재 배포 원인으로 단정하지 않는다.",
     "targeted_tests": {
       "tests": 81,
       "passed": 81,
@@ -309,36 +310,86 @@
       "scope": "기존 기술배포/당시 검증을 역사로 유지. 새로운 실기기·원판·Google최종결과·정확 보안문맥/과금 검증 완료로 확대하지 않음.",
       "result": "12/3 실제 저녁 한정 재평가: 현재 공식 Gmail 검색0은 새 최종 검증/색인 통과 근거가 아니다. 11/30 노출 수집 시작과 이전 요청/정상 제외 분류는 당시 근거로 보존한다.",
       "new_direct_original_flow_or_required_evidence": false
+    },
+    "Google_validation_result_20261203": {
+      "received_at": "2026-12-03T09:35:57Z",
+      "received_at_KST": "2026-12-03T18:35:57+09:00",
+      "official_notice": "Some fixes failed",
+      "reason": "Page with redirect",
+      "reported_validation_state": "failed_some_instances_remain",
+      "previous_validation_start_notice_at": "2026-11-30T00:43:51Z",
+      "original_affected_pages_reported": 5,
+      "latest_failed_URLs": null,
+      "latest_remaining_count": null,
+      "exact_failure_list_in_mail": false,
+      "checked_at": "2026-12-03T12:13:22.756837+00:00",
+      "read_via_connected_Gmail": true,
+      "mail_body_or_account_or_private_link_recorded": false,
+      "current_public_GET": {
+        "checked_at": "2026-12-03T12:09:56.564959+00:00",
+        "ordinary_client_only_not_Googlebot": true,
+        "original_paths": [
+          "briefings/page/4/index.html",
+          "briefings/page/6/index.html",
+          "briefings/page/10/index.html",
+          "briefings/page/2/index.html",
+          "briefings/page/3/index.html"
+        ],
+        "canonical_paths": [
+          "briefings/page/4/",
+          "briefings/page/6/",
+          "briefings/page/10/",
+          "briefings/page/2/",
+          "briefings/page/3/"
+        ],
+        "all10_HTTP200": true,
+        "all10_canonical_matches": true,
+        "no_HTTP_redirect_noindex_refresh_observed": true,
+        "all5_targets_in_sitemap_no_index_aliases": true,
+        "sitemap_URLs": 340
+      },
+      "Console_failure_log_direct_read": false,
+      "Google_live_test_or_final_indexing_verified": false,
+      "same_validation_or_indexing_resubmission": 0,
+      "source_or_public_site_or_normal_exclusions_changed": 0,
+      "mail_state_changes": 0,
+      "reference": "operations/events/EVT-32bf3b76-875e-427a-bb1a-23a7f691c1c8.json"
     }
   },
   "observation": {
-    "status": "12/3 실제 저녁 한정 재평가: 현재 공식 Gmail 검색0은 새 최종 검증/색인 통과 근거가 아니다. 11/30 노출 수집 시작과 이전 요청/정상 제외 분류는 당시 근거로 보존한다.",
-    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
-    "result": "11/30 13:30:30 KST 받은 안내는11/28부터 일부 검색어에 사이트 페이지가 나타나 검색 노출을 수집하기 시작했다는 내용이다. 별도09:43:51 KST 메일은redirect5 검증 시작 안내로, 검증 통과/전체 색인 완료와 구분한다. 메일에 실제 클릭/노출 수치나 상위 검색어는 없으며 이번에는 GSC 화면을 새로 조회하지 않았다. 향후 검색 실적 추세는 기존 주간 점검에 합치고 정상 제외·개인 자료/과학 콘텐츠는 보존한다.",
+    "status": "12/3 18:35:57 KST 공식 메일에서 Page with redirect 수정 검증의 일부 실패를 확인했다. 11/30에5개 URL 대상으로 시작한 검증의 후속이며 새 실패 URL/잔여 개수는 메일에 없다. 기존5개 원주소와 정규주소는 현재 일반GET 모두200·canonical/사이트맵 일치·HTTP redirect/noindex/refresh 미검출이다. Google의 실제 실패 URL/검증 시점·원인은 아직 미확인이고 콘솔 로그 직접 조회도 완료하지 못했다. 전체 색인 실패나 현재 배포 원인으로 단정하지 않는다.",
+    "run_reference": "operations/events/EVT-32bf3b76-875e-427a-bb1a-23a7f691c1c8.json",
+    "result": "12/3 18:35:57 KST 공식 메일에서 Page with redirect 수정 검증의 일부 실패를 확인했다. 11/30에5개 URL 대상으로 시작한 검증의 후속이며 새 실패 URL/잔여 개수는 메일에 없다. 기존5개 원주소와 정규주소는 현재 일반GET 모두200·canonical/사이트맵 일치·HTTP redirect/noindex/refresh 미검출이다. Google의 실제 실패 URL/검증 시점·원인은 아직 미확인이고 콘솔 로그 직접 조회도 완료하지 못했다. 전체 색인 실패나 현재 배포 원인으로 단정하지 않는다.",
     "remote_validation_route": {
       "run_reference": "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
       "result": "기존workflow_dispatch의 non-main ref는 build/검증만 실행하고 main 조건의 배포·복구/알림은 실행하지 않는다. 로컬 큰 build를 겹치지 않는 지원 경로를 확인해 현재 사용자 작업에서 검증을 이어가며 정기 예약은 변경하지 않았다.",
       "latest_main_and_new_editorial_content_preserved": "cc977a920b1d7665a07ff2b5a3815b491c5afab3"
     },
-    "period": "2026-12-03 actual evening review"
+    "period": "2026-12-03T12:13:22.756837+00:00",
+    "historical_before_20261203_failure_notice": {
+      "status": "12/3 실제 저녁 한정 재평가: 현재 공식 Gmail 검색0은 새 최종 검증/색인 통과 근거가 아니다. 11/30 노출 수집 시작과 이전 요청/정상 제외 분류는 당시 근거로 보존한다.",
+      "result": "11/30 13:30:30 KST 받은 안내는11/28부터 일부 검색어에 사이트 페이지가 나타나 검색 노출을 수집하기 시작했다는 내용이다. 별도09:43:51 KST 메일은redirect5 검증 시작 안내로, 검증 통과/전체 색인 완료와 구분한다. 메일에 실제 클릭/노출 수치나 상위 검색어는 없으며 이번에는 GSC 화면을 새로 조회하지 않았다. 향후 검색 실적 추세는 기존 주간 점검에 합치고 정상 제외·개인 자료/과학 콘텐츠는 보존한다.",
+      "period": "2026-12-03 actual evening review",
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md"
+    }
   },
   "recovery": {
     "plan_reference": "PUBLICATION_WORKFLOW.md",
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46141758029",
     "result": "정상 단일 배포의 recovery-copy 작업 성공을 확인했다. 실제 롤백·복원 시험·개인 DB 복구는 수행하지 않았다."
   },
-  "next_action": "공식 관찰12/4 18:30·계획12/4 13:30. 새 공식 Google 최종 검증·표적 색인 결과만 확인하고 같은 URL 요청을 반복하지 않는다. 검색 실적 추세는 기존 주간 검토에 합치고 노출/클릭·CTR/순위를 방문자로 합산하지 않는다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
+  "next_action": "기존12/4 05:30 경량 점검에서 지원되는 기존 로그인 경로의 실패 URL/검증 로그를 먼저 대조한다. 정상 별칭/제외는 유지하고 원인이 확인되기 전 같은 재검증을 반복하지 않는다. 13:30 계획·18:30 공식 관찰과 관리 첫smoke 배정은 유지한다. 메일/일반 HTTP와 Google의 실제 크롤링·최종 색인은 구분하며 Google 최종 상태를 통과로 표시하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "search_impression_collection_confirmed_target_validation_pending",
+    "state": "redirect_validation_failed_details_pending",
     "operating_order": null,
-    "next_scheduled_step_at": "2026-12-04T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-04T05:30:00+09:00",
     "next_review_at": "2026-12-04T18:30:00+09:00",
-    "scheduled_step": "12/4 18:30 공식 관찰·12/4 13:30 계획: 새 공식 Google 최종 검증·표적 색인 결과만 확인하고 같은 URL 요청을 반복하지 않는다. 검색 실적 추세는 기존 주간 검토에 합치고 노출/클릭·CTR/순위를 방문자로 합산하지 않는다.",
+    "scheduled_step": "05:30 새 실패 안내의 정확 URL/로그 경량 대조·13:30 계획·18:30 공식 관찰",
     "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
-    "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
-    "replan_reason": "이른13:28 회차에서 수행하지 않은 계획과 오늘18:30 예정 관찰을 실제 저녁의 기존 CI/메일/공개 metadata·공유 기록으로 한정 재평가했다. 현재 공식 Gmail 검색0은 새 최종 검증/색인 통과 근거가 아니다. 11/30 노출 수집 시작과 이전 요청/정상 제외 분류는 당시 근거로 보존한다. 상태/P/담당·미완료를 유지하고 다음 기존 회차로 연결한다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
+    "replan_reference": "operations/events/EVT-32bf3b76-875e-427a-bb1a-23a7f691c1c8.json",
+    "replan_reason": "새 사용자 요청으로 redirect 검증 일부 실패 공식 안내를 확인해 다음 기존05:30의 경량 세부 조회를 앞당긴다. 새 예약·일괄 재요청·소스 배포나 정상 제외 변경은 없다.",
     "next_planning_reassessment_at": "2026-12-04T13:30:00+09:00"
   }
 }
