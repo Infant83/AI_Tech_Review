@@ -421,12 +421,28 @@ def lecture_supplement_metadata(root: Path, registry: dict, documents: list[dict
     return result
 
 
+def lecture_listing_date(document: dict) -> str:
+    if document.get("study_series"):
+        return document["study_series"]["latest_date"]
+    translation = document.get("lecture_translation")
+    return max(document["date"], translation["date"]) if translation else document["date"]
+
+
 def grouped_lectures(documents: list[dict]) -> list[dict]:
     lectures = [doc for doc in documents if doc["series"] == "lecture-notes"]
     members = {unit["document_id"] for doc in lectures for unit in doc.get("study_series", {}).get("units", [])}
     members.update(supplement["document_id"] for doc in lectures for supplement in doc.get("study_supplements", []))
-    grouped = [doc for doc in lectures if doc.get("study_series") or doc["id"] not in members]
-    return sorted(grouped, key=lambda doc: (doc.get("study_series", {}).get("latest_date", doc["date"]), doc["id"]), reverse=True)
+    translations = {doc["translation_of"]: doc for doc in lectures if doc.get("translation_of")}
+    bundled = members | {doc["id"] for doc in lectures if doc.get("study_href")}
+    if bundled.intersection(translations) or any(doc["id"] in bundled for doc in translations.values()):
+        raise ValueError("Translation pairs must be standalone PDF lecture notes")
+    grouped = []
+    for doc in lectures:
+        if doc.get("translation_of") or (doc["id"] in members and not doc.get("study_series")):
+            continue
+        translation = translations.get(doc["id"])
+        grouped.append({**doc, "lecture_translation": translation} if translation else doc)
+    return sorted(grouped, key=lambda doc: (lecture_listing_date(doc), doc["id"]), reverse=True)
 
 
 def render_library_navigation(documents: list[dict], area: str, language: str = "ko", prefix: str = "") -> str:
@@ -447,8 +463,8 @@ def render_library_navigation(documents: list[dict], area: str, language: str = 
 def render_learning_teaser(documents: list[dict]) -> str:
     lectures = grouped_lectures(documents)
     recent = "".join(
-        f'<li><time datetime="{escape(doc.get("study_series", {}).get("latest_date", doc["date"]))}">{escape(doc.get("study_series", {}).get("latest_date", doc["date"]))}</time>'
-        f'<a href="{escape(doc.get("study_href") or doc["href"])}">'
+        f'<li><time datetime="{escape(lecture_listing_date(doc))}">{escape(lecture_listing_date(doc))}</time>'
+        f'<a href="{escape("lectures/#" + doc["id"] if doc.get("lecture_translation") else doc.get("study_href") or doc["href"])}">'
         f'{escape(doc.get("study_series", {}).get("title") or doc["title"])}</a></li>'
         for doc in lectures[:2]
     )
@@ -640,6 +656,31 @@ def render_lecture_supplements(supplements: list[dict], prefix: str, language: s
             + '"><h3>' + ('Supplementary lessons' if en else '보충 강의') + '</h3><ul>' + ''.join(items) + '</ul></section>')
 
 
+def render_translated_lecture(doc: dict, prefix: str, language: str) -> str:
+    en = language == "en"
+    editions = {edition["language"]: edition for edition in (doc, doc["lecture_translation"])}
+    selected = editions[language]
+    reader = lecture_reader_href(selected["id"], prefix=prefix, language=language)
+    rows = []
+    for code in (language, "ko" if en else "en"):
+        edition = editions[code]
+        label = "Read in English" if code == "en" else "한국어로 읽기"
+        language_name = "English" if code == "en" else "한국어"
+        pdf = escape(prefix + edition["href"])
+        href = escape(lecture_reader_href(edition["id"], prefix=prefix, language=code))
+        download = "Download" if en else "다운로드"
+        rows.append(f'''<div class="lecture-actions">
+          <a class="lecture-primary" href="{href}" lang="{code}">{label} →</a>
+          <a class="lecture-secondary" href="{pdf}" lang="{code}" target="_blank" rel="noopener" aria-label="{language_name} PDF">PDF ↗</a>
+          <a class="lecture-secondary" href="{pdf}" download aria-label="{language_name} PDF {download}">{download} ↓</a></div>''')
+    return f'''<article class="lecture-card" id="{escape(doc['id'])}">
+      <div class="lecture-meta"><span class="lecture-format">{'PDF lecture notes' if en else 'PDF 강의 노트'}</span><time datetime="{escape(selected['date'])}">{escape(selected['date'])}</time></div>
+      <h2><a href="{escape(reader)}">{escape(selected['title'])}</a></h2>
+      <p class="lecture-summary">{escape(selected['summary'])}</p>
+      {''.join(rows)}
+    </article>'''
+
+
 def render_lectures(documents: list[dict], base_url: str, language: str = "ko") -> str:
     en = language == "en"
     prefix = "../../" if en else "../"
@@ -664,6 +705,9 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
     }
     cards = []
     for doc in lectures:
+        if doc.get("lecture_translation"):
+            cards.append(render_translated_lecture(doc, prefix, language))
+            continue
         if doc.get("study_series"):
             cards.append(render_lecture_series(doc, prefix, language))
             continue
@@ -740,7 +784,7 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
         </section>
       </header>
       <main>{search_results(language)}<section class="lecture-list" aria-label="{'Choose learning material' if en else '학습 자료 선택'}">{''.join(cards)}</section>
-        <footer class="lecture-note"><p>{'Each series retains its original language. The English catalog is a guide to the Korean notes.' if en else '회차별 PDF를 읽거나 필기하며 공부할 수 있습니다. 각 자료의 작성 범위와 출처는 PDF와 자료 안내에 남깁니다.'}</p>
+        <footer class="lecture-note"><p>{'Each card links to the available editions. See the notes for their sources and scope.' if en else '회차별 PDF를 읽거나 필기하며 공부할 수 있습니다. 각 자료의 작성 범위와 출처는 PDF와 자료 안내에 남깁니다.'}</p>
         <a href="{prefix}archive/{'en/' if en else ''}">{'Find all preserved PDFs in the archive' if en else '전체 PDF 보관본 찾기'} →</a></footer>
       </main>{search_script(prefix)}</body></html>'''
 

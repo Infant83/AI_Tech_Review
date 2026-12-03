@@ -181,10 +181,12 @@ def build_records(site_dir: Path) -> list[dict]:
             text += " " + english.get("subtitle", "") + " " + english.get("summary", "")
             review_titles.add(re.sub(r"\s+", " ", english["title"]).strip().casefold())
         records.append({"id": item["folder"], "scope": "reviews", "title": item["title"], "title_en": english["title"] if available else "", "url": item["href"], "url_en": english.get("english_href", "") if available else "", "date": item["date"], "titles": titles, "topics": " ".join([item.get("category", ""), *item.get("tags", [])]), "summary": item.get("summary", ""), "summary_en": english.get("summary", "") if available else "", "text": text, "headings": ""})
-    grouped_units = {unit["document_id"]: item["id"] for item in archive.get("documents", []) for unit in item.get("study_series", {}).get("units", []) if unit["document_id"] != item["id"]}
-    for item in archive.get("documents", []) + archive.get("external_resources", []):
+    documents = archive.get("documents", [])
+    grouped_units = {unit["document_id"]: item["id"] for item in documents for unit in item.get("study_series", {}).get("units", []) if unit["document_id"] != item["id"]}
+    translations = {item["translation_of"]: item for item in documents if item.get("translation_of")}
+    for item in documents + archive.get("external_resources", []):
         series = item["series"]
-        if item["id"] in grouped_units:
+        if item["id"] in grouped_units or item.get("translation_of"):
             continue
         if series == "article" and re.sub(r"\s+", " ", item["title"]).strip().casefold() in review_titles:
             continue
@@ -224,7 +226,19 @@ def build_records(site_dir: Path) -> list[dict]:
             headings += " " + " ".join(" ".join(str(unit.get(key, "")) for key in ("number", "title", "title_en", "summary", "summary_en")) for unit in grouped.get("units", []))
         title, title_en = grouped.get("title", item["title"]), grouped.get("title_en", item.get("title_en", ""))
         summary, summary_en = grouped.get("summary", item["summary"]), grouped.get("summary_en", item.get("summary_en", ""))
-        records.append({"id": item["id"], "scope": scope, "title": title, "title_en": title_en, "url": href, "url_en": item.get("editorial_en_href", ""), "date": item["date"], "titles": title + " " + title_en, "topics": " ".join(item.get("tags", [])) + " " + item.get("author", ""), "summary": summary, "summary_en": summary_en, "text": summary + " " + summary_en + " " + current_source_title(item.get("source_title", "")), "headings": headings})
+        href_en = item.get("editorial_en_href", "")
+        date = item["date"]
+        tags = item.get("tags", [])
+        translation = translations.get(item["id"])
+        if translation:
+            editions = {edition["language"]: edition for edition in (item, translation)}
+            title, title_en = editions["ko"]["title"], editions["en"]["title"]
+            summary, summary_en = editions["ko"]["summary"], editions["en"]["summary"]
+            href = "lectures/#" + item["id"]
+            href_en = "lectures/en/#" + item["id"]
+            date = max(date, translation["date"])
+            tags = list(dict.fromkeys(tags + translation.get("tags", [])))
+        records.append({"id": item["id"], "scope": scope, "title": title, "title_en": title_en, "url": href, "url_en": href_en, "date": date, "titles": title + " " + title_en, "topics": " ".join(tags) + " " + item.get("author", ""), "summary": summary, "summary_en": summary_en, "text": summary + " " + summary_en + " " + current_source_title(item.get("source_title", "")), "headings": headings})
     seen = set()
     for record in records:
         if record["id"] in seen:

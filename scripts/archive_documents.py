@@ -32,7 +32,7 @@ LANGUAGES = frozenset({"ko", "en"})
 REQUIRED_FIELDS = frozenset(
     {"id", "date", "series", "title", "summary", "language", "file", "tags", "public_reviewed"}
 )
-OPTIONAL_FIELDS = frozenset({"title_en", "summary_en", "source_title"})
+OPTIONAL_FIELDS = frozenset({"title_en", "summary_en", "source_title", "translation_of"})
 ID_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 EMAIL_PATTERN = re.compile(r"[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
@@ -136,6 +136,11 @@ def _validate_metadata(document: Any) -> None:
         _fail(f"series must be one of: {', '.join(sorted(SERIES))}")
     if not isinstance(document["language"], str) or document["language"] not in LANGUAGES:
         _fail("language must be ko or en")
+    if "translation_of" in document:
+        parent = document["translation_of"]
+        if (document["series"] != "lecture-notes" or not isinstance(parent, str)
+                or len(parent) > 120 or not ID_PATTERN.fullmatch(parent) or parent == document_id):
+            _fail("translation_of must identify another lecture note")
     if document["file"] != f"files/{document_id}.pdf":
         _fail("file must be exactly files/<id>.pdf")
     for field, limit in (("title", 240), ("summary", 1600), ("title_en", 240), ("summary_en", 1600), ("source_title", 240)):
@@ -157,6 +162,20 @@ def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
             _fail(f"Duplicate JSON field: {key}")
         result[key] = value
     return result
+
+
+def _validate_translation_pairs(documents: list[dict[str, Any]]) -> None:
+    by_id = {document["id"]: document for document in documents}
+    translated = set()
+    for document in documents:
+        parent_id = document.get("translation_of")
+        if parent_id is None:
+            continue
+        parent = by_id.get(parent_id)
+        if (not parent or parent["series"] != "lecture-notes" or "translation_of" in parent
+                or parent["language"] == document["language"] or parent_id in translated):
+            _fail(f"Invalid lecture translation pair: {document['id']}")
+        translated.add(parent_id)
 
 
 def load_documents(archive_dir: Path) -> list[dict[str, Any]]:
@@ -218,6 +237,7 @@ def load_documents(archive_dir: Path) -> list[dict[str, Any]]:
         if not pdf_path.resolve().is_relative_to(archive_dir.resolve()):
             _fail("PDF path must remain inside the archive directory")
         _check_pdf(pdf_path)
+    _validate_translation_pairs(documents)
     return sorted(documents, key=lambda document: (document["date"], document["id"]), reverse=True)
 
 
@@ -295,6 +315,8 @@ def _import_document_locked(input_pdf, document, archive_dir, *, replace=False, 
     if expected_sha256 is not None:
         if existing is None or hashlib.sha256(destination.read_bytes()).hexdigest() != expected_sha256:
             _fail("The registered PDF changed since the edit started; refresh before replacing")
+    updated = [item for item in documents if item["id"] != document["id"]] + [document]
+    _validate_translation_pairs(updated)
     archive_dir.mkdir(parents=True, exist_ok=True)
     files_dir.mkdir(exist_ok=True)
     fd, temporary_name = tempfile.mkstemp(prefix=".incoming-", suffix=".pdf", dir=files_dir)
@@ -305,7 +327,6 @@ def _import_document_locked(input_pdf, document, archive_dir, *, replace=False, 
     try:
         shutil.copyfile(input_pdf, temporary_path)
         _check_pdf(temporary_path)
-        updated = [item for item in documents if item["id"] != document["id"]] + [document]
         if existing is not None:
             # Preserve the exact old bytes before replacing the mutable legacy
             # URL. An interrupted import can leave a harmless immutable edition,
@@ -381,6 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--title-en")
     parser.add_argument("--summary-en")
     parser.add_argument("--source-title", help="Public series or publication title, without email metadata")
+    parser.add_argument("--translation-of", help="ID of the original lecture note for a translated PDF")
     parser.add_argument("--public-reviewed", action="store_true", required=True, help="Confirm the entire PDF and display metadata have been reviewed for public release")
     parser.add_argument("--replace", action="store_true", help="Replace an existing registered document with the same id")
     parser.add_argument("--expected-sha256", help="Optional additional check against the previous PDF SHA-256")

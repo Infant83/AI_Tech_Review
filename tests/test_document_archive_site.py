@@ -801,6 +801,39 @@ class DocumentArchiveSiteTests(unittest.TestCase):
                 self.assertTrue(current[0]["text"].startswith("Lecture notes" if language == "en" else "렉처 노트"))
                 self.assertIn("Korean" if language == "en" else "한국어", page)
 
+    def test_translated_lecture_keeps_two_pdf_identities_behind_one_search_and_hub_item(self) -> None:
+        from scripts.site_search import build_records
+
+        korean = archive_document("2026-10-16-lecture-ko")
+        korean.update(series="lecture-notes", title="한국어 강의")
+        english = archive_document("2026-10-17-lecture-en")
+        english.update(series="lecture-notes", language="en", title="English lecture", translation_of=korean["id"])
+        self.registry([english, korean])
+        english_pdf = PDF_BYTES.replace(b"%PDF-1.4", b"%PDF-1.5")
+        (self.archive / english["file"]).write_bytes(english_pdf)
+        documents = self.publish()
+
+        self.assertEqual({document["id"] for document in documents}, {korean["id"], english["id"]})
+        records = build_records(self.site)
+        self.assertEqual([record["id"] for record in records], [korean["id"]])
+        for edition, directory, search_key in ((korean, "lectures/", "url"), (english, "lectures/en/", "url_en")):
+            with self.subTest(language=edition["language"]):
+                self.assertEqual(records[0][search_key], directory + "#" + korean["id"])
+                page = (self.site / directory / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(page.count('<article class="lecture-card"'), 1)
+                self.assertIn(f'id="{korean["id"]}"', page)
+                links = NavigationParser()
+                links.feed(page)
+                readers = {link["text"]: parse_qs(urlsplit(link["href"]).query)["id"][0]
+                           for link in links.anchors if "lectures/reader/?id=" in link.get("href", "")}
+                self.assertEqual(readers[edition["title"]], edition["id"])
+                self.assertEqual(readers["한국어로 읽기 →"], korean["id"])
+                self.assertEqual(readers["Read in English →"], english["id"])
+                for version, payload in ((korean, PDF_BYTES), (english, english_pdf)):
+                    path = "archive/files/" + version["id"] + ".pdf"
+                    self.assertTrue(any(link.get("href", "").endswith(path) and "download" in link for link in links.anchors))
+                    self.assertEqual((self.site / path).read_bytes(), payload)
+
     def test_lecture_actions_open_web_study_and_pdf_only_materials_without_broken_paths(self) -> None:
         study, bundles, _source = self.lecture_fixture()
         pdf_only = archive_document("2026-10-16-condensed-matter-lecture")
