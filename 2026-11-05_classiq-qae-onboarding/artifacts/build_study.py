@@ -10,12 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
-SUMMARY = ('고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. '
-           '상태·측정과 에너지 최적화, 계산 비용과 프로그램 실행을 회차별 PDF의 유도·문제·해설로 익히고 직접 필기할 수 있습니다.')
-EN_SUMMARY = ('Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. '
-              'Learn about states, measurement, energy optimization, computation costs and program execution through Korean PDFs with derivations, exercises and worked answers, and annotate them as you study.')
-INDEX_UPDATED = '2026-12-02'
-PLANNED_NEXT = dict(id='L024', status='planned-not-published', topic='QUBO·Ising·벌점 변환')
+SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초에서 에너지와 배정 비용을 최소화하는 문제로 이어집니다. 회차별 PDF의 유도·문제·해설을 따라 상태의 변화와 계산 결과를 확인하고 직접 필기할 수 있습니다.'
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Move from states, measurement and circuits to problems that minimize energy or assignment costs. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
+INDEX_UPDATED = '2026-12-03'
+PLANNED_NEXT = dict(id='L025', status='planned-not-published', topic='QAOA 원리와 MaxCut')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -271,6 +269,27 @@ DETAILS = {
      'reference_page': 21,
      'intro': '세 작업을 두 거점에 배정하는 작성자 모형에서 변수·목적·제약·단위와 출력 수용조건을 고정한다. 정확 열거와 LP 하한, 비용·배출의 절충·강건 조건·출력 분포를 비교한다. '
               'Classiq 정식화·P-Median 예제는 정적 대조이며 SDK 실행이나 실제 고객 성과가 아니다.'},
+    'L024': {'archive_summary': '세 작업을 두 거점에 배정하는 문제를 QUBO와 Ising 모형으로 바꾸며 부호와 상수항을 추적합니다. 네 비트의 에너지를 모두 비교해 벌점이 제약을 어긴 해를 밀어내는 조건을 찾고, '
+                                 '계수를 반올림하면 비용이 다른 가능해가 동률이 되는 경우를 살핍니다. 문제 8개와 해설·용어색인, 공개판 안내를 포함한 22쪽 한국어 독립 학습 노트입니다.',
+              'archive_summary_en': 'Translate a three-job, two-depot assignment into QUBO and Ising models while tracking signs and '
+                                    'constant terms. Compare every four-bit energy to find when a penalty excludes infeasible optima, '
+                                    'then see how rounding the coefficients can make feasible assignments with different original costs '
+                                    'tie. Independent Korean study notes with 8 exercises, worked answers and a glossary. Public '
+                                    'edition: 22 pages.',
+              'short': 'QUBO·Ising과 벌점',
+              'en': 'Can a New Formulation Recover the Same Optimum?',
+              'summary': '세 작업을 두 거점에 배정하는 문제를 QUBO와 Ising 모형으로 바꾸며 부호와 상수항을 추적합니다. 네 비트의 에너지를 모두 비교해 벌점이 제약을 어긴 해를 밀어내는 조건을 찾고, 계수를 '
+                         '반올림하면 비용이 다른 가능해가 동률이 되는 경우를 살핍니다.',
+              'summary_en': 'Translate a three-job, two-depot assignment into QUBO and Ising models while tracking signs and constant '
+                            'terms. Compare every four-bit energy to find when a penalty excludes infeasible optima, then see how '
+                            'rounding the coefficients can make feasible assignments with different original costs tie.',
+              'topics': ['배정·QUBO·이진 슬랙', 'Ising·부호·상수항', '정확 벌점 임계값·계수 정밀도', '보조 곱·복호', '비용 위상·제어 간섭', 'Classiq 비용층의 정적 대조'],
+              'exercise_count': 8,
+              'exercise_page': 17,
+              'answer_page': 18,
+              'glossary_page': 19,
+              'reference_page': 21,
+              'intro': '세 작업·두 거점의 배정 모형을 한 슬랙 비트로 늘려 QUBO와 Ising의 에너지를 상태별로 비교한다. 벌점의 충분조건과 정확한 임계값을 구별하고, 보조 곱·비용 위상·계수 반올림의 효과를 확인한다.'},
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -393,6 +412,47 @@ def l023_review_scope(english=False):
     return f"<p>L023은 qae_l022_science가 원 교육21쪽·문제와 해설8개·용어40개·참고문헌6개를 검토하고 표준 라이브러리로 별도 작성한{count}조건을 정확한 fractions.Fraction 유리수와 정수로 검산했습니다. 항등식의 정확 잔차는0이며 부동소수점 허용오차를 적용하지 않았습니다. 원시 이진 문자열{labels}개·축약 배정{assignments}개를 열거했고, {dimension}변수 LP의 활성 제약 조합{triples}개와 가능 정점{vertices}개를 최대{maximum}×{maximum} Cramer 행렬식으로 대조했습니다. 원 작성자의26개 검사 묶음·두 Python 환경 대조를 이번 재실행으로 표시하지 않습니다. qae_l022_pdf가 공개판 정제·보존·선수 링크·전체 조판 검수를, qae_poll_delta가 원문·한영 소개 감수와 입구·bundle 코드 작성을 맡고 root가 코드의 별도 검토와 등록·발행 통합을 담당합니다. 원고·ZIP은 공개하지 않습니다. Pyomo/Classiq import·외부 솔버·모델 생성·합성·공급자 시뮬레이터·QPU·산업 최적화·DFT와 사람의 원고 감수는 수행하지 않았습니다. 작성자 구성 유한 모형의 검산을 일반 최적화 성능이나 산업 속도 향상의 검증으로 확대하지 않습니다. {l023_model_scope(english)}</p>"
 
 
+def l024_model_scope(english=False):
+    """Read the fixed original and archival records; never infer build-time settings."""
+    parts = []
+    for label, name in [('Original authoring' if english else '원 작성', 'source-author'),
+                        ('Archival work' if english else '이번 아카이빙', 'archive')]:
+        record = json.loads((ROOT / 'artifacts' / ('ai-model-provenance-L024-' + name + '.json')).read_text())
+        roles = record.get('roles', [])
+        if not roles or any(row.get('evidence_kind') != 'turn_context' for row in roles):
+            raise ValueError('L024 requires the reviewed original and archival turn-context records')
+        rows = [row['role'] + ': ' + row['model_id'] + ' / ' + row['reasoning_effort'] for row in roles]
+        parts.append(label + ': ' + '; '.join(rows))
+    return escape(' '.join(parts))
+
+
+def l024_review_scope(english=False):
+    """Use the recorded classical checks and the frozen archival disclosure."""
+    report = json.loads((ROOT / 'reports/l024-independent-classical-checks.json').read_text())
+    count = report['check_groups']
+    if type(count) is not int or count < 1 or report['failed'] or report['passed'] != count:
+        raise ValueError('L024 independent checks are not a passing frozen record')
+    if not report['exact_rational_checks'] or report['tolerance'] is not None or str(report['maximum_identity_residual']) != '0':
+        raise ValueError('L024 disclosure requires the reviewed exact-arithmetic record')
+    if english:
+        return (f"<p>qae_l024_science reviewed the 21 educational pages, eight exercises and answers, 40 glossary terms and six reference groups. "
+                f"It separately wrote and ran {count} standard-library checks with exact rational and integer arithmetic. "
+                f"The finite checks cover eight original assignments and all 16 encoded states, the penalty threshold, auxiliary products, controlled-phase interference and rounding. "
+                f"The original author’s 26-group suite and two-Python-version comparison have their own validation record. "
+                f"qae_l024_pdf prepared the public PDF and checked all 22 pages and the prerequisite links. "
+                f"qae_l024_bundle prepared the Korean and English introductions and the lecture index. Root integrated registration and publication. "
+                f"The archival runs were classical calculations. SDK execution, synthesis, provider simulation, QPU, industrial optimization, "
+                f"DFT and human manuscript review were outside their scope. {l024_model_scope(english)}</p>")
+    return (f"<p>qae_l024_science는 원 교육 21쪽과 문제·해설 8개, 용어 40개, 참고문헌 6개를 검토했습니다. "
+            f"표준 라이브러리로 별도 작성한 {count}개 조건은 정확 유리수와 정수로 계산했습니다. "
+            f"원 배정 8개와 인코딩 상태 16개를 대조하고, 벌점 임계값·보조 곱·제어 위상 간섭과 계수 반올림을 확인했습니다. "
+            f"원 작성자의 26개 검사 묶음과 두 Python 환경 대조는 원판 검증 기록에 해당합니다. "
+            f"qae_l024_pdf는 공개판을 제작하고 22쪽 전체와 선수 링크를 검수했습니다. "
+            f"qae_l024_bundle은 한영 소개와 회차 선택 화면을 준비했고 root가 등록과 발행을 통합했습니다. "
+            f"이번에 실행한 것은 고전 검산입니다. SDK·합성·공급자 시뮬레이터·QPU·산업 최적화·DFT와 사람의 원고 감수는 수행하지 않았습니다. "
+            f"{l024_model_scope(english)}</p>")
+
+
 def unit_card(unit, english=False):
     prefix = '../' if english else ''
     reader = '../../reader/' if english else '../reader/'
@@ -447,10 +507,11 @@ def course_page(units, english=False):
 {l021_review_scope(english)}
 {l022_review_scope(english)}
 {l023_review_scope(english)}
+{l024_review_scope(english)}
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} is planned; no lesson or PDF has been published."
+        future = f"{PLANNED_NEXT['id']} · QAOA principles and MaxCut is planned."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
@@ -463,10 +524,11 @@ def course_page(units, english=False):
 {l021_review_scope(english)}
 {l022_review_scope(english)}
 {l023_review_scope(english)}
+{l024_review_scope(english)}
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
-        future = f"{PLANNED_NEXT['id']}는 계획 단계이며 아직 강의나 PDF를 발행하지 않았습니다."
+        future = f"{PLANNED_NEXT['id']} 「{PLANNED_NEXT['topic']}」은 다음 계획 회차입니다."
     return f'''<!doctype html>
 <html lang="{language}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -489,6 +551,7 @@ def course_page(units, english=False):
 <section><h2>{'L021 independent classical checks' if english else 'L021 별도 고전 검산'}</h2><p>{'101 deterministic classical conditions, separate from the original author’s 28-group suite; tiny theoretical distributions are enumerated without shots.' if english else '원 작성자의 28개 검사 묶음과 별도로 작성한 결정론적 고전 101조건입니다. 작은 이론 확률분포를 합산했으며 샷을 생성하지 않았습니다.'}</p><p><a href="{prefix}labs/recompute_l021.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l021-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L022 independent classical checks' if english else 'L022 별도 고전 검산'}</h2><p>{'118 independent finite classical conditions for solution states, phase estimation and Poisson systems; separate from the original author’s 26-group suite.' if english else '해 상태·위상 추정·Poisson 선형계에 대해 원 작성자의26개 검사 묶음과 별도로 작성한 유한 고전118조건입니다.'}</p><p><a href="{prefix}labs/recompute_l022.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l022-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L023 independent exact classical checks' if english else 'L023 별도 정확 고전 검산'}</h2><p>{'Exact Fraction/integer checks of formulation, feasibility, LP bounds and decision contracts; separate from the original author’s 26-group suite.' if english else '요구 정식화·가능해·LP 경계·의사결정 조건에 대해 원 작성자의26개 검사 묶음과 별도로 작성한 정확 유리수·정수 검산입니다.'}</p><p><a href="{prefix}labs/recompute_l023.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l023-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L024 independent exact classical checks' if english else 'L024 별도 정확 고전 검산'}</h2><p>{'Compare the QUBO and Ising energies, the penalty threshold and how rounding can change the optima.' if english else 'QUBO와 Ising 에너지를 대조하고, 벌점 임계값과 계수 반올림이 최적해에 미치는 영향을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l024.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l024-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -535,6 +598,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l022-independent-classical-checks.json', dist / 'labs/results/l022-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l023.py', dist / 'labs/recompute_l023.py')
     shutil.copyfile(ROOT / 'reports/l023-independent-classical-checks.json', dist / 'labs/results/l023-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l024.py', dist / 'labs/recompute_l024.py')
+    shutil.copyfile(ROOT / 'reports/l024-independent-classical-checks.json', dist / 'labs/results/l024-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')

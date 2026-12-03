@@ -1,0 +1,153 @@
+{
+  "lesson": "L024",
+  "review_date": "2026-12-03",
+  "review_role": "AEDAUT independent scientific review and finite classical recomputation",
+  "status": "checked_with_recorded_scope_limits",
+  "blocking_scientific_issues": [],
+  "check_groups": 135,
+  "passed": 135,
+  "failed": 0,
+  "exact_rational_checks": true,
+  "tolerance": null,
+  "maximum_identity_residual": "0",
+  "pdf_disclosure_scope": "원 배정 8개·인코딩 상태 16개의 정수·유리수 검산 135건. QUBO·Ising의 모든 비용값, 벌점의 엄격한 경계와 이차화, 위상과 제어 간섭의 대표식, 계수 반올림과 오차 상계를 확인했다.",
+  "manuscript_review": {
+    "original_physical_pages": 21,
+    "scope": "Read all 20 consolidated TeX inputs, including eight exercises and eight worked answers, 40 glossary identifiers and six reference groups. Read the recorded source-author numerical and platform scopes, the unexecuted example as text, and selected primary sources. Page locations follow the received edition metadata. Physical visual review and actual PDF actions belong to the PDF reviewer.",
+    "pages": {
+      "exercises": 17,
+      "answers": 18,
+      "glossary": [
+        19,
+        20
+      ],
+      "references": 21
+    },
+    "checks": [
+      "The original feasibility test uses both capacities of 4 LU for total load 7 LU. The costs for 001 and 110 are 11 and 8 CU. The squared penalty evaluates a numerical load after dividing by 1 LU and is dimensionless, so its coefficient is in CU.",
+      "With q restricted to integer loads, q=3+s with s binary has exactly one consistent slack for each of the two original feasible assignments. The encoded zero set, original feasibility, and original cost are tested separately.",
+      "For QUBO with a constant, single terms and one coefficient per unordered pair, the symmetric matrix uses half the pair coefficient in each mirrored entry. The Ising convention z=1-2x gives the recorded C, h and J and preserves each individual energy. Changing the spin sign reverses h, keeping C and J unchanged.",
+      "The global constraint-preservation bound assumes a finite domain, a nonempty correct zero set and a positive violation gap. The range-based sufficient condition is lambda>5 CU, and direct evaluation of every positive-penalty competitor gives the strict threshold lambda>1 CU for this model. At lambda=1, 1000 and 1101 tie at 8 CU.",
+      "Replacing the inequality with (q-4)^2 discards the valid q=3 case. The f+E example means the stated exchange rate of 1 CU/EU. The objective on valid states changes from (14,19) to (20,19) with the erroneous penalty coefficient 6.",
+      "For a single cubic term, R is nonnegative and vanishes precisely at r=uv. M>=|d| preserves the minimized value for each fixed input and M>|d| guarantees every minimizing r is consistent. More terms depending on r change the bound. The inequivalent arbitrary auxiliary energies do not constitute the original spectrum.",
+      "All Z terms commute, so their ideal phase factors multiply exactly. RZ and RZZ use the stated half-angle convention. Discarding a constant changes a global phase on an uncontrolled circuit and can change relative phase in a controlled application. Computational Z measurement immediately after the diagonal layer is insensitive to phase signs. The finite classical gap is an energy difference of the diagonal model.",
+      "Positive scaling preserves the exact minimizer, with a reciprocal change in gamma to retain nonconstant phases and a separate constant-phase convention. The large-penalty rounding example ties two originally different feasible costs. The strict gap>2epsilon condition is sufficient, with common constant error canceling when comparing two states.",
+      "Classiq Phase semantics and selected pinned 1.38.0 wheel text support the positive exponent sign, parameter placement and the internal cost-span contract. The manual four-bit model and automatic Pyomo route are distinct. The array and Pauli indices do not establish backend bit ordering. No hardware/synthesis resources or optimizer quality are inferred from logical term counts.",
+      "All eight answers agree with their definitions and arithmetic. The computational checks cover the finite numerical claims. Algebraic conditions, phase signs and resource/scope statements also received separate text review."
+    ]
+  },
+  "selected_reference_checks": [
+    {
+      "reference": "R01",
+      "url": "https://doi.org/10.3389/fphy.2014.00005",
+      "scope": "Frontiers primary full article, including Ising representation, Pauli form and the QUBO-to-spin convention. Lecture-specific exact numerics are educational derivations."
+    },
+    {
+      "reference": "R02",
+      "url": "https://leeds-faculty.colorado.edu/glover/515-s10288-019-00424-y.pdf",
+      "scope": "Author-hosted 2019 journal version, quadratic penalty and bounded slack in section 5, product gadget in section 7 item 4. The original 1975 publication was not independently read."
+    },
+    {
+      "reference": "R03",
+      "url": "https://docs.classiq.io/qmod-reference/language-reference/statements/phase",
+      "scope": "Read official syntax and semantics for the sign, polynomial and placement of execution parameters. Classical Types provides Pauli-index examples."
+    },
+    {
+      "reference": "R04",
+      "url": "https://pypi.org/project/classiq/1.38.0/",
+      "scope": "Public package version and Python requirements, plus static inspection of the separately available selected CombinatorialProblem and scaling helper source. No import or installed runtime assertion."
+    },
+    {
+      "reference": "R05",
+      "scope": "Read manuscript prerequisite references. Named destinations and actual public URLs are verified in the final PDF and release review."
+    },
+    {
+      "reference": "R06",
+      "scope": "Author educational derivations and small synthetic model. The independent finite check results linked below are separately attributed."
+    }
+  ],
+  "source_author_execution_as_reported": {
+    "named_groups": 26,
+    "passes_per_run": 26,
+    "failures_per_run": 0,
+    "python_versions": [
+      "3.12.16",
+      "3.9.6"
+    ],
+    "runs_per_version": 1,
+    "non_environment_results_equal": true,
+    "source_suite_rerun_during_this_review": false,
+    "scope": "Exact rational finite-state/objective tests and small 2-by-2 analytic control-density representatives, as recorded by the author."
+  },
+  "independent_recomputation": {
+    "script": "artifacts/recompute_l024.py",
+    "results": "reports/l024-independent-classical-checks.json",
+    "code_sha256": "8cbcdf882a86270004f1f2f84a3172acdd7e7c9e557cb67b712f2fe87624a69e",
+    "result_sha256": "65a00a8c474f6d620deabdf2c129fd07e005bb85d832ec4bbfefd67c4d279f6e",
+    "runtime": {
+      "implementation": "CPython",
+      "version": "3.9.6"
+    },
+    "runs_for_published_result": 1,
+    "original_assignments": 8,
+    "encoded_cost_labels": 16,
+    "largest_QUBO_coefficient_matrix_dimension": 4,
+    "cost_Hamiltonian_dense_matrix_built": false,
+    "unitary_or_statevector_built": false,
+    "phase_method": "exact turns modulo 1 and analytic control amplitudes",
+    "source_author_suite_rerun": false,
+    "SDK_or_solver_executed": false,
+    "provider_backend_QPU_or_physical_experiment": false,
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0,
+    "energy_table_lambda_2": [
+      28,
+      42,
+      11,
+      13,
+      13,
+      19,
+      20,
+      14,
+      9,
+      15,
+      16,
+      10,
+      10,
+      8,
+      41,
+      27
+    ],
+    "ground_labels_lambda_2": [
+      "1101"
+    ],
+    "ground_energy_lambda_2": 8,
+    "maximum_lambda_2": 42,
+    "span_lambda_2": 34,
+    "first_distinct_gap_lambda_2": 1,
+    "threshold_tie_lambda_1": [
+      "1000",
+      "1101"
+    ],
+    "rounding": {
+      "lambda": 1000,
+      "positive_divisor": 12000,
+      "grid_step": "1/1000",
+      "tie_labels": [
+        "0010",
+        "1101"
+      ],
+      "tie_energy": "1/1000",
+      "exact_normalized_gap": "1/4000",
+      "next_rounded_distinct_gap": "83/1000",
+      "coefficient_L1_error_bound": "1/480",
+      "maximum_actual_energy_error": "1/3000"
+    },
+    "independence": "Reconstructed the original cost from left/right job costs, recovered QUBO coefficients from the empty/single/pair configurations, and derived the Ising coefficients by squaring the centered spin residual. Compared both matrix conventions and both spin sign conventions to direct energy evaluations. The source-author scripts were neither imported nor executed."
+  },
+  "limits": [
+    "Finite educational arithmetic does not bound an actual heuristic solver’s success or the overhead of compiling a circuit.",
+    "Static source checks do not verify software installation, actual synthesis, bit ordering in results, resource counts after routing, or provider execution.",
+    "No original numerical suite was rerun. No external classical solver, SDK, provider simulator, QPU, industrial optimization, DFT or physical experiment was executed. No human manuscript assessment was performed in this review."
+  ]
+}

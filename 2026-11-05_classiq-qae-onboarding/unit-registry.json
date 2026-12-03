@@ -2,13 +2,13 @@
   "format": "ai-tech-review-course-registry",
   "version": 1,
   "series_id": "classiq-qae-onboarding",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "title": "Classiq QAE 온보딩 시리즈",
   "title_en": "Classiq QAE Onboarding Series",
-  "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정과 에너지 최적화, 계산 비용과 프로그램 실행을 회차별 PDF의 유도·문제·해설로 익히고 직접 필기할 수 있습니다.",
-  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Learn about states, measurement, energy optimization, computation costs and program execution through Korean PDFs with derivations, exercises and worked answers, and annotate them as you study.",
+  "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초에서 에너지와 배정 비용을 최소화하는 문제로 이어집니다. 회차별 PDF의 유도·문제·해설을 따라 상태의 변화와 계산 결과를 확인하고 직접 필기할 수 있습니다.",
+  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Move from states, measurement and circuits to problems that minimize energy or assignment costs. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.",
   "official_Classiq_course": false,
-  "latest_unit": "L023",
+  "latest_unit": "L024",
   "units": [
     {
       "id": "L001",
@@ -653,12 +653,40 @@
       "answer_pdf_page": 18,
       "glossary_pdf_page": 19,
       "reference_pdf_page": 21
+    },
+    {
+      "id": "L024",
+      "date": "2026-12-03",
+      "title": "표현을 바꿔도 같은 최적해를 되찾을 수 있는가",
+      "title_en": "Can a New Formulation Recover the Same Optimum?",
+      "archive_id": "2026-12-03-classiq-qae-l024-notes-ko",
+      "summary": "세 작업을 두 거점에 배정하는 문제를 QUBO와 Ising 모형으로 바꾸며 부호와 상수항을 추적합니다. 네 비트의 에너지를 모두 비교해 벌점이 제약을 어긴 해를 밀어내는 조건을 찾고, 계수를 반올림하면 비용이 다른 가능해가 동률이 되는 경우를 살핍니다.",
+      "summary_en": "Translate a three-job, two-depot assignment into QUBO and Ising models while tracking signs and constant terms. Compare every four-bit energy to find when a penalty excludes infeasible optima, then see how rounding the coefficients can make feasible assignments with different original costs tie.",
+      "status": "available",
+      "language": "ko",
+      "pdf": "2026-12-03-classiq-qae-l024-notes-ko.pdf",
+      "public_pages": 22,
+      "original_pages": 21,
+      "sha256": "04f06e82f117e523e663a280d33bdee05bca566e32a730580ce2633bbe4ea4b3",
+      "topics": [
+        "배정·QUBO·이진 슬랙",
+        "Ising·부호·상수항",
+        "정확 벌점 임계값·계수 정밀도",
+        "보조 곱·복호",
+        "비용 위상·제어 간섭",
+        "Classiq 비용층의 정적 대조"
+      ],
+      "exercises": 8,
+      "exercise_pdf_page": 17,
+      "answer_pdf_page": 18,
+      "glossary_pdf_page": 19,
+      "reference_pdf_page": 21
     }
   ],
   "planned_next": {
-    "id": "L024",
+    "id": "L025",
     "status": "planned-not-published",
-    "topic": "QUBO·Ising·벌점 변환"
+    "topic": "QAOA 원리와 MaxCut"
   },
   "source_zip_available": false,
   "original_validation_suite_independently_rerun": false

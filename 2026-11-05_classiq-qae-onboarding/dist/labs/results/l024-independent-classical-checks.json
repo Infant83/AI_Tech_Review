@@ -1,0 +1,1369 @@
+{
+  "lesson": "L024",
+  "check_groups": 135,
+  "passed": 135,
+  "failed": 0,
+  "exact_rational_checks": true,
+  "maximum_identity_residual": "0",
+  "tolerance": null,
+  "arithmetic": "exact integers and fractions.Fraction",
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.9.6"
+  },
+  "scope": {
+    "original_assignments": 8,
+    "encoded_cost_labels": 16,
+    "largest_QUBO_coefficient_matrix_dimension": 4,
+    "cost_Hamiltonian_dense_matrix_built": false,
+    "unitary_or_statevector_built": false,
+    "phase_method": "exact turns modulo 1 and analytic control amplitudes",
+    "source_author_suite_rerun": false,
+    "SDK_or_solver_executed": false,
+    "provider_backend_QPU_or_physical_experiment": false,
+    "random_draws": 0,
+    "physical_or_synthetic_shots": 0
+  },
+  "checks": [
+    {
+      "name": "original feasible assignments and costs",
+      "passed": true,
+      "actual": {
+        "001": 11,
+        "110": 8
+      },
+      "expected": {
+        "001": 11,
+        "110": 8
+      }
+    },
+    {
+      "name": "unpenalized cost range",
+      "passed": true,
+      "actual": [
+        7,
+        12
+      ],
+      "expected": [
+        7,
+        12
+      ]
+    },
+    {
+      "name": "minimum positive square penalty",
+      "passed": true,
+      "actual": 1,
+      "expected": 1,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "only consistent encoded feasible states",
+      "passed": true,
+      "actual": [
+        "0010",
+        "1101"
+      ],
+      "expected": [
+        "0010",
+        "1101"
+      ]
+    },
+    {
+      "name": "feasible original decision with an inconsistent auxiliary",
+      "passed": true,
+      "actual": [
+        true,
+        10
+      ],
+      "expected": [
+        true,
+        10
+      ]
+    },
+    {
+      "name": "QUBO exercise offset and two matrix conventions",
+      "passed": true,
+      "actual": [
+        8,
+        8,
+        12
+      ],
+      "expected": [
+        8,
+        8,
+        12
+      ]
+    },
+    {
+      "name": "squared slack constraint coefficients",
+      "passed": true,
+      "actual": [
+        9,
+        -8,
+        -8,
+        -9,
+        7,
+        8,
+        12,
+        -4,
+        12,
+        -4,
+        -6
+      ],
+      "expected": [
+        9,
+        -8,
+        -8,
+        -9,
+        7,
+        8,
+        12,
+        -4,
+        12,
+        -4,
+        -6
+      ]
+    },
+    {
+      "name": "penalized QUBO coefficients",
+      "passed": true,
+      "actual": [
+        28,
+        -19,
+        -15,
+        -17,
+        14,
+        16,
+        24,
+        -8,
+        24,
+        -8,
+        -12
+      ],
+      "expected": [
+        28,
+        -19,
+        -15,
+        -17,
+        14,
+        16,
+        24,
+        -8,
+        24,
+        -8,
+        -12
+      ]
+    },
+    {
+      "name": "Ising offset",
+      "passed": true,
+      "actual": "37/2",
+      "expected": "37/2",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "Ising local fields",
+      "passed": true,
+      "actual": [
+        "3/2",
+        "-1/2",
+        "-1/2",
+        "0"
+      ],
+      "expected": [
+        "3/2",
+        "-1/2",
+        "-1/2",
+        0
+      ]
+    },
+    {
+      "name": "Ising pair terms",
+      "passed": true,
+      "actual": [
+        "4",
+        "6",
+        "-2",
+        "6",
+        "-2",
+        "-3"
+      ],
+      "expected": [
+        4,
+        6,
+        -2,
+        6,
+        -2,
+        -3
+      ]
+    },
+    {
+      "name": "gate-term counts from nonzero coefficients",
+      "passed": true,
+      "actual": [
+        3,
+        6
+      ],
+      "expected": [
+        3,
+        6
+      ]
+    },
+    {
+      "name": "0000 direct objective versus manuscript",
+      "passed": true,
+      "actual": 28,
+      "expected": 28,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0000 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 28,
+      "expected": 28,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0000 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        28,
+        "28"
+      ],
+      "expected": [
+        28,
+        28
+      ]
+    },
+    {
+      "name": "0000 Ising versus direct objective",
+      "passed": true,
+      "actual": "28",
+      "expected": 28,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0000 opposite spin convention",
+      "passed": true,
+      "actual": "28",
+      "expected": 28,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0001 direct objective versus manuscript",
+      "passed": true,
+      "actual": 42,
+      "expected": 42,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0001 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 42,
+      "expected": 42,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0001 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        42,
+        "42"
+      ],
+      "expected": [
+        42,
+        42
+      ]
+    },
+    {
+      "name": "0001 Ising versus direct objective",
+      "passed": true,
+      "actual": "42",
+      "expected": 42,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0001 opposite spin convention",
+      "passed": true,
+      "actual": "42",
+      "expected": 42,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0010 direct objective versus manuscript",
+      "passed": true,
+      "actual": 11,
+      "expected": 11,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0010 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 11,
+      "expected": 11,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0010 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        11,
+        "11"
+      ],
+      "expected": [
+        11,
+        11
+      ]
+    },
+    {
+      "name": "0010 Ising versus direct objective",
+      "passed": true,
+      "actual": "11",
+      "expected": 11,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0010 opposite spin convention",
+      "passed": true,
+      "actual": "11",
+      "expected": 11,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0011 direct objective versus manuscript",
+      "passed": true,
+      "actual": 13,
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0011 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 13,
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0011 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        13,
+        "13"
+      ],
+      "expected": [
+        13,
+        13
+      ]
+    },
+    {
+      "name": "0011 Ising versus direct objective",
+      "passed": true,
+      "actual": "13",
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0011 opposite spin convention",
+      "passed": true,
+      "actual": "13",
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0100 direct objective versus manuscript",
+      "passed": true,
+      "actual": 13,
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0100 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 13,
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0100 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        13,
+        "13"
+      ],
+      "expected": [
+        13,
+        13
+      ]
+    },
+    {
+      "name": "0100 Ising versus direct objective",
+      "passed": true,
+      "actual": "13",
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0100 opposite spin convention",
+      "passed": true,
+      "actual": "13",
+      "expected": 13,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0101 direct objective versus manuscript",
+      "passed": true,
+      "actual": 19,
+      "expected": 19,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0101 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 19,
+      "expected": 19,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0101 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        19,
+        "19"
+      ],
+      "expected": [
+        19,
+        19
+      ]
+    },
+    {
+      "name": "0101 Ising versus direct objective",
+      "passed": true,
+      "actual": "19",
+      "expected": 19,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0101 opposite spin convention",
+      "passed": true,
+      "actual": "19",
+      "expected": 19,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0110 direct objective versus manuscript",
+      "passed": true,
+      "actual": 20,
+      "expected": 20,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0110 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 20,
+      "expected": 20,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0110 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        20,
+        "20"
+      ],
+      "expected": [
+        20,
+        20
+      ]
+    },
+    {
+      "name": "0110 Ising versus direct objective",
+      "passed": true,
+      "actual": "20",
+      "expected": 20,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0110 opposite spin convention",
+      "passed": true,
+      "actual": "20",
+      "expected": 20,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0111 direct objective versus manuscript",
+      "passed": true,
+      "actual": 14,
+      "expected": 14,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0111 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 14,
+      "expected": 14,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0111 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        14,
+        "14"
+      ],
+      "expected": [
+        14,
+        14
+      ]
+    },
+    {
+      "name": "0111 Ising versus direct objective",
+      "passed": true,
+      "actual": "14",
+      "expected": 14,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "0111 opposite spin convention",
+      "passed": true,
+      "actual": "14",
+      "expected": 14,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1000 direct objective versus manuscript",
+      "passed": true,
+      "actual": 9,
+      "expected": 9,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1000 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 9,
+      "expected": 9,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1000 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        9,
+        "9"
+      ],
+      "expected": [
+        9,
+        9
+      ]
+    },
+    {
+      "name": "1000 Ising versus direct objective",
+      "passed": true,
+      "actual": "9",
+      "expected": 9,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1000 opposite spin convention",
+      "passed": true,
+      "actual": "9",
+      "expected": 9,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1001 direct objective versus manuscript",
+      "passed": true,
+      "actual": 15,
+      "expected": 15,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1001 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 15,
+      "expected": 15,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1001 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        15,
+        "15"
+      ],
+      "expected": [
+        15,
+        15
+      ]
+    },
+    {
+      "name": "1001 Ising versus direct objective",
+      "passed": true,
+      "actual": "15",
+      "expected": 15,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1001 opposite spin convention",
+      "passed": true,
+      "actual": "15",
+      "expected": 15,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1010 direct objective versus manuscript",
+      "passed": true,
+      "actual": 16,
+      "expected": 16,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1010 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 16,
+      "expected": 16,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1010 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        16,
+        "16"
+      ],
+      "expected": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "1010 Ising versus direct objective",
+      "passed": true,
+      "actual": "16",
+      "expected": 16,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1010 opposite spin convention",
+      "passed": true,
+      "actual": "16",
+      "expected": 16,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1011 direct objective versus manuscript",
+      "passed": true,
+      "actual": 10,
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1011 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 10,
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1011 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        10,
+        "10"
+      ],
+      "expected": [
+        10,
+        10
+      ]
+    },
+    {
+      "name": "1011 Ising versus direct objective",
+      "passed": true,
+      "actual": "10",
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1011 opposite spin convention",
+      "passed": true,
+      "actual": "10",
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1100 direct objective versus manuscript",
+      "passed": true,
+      "actual": 10,
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1100 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 10,
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1100 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        10,
+        "10"
+      ],
+      "expected": [
+        10,
+        10
+      ]
+    },
+    {
+      "name": "1100 Ising versus direct objective",
+      "passed": true,
+      "actual": "10",
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1100 opposite spin convention",
+      "passed": true,
+      "actual": "10",
+      "expected": 10,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1101 direct objective versus manuscript",
+      "passed": true,
+      "actual": 8,
+      "expected": 8,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1101 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 8,
+      "expected": 8,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1101 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        8,
+        "8"
+      ],
+      "expected": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "1101 Ising versus direct objective",
+      "passed": true,
+      "actual": "8",
+      "expected": 8,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1101 opposite spin convention",
+      "passed": true,
+      "actual": "8",
+      "expected": 8,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1110 direct objective versus manuscript",
+      "passed": true,
+      "actual": 41,
+      "expected": 41,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1110 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 41,
+      "expected": 41,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1110 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        41,
+        "41"
+      ],
+      "expected": [
+        41,
+        41
+      ]
+    },
+    {
+      "name": "1110 Ising versus direct objective",
+      "passed": true,
+      "actual": "41",
+      "expected": 41,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1110 opposite spin convention",
+      "passed": true,
+      "actual": "41",
+      "expected": 41,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1111 direct objective versus manuscript",
+      "passed": true,
+      "actual": 27,
+      "expected": 27,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1111 QUBO polynomial versus direct objective",
+      "passed": true,
+      "actual": 27,
+      "expected": 27,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1111 upper matrix versus symmetric matrix and direct objective",
+      "passed": true,
+      "actual": [
+        27,
+        "27"
+      ],
+      "expected": [
+        27,
+        27
+      ]
+    },
+    {
+      "name": "1111 Ising versus direct objective",
+      "passed": true,
+      "actual": "27",
+      "expected": 27,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "1111 opposite spin convention",
+      "passed": true,
+      "actual": "27",
+      "expected": 27,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "ground energy, maximum, span and first distinct gap",
+      "passed": true,
+      "actual": [
+        8,
+        42,
+        34,
+        1
+      ],
+      "expected": [
+        8,
+        42,
+        34,
+        1
+      ]
+    },
+    {
+      "name": "penalty minimizers at lambda 0",
+      "passed": true,
+      "actual": [
+        "7",
+        [
+          "1000",
+          "1001"
+        ]
+      ],
+      "expected": [
+        7,
+        [
+          "1000",
+          "1001"
+        ]
+      ]
+    },
+    {
+      "name": "penalty minimizers at lambda 1/2",
+      "passed": true,
+      "actual": [
+        "15/2",
+        [
+          "1000"
+        ]
+      ],
+      "expected": [
+        "15/2",
+        [
+          "1000"
+        ]
+      ]
+    },
+    {
+      "name": "penalty minimizers at lambda 1",
+      "passed": true,
+      "actual": [
+        "8",
+        [
+          "1000",
+          "1101"
+        ]
+      ],
+      "expected": [
+        8,
+        [
+          "1000",
+          "1101"
+        ]
+      ]
+    },
+    {
+      "name": "penalty minimizers at lambda 3/2",
+      "passed": true,
+      "actual": [
+        "8",
+        [
+          "1101"
+        ]
+      ],
+      "expected": [
+        8,
+        [
+          "1101"
+        ]
+      ]
+    },
+    {
+      "name": "penalty minimizers at lambda 2",
+      "passed": true,
+      "actual": [
+        "8",
+        [
+          "1101"
+        ]
+      ],
+      "expected": [
+        8,
+        [
+          "1101"
+        ]
+      ]
+    },
+    {
+      "name": "penalty minimizers at lambda 6",
+      "passed": true,
+      "actual": [
+        "8",
+        [
+          "1101"
+        ]
+      ],
+      "expected": [
+        8,
+        [
+          "1101"
+        ]
+      ]
+    },
+    {
+      "name": "exact sufficient strict threshold against all P-positive states",
+      "passed": true,
+      "actual": "1",
+      "expected": 1,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "correct weighted objectives on original feasible set",
+      "passed": true,
+      "actual": {
+        "001": 14,
+        "110": 19
+      },
+      "expected": {
+        "001": 14,
+        "110": 19
+      }
+    },
+    {
+      "name": "incorrect equality penalty changes the weighted minimizer",
+      "passed": true,
+      "actual": [
+        20,
+        19,
+        "110"
+      ],
+      "expected": [
+        20,
+        19,
+        "110"
+      ]
+    },
+    {
+      "name": "nine, one, one, one, one, nine minimum slack penalties outside original domain",
+      "passed": true,
+      "actual": [
+        9,
+        1,
+        1,
+        1,
+        1,
+        9
+      ],
+      "expected": [
+        9,
+        1,
+        1,
+        1,
+        1,
+        9
+      ]
+    },
+    {
+      "name": "product consistency table 000",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "product consistency table 001",
+      "passed": true,
+      "actual": 3,
+      "expected": 3,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "product consistency table 010",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "product consistency table 011",
+      "passed": true,
+      "actual": 1,
+      "expected": 1,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "product consistency table 100",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "product consistency table 101",
+      "passed": true,
+      "actual": 1,
+      "expected": 1,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "product consistency table 110",
+      "passed": true,
+      "actual": 1,
+      "expected": 1,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "product consistency table 111",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "projected gadget value d=-3 M=3",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "projected gadget value d=-3 M=4",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "strict auxiliary consistency d=-3",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "projected gadget value d=0 M=0",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "projected gadget value d=0 M=1",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "strict auxiliary consistency d=0",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "projected gadget value d=2 M=2",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "projected gadget value d=2 M=3",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "strict auxiliary consistency d=2",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "weak bound at fixed 111 allows wrong auxiliary to tie",
+      "passed": true,
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "too small bound reduces fixed 111 projected value",
+      "passed": true,
+      "actual": "1/2",
+      "expected": "1/2",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "full cost layer at one turn per CU",
+      "passed": true,
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "constant removed changes active branch by a half-turn",
+      "passed": true,
+      "actual": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "expected": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "name": "control |+> input, X-basis plus probability with branches (+1,+1) and (+1,-1)",
+      "passed": true,
+      "actual": [
+        "1",
+        "0"
+      ],
+      "expected": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "sample RZ/RZZ angles factor two",
+      "passed": true,
+      "actual": [
+        "3",
+        "8"
+      ],
+      "expected": [
+        3,
+        8
+      ]
+    },
+    {
+      "name": "uniform input retains its exact measurement probability through diagonal ±1 phases",
+      "passed": true,
+      "actual": [
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16"
+      ],
+      "expected": [
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16"
+      ]
+    },
+    {
+      "name": "exact positive scaling preserves unique minimum",
+      "passed": true,
+      "actual": [
+        "1/1500",
+        [
+          "1101"
+        ]
+      ],
+      "expected": [
+        "1/1500",
+        [
+          "1101"
+        ]
+      ]
+    },
+    {
+      "name": "coefficient rounding loses original preference",
+      "passed": true,
+      "actual": [
+        "1/1000",
+        [
+          "0010",
+          "1101"
+        ]
+      ],
+      "expected": [
+        "1/1000",
+        [
+          "0010",
+          "1101"
+        ]
+      ]
+    },
+    {
+      "name": "coefficient L1 perturbation bound",
+      "passed": true,
+      "actual": "1/480",
+      "expected": "1/480",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "maximum actual perturbation",
+      "passed": true,
+      "actual": "1/3000",
+      "expected": "1/3000",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "uniform absolute-energy bound holds on each state",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "exact normalized gap",
+      "passed": true,
+      "actual": "1/4000",
+      "expected": "1/4000",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "rounded next distinct gap is different from ground-state tie",
+      "passed": true,
+      "actual": "83/1000",
+      "expected": "83/1000",
+      "exact_identity_residual": "0"
+    },
+    {
+      "name": "normalized gap is below twice the conservative bound",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    }
+  ]
+}
