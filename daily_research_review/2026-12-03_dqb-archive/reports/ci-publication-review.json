@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "status": "passed_actual_four_job_CI_small_artifacts_recovery_and_reader_checks",
+  "checked_at_UTC": "2026-12-03T02:55:58.278339+00:00",
+  "reviewer": "root",
+  "source_revision": "a10d116114e1f858d706783367e7691f35b636b3",
+  "workflow_run": 47021003386,
+  "attempt": 1,
+  "workflow_URL": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47021003386",
+  "topics": [
+    "2026-12-02-daily-quantum-brief",
+    "2026-12-03-daily-quantum-brief"
+  ],
+  "baseline_derived_expectations": {
+    "baseline_revision": "23dd52a6dbdc1ea2ca17895aa6c8297f574bb4c8",
+    "baseline_catalog_sha256": "a5f1f4d33b534967da88f2d139813421f82f49cf3e987a57a035fd03809f97d2",
+    "baseline_snapshot_sha256": "c1e60b62202fee9fe4ce5176cfbcebc2e9373bc70d4ad04e03572f0564c551e3",
+    "baseline_counts": {
+      "archive": 219,
+      "external": 1,
+      "publications": 104,
+      "reviews": 62
+    },
+    "added_archive_identities": [
+      "2026-12-02-daily-quantum-brief",
+      "2026-12-03-daily-quantum-brief"
+    ],
+    "expected_catalog_articles": 104,
+    "expected_release_counts": {
+      "archive": 221,
+      "external": 1,
+      "publications": 104,
+      "reviews": 62
+    },
+    "exact_two_archive_additions_and_unchanged_existing_identities": true
+  },
+  "jobs": [
+    {
+      "id": 143962378016,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143965675955,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143965979875,
+      "name": "notify-readers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143965979936,
+      "name": "recovery-copy",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "test_suites": [
+    {
+      "name": "python_publication_search_preservation",
+      "total": 761,
+      "pass": 760,
+      "fail": 0,
+      "skip": 1,
+      "summary": "OK (skipped=1)"
+    },
+    {
+      "name": "multilingual_search",
+      "total": 19,
+      "suites": 0,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "reader_controls",
+      "total": 252,
+      "suites": 0,
+      "pass": 244,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 8,
+      "todo": 0
+    },
+    {
+      "name": "lecture_reader",
+      "total": 246,
+      "suites": 0,
+      "pass": 246,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "backend_authorization",
+      "total": 100,
+      "suites": 0,
+      "pass": 100,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "portable_media",
+      "total": 14,
+      "suites": 0,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    }
+  ],
+  "test_totals": {
+    "total": 1392,
+    "pass": 1383,
+    "fail": 0,
+    "skip": 9
+  },
+  "actual_small_artifact_checks": [
+    {
+      "name": "publication-validation",
+      "provider_id": 15680505838,
+      "zip_bytes": 6249,
+      "zip_sha256": "2bec4cd5b7dfa2fcc3fca3e0e6c110351d3674d47e7bfba587aeaadb3ca9a743",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "report.json",
+          "bytes": 10475,
+          "sha256": "f411bf6be86ff4e1afeba9978517afc1fb2b9a719a4be9e47ef7c1c0d6374930",
+          "candidate_differing_top_level_keys": [
+            "revision"
+          ]
+        },
+        {
+          "name": "release-check.json",
+          "bytes": 3286,
+          "sha256": "1dfeb98334342c873d97ad2fd5cdcd6f25804c0e662d04b4edfb520f69efe8fe",
+          "candidate_differing_top_level_keys": []
+        },
+        {
+          "name": "payload-check.json",
+          "bytes": 76762,
+          "sha256": "d50f4e5dc9d5bf3e9ddc11f4c863dd384dea7dd07e691ab20b825f3d3e84485a",
+          "candidate_differing_top_level_keys": []
+        }
+      ]
+    },
+    {
+      "name": "reader-publication-catalog",
+      "provider_id": 15680186709,
+      "zip_bytes": 6808,
+      "zip_sha256": "1e122652f8f0e95d88cf927938db0a4321ff266ba5025b6e7661cc97669c7d86",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "reader-publications.json",
+          "bytes": 32722,
+          "sha256": "c864b62952f2b53ab30ab299da682c6736cdb12741701f9adc5e9705b93b5902",
+          "candidate_differing_top_level_keys": [
+            "revision"
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_source_blob_checks": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 8247,
+      "sha256": "c13c905dca9df1843e32b7d6d91c9ff3021631fb889ad733a5b53af7758645fd",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_backup.py",
+      "bytes": 11375,
+      "sha256": "bdc70fc97b4a75bc5a38597ce4d0ba0f2b2d584ae5493f4a8fa9e4e9c22f1d8f",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_artifact_retention.py",
+      "bytes": 11621,
+      "sha256": "7be88b248e19921f2584c3895352084b273d9c1ef83aaa61c4f881cfc4675354",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/reader_engagement_publish.py",
+      "bytes": 42918,
+      "sha256": "f2942288002234a7abecf50156bd6ca3b8a32e970cea8c10a05ce8046aa9a674",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/requirements-listing-images.txt",
+      "bytes": 15,
+      "sha256": "91479c3a6f15a6895a3cb1543ef75a17d86899b818ecb22f799af9eda0e66228",
+      "exact_commit_blob_matches": true
+    }
+  ],
+  "release_check": {
+    "ok": true,
+    "blockers": [],
+    "counts": {
+      "archive": 221,
+      "external": 1,
+      "publications": 104,
+      "reviews": 62
+    }
+  },
+  "payload_check": {
+    "ok": true,
+    "failures": [],
+    "warnings": [
+      "Lazy metadata search exceeds the 80KB growth warning",
+      "Public artifact exceeds 800MB; finish media migration before Pages capacity is exhausted"
+    ],
+    "lazy_search_gzip_bytes": 99376,
+    "public_artifact_bytes": 986505733
+  },
+  "full_public_validator": {
+    "validated_files": 2984,
+    "articles": 104
+  },
+  "recovery": {
+    "from_pages_verification": {
+      "ok": true,
+      "revision": "a10d116114e1f858d706783367e7691f35b636b3",
+      "files": 2984,
+      "bytes": 988036513,
+      "archive_sha256": "71e56fe9578185930f647215da9e97774c4ed92c5dbf7cb80372a479b80d792b"
+    },
+    "provider_outer_ZIP_digest_is_distinct_from_inner_archive_SHA": true,
+    "retention_result": {
+      "ok": true,
+      "status": "applied",
+      "keep": [
+        15680426290,
+        15672739313,
+        15624598552
+      ],
+      "delete": [
+        15615028437
+      ],
+      "applied": true,
+      "deleted": [
+        15615028437
+      ],
+      "listingAttempts": 2,
+      "currentArtifactVerified": true
+    },
+    "filtered_listing_complete_and_received_unfiltered_recovery_rows_match": true,
+    "pagination_evidence": [
+      {
+        "key": "jobs",
+        "declared_total": 4,
+        "received_rows": 4,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "All declared rows received"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 4,
+        "received_rows": 4,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "All declared rows received"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 3,
+        "received_rows": 3,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "All declared rows received"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 151,
+        "received_rows": 151,
+        "pages": 2,
+        "exact_total_match": true,
+        "scope": "All declared rows received"
+      }
+    ],
+    "latest_three_retained_ids": [
+      15680426290,
+      15672739313,
+      15624598552
+    ],
+    "old_metadata_preserved": true
+  },
+  "actual_reader_sync": {
+    "synced": 104,
+    "revision": "a10d116114e1f858d706783367e7691f35b636b3",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "limits": [
+    "Only the two small metadata ZIPs were downloaded by the preceding evidence collector; full Pages/recovery binaries were not downloaded or restored locally. A general-artifact count/received-row discrepancy does not establish complete general-artifact metadata coverage.",
+    "Recovery verification and the inner archive SHA are CI results, not an independent local restoration.",
+    "Actual HTTPS and browser checks are separate evidence.",
+    "This helper analyzes already collected evidence only. It performs no provider call, local test/build/render/package, CI rerun, retention mutation or manual reader sync."
+  ]
+}
