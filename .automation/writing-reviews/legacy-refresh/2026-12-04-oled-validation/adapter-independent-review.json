@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "role": "independent static adapter and packaging review",
+  "reviewed_on": "2026-12-04",
+  "article": "2026-09-25_weekly-oled-inverse-design-generative-validation",
+  "result": "No remaining blocking defect found in the reviewed static implementation and refreshed dist text.",
+  "independence": "Reviewer wrote the bilingual main manuscripts earlier and therefore excludes their prose and scientific content from this independent review. Reviewer did not implement or modify either adapter, settings, templates, registration or public model records. The two raised implementation findings were corrected by the integrating editor.",
+  "actual_read_scope": [
+    "Entire topic build_review.py and build_technical_brief_pdf.py, including revised citation handling and corrected default provenance path.",
+    "Entire rendering-settings.json; all 18 recorded legacy fragments and their mappings for each language.",
+    "Both template heads and end/body/template blocks; targeted CSS/navigation/metadata/script searches. The full repeated CSS was not line-by-line audited.",
+    "Saved public final model-provenance JSON and publication registration; revision README for publication scope.",
+    "Shared Markdown HTML context/parser/link-rendering functions; entire flat HTML packager through package_html; shared PDF style/inline functions; public model validation/rendering functions.",
+    "Targeted publisher/publication-intent reads to establish packaging/metadata boundaries; no full platform review.",
+    "Refreshed KO/EN dist HTML: linked citations, reference destinations, figures, PDF links, date/canonical metadata and resolved disclosure text. Downloadable Markdown metadata/disclosure lines.",
+    "Read-only file hash bindings for explicitly listed source/build/output files; no PDF parser, rendering or visual inspection."
+  ],
+  "not_performed": [
+    "No adapter or builder executed by this reviewer.",
+    "No new tests, browser session, render, PDF visual inspection, numerical reproduction or full-repository inventory.",
+    "No independent final prose/scientific-content review of the main manuscripts, which this reviewer authored.",
+    "No claim that final candidate/deployment/live HTTPS verification is covered by this static review."
+  ],
+  "findings": [
+    {
+      "id": "A1",
+      "status": "resolved",
+      "kind": "citation navigation",
+      "initial_observation": "Bare numeric APS citations and ordinary reference-list items were not linked by the shared Markdown parser.",
+      "integrator_fix": "Canonical manuscripts now use explicit linked citations and reference spans; finalize_body converts spans to li IDs and adds references/citation classes.",
+      "observed_final": "Both refreshed pages contain ref-1 through ref-4 and 11 citation links; headings retain their historical aliases."
+    },
+    {
+      "id": "A2",
+      "status": "resolved",
+      "kind": "reproducibility default",
+      "initial_observation": "The PDF adapter defaulted to a topic/artifacts model JSON that did not exist.",
+      "integrator_fix": "Default --model-provenance now points to the existing saved public final model record, matching the web adapter record. Production may still supply the explicit option.",
+      "observed_final": "Static argument default names the existing .automation record; no current settings/session collection occurs during build."
+    }
+  ],
+  "static_assessment": {
+    "source_driven_outputs": "Web body/title/subtitle/author/links derive from canonical Markdown and saved templates; technical-brief body derives from its dedicated English Markdown. Dates and article-specific URL/version allowlists intentionally identify this edition.",
+    "images": "Web adapter requires exactly the existing hero WebP and evidence SVG, locks the hero hash and permits recorded scientific SVG-label corrections. PDF adapter rejects illustrations, preserving this existing text-only English brief.",
+    "pdf_copies": {
+      "intended": "One English PDF at the existing filename, packaged from the same artifact for both language routes.",
+      "three_explicit_file_hashes_equal": true,
+      "sha256": "f13c515422c93162704c681ed1dfb11090e8281fd8591bb88c2febd3212d662d"
+    },
+    "fragments": "Static settings map all 18 old IDs per language; removed Read first and Coverage gap point to their continuing reading-order and scope discussions. Adapter prefixes current headings, rewrites TOC links and rejects duplicate, missing legacy or unresolved local fragment IDs.",
+    "metadata_schema": "Both templates retain current-domain canonical/hreflang, OpenGraph/Twitter, author, original publication and revision metadata. No JSON-LD block is present in the inspected baseline-derived templates; this review does not invent a new JSON-LD requirement. Public model JSON is checked by a strict key/role/model/effort schema.",
+    "disclosure": "Exactly one source model token is required and replaced from saved public JSON; downloadable Markdown receives the same resolved text. The source token remains for reproducibility. Registration distinguishes historical unknown model from current verified settings and describes the actual reviewer/author roles.",
+    "font_and_dependency_boundary": "Font files are supplied through read-only CLI arguments and registered without changing them. Public QA records retain font basenames/hashes, not local font paths. PDF depends on ReportLab/pypdf and shared repository styles; no network installation or live provider state is invoked by these adapters. Unused SVG raster code imports CairoSVG only if explicitly reached; this text-only source rejects figures.",
+    "pdf_safeguards": "Source validation restricts versioned HTTPS reference URLs and explicit internal citation destinations. Generated PDF inspection checks external/internal links, extracted invalid characters, encryption and unexpected OpenAction/AA/AcroForm at the document root. Output is constructed and checked in memory, written to a temporary file, and installed by explicit replacement or non-overwriting link. This is an assessment of the present trusted-source builder, not a general hostile-PDF sanitizer.",
+    "privacy_and_publication": "Reviewed templates/settings/public model record contain no absolute private runtime paths, thread identifiers, credentials or raw settings. Local paths in build execution are not interpolated into HTML/PDF content. Flat packaging follows referenced article images/PDF/Markdown; publication intent separately binds reviewed dist bytes and protected registration metadata."
+  },
+  "static_output_observations": {
+    "ko": {
+      "legacy_ids_expected": 18,
+      "legacy_ids_observed": [
+        "_1",
+        "1-oledtadfpholed",
+        "2-dft-hit-rate-v3",
+        "fixed-dimensional-latent-flow-for-generating-variable-size-3d-molecules",
+        "3",
+        "moldesignbench-evaluating-llm-based-agent-for-scenario-grounded-molecular-design",
+        "4-property",
+        "molsc-leveraging-substituent-contributions-to-enhance-fine-grained-molecular-understanding-in-llms",
+        "5-vqe-barren-plateau",
+        "can-chemically-inspired-parameter-initialization-mitigate-barren-plateaus-in-variational-quantum-eigensolvers",
+        "oled",
+        "_2",
+        "read-first",
+        "coverage-gap",
+        "_3",
+        "_4",
+        "toc-heading",
+        "links-heading"
+      ],
+      "reference_li_ids": [
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4"
+      ],
+      "citation_link_count": 11,
+      "image_sources": [
+        "generative_validation_hero-web.webp",
+        "evidence_summary.svg"
+      ],
+      "model_disclosure_rendered": true,
+      "unresolved_model_tokens": 0,
+      "canonical": "https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/"
+    },
+    "en": {
+      "legacy_ids_expected": 18,
+      "legacy_ids_observed": [
+        "ranked-shortlist",
+        "1-there-was-no-direct-oled-tadf-or-pholed-study",
+        "2-dft-ranked-generation-improved-but-v3-makes-the-revision-itself-part-of-the-evidence",
+        "fixed-dimensional-latent-flow-for-generating-variable-size-3d-molecules",
+        "3-tool-access-does-not-solve-implicit-multi-constraint-chemistry",
+        "moldesignbench-evaluating-llm-based-agent-for-scenario-grounded-molecular-design",
+        "4-a-substituent-effect-is-a-different-generalization-problem-from-whole-molecule-prediction",
+        "molsc-leveraging-substituent-contributions-to-enhance-fine-grained-molecular-understanding-in-llms",
+        "5-vqe-barren-plateaus-look-different-locally-and-globally",
+        "can-chemically-inspired-parameter-initialization-mitigate-barren-plateaus-in-variational-quantum-eigensolvers",
+        "reading-the-four-papers-as-one-oled-pipeline",
+        "a-practical-experiment-for-the-coming-week",
+        "read-first",
+        "coverage-gap",
+        "evidence-and-disclosure",
+        "references",
+        "toc-heading",
+        "links-heading"
+      ],
+      "reference_li_ids": [
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4"
+      ],
+      "citation_link_count": 11,
+      "image_sources": [
+        "generative_validation_hero-web.webp",
+        "evidence_summary.svg"
+      ],
+      "model_disclosure_rendered": true,
+      "unresolved_model_tokens": 0,
+      "canonical": "https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/en/"
+    }
+  },
+  "bindings": [
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/scripts/build_review.py",
+      "sha256": "cd62b5dc72c258abaa8eb5f5e2cd62bd3ccd002223cad0da7ed049a692bedf45",
+      "bytes": 11364
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/scripts/build_technical_brief_pdf.py",
+      "sha256": "295c43b0054590f03f91fde9210278868b87f26502a2268db635d3cd3b461bc4",
+      "bytes": 24139
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/scripts/rendering-settings.json",
+      "sha256": "54a63dc3ef611f5c1e1574b67f17eb425f2563c364b3076fd24e0d651fcb792c",
+      "bytes": 13865
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/scripts/web-template-ko.html",
+      "sha256": "2122eafc973f26083b702b72737336849a5020e7d5d664f21367d97fed6f2eef",
+      "bytes": 18282
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/scripts/web-template-en.html",
+      "sha256": "4a45aee67fea7806768277a0619110f3ad4eb44a0cadc2ff3863f33c7c8014da",
+      "bytes": 18284
+    },
+    {
+      "path": ".automation/writing-reviews/legacy-refresh/2026-12-04-oled-validation/ai-model-provenance-final.json",
+      "sha256": "fad78bd3e25b4fb450e1ec5a8aed2c5eaaad92dd868e90b3c732c15c7a7ca4ed",
+      "bytes": 1180
+    },
+    {
+      "path": "publication/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation.json",
+      "sha256": "979e8561d43cec2f3fe9c7b4800cb73a235bcc557f05d7a68581b5e6e86afcaf",
+      "bytes": 6367
+    },
+    {
+      "path": "scripts/markdown_to_html.py",
+      "sha256": "0d677340a89f1e4c9d0a8580e700418ccdc507d80cf108cdf310b9f34562c89a",
+      "bytes": 60798
+    },
+    {
+      "path": "scripts/html_to_dist.py",
+      "sha256": "0ccfe9289f77fae9c6e884922769068dd216acb14a928313933552f55567118f",
+      "bytes": 10043
+    },
+    {
+      "path": "scripts/markdown_to_pdf.py",
+      "sha256": "1eddd4958f4701f22c94005f7c0043fe041ef7470b27eacf83b8f796ead39e64",
+      "bytes": 8761
+    },
+    {
+      "path": "scripts/ai_model_provenance.py",
+      "sha256": "9665f045abf4b6a93f4c9f4d00edca0a71442fe19992a1e7ed28bded87eebc63",
+      "bytes": 24474
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/dist/index.html",
+      "sha256": "0141278d62f4f12ac381a3e14d543abed3a2e701e6399b8a54697c5cc319f031",
+      "bytes": 49778
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/dist/en/index.html",
+      "sha256": "092e5368ffbcb712cd236d61ae32bcf1e4d83f552377bc56db8d181379f50c71",
+      "bytes": 49918
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/dist/2026-09-25_weekly-oled-inverse-design-generative-validation_final_review.md",
+      "sha256": "3235886fc68536132ec68abd69d61869129081f15288a5d4f976da82dca12fc1",
+      "bytes": 24030
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/dist/en/2026-09-25_weekly-oled-inverse-design-generative-validation_final_review_en.md",
+      "sha256": "ac33e62f34f4857692cf2003d2b366917e6f836b5daf14ef78500341ebce4d0c",
+      "bytes": 22931
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/dist/2026-09-25_weekly-oled-inverse-design-generative-validation_final_review_en.md",
+      "sha256": "ac33e62f34f4857692cf2003d2b366917e6f836b5daf14ef78500341ebce4d0c",
+      "bytes": 22931
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/artifacts/oled_inverse_design_weekly_brief_2026-09-25.pdf",
+      "sha256": "f13c515422c93162704c681ed1dfb11090e8281fd8591bb88c2febd3212d662d",
+      "bytes": 35782
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/dist/oled_inverse_design_weekly_brief_2026-09-25.pdf",
+      "sha256": "f13c515422c93162704c681ed1dfb11090e8281fd8591bb88c2febd3212d662d",
+      "bytes": 35782
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/dist/en/oled_inverse_design_weekly_brief_2026-09-25.pdf",
+      "sha256": "f13c515422c93162704c681ed1dfb11090e8281fd8591bb88c2febd3212d662d",
+      "bytes": 35782
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/artifacts/generative_validation_hero-web.webp",
+      "sha256": "6401a4bd25f870bc14e2967078070ffade5e3b7b2d86ce0536cdbb8ca0f166a0",
+      "bytes": 64444
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/artifacts/evidence_summary.svg",
+      "sha256": "a55d1bbead91e4448758dd2ce8022534157d8885b7f028c79a36cf580c0c1a58",
+      "bytes": 4225
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/reports/2026-09-25_weekly-oled-inverse-design-generative-validation_final_review.md",
+      "sha256": "f1c6712b79b42d96046e91ef804a6cb46a3309fefbff1b59e0d1718d9f696f7b",
+      "bytes": 23753
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/reports/2026-09-25_weekly-oled-inverse-design-generative-validation_final_review_en.md",
+      "sha256": "9db913877ae600274e062656d07c8e87a479c8939e332544832902a202bd28b1",
+      "bytes": 22639
+    },
+    {
+      "path": "2026-09-25_weekly-oled-inverse-design-generative-validation/reports/technical_brief_en.md",
+      "sha256": "98abc4a3a925daceb0e9cefcf3ae46cd4177602ecda61508d373e551866f7ca5",
+      "bytes": 13618
+    }
+  ],
+  "remaining_limitations": [
+    "Visual PDF and browser checks remain with the integrating editor.",
+    "Bindings identify files at review time; later adapter, input, registration or packaged-output changes require proportionate rechecking of the affected scope."
+  ]
+}

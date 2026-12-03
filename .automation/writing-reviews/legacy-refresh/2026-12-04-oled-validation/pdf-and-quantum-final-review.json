@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "review_role": "independent-review",
+  "reviewed_on": "2026-12-04",
+  "article_id": "2026-09-25_weekly-oled-inverse-design-generative-validation",
+  "status": "pass_within_recorded_scope",
+  "pdf_sha256": "f13c515422c93162704c681ed1dfb11090e8281fd8591bb88c2febd3212d662d",
+  "pages_visually_reviewed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "independence": {
+    "technical_brief_and_main_prose": "This reviewer did not author the brief or the Korean/English manuscripts.",
+    "PDF_production": "This reviewer did not build or render the PDF; reviewed root-produced final extraction and PNGs.",
+    "web_adapter": "This reviewer authored the topic web adapter. Its static self-review is not counted as independent validation here."
+  },
+  "actual_reads": [
+    {
+      "file": "reports/technical_brief_en.md",
+      "sha256": "98abc4a3a925daceb0e9cefcf3ae46cd4177602ecda61508d373e551866f7ca5",
+      "bytes": 13618,
+      "actual_read_scope": "Entire English technical-brief Markdown source, all sections and references. Not authored by this reviewer."
+    },
+    {
+      "file": "reports/2026-09-25_weekly-oled-inverse-design-generative-validation_final_review.md",
+      "sha256": "20aeb077ce33d165b36e5d51ec6c9d67ec69bfb95d1608aa2546246c22720476",
+      "bytes": 23541,
+      "actual_read_scope": "MolSC and VQE sections in full; downstream proposal/disclosure/references; selected opening/generation paragraphs for SOC parity and two corrected Korean particles. Not an independent full-manuscript copyedit."
+    },
+    {
+      "file": "reports/2026-09-25_weekly-oled-inverse-design-generative-validation_final_review_en.md",
+      "sha256": "1c4df30f262ca1c6365a2ffe75283cef7d5fc31c8c698fc8b7b92ff3e71a1387",
+      "bytes": 22427,
+      "actual_read_scope": "MolSC and VQE sections in full, downstream proposal/disclosure/references; re-read final barren-plateau definition and stretched-chain interpretation after root corrections."
+    },
+    {
+      "file": "artifacts/evidence_summary.svg",
+      "sha256": "a55d1bbead91e4448758dd2ce8022534157d8885b7f028c79a36cf580c0c1a58",
+      "bytes": 4225,
+      "actual_read_scope": "Entire SVG source text and scientific card labels. No new SVG visual render by this reviewer."
+    },
+    {
+      "file": "artifacts/oled_inverse_design_weekly_brief_2026-09-25.pdf",
+      "sha256": "f13c515422c93162704c681ed1dfb11090e8281fd8591bb88c2febd3212d662d",
+      "bytes": 35782,
+      "actual_read_scope": "Final artifact bytes hashed; content read through root-extracted text and all four root-rendered final PNGs below. No own PDF rendering."
+    },
+    {
+      "file": "final-pdf-text.txt",
+      "sha256": "1b53a3f4d74fab1227768a279c48c9827653739f6a61298ad3c88d3946d229e1",
+      "bytes": 13780,
+      "actual_read_scope": "Entire final four-page PDF text extraction, re-read after typographic subscript rebuild."
+    },
+    {
+      "file": "source-review-quantum.json",
+      "sha256": "a4f3e3363382e90b9a2efede952f9447f9da3fdfd1bd30f1af5651039fd82b39",
+      "bytes": 12173,
+      "actual_read_scope": "Own original-source audit reused for MolSC/VQE cross-checks; original actual-read scopes and source URLs/hashes retained there."
+    },
+    {
+      "file": "source-review-generation.json",
+      "sha256": "a826ccc10dfa13b4293614f0c9e81472a1fba88a6bf8a3e663e391d983e47128",
+      "bytes": 24198,
+      "actual_read_scope": "Reported-values ledger in full, plus source-scope and correction context. EF-TALFM/MolDesignBench comparisons here rely on that reviewer ledger; their original sources were not newly re-audited by this reviewer."
+    },
+    {
+      "file": "final-render/page-1.png",
+      "sha256": "e76cbada961ce5556f0e4b7e7db2020110202d600687f42a432abed10cc2869f",
+      "bytes": 215276,
+      "actual_read_scope": "Entire final rendered page 1, visually opened after final f13c5154 rebuild; checked text flow, margins, headings, glyphs and footer."
+    },
+    {
+      "file": "final-render/page-2.png",
+      "sha256": "5b0b2d3cf2cfed6274dc87c3b57e4c6a918c45fb525e25f75e2e14bee031eeb2",
+      "bytes": 234889,
+      "actual_read_scope": "Entire final rendered page 2, visually opened after final f13c5154 rebuild; checked text flow, margins, headings, glyphs and footer."
+    },
+    {
+      "file": "final-render/page-3.png",
+      "sha256": "4d60e11b3c0c875593049f73f959e26aa68d9b8881375bcc66471a73dd2e2ce9",
+      "bytes": 235014,
+      "actual_read_scope": "Entire final rendered page 3, visually opened after final f13c5154 rebuild; checked text flow, margins, headings, glyphs and footer."
+    },
+    {
+      "file": "final-render/page-4.png",
+      "sha256": "6b9e97bbd173ae7e8093641aa248eac5ae997fc5b95f85809bfe897c42353cc4",
+      "bytes": 175792,
+      "actual_read_scope": "Entire final rendered page 4, visually opened after final f13c5154 rebuild; checked text flow, margins, headings, glyphs and footer."
+    }
+  ],
+  "findings": [
+    {
+      "area": "PDF scientific content",
+      "result": "pass",
+      "scope": "MolSC/VQE values, denominators, finite-size interpretation, 28-instance tangent-space distinction, and exact classical/no-device boundary match this reviewer’s original-source ledger."
+    },
+    {
+      "area": "PDF EF-TALFM/MolDesignBench consistency",
+      "result": "pass against generation-review ledger",
+      "scope": "Yield/version distinction, screened/selected denominators, strict gap threshold, novelty subset, combined Success denominator and infeasibility ablation agree with the recorded generation source audit. This is a ledger comparison, not a second original-source audit."
+    },
+    {
+      "area": "Main MolSC/VQE prose",
+      "result": "pass",
+      "scope": "Both languages now distinguish 1,541 contributions from 1,518 molecules; separate conflict-pair and FGBench metrics; define exponential system-size gradient-variance suppression; identify finite-size peak-variance fits and separate molecular diagnostics."
+    },
+    {
+      "area": "Final visual PDF",
+      "result": "pass",
+      "scope": "All four latest pages opened. No observed clipping, text overlap, missing glyphs, unrendered placeholders or stranded headings. Delta E_ST appears with a typographic ST subscript; molecular subscripts, source references, model disclosure and page footers are readable."
+    },
+    {
+      "area": "Scientific SVG labels",
+      "result": "pass at source-text level",
+      "scope": "MolSC contribution counts and 3B direction accuracy are correctly labeled; VQE card identifies peak local gradient variance, power-law fits, finite-size series and classical evaluation. Generation/agent labels agree with the other reviewer’s recorded findings."
+    }
+  ],
+  "corrections_observed_resolved": [
+    "Barren plateau definition now includes exponential decay of gradient variance with system size in both main languages.",
+    "Stretched-chain sentence now describes stronger size-dependent suppression of peak local variance rather than all pointwise gradients.",
+    "Korean OLED application list includes spin–orbit coupling.",
+    "Two Korean particles now read 정제·검사를.",
+    "Final PDF replaces literal Delta E_ST underscore notation with typographic subscripting."
+  ],
+  "not_performed": [
+    "Scientific calculation reproduction",
+    "New exhaustive historical literature search",
+    "Own PDF or SVG rendering",
+    "Build or test execution",
+    "Browser or deployment validation",
+    "Independent web-adapter review",
+    "Original September authoring-session reconstruction"
+  ],
+  "original_publication": "2026-09-25",
+  "scientific_evidence_cutoff": "2026-09-24",
+  "revision_date": "2026-12-04",
+  "remaining_blocking_findings": [],
+  "model_provenance": {
+    "version": 1,
+    "system": "OpenAI Codex",
+    "scope": "recorded_editorial_work",
+    "checked_on": "2026-12-03",
+    "roles": [
+      {
+        "role": "independent-review",
+        "model_id": "gpt-6.1-sol",
+        "reasoning_effort": "ultra",
+        "evidence_kind": "turn_context"
+      }
+    ]
+  }
+}

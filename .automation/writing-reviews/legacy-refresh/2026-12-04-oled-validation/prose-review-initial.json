@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "role": "independent bilingual prose and reader-flow review",
+  "article": "2026-09-25_weekly-oled-inverse-design-generative-validation",
+  "scope": "One approved legacy refresh; source Markdown and registration/hub text only. No manuscript edits, new research, build, render, tests, cover or video work performed.",
+  "read": [
+    "AGENTS.md",
+    ".automation/writing-style-audit-harness.md (complete)",
+    ".automation/editorial-reference-pool.md (complete)",
+    "Korean and English source manuscripts (complete)",
+    "publication registration and current English hub summary",
+    "REFERENCE_STYLE.md",
+    "SCIENTIFIC_EXPLANATION_DIRECTION.md"
+  ],
+  "independent_understanding": {
+    "ko": "이 글은 9월 18–24일의 직접 OLED 성과를 보고하는 대신, 분자 후보를 생성하고 고르는 과정에서 무엇을 실제로 검증했는지 따진다. EF-TALFM의 수정된 생성·DFT 수치, 자연어 제약 해석 평가, 새로운 골격에서의 치환기 효과 평가, 화학적 초기화 주변의 VQE 구배를 차례로 검토한다. OLED 적용은 필자의 제안이며, 200쌍 실험은 그중 치환기 방향성과 제약 해석을 비교하는 구체적인 다음 단계다.",
+    "en": "The article examines what was actually validated when generating and selecting molecular candidates during 18–24 September. Its evidence concerns revised generation and DFT statistics, interpretation of design constraints, substituent effects on unseen scaffolds, and local VQE gradients around chemical initializations. OLED applications are the reviewer’s proposals. The 200-pair audit offers a concrete comparison of substituent direction and constraint interpretation."
+  },
+  "preserve": [
+    "Four-study order and paper-specific methods/results",
+    "Exact denominators and reported values, including v1/v3 changes and hit retention",
+    "T1 > 2.8 eV example tied to computational method, geometry and environment",
+    "Concrete 200-pair proposal and distinction between reviewer proposal and source result",
+    "Both existing figure assets, alt text/caption provenance and quantitative SVG",
+    "Publication date 2026-09-25; evidence cutoff 2026-09-24; no later research backfilled",
+    "Final references, author credit and true authoring/verification disclosure"
+  ],
+  "hub_summary": {
+    "decision": "preserve_current_ko_and_en",
+    "reason": "The current summary accurately connects revised DFT validation and multi-constraint difficulty to candidate selection. It does not promise direct OLED validation. Its phrase about accumulating grounds for trust has concrete antecedents in the preceding sentence; word occurrence alone does not justify changing an already reviewed summary. No factual divergence was found."
+  },
+  "suggestions": [
+    {
+      "id": "P01",
+      "priority": "high",
+      "location": "KO/EN lines 28–30; introduction",
+      "issue": "The introduction turns two distinct evaluations into a shared failure story: “얼마나 쉽게 무너지는지” / “models fail”. MolSC’s proposed model has 0.923 reported direction accuracy; its contribution is a new assessment and improvement as well as baseline weaknesses. The broad “different questions / none guarantees” recap then inventories quantities before their meaning is established.",
+      "replacement_ko": "한 연구는 원자 수를 미리 정하지 않는 3D 생성모델의 DFT 검증 수치를 v3에서 수정했다. 두 연구는 여러 설계 조건의 해석과 새로운 분자 골격에서의 치환기 효과 예측을 시험했다. 양자 계산 연구는 Hartree–Fock(HF) 또는 MP2에서 시작한 UCCSD-VQE의 국소 구배가 무작위 초기화보다 잘 유지된다는 수치 근거를 제시했다.",
+      "replacement_en": "One paper revised the DFT-validation numbers for a variable-size 3D molecular generator. Two others tested how agents interpret multiple design requirements and how models predict substituent effects on unseen scaffolds. A quantum-computing study supplied numerical evidence that Hartree–Fock (HF) or MP2 initialization preserves local UCCSD-VQE gradients better than random initialization.",
+      "handling": "Retain the no-direct-OLED scope once; let the actual four cases establish why their validation operations differ. Do not replace the removed recap with another commonality announcement."
+    },
+    {
+      "id": "P02",
+      "priority": "high",
+      "location": "KO/EN lines 36–38, 53–55, 138–140; highlight and repeated coverage sections",
+      "issue": "Introduction, highlight, §1 and Coverage gap repeatedly disclaim direct OLED and QPU validation. The highlight repeats the central pipeline judgment before the reader reaches any evidence. The long list of methods not found becomes a search log.",
+      "replacement_ko": "검토 범위는 2026년 9월 18–24일에 새로 공개되거나 의미 있게 개정된 1차 자료다. 아래 네 편은 직접적인 OLED 소자 연구에 해당하지 않으며, 발광재료의 후보 생성·선별·계산에 응용할 수 있는 방법론으로 선정했다.",
+      "replacement_en": "The selection covers primary records newly posted or meaningfully revised from 18 through 24 September 2026. The four papers concern methods that could inform candidate generation, selection, or calculation for emitting materials; none reports direct OLED-device validation.",
+      "handling": "Use a single scope statement, retaining any necessary nonduplication record in the evidence/disclosure section. Consolidate or omit repeated highlight/coverage prose without removing the historical evidence boundary or genuine QPU conditions in §5."
+    },
+    {
+      "id": "P03",
+      "priority": "high",
+      "location": "KO/EN lines 63–71; EF-TALFM mechanism and metric definitions",
+      "issue": "Many English terms in KO substitute for explanation. Crucially, the hit-rate numerator is stated, but the two denominators and the tradeoff between purity and retention are left for readers to infer. This is the most useful numerical relationship in the article.",
+      "replacement_ko": "목표 간격의 0.1 eV 이내에 든 후보를 DFT 적중으로 세면, 선별 전 후보 중 적중 비율은 25.0%였다. 모델의 내부 물성 점수로 각 목표의 상위 30%만 남기자 그 비율은 52.4%가 됐다. 다만 선별 전의 DFT 적중 후보 가운데 남은 비율은 62.9%였다. 적은 수를 후속 계산하는 대신 적중 후보의 일부를 놓친 셈이다.",
+      "replacement_en": "Counting a candidate as a DFT hit when its gap lay within 0.1 eV of the target, 25.0% of candidates were hits before selection. Retaining the top 30% for each target by the internal property score raised that fraction to 52.4%. The selected set retained 62.9% of the DFT hits available before selection, so the smaller follow-up set also discarded some hits.",
+      "handling": "Keep 4.1–7.8 eV, ten targets, 10,000 samples each, B3LYP/6-31G(d), generated unoptimized geometry, 87.9% validity/novelty criteria and 97.4% novelty with their original respective contexts. Do not combine the 87.9% and DFT-hit denominators."
+    },
+    {
+      "id": "P04",
+      "priority": "medium",
+      "location": "KO/EN lines 69–71; EF-TALFM applicability",
+      "issue": "The repetitive “limits and evidence strength → workflow translation” labels force a generic capability/limitation rhythm. Here the frontier-orbital/excited-state distinction gives an actual reason for separate OLED targets, so preserve and connect that distinction.",
+      "replacement_ko": "이때 맞춘 값은 HOMO–LUMO 간격이다. TADF 발광체를 선별하려면 이 간격 외에 S_1과 T_1, 그 차이 ΔE_ST, 진동자 세기 등을 계산해야 한다. 따라서 OLED에 적용할 때에는 이 물성들을 별도로 예측하고, 각 목표의 보정 결과와 적중 후보 보존율을 확인해 TDDFT 계산에 보낼 수를 정하는 방안을 제안한다.",
+      "replacement_en": "The matched quantity was the HOMO–LUMO gap. Selecting TADF emitters would also require S_1 and T_1, their difference ΔE_ST, oscillator strength, and other relevant properties. An OLED application could therefore predict these targets separately and use target-specific calibration and hit-retention curves to decide how many candidates to send to TDDFT.",
+      "handling": "Integrate the remaining scientifically material limitations and target quantities where needed; do not erase synthesis or environment requirements solely to shorten the prose. Mark OLED application as the reviewer’s proposal. KO omits reorganization energy from its ranking-head list while EN includes it: align if that list remains."
+    },
+    {
+      "id": "P05",
+      "priority": "high",
+      "location": "KO/EN lines 79–85; MolDesignBench denominators and interpretation",
+      "issue": "KO says feasible 900/infeasible 100 after stating 2,000 total instances; EN correctly says this is per task. “제어층/병목” closes the result by naming a layer instead of explaining what the controlled comparison establishes.",
+      "replacement_ko": "생성과 최적화는 각각 1,000개 과제로 구성되며, 각 과제군에 충족 가능한 조건 조합 900개와 의도적으로 충족 불가능하게 만든 조합 100개가 포함된다.",
+      "replacement_en": "Generation and optimization each contain 1,000 instances: 900 feasible sets of requirements and 100 deliberately infeasible ones in each task.",
+      "additional_replacement_ko": "같은 모델에 조건을 명시적으로 주었을 때 성공률이 높아졌다는 결과는, 자연어 요구를 정확한 물성 조건으로 해석하는 과정이 최종 설계 성공에 영향을 준다는 뜻이다.",
+      "additional_replacement_en": "The improvement when the same model received explicit constraints shows that translating narrative requirements into precise property conditions affected design success.",
+      "handling": "Preserve all GPT-5.4/Qwen3-235B comparisons and infeasibility values. Do not call any one component the measured dominant bottleneck without source evidence."
+    },
+    {
+      "id": "P06",
+      "priority": "high",
+      "location": "KO/EN lines 83–85; MolDesignBench-to-OLED reasoning",
+      "issue": "The T1 threshold example is valuable and should carry the applicability reasoning. KO omits “vertical” in its gas-phase alternative, making a weaker contrast with an adiabatic value. “높은 success score도 과학적으로 무의미” overstates what missing metadata establishes.",
+      "replacement_ko": "예를 들어 T_1 > 2.8 eV라는 조건을 평가하려면 기체상에서 구한 수직 TDDFT 값인지, 호스트의 분극을 반영한 단열 값인지부터 정해야 한다. 계산 조건이 다르면 같은 문턱값을 만족해도 같은 물성을 비교한 것으로 볼 수 없다.",
+      "replacement_en": "For a threshold such as T_1 > 2.8 eV, the specification must say whether it refers to a gas-phase vertical TDDFT value or an adiabatic value including host polarization. Satisfying the same threshold under different computational conditions does not establish that the same property was compared.",
+      "handling": "Keep unit, method, geometry and environment in the machine-readable proposal. Keep predictor-based evaluation and small-molecule scope close to benchmark interpretation; no experimental claim."
+    },
+    {
+      "id": "P07",
+      "priority": "medium",
+      "location": "KO/EN lines 93–99; MolSC terminology and matched-pair proposal",
+      "issue": "The central idea is accessible but hidden in contribution/scaffold/substituent/property terms. The real reason for an OLED extension is that the sign of a substituent effect changes with the scaffold. Preserve that relationship, the triple-disjoint split and same-method labels rather than ending with a generic “not transferable / transferable idea” statement.",
+      "replacement_ko": "MolSC는 분자 골격(scaffold)에 치환기를 붙이기 전후의 물성 차이를 학습한다. 같은 치환기도 골격에 따라 물성을 높이거나 낮출 수 있으므로, 처음 보는 골격에서 변화 방향을 맞히는지를 별도로 평가했다.",
+      "replacement_en": "MolSC learns the change in a property when a substituent is attached to a molecular scaffold. Because the same substituent can raise a property on one scaffold and lower it on another, the evaluation separately tests whether the model predicts the direction of change on unseen scaffolds.",
+      "handling": "Keep all dataset sizes and accuracy results in their exact experimental settings. Explain ChEMBL’s measured/predicted annotation axes at the needed depth. Do not present any MolSC accuracy as OLED validation."
+    },
+    {
+      "id": "P08",
+      "priority": "high",
+      "location": "KO/EN lines 101–113; VQE local landscape and execution boundary",
+      "issue": "Readers need the meaning of a vanishing gradient before the patch/radius/scaling inventory. “보인다” in the title adds little, while the actual local/global comparison matters. The exact classical execution condition is essential, but repeated automatic denial of practical OLED/quantum advantage plus “보여준 것은” recap is avoidable.",
+      "replacement_ko": "VQE는 회로의 매개변수를 바꾸며 에너지를 낮춘다. 에너지의 구배가 너무 작아지면 어느 방향으로 바꿔야 할지 판단하기 어렵다. 이 연구는 HF·MP2 초기값 가까이의 작은 영역에서 구배 분산이 분자 크기에 따라 어떻게 줄어드는지 조사했다.",
+      "replacement_en": "VQE lowers an energy estimate by changing circuit parameters. When energy gradients become too small, the optimizer has little information about which direction to move. This study examined how gradient variance decreases with system size in small regions around HF and MP2 initializations.",
+      "execution_replacement_ko": "해밀토니안과 UCCSD 회로의 구배, Hessian-vector product, 최적화 경로는 고전 수치 계산으로 정확히 평가했다. 샷 잡음·게이트 잡음·측정 그룹화·오류 완화와 QPU 표본추출 시간은 이 계산에 포함되지 않았다.",
+      "execution_replacement_en": "Hamiltonians, UCCSD gradients, Hessian–vector products, and optimization trajectories were evaluated exactly by classical numerical computation. Shot noise, gate noise, measurement grouping, error mitigation, and QPU sampling time were outside that calculation.",
+      "handling": "Keep the tested 4–24-qubit range, fitted polynomial/exponential comparison, patch details and stretched-geometry deterioration. Do not strengthen limited scaling observations into asymptotic guarantees. Spell out UCCSD and active space on first explanatory use if appropriate to the article’s reader."
+    },
+    {
+      "id": "P09",
+      "priority": "medium",
+      "location": "KO/EN line 113; VQE proposal closing claim",
+      "issue": "“active-space truncation and measurement cost remain the practical bottlenecks” claims a dominant resource constraint while the study supplies no hardware resource estimate. There are real concerns, but their causal meaning should be given rather than named as a bottleneck.",
+      "replacement_ko": "이 비교에서는 활성공간 밖의 전자를 제외할 때 생기는 에너지 오차와, 구배를 충분한 정밀도로 추정하는 데 필요한 측정 횟수도 함께 평가해야 한다.",
+      "replacement_en": "The comparison would also need to quantify the energy error from excluding electrons and orbitals outside the active space, and the measurements required to estimate gradients precisely enough for optimization.",
+      "handling": "This remains a proposed feasibility check; no resource values are invented. Scientific reviewer should check the precise truncation wording against the intended active-space definition."
+    },
+    {
+      "id": "P10",
+      "priority": "medium",
+      "location": "KO/EN lines 115–126; integrated pipeline",
+      "issue": "The “four studies answer different questions” paragraph recaps study names and rhetorical questions after four full sections. The following six operations are more useful, but generic safe/separate-layer phrasing repeats the introduction.",
+      "replacement_ko": "OLED 후보를 추리는 과정에서는 어떤 조건으로 탈락했는지 남길 수 있어야 한다. 생성 구조의 기본 화학 검사, 물성 예측, 독립 전자구조 계산, 합성과 소자 평가는 서로 다른 실패를 확인한다.",
+      "replacement_en": "An OLED selection process should retain the reason each candidate was rejected. Basic chemical checks, property prediction, independent electronic-structure calculations, synthesis, and device evaluation identify different failures.",
+      "handling": "If the six-step list remains useful, retain its concrete operations and cut the paper-by-paper question recap. Keep VQE as a small-active-space feasibility proposal without a second warning that it is not a generator. Do not manufacture a new fixed workflow layout."
+    },
+    {
+      "id": "P11",
+      "priority": "high",
+      "location": "KO/EN lines 130–132; 200-pair audit",
+      "issue": "“same scaffold” can mean every pair shares one scaffold, conflicting with scaffold-disjoint evaluation. It should mean the two molecules within each pair share a scaffold. “same geometry” can suggest identical coordinates for different molecules. The following recap inaccurately claims the audit applies chemically informed initialization even though no VQE test was proposed.",
+      "replacement_ko": "기존 TADF 발광체나 호스트의 계산 자료에서, 각 쌍 안의 두 분자가 같은 골격을 가지며 같은 계산 절차를 적용한 200쌍을 고른다. 학습·보정에 사용한 자료와 시험 자료 사이에서는 골격·치환기·원분자가 겹치지 않게 분리한다.",
+      "replacement_en": "Select 200 pairs from existing TADF-emitter or host calculations, with the two molecules in each pair sharing a scaffold and computational protocol. Keep scaffolds, substituents, and original molecules disjoint between the data used for training or calibration and the test set.",
+      "recalculation_replacement_ko": "상위·하위 각 20개는 하나의 구조 최적화·전자구조 계산 절차로 다시 계산해 대리모델의 오차와 에이전트의 조건 해석 오류를 비교한다.",
+      "recalculation_replacement_en": "Recalculate the top and bottom 20 using one geometry-optimization and electronic-structure protocol to compare surrogate error with errors in the agent’s interpretation of constraints.",
+      "handling": "Retain the original proposal’s six property labels, narrative-versus-schema comparison, direction accuracy, infeasibility accuracy and TDDFT top-k hit retention. Delete line 132’s generic lessons recap; do not add a VQE experiment merely to justify it. Root/scientific reviewer should ensure the split wording matches the intended model training/calibration data."
+    },
+    {
+      "id": "P12",
+      "priority": "medium",
+      "location": "KO/EN lines 134–146; recommendation and disclosure",
+      "issue": "“Read first” repeats the ranked shortlist recommendation; the coverage gap repeats the opening; the final disclosure contains an unexplained internal copyediting label. Readers need actual evidence provenance and the revised editorial scope, not an internal assurance name.",
+      "replacement_ko": "수치는 원문 보고값이며 이 리뷰에서 독립 계산을 재현하지 않았다. OLED 적용안과 200쌍 실험은 필자의 제안이다.",
+      "replacement_en": "All numerical values are source-reported; this review did not independently reproduce the calculations. The OLED applications and 200-pair experiment are the reviewer’s proposals.",
+      "handling": "Keep EF-TALFM-first judgment once, tied to concrete version/denominator evidence if still needed. Preserve historical authoring disclosure accurately, and record this later independent prose review separately rather than backdating it or claiming human evaluation. Replace unexplained scientific-stop-slop-ko label with actual named audit scope where appropriate."
+    },
+    {
+      "id": "P13",
+      "priority": "high",
+      "location": "KO/EN lines 61, 77, 91, 105 and 150–153; author rows and references",
+      "issue": "Full author inventories in bold interrupt each study’s argument and duplicate the references. The actual references omit eight of Jeong’s nine authors, use quoted title case, unversioned destination URLs and no numbered in-text citation correspondence. These are APS/traceability issues, not a reason to erase original authors.",
+      "replacement_ko": "Yao 등의 EF-TALFM [1]은 … / Jeong 등의 MolDesignBench [2]는 … / Park 등의 MolSC [3]는 … / Yang 등 [4]은 …",
+      "replacement_en": "Yao et al.’s EF-TALFM [1] … / Jeong et al.’s MolDesignBench [2] … / Park et al.’s MolSC [3] … / Yang et al. [4] …",
+      "handling": "Place author credit naturally in each opening and list every author in the final APS entries. Preserve title words, acronym capitalization, original credited order and historical versions. Use only primary records already in scope; the scientific/reference reviewer should supply verified exact bibliographic entries. Do not import post-cutoff publication facts."
+    }
+  ],
+  "verification_limits": [
+    "Editorial source review only; numerical accuracy relies on the separate primary-source review.",
+    "No current-browser, HTML/PDF or mobile inspection performed.",
+    "No human comprehension study performed."
+  ],
+  "availability": "Ready for independent final reread after integration."
+}

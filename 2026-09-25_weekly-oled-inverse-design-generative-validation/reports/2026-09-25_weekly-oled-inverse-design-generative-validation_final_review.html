@@ -4,27 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화</title>
-  <meta name="description" content="2026년 9월 18–24일 연구 동향 | variable-size 3D 생성의 수정된 DFT 검증, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE trainability">
-  <link rel="canonical" href="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
-  <link rel="alternate" hreflang="ko" href="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
-  <link rel="alternate" hreflang="en" href="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/en/">
-  <link rel="alternate" hreflang="x-default" href="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
+  <meta name="description" content="2026년 9월 18–24일 연구 동향 | 3D 분자 생성의 검증 수율과 DFT 선별, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE 초기화">
+  <link rel="canonical" href="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
+  <link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
+  <link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/en/">
+  <link rel="alternate" hreflang="x-default" href="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="AI Tech Review Letters">
+  <meta property="og:site_name" content="Agentic Tech Review Letters">
   <meta property="og:title" content="광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화">
-  <meta property="og:description" content="2026년 9월 18–24일 연구 동향 | variable-size 3D 생성의 수정된 DFT 검증, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE trainability">
-  <meta property="og:url" content="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
+  <meta property="og:description" content="2026년 9월 18–24일 연구 동향 | 3D 분자 생성의 검증 수율과 DFT 선별, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE 초기화">
+  <meta property="og:url" content="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/generative_validation_hero-web.webp">
+  <meta property="og:image" content="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/generative_validation_hero-web.webp">
   <meta property="og:image:alt" content="광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화">
   <meta property="article:published_time" content="2026-09-25">
-  <meta property="article:modified_time" content="2026-09-25">
+  <meta property="article:modified_time" content="2026-12-04">
   <meta name="author" content="Hyun-Jung Kim">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화">
-  <meta name="twitter:description" content="2026년 9월 18–24일 연구 동향 | variable-size 3D 생성의 수정된 DFT 검증, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE trainability">
-  <meta name="twitter:image" content="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/generative_validation_hero-web.webp">
+  <meta name="twitter:description" content="2026년 9월 18–24일 연구 동향 | 3D 분자 생성의 검증 수율과 DFT 선별, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE 초기화">
+  <meta name="twitter:image" content="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/generative_validation_hero-web.webp">
   <meta name="twitter:image:alt" content="광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화">
   <link rel="icon" href="data:,">
   <meta name="color-scheme" content="light">
@@ -757,15 +757,32 @@
         position: static;
       }
     }
+  
+    .table-scroll{max-width:100%;margin:24px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .table-scroll table{display:table;min-width:100%;margin:0}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .legacy-anchor,.references li,.reference-list li,li[id^="ref-"],h1,h2,h3,h4{scroll-margin-top:110px}
+    main figure{margin:28px 0}
+    .final-article figure img{max-width:100%;height:auto}
+    .final-article figcaption{margin-top:10px;color:var(--muted);font-size:.94rem;line-height:1.65}
+    .reference-list,.references,.final-article{overflow-wrap:anywhere}
+    .citation{white-space:nowrap}
+    .meta{color:var(--muted);font-size:.92rem!important}
+    .topline-actions{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+    .topline-actions>a:last-child{max-width:100%;overflow-wrap:anywhere}
+    @media(max-width:680px){.topline-actions{justify-content:flex-start}}
   </style>
-</head>
+    <!-- AI Tech Review Public Metrics Styles -->
+    <link rel="stylesheet" href="../../assets/public-metrics.css">
+    <!-- End AI Tech Review Public Metrics Styles -->
+  </head>
 <body>
   <div class="topline">
     <div class="topline-inner">
-      <span>AI Tech Review Letters: Week 39 (2026-09-25)</span>
+      <span>Agentic Tech Review Letters: Week 39 (2026-09-25)</span>
       <div class="topline-actions">
-        <a class="hub-link" href="https://infant83.github.io/AI_Tech_Review/">리뷰 허브</a>
-        <nav class="language-switch" aria-label="언어 선택"><span lang="ko" aria-current="page">한국어</span><a href="https://infant83.github.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/en/" lang="en" hreflang="en">English</a></nav>
+        <a class="hub-link" href="https://infant83.io/AI_Tech_Review/">리뷰 허브</a>
+        <nav class="language-switch" aria-label="언어 선택"><span lang="ko" aria-current="page">한국어</span><a href="https://infant83.io/AI_Tech_Review/reviews/2026-09-25_weekly-oled-inverse-design-generative-validation/en/" lang="en" hreflang="en">English</a></nav>
         <a href="2026-09-25_weekly-oled-inverse-design-generative-validation_final_review.md">2026-09-25_weekly-oled-inverse-design-generative-validation_final_review.md</a>
       </div>
     </div>
@@ -774,9 +791,9 @@
   <header class="hero">
     <div class="hero-inner">
       <section>
-        <p class="eyebrow">AI Tech Review Letters</p>
-        <h1>광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화</h1>
-        <p class="dek">2026년 9월 18–24일 연구 동향 | variable-size 3D 생성의 수정된 DFT 검증, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE trainability</p>
+        <p class="eyebrow">Agentic Tech Review Letters</p>
+        <h1 id="광전자-분자-역설계의-신뢰도를-규정하는-생성-검증과-화학적-초기화">광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화</h1>
+        <p class="dek">2026년 9월 18–24일 연구 동향 | 3D 분자 생성의 검증 수율과 DFT 선별, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE 초기화</p>
       </section>
 
     </div>
@@ -784,87 +801,77 @@
 
   <main class="content-grid">
     <article class="final-article">
-      <p>2026년 9월 18일부터 24일까지 공개되거나 의미 있게 개정된 문헌 가운데, TADF 발광체·PhOLED host·host–dopant 또는 exciplex를 직접 합성하고 소자로 검증한 새 연구는 찾지 못했다. 이번 주의 신호는 직접적인 OLED 성능 기록보다 <strong>역설계 결과를 어디까지 믿을 수 있는가</strong>에 모였다. 한 연구는 원자 수를 미리 정하지 않는 3D 생성모델의 DFT 검증 수치를 v3에서 수정했고, 두 연구는 분자 설계 에이전트와 치환기 수준 예측이 다중 제약과 scaffold 외삽에서 얼마나 쉽게 무너지는지 측정했다. 양자 계산 연구는 Hartree–Fock(HF) 또는 MP2에서 시작한 UCCSD-VQE의 국소 구배가 무작위 초기화보다 잘 유지된다는 수치 근거를 제시했다.</p>
-<p>OLED 역설계에 대한 핵심 해석은 간단하다. 생성기의 유효성·신규성, surrogate가 고른 후보의 DFT hit rate, 자연어 에이전트의 제약 충족률, VQE의 국소 trainability는 서로 다른 질문이다. 어느 하나가 좋아도 ΔE_ST, S_1/T_1 ordering, oscillator strength, spin–orbit coupling, 재배열 에너지, host triplet, 합성 가능성, 소자 수명까지 자동으로 보장되지는 않는다. 따라서 후보 생성과 계산·화학·소자 검증을 하나의 점수로 합치기보다, 실패 원인이 다른 독립 gate로 운영해야 한다.</p>
-<p><img alt="개념적 latent seed에서 다양한 분자 후보가 생성된 뒤 에너지 지형과 화학 제약층을 통과하고, 검증된 소수 후보만 OLED형 적층 구조로 들어가는 장면" src="../artifacts/generative_validation_hero-web.webp" /></p>
-<p><em>그림 1. 이번 리뷰를 위해 생성한 개념 일러스트. 고정 차원 latent에서 variable-size 분자가 생성되고, 계산·화학 제약을 거쳐 광전자 재료 후보로 좁혀지는 관계를 표현했다. 분자 모티프, 에너지 지형과 양자 요소는 특정 화학구조, 측정 곡면, 정량 데이터 또는 실행 가능한 회로가 아니다.</em></p>
-<aside class="callout callout-highlight">
-<p class="callout-label">이번 주의 판정</p>
-<p>이번 주 문헌은 높은 생성 hit rate보다 검증 정의가 중요하다는 점을 보여준다. OLED 파이프라인에서는 생성모델의 내부 ranking, 독립 DFT/TDDFT, scaffold·substituent 외삽, 합성경로와 소자 환경을 분리해 기록해야 한다. VQE는 화학적 초기화가 국소 최적화를 돕는다는 증거가 추가됐지만, 실제 QPU·shot noise·측정비용·OLED 크기 active space의 실행 가능성을 입증한 것은 아니다.</p>
-</aside>
-<p>레이아웃을 검증한 주간 기술 브리프는 <a href="../artifacts/oled_inverse_design_weekly_brief_2026-09-25.pdf">PDF로 내려받을 수 있다</a>.</p>
-<h2 id="_1">먼저 읽을 순서</h2>
+<p class="meta">Materials AI &middot; 원 발행 2026.09.25 &middot; 개정 2026.12.04 &middot; 근거 기준 2026.09.24</p>
+<p>목표 물성을 맞힌 분자의 비율을 높여도, 쓸 만한 분자를 더 많이 확보했다고 단정할 수는 없다. 생성 후보를 선별하면서 적중 비율은 높아지고 적중 후보의 총수는 줄 수 있기 때문이다. EF-TALFM의 HOMO–LUMO 간격 실험 <a class="citation" href="#ref-1">[1]</a>은 이 관계를 수치로 제시한다. 후속 계산에 보낼 후보를 줄이자 DFT 적중 비율은 25.0%에서 52.4%로 높아졌지만, 선별 전에 있던 적중 후보의 62.9%가 남았다. 계산 예산에 맞춰 후보를 고르려면 두 비율을 함께 확인해야 한다.</p>
+<p>이 글은 2026년 9월 18–24일에 공개되거나 의미 있게 개정된 네 편을 검토한다. 생성 후보의 검증 수율, 여러 설계 조건의 해석, 새로운 분자 골격에서의 치환기 효과 예측, 화학적 초기값 주변의 양자 변분 계산을 다룬다. OLED 발광체와 호스트를 설계할 때 어떤 검사를 추가해야 할지 제안하되, 네 연구의 계산 결과와 필자의 OLED 적용안을 구별한다.</p>
+<figure><img alt="개념적 latent seed에서 다양한 분자 후보가 생성된 뒤 에너지 지형과 화학 제약층을 통과하고, 검증된 소수 후보만 OLED형 적층 구조로 들어가는 장면" src="../artifacts/generative_validation_hero-web.webp" /><figcaption>그림 1. 원판을 위해 생성한 개념 일러스트. 고정 차원 잠재표현에서 원자 수가 다른 분자들이 생성되고, 계산·화학 제약을 거쳐 광전자 재료 후보로 좁혀지는 관계를 표현했다. 분자 모티프·에너지 지형·양자 요소는 특정 화학구조나 측정·계산 자료를 재현한 것이 아닌 개념 표현이다.</figcaption></figure>
+<p>주간 기술 브리프는 <a href="../artifacts/oled_inverse_design_weekly_brief_2026-09-25.pdf">PDF로 내려받을 수 있다</a>.</p>
+<span class="legacy-anchor" id="_1" aria-hidden="true"></span><span class="legacy-anchor" id="read-first" aria-hidden="true"></span><h2 id="section-_1">먼저 읽을 순서</h2>
 <ol>
-<li><strong>Fixed-Dimensional Latent Flow for Generating Variable-Size 3D Molecules v3</strong> — 원자 수를 사전에 고정하지 않는 3D 생성과 HOMO–LUMO gap DFT 검증을 함께 제시하며, v3가 기존 생성 수치와 속도 주장을 수정했다.</li>
-<li><strong>MolDesignBench</strong> — 2,000개 시나리오와 17개 도구로 다중 제약·불가능 조건·도구 추론을 시험했고, 최고 성공률도 생성 0.38·최적화 0.43에 그쳤다.</li>
-<li><strong>MolSC</strong> — scaffold·substituent·molecule을 모두 분리한 평가에서 치환기 효과의 방향 예측을 별도 문제로 만들었다.</li>
-<li><strong>Chemically Inspired Parameter Initialization for VQE</strong> — 4–24 qubit 수소 사슬과 소분자 UCCSD landscape에서 HF·MP2 초기화 주변의 국소 구배 분산이 지수적이 아니라 다항적으로 감소함을 보고했다.</li>
+<li>EF-TALFM <a class="citation" href="#ref-1">[1]</a> — 원자 수를 미리 정하지 않는 3D 생성과 DFT 기반 후보 선별을 함께 검토할 수 있다. v3에서는 분자 검증 수율과 그에 따른 처리량 비교가 정정됐다.</li>
+<li>MolDesignBench <a class="citation" href="#ref-2">[2]</a> — 생성·최적화 2,000개 과제에서 자연어 조건의 해석과 불가능한 조건 조합의 판별을 시험한다. 논문의 Success 지표는 적합한 분자 제시와 올바른 거절을 함께 센다.</li>
+<li>MolSC <a class="citation" href="#ref-3">[3]</a> — 치환기 효과의 방향을 처음 보는 분자 골격에서도 예측하는지 평가한다. 분자·골격·치환기가 학습 자료와 겹치지 않게 나눈 방식이 중요하다.</li>
+<li>화학적 초기화와 VQE 연구 <a class="citation" href="#ref-4">[4]</a> — 4–24큐비트 수소 사슬에서 초기값 주변의 국소 구배 분산을 비교하고, 별도의 소분자 사례로 그 진단을 확장한다.</li>
 </ol>
-<p><img alt="네 연구의 검증 대상, 핵심 수치와 적용 경계를 비교한 근거 요약" src="../artifacts/evidence_summary.svg" /></p>
-<p><em>그림 2. 원문에서 보고된 수치와 리뷰어가 정리한 검증 경계를 함께 표시한 근거 요약. 네 연구 간 성능 순위가 아니며, 어느 연구도 직접적인 OLED 소자 검증은 수행하지 않았다.</em></p>
-<h2 id="1-oledtadfpholed">1. 직접 OLED·TADF·PhOLED 연구는 없었다</h2>
-<p>이번 7일 범위에서 새 TADF emitter, PhOLED host, host–dopant/exciplex 설계 또는 OLED 소자 성능을 직접 보고한 신뢰할 만한 primary record는 확인하지 못했다. 따라서 아래 네 편은 <strong>인접 방법론</strong>으로 분류한다. 8월 21일 이후 발송한 다섯 차례의 브리프에 포함된 singlet-fission 생성, QALPA, Fraglingo, DMRG 여기 에너지, TDDFT kernel, VQE leakage 등의 항목은 반복하지 않았다.</p>
-<h2 id="2-dft-hit-rate-v3">2. 생성기의 DFT hit rate는 좋아졌지만, v3가 보여준 것은 수치 정정의 중요성이다</h2>
-<h3 id="fixed-dimensional-latent-flow-for-generating-variable-size-3d-molecules">Fixed-Dimensional Latent Flow for Generating Variable-Size 3D Molecules</h3>
-<p><strong>Weichi Yao, Cameron Gruich, Bryan R. Goldsmith, Yixin Wang.</strong> arXiv:2609.08333, v3, 2026-09-22. <a href="https://arxiv.org/abs/2609.08333">원문과 버전 기록</a></p>
-<p>이 연구의 EF-TALFM은 하나의 고정 차원 분자 latent를 flow matching으로 표본화하고, autoregressive Transformer가 end-of-molecule token을 낼 때까지 원자 종류·좌표·화학 속성을 생성한다. 원자 수를 생성 전에 정하지 않는다는 점이 핵심이다. canonical SMILES 순서와 rigid-pose alignment를 전처리에서 고정해 equivariant layer 없이 3D 구조를 다룬다. 다만 이 선택은 명시적 equivariance를 제공하지 않으며, 대칭 처리를 데이터 표현으로 옮긴 것이다.</p>
-<p><strong>저자 보고 결과.</strong> PCQM4Mv2에서 생성된 구조 가운데 sanitized, unique, training-set novel이며 PoseBusters 검사를 통과한 비율은 v3 기준 87.9%다. property-conditioned 실험은 4.1–7.8 eV 사이의 HOMO–LUMO gap 목표 10개마다 10,000개씩 생성했다. 내부 property readout으로 target별 상위 30%를 남기자, B3LYP/6-31G(d) single-point DFT가 목표의 0.1 eV 이내라고 판정한 hit rate가 25.0%에서 52.4%로 상승했고, 원래 DFT hit의 62.9%를 유지했다. 선택된 unique hit의 97.4%는 같은 property 구간의 training subset에 없었다.</p>
-<p><strong>왜 v3를 이번 주 항목으로 보았나.</strong> v1은 unconditional verified yield를 89.4%로 보고하고 UAE-3D와 FlowMol 대비 더 큰 sampling speedup을 제시했다. 9월 22일 공개된 v3는 yield를 87.9%로 수정하고 sampling-time speedup을 1.06×와 2.83×, verified-novel throughput을 1.24×와 3.56×로 다시 제시했다. 핵심 방향은 유지됐지만 비교 수치가 달라졌으므로 의미 있는 수정으로 간주했다. 이는 생성 연구에서 버전 번호와 분모를 함께 기록해야 하는 이유다.</p>
-<p><strong>한계와 증거 강도.</strong> DFT 검증은 생성 geometry를 추가 최적화하지 않은 B3LYP/6-31G(d) single point다. 목표는 frontier-orbital gap이지 S_1, T_1, ΔE_ST 또는 RISC rate가 아니다. PCQM4Mv2의 closed-shell 중심 분포와 PoseBusters 통과는 OLED 합성 가능성, excited-state 정확도, amorphous-film 안정성 또는 device lifetime을 뜻하지 않는다. 논문은 프리프린트이며 독립 재현은 이 리뷰에서 수행하지 않았다.</p>
-<p><strong>OLED workflow translation — 리뷰어 제안.</strong> latent flow는 원자 수가 고정되지 않은 donor–acceptor 및 host 후보 탐색에 쓸 수 있다. 그러나 ranking head는 HOMO/LUMO 한 축이 아니라 ΔE_ST·S_1/T_1·oscillator strength·vertical/adiabatic ionization energy·triplet localization·SA score를 별도 출력해야 한다. 상위 30%를 남기는 정책도 고정하지 말고, target별 calibration curve와 hit-retention curve를 보고 TDDFT 예산에 맞춰 정해야 한다.</p>
-<h2 id="3">3. 자연어로 쓰인 다중 제약은 도구가 있어도 잘 지켜지지 않는다</h2>
-<h3 id="moldesignbench-evaluating-llm-based-agent-for-scenario-grounded-molecular-design">MolDesignBench: Evaluating LLM-based Agent for Scenario-grounded Molecular Design</h3>
-<p><strong>Yongjun Jeong, Hanbum Ko, Ye Rin Kim, Chanhui Lee, Rodrigo Hormazabal, Jaewan Lee, Sehui Han, Sungbin Lim, Sungwoong Kim.</strong> COLM 2026 accepted paper; arXiv:2609.27349, v1, 2026-09-23. <a href="https://arxiv.org/abs/2609.27349">원문</a></p>
-<p>MolDesignBench는 생성 1,000개와 최적화 1,000개를 포함한다. 각 instance에는 5–10개 property 조건과 functional-group 조건이 들어가며, feasible 900개와 infeasible 100개로 구성된다. 17개 chemistry tool 가운데 generation·optimization·property·functional-group 검사 도구를 여러 단계로 호출해야 한다. 단일 정답 분자 대신 constraint satisfaction, molecular constraint distance, infeasibility accuracy 등을 함께 측정한다.</p>
-<p><strong>저자 보고 결과.</strong> GPT-5.4에 전체 도구를 제공했을 때 성공률은 생성 0.38, 최적화 0.43으로 가장 높았다. 도구 없이 측정한 값은 각각 0.11과 0.17이었다. 그러나 implicit constraint를 명시적인 property 이름과 수치 범위로 바꾸면 Qwen3-235B의 성공률은 생성 0.19→0.35, 최적화 0.25→0.38로 올라갔고 infeasibility accuracy는 0.41→0.90, 0.10→0.63으로 크게 개선됐다. 문제는 분자 생성기만이 아니라 요구조건을 정확히 해석하고 불가능한 조합을 거부하는 제어층에 있다.</p>
-<p><strong>한계와 증거 강도.</strong> property 판정은 RDKit descriptor와 ADMET model 같은 계산 예측에 의존한다. 작은 분자를 대상으로 하며 polymer·crystal은 제외한다. 생성 분자가 새로운 발견으로 이어지는지, 합성되는지, 실험 물성이 맞는지는 검증하지 않았다. accepted paper이지만 현재 공개 근거는 arXiv 버전이며, 도구 호출의 횟수보다 질이 중요하다는 관찰은 특정 agent setup에 종속된다.</p>
-<p><strong>OLED workflow translation — 리뷰어 제안.</strong> OLED 설계 지시는 “높은 T_1, 낮은 ΔE_ST, 높은 oscillator strength, 적절한 HOMO/LUMO, 비평면성, 합성 가능성”처럼 서로 충돌할 수 있다. agent가 이를 자연어로만 처리하게 두지 말고 각 조건을 단위·method·geometry·환경까지 포함한 machine-readable schema로 변환해야 한다. 예를 들어 T_1&gt;2.8 eV가 gas-phase TDDFT인지 host-polarized adiabatic 값인지 구분하지 못하면, 높은 success score도 과학적으로 무의미하다. infeasible detector는 후보를 억지로 내놓는 대신 어떤 제약이 충돌하는지 반환해야 한다.</p>
-<h2 id="4-property">4. 치환기 효과는 분자 전체 property 예측과 다른 일반화 문제다</h2>
-<h3 id="molsc-leveraging-substituent-contributions-to-enhance-fine-grained-molecular-understanding-in-llms">MolSC: Leveraging Substituent Contributions to Enhance Fine-grained Molecular Understanding in LLMs</h3>
-<p><strong>Hyuntae Park, Sooyeon Kim, Jiwon Park, SangKeun Lee.</strong> EMNLP 2026 Main Conference accepted paper; arXiv:2609.23073, v1, 2026-09-19. <a href="https://arxiv.org/abs/2609.23073">원문</a></p>
-<p>MolSC는 분자 property 자체가 아니라, scaffold에 특정 substituent를 붙였을 때 property가 얼마나 변하는지를 학습 신호로 만든다. ChEMBL에서 구조를 scaffold와 substituent로 분해해 structural-alert liability, target bioactivity, physicochemical descriptor의 차이를 구성했다. training set에는 181,098개의 contribution, 100,076개 unique scaffold, 20,541개 unique substituent와 164,650개 unique molecule이 포함된다. MolSC-Bench 1,541개는 scaffold·substituent·original molecule이 모두 training set과 겹치지 않는다.</p>
-<p><strong>저자 보고 결과.</strong> 3B model은 MolSC-Bench의 substituent-induced change 방향 정확도 0.923을 기록했다. 기존 molecular LLM은 chance 수준에 가깝고 proprietary model도 약 0.7에 머물렀다. context-dependent subset에서 같은 substituent 효과의 부호가 scaffold에 따라 바뀌는 conflict pair를 평가했을 때, 저자 1B model의 정확도는 0.582, GPT-5.2는 0.145였다. FGBench에서는 저자 1B model이 single group 0.785, interaction 0.780, comparison 0.776을 보고했다.</p>
-<p><strong>한계와 증거 강도.</strong> contribution은 molecule과 scaffold 모두 같은 property annotation을 가질 때만 계산할 수 있다. 데이터는 ChEMBL의 세 property 축에 한정되며, 1D molecular representation을 사용한다. OLED에서 중요한 excited-state relaxation, conformer, solid-state polarization, aggregation, host effect는 포함되지 않는다. 따라서 수치를 OLED 성능으로 옮길 수 없고, 여기서는 <strong>분할 방식과 방향성 평가</strong>를 가져오는 것이 핵심이다.</p>
-<p><strong>OLED workflow translation — 리뷰어 제안.</strong> TADF/host 데이터셋도 absolute property 회귀만 하지 말고 matched molecular pair를 만들어 substituent가 ΔE_ST, S_1/T_1, oscillator strength, ionization energy, reorganization energy를 올리는지 내리는지를 별도로 학습할 수 있다. scaffold·substituent·molecule을 동시에 hold out하고, conformer와 계산 method가 같은 쌍만 contribution label로 사용해야 한다. 이것은 “어떤 치환기가 좋다”는 보편 규칙보다 scaffold-dependent effect를 먼저 검증하는 설계다.</p>
-<h2 id="5-vqe-barren-plateau">5. VQE의 barren plateau는 초기점 주변과 전체 공간에서 다르게 보인다</h2>
-<h3 id="can-chemically-inspired-parameter-initialization-mitigate-barren-plateaus-in-variational-quantum-eigensolvers">Can Chemically Inspired Parameter Initialization Mitigate Barren Plateaus in Variational Quantum Eigensolvers?</h3>
-<p><strong>Zhangyu Yang, Jinzhao Sun, Jianpeng Chen, Weitang Li, Zhigang Shuai.</strong> arXiv:2609.22729, v1, 2026-09-19. <a href="https://arxiv.org/abs/2609.22729">원문</a></p>
-<p>이 연구는 molecular UCCSD-VQE에서 global parameter space의 평균 구배가 아니라, 실제 최적화가 시작되는 HF·MP2 amplitude 주변의 <strong>국소 patch</strong>를 조사한다. 선형 수소 사슬은 4, 8, 12, 16, 20, 24 qubit로 확장했고 UCCSD parameter 수는 3에서 1,818까지 늘었다. 각 patch에서 여러 radius와 sample을 사용해 component-averaged gradient variance를 추정하고, random initialization과 polynomial/exponential scaling fit을 비교했다. LiH, HF, N_2, H_2O, CH_2O, C_2H_4도 작은 basis 또는 4-electron/4-spatial-orbital active space로 추가했다.</p>
-<p><strong>저자 보고 결과.</strong> HF와 MP2 중심의 maximum local gradient variance는 조사한 4–24 qubit 범위에서 system size에 따라 다항적으로 감소했다. random center는 지수적 barren-plateau형 suppression을 보였다. 수소 사슬을 늘이면 polynomial exponent가 커져 trainability가 악화됐고, strongly correlated stretched geometry에서는 화학적 초기화도 충분하지 않았다. optimizer trajectory에서도 chemical start는 tested window 안에서 non-exponential local gradient region에 머무는 경향을 보였다.</p>
-<p><strong>실행 경계.</strong> 이것은 QPU 실험이 아니다. Hamiltonian, UCCSD circuit, gradient, Hessian-vector product와 optimization trajectory를 고전적으로 정확히 계산한 수치 연구다. shot noise, gate noise, measurement grouping, error mitigation, wall-clock QPU sampling cost는 포함하지 않는다. 따라서 “VQE가 OLED 분자에 실용적이다” 또는 “양자 우위가 있다”는 증거가 아니다. 보여준 것은 chemically informed warm start가 무작위 시작보다 국소 landscape를 더 잘 보존할 수 있다는 사실이다.</p>
-<p><strong>OLED workflow translation — 리뷰어 제안.</strong> OLED용 VQE feasibility study는 전체 분자를 곧바로 올리기보다, DFT/DMRG가 다중참조 성격을 경고한 작은 chromophore active space에서 시작해야 한다. HF, MP2, CASSCF-inspired start를 같은 ansatz와 orbital space에서 비교하고, energy error와 함께 gradient variance, shot count, two-qubit gate depth, leakage와 state overlap을 보고해야 한다. 이번 연구는 초기화 선택의 근거를 제공하지만, active-space truncation과 측정비용이 실제 병목으로 남는다.</p>
-<h2 id="oled">네 연구를 하나의 OLED 파이프라인으로 읽는 법</h2>
-<p>네 연구가 답한 질문은 서로 다르다. EF-TALFM은 <strong>무엇을 생성하고 어떻게 값싼 내부 점수로 줄일 것인가</strong>, MolDesignBench는 <strong>여러 화학 조건을 정확히 해석하고 불가능한 요구를 거절할 수 있는가</strong>, MolSC는 <strong>국소 구조 변경의 방향을 새로운 scaffold에서도 맞힐 수 있는가</strong>, VQE 연구는 <strong>정확한 전자구조 최적화를 시작할 때 구배가 사라지지 않는가</strong>를 묻는다.</p>
-<p>OLED 역설계에서는 이들을 한 모델로 합치기보다 다음처럼 분리하는 편이 안전하다.</p>
+<figure><img alt="네 연구의 검증 대상, 핵심 수치와 적용 경계를 비교한 근거 요약" src="../artifacts/evidence_summary.svg" /><figcaption>그림 2. 네 연구 <a class="citation" href="#ref-1">[1]</a>–<a class="citation" href="#ref-4">[4]</a>가 보고한 수치와 필자가 정리한 적용 범위. EF-TALFM의 DFT 적중 비율, MolDesignBench의 Success, MolSC의 방향 정확도, VQE의 국소 구배 분산은 각각 다른 대상을 측정한다. 수치는 원문 보고값을 바탕으로 SVG로 구성했으며, 네 연구 모두 직접적인 OLED 소자 검증을 보고하지 않는다.</figcaption></figure>
+<span class="legacy-anchor" id="1-oledtadfpholed" aria-hidden="true"></span><span class="legacy-anchor" id="coverage-gap" aria-hidden="true"></span><h2 id="section-1-oled">1. 다룬 연구와 OLED 적용 범위</h2>
+<p>열활성 지연 형광(TADF) 발광체와 인광 OLED(PhOLED) 호스트를 설계하려면, 분자 구조 외에 여기 상태와 재료 환경도 정해야 한다. 예를 들어 낮은 단일항–삼중항 에너지 차이 ΔE_ST, 적절한 단일항·삼중항 에너지 S_1과 T_1, 충분한 진동자 세기, 호스트와 도펀트의 에너지 정합은 서로 관련된 요구다. 합성경로와 비정질 박막의 안정성, 소자 수명은 그 뒤에도 확인해야 한다.</p>
+<p>선정한 네 편은 이 전체 과정을 수행한 OLED 연구가 아니다. 9월 24일을 근거 기준일로 삼아, 후보 생성·선별과 전자구조 계산에 응용할 수 있는 방법을 검토했다. EF-TALFM은 9월 22일의 v3와 그보다 앞선 v1을 비교했고, 나머지 세 편은 해당 주간에 공개된 v1을 사용했다. 이후 판본이나 후속 연구는 이번 설명에 포함하지 않는다.</p>
+<span class="legacy-anchor" id="2-dft-hit-rate-v3" aria-hidden="true"></span><h2 id="section-2-v3">2. 생성 후보의 적중 비율과 보존율, 그리고 v3의 수율 정정</h2>
+<span class="legacy-anchor" id="fixed-dimensional-latent-flow-for-generating-variable-size-3d-molecules" aria-hidden="true"></span><h3 id="section-fixed-dimensional-latent-flow-for-generating-variable-size-3d-molecules">Fixed-Dimensional Latent Flow for Generating Variable-Size 3D Molecules</h3>
+<p>Yao 등의 EF-TALFM <a class="citation" href="#ref-1">[1]</a>은 분자 구조를 고정 차원의 잠재표현(latent)으로 압축하고, 흐름 정합(flow matching)으로 그 표현을 표본화한다. 자기회귀 Transformer는 분자의 끝을 알리는 토큰을 낼 때까지 원자 종류·좌표·화학 속성을 차례로 생성한다. 따라서 원자 수도 생성 결과의 일부가 된다. 정규 SMILES 순서와 강체 자세 정렬로 학습 전에 원자 순서와 공간 배치를 정리한다. 이 전처리는 구조마다 일정한 표현을 선택하는 방식이며, 네트워크 자체에 회전·병진 등변성을 부여하는 방식과는 구별된다.</p>
+<p>생성 뒤에는 결합과 수소 처리를 포함한 분자 그래프를 재구성하고, 결합 연결을 고정하고 원자의 변위에 제약을 둔 힘장 최적화로 좌표를 다듬는다. PCQM4Mv2의 무조건 생성 실험에서 10,000개 출력 중 화학적 유효성 검사, 중복 제거, 학습집합 신규성, PoseBusters 검사를 함께 만족한 비율은 v3 기준 87.9%였다. 이 값은 DFT로 목표 물성을 맞힌 비율과 별개의 검증 수율이다.</p>
+<p>조건부 생성에서는 4.1–7.8 eV의 HOMO–LUMO 간격 목표 10개에 대해 각각 10,000개씩, 총 100,000개를 생성했다. 구조 정제와 검사를 통과한 후보는 77,724개였다. 이 후보에 Psi4의 B3LYP/6-31G(d), density-fitted SCF 단일점 DFT를 적용했으며, DFT 수준에서 구조를 다시 최적화하지는 않았다. 계산한 간격과 목표의 차이가 <strong>0.1 eV 미만</strong>이면 적중으로 셌다. 이 조건을 만족한 후보는 19,453개로, 정제·검사를 거친 후보의 25.0%였다.</p>
+<p>모델의 내부 물성 예측값이 목표에 가까운 순서로 각 목표군의 상위 30%를 남기자, 선택된 23,315개 중 12,228개가 DFT 적중이었다. 선택집합의 적중 비율은 52.4%, 원래 있던 적중 후보의 보존율은 12,228/19,453 = 62.9%가 된다. 여기서 30%의 분모는 최초 생성한 100,000개가 아니라 정제·검사를 거친 목표별 후보군이다. 선택된 적중 후보를 목표별로 중복 제거했을 때 97.4%는 해당 목표의 ±0.1 eV 구간에 속하는 학습 부분집합에 없었다. 이는 물성이 비슷한 학습 분자와의 정확한 구조 중복을 검사한 값이다.</p>
+<p>9월 22일의 v3를 검토할 때에는 이 DFT 결과와 판본 정정을 나누어 확인해야 한다. 25.0%에서 52.4%로의 선별 효과, 62.9% 보존율, 97.4% 신규성은 이미 v1에 있었다. v1에서 v3로 바뀐 값은 무조건 생성의 검증·신규 수율 <strong>89.4% → 87.9%</strong>와, 그 수율을 반영한 처리량 비교다. UAE-3D와 FlowMol 대비 단위 시간당 검증·신규 분자 수는 각각 1.26×·3.62×에서 1.24×·3.56×로 바뀌었다. 반면 같은 10,000개를 생성하는 전체 시간의 비교인 1.06×·2.83×는 두 판본에서 같다. v3의 본문·표와 내장 그림 2에는 수율 표기의 불일치도 남아 있어, 여기서는 개정 본문과 표의 값을 사용했다.</p>
+<p>OLED에 응용하려면 HOMO–LUMO 간격과 여기 상태 물성의 차이를 먼저 고려해야 한다. 이 실험의 DFT 적중은 S_1, T_1, ΔE_ST나 역계간전이 속도를 계산한 결과가 아니다. TADF 발광체와 호스트 후보를 선별하는 모델에는 이 물성들과 진동자 세기, 스핀–궤도 결합, 수직·단열 이온화 에너지, 삼중항의 국소화, 재배열 에너지, 합성 가능성 점수 등을 별도로 예측하는 방안을 제안한다. 후속 시간의존 DFT(TDDFT) 계산에 보낼 비율도 일률적으로 30%로 정하기보다, 목표별 예측 보정과 적중 후보 보존율을 비교해 계산 예산에 맞출 수 있다. PCQM4Mv2의 주로 닫힌껍질 분포에서 얻은 구조 검사 결과를 발광체의 합성·박막·소자 성능으로 해석하려면 그에 해당하는 자료와 평가가 더 필요하다.</p>
+<span class="legacy-anchor" id="3" aria-hidden="true"></span><h2 id="section-3">3. 조건을 명시하면 분자 설계 성공률이 달라진다</h2>
+<span class="legacy-anchor" id="moldesignbench-evaluating-llm-based-agent-for-scenario-grounded-molecular-design" aria-hidden="true"></span><h3 id="section-moldesignbench-evaluating-llm-based-agent-for-scenario-grounded-molecular-design">MolDesignBench: Evaluating LLM-based Agent for Scenario-grounded Molecular Design</h3>
+<p>Jeong 등의 MolDesignBench <a class="citation" href="#ref-2">[2]</a>는 분자를 생성하는 과제 1,000개와 기존 분자를 최적화하는 과제 1,000개로 구성된다. 각 과제에는 5–10개 물성 요구와 작용기 조건이 주어진다. 생성·최적화 각각에서 900개는 충족 가능한 조건 조합이고, 100개는 의도적으로 충족 불가능하게 만든 조합이다. 에이전트에는 생성·최적화·물성 계산·구조 검사 등을 위한 17개 도구를 제공한다. 모든 도구를 반드시 호출해야 하는 것은 아니다.</p>
+<p>논문의 Success는 가능한 과제에 유효하면서 모든 조건을 만족하는 분자를 답한 경우와, 불가능한 과제를 올바르게 거절한 경우를 합해 과제군별 1,000개로 나눈 값이다. 따라서 이 점수를 가능한 900개 과제에서의 분자 생성 수율로 해석하면 안 된다. 원문 표 3에서 전체 도구를 제공한 GPT-5.4의 Success는 생성 0.38, 최적화 0.43으로 가장 높았고, 도구 없이 측정한 값은 각각 0.11과 0.17이었다. 이외에도 조건 충족 정도를 나타내는 평균 제약 거리(mean constraint distance, MCD)와 불가능 조건 판별 정확도를 함께 평가했다.</p>
+<p>표 4의 비교는 요구조건을 표현하는 방식이 결과에 미치는 영향을 보여준다. Qwen3-235B에 암묵적인 자연어 조건 대신 물성 이름과 수치 범위를 명시하자, Success는 생성 0.19 → 0.35, 최적화 0.25 → 0.38로 높아졌다. 각 과제군의 불가능한 100개를 대상으로 한 판별 정확도는 각각 0.41 → 0.90, 0.10 → 0.63이었다. 이 비교는 생성·최적화 각각의 1,000개 전체를 사용한 평가다. 같은 모델도 요구를 물성 조건으로 해석하는 과정에서 오류를 낼 수 있고, 명시적인 조건이 그 오류를 줄일 수 있다는 결과다.</p>
+<p>이 벤치마크의 물성 판정은 RDKit 기술자와 흡수·분포·대사·배설·독성(ADMET) 예측모델 같은 계산 도구에 의존한다. 평가 대상도 소분자이며, 고분자·결정이나 실험 물성·합성 결과를 포함하지 않는다. COLM 2026 채택은 해당 v1 기록과 논문에 표시돼 있으며, 여기서 수치의 근거로 사용한 자료도 그 판본이다.</p>
+<p>OLED 설계에서는 “높은 T_1, 작은 ΔE_ST, 큰 진동자 세기, 적절한 HOMO/LUMO, 비평면성, 합성 가능성”을 한꺼번에 요구할 수 있다. 각 조건을 단위·계산법·구조 조건·환경과 함께 기계가 처리할 수 있는 명세로 만드는 방안을 제안한다. 예를 들어 T_1 &gt; 2.8 eV가 기체상의 수직 TDDFT 값인지, 호스트 분극을 반영한 단열 값인지부터 정해야 한다. 계산 조건이 다르면 같은 문턱값을 만족해도 같은 물성을 비교한 것으로 볼 수 없다. 충족 불가능한 조합을 판별할 때에는 어떤 조건이 충돌했는지도 함께 반환해야 후속 설계를 수정할 수 있다.</p>
+<span class="legacy-anchor" id="4-property" aria-hidden="true"></span><h2 id="section-4">4. 치환기 효과는 분자 골격에 따라 달라진다</h2>
+<span class="legacy-anchor" id="molsc-leveraging-substituent-contributions-to-enhance-fine-grained-molecular-understanding-in-llms" aria-hidden="true"></span><h3 id="section-molsc-leveraging-substituent-contributions-to-enhance-fine-grained-molecular-understanding-in-llms">MolSC: Leveraging Substituent Contributions to Enhance Fine-grained Molecular Understanding in LLMs</h3>
+<p>Park 등의 MolSC <a class="citation" href="#ref-3">[3]</a>는 분자 골격(scaffold)에 치환기를 붙이기 전후의 물성 차이를 학습한다. ChEMBL 구조를 골격과 치환기로 분해하고, 구조 경고 지표(structural-alert liability), 표적 생물활성, 물리화학 기술자의 차이를 구성했다. 생물활성 비교에서는 표적·활성 종류·분석 실험(assay)을 맞춘다. 이 차이는 골격에 따른 물성 기여를 나타내는 학습값이며, 치환기만의 인과 효과를 실험으로 분리한 값은 아니다.</p>
+<p>학습집합에는 기여값 181,098개, 서로 다른 골격 100,076개, 치환기 20,541개, 분자 164,650개가 포함된다. 원문 표 1의 MolSC-Bench는 분자 1,518개에서 얻은 기여 사례 1,541개로 구성되며, 골격·치환기·원분자가 모두 MolSC 학습집합과 겹치지 않는다.</p>
+<p>표 2에서 Llama-3.2-3B-Instruct를 MolSC로 미세조정한 저자 모델의 변화 방향 정확도는 0.923이었다. 기존 분자 LLM은 무작위 추측 수준에 가까웠고, GPT-5.2와 Gemini-3-Flash는 각각 0.706과 0.722였다. 이 정확도는 치환기 기여의 증가·감소 방향을 맞힌 비율이다.</p>
+<p>같은 치환기도 골격에 따라 효과의 부호가 달라질 수 있다. 이를 별도로 시험한 표 8은 MolSC-Bench와 다른 자료군에서 구성한 충돌 쌍 359개를 평가한다. 저자 1B 모델의 쌍 단위 정확도는 0.582, GPT-5.2는 0.145였다. 작용기 이해를 묻는 FGBench의 표 6에서는 저자 1B 모델이 단일 작용기·상호작용·비교 질문에서 각각 0.785·0.780·0.776의 참·거짓 정확도를 보고했다.</p>
+<p>기여값을 만들려면 분자와 골격 양쪽에 비교 가능한 물성 표지가 있어야 한다. 학습 표지는 ChEMBL의 세 범주에서 얻었고, 분자는 주로 문자열 기반의 1차원 표현으로 다뤘다. 원문에는 QM9 궤도 에너지 회귀 평가도 포함된다. OLED에 적용할 때에는 여기 상태의 구조 이완, 배좌, 고체 분극, 응집과 호스트 효과에 해당하는 자료와 평가가 필요하다.</p>
+<p>TADF 발광체와 호스트 자료에도 같은 골격에서 치환기가 다른 분자 쌍을 구성할 수 있다. ΔE_ST, S_1, T_1, 진동자 세기, 이온화 에너지, 재배열 에너지가 어느 방향으로 변하는지 예측하고, 골격·치환기·분자가 학습 자료와 겹치지 않는 시험집합에서 평가하는 방안을 제안한다. 배좌 처리와 전자구조 계산법을 맞춘 쌍을 사용해야 계산 조건의 차이를 치환기 효과로 잘못 학습하는 일을 줄일 수 있다.</p>
+<span class="legacy-anchor" id="5-vqe-barren-plateau" aria-hidden="true"></span><h2 id="section-5-vqe">5. 화학적 초기값 주변에서 측정한 VQE의 국소 구배 분산</h2>
+<span class="legacy-anchor" id="can-chemically-inspired-parameter-initialization-mitigate-barren-plateaus-in-variational-quantum-eigensolvers" aria-hidden="true"></span><h3 id="section-can-chemically-inspired-parameter-initialization-mitigate-barren-plateaus-in-variational-quantum-eigensolvers">Can Chemically Inspired Parameter Initialization Mitigate Barren Plateaus in Variational Quantum Eigensolvers?</h3>
+<p>Yang 등 <a class="citation" href="#ref-4">[4]</a>은 변분 양자 고유값 계산(VQE)에서 화학적으로 정한 초기값이 최적화에 주는 영향을 조사했다. VQE는 매개변수화한 양자회로의 에너지 기댓값을 낮추도록 매개변수를 바꾼다. barren plateau는 계의 크기가 커질수록 에너지 구배의 분산이 지수적으로 줄어드는 현상으로, 최적화 방향을 구분하기 어려워진다. 이 논문은 단일·이중 여기를 포함한 유니터리 결합 클러스터(UCCSD) 회로를 사용해 Hartree–Fock(HF) 및 2차 Møller–Plesset 섭동이론(MP2)에서 정한 초기값 가까이를 조사한다.</p>
+<p>저자들은 초기값 주변에 크기가 다른 작은 영역을 잡고, 각 영역에서 매개변수 성분별 구배의 분산을 평균했다. 그런 다음 조사한 영역 크기들 가운데 그 평균 분산의 최대값을 비교했다. 이 통계량이 여기서 말하는 최대 국소 구배 분산이다.</p>
+<p>STO-3G 선형 수소 사슬은 4, 8, 12, 16, 20, 24큐비트의 여섯 크기였으며, UCCSD 매개변수 수는 3에서 1,818로 늘었다. 저자들은 이 통계량의 크기 의존성에 다항식과 지수함수를 적합했다. 그림 3–4에서 HF·MP2 초기값 주변은 시험한 크기 범위에서 다항적 감소와 부합했고, 무작위 초기값 주변은 지수적 억제에 더 가까웠다. 이는 유한한 여섯 크기의 적합 결과로 해석해야 한다. 수소 원자 사이 거리를 늘려 상관이 강해지면 다항 지수가 커져 최대 국소 구배 분산의 크기 의존적 억제가 더 강해졌으며, 화학적 초기화를 쓰더라도 최적화가 어려워졌다. 조사한 최적화 경로에서는 화학적 초기값에서 시작한 계산이 지수적으로 억제되지 않은 국소 영역에 머무는 경향도 보고됐다.</p>
+<p>별도의 그림 7 진단은 LiH, 불화수소(HF), N_2, H_2O, CH_2O, C_2H_4 등 분자 계열의 28개 사례에서 접공간의 에너지 민감도와 국소 분산의 관계를 비교한다. LiH·불화수소에는 전체 STO-3G 공간을, 나머지 네 계열에는 4전자·4공간궤도의 활성공간을 사용했다. 활성공간은 전자 상관을 명시적으로 계산하기 위해 선택한 전자와 궤도의 범위다. 이 분자 사례들은 수소 사슬의 4–24큐비트 크기별 적합과 다른 진단이다.</p>
+<p>해밀토니안, UCCSD 회로, 구배, Hessian-vector product와 최적화 경로는 고전 수치 계산으로 정확히 평가했다. 샷 잡음·게이트 잡음·측정 그룹화·오류 완화와 QPU 표본추출 시간은 이 계산에 포함되지 않았다. 실제 양자 장치에서 구배를 측정하려면 통계 오차를 줄이는 데 필요한 샷 수와 회로 깊이를 추가로 평가해야 한다.</p>
+<p>OLED용 후속 검토에서는 다중참조 성격이 예상되는 작은 발색단 활성공간을 선택하고, 같은 회로 형태와 궤도공간에서 HF·MP2·완전활성공간 자기일관장(CASSCF)에 기초한 초기값을 비교하는 방안을 제안한다. 에너지 오차와 구배 분산에 더해 샷 수, 2큐비트 게이트 깊이, 계산공간 밖으로의 누출(leakage), 기준 상태와의 겹침을 기록할 수 있다. 활성공간 밖의 상관을 제외하는 오차와, 구배를 충분한 정밀도로 추정하는 측정량도 함께 계산해야 어느 크기까지 실행할지 판단할 수 있다.</p>
+<span class="legacy-anchor" id="oled" aria-hidden="true"></span><h2 id="section-oled">OLED 후보 선별에서 기록할 조건</h2>
+<p>OLED에 적용할 때에는 후보가 어느 검사에서 왜 탈락했는지 추적할 수 있어야 한다. 앞의 방법들을 적용한 선별 절차를 구성한다면 다음 기록이 필요하다. 이는 네 논문이 공동으로 구현한 시스템이 아니라 필자의 적용 제안이다.</p>
 <ol>
-<li>생성기는 variable-size scaffold와 substituent 조합을 제안하되, training-set replay와 chemistry sanity check를 보고한다.</li>
-<li>constraint parser는 각 목표를 단위·계산법·환경과 함께 명시하고, 불가능한 조합을 별도 결과로 낸다.</li>
-<li>surrogate는 absolute error뿐 아니라 substituent-induced direction accuracy와 scaffold-disjoint calibration을 평가한다.</li>
-<li>DFT/TDDFT/TDA 또는 multireference 계산은 내부 ranking과 독립된 reference layer로 사용한다.</li>
-<li>합성경로, host–guest compatibility, morphology와 device stress는 계산 hit와 분리된 마지막 검증층으로 둔다.</li>
-<li>VQE는 이 단계들을 대체하는 생성 엔진이 아니라, 작은 active space의 high-level reference 가능성을 시험하는 연구 트랙으로 둔다.</li>
+<li>생성 구조의 화학적 유효성, 중복, 학습 분자와의 일치 여부와 후처리 조건을 기록한다.</li>
+<li>각 설계 목표에 단위·계산법·구조·환경을 붙이고, 충족 불가능한 조건 조합을 별도 결과로 남긴다.</li>
+<li>대리모델의 물성 오차와 함께, 새 골격에서의 치환기 변화 방향 정확도와 예측값 보정을 평가한다.</li>
+<li>내부 예측 점수로 선별한 후보를 DFT·TDDFT·Tamm–Dancoff 근사(TDA) 또는 다중참조 계산과 대조하고, 적중 비율과 보존율을 함께 보고한다.</li>
+<li>합성경로, 호스트–게스트 정합, 형태와 소자 스트레스 시험의 결과를 계산 적중과 구별해 남긴다.</li>
+<li>VQE를 시험하는 작은 활성공간에는 초기값·에너지 오차·회로와 측정 자원을 함께 기록한다.</li>
 </ol>
-<h2 id="_2">이번 주에 해볼 실험</h2>
-<p><strong>200개 matched molecular pair로 ‘치환기 방향성 + 제약 해석’ 감사(audit)를 만들자.</strong> 기존 TADF emitter 또는 host 계산 데이터에서 같은 scaffold와 계산 protocol을 공유하는 200쌍을 고른다. ΔE_ST, S_1, T_1, oscillator strength, HOMO, LUMO의 변화 방향을 label로 만들고 scaffold·substituent·molecule이 모두 겹치지 않는 test split을 구성한다. 같은 목표를 자연어 narrative와 explicit schema 두 방식으로 agent에 주고, direction accuracy·infeasibility accuracy·TDDFT top-k hit retention을 비교한다. 상위·하위 각 20개는 동일 geometry/protocol로 재계산해 surrogate와 agent의 오류를 분리한다.</p>
-<p>이 실험은 새 모델을 크게 학습시키지 않아도 된다. 이번 주 네 논문의 핵심인 <strong>버전·분모 기록, 명시적 제약, scaffold-disjoint 평가, 화학적으로 informed initialization</strong>을 하나의 작은 OLED audit에 옮길 수 있다.</p>
-<h2 id="read-first">Read first</h2>
-<p><a href="https://arxiv.org/abs/2609.08333">EF-TALFM v3</a>을 먼저 읽을 것을 권한다. OLED에 직접 적용된 연구는 아니지만, variable-size 생성, 내부 ranking, 독립 DFT 검증, hit rate와 hit retention, 그리고 버전 수정까지 한 논문에서 함께 볼 수 있다. 생성모델 논문을 어떤 분모와 어떤 reference level로 읽어야 하는지 보여주는 가장 실용적인 사례다.</p>
-<h2 id="coverage-gap">Coverage gap</h2>
-<p>이번 범위에는 직접적인 신규 TADF emitter·PhOLED host·host–dopant/exciplex·OLED degradation 논문이 없었다. SELFIES, reaction-aware synthesis, CRBM/Boltzmann machine, D-Wave/quantum annealing, QUBO, QAOA, GW–BSE를 OLED 규모에서 새로 입증한 신뢰할 만한 항목도 찾지 못했다. VQE 항목은 고전적 exact simulation과 landscape 분석이며 실제 QPU 실행, noise model, sampling resource estimate 또는 quantum advantage를 포함하지 않는다.</p>
-<h2 id="_3">근거 및 공개 범위</h2>
-<p>선정 항목은 2026년 9월 18–24일에 새로 공개되거나 의미 있게 개정된 1차 자료를 기준으로 했다. EF-TALFM은 v1과 v3 원문을 비교했고, 나머지 세 편은 arXiv HTML 전문과 저자 표를 확인했다. 수치는 모두 원문 보고값이며 독립 계산 재현은 수행하지 않았다. OLED 적용 파이프라인과 이번 주 실험은 리뷰어 제안이다.</p>
-<p>이 글은 OpenAI Codex의 웹 조사, Gmail 중복 확인, GitHub 게시 연결, 내장 imagegen, 로컬 HTML·PDF·링크 검사로 작성했다. 대표 그림은 개념 이미지이며 정량 근거는 SVG로 별도 구성했다. scientific-stop-slop-ko 출판 감수를 적용했다.</p>
-<h2 id="_4">참고문헌</h2>
-<ol>
-<li>W. Yao, C. Gruich, B. R. Goldsmith, Y. Wang, “Fixed-Dimensional Latent Flow for Generating Variable-Size 3D Molecules,” arXiv:2609.08333v3 (2026-09-22). https://arxiv.org/abs/2609.08333</li>
-<li>Y. Jeong et al., “MolDesignBench: Evaluating LLM-based Agent for Scenario-grounded Molecular Design,” COLM 2026 accepted; arXiv:2609.27349v1 (2026-09-23). https://arxiv.org/abs/2609.27349</li>
-<li>H. Park, S. Kim, J. Park, S. Lee, “MolSC: Leveraging Substituent Contributions to Enhance Fine-grained Molecular Understanding in LLMs,” EMNLP 2026 Main Conference accepted; arXiv:2609.23073v1 (2026-09-19). https://arxiv.org/abs/2609.23073</li>
-<li>Z. Yang, J. Sun, J. Chen, W. Li, Z. Shuai, “Can Chemically Inspired Parameter Initialization Mitigate Barren Plateaus in Variational Quantum Eigensolvers?” arXiv:2609.22729v1 (2026-09-19). https://arxiv.org/abs/2609.22729</li>
+<span class="legacy-anchor" id="_2" aria-hidden="true"></span><h2 id="section-_2">이번 주에 해볼 실험</h2>
+<p><strong>200쌍의 분자로 치환기 변화 방향과 조건 해석을 비교하자.</strong> 기존 TADF 발광체나 호스트 계산 자료에서, 각 쌍 안의 두 분자가 같은 골격을 가지며 같은 계산 절차를 적용한 200쌍을 고른다. ΔE_ST, S_1, T_1, 진동자 세기, HOMO, LUMO의 변화 방향을 표지로 만들고, 학습·보정 자료와 시험 자료 사이에서 골격·치환기·원분자가 겹치지 않게 분리한다.</p>
+<p>같은 설계 목표를 자연어 서술과 물성·단위·계산 조건을 명시한 형식으로 각각 제시한다. 치환기 변화 방향의 정확도, 충족 불가능한 조건의 판별 정확도, TDDFT 적중 후보 중 상위 k개 선별에 남은 비율을 비교한다. 불가능 조건의 평가에는 충돌하는 요구조건을 따로 구성해야 한다. 상위·하위 각 20개 후보는 하나의 구조 최적화·전자구조 계산 절차로 다시 계산해, 대리모델의 오차와 에이전트의 조건 해석 오류를 구분한다. 이 비교는 거대 모델을 새로 학습하지 않아도 기존 후보 선별에서 어느 종류의 오류를 먼저 줄여야 할지 판단하는 데 사용할 수 있다.</p>
+<span class="legacy-anchor" id="_3" aria-hidden="true"></span><h2 id="section-_3">근거 및 공개 범위</h2>
+<p>원판 발행일은 2026년 9월 25일, 과학 근거 기준일은 2026년 9월 24일이다. 2026년 12월 4일 개정에서는 당시 판본의 방법·표·결과를 다시 대조해 EF-TALFM의 판본 차이와 DFT 분모·구조 정제 절차, MolDesignBench의 Success 정의, MolSC의 표본 단위, VQE 통계량과 유한 크기 해석을 바로잡고 한영 설명·인용을 다듬었다. 후속 연구를 추가한 업데이트는 아니다. 수치는 모두 원문 보고값이며 독립 계산 재현·합성·OLED 소자 검증은 수행하지 않았다. OLED 적용 절차와 200쌍 실험은 필자의 제안이다.</p>
+<p>원판의 작성 기록은 OpenAI Codex 활용과 개념 그림·정량 근거 SVG 제작을 명시한다. 원 작성 대화의 정확한 모델 식별자는 보존되지 않았다. 이번 개정은 별도의 출처 대조와 한영 편집으로 수행했으며, 실제 사람의 문장별 검토나 독자 이해도 평가를 수행한 것으로 표시하지 않는다.</p>
+<p>AI 보조: OpenAI Codex; 확인일(UTC) 2026-12-03. 집필·편집·통합·원문 대조·과학 감수·PDF 제작·독립 감수: GPT-6.1 Sol (<code>gpt-6.1-sol</code>), 추론 강도 <code>ultra</code>(턴 설정 기록). 확인 범위는 기록된 편집 역할의 클라이언트 설정이며, 서버 가중치 판본을 독립 확인한 것은 아니다.</p>
+<span class="legacy-anchor" id="_4" aria-hidden="true"></span><h2 id="section-_4">참고문헌</h2>
+<ol class="references"><li id="ref-1">W. Yao, C. Gruich, B. R. Goldsmith, and Y. Wang, Fixed-dimensional latent flow for generating variable-size 3D molecules, <a href="https://arxiv.org/abs/2609.08333v3">arXiv:2609.08333v3</a> (2026); <a href="https://arxiv.org/abs/2609.08333v1">arXiv:2609.08333v1</a> (2026).</li>
+<li id="ref-2">Y. Jeong, H. Ko, Y. R. Kim, C. Lee, R. Hormazabal, J. Lee, S. Han, S. Lim, and S. Kim, MolDesignBench: Evaluating LLM-based agent for scenario-grounded molecular design, <a href="https://arxiv.org/abs/2609.27349v1">arXiv:2609.27349v1</a> (2026).</li>
+<li id="ref-3">H. Park, S. Kim, J. Park, and S. Lee, MolSC: Leveraging substituent contributions to enhance fine-grained molecular understanding in LLMs, <a href="https://arxiv.org/abs/2609.23073v1">arXiv:2609.23073v1</a> (2026).</li>
+<li id="ref-4">Z. Yang, J. Sun, J. Chen, W. Li, and Z. Shuai, Can chemically inspired parameter initialization mitigate barren plateaus in variational quantum eigensolvers?, <a href="https://arxiv.org/abs/2609.22729v1">arXiv:2609.22729v1</a> (2026).</li>
 </ol>
-      <div class="footer">
-        생성 시각: 2026-09-25 07:54:33<br>
-        원본 파일 최종 수정 시각: 2026-09-25 07:47:18
-      </div>
+      <div class="footer">Agentic Tech Review Letters &middot; 2026년 12월 4일 편집 개정. 원 발행일과 근거 기준일을 보존했습니다.</div>
     </article>
 
     <aside class="sidebar">
@@ -872,32 +879,33 @@
         <section class="side-section toc-panel" aria-labelledby="toc-heading">
           <h2 id="toc-heading">섹션 맵</h2>
           <div class="toc">
+<div class="toc">
 <ul>
-<li><a href="#_1">먼저 읽을 순서</a></li>
-<li><a href="#1-oledtadfpholed">1. 직접 OLED·TADF·PhOLED 연구는 없었다</a></li>
-<li><a href="#2-dft-hit-rate-v3">2. 생성기의 DFT hit rate는 좋아졌지만, v3가 보여준 것은 수치 정정의 중요성이다</a><ul>
-<li><a href="#fixed-dimensional-latent-flow-for-generating-variable-size-3d-molecules">Fixed-Dimensional Latent Flow for Generating Variable-Size 3D Molecules</a></li>
+<li><a href="#section-_1">먼저 읽을 순서</a></li>
+<li><a href="#section-1-oled">1. 다룬 연구와 OLED 적용 범위</a></li>
+<li><a href="#section-2-v3">2. 생성 후보의 적중 비율과 보존율, 그리고 v3의 수율 정정</a><ul>
+<li><a href="#section-fixed-dimensional-latent-flow-for-generating-variable-size-3d-molecules">Fixed-Dimensional Latent Flow for Generating Variable-Size 3D Molecules</a></li>
 </ul>
 </li>
-<li><a href="#3">3. 자연어로 쓰인 다중 제약은 도구가 있어도 잘 지켜지지 않는다</a><ul>
-<li><a href="#moldesignbench-evaluating-llm-based-agent-for-scenario-grounded-molecular-design">MolDesignBench: Evaluating LLM-based Agent for Scenario-grounded Molecular Design</a></li>
+<li><a href="#section-3">3. 조건을 명시하면 분자 설계 성공률이 달라진다</a><ul>
+<li><a href="#section-moldesignbench-evaluating-llm-based-agent-for-scenario-grounded-molecular-design">MolDesignBench: Evaluating LLM-based Agent for Scenario-grounded Molecular Design</a></li>
 </ul>
 </li>
-<li><a href="#4-property">4. 치환기 효과는 분자 전체 property 예측과 다른 일반화 문제다</a><ul>
-<li><a href="#molsc-leveraging-substituent-contributions-to-enhance-fine-grained-molecular-understanding-in-llms">MolSC: Leveraging Substituent Contributions to Enhance Fine-grained Molecular Understanding in LLMs</a></li>
+<li><a href="#section-4">4. 치환기 효과는 분자 골격에 따라 달라진다</a><ul>
+<li><a href="#section-molsc-leveraging-substituent-contributions-to-enhance-fine-grained-molecular-understanding-in-llms">MolSC: Leveraging Substituent Contributions to Enhance Fine-grained Molecular Understanding in LLMs</a></li>
 </ul>
 </li>
-<li><a href="#5-vqe-barren-plateau">5. VQE의 barren plateau는 초기점 주변과 전체 공간에서 다르게 보인다</a><ul>
-<li><a href="#can-chemically-inspired-parameter-initialization-mitigate-barren-plateaus-in-variational-quantum-eigensolvers">Can Chemically Inspired Parameter Initialization Mitigate Barren Plateaus in Variational Quantum Eigensolvers?</a></li>
+<li><a href="#section-5-vqe">5. 화학적 초기값 주변에서 측정한 VQE의 국소 구배 분산</a><ul>
+<li><a href="#section-can-chemically-inspired-parameter-initialization-mitigate-barren-plateaus-in-variational-quantum-eigensolvers">Can Chemically Inspired Parameter Initialization Mitigate Barren Plateaus in Variational Quantum Eigensolvers?</a></li>
 </ul>
 </li>
-<li><a href="#oled">네 연구를 하나의 OLED 파이프라인으로 읽는 법</a></li>
-<li><a href="#_2">이번 주에 해볼 실험</a></li>
-<li><a href="#read-first">Read first</a></li>
-<li><a href="#coverage-gap">Coverage gap</a></li>
-<li><a href="#_3">근거 및 공개 범위</a></li>
-<li><a href="#_4">참고문헌</a></li>
+<li><a href="#section-oled">OLED 후보 선별에서 기록할 조건</a></li>
+<li><a href="#section-_2">이번 주에 해볼 실험</a></li>
+<li><a href="#section-_3">근거 및 공개 범위</a></li>
+<li><a href="#section-_4">참고문헌</a></li>
 </ul>
+</div>
+
 </div>
 
         </section>
@@ -905,14 +913,15 @@
       <section class="side-section link-panel" aria-labelledby="links-heading">
         <h2 id="links-heading">근거 링크</h2>
         <ul>
-          <li><a href="../artifacts/generative_validation_hero-web.webp">개념적 latent seed에서 다양한 분자 후보가 생성된 뒤 에너지 지형과 화학 제약층을 통과하고, 검증된 소수 후보만 OLED형 적층 구조로 들어가는 장면</a></li>
+<li><a href="../artifacts/generative_validation_hero-web.webp">개념적 latent seed에서 다양한 분자 후보가 생성된 뒤 에너지 지형과 화학 제약층을 통과하고, 검증된 소수 후보만 OLED형 적층 구조로 들어가는 장면</a></li>
 <li><a href="../artifacts/oled_inverse_design_weekly_brief_2026-09-25.pdf">PDF로 내려받을 수 있다</a></li>
 <li><a href="../artifacts/evidence_summary.svg">네 연구의 검증 대상, 핵심 수치와 적용 경계를 비교한 근거 요약</a></li>
-<li><a href="https://arxiv.org/abs/2609.08333" target="_blank" rel="noreferrer">원문과 버전 기록</a></li>
-<li><a href="https://arxiv.org/abs/2609.27349" target="_blank" rel="noreferrer">원문</a></li>
-<li><a href="https://arxiv.org/abs/2609.23073" target="_blank" rel="noreferrer">원문</a></li>
-<li><a href="https://arxiv.org/abs/2609.22729" target="_blank" rel="noreferrer">원문</a></li>
-        </ul>
+<li><a href="https://arxiv.org/abs/2609.08333v3" target="_blank" rel="noreferrer">arXiv:2609.08333v3</a></li>
+<li><a href="https://arxiv.org/abs/2609.08333v1" target="_blank" rel="noreferrer">arXiv:2609.08333v1</a></li>
+<li><a href="https://arxiv.org/abs/2609.27349v1" target="_blank" rel="noreferrer">arXiv:2609.27349v1</a></li>
+<li><a href="https://arxiv.org/abs/2609.23073v1" target="_blank" rel="noreferrer">arXiv:2609.23073v1</a></li>
+<li><a href="https://arxiv.org/abs/2609.22729v1" target="_blank" rel="noreferrer">arXiv:2609.22729v1</a></li>
+</ul>
       </section>
     </aside>
   </main>

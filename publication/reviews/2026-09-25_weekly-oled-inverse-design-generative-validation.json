@@ -4,9 +4,9 @@
   "review": {
     "folder": "2026-09-25_weekly-oled-inverse-design-generative-validation",
     "title": "광전자 분자 역설계의 신뢰도를 규정하는 생성 검증과 화학적 초기화",
-    "subtitle": "2026년 9월 18–24일 연구 동향 | variable-size 3D 생성의 수정된 DFT 검증, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE trainability",
+    "subtitle": "2026년 9월 18–24일 연구 동향 | 3D 분자 생성의 검증 수율과 DFT 선별, 다중 제약 에이전트, 치환기 효과와 UCCSD-VQE 초기화",
     "date": "2026-09-25",
-    "updated": "2026-09-25",
+    "updated": "2026-12-04",
     "category": "Materials AI",
     "tags": [
       "OLED",
@@ -18,7 +18,7 @@
       "VQE",
       "Validation"
     ],
-    "summary": "분자를 많이 생성할수록 어떤 후보를 믿고 고를지가 중요해집니다. 한 3D 생성 연구에서는 공개 뒤 DFT 검증 수치가 수정됐고, 분자 설계 에이전트는 여러 조건을 동시에 맞추는 데 어려움을 보였습니다. 이런 인접 연구를 발광재료 탐색에 가져가면, 후보를 늘리는 일과 그 후보를 믿을 근거를 쌓는 일을 함께 설계해야 한다는 과제가 남습니다.",
+    "summary": "분자를 많이 생성할수록 어떤 후보를 믿고 고를지가 중요해집니다. 한 3D 생성 연구에서는 공개 뒤 생성 분자의 검증 수율이 수정됐고, 분자 설계 에이전트는 여러 조건을 동시에 맞추는 데 어려움을 보였습니다. 이런 인접 연구를 발광재료 탐색에 가져가면, 후보를 늘리는 일과 그 후보를 믿을 근거를 쌓는 일을 함께 설계해야 한다는 과제가 남습니다.",
     "translations": [
       {
         "language": "en",
@@ -30,33 +30,57 @@
     "responsible_editor_en": "Hyun-Jung Kim",
     "ai_system": "OpenAI Codex",
     "ai_system_ko": "OpenAI Codex",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_model": "Current editorial revision: GPT-6.1 Sol (gpt-6.1-sol), reasoning effort ultra; original exact model not retained",
+    "ai_model_ko": "이번 편집 개정: GPT-6.1 Sol (gpt-6.1-sol), 추론 강도 ultra; 초판 정확한 모델 미보존",
     "agents": [
       {
         "name": "Codex",
-        "role": "primary-source research, bilingual synthesis, scientific copyediting, image direction, deterministic evidence figure, PDF and publication verification",
-        "role_ko": "1차 출처 조사·한영 종합·과학 감수·이미지 구성·결정론적 근거 도표·PDF 및 게시 검증"
+        "role": "Original September 25 edition: research, bilingual writing, figures and technical brief; exact model not retained",
+        "role_ko": "2026-09-25 초판: 조사·한영 집필·그림·기술 브리프; 당시 정확한 모델 미보존"
+      },
+      {
+        "name": "root",
+        "role": "December 4 integration, PDF production, publication and output verification",
+        "role_ko": "2026-12-04 개정 통합·PDF 제작·게시 및 출력 검증"
+      },
+      {
+        "name": "legacy1204_prose",
+        "role": "Initial independent prose diagnosis, then bilingual manuscript revision; not an independent final reviewer of its own rewrite",
+        "role_ko": "최초 독립 문체 진단 후 한영 원고 개정; 직접 고친 최종 원고의 독립 감수자로 세지 않음"
+      },
+      {
+        "name": "legacy1204_generation",
+        "role": "Independent EF-TALFM/MolDesignBench version and numerical review; revised English technical-brief writing",
+        "role_ko": "EF-TALFM·MolDesignBench 판본·수치의 독립 대조; 영문 기술 브리프 개정 집필"
+      },
+      {
+        "name": "legacy1204_quantum",
+        "role": "Independent MolSC/VQE source review and topic-scoped web adapter preparation",
+        "role_ko": "MolSC·VQE 원문의 독립 대조와 해당 글 웹 어댑터 준비"
       }
     ],
     "agent_roles": [],
     "agent_roles_ko": [],
     "verification_scope": [
-      "Four arXiv records posted or meaningfully revised 2026-09-18 through 2026-09-24: version history, methods, datasets, reported numerical results and execution boundaries",
-      "bilingual rendering, verified five-page PDF, metadata, local and reference links, figures and thumbnail consistency",
-      "single-agent source checking; no independent computational reproduction, synthesis or device-level OLED validation"
+      "Original publication September 25 and evidence cutoff September 24 retained; December 4 checks consult the same historical versions, without claiming a reconstructed exhaustive weekly search",
+      "EF-TALFM v1/v3 and MolDesignBench v1 official full text and PDF text; MolSC and VQE v1 official full text and relevant supplements at documented scopes",
+      "Reported DFT populations and geometry refinement, yield versus throughput revision, infeasibility-inclusive benchmark Success, contribution cases and finite-size local gradient variance",
+      "Bilingual manuscripts, APS author credits and first-use citations, corrected existing evidence SVG and existing English technical brief; output and live verification recorded separately",
+      "No scientific numerical reproduction, synthesis, OLED device experiment, hardware VQE execution or separate human-reader study"
     ],
     "verification_scope_ko": [
-      "2026-09-18~24 공개·의미 있게 개정된 arXiv 기록 4편: 버전 이력·방법·데이터셋·보고 수치·실행 경계",
-      "한영 렌더링·검증한 5쪽 PDF·metadata·로컬 및 참고 링크·그림과 썸네일 정합성",
-      "단일 에이전트 출처 대조; 계산 독립 재현·합성·OLED 소자 수준 검증 없음"
+      "원 발행일 2026-09-25·근거 기준일 2026-09-24 유지; 12월 4일 같은 과거 판본을 재대조했으며 주간 전체 검색을 재현했다고 주장하지 않음",
+      "EF-TALFM v1·v3와 MolDesignBench v1의 공식 본문·PDF 텍스트, MolSC·VQE v1 공식 본문과 해당 보충자료의 기록된 범위",
+      "DFT 분모·구조 정제, 검증 수율·처리량 개정, 불가능 조건의 거절을 포함한 성공률, 치환기 기여 사례와 유한 크기 국소 구배 분산 구분",
+      "한영 원고·APS 전저자 크레딧·최초 인용순, 기존 근거 SVG 정정·영문 기술 브리프 개정; 실제 출력·HTTPS 검증은 별도 기록",
+      "과학 수치 독립 재현·합성·OLED 소자 실험·VQE 하드웨어 실행·별도 사람 독자 평가 미수행"
     ],
     "primary_sources_checked": true,
     "evidence_cutoff": "2026-09-24",
     "human_review_level": "recurring publication authorized; no line-by-line human review",
     "human_review_level_ko": "정기 공개 게시 요청에 따라 작성; 문장 단위 사람 검토 없음",
-    "disclosure_note_ko": "웹 조사·기존 브리프 중복 확인·GitHub 연결·로컬 PDF와 링크 검사·내장 imagegen을 사용했습니다. 한 편은 COLM 2026, 한 편은 EMNLP 2026 채택 논문이고 나머지는 프리프린트이며, 직접적인 신규 TADF·PhOLED 논문은 없습니다. VQE 연구는 정확한 고전 수치 계산으로 실제 QPU·샷 잡음·양자 우위를 검증하지 않았습니다. OLED 적용안과 주간 실험안은 리뷰어 제안입니다.",
-    "disclosure_note_en": "Used web research, duplicate checking against earlier briefs, GitHub connection, local PDF and link checks, and built-in imagegen. One item is accepted at COLM 2026, one at EMNLP 2026 and the remainder are preprints; none is a direct new TADF or PhOLED study. The VQE study uses exact classical numerical evaluation and does not demonstrate QPU execution, shot noise or quantum advantage. OLED workflow translations and the weekly experiment are reviewer proposals."
+    "disclosure_note_ko": "초판의 정확한 작성 모델은 보존되지 않았습니다. 이번 개정의 각 역할은 실제 대화 설정에서 gpt-6.1-sol·추론 강도 ultra를 확인했으며, 동결한 공개 모델 기록으로 표시합니다. 9월 이후의 연구 결과를 과거 판단에 추가하지 않았습니다. 보고 수치를 재대조하고 해석 오류를 정정했으며, OLED 적용과 200쌍 평가안은 실행하지 않은 리뷰 제안입니다. 원 표지 제작 이력은 유지합니다.",
+    "disclosure_note_en": "The exact original model was not retained. Current revision roles were checked against recorded turn settings (gpt-6.1-sol, reasoning effort ultra), rendered from the saved public record. Later research is not inserted into the September evidence cutoff. Reported results were rechecked and interpretation errors corrected; OLED applications and the 200-pair audit remain unexecuted reviewer proposals. The original cover-production history is preserved."
   },
   "source_sha256": "e46007437a22b15f6a00a9a67c0364d423fce0dd854361650676ccbd17c40806"
 }

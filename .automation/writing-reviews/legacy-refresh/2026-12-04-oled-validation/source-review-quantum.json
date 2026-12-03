@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "role": "scientific-review",
+  "reviewed_on": "2026-12-04",
+  "article": "2026-09-25_weekly-oled-inverse-design-generative-validation",
+  "historical_context": {
+    "original_article_date": "2026-09-25",
+    "evidence_cutoff": "2026-09-24",
+    "source_versions_restricted_to": [
+      "2609.23073v1",
+      "2609.22729v1"
+    ],
+    "later_developments_added": false,
+    "original_authoring_session_read_claims": "Not reconstructed; this audit reports its own actual read scopes."
+  },
+  "scope": {
+    "read_manuscripts": [
+      "Korean and English report Markdown; relevant shared SVG source text"
+    ],
+    "not_performed": [
+      "manuscript edits",
+      "rendering",
+      "builds",
+      "tests",
+      "scientific simulation",
+      "numerical reproduction",
+      "code audit",
+      "QPU execution",
+      "exhaustive literature search"
+    ],
+    "overall_result": "Requested headline numbers and original metadata agree with the specified v1 sources. Clarify denominators, diagnostics and finite-size inference; repair APS body citation linkage."
+  },
+  "model_provenance": {
+    "version": 1,
+    "system": "OpenAI Codex",
+    "scope": "recorded_editorial_work",
+    "checked_on": "2026-12-03",
+    "roles": [
+      {
+        "role": "scientific-review",
+        "model_id": "gpt-6.1-sol",
+        "reasoning_effort": "ultra",
+        "evidence_kind": "turn_context"
+      }
+    ]
+  },
+  "source_ledger": [
+    {
+      "url": "https://arxiv.org/abs/2609.23073v1",
+      "sha256": "c256fbfc1401c8a3cb1f1eca7929566175b31a21926b0cbd2eed6583f0fefb27",
+      "bytes": 42921,
+      "actual_read_scope": [
+        "Title, author list, abstract, author-supplied acceptance comment, v1 submission timestamp, declared license"
+      ],
+      "acquisition": "Official arXiv version-specific HTML retrieved on 2026-12-04 Asia/Seoul; no pre-existing cache matched these identifiers."
+    },
+    {
+      "url": "https://arxiv.org/html/2609.23073v1",
+      "sha256": "70a78ee81356eaa584b57bfb01d493772905b7dedaf9cc621ef77f4bfc218970",
+      "bytes": 519394,
+      "actual_read_scope": [
+        "Abstract",
+        "Sections 3.1–3.3: contribution extraction, refinement, instructions, split, dual-view training",
+        "Section 4.1: Llama-3.2-1B/3B backbones and LoRA",
+        "Section 4.2: metric definitions, results, ablation discussion",
+        "Sections 4.5–4.6: FGBench and context-dependent evaluation",
+        "Limitations",
+        "Tables 1, 2, 6, 7, 8; Table 4 header/result context",
+        "No source images visually inspected; captions/text only; remaining appendices not substantively audited"
+      ],
+      "acquisition": "Official arXiv version-specific HTML retrieved on 2026-12-04 Asia/Seoul; no pre-existing cache matched these identifiers."
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.22729v1",
+      "sha256": "878b4cb07d947071755552819584921f1ac65f6720c09ac97fce8e9dce4175e7",
+      "bytes": 42703,
+      "actual_read_scope": [
+        "Title, author list, abstract, v1 submission timestamp, declared license"
+      ],
+      "acquisition": "Official arXiv version-specific HTML retrieved on 2026-12-04 Asia/Seoul; no pre-existing cache matched these identifiers."
+    },
+    {
+      "url": "https://arxiv.org/html/2609.22729v1",
+      "sha256": "d05b613845c670c8c64e4dc9c9a7d0dd54c46d5994b3499733b0e63a0184f961",
+      "bytes": 627156,
+      "actual_read_scope": [
+        "Abstract",
+        "Section 2.2, equations 15–33: local patch, component-averaged variance, peak statistic, sufficient theorem, HF/MP2 centers, trajectory definition",
+        "Section 3.1, equations 42–47: simulation, bases, sizes, parameters, sampling, fits, molecular diagnostics",
+        "Sections 3.2–3.5 and Discussion",
+        "Figures 1–8 captions and adjacent explanatory text; no source images visually inspected",
+        "Supplementary S3.1–S3.4 tables: initialization fit comparisons and weighted tangent-space fits",
+        "Supplementary derivation proofs, trajectory plots and remaining fit tables not substantively audited"
+      ],
+      "acquisition": "Official arXiv version-specific HTML retrieved on 2026-12-04 Asia/Seoul; no pre-existing cache matched these identifiers."
+    }
+  ],
+  "papers": [
+    {
+      "id": "arXiv:2609.23073v1",
+      "title_original": "MolSC: Leveraging Substituent Contributions to Enhance Fine-grained Molecular Understanding in LLMs",
+      "authors_original": [
+        "Hyuntae Park",
+        "Sooyeon Kim",
+        "Jiwon Park",
+        "SangKeun Lee"
+      ],
+      "submitted_utc": "2026-09-19T15:12:45Z",
+      "status_at_version": "Author comment: accepted to EMNLP 2026 Main Conference; reviewed evidence is this arXiv version.",
+      "declared_license": "CC BY 4.0",
+      "verified": [
+        {
+          "location": "Table 1; Sections 3.1–3.2",
+          "training_contributions": 181098,
+          "unique_scaffolds": 100076,
+          "unique_substituents": 20541,
+          "unique_molecules": 164650,
+          "training_instructions": 149232,
+          "benchmark_contributions": 1541,
+          "benchmark_unique_molecules": 1518,
+          "split": "Scaffolds, substituents and original molecules absent from MolSC training."
+        },
+        {
+          "location": "Table 2; Section 4.2",
+          "model": "Ours-3B: MolSC LoRA-fine-tuned Llama-3.2-3B-Instruct",
+          "task": "Task 2 substituent contribution prediction",
+          "metric": "dirAcc: correctly predicted change directions",
+          "value": 0.923,
+          "comparison": {
+            "GPT-5.2": 0.706,
+            "Gemini-3-Flash": 0.722
+          }
+        },
+        {
+          "location": "Table 8; Section 4.6",
+          "pool": "Separate excluded contributions, not the MolSC-Bench total",
+          "scaffold_substituent_combinations": 928,
+          "unique_substituents": 464,
+          "conflict_substituent_axis_pairs": 359,
+          "metric": "Conflict-pair accuracy",
+          "Ours-1B": 0.582,
+          "GPT-5.2": 0.145
+        },
+        {
+          "location": "Table 6; Section 4.5",
+          "benchmark": "FGBench",
+          "model": "Ours-1B",
+          "metric": "Boolean accuracy",
+          "single": 0.785,
+          "interaction": 0.78,
+          "comparison": 0.776
+        }
+      ],
+      "interpretation_limits": [
+        "Contribution is a scaffold-conditioned annotation difference, not an experimentally isolated causal effect. Bioactivity pairs share target/activity type and assay.",
+        "Training labels cover structural-alert liability, target bioactivity and physicochemical descriptors. Downstream QM9 orbital-energy regression exists; OLED excited-state/device validation does not.",
+        "The 0.923 value is direction accuracy, not a molecule-level all-properties success rate. Aggregation code and zero-change conventions were not audited."
+      ],
+      "manuscript_actions": [
+        "Retain numerical values. Name Table 1/2/6/8 at the relevant claims.",
+        "Label 1,541 as contribution examples, not unique molecules; give 359 as the conflict-pair denominator if that result is retained.",
+        "Name FGBench boolean accuracy and the separate context-dependent test pool."
+      ]
+    },
+    {
+      "id": "arXiv:2609.22729v1",
+      "title_original": "Can Chemically Inspired Parameter Initialization Mitigate Barren Plateaus in Variational Quantum Eigensolvers?",
+      "authors_original": [
+        "Zhangyu Yang",
+        "Jinzhao Sun",
+        "Jianpeng Chen",
+        "Weitang Li",
+        "Zhigang Shuai"
+      ],
+      "submitted_utc": "2026-09-19T03:23:53Z",
+      "status_at_version": "arXiv preprint; no journal publication asserted.",
+      "declared_license": "CC BY-NC-ND 4.0",
+      "verified": [
+        {
+          "location": "Section 3.1, equations 42–44; Figures 3–6",
+          "hydrogen_chain_qubits": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            24
+          ],
+          "hydrogen_atoms": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12
+          ],
+          "UCCSD_parameters": [
+            3,
+            26,
+            117,
+            360,
+            875,
+            1818
+          ],
+          "bond_lengths_angstrom": [
+            1.2,
+            1.6,
+            2.0,
+            2.5
+          ],
+          "basis": "STO-3G",
+          "additional_scaling_family": "Half-filled open Hubbard chains, U/t = 1,2,4,8."
+        },
+        {
+          "location": "Section 2.2 equations 15–19; Section 3.1; Figures 3–4",
+          "observable": "Peak over sampled L-infinity patch radii of component-averaged local gradient variance",
+          "HF_center": "All amplitudes zero",
+          "MP2_center": "Canonical RHF MP2 doubles; singles zero",
+          "random_centers": "32 independent uniform centers in [-pi,pi)^m",
+          "initialization_scan": "64 samples/radius; 49 logarithmic radii from 0.08/q to pi; chemical centers add 17-point peak refinement.",
+          "result": "Chemical-center finite-size power-law fits; random-center exponential fits. Peak-radius scaling is also checked."
+        },
+        {
+          "location": "Section 3.1; Figure 7; Section 3.5",
+          "diagnostic_instances": 28,
+          "extra_molecule_families": [
+            "LiH",
+            "hydrogen fluoride",
+            "N2",
+            "H2O",
+            "CH2O",
+            "C2H4"
+          ],
+          "full_STO_3G": [
+            "hydrogen chains",
+            "LiH",
+            "hydrogen fluoride"
+          ],
+          "four_electrons_four_spatial_orbitals": [
+            "N2",
+            "H2O",
+            "CH2O",
+            "C2H4"
+          ],
+          "observable": "Tangent-space energetic sensitivity versus local variance; fixed patch half-width 0.1, 24 samples."
+        }
+      ],
+      "interpretation_limits": [
+        "Noiseless exact classical TenCirChem/PySCF evaluation in fixed electron-spin determinant sectors; not device measurements.",
+        "Finite-size local-variance evidence is not an asymptotic convergence or quantum-advantage result. Six fitted sizes; weak-bond Fig. 3 peak-variance DeltaBIC is 1.36 (HF) and 1.10 (MP2).",
+        "Extra molecular families are tangent-space diagnostics, not the 4–24-qubit scaling sequence.",
+        "Discussion supports stronger-correlation difficulty while preserving the distinction between polynomial suppression and an exponential barren plateau."
+      ],
+      "manuscript_actions": [
+        "Use peak local gradient variance in the summary SVG, rather than local gradient decay.",
+        "Say consistent with polynomial finite-size decay. Cite Figures 3–4 and separate Figure 7 diagnostics.",
+        "Retain the classical-simulation/no-QPU boundary and the strong-correlation qualification."
+      ]
+    }
+  ],
+  "citation_review": {
+    "status": "Needs APS formatting repair in both existing manuscripts.",
+    "actions": [
+      "Add numbered citations in actual first-use order, including earlier shortlist/caption uses as appropriate; retain one matched reference list.",
+      "Use version-specific arXiv URLs and sentence-case titles without quotation marks.",
+      "Retain all four MolSC and all five VQE authors. Keep original author order.",
+      "Expand VQE, UCCSD and MP2 near their first technical use; do not describe the peak variance as a pointwise HF gradient."
+    ],
+    "suggested_references": [
+      "H. Park, S. Kim, J. Park, and S. Lee, MolSC: Leveraging substituent contributions to enhance fine-grained molecular understanding in LLMs, arXiv:2609.23073v1 (2026).",
+      "Z. Yang, J. Sun, J. Chen, W. Li, and Z. Shuai, Can chemically inspired parameter initialization mitigate barren plateaus in variational quantum eigensolvers?, arXiv:2609.22729v1 (2026)."
+    ]
+  },
+  "coverage_limit": "This two-paper audit cannot establish an exhaustive absence of direct OLED studies in the historical week. It also does not independently validate the original Gmail duplicate check, original people review or historical rendering claims."
+}
