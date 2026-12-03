@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-f6deea28-7843-4409-9b02-84a7f23e198e",
   "uuid": "f6deea28-7843-4409-9b02-84a7f23e198e",
-  "record_version": 24,
+  "record_version": 25,
   "title": "2026-09-11 OLED 리뷰 PDF의 잘린 파일 복구",
   "type": "공개 자료 열람 결함",
   "created_at": "2026-11-08T12:52:03Z",
-  "updated_at": "2026-12-02T10:13:49.299861+00:00",
+  "updated_at": "2026-12-03T09:43:52.924926+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -185,11 +185,19 @@
       "new_decisive_original_evidence": 0,
       "status_priority_owner_and_original_limits_preserved": true,
       "scope": "정상 원판/실기기, 정확 harness 입력판본, 원 제스처 재현 또는 비밀 후보 정확 문맥을 새로 확보한 검토가 아님. 관련 source/feedback/안전 metadata delta만 대조."
+    },
+    "planning_observation_20261203_evening": {
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "checked_at": "2026-12-03T09:43:52.924926+00:00",
+      "basis_source_revision": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "scope": "기존 기술배포/당시 검증을 역사로 유지. 새로운 실기기·원판·Google최종결과·정확 보안문맥/과금 검증 완료로 확대하지 않음.",
+      "result": "12/3 실제 저녁 한정 재평가: 새 편집판의 기존 기술 QA/공개 근거만 유지한다. 정상 원판·백업/내용 복구·기본 PDF뷰어/실기기 근거는 새로 확보되지 않았다.",
+      "new_direct_original_flow_or_required_evidence": false
     }
   },
   "observation": {
-    "status": "11/27 13:30 접근 가능 delta·장기 대기 우선순위 재평가·기존 제한 유지",
-    "period": "2026-11-27T04:44:59.588839+00:00",
+    "status": "12/3 실제 저녁 한정 재평가: 새 편집판의 기존 기술 QA/공개 근거만 유지한다. 정상 원판·백업/내용 복구·기본 PDF뷰어/실기기 근거는 새로 확보되지 않았다.",
+    "period": "2026-12-03 actual evening review",
     "result": "새 정상 L018/DQB·photonic과 공개44c의 완전 metadata·기존 판본 보존 근거를 인수했다. 이는 OLED 정상 원판/원래 브리프·기본 PDF뷰어·실기기/Pencil/필기의 새 직접 근거가 아니다. 새 편집판의 기존 기술 검증과 원판 미복구를 분리하고 observing/P2를 유지한다.",
     "shared_delta_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
@@ -222,7 +230,7 @@
       "result": "공용 변경/지원 인계의 새 직접 근거가 없어 기존 차단 조건과 우선순위를 유지한다. 다음25일11시 재평가하며 새 중요 근거는 받은 기본 회차에서 먼저 판단한다.",
       "next_review_at": "2026-11-25T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261127T043512Z-9e72cd81-6dd5-410a-8a8f-4601fcddd4a7.md",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
     "new_edition_20261126": {
       "run_reference": "operations/runs/20261125T203647Z-d9d79588-1bcb-4627-b471-0392eb1b83f7.md",
       "event_reference": "operations/events/EVT-caddcbc1-e5e9-485a-9ca8-4f3cff509b6b.json",
@@ -269,18 +277,18 @@
     "execution_reference": "operations/runs/20261108T150005Z-1d9fce7e-f928-4af4-82fa-c6efd2c78c57.md",
     "result": "정상원판은기존조사에서찾지못했으며손상원본Gitblob/bytes를보존했다.현재공개첨부는AEDAUT가명시범위에서새로저술·감수한영문브리프판본으로대체됐고이는원판bytes/전체내용복구와다르다."
   },
-  "next_action": "12/3 13:30에 새 편집판의 기본 PDF뷰어/실기기 근거와 남은 정상 원판 범위를 재평가한다. 새 정상 원본·백업이나 의미 있는 열람 제보는 받은 기존 회차에서 먼저 확인한다. 같은 실패 원본 검색·전체 렌더를 반복하거나 새 편집판을 원판 복구 완료로 바꾸지 않는다.",
+  "next_action": "다음 기존12/4 13:30. 새 편집판의 실제 열람 제보와 정상 원판/백업 근거를 검토한다. 같은 손상 원본 검색·전체 렌더를 반복하거나 새 편집판을 원판 복구 완료로 바꾸지 않는다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "new_editorial_edition_public_current_readability_observing_original_unrecovered",
-    "next_scheduled_step_at": "2026-12-03T13:30:00+09:00",
-    "next_review_at": "2026-12-03T13:30:00+09:00",
-    "scheduled_step": "새편집판의열람근거/기기제한과남은정상원판범위재평가",
-    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
-    "replan_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
-    "replan_reason": "13:30 미수행 계획을 실제 저녁에 회복했다. 새 결정적 원래 입력 근거가 없어 기존 상태/P/담당·미완료를 유지하고 다음 기존 12/3 13:30에 잇는다. 새 중대한 직접 근거는 받은 회차에서 먼저 확인한다.",
+    "next_scheduled_step_at": "2026-12-04T13:30:00+09:00",
+    "next_review_at": "2026-12-04T13:30:00+09:00",
+    "scheduled_step": "12/4 13:30 기존 계획/근거 대기 재평가: 새 편집판의 실제 열람 제보와 정상 원판/백업 근거를 검토한다. 같은 손상 원본 검색·전체 렌더를 반복하거나 새 편집판을 원판 복구 완료로 바꾸지 않는다.",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "replan_reason": "이른13:28 회차에서 수행하지 않은 계획과 오늘18:30 예정 관찰을 실제 저녁의 기존 CI/메일/공개 metadata·공유 기록으로 한정 재평가했다. 새 편집판의 기존 기술 QA/공개 근거만 유지한다. 정상 원판·백업/내용 복구·기본 PDF뷰어/실기기 근거는 새로 확보되지 않았다. 상태/P/담당·미완료를 유지하고 다음 기존 회차로 연결한다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
     "planning_reassessment_at": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-03T13:30:00+09:00"
+    "next_planning_reassessment_at": "2026-12-04T13:30:00+09:00"
   }
 }

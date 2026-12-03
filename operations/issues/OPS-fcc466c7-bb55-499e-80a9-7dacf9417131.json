@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 65,
+  "record_version": 66,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-02T20:37:22.745413+00:00",
+  "updated_at": "2026-12-03T09:44:58.425769+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -271,7 +271,7 @@
     }
   },
   "verification": {
-    "status": "현재 cb06 artifact2,977파일/986,061,203B, release1,527,864B 포함 전체2,978파일/논리987,589,067B·359PDF/26판본을 인수했다. 현재 filtered복구3개 모두 미만료다. 12/1 월간복원 완료를 재사용하고 새 복원/whole ZIP·삭제·R2/유료활성화0이다. 실제 공급자 계정 요금제/포함량·요청/CPU/D1/R2 사용량은 새로 확인되지 않았다.",
+    "status": "현재62b artifact2987파일/987288950B·release1533013B포함전체2988파일/논리988821963B·363PDF/26판본과filtered복구3미만료를인수했다. 12/1월간복원결과재사용·새wholeZIP/복원/수동삭제·R2/구독활성화0이다. 실제공급자요금제/포함량·요청/CPU/D1/R2사용량과기존R2과금결정은미확인이며권고예산을승인으로바꾸지않는다.",
     "checks": [
       "기존 후보 정리 도구 dry-run 성공; 계획·실제 삭제 0",
       "초기조사: 출판 원본·공개 파일·정리 도구·CI 코드 변경 없음",
@@ -392,21 +392,20 @@
       "provider_connection": "19시 기존 인계 화면은 여전히 정상 공급자 로그인/암호 입력 필요. 앞선 CLI 거절 뒤 계정/R2 접근·사용량/청구 복원을 확인한 새 근거 없음. 재시도·새 권한·인증 변경 없이 인계 유지."
     },
     "latest_public_footprint": {
-      "checked_at": "2026-12-02T20:33:12.100981+00:00",
-      "source_revision": "cb06ed509bb13caa725cd167f7741671f5e05b2a",
-      "artifact_files_excluding_release": 2977,
-      "artifact_bytes_excluding_release": 986061203,
-      "release_metadata_bytes": 1527864,
-      "all_public_files_including_release": 2978,
-      "all_public_logical_bytes_including_release": 987589067,
-      "PDF_paths": 359,
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "checked_at": "2026-12-03T09:32:13.743297+00:00",
+      "source_revision": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "artifact_files_excluding_release": 2987,
+      "artifact_bytes_excluding_release": 987288950,
+      "release_metadata_bytes": 1533013,
+      "all_public_files_including_release": 2988,
+      "all_public_logical_bytes_including_release": 988821963,
+      "PDF_paths": 363,
       "edition_paths": 26,
       "filtered_recovery_unexpired": 3,
       "monthly_restore_reused": true,
       "new_restore_full_ZIP_delete_provider_activation": 0,
-      "current_account_usage_plan_quota_confirmed": false,
-      "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
-      "scope": "actual HTTPS metadata; logical bytes, not provider quota or physical reclaim"
+      "current_account_usage_plan_quota_confirmed": false
     },
     "editorial_pdf_exclusion_boundary": {
       "run_reference": "operations/runs/20261114T020235Z-677211c3-6aa1-4b1b-89b5-e3429cb48e26.md",
@@ -1117,12 +1116,36 @@
       "monthly_restore_reused": true,
       "new_restore_full_ZIP_delete_provider_activation": 0,
       "current_account_usage_plan_quota_confirmed": false
+    },
+    "planning_observation_20261203_evening": {
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "checked_at": "2026-12-03T09:43:52.924926+00:00",
+      "basis_source_revision": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "scope": "기존 기술배포/당시 검증을 역사로 유지. 새로운 실기기·원판·Google최종결과·정확 보안문맥/과금 검증 완료로 확대하지 않음.",
+      "result": "12/3 실제 저녁 한정 재평가: 현재62b 공개 논리988821963B·filtered복구3미만료를 확인했다. 실제 계정 요금제/포함량·Worker CPU/요청·D1/R2 사용량/신규 과금 승인은 없고 월간 복원은 기존12/1 완료 근거다.",
+      "new_direct_original_flow_or_required_evidence": false
+    },
+    "evening_20261203": {
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "checked_at": "2026-12-03T09:32:13.743297+00:00",
+      "source_revision": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "artifact_files_excluding_release": 2987,
+      "artifact_bytes_excluding_release": 987288950,
+      "release_metadata_bytes": 1533013,
+      "all_public_files_including_release": 2988,
+      "all_public_logical_bytes_including_release": 988821963,
+      "PDF_paths": 363,
+      "edition_paths": 26,
+      "filtered_recovery_unexpired": 3,
+      "monthly_restore_reused": true,
+      "new_restore_full_ZIP_delete_provider_activation": 0,
+      "current_account_usage_plan_quota_confirmed": false
     }
   },
   "observation": {
-    "status": "현재 cb06 artifact2,977파일/986,061,203B, release1,527,864B 포함 전체2,978파일/논리987,589,067B·359PDF/26판본을 인수했다. 현재 filtered복구3개 모두 미만료다. 12/1 월간복원 완료를 재사용하고 새 복원/whole ZIP·삭제·R2/유료활성화0이다. 실제 공급자 계정 요금제/포함량·요청/CPU/D1/R2 사용량은 새로 확인되지 않았다.",
-    "period": "2026-12-02T20:33:12.100981+00:00",
-    "result": "현재 cb06 artifact2,977파일/986,061,203B, release1,527,864B 포함 전체2,978파일/논리987,589,067B·359PDF/26판본을 인수했다. 현재 filtered복구3개 모두 미만료다. 12/1 월간복원 완료를 재사용하고 새 복원/whole ZIP·삭제·R2/유료활성화0이다. 실제 공급자 계정 요금제/포함량·요청/CPU/D1/R2 사용량은 새로 확인되지 않았다.",
+    "status": "현재62b artifact2987파일/987288950B·release1533013B포함전체2988파일/논리988821963B·363PDF/26판본과filtered복구3미만료를인수했다. 12/1월간복원결과재사용·새wholeZIP/복원/수동삭제·R2/구독활성화0이다. 실제공급자요금제/포함량·요청/CPU/D1/R2사용량과기존R2과금결정은미확인이며권고예산을승인으로바꾸지않는다.",
+    "period": "2026-12-03T09:32:13.743297+00:00",
+    "result": "현재62b artifact2987파일/987288950B·release1533013B포함전체2988파일/논리988821963B·363PDF/26판본과filtered복구3미만료를인수했다. 12/1월간복원결과재사용·새wholeZIP/복원/수동삭제·R2/구독활성화0이다. 실제공급자요금제/포함량·요청/CPU/D1/R2사용량과기존R2과금결정은미확인이며권고예산을승인으로바꾸지않는다.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -1745,7 +1768,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -2255,17 +2278,17 @@
     },
     "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "다음 기존 12/3 13:30에 새 사용자 결정·정상 공급자 읽기 경로/실제 계정 요금제·포함량과 원격 봉인/복원 선행을 검토한다. 권고 월 1.5만원/재검토 3만원은 신규 구독 승인·자동 청구 상한이 아니다. 새 실제 용량 거절/공개 영향은 받은 회차에서 먼저 확인하고 같은 질문·월간 복원/전체 원판 검사는 반복하지 않는다. 주간 12/4를 유지한다.",
+  "next_action": "다음 기존12/4 13:30. 기존 주간 구조/보존 검토와 함께 실제 과금 결정·가용 정상 읽기 경로·원격 봉인/복구 선행의 새 근거를 검토한다. 같은 질문/로그인 재시도·월간 복원/삭제·유료 활성화를 반복하지 않는다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "new_R2_usage_billing_decision_pending_PR_wording_unintegrated",
-    "next_scheduled_step_at": "2026-12-03T13:30:00+09:00",
-    "next_review_at": "2026-12-03T13:30:00+09:00",
-    "scheduled_step": "새 과금 결정·실제 계정 포함량/읽기 가용성·원격 이전 선행 근거 재평가",
-    "replan_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
-    "replan_reason": "이른 13:25의 미수행 계획을 실제 저녁에 회복했다. 새 과금 승인/현재 공급자 사용량 근거가 없어 같은 P2·기존 준비/복원 범위를 유지하고 다음 기존 13:30에 연결한다.",
-    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "next_scheduled_step_at": "2026-12-04T13:30:00+09:00",
+    "next_review_at": "2026-12-04T13:30:00+09:00",
+    "scheduled_step": "12/4 13:30 기존 계획/근거 대기 재평가: 기존 주간 구조/보존 검토와 함께 실제 과금 결정·가용 정상 읽기 경로·원격 봉인/복구 선행의 새 근거를 검토한다. 같은 질문/로그인 재시도·월간 복원/삭제·유료 활성화를 반복하지 않는다.",
+    "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "replan_reason": "이른13:28 회차에서 수행하지 않은 계획과 오늘18:30 예정 관찰을 실제 저녁의 기존 CI/메일/공개 metadata·공유 기록으로 한정 재평가했다. 현재62b 공개 논리988821963B·filtered복구3미만료를 확인했다. 실제 계정 요금제/포함량·Worker CPU/요청·D1/R2 사용량/신규 과금 승인은 없고 월간 복원은 기존12/1 완료 근거다. 상태/P/담당·미완료를 유지하고 다음 기존 회차로 연결한다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -2277,7 +2300,7 @@
     "integration_pending": false,
     "local_minimum_delivery_completed": true,
     "weekly_structure_review_at": "2026-12-04T13:30:00+09:00",
-    "external_storage_next_review_at": "2026-12-03T13:30:00+09:00",
+    "external_storage_next_review_at": "2026-12-04T13:30:00+09:00",
     "retention_guard_next_observation": "next_existing_normal_publication_or_new_failure",
     "retention_guard_first_actual_CI_observation_reference": "operations/runs/20261122T015838Z-3ba14e8e-9790-4e31-8554-905ccfcb168d.md",
     "current_footprint_reference": "verification/latest_public_footprint (current publisher proof reused); last_ADOPT_independent_footprint_932 is historical",

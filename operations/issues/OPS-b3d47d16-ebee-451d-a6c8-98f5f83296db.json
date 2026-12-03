@@ -2,12 +2,12 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 13,
-  "title": "지연 검색 전송량 한도 재발과 무손실 검색 wire v2 검증",
+  "record_version": 14,
+  "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-02T20:37:22.745413+00:00",
-  "status": "observing",
+  "updated_at": "2026-12-03T10:38:20.198373+00:00",
+  "status": "validating",
   "priority": "P1",
   "source": {
     "kind": "publication_validation",
@@ -36,7 +36,11 @@
       "tests/test_site_search_wire.py",
       "tests/test_site_payload_budget.py",
       "publication/search-compatibility/v1-0fa2a07.json",
-      "publication/search-compatibility/README.md"
+      "publication/search-compatibility/README.md",
+      "scripts/public_assets/site-search-v3.js",
+      "scripts/public_assets/site-search-wire-v3.js",
+      "publication/search-compatibility/v2-62b5c47e.json",
+      "scripts/publication_release.py"
     ]
   },
   "observed": {
@@ -65,7 +69,8 @@
   "limitations": [
     "This was a precommit local admission failure; no CI or live outage occurred.",
     "Gzip estimates are the existing publication budget metric, not measured device/network latency.",
-    "The source/observed fields and original vendor acceptance evidence describe the historical minification event. Tuple-v2 f81 has completed CI/HTTPS and scoped production-browser validation; ordinary real-use and growth observation continues."
+    "The source/observed fields and original vendor acceptance evidence describe the historical minification event. Tuple-v2 f81 has completed CI/HTTPS and scoped production-browser validation; ordinary real-use and growth observation continues.",
+    "V3 is a finite transfer-size improvement. Its JSON transport validation does not claim universal cache freshness, real-device speed, long-term capacity or Cloudflare account/billing verification."
   ],
   "policy_decision": {
     "state": "채택",
@@ -75,12 +80,13 @@
     ],
     "duplicate_of": null,
     "revisit_when": "현재 재발2건을 같은P1에서 처리한다. active deferred search가98000B 이상이거나 새 게시 거절/검색 회귀가 확인되면 기존 운영 회차에서 다시 평가한다. 새 상시 감시나 예약은 만들지 않는다.",
-    "state_scope": "The rationale above records historical vendor minification. Lossless tuple-v2 f81 is now deployed and scoped validation is complete; ordinary use observation remains open."
+    "state_scope": "The rationale records historical vendor minification; tuple-v2 delivery remains complete. The separate lossless v3 source is implemented and locally/independently tested; whole-candidate/browser/CI/HTTPS delivery remains a separate stage."
   },
   "authority": {
     "basis": "2026-11-08 autonomous ADOPT development/maintenance and the authorized AEDAUT lecture publication.",
-    "current_scope": "Prior pinned vendor minification remains complete. The current authorized technical candidate adds exact thirteen-field tuple-v2 transport/decoding, a fixed legacy cutover snapshot and reload-to-current-v2 path, including the prior raw180 history correction. It preserves all original strings, IDs/order, search normalization/ranking, coverage, MiniSearch/license, publication content/PDFs and the100000-byte gate. Validation and actual delivery remain separate; no new service, dependency upgrade, permission or editorial approval gate is introduced.",
-    "additional_decision": null
+    "current_scope": "기존 minification/tuple-v2의 완료와 원자료를 보존한다. 현재 한정 후보는 별도 loader3/codec3/data3 경로의 columns와 같은 행 이전 전체 문자열 ref v3다. 원206행/13필드/행·키순서/UTF16·랭킹/한영그룹과 reader논리판본/ID/URL/PDF를 유지한다. exact62b v2/206행과 기존0fa v1/192행을 각각 고정하고 세 closure 모두 기존100000 gate·초기/첫검색 전체비용을 검사한다. 새권한/추적·유료서비스·runtime의존업그레이드는 없다. 모형3515B 개선은 단기여유이며 실제검증/적용과 구분한다.",
+    "additional_decision": null,
+    "historical_current_scope_before_v3_20261203": "Prior pinned vendor minification remains complete. The current authorized technical candidate adds exact thirteen-field tuple-v2 transport/decoding, a fixed legacy cutover snapshot and reload-to-current-v2 path, including the prior raw180 history correction. It preserves all original strings, IDs/order, search normalization/ranking, coverage, MiniSearch/license, publication content/PDFs and the100000-byte gate. Validation and actual delivery remain separate; no new service, dependency upgrade, permission or editorial approval gate is introduced."
   },
   "owner_role": "운영팀(ADOPT) · 편집부(AEDAUT) 발행 기술지원",
   "historical_vendor_acceptance_criteria": [
@@ -90,16 +96,17 @@
     "Existing100000-byte gate, release continuity, complete regression and actual HTTPS deployment checks pass."
   ],
   "acceptance_criteria": [
-    "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",
-    "Active v2 and legacy closures both include their actual data/codec/vendor/core assets and independently pass the unchanged100000-byte gzip gate; initial-page and all loader closures remain bounded.",
-    "Legacy v1 remains the exact pinned0fa192-row cutover snapshot. Current-page reload obtains the latest complete v2 data; arbitrary older cached pages are not claimed to receive future freshness.",
-    "Final-source regressions, release continuity, independent KO/EN browser/loader checks and actual CI/HTTPS delivery are completed within the existing single publication path; pending stages are not treated as passed.",
-    "Published content, existing ID/URL/PDF editions and logical reader updates are preserved. Generated page-hash changes are disclosed separately from raw reader-updates byte equality."
+    "V3 restores every current record, all thirteen original strings, row/key order and UTF16 exactly. The existing core/index, full result IDs/order/scores and bilingual grouping remain unchanged.",
+    "Each complete v1/v2/v3 deferred request closure passes the unchanged100000-byte gzip gate. Initial HTML/JS/CSS and loader costs are measured separately; no bytes are hidden by shifting between these paths.",
+    "V1 remains the exact0fa192-row snapshot and v2 the exact62b206-row snapshot with unchanged old loader/codec bytes. Current-page reload selects separate v3 paths; older cached pages retain their cutover coverage.",
+    "Final-source regression, independent KO/EN browser and loader checks, full release continuity and actual CI/HTTPS delivery complete through the existing publication path. Pending stages are not marked passed.",
+    "All existing IDs/URLs, PDF editions and full reader-updates rows remain exact. Generated search/listing page changes are disclosed independently of scientific content and logical recency."
   ],
   "change": {
     "commits": [
       "fce9bcc7d5d04ec6caa417f721d3159ab9f1e986",
-      "f81aa194ef24e9a4e15b318d441d333a9b11f296"
+      "f81aa194ef24e9a4e15b318d441d333a9b11f296",
+      "33356e2f74824098475defd69a57873412fd5f48"
     ],
     "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/f81aa194ef24e9a4e15b318d441d333a9b11f296",
     "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46134501113",
@@ -145,10 +152,80 @@
       "actual_CI_HTTPS_or_use_observation_complete": true,
       "real_use_observation_complete": false,
       "verification_scope": "CI/HTTPS/scoped browser validation complete; ordinary real-use/growth observation continues."
+    },
+    "lossless_v3_candidate_20261203": {
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "base_main": "83a3000a297e25528d1cc14437f8d13841f5ef7b",
+      "state": "validated_local_candidate_ready_for_single_path_delivery",
+      "provisional_modeled_active_gzip_bytes": 95146,
+      "provisional_modeled_gain_bytes": 3515,
+      "provisional_modeled_initial_loader_increase_bytes": 65,
+      "provisional_modeled_first_path_gain_bytes": 3450,
+      "frozen_v2_source": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "frozen_v2_raw_sha256": "78d37acf1e14ca55a0b8d5214b42012147417afec88900e38980a92dc203e263",
+      "frozen_v2_records": 206,
+      "new_permission_billing_or_content_reduction": false,
+      "source_commit": "33356e2f74824098475defd69a57873412fd5f48",
+      "source_paths": 12,
+      "actual_current_records": 206,
+      "actual_active_v3_gzip_bytes": 95146,
+      "actual_active_gain_bytes": 3515,
+      "actual_initial_loader_increase_bytes": 65,
+      "actual_first_search_code_data_gain_bytes": 3450,
+      "full_Python_total": 773,
+      "full_Python_passed": 772,
+      "full_Python_existing_skipped": 1,
+      "final_generator_passed": 15,
+      "final_Node_search_passed": 20,
+      "final_Node_navigation_passed": 3,
+      "independent_Python_cases": 13,
+      "independent_Node_cases": 4,
+      "full_rank_score_pairs": 60340,
+      "new_billing_or_runtime_dependency": false,
+      "full_release_check": true,
+      "full_payload_check": true,
+      "sealed_artifact_validation_files": 2991,
+      "catalog_rows_preserved": 105,
+      "reader_updates_rows_all_fields_preserved": 219,
+      "PDF_paths_exact": 363,
+      "edition_paths_exact": 26,
+      "original_search_rows_exact": 206,
+      "nonsearch_HTML_exact": 253,
+      "search_entry_transport_only_inversion_pages": 84,
+      "snapshot_crosschecked_pages": 83,
+      "release_bound_updates_extra_page": "lectures/en/index.html",
+      "initial_budget_pages": 84,
+      "initial_gzip_min": 57914,
+      "initial_gzip_max": 99030,
+      "root_initial_gzip": 69151,
+      "root_initial_plus_active_search_gzip": 164297,
+      "root_whole_path_gain_bytes": 3450,
+      "finite_path_gain_range_bytes": [
+        3440,
+        3454
+      ],
+      "Chrome_version": "158.0.8127.89",
+      "browser_viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "browser_cache_format_cases": 6,
+      "browser_same_format_retry": true,
+      "browser_page_errors": 0,
+      "browser_API_write_attempts": 0,
+      "browser_profile_excluded": true,
+      "production_deployment_complete": false,
+      "new_runtime_service_permission_or_billing": false
     }
   },
   "verification": {
-    "status": "현재 DRB cb06ed50의 정상 CI small validation을 정확 source/digest/CRC에 결속했다. active v2 gzip97,918B(+760)·고정 legacy99,376B, active98,000B 검토선까지82B·100,000B hard까지2,082B다. 기준 미도달·새 거절/실패0이며 P1 관찰을 유지한다. 다음 자연 CI와 기존13:30에 먼저 확인하며 새 로컬 압축/검색/브라우저 검사0이다.",
+    "status": "33356e2f의 독립 후보가 release/payload/봉인검사를 통과했다. 전체206행/2678셀·363PDF/26판본·105catalog/219갱신행과 253비검색HTML을 보존했고, 84검색진입HTML의 네 전송표시만 역치환해 이전 contentSHA와 일치했다. Chrome158의 한영390/1280 화면·6호환조합과 의도503뒤동일v3재시도가 통과했다. 운영API쓰기/실단말검증0이며 원격CI/HTTPS배포는 아직 대기다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -171,7 +248,8 @@
       "Browser checks used an isolated signed-out Chrome profile; no production account creation, cloud notebook write, physical push receipt or human readability study is claimed.",
       "The predeployment full687 preceded the final nonstandard-JSON guard; targeted36 Python/19 Node followed it. A later integrated local full710(709pass/one existing skip) includes the unchanged final search source and V addition. No numeric CI test count is inferred.",
       "The8MiB receiver limit bounds JavaScript accumulation and cancellation. It is not a bound on every native fetch buffer or total process memory. Original/expanded payload and record-count caps remain separate.",
-      "Fixed legacy v1 provides compatibility with its pinned0fa192-row snapshot, not all future data or freshness for every old cached page."
+      "Fixed legacy v1 provides compatibility with its pinned0fa192-row snapshot, not all future data or freshness for every old cached page.",
+      "V3 candidate preserves the JSON transport path and scoped Chrome behavior. The smallest initial-page hard headroom is970bytes, active deferred headroom4854bytes; existing80KB/media warnings and long-term capacity observation remain. This is not device latency or provider billing evidence."
     ],
     "recurrence_review_20261128": {
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
@@ -527,13 +605,94 @@
       "source_digest_CRC_bound": true,
       "new_failure_or_refusal": false,
       "local_gzip_search_browser_tests": 0
+    },
+    "evening_20261203_initial": {
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "source_revision": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47050256597",
+      "active_v2_gzip_bytes": 98661,
+      "legacy_v1_gzip_bytes": 99376,
+      "review_excess_bytes": 661,
+      "hard_headroom_bytes": 1339,
+      "hard_failure_or_regression_confirmed": false,
+      "scope": "Exact source small CI validation; candidate not selected or deployed yet"
+    },
+    "v3_validation_20261203": {
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "base_main": "83a3000a297e25528d1cc14437f8d13841f5ef7b",
+      "state": "validated_local_candidate_ready_for_single_path_delivery",
+      "provisional_modeled_active_gzip_bytes": 95146,
+      "provisional_modeled_gain_bytes": 3515,
+      "provisional_modeled_initial_loader_increase_bytes": 65,
+      "provisional_modeled_first_path_gain_bytes": 3450,
+      "frozen_v2_source": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "frozen_v2_raw_sha256": "78d37acf1e14ca55a0b8d5214b42012147417afec88900e38980a92dc203e263",
+      "frozen_v2_records": 206,
+      "new_permission_billing_or_content_reduction": false,
+      "source_commit": "33356e2f74824098475defd69a57873412fd5f48",
+      "source_paths": 12,
+      "actual_current_records": 206,
+      "actual_active_v3_gzip_bytes": 95146,
+      "actual_active_gain_bytes": 3515,
+      "actual_initial_loader_increase_bytes": 65,
+      "actual_first_search_code_data_gain_bytes": 3450,
+      "full_Python_total": 773,
+      "full_Python_passed": 772,
+      "full_Python_existing_skipped": 1,
+      "final_generator_passed": 15,
+      "final_Node_search_passed": 20,
+      "final_Node_navigation_passed": 3,
+      "independent_Python_cases": 13,
+      "independent_Node_cases": 4,
+      "full_rank_score_pairs": 60340,
+      "new_billing_or_runtime_dependency": false,
+      "full_release_check": true,
+      "full_payload_check": true,
+      "sealed_artifact_validation_files": 2991,
+      "catalog_rows_preserved": 105,
+      "reader_updates_rows_all_fields_preserved": 219,
+      "PDF_paths_exact": 363,
+      "edition_paths_exact": 26,
+      "original_search_rows_exact": 206,
+      "nonsearch_HTML_exact": 253,
+      "search_entry_transport_only_inversion_pages": 84,
+      "snapshot_crosschecked_pages": 83,
+      "release_bound_updates_extra_page": "lectures/en/index.html",
+      "initial_budget_pages": 84,
+      "initial_gzip_min": 57914,
+      "initial_gzip_max": 99030,
+      "root_initial_gzip": 69151,
+      "root_initial_plus_active_search_gzip": 164297,
+      "root_whole_path_gain_bytes": 3450,
+      "finite_path_gain_range_bytes": [
+        3440,
+        3454
+      ],
+      "Chrome_version": "158.0.8127.89",
+      "browser_viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "browser_cache_format_cases": 6,
+      "browser_same_format_retry": true,
+      "browser_page_errors": 0,
+      "browser_API_write_attempts": 0,
+      "browser_profile_excluded": true,
+      "production_deployment_complete": false,
+      "new_runtime_service_permission_or_billing": false
     }
   },
   "observation": {
-    "status": "현재 DRB cb06ed50의 정상 CI small validation을 정확 source/digest/CRC에 결속했다. active v2 gzip97,918B(+760)·고정 legacy99,376B, active98,000B 검토선까지82B·100,000B hard까지2,082B다. 기준 미도달·새 거절/실패0이며 P1 관찰을 유지한다. 다음 자연 CI와 기존13:30에 먼저 확인하며 새 로컬 압축/검색/브라우저 검사0이다.",
-    "period": "2026-12-02T20:33:39.163262Z",
+    "status": "Validated local v3 candidate; exact remote CI and HTTPS delivery pending",
+    "period": "2026-12-03T10:38:20.198373+00:00",
     "result_scope": "Historical completed vendor minification; current candidate observations are separate below.",
-    "result": "현재 DRB cb06ed50의 정상 CI small validation을 정확 source/digest/CRC에 결속했다. active v2 gzip97,918B(+760)·고정 legacy99,376B, active98,000B 검토선까지82B·100,000B hard까지2,082B다. 기준 미도달·새 거절/실패0이며 P1 관찰을 유지한다. 다음 자연 CI와 기존13:30에 먼저 확인하며 새 로컬 압축/검색/브라우저 검사0이다.",
+    "result": "33356e2f의 독립 후보가 release/payload/봉인검사를 통과했다. 전체206행/2678셀·363PDF/26판본·105catalog/219갱신행과 253비검색HTML을 보존했고, 84검색진입HTML의 네 전송표시만 역치환해 이전 contentSHA와 일치했다. Chrome158의 한영390/1280 화면·6호환조합과 의도503뒤동일v3재시도가 통과했다. 운영API쓰기/실단말검증0이며 원격CI/HTTPS배포는 아직 대기다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -578,12 +737,18 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
       "result": "Tuple-v2의 기존 배포·검증을 유지하며 P1 관찰 중이다. 현재 DRB 6d50b123의 작은 CI validation을 정확한 source/digest/CRC에 결속해 active v2 gzip 96,779B(+547)·고정 legacy v1 99,376B를 확인했다. active 98,000B 재평가까지 1,221B, 100,000B hard까지 3,221B가 남는다. 실패/새 거절은 없고 기존 경고 2개를 유지한다. 새 로컬 gzip·검색·브라우저 검사는 없다.",
       "run_reference": "operations/runs/20261201T203152Z-c68f35f0-e597-4560-8e90-679ba4b1223b.md"
+    },
+    "historical_20261203_model_selection_header": {
+      "status": "v3 source validation complete; full publication candidate is being checked",
+      "period": "2026-12-03T10:20:56.918742+00:00",
+      "result": "현재62b active v2 gzip98,661B·review선661B초과/hard여유1339B로 같은P1을 진행한다. 악화안을 기각하고 원206행/13필드·UTF16 exact인 columns와 일반backward ref v3 모형95,146B를 한정 후보로 골랐다. loader증가65B를 포함한 첫경로 모형절감3450B이며 지표이동이 아니다. 제품구현·실제검증/배포와 장기용량해결은 미완료다.",
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md"
     }
   },
   "recovery": {
@@ -591,18 +756,26 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/44870984847",
     "result": "The exact deployed artifact was packaged by the successful recovery-copy job. Publication-recovery artifact metadata, revision, digest and nonexpired state verified. No restore or rollback performed."
   },
-  "next_action": "다음 자연 CI와 기존12/3 13:30에 active98,000B 이상·hard 거절/검색 회귀를 우선 확인한다. 기준을 넘으면 가장 빠른 안전 슬롯으로 재평가하고 관리 합성 후보의 중단 지점·후속 검증을 보존한다. 아직 기준 미도달이며 고정 legacy를 active 수치로 바꾸거나 변화 없는 전체 검사를 반복하지 않는다.",
+  "next_action": "최신 원격 main과 공개62b baseline 및 동시 배포 여부를 다시 확인해 검증된33356e2f 소스를 기존 단일 Pages 경로로 통합한다. 정확 CI 네 작업·HTTPS 자산/검색·219논리갱신 보존을 확인한 뒤 관찰로 옮긴다. 새원문 축소·유료서비스·예약·추가승인자는 없다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "P1_tuple_v2_delivered_scoped_validation_complete_observing",
-    "current_scheduled_step_at": "2026-11-28T18:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-03T13:30:00+09:00",
-    "next_review_at": "2026-12-03T13:30:00+09:00",
+    "state": "v3_validated_candidate_delivery_pending",
+    "current_scheduled_step_at": "2026-12-03T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-03T18:30:00+09:00",
+    "next_review_at": "2026-12-04T05:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "다음 자연 CI/기존13:30의 active98,000B 기준·새 거절/검색 회귀 우선 점검",
-    "run_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
-    "replan_reference": "operations/runs/20261202T203251Z-c3cc11ab-b531-4f88-98db-c4a6843fb5ff.md",
-    "replan_reason": "새97,918B는 재평가 기준 미만이나 검토선 여유82B다. P1 관찰과 기존 기준을 유지하며 실제 기준 도달/새 거절 때 관리 후보의 안전 경계와 함께 재배정한다."
-  }
+    "scheduled_step": "33356e2f 후보 검증 완료; 최신원격 확인 뒤 기존 단일 CI/HTTPS 배포",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "replan_reason": "조기13:28은 경량 조회만 수행했고 98k 검토선 초과를 알렸다. 실제18:30에 최신L02498,661B·hard여유1,339B를 확인해 기존P1을 주제품1로 배정한다. hard실패/검색회귀가 확정된 것은 아니다.",
+    "operating_order": 1
+  },
+  "historical_tuple_v2_acceptance_criteria": [
+    "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",
+    "Active v2 and legacy closures both include their actual data/codec/vendor/core assets and independently pass the unchanged100000-byte gzip gate; initial-page and all loader closures remain bounded.",
+    "Legacy v1 remains the exact pinned0fa192-row cutover snapshot. Current-page reload obtains the latest complete v2 data; arbitrary older cached pages are not claimed to receive future freshness.",
+    "Final-source regressions, release continuity, independent KO/EN browser/loader checks and actual CI/HTTPS delivery are completed within the existing single publication path; pending stages are not treated as passed.",
+    "Published content, existing ID/URL/PDF editions and logical reader updates are preserved. Generated page-hash changes are disclosed separately from raw reader-updates byte equality."
+  ]
 }

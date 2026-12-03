@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f",
   "uuid": "846020d7-4bc2-44c9-b21e-6a023f44d71f",
-  "record_version": 23,
+  "record_version": 24,
   "title": "렉처 PDF의 읽기·필기 모드별 링크와 세로 연속 스크롤 개선",
   "type": "reader_usability",
   "created_at": "2026-11-10T01:55:24Z",
-  "updated_at": "2026-12-02T10:13:49.299861+00:00",
+  "updated_at": "2026-12-03T09:43:13.821493+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -389,11 +389,19 @@
       "existing_delivery_and_original_unfinished_scope_preserved": true,
       "new_browser_physical_OS_cloud_DB_trial": 0,
       "scope": "정상 CI/metadata·기존 편집부 QA를 인수했으며 원래 실물 기기/알림·이용 동선의 새 직접 근거는 없다."
+    },
+    "planning_observation_20261203_evening": {
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+      "checked_at": "2026-12-03T09:43:13.821493+00:00",
+      "basis_source_revision": "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0",
+      "scope": "기존 기술배포/당시 검증을 역사로 유지. 새로운 실기기·원판·Google최종결과·정확 보안문맥/과금 검증 완료로 확대하지 않음.",
+      "result": "12/3 실제 저녁 한정 재평가: reader4 SHA와 정상 L024 공개/게시 QA를 재사용한다. 새 실물기기의 링크·점프/복귀·필기/연속 스크롤과 기존 위치 누적 근거는 없다.",
+      "new_direct_original_flow_or_required_evidence": false
     }
   },
   "observation": {
-    "status": "11/28 18:30 관찰 묶음 인수·기술 보존 확인/새 직접 실사용·기기 근거 대기",
-    "period": "2026-11-28T10:38:45.090933+00:00",
+    "status": "12/3 실제 저녁 한정 재평가: reader4 SHA와 정상 L024 공개/게시 QA를 재사용한다. 새 실물기기의 링크·점프/복귀·필기/연속 스크롤과 기존 위치 누적 근거는 없다.",
+    "period": "2026-12-03 actual evening review",
     "result": "PDF 링크·점프 복귀·필기/Pencil·기기/동기화의 새 직접 근거는 없다. f81의 네 CI 작업·실제 HTTPS338PDF metadata/199행·기존ID/URL 보존은 기술 근거로만 인수하며 물리 기기/펜·필기 동선 완료로 바꾸지 않는다.",
     "navigation_followup": "공개617b의 링크/목차·이전 위치 복귀·펜 차단·200% 재열기/합성 필기 보존 확인. 실제 기기·클라우드 운영 쓰기와 기존716 위치 누적은 미완료다.",
     "initial_deployment_period": "2026-11-11T16:03:32Z 배포 이후 16:07:20Z까지 공개 HTTPS·Chrome·CI 확인",
@@ -432,7 +440,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "PDF 링크·점프 복귀·필기/Pencil·기기/동기화의 새 직접 근거는 확인하지 않았다. 기존 기술 배포·보존/Chrome 근거를 유지한다.",
@@ -483,7 +491,7 @@
       "private_db_or_device_data_restore": false
     }
   },
-  "next_action": "공식 관찰 묶음은 기존 12/3 18:30, 장기 계획은 13:30에 잇는다. 새 중요한 직접 제보/실패는 받은 기존 회차에서 먼저 확인한다. 기존 기술 배포와 원래 실사용 미완료를 보존하고 정상 CI·PDF metadata를 실제 기기/OS 동선 완료로 바꾸지 않는다. 같은 전체 검사·관찰용 재실행·테스트 푸시/메일은 만들지 않는다.",
+  "next_action": "공식 관찰12/4 18:30·계획12/4 13:30. 기존 기술 배포와 독립 Chrome 근거를 유지하고 새 실제 기기·원래 읽기/필기 동선 제보만 묶어 검토한다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
   "design": {
     "interaction_rule": "입력 장치보다 현재 선택한 도구로 사용 의도를 판단한다. 펜·마우스·손가락을 사용했다는 이유만으로 도구를 자동 전환하지 않는다. 현재 선택과 전환 방법을 화면·접근성 이름으로 명확히 알린다.",
     "mode_matrix": [
@@ -526,15 +534,15 @@
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technically_deployed_device_observation_pending",
-    "next_scheduled_step_at": "2026-12-03T18:30:00+09:00",
-    "next_review_at": "2026-12-03T18:30:00+09:00",
-    "scheduled_step": "새 공유 실기기 근거 묶음 검토",
-    "run_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
+    "next_scheduled_step_at": "2026-12-04T18:30:00+09:00",
+    "next_review_at": "2026-12-04T18:30:00+09:00",
+    "scheduled_step": "12/4 18:30 공식 관찰·12/4 13:30 계획: 기존 기술 배포와 독립 Chrome 근거를 유지하고 새 실제 기기·원래 읽기/필기 동선 제보만 묶어 검토한다.",
+    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
     "technical_predecessor_satisfied": true,
-    "replan_reference": "operations/runs/20261202T095657Z-4ab7d28a-4642-487e-ba3d-73523e0da557.md",
-    "replan_reason": "이른 13:25의 미수행 계획을 실제 저녁에 회복했다. 새 원래 동선/최종 결과 직접 근거가 없어 상태/P/담당·원래 미완료를 보존한다. 공식 관찰 12/3 18:30은 유지하고 다음 장기 계획은 13:30이다. 새 중요 근거는 받은 기존 회차에서 먼저 확인한다.",
-    "next_review_if_no_new_evidence": "2026-12-03T18:30:00+09:00",
+    "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "replan_reason": "이른13:28 회차에서 수행하지 않은 계획과 오늘18:30 예정 관찰을 실제 저녁의 기존 CI/메일/공개 metadata·공유 기록으로 한정 재평가했다. reader4 SHA와 정상 L024 공개/게시 QA를 재사용한다. 새 실물기기의 링크·점프/복귀·필기/연속 스크롤과 기존 위치 누적 근거는 없다. 상태/P/담당·미완료를 유지하고 다음 기존 회차로 연결한다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
+    "next_review_if_no_new_evidence": "2026-12-04T18:30:00+09:00",
     "planning_reassessment_at": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-03T13:30:00+09:00"
+    "next_planning_reassessment_at": "2026-12-04T13:30:00+09:00"
   }
 }
