@@ -3,6 +3,8 @@
 This module does no I/O, search tokenization, normalization, or ranking. Version
 2 stores ordered row arrays; only titles/text may reference two earlier complete
 strings in the same row. The search engine receives the unchanged v1 records.
+Version 3 stores columns and permits bounded whole-string backward references
+within each row. The earlier transports retain their original functions.
 """
 from __future__ import annotations
 
@@ -14,6 +16,11 @@ MAX_INPUT_BYTES = 2 * 1024 * 1024
 MAX_EXPANDED_UTF16_UNITS = 2 * 1024 * 1024
 MAX_WIRE_BYTES = 8 * 1024 * 1024
 SOURCES = {7: (2, 3), 11: (9, 10)}
+MAX_FRAGMENTS_V3 = 25
+# Encoder search limits affect compression only: oversized searches retain the
+# original literal. They never omit a field or narrow the decoder's wire limits.
+MAX_COMPACTION_CHARACTERS = 32_000
+MAX_COMPACTION_STATES = 100_000
 
 
 class WireError(ValueError):
@@ -185,5 +192,127 @@ def decode_wire(wire):
         records.append(dict(zip(FIELDS, values)))
     result = {"version": 1, "coverage": wire["coverage"], "records": records}
     _json_size(wire, MAX_WIRE_BYTES)
+    _json_size(result, MAX_INPUT_BYTES)
+    return result
+
+
+def _compact_v3(value, previous):
+    """Find a smaller exact literal/reference cover with bounded search space."""
+    if not value or len(value) > MAX_COMPACTION_CHARACTERS:
+        return value
+    sources = [(index, text) for index, text in enumerate(previous)
+               if text and text in value]
+    if not sources:
+        return value
+    # Literal pieces are (start, end) spans until the chosen path is materialized.
+    # No copied growing strings or reference chains are used by this search.
+    states = [{} for _ in range(len(value) + 1)]
+    states[0][(0, False)] = (0, [])
+    count_states = 1
+    for position, character in enumerate(value):
+        character_bytes = _string_info(character)[1] - 2
+        for (count, literal), (cost, pieces) in states[position].items():
+            key = (count if literal else count + 1, True)
+            if key[0] <= MAX_FRAGMENTS_V3:
+                path = (pieces[:-1] + [(pieces[-1][0], position + 1)] if literal
+                        else pieces + [(position, position + 1)])
+                proposal = (cost + character_bytes + (0 if literal else 3), path)
+                destination = states[position + 1]
+                if key not in destination or proposal[0] < destination[key][0]:
+                    count_states += key not in destination
+                    if count_states > MAX_COMPACTION_STATES:
+                        return value
+                    destination[key] = proposal
+            if count >= MAX_FRAGMENTS_V3:
+                continue
+            for index, text in sources:
+                if value.startswith(text, position):
+                    end = position + len(text)
+                    key = (count + 1, False)
+                    proposal = (cost + len(str(index)) + 1, pieces + [index])
+                    destination = states[end]
+                    if key not in destination or proposal[0] < destination[key][0]:
+                        count_states += key not in destination
+                        if count_states > MAX_COMPACTION_STATES:
+                            return value
+                        destination[key] = proposal
+    best, best_size = value, _string_info(value)[1]
+    for cost, pieces in states[-1].values():
+        # Each path cost includes a trailing comma; the array adds one byte net.
+        if any(type(part) is int for part in pieces) and cost + 1 < best_size:
+            best = [value[part[0]:part[1]] if isinstance(part, tuple) else part
+                    for part in pieces]
+            best_size = cost + 1
+    return best
+
+
+def encode_records_v3(records, coverage=COVERAGE):
+    """Encode the same thirteen strings/order; earlier wire encoders are intact."""
+    _records(records, coverage)
+    _json_size({"version": 1, "coverage": coverage, "records": records}, MAX_INPUT_BYTES)
+    columns = [[] for _ in FIELDS]
+    for record in records:
+        values = list(record.values())
+        for field, value in enumerate(values):
+            columns[field].append(_compact_v3(value, values[:field]))
+    wire = {"version": 3, "coverage": coverage, "fields": list(FIELDS), "columns": columns}
+    _json_size(wire, MAX_WIRE_BYTES)
+    return wire
+
+
+def decode_wire_v3(wire):
+    """Validate bounded columns and same-row, strictly backward whole strings."""
+    _require(isinstance(wire, dict) and set(wire) == {"version", "coverage", "fields", "columns"}, "wire_keys")
+    _require(type(wire["version"]) is int and wire["version"] == 3, "wire_version")
+    _require(isinstance(wire["fields"], list) and wire["fields"] == list(FIELDS), "wire_fields")
+    columns = wire["columns"]
+    _require(isinstance(columns, list) and len(columns) == len(FIELDS), "column_width")
+    _require(all(isinstance(column, list) for column in columns), "column_type")
+    size = len(columns[0])
+    _require(size <= MAX_RECORDS and all(len(column) == size for column in columns), "record_limit")
+    total = _string_info(wire["coverage"])[0]
+    # Validate the shallow grammar before counting raw JSON. No unbounded nested
+    # values are traversed or expanded by the byte counter.
+    for field, column in enumerate(columns):
+        for cell in column:
+            if isinstance(cell, str):
+                continue
+            _require(isinstance(cell, list) and 1 <= len(cell) <= MAX_FRAGMENTS_V3, "fragment_shape")
+            previous_literal, references = False, 0
+            for part in cell:
+                if isinstance(part, str):
+                    _require(bool(part) and not previous_literal, "fragment_literal")
+                    previous_literal = True
+                else:
+                    _require(type(part) is int and 0 <= part < field, "fragment_reference")
+                    references += 1
+                    previous_literal = False
+            _require(references > 0, "fragment_reference")
+    _json_size(wire, MAX_WIRE_BYTES)
+    records = []
+    for row in range(size):
+        values, lengths = [], []
+        for column in columns:
+            cell = column[row]
+            if isinstance(cell, str):
+                value, units = cell, _string_info(cell)[0]
+            else:
+                parts, units = [], 0
+                for part in cell:
+                    if isinstance(part, str):
+                        units += _string_info(part)[0]
+                        parts.append(part)
+                    else:
+                        _require(values[part] != "", "fragment_reference")
+                        units += lengths[part]
+                        parts.append(values[part])
+                    _require(units <= MAX_EXPANDED_UTF16_UNITS - total, "expanded_limit")
+                value = "".join(parts)
+            total += units
+            _require(total <= MAX_EXPANDED_UTF16_UNITS, "expanded_limit")
+            values.append(value)
+            lengths.append(units)
+        records.append(dict(zip(FIELDS, values)))
+    result = {"version": 1, "coverage": wire["coverage"], "records": records}
     _json_size(result, MAX_INPUT_BYTES)
     return result

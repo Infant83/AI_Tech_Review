@@ -165,5 +165,108 @@ class SearchWireTests(unittest.TestCase):
         self.assertEqual(wire.COVERAGE, "Public titles, topics, summaries and study HTML headings/glossary terms; not full PDF text.")
 
 
+class SearchWireV3Tests(unittest.TestCase):
+    record = SearchWireTests.record
+    raw = SearchWireTests.raw
+
+    def rejects(self, value):
+        before = deepcopy(value)
+        with self.assertRaises(wire.WireError) as caught:
+            wire.decode_wire_v3(value)
+        self.assertEqual(value, before)
+        self.assertNotIn("PRIVATE_SENTINEL", str(caught.exception))
+
+    def test_columns_restore_every_field_order_and_utf16_without_mutation(self):
+        records = [self.record("second"), self.record("first")]
+        before = deepcopy(records)
+        encoded = wire.encode_records_v3(records)
+        self.assertEqual(set(encoded), {"version", "coverage", "fields", "columns"})
+        self.assertEqual(len(encoded["columns"]), 13)
+        self.assertTrue(all(len(column) == 2 for column in encoded["columns"]))
+        decoded = wire.decode_wire_v3(json.loads(self.raw(encoded)))
+        self.assertEqual(decoded, {"version": 1, "coverage": wire.COVERAGE, "records": records})
+        for old, new in zip(records, decoded["records"]):
+            self.assertEqual(tuple(new), wire.FIELDS)
+            for field in wire.FIELDS:
+                self.assertEqual(old[field].encode("utf-16-le", "surrogatepass"), new[field].encode("utf-16-le", "surrogatepass"))
+        self.assertEqual(records, before)
+
+    def test_general_whole_backward_references_include_urls_and_repeated_sources(self):
+        record = self.record("a-long-publication-id")
+        record["title_en"] = record["title"]
+        record["url"] = "reviews/" + record["id"] + "/"
+        record["headings"] = record["summary_en"] + " / " + record["title"] + record["summary_en"]
+        encoded = wire.encode_records_v3([record])
+        self.assertIn(0, encoded["columns"][4][0])
+        self.assertEqual(encoded["columns"][3][0], [2])
+        self.assertIsInstance(encoded["columns"][12][0], list)
+        self.assertEqual(wire.decode_wire_v3(encoded)["records"], [record])
+        self.assertEqual(encoded, wire.encode_records_v3(deepcopy([record])))
+
+    def test_encoder_search_limits_keep_complete_original_literals(self):
+        record = self.record()
+        for limit in ("MAX_COMPACTION_STATES", "MAX_COMPACTION_CHARACTERS"):
+            with self.subTest(limit=limit), patch.object(wire, limit, 1):
+                encoded = wire.encode_records_v3([record])
+                self.assertEqual(wire.decode_wire_v3(encoded)["records"], [record])
+                self.assertEqual(encoded["columns"][7][0], record["titles"])
+
+    def test_top_keys_version_columns_shape_rows_and_types_fail_closed(self):
+        normal = wire.encode_records_v3([self.record()])
+        changes = [lambda d: d.update(extra="PRIVATE_SENTINEL"), lambda d: d.pop("coverage"),
+                   lambda d: d.update(coverage={"nested": [["PRIVATE_SENTINEL"]]}),
+                   lambda d: d.update(version=True), lambda d: d.update(version=3.0),
+                   lambda d: d.update(version=2), lambda d: d.update(fields=list(reversed(wire.FIELDS))),
+                   lambda d: d["columns"].pop(), lambda d: d["columns"].append([]),
+                   lambda d: d["columns"][0].append("extra"), lambda d: d["columns"].__setitem__(0, {}),
+                   lambda d: d["columns"][0].__setitem__(0, None)]
+        for index, change in enumerate(changes):
+            with self.subTest(index=index):
+                bad = deepcopy(normal); change(bad); self.rejects(bad)
+
+    def test_nested_bool_float_negative_forward_empty_and_adjacent_literals_refuse(self):
+        normal = wire.encode_records_v3([self.record()])
+        for cell in ([], [True], [2.0], [-1], [7], [99], [[2]], ["only literal"],
+                     [2, ""], [2, "a", "b"], [2] * 26, {"ref": 2}):
+            with self.subTest(cell=cell):
+                bad = deepcopy(normal); bad["columns"][7][0] = cell; self.rejects(bad)
+        bad = deepcopy(normal)
+        bad["columns"][2][0] = ""
+        bad["columns"][7][0] = [2]
+        self.rejects(bad)
+
+    def test_twentyfive_fragments_exact_and_nonordered_repeated_backward_refs(self):
+        record = dict.fromkeys(wire.FIELDS, "")
+        record.update(id="a", scope="b")
+        encoded = wire.encode_records_v3([record], "")
+        encoded["columns"][2][0] = [1, 0] * 12 + [1]
+        self.assertEqual(wire.decode_wire_v3(encoded)["records"][0]["title"], "ba" * 12 + "b")
+        encoded["columns"][2][0].append(0)
+        self.rejects(encoded)
+
+    def test_exact_caps_one_over_and_reference_expansion(self):
+        records = [self.record()]
+        encoded = wire.encode_records_v3(records)
+        expected = {"version": 1, "coverage": wire.COVERAGE, "records": records}
+        units = sum(len(value.encode("utf-16-le", "surrogatepass")) // 2 for value in [wire.COVERAGE, *records[0].values()])
+        for constant, exact in (("MAX_RECORDS", 1), ("MAX_EXPANDED_UTF16_UNITS", units),
+                                ("MAX_INPUT_BYTES", len(self.raw(expected))), ("MAX_WIRE_BYTES", len(self.raw(encoded)))):
+            with self.subTest(constant=constant), patch.object(wire, constant, exact):
+                self.assertEqual(wire.decode_wire_v3(encoded), expected)
+            with self.subTest(constant=constant, over=True), patch.object(wire, constant, exact - 1):
+                self.rejects(encoded)
+        bomb = deepcopy(encoded)
+        bomb["columns"][0][0] = "a" * 100
+        bomb["columns"][1][0] = [0] * 25
+        with patch.object(wire, "MAX_EXPANDED_UTF16_UNITS", 1000):
+            self.rejects(bomb)
+
+    def test_empty_columns_and_escaping_keep_coverage_exact(self):
+        coverage = "한글 🧪 e\u0301\n\t\"\\ \ud800"
+        encoded = wire.encode_records_v3([], coverage)
+        self.assertEqual(encoded["columns"], [[] for _ in wire.FIELDS])
+        self.assertEqual(wire.decode_wire_v3(encoded), {"version": 1, "coverage": coverage, "records": []})
+
+
 if __name__ == "__main__":
     unittest.main()

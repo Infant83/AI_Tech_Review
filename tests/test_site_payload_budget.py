@@ -52,7 +52,7 @@ class PayloadBudgetTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 check_budget(self.site, baseline_payload=invalid)
 
-    def test_both_complete_search_paths_are_bounded_and_new_assets_stay_lazy(self):
+    def test_all_three_complete_search_paths_are_bounded_and_new_assets_stay_lazy(self):
         from scripts.site_payload_budget import SEARCH_CLOSURES, compressed
         (self.site / "index.html").write_text('<form data-site-search data-search-format="2"></form>')
         for name in set().union(*SEARCH_CLOSURES.values()):
@@ -71,6 +71,24 @@ class PayloadBudgetTests(unittest.TestCase):
         self.assertTrue(any("before interaction" in x for x in check_budget(self.site)["failures"]))
         (self.site / "assets/search-records-v2.json").unlink()
         self.assertTrue(any("requires missing" in x for x in check_budget(self.site)["failures"]))
+
+    def test_v3_codec_and_data_count_and_unknown_format_does_not_downgrade(self):
+        from scripts.site_payload_budget import SEARCH_CLOSURES
+        import random
+        for name in set().union(*SEARCH_CLOSURES.values()):
+            (self.site / "assets" / name).write_text(name)
+        (self.site / "index.html").write_text('<form data-site-search data-search-format="3"></form>')
+        self.assertTrue(check_budget(self.site)["ok"])
+        for name in ("site-search-wire-v3.js", "search-records-v3.json"):
+            path = self.site / "assets" / name
+            original = path.read_bytes()
+            path.write_bytes(random.Random(3).randbytes(100_100))
+            self.assertFalse(check_budget(self.site)["ok"])
+            path.write_bytes(original)
+            (self.site / "index.html").write_text('<form data-site-search data-search-format="3"></form><script src="assets/' + name + '"></script>')
+            self.assertTrue(any("before interaction" in error for error in check_budget(self.site)["failures"]))
+        (self.site / "index.html").write_text('<form data-site-search data-search-format="4"></form>')
+        self.assertTrue(any("Unknown search" in error for error in check_budget(self.site)["failures"]))
 
     def listing_fixture(self, *, small=10_000, large=20_000, highlight=True):
         article = self.site / "reviews/example/index.html"

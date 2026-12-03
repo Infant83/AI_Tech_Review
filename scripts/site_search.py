@@ -7,10 +7,10 @@ from __future__ import annotations
 
 try:
     from .site_brand import current_source_title
-    from .site_search_wire import COVERAGE, MAX_WIRE_BYTES, encode_records, decode_wire
+    from .site_search_wire import COVERAGE, MAX_WIRE_BYTES, decode_wire, encode_records_v3, decode_wire_v3
 except ImportError:
     from site_brand import current_source_title
-    from site_search_wire import COVERAGE, MAX_WIRE_BYTES, encode_records, decode_wire
+    from site_search_wire import COVERAGE, MAX_WIRE_BYTES, decode_wire, encode_records_v3, decode_wire_v3
 
 import argparse
 import hashlib
@@ -18,6 +18,7 @@ import html
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import posixpath
 import re
 import shutil
 from urllib.parse import unquote, urlsplit
@@ -33,12 +34,21 @@ except ImportError:
     from hub_localization import localize_manifest
 
 SOURCE = Path(__file__).parent / "public_assets"
-ASSETS = ("site-search.js", "site-search-core.js", "site-search-wire.js", "site-search.css", "minisearch.js", "minisearch-LICENSE.txt", "listing-pages.js")
+ASSETS = ("site-search.js", "site-search-v3.js", "site-search-core.js", "site-search-wire.js", "site-search-wire-v3.js", "site-search.css", "minisearch.js", "minisearch-LICENSE.txt", "listing-pages.js")
 SCOPES = ("all", "reviews", "lectures", "briefings", "books")
 LEGACY_SOURCE = SOURCE.parents[1] / "publication/search-compatibility/v1-0fa2a07.json"
 LEGACY_SHA256 = "3d8616f8fd622eeddf0a462ab1f4e06a74e497ab100b4f01c47832259271f5de"
 LEGACY_REVISION = "0fa2a07b73ce4afee3e4f326768930286dd7eead"
-DATA_FILES = ("search-records.json", "search-records-v2.json")
+V2_SOURCE = SOURCE.parents[1] / "publication/search-compatibility/v2-62b5c47e.json"
+V2_SHA256 = "78d37acf1e14ca55a0b8d5214b42012147417afec88900e38980a92dc203e263"
+V2_REVISION = "62b5c47e69d3cd4ffa87eda6dc80f549976f7ac0"
+FROZEN_ASSETS = {"site-search.js": "9a1a3260dca7f7e7211988e1f1cbd086f313078aa712438e0b528146ba798629",
+                 "site-search-wire.js": "b500ec6d804102af7657b16de73b43d1c38e77e0ad00b97fc08e81381de33653"}
+DATA_FILES = ("search-records.json", "search-records-v2.json", "search-records-v3.json")
+LEGACY_METADATA = {"revision": LEGACY_REVISION, "sha256": LEGACY_SHA256, "records": 192,
+                   "freshness": "cutover snapshot; reload current page for latest v3"}
+V2_METADATA = {"revision": V2_REVISION, "sha256": V2_SHA256, "records": 206,
+               "freshness": "cutover snapshot; reload current page for latest v3"}
 
 
 def legacy_raw() -> bytes:
@@ -48,6 +58,16 @@ def legacy_raw() -> bytes:
         raw = handle.read(2 * 1024 * 1024 + 1)
     if hashlib.sha256(raw).hexdigest() != LEGACY_SHA256:
         raise ValueError("Legacy search snapshot differs from cutover pin")
+    return raw
+
+
+def frozen_v2_raw() -> bytes:
+    if V2_SOURCE.is_symlink() or V2_SOURCE.parent.is_symlink():
+        raise ValueError("Invalid v2 search snapshot")
+    with V2_SOURCE.open("rb") as handle:
+        raw = handle.read(MAX_WIRE_BYTES + 1)
+    if len(raw) > MAX_WIRE_BYTES or hashlib.sha256(raw).hexdigest() != V2_SHA256:
+        raise ValueError("V2 search snapshot differs from cutover pin")
     return raw
 
 
@@ -63,8 +83,14 @@ class SearchForms(HTMLParser):
         super().__init__()
         self.forms = []
         self.duplicate_versions = False
+        self.loaders = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            sources = [source for key, source in attrs if key == "src"]
+            if any(posixpath.basename(unquote(urlsplit(source or "").path)).lower()
+                   in {"site-search.js", "site-search-v3.js"} for source in sources):
+                self.loaders.extend(sources)
         if tag == "form" and any(key == "data-site-search" for key, _ in attrs):
             names = [key for key, _ in attrs]
             self.duplicate_versions |= any(names.count(key) > 1 for key in ("data-site-search", "data-search-version", "data-search-format", "data-search-wire-version", "data-search-codec-version"))
@@ -80,7 +106,17 @@ def search_head(prefix: str = "") -> str:
 
 
 def search_script(prefix: str = "") -> str:
-    return f'<script src="{prefix}assets/site-search.js?v={version("site-search.js")}" defer></script>'
+    return f'<script src="{prefix}assets/site-search-v3.js?v={version("site-search-v3.js")}" defer></script>'
+
+
+def _current_loader(source: str, entrypoint: str) -> bool:
+    parsed = urlsplit(source)
+    if (parsed.scheme or parsed.netloc or parsed.fragment or parsed.path.startswith("/")
+            or "\\" in parsed.path or "%" in parsed.path
+            or parsed.query != "v=" + version("site-search-v3.js")):
+        return False
+    target = posixpath.normpath(posixpath.join(posixpath.dirname(entrypoint), parsed.path))
+    return target == "assets/site-search-v3.js"
 
 
 def search_form(prefix: str = "", language: str = "ko", scope: str = "all") -> str:
@@ -154,8 +190,8 @@ def _read_json(path: Path, fallback):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _read_wire(root: Path):
-    path = _public_file(root, "assets/search-records-v2.json")
+def _read_wire(root: Path, name="search-records-v3.json"):
+    path = _public_file(root, "assets/" + name)
     with path.open("rb") as handle:
         raw = handle.read(MAX_WIRE_BYTES + 1)
     if len(raw) > MAX_WIRE_BYTES:
@@ -261,7 +297,11 @@ def build_search(site_dir: Path) -> dict:
         raise ValueError("Symlinked search assets directory")
     assets.mkdir(exist_ok=True, parents=True)
     legacy = legacy_raw()
-    wire = encode_records(records)
+    frozen_v2 = frozen_v2_raw()
+    for name, checksum in FROZEN_ASSETS.items():
+        if hashlib.sha256((SOURCE / name).read_bytes()).hexdigest() != checksum:
+            raise ValueError("Frozen search asset differs from cutover pin")
+    wire = encode_records_v3(records)
     raw = json.dumps(wire, ensure_ascii=False, separators=(",", ":")) + "\n"
     for name in (*ASSETS, *DATA_FILES, "search-assets.json"):
         destination = assets / name
@@ -270,7 +310,8 @@ def build_search(site_dir: Path) -> dict:
     for name in ASSETS:
         shutil.copyfile(SOURCE / name, assets / name)
     (assets / "search-records.json").write_bytes(legacy)
-    (assets / "search-records-v2.json").write_text(raw, encoding="utf-8")
+    (assets / "search-records-v2.json").write_bytes(frozen_v2)
+    (assets / "search-records-v3.json").write_text(raw, encoding="utf-8")
     records_version = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
     # Version the catalog URL in each generated entry point. The same revision
     # always fetches the same catalog, while new posts cannot reuse old JSON.
@@ -282,12 +323,14 @@ def build_search(site_dir: Path) -> dict:
             text = page.read_text(encoding="utf-8")
             def stamp(match):
                 tag = re.sub(r'''\sdata-search-(?:version|format|wire-version|codec-version)=(?:"[^"]*"|'[^']*'|[^\s>]+)''', "", match.group(0), flags=re.I)
-                return tag[:-1] + f' data-search-version="{LEGACY_SHA256[:12]}" data-search-format="2" data-search-wire-version="{records_version}" data-search-codec-version="{version("site-search-wire.js")}">'
+                return tag[:-1] + f' data-search-version="{LEGACY_SHA256[:12]}" data-search-format="3" data-search-wire-version="{records_version}" data-search-codec-version="{version("site-search-wire-v3.js")}">'
             changed = re.sub(r'<form\b[^>]*\bdata-site-search(?=\s|>)[^>]*>', stamp, text)
+            changed = re.sub(r'''(?P<prefix><script\b[^>]*\bsrc=(?P<quote>["'])[^"']*?assets/)site-search(?:-v3)?\.js\?v=[a-f0-9]{12}(?P=quote)''',
+                             lambda match: match["prefix"] + "site-search-v3.js?v=" + version("site-search-v3.js") + match["quote"], changed, flags=re.I)
             if changed != text:
                 page.write_text(changed, encoding="utf-8")
-    manifest = {"version": 2, "minisearch": "7.2.0", "records": len(records),
-                "legacy": {"revision": LEGACY_REVISION, "sha256": LEGACY_SHA256, "records": 192, "freshness": "cutover snapshot; reload current page for latest v2"},
+    manifest = {"version": 3, "minisearch": "7.2.0", "records": len(records),
+                "legacy": dict(LEGACY_METADATA), "frozen_v2": dict(V2_METADATA),
                 "files": {name: hashlib.sha256((assets / name).read_bytes()).hexdigest() for name in (*ASSETS, *DATA_FILES)}}
     (assets / "search-assets.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
@@ -301,25 +344,30 @@ def validate_search(site_dir: Path) -> list[str]:
     errors = []
     try:
         manifest = _read_json(path, {})
-        if manifest.get("version") != 2 or set(manifest.get("files", {})) != set((*ASSETS, *DATA_FILES)):
+        if manifest.get("version") != 3 or set(manifest.get("files", {})) != set((*ASSETS, *DATA_FILES)):
             return ["search asset allowlist differs"]
         wire, wire_raw = _read_wire(root)
         for name, checksum in manifest["files"].items():
             target = _public_file(root, "assets/" + name)
-            observed = wire_raw if name == "search-records-v2.json" else target.read_bytes()
+            observed = wire_raw if name == "search-records-v3.json" else target.read_bytes()
             if not target.is_file() or hashlib.sha256(observed).hexdigest() != checksum:
                 errors.append(f"search asset missing or changed: {name}")
             elif name in ASSETS and target.read_bytes() != (SOURCE / name).read_bytes():
                 errors.append(f"search asset differs from source: {name}")
+            if name in FROZEN_ASSETS and checksum != FROZEN_ASSETS[name]:
+                errors.append(f"frozen search asset differs from cutover pin: {name}")
         expected = build_records(root)
-        if (root / "assets/search-records.json").read_bytes() != legacy_raw() or manifest.get("legacy") != {"revision": LEGACY_REVISION, "sha256": LEGACY_SHA256, "records": 192, "freshness": "cutover snapshot; reload current page for latest v2"}:
+        if (root / "assets/search-records.json").read_bytes() != legacy_raw() or manifest.get("legacy") != LEGACY_METADATA:
             errors.append("legacy search snapshot differs from cutover pin")
-        actual = decode_wire(wire)
+        frozen_wire, frozen_raw = _read_wire(root, "search-records-v2.json")
+        if frozen_raw != frozen_v2_raw() or manifest.get("frozen_v2") != V2_METADATA or len(decode_wire(frozen_wire)["records"]) != 206:
+            errors.append("v2 search snapshot differs from cutover pin")
+        actual = decode_wire_v3(wire)
         if actual != {"version": 1, "coverage": COVERAGE, "records": expected} or manifest.get("records") != len(expected):
             errors.append("search records do not match public catalogs")
-        stamps = {"data-search-format": "2", "data-search-version": LEGACY_SHA256[:12],
-                  "data-search-wire-version": manifest["files"]["search-records-v2.json"][:12],
-                  "data-search-codec-version": version("site-search-wire.js")}
+        stamps = {"data-search-format": "3", "data-search-version": LEGACY_SHA256[:12],
+                  "data-search-wire-version": manifest["files"]["search-records-v3.json"][:12],
+                  "data-search-codec-version": version("site-search-wire-v3.js")}
         for relative in sorted(search_entry_points(root)):
             page = _public_file(root, relative)
             if not page.is_file():
@@ -328,6 +376,8 @@ def validate_search(site_dir: Path) -> list[str]:
             parser.feed(page.read_text(encoding="utf-8"))
             if parser.duplicate_versions or not parser.forms or any(any(form.get(key) != value for key, value in stamps.items()) for form in parser.forms):
                 errors.append("search form transport/version differs: " + relative)
+            if len(parser.loaders) != 1 or not _current_loader(parser.loaders[0], relative):
+                errors.append("search loader transport/version differs: " + relative)
     except (ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"invalid search output: {exc}")
     return errors

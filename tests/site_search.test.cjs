@@ -5,6 +5,7 @@ const vm = require('node:vm');
 const MiniSearch = require('../scripts/public_assets/minisearch.js');
 const core = require('../scripts/public_assets/site-search-core.js');
 const wireCodec = require('../scripts/public_assets/site-search-wire.js');
+const wireCodec3 = require('../scripts/public_assets/site-search-wire-v3.js');
 
 const wireFields = ['id', 'scope', 'title', 'title_en', 'url', 'url_en', 'date', 'titles', 'topics', 'summary', 'summary_en', 'text', 'headings'];
 const wireCoverage = 'Public titles, topics, summaries and study HTML headings/glossary terms; not full PDF text.';
@@ -12,6 +13,77 @@ const wireFixture = () => ({version: 2, coverage: wireCoverage, fields: [...wire
   ['note', 'reviews', '한글 🧪', 'Ａ English', 'reviews/note/', 'reviews/note/en/', '2026-11-28',
     [2, ' · ', 3], 'QML', '공백  두 개\n', 'Mixed CASE', ['(', 9, ') ', 10, '!'], 'e\u0301\ud800']
 ]});
+const wireFixture3 = () => {
+  const old = wireFixture(), row = old.records[0];
+  row[4] = ['reviews/', 0, '/']; row[5] = [4, 'en/'];
+  return {version: 3, coverage: old.coverage, fields: [...old.fields], columns: row.map(value => [value])};
+};
+
+test('v3 columns restore whole backward references and identical search results', async () => {
+  const source = wireFixture3(), before = JSON.stringify(source);
+  const expected = await wireCodec.decodeAsync(wireFixture());
+  const actual = await wireCodec3.decodeAsync(source);
+  assert.deepEqual(actual, expected);
+  assert.deepEqual(Object.keys(actual.records[0]), wireFields);
+  assert.equal(JSON.stringify(source), before);
+  const direct = core.create(MiniSearch, expected.records);
+  const restored = await core.createAsync(MiniSearch, actual.records);
+  for (const query of ['', '?!', '2026-11', 'QML', '한글', 'English', 'mixed', 'unknown']) {
+    for (const scope of ['all', 'reviews', 'lectures', 'briefings', 'books']) {
+      assert.deepEqual(restored.search(query, scope), direct.search(query, scope));
+    }
+  }
+  const repeated = wireFixture3();
+  repeated.columns[12][0] = [3, '🧪', 2, 3, '\ud800'];
+  const row = (await wireCodec3.decodeAsync(repeated)).records[0];
+  assert.equal(row.headings, row.title_en + '🧪' + row.title + row.title_en + '\ud800');
+});
+
+test('v3 yields before touching columns and while restoring bounded batches', async () => {
+  const wire = wireFixture3(), first = wire.columns.map(column => column[0]);
+  let observedRows = 0;
+  wire.columns = first.map(value => Array(5).fill(value));
+  for (let row = 0; row < 5; row++) {
+    Object.defineProperty(wire.columns[0], row, {get() { observedRows++; return 'id-' + row; }});
+  }
+  const observations = [];
+  await wireCodec3.decodeAsync(wire, {batchSize: 2, now: () => 0, yieldTask: async () => observations.push(observedRows)});
+  assert.deepEqual(observations, [0, 2, 4]);
+});
+
+test('v3 rejects column/type/cycle/forward/bool/empty/overlong fragment shapes', async () => {
+  const mutations = [wire => { wire.version = 2; }, wire => { wire.extra = 'PRIVATE_SENTINEL'; },
+    wire => { wire.coverage = null; }, wire => { wire.fields.reverse(); },
+    wire => { wire.columns.pop(); }, wire => { wire.columns[0].push('extra'); },
+    wire => { wire.columns[0] = {}; }, wire => { wire.columns[0][0] = [0]; }];
+  for (const cell of [[], [true], [2.5], [-1], [7], [99], [[2]], ['literal'], [2, ''], [2, 'a', 'b'], Array(26).fill(2)]) {
+    mutations.push(wire => { wire.columns[7][0] = cell; });
+  }
+  mutations.push(wire => { const cell = []; cell.push(cell); wire.columns[7][0] = cell; });
+  mutations.push(wire => { wire.columns[2][0] = ''; wire.columns[7][0] = [2]; });
+  for (const mutate of mutations) {
+    const wire = wireFixture3(); mutate(wire);
+    await assert.rejects(wireCodec3.decodeAsync(wire), error => error.message === 'Invalid search wire');
+  }
+  const exact = wireFixture3(); exact.columns[7][0] = Array(25).fill(2);
+  assert.equal((await wireCodec3.decodeAsync(exact)).records[0].titles, '한글 🧪'.repeat(25));
+});
+
+test('v3 enforces exact decoded JSON bytes, 10000 rows and reference expansion limits', async () => {
+  const max = 2 * 1024 * 1024;
+  const wire = {version: 3, coverage: '', fields: [...wireFields], columns: wireFields.map(() => [''])};
+  const empty = {version: 1, coverage: '', records: [Object.fromEntries(wireFields.map(key => [key, '']))]};
+  wire.columns[0][0] = 'a'.repeat(max - Buffer.byteLength(JSON.stringify(empty)));
+  assert.equal(Buffer.byteLength(JSON.stringify(await wireCodec3.decodeAsync(wire))), max);
+  wire.columns[0][0] += 'a'; await assert.rejects(wireCodec3.decodeAsync(wire), /Invalid search wire/);
+  wire.columns = wireFields.map(() => Array(10000).fill(''));
+  assert.equal((await wireCodec3.decodeAsync(wire, {yieldTask: async () => {}})).records.length, 10000);
+  wire.columns.forEach(column => column.push(''));
+  await assert.rejects(wireCodec3.decodeAsync(wire), /Invalid search wire/);
+  const expansion = wireFixture3(); expansion.columns[0][0] = 'a'.repeat(100000);
+  expansion.columns[1][0] = Array(25).fill(0);
+  await assert.rejects(wireCodec3.decodeAsync(expansion), /Invalid search wire/);
+});
 
 test('wire restores exact original fields before the unchanged search core runs', async () => {
   const source = wireFixture(), before = JSON.stringify(source);
@@ -67,8 +139,8 @@ test('wire refuses expansion before joining a large referenced result and caps U
 });
 
 test('loader selects one format before fetching, rejects oversized streams and retries without legacy fallback', async () => {
-  const source = fs.readFileSync(require.resolve('../scripts/public_assets/site-search.js'), 'utf8');
-  async function mounted(format, oversized = false) {
+  async function mounted(format, oversized = false, loader = 'site-search.js') {
+    const source = fs.readFileSync(require.resolve('../scripts/public_assets/' + loader), 'utf8');
     const urls = [], scripts = [], received = [], handlers = {}; let cancelled = 0, released = 0, resolve;
     let completed = new Promise(done => { resolve = done; });
     const node = () => ({addEventListener() {}}), input = {...node(), value: '', focus() {}};
@@ -84,7 +156,7 @@ test('loader selects one format before fetching, rejects oversized streams and r
     const document = {documentElement: {lang: 'en'}, body: {classList: {toggle() {}}},
       querySelector: selector => selector === '[data-site-search]' ? form : selector === '[data-site-search-results]' ? panel : null,
       querySelectorAll: () => [], createElement: () => ({remove() {}}),
-      head: {append(script) { scripts.push(script.src); window.SiteSearchWire = wireCodec; script.onload(); }}};
+      head: {append(script) { scripts.push(script.src); window.SiteSearchWire = wireCodec; window.SiteSearchWireV3 = wireCodec3; script.onload(); }}};
     vm.runInNewContext(source, {window, document, location, URL, TextDecoder, Uint8Array,
       history: {replaceState: (_a, _b, target) => { location.href = new URL(target, location.href).href; }},
       setTimeout: () => 0, clearTimeout() {},
@@ -95,7 +167,7 @@ test('loader selects one format before fetching, rejects oversized streams and r
           body: {getReader: () => ({
             async read() {
               if (done) return {done: true}; done = true;
-              return {done: false, value: oversized ? {byteLength: 8 * 1024 * 1024 + 1} : new TextEncoder().encode(JSON.stringify(wireFixture()))};
+              return {done: false, value: oversized ? {byteLength: 8 * 1024 * 1024 + 1} : new TextEncoder().encode(JSON.stringify(format === '3' ? wireFixture3() : wireFixture()))};
             }, async cancel() { cancelled++; }, releaseLock() { released++; }
           })}};
       }});
@@ -116,6 +188,20 @@ test('loader selects one format before fetching, rejects oversized streams and r
   assert.match(await tooBig.retry(), /^No results/);
   assert.equal(tooBig.urls.length, 2); assert.ok(tooBig.urls.every(url => url.includes('search-records-v2.json')));
   const unknown = await mounted('3'); assert.match(unknown.first, /^Search could not load/); assert.equal(unknown.urls.length, 0);
+  for (const format of [null, '1', '2', '3']) {
+    const active3 = await mounted(format, false, 'site-search-v3.js');
+    assert.match(active3.first, /^No results/);
+    assert.equal(active3.received[0][0].id, !format || format === '1' ? 'legacy' : 'note');
+    assert.deepEqual(active3.urls, ['http://localhost/assets/' + (format === '3' ? 'search-records-v3.json?v=active' : format === '2' ? 'search-records-v2.json?v=active' : 'search-records.json?v=legacy')]);
+    assert.deepEqual(active3.scripts, format === '3' ? ['http://localhost/assets/site-search-wire-v3.js?v=codec'] : format === '2' ? ['http://localhost/assets/site-search-wire.js?v=codec'] : []);
+  }
+  const bad3 = await mounted('3', true, 'site-search-v3.js');
+  assert.match(bad3.first, /^Search could not load/); assert.equal(bad3.received.length, 0);
+  assert.deepEqual(bad3.counts(), {cancelled: 1, released: 1});
+  assert.match(await bad3.retry(), /^No results/);
+  assert.equal(bad3.urls.length, 2); assert.ok(bad3.urls.every(url => url.includes('search-records-v3.json')));
+  const unknown3 = await mounted('4', false, 'site-search-v3.js');
+  assert.match(unknown3.first, /^Search could not load/); assert.equal(unknown3.urls.length, 0);
 });
 
 const record = (id, scope, titles, text = '', topics = '', headings = '') => ({
@@ -231,7 +317,8 @@ test('async construction rejects duplicate IDs across separate batches', async (
 });
 
 test('initial and history URLs share the raw 180 UTF-16 unit query boundary', () => {
-  const source = fs.readFileSync(require.resolve('../scripts/public_assets/site-search.js'), 'utf8');
+  for (const loader of ['site-search.js', 'site-search-v3.js']) {
+  const source = fs.readFileSync(require.resolve('../scripts/public_assets/' + loader), 'utf8');
   function mounted(query, selectedScope, defaultScope = 'all') {
     const listeners = new Map(), replacements = [], fetches = [];
     const node = () => ({addEventListener() {}});
@@ -323,4 +410,5 @@ test('initial and history URLs share the raw 180 UTF-16 unit query boundary', ()
   shown(scopedDefault, over, 'reviews', 'reviews');
   scopedDefault.pop(within, 'invalid');
   shown(scopedDefault, within, 'reviews', 'reviews');
+  }
 });
