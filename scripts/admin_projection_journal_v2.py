@@ -1006,12 +1006,12 @@ def _apply(store, identity, identity_sha, head, generation, bases, legacy, fixtu
     for oid, raw, kind in [(blob, after, "blob"), *[(o, r, "tree") for o, r in trees], (revision, commit, "commit")]:
         if len(raw) > MAX_OBJECT_BYTES:
             raise JournalError("store_limit")
+        store.directory("git/objects/" + oid[:2], create=True)
         if store.exists(projection._object_path(oid)):
             obj = _object(store, oid)
             if obj["kind"] != kind or obj["raw"] != raw:
                 raise JournalError("store_inconsistent")
         else:
-            store.directory("git/objects/" + oid[:2], create=True)
             projection._write_object(store, kind, [raw], len(raw), expected_oid=oid, expected_sha=SHA(raw))
     _checkpoint("after_candidate_objects")
     receipt = _receipt(claim_sha, base, SHA(before), SHA(after), entries, tree, revision)
