@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "role": "independent-ci-build-log-review",
+  "reviewed_on": "2026-12-04",
+  "status": "completed_build_pass_with_skips_and_advisories",
+  "repository": "Infant83/AI_Tech_Review",
+  "workflow_run": 47153171599,
+  "build_job": 144419923876,
+  "workflow_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47153171599",
+  "source_revision": "ad906c3e5e82e6699da4c4b2941d9e0a53310545",
+  "scope": "Completed build job log and current checked-out workflow/source only. No Actions API polling, other job review, artifact download, test rerun, build, rendering or packaging was performed.",
+  "inputs": [
+    {
+      "file": "ci-run47153171599/build.log",
+      "sha256": "c75a3b48ef24a3b3bdaee59d500745f4f8d2156c3cd60989bb18e04ea2eee25c",
+      "bytes": 814105,
+      "scope": "Complete file parsed for step boundaries, summaries, skip/error/warning markers and emitted JSON; relevant test summaries, release/payload sections, seal/validate sections, upload endings and cleanup read. Individual passing test bodies and the complete artifact filename listing were not substantively re-audited."
+    },
+    {
+      "file": ".github/workflows/pages.yml",
+      "sha256": "c13c905dca9df1843e32b7d6d91c9ff3021631fb889ad733a5b53af7758645fd",
+      "scope": "entire workflow at published source revision"
+    },
+    {
+      "file": "scripts/publication_release.py",
+      "sha256": "435144a68cfdf7da56dde667c1ddd165d3a11a28a26920dfc76c597f95cd8c36",
+      "scope": "seal inventory inclusion/exclusion and snapshot-file count definitions; related release scope passages"
+    },
+    {
+      "file": "scripts/reader_engagement_publish.py",
+      "sha256": "f2942288002234a7abecf50156bd6ca3b8a32e970cea8c10a05ce8046aa9a674",
+      "scope": "final public-artifact validation count and scan scope passages"
+    },
+    {
+      "file": "tests/test_markdown_to_html_math.py",
+      "sha256": "fccf342becf0a341aee7f006a50d130b204dfd379a23a15a87a1635740e28d8c",
+      "scope": "conditional renderer integration-test gate"
+    },
+    {
+      "file": ".automation/reader-engagement/frontend/package.json",
+      "sha256": "77fc917508bd6b1c4c606ec5eb95eab337066506ef2211d1fa910308a8b0ede6",
+      "scope": "unit-only command"
+    },
+    {
+      "file": ".automation/reader-engagement/frontend/tests/reader-engagement.test.cjs",
+      "sha256": "89fee07362cee9f5796b6c1034b15dd734e1bf3f1dc6e204e00cdce814323f6c",
+      "scope": "browser skip gate and named browser cases"
+    },
+    {
+      "file": "candidate-final/report.json",
+      "sha256": "494fd4d52172481488d3cd2596b25389a0a87e24145dc1a4d503636fa18a91c2",
+      "scope": "local candidate structured report read/compared; no candidate build or full artifact traversal performed"
+    },
+    {
+      "file": "candidate-final/release-check.json",
+      "sha256": "3454ae4d1f06fd0877d5ba3094ed9a5831ecf7e3a9b39e308426dc85db8207e3",
+      "scope": "local candidate structured report read/compared; no candidate build or full artifact traversal performed"
+    },
+    {
+      "file": "candidate-final/payload-check.json",
+      "sha256": "ff4e423b60f72c1d4e0984ab36e9a9cddd8cdc8ba6c6d08d197ac06234c39ef0",
+      "scope": "local candidate structured report read/compared; no candidate build or full artifact traversal performed"
+    },
+    {
+      "file": ".automation/writing-reviews/legacy-refresh/2026-12-04-oled-validation/candidate-final-review.json",
+      "sha256": "ca528f92a3e73bc87a55d96097f08268af91e29073b92f4d0ec1d8bf59c089d1",
+      "scope": "local integration/preservation report and baseline declaration handoff, read as attributed local evidence"
+    },
+    {
+      "file": ".automation/writing-reviews/legacy-refresh/2026-12-04-oled-validation/declaration-handoff.json",
+      "sha256": "dc0e521eec057de76ff20a583e34e60d0f4ebb15c3eb32c185371a4ed72f327a",
+      "scope": "local integration/preservation report and baseline declaration handoff, read as attributed local evidence"
+    }
+  ],
+  "source_binding": {
+    "local_HEAD_matches_published_source": true,
+    "CI_checkout_log": "HEAD ad906c3e; candidate and seal JSON emit full matching source revision",
+    "workflow_source_unmodified_in_worktree": true,
+    "baseline_revision": "ef379759b2f78f29721a8d0eaf58ba05e06ec182",
+    "baseline_source": "deployed_artifact_snapshot"
+  },
+  "test_suites": [
+    {
+      "suite": "Python publication/search/preservation unittest discovery",
+      "command": "python3 -m unittest discover -s tests",
+      "total": 773,
+      "passed": 772,
+      "skipped": 1,
+      "failed": 0,
+      "evidence_lines": [
+        332,
+        347
+      ],
+      "skip_scope": "One skip is reported without a test name in the terse unittest log. Source gates and CI Ubuntu/Node setup point to the optional Python-Markdown renderer integration test; this identity is an inference, not an emitted verbose test result."
+    },
+    {
+      "suite": "Multilingual search and course navigation",
+      "command": "node --test tests/site_search.test.cjs tests/course_navigation.test.cjs",
+      "total": 23,
+      "passed": 23,
+      "skipped": 0,
+      "failed": 0,
+      "evidence_lines": [
+        351,
+        509
+      ]
+    },
+    {
+      "suite": "Reader controls/notifications frontend unit suite",
+      "command": "npm run test:unit (READER_UNIT_ONLY=1 node --test tests/*.test.cjs)",
+      "total": 252,
+      "passed": 244,
+      "skipped": 8,
+      "failed": 0,
+      "evidence_lines": [
+        510,
+        2050
+      ],
+      "skip_scope": "Eight named Playwright browser cases are intentionally test.skip under READER_UNIT_ONLY=1: installation guidance, subscription flow, denied permissions, like/share handling, and dialog viewports at 320/390/736/1280px. CI unit results do not establish those browser flows."
+    },
+    {
+      "suite": "Lecture reader and storage races",
+      "command": "node --test .automation/lecture-reader/*.test.mjs",
+      "total": 246,
+      "passed": 246,
+      "skipped": 0,
+      "failed": 0,
+      "evidence_lines": [
+        2051,
+        3547
+      ]
+    },
+    {
+      "suite": "Backend authorization/notebook suite",
+      "command": "npm run check; npm test",
+      "total": 100,
+      "passed": 100,
+      "skipped": 0,
+      "failed": 0,
+      "evidence_lines": [
+        3548,
+        4190
+      ],
+      "additional_check": "Source syntax checks and test-worker bundle completed before the tests."
+    },
+    {
+      "suite": "Portable media delivery",
+      "command": "node --test .automation/cloudflare/public-media/*.test.mjs",
+      "total": 14,
+      "passed": 14,
+      "skipped": 0,
+      "failed": 0,
+      "evidence_lines": [
+        4191,
+        4295
+      ]
+    }
+  ],
+  "test_totals": {
+    "declared": 1408,
+    "passed": 1399,
+    "skipped": 9,
+    "failed": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "interpretation": "Summed suite-reported tests; do not count skipped tests as passes. No extra test execution performed by reviewer."
+  },
+  "ci_build_stages": {
+    "candidate": {
+      "revision": "ad906c3e5e82e6699da4c4b2941d9e0a53310545",
+      "reviews": 62,
+      "archive_documents": 223,
+      "status": "candidate_only_requires_release_policy_and_browser_review"
+    },
+    "release_check": {
+      "ok": true,
+      "blockers": [],
+      "additions": [],
+      "counts": {
+        "archive": 223,
+        "external": 1,
+        "publications": 105,
+        "reviews": 62
+      },
+      "reviewed_changed_paths": 91,
+      "deep_equal_to_local_release_check": true,
+      "parsed_CI_JSON_sha256": "bcb8b0405eb85017db8b3b6ca37165a8f2cea08bd03fd9dd9e18b83dab2c0579"
+    },
+    "payload_check": {
+      "ok": true,
+      "failures": [],
+      "warnings": [
+        "Lazy metadata search exceeds the 80KB growth warning",
+        "Public artifact exceeds 800MB; finish media migration before Pages capacity is exhausted"
+      ],
+      "page_records": 84,
+      "home_gzip_bytes": 69148,
+      "english_home_gzip_bytes": 68349,
+      "lazy_search_gzip_by_format": {
+        "v1": 99376,
+        "v2": 98661,
+        "v3": 95386
+      },
+      "public_artifact_bytes": 988878219,
+      "deep_equal_to_local_payload_check": true,
+      "parsed_CI_JSON_sha256": "8fdaa0dc71bd535daaa7fee6c384ec035aca1b906a4bdc4c99846ab5968761f7",
+      "scope_limit": "Local HTML/JS/CSS gzip estimates and separate listing-image byte models exclude external fonts, edge scripts and API traffic. No claim of mobile speed or network transfer."
+    },
+    "seal": {
+      "revision": "ad906c3e5e82e6699da4c4b2941d9e0a53310545",
+      "snapshot_files": 2977
+    },
+    "final_artifact_validator": {
+      "validated_files": 2994,
+      "articles": 105
+    },
+    "uploads_logged_successful": [
+      {
+        "name": "github-pages",
+        "artifact_id": 15750906784,
+        "bytes": 889546558
+      },
+      {
+        "name": "reader-publication-catalog",
+        "artifact_id": 15750321986,
+        "bytes": 6855
+      },
+      {
+        "name": "publication-validation",
+        "artifact_id": 15751356097,
+        "bytes": 6295
+      }
+    ]
+  },
+  "local_candidate_correspondence": {
+    "local_report_revision": "ef379759b2f78f29721a8d0eaf58ba05e06ec182",
+    "CI_candidate_revision": "ad906c3e5e82e6699da4c4b2941d9e0a53310545",
+    "revision_difference": "Expected: local candidate was constructed against the deployed baseline revision; the CI candidate and seal explicitly identify the pushed publication revision. Matching structural/payload reports do not independently prove full artifact byte identity.",
+    "review_and_archive_counts_match": true,
+    "local_candidate_status": "candidate_only_requires_release_policy_and_browser_review",
+    "release_check_complete_parsed_JSON_equal": true,
+    "payload_check_complete_parsed_JSON_equal": true,
+    "target_reviewed_paths_match": true,
+    "file_count_reconciliation": "Local seal inventory contains 2,993 artifact_files and excludes publication-release.json itself by source definition. The final validator scans all regular public files, reporting 2,994; this one-file difference is therefore expected. Both local and CI snapshot-file counts are 2,977."
+  },
+  "warnings_and_limits": [
+    "Payload gate passes with two advisories: lazy metadata search growth exceeds the 80KB warning; public artifact is 988,878,219 bytes and exceeds the 800MB advisory. These are reported advisories, not absent or failed gates.",
+    "Action runtime deprecation warnings (Node 20 forced to Node 24) and Node library deprecation notices appear; no error markers or failure action conclusions were found.",
+    "The two skipped archive sub-actions belong to conditional platform branches inside upload-pages-artifact; they are separate from the nine skipped tests.",
+    "The revision made of repeated 4 characters emitted immediately after unittest belongs to a test fixture candidate, not the publication candidate. Actual publication-stage JSON is bound to ad906c3e5e82e6699da4c4b2941d9e0a53310545.",
+    "Build validation and upload do not establish completed deployment, recovery-copy success, reader notification sync, actual HTTPS content or rendering.",
+    "No CI small-artifact contents were downloaded for this pass; release and payload correspondence uses complete JSON printed in the completed build log. The candidate full report is not printed in full, so its lists are not claimed independently identical to local report lists."
+  ],
+  "blocking_build_findings": [],
+  "deployment_and_followup_jobs": {
+    "status": "not_reviewed_in_this_pass",
+    "deployment_complete_claim": false,
+    "recovery_complete_claim": false,
+    "notification_sync_claim": false
+  },
+  "public_safety": "Curated counts, public workflow/source references and bounded findings only. Raw log and private extraction remain outside Git; no credentials, private protocol outputs or internal absolute paths are included."
+}
