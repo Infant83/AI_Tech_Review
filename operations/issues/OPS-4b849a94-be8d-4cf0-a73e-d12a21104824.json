@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 53,
+  "record_version": 54,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-04T09:44:07.053005+00:00",
+  "updated_at": "2026-12-04T22:06:39.521940+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -105,9 +105,10 @@
       "0c588ac8c3658b6e1ff31ce0c3fe567afe4ffb81",
       "75497454864305aafae1e5c0573d34b976ebb966",
       "c7b643e8c9eea99a99788637583f5b92e353ee31",
-      "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d"
+      "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
+      "aaba42200bed3a03647f69e29aa6765dafeca1fe"
     ],
-    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/7d7395621e73bf36ca25478b9334fc9b2355a9f6",
+    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/aaba42200bed3a03647f69e29aa6765dafeca1fe",
     "deployment_reference": null,
     "local_readonly_candidate": {
       "source_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -746,10 +747,34 @@
       "shared_logical_bytes": 67108864,
       "shared_entries": 2048,
       "source_or_remote_writes_API_activation": false
-    }
+    },
+    "local_coordinator_candidate_20261205": {
+      "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+      "base_revision": "e0a3e912b47c2e4670cad04bfbd4586a036557fd",
+      "branch": "codex/admin-local-coordinator-20261205",
+      "workspace": "managed:public-media-versioning/tech-review",
+      "source_files": [
+        "scripts/admin_local_coordinator.py",
+        "tests/test_admin_local_coordinator.py"
+      ],
+      "source_sha256": {
+        "scripts/admin_local_coordinator.py": "f6689786662f88cd745b490f0ac19426b7dc3b1d4ebf192b686b33281cd572e7",
+        "tests/test_admin_local_coordinator.py": "e55315992cf40b3abb8ffb5a4c7499692fe139f4e70850342037a9140f36ce65"
+      },
+      "source_integrated": true,
+      "actual_operational_activation": false,
+      "old_writer_fenced": false,
+      "source_or_remote_writes_by_coordinator": false,
+      "source_revision": "aaba42200bed3a03647f69e29aa6765dafeca1fe",
+      "actual_CI_status": "original_attempt1_failed_retention_only_separate_existing_policy_repair_complete",
+      "actual_HTTPS_after_source_integration": "verified_source_catalog_revision_only_and_full_artifact_preservation",
+      "CI_run_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47430941973",
+      "actual_CI_original_conclusion": "failure"
+    },
+    "previous_candidate_reference_before_local_coordinator": "https://github.com/Infant83/AI_Tech_Review/commit/7d7395621e73bf36ca25478b9334fc9b2355a9f6"
   },
   "verification": {
-    "status": "12/4 실제18:31 이후 정식 정적 검토에서 운영자 전용 접수 조정기 계약을 채택했다. Git은 내용 정본, 별도 비공개 조정기는 접수·키·결과 참조만 맡는다. init을 포함한 모든 후보 전이를 예약/확정하고, 보존된 조정기 아래 후보만 rollback된 경우와 양쪽/호스트 복원의 미보장을 구분했다. 두 역할 검토의 init/cap42·strict schema/lock·no_change 보완을 반영했다. 새 구현/runtime·실제 접수/cutover/API/원본/main/발행은0이다.",
+    "status": "첫 조정기 두 파일 aaba4220의 한정 소스 인수를 마쳤다. 새43대상·독립6군·실제4base/8key/21·42세대와 기존796(795통과/기존1skip)을 확인했다. 실제CI의 build/deploy/notify는 성공했으나 보존 정리만 실패했고, 같은 기존CLI의 별도 정책 정리와 fresh3/3로 보완했다. 원CI 실패와 실제 운영 비활성은 유지하며 공개369PDF/26판본·내용/구pin을 보존했다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -775,11 +800,11 @@
       "operations/runs/20261121T020447Z-ca65ea00-417f-470c-95a9-9f3cee29dca0.md"
     ],
     "remaining_limits": [
-      "기존 v1 지원은 명시 초기화/base준비·no_change와 역사 재시도다. 새 changed 경로는 명시 합성 fixture용 내부 driver이며 운영 writer/접수권위로 연결하지 않는다.",
-      "합성 v2의 첫 코드·독립6군을 확인했으나 고정 genesis는 유효한 과거 전체 snapshot rollback을 검출하지 못한다. 실제 최신 외부 연속성·v1/v2 fence/cutover·운영 이전과 원래 native 두ref/full changed는 미완료다.",
-      "자기 격리 fixture만 사용했으며 실제 사용자 요청/운영 원본·관리 HTTP/API/인가·DB·발행·개인 DB 복원을 활성화하지 않았다.",
-      "제어된 로컬 부모/동일 UID·첫 open 전 namespace 한계와 운영자의 물리배치 확인 조건을 유지한다.",
-      "읽기/쓰기 한도는 API/syscall이 반환한 논리 payload 계상이다. 물리 I/O·커널 read-ahead·멈춘 syscall의 hard 취소·전원차단 내구성을 보장하지 않는다."
+      "기존 v1과 a033 합성 guard/FORMAT은 그대로다. 새 조정기 후보는 trusted-local 명시 Python API이며 v1 public Python/CLI·같은 namespace 재초기화를 아직 fence하지 않는다.",
+      "보존된 최신 조정기에 대한 후보만 rollback은 거절한다. 양쪽/호스트/동일UID rollback과 bootstrap 이전 전역 never-accepted는 증명하지 않으며 continuityEstablished:false다.",
+      "자기 격리 fixture만 사용했다. 실제 운영 root·사용자 편집 payload 접수·source/main CAS·관리 HTTP/API/서버 인가·DB·발행과 개인 DB 복원은 활성화하지 않았다.",
+      "각 전이의 사전 용량 검사와 changed apply 전체 완주는 다르다. claim 확정 뒤 complete의 상한/기한/FD 문제가 나면 원 key의 claimed unknown을 보존한다. GC 내용 보존과 packed-layout 재조회도 구분한다.",
+      "제어된 로컬 부모/협력 lock과 동일 UID·첫 open 전 namespace 한계를 유지한다. payload 계상은 API/syscall 반환 논리량이며 물리 I/O·커널 read-ahead·멈춘 syscall hard 취소·전원차단 내구성을 보장하지 않는다."
     ],
     "fresh_data_intake_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
@@ -2192,7 +2217,138 @@
       "same_store_only_rollback_scope": true,
       "joint_or_host_restore_protection_claimed": false,
       "first_candidate_complete_lifecycle_not_helper_stub": true
-    }
+    },
+    "historical_status_before_20261205_dawn": {
+      "status": "12/4 실제18:31 이후 정식 정적 검토에서 운영자 전용 접수 조정기 계약을 채택했다. Git은 내용 정본, 별도 비공개 조정기는 접수·키·결과 참조만 맡는다. init을 포함한 모든 후보 전이를 예약/확정하고, 보존된 조정기 아래 후보만 rollback된 경우와 양쪽/호스트 복원의 미보장을 구분했다. 두 역할 검토의 init/cap42·strict schema/lock·no_change 보완을 반영했다. 새 구현/runtime·실제 접수/cutover/API/원본/main/발행은0이다."
+    },
+    "local_coordinator_runtime_20261205": {
+      "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+      "initial_test_invocation_package_import_error_separate": true,
+      "first_actual_smoke": "init internal bytes-model comparison TypeError; fixed with type-exact recursive comparison",
+      "first_smoke_after_correction_passed": true,
+      "targeted_v2": {
+        "tests": 41,
+        "passed": 41,
+        "seconds": 400.795
+      },
+      "targeted_v3": {
+        "tests": 43,
+        "passed": 43,
+        "seconds": 424.323,
+        "candidate_files_unchanged": true
+      },
+      "versions_not_summed_as_unique_tests": true,
+      "independent_runtime": {
+        "groups": 6,
+        "passed": 6,
+        "seconds": 57.484,
+        "scope": [
+          "full legacy bytes/modes/directories and protected inputs",
+          "native Git blob/tree/parent and offline zero-write replay",
+          "projection-only rollback rejected; joint restore may reaccept under declared non-guarantee",
+          "unacknowledged complete/no_change refuses success and only exact reservation reconciles",
+          "real closed pipe after changed commit returns nonzero; original-key replay preserves durable result"
+        ]
+      },
+      "existing_python_regression": {
+        "tests": 796,
+        "passed": 795,
+        "existing_optional_skipped": 1,
+        "failures": 0,
+        "errors": 0,
+        "seconds": 383.970535155,
+        "new_43_module_excluded_to_avoid_repeat": true
+      },
+      "actual_full_capacity_runtime": {
+        "passed": true,
+        "seconds": 185.969799314,
+        "empty_legacy_start_keys": 0,
+        "empty_legacy_start_bases": 0,
+        "bases": 4,
+        "keys": 8,
+        "projection_generations": 21,
+        "coordinator_generations": 42,
+        "active_reservation": null,
+        "native_Git_receipts": 8,
+        "fifth_base_refusal": "base_limit",
+        "ninth_key_refusal": "key_limit",
+        "rejection_new_store_writes": 0,
+        "completed_offline_replays": 8,
+        "replay_new_store_writes": 0,
+        "protected_source_baseline_import_legacy_preserved": true,
+        "candidate_files_unchanged": true
+      },
+      "static_corrections": [
+        "initialization bytes comparison and preflight before creating roots",
+        "coordinator acknowledgement required before completion/replay success",
+        "exact semantic reservation/prospective generation and empty legacy directory preservation",
+        "immutable nonauthoritative Git retention pins before object effects; prune-expire never only on new owned store",
+        "known per-transition capacity exhaustion refused before freeze preparation"
+      ],
+      "limits": [
+        "claim and completion capacity preflight are separate; exhaustion after acknowledged claim may preserve claimed unknown",
+        "Git prune fixture proves object retention; packed-layout replay is not claimed",
+        "actual v1 cutover/fence, server authorization/API and source/main writes remain inactive",
+        "projection-only rollback requires preserved trusted coordinator; joint/host/same-UID rollback is not protected"
+      ],
+      "local_partitioned_unique_union": {
+        "tests": 839,
+        "passed": 838,
+        "existing_optional_skipped": 1,
+        "failures": 0,
+        "not_a_second_combined_local_execution": true
+      },
+      "actual_source_delivery": {
+        "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+        "CI_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47430941973",
+        "attempt": 1,
+        "original_conclusion": "failure",
+        "jobs": {
+          "build": "success",
+          "deploy": "success",
+          "notify-readers": "success",
+          "recovery-copy": "failure"
+        },
+        "recovery_package_and_upload_success": true,
+        "retention_refusal": {
+          "reason": "incomplete_metadata",
+          "advertised_total_count": 4,
+          "collected_row_count": 3,
+          "delete_attempted": 0
+        },
+        "separate_retention_repair": {
+          "existing_source_and_keep3_policy_unchanged": true,
+          "dry_run_count": 4,
+          "guarded_policy_artifact_deletions": 1,
+          "fresh_count": 3,
+          "unexpired_count": 3,
+          "current_source_copy_present": true,
+          "filtered_metadata_bytes": 2683176996,
+          "checked_at": "2026-12-04T22:03:08.244079Z",
+          "workflow_reruns": 0,
+          "direct_manual_DELETE": 0
+        },
+        "small_validation_source_size_digest_CRC_members_match": true,
+        "small_validation_checked_at": "2026-12-04T21:55:44.286278Z",
+        "actual_HTTPS_stable_raw3_checked_at": "2026-12-04T21:55:47.308308Z",
+        "artifact_paths": 3008,
+        "only_changed_artifact_path": "reader-publications.json revision",
+        "source_snapshot_initial_pages_catalog_articles_raw_updates_exact": true,
+        "PDF_metadata_paths_exact": 369,
+        "edition_metadata_paths_exact": 26,
+        "actual_selected_HTTPS_bytes_exact": 3,
+        "fresh_browser_or_device_claim": false,
+        "raw_retention_job_log_reads_for_new_failure": 1,
+        "raw_log_persisted_or_public": false
+      }
+    },
+    "historical_remaining_limits_before_20261205_dawn": [
+      "기존 v1 지원은 명시 초기화/base준비·no_change와 역사 재시도다. 새 changed 경로는 명시 합성 fixture용 내부 driver이며 운영 writer/접수권위로 연결하지 않는다.",
+      "합성 v2의 첫 코드·독립6군을 확인했으나 고정 genesis는 유효한 과거 전체 snapshot rollback을 검출하지 못한다. 실제 최신 외부 연속성·v1/v2 fence/cutover·운영 이전과 원래 native 두ref/full changed는 미완료다.",
+      "자기 격리 fixture만 사용했으며 실제 사용자 요청/운영 원본·관리 HTTP/API/인가·DB·발행·개인 DB 복원을 활성화하지 않았다.",
+      "제어된 로컬 부모/동일 UID·첫 open 전 namespace 한계와 운영자의 물리배치 확인 조건을 유지한다.",
+      "읽기/쓰기 한도는 API/syscall이 반환한 논리 payload 계상이다. 물리 I/O·커널 read-ahead·멈춘 syscall의 hard 취소·전원차단 내구성을 보장하지 않는다."
+    ]
   },
   "observation": {
     "status": "12/4 실제18:31 이후 정식 정적 검토에서 운영자 전용 접수 조정기 계약을 채택했다. Git은 내용 정본, 별도 비공개 조정기는 접수·키·결과 참조만 맡는다. init을 포함한 모든 후보 전이를 예약/확정하고, 보존된 조정기 아래 후보만 rollback된 경우와 양쪽/호스트 복원의 미보장을 구분했다. 두 역할 검토의 init/cap42·strict schema/lock·no_change 보완을 반영했다. 새 구현/runtime·실제 접수/cutover/API/원본/main/발행은0이다.",
@@ -2301,23 +2457,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "다음 기존12/5 05:30에 scripts/admin_local_coordinator.py와 tests/test_admin_local_coordinator.py 두 파일에서 init→reserve→project→reconcile→replay의 첫 결합 격리 후보를 시작한다. 준비 범위 독립 검토는13:30 목표다. a033 synthetic guard/FORMAT·v1/V/Q/옛 코드·키·이력을 유지하고 공유64MiB/2,048항목·후보21/조정42세대·한 outer예산/FD를 적용한다. 실제 fence/bootstrap/cutover·원본/원격/서버 인가/API/발행은 활성화하지 않는다.",
+  "next_action": "한정 조정기 소스 인수·공개 보존과 같은 정책의 복구 정리를 완료했다. 다음 기존12/5 13:30에 P1 검색 성장 위험을 함께 재평가하고 v1 public Python/CLI·같은 namespace 재초기화의 실제 fence, 정지/완전 bridge와 운영 진입 최소 계약을 검토한다. 실제 운영 root·서버/API·source writer·원고/발행 활성화는 미완료다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "trusted_local_coordinator_contract_adopted_first_combined_candidate_pending",
-    "next_scheduled_step_at": "2026-12-05T05:30:00+09:00",
+    "state": "trusted_local_coordinator_source_accepted_retention_policy_repaired_operational_cutover_pending",
+    "next_scheduled_step_at": "2026-12-05T13:30:00+09:00",
     "next_review_at": "2026-12-05T13:30:00+09:00",
-    "scheduled_step": "다음 기존12/5 05:30에 scripts/admin_local_coordinator.py와 tests/test_admin_local_coordinator.py 두 파일에서 init→reserve→project→reconcile→replay의 첫 결합 격리 후보를 시작한다. 준비 범위 독립 검토는13:30 목표다. a033 synthetic guard/FORMAT·v1/V/Q/옛 코드·키·이력을 유지하고 공유64MiB/2,048항목·후보21/조정42세대·한 outer예산/FD를 적용한다. 실제 fence/bootstrap/cutover·원본/원격/서버 인가/API/발행은 활성화하지 않는다.",
+    "scheduled_step": "한정 조정기 소스 인수·공개 보존과 같은 정책의 복구 정리를 완료했다. 다음 기존12/5 13:30에 P1 검색 성장 위험을 함께 재평가하고 v1 public Python/CLI·같은 namespace 재초기화의 실제 fence, 정지/완전 bridge와 운영 진입 최소 계약을 검토한다. 실제 운영 root·서버/API·source writer·원고/발행 활성화는 미완료다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
-    "replan_reason": "이번18:30 회차의 실제18:31 이후 준비 범위 정적 검토를 마쳐 조정기 계약을 채택했다. 기존 리뷰1건 허브4필드 요구·P2/순번1은 유지하며 다음 기존12/5 05:30 첫 결합 후보·13:30 준비 범위 독립 검토로 연결한다. 같은N0/합성 재실험·추가helper를 먼저 늘리지 않고 실제 운영 활성화와 신규 권한 결정은 분리한다.",
+    "replan_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+    "replan_reason": "이번05:30의43대상/독립6군·실제21/42세대/기존796 검증과 소스통합·실제HTTPS 보존을 마쳤다. 새 자기CI는 보존 정리만 실패해 원실패를 유지하고 기존CLI 정책정리/fresh3/3로 보완했다. P2/순번1·다음 기존13:30은 남은 진입/fence·완전 bridge와 P1 성장 재평가로 잇는다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+    "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2408,6 +2564,10 @@
     "synthetic_v2_first_runtime_completed_at": "2026-12-03T20:44:48.840777+00:00",
     "synthetic_v2_formal_review_completed_at": "2026-12-03T20:52:57Z",
     "synthetic_v2_source_integration_revision": "a03366b9b101a2cd9d6b537049c39004656fc303",
-    "synthetic_v2_full_regression_completed_at": "2026-12-03T21:00:41.472422+00:00"
+    "synthetic_v2_full_regression_completed_at": "2026-12-03T21:00:41.472422+00:00",
+    "local_coordinator_first_candidate_in_run": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+    "local_coordinator_source_integration_revision": "aaba42200bed3a03647f69e29aa6765dafeca1fe",
+    "local_coordinator_local_validation_completed_at": "2026-12-04T21:37:30.281008+00:00",
+    "local_coordinator_formal_scope_delivery_completed_at": "2026-12-04T22:03:08.244079Z"
   }
 }

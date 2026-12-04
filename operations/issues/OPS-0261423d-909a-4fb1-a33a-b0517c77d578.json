@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-0261423d-909a-4fb1-a33a-b0517c77d578",
   "uuid": "0261423d-909a-4fb1-a33a-b0517c77d578",
-  "record_version": 12,
+  "record_version": 13,
   "title": "Google 검색 발견을 위한 정규 사이트맵과 Search Console 소유권 연결",
   "type": "search_discovery",
   "created_at": "2026-11-28T11:33:01.778720+00:00",
-  "updated_at": "2026-12-04T09:44:07.053005+00:00",
+  "updated_at": "2026-12-04T21:18:30.756245+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -528,6 +528,13 @@
       "period": "2026-12-03T12:13:22.756837+00:00",
       "result": "12/3 18:35:57 KST 공식 메일에서 Page with redirect 수정 검증의 일부 실패를 확인했다. 11/30에5개 URL 대상으로 시작한 검증의 후속이며 새 실패 URL/잔여 개수는 메일에 없다. 기존5개 원주소와 정규주소는 현재 일반GET 모두200·canonical/사이트맵 일치·HTTP redirect/noindex/refresh 미검출이다. Google의 실제 실패 URL/검증 시점·원인은 아직 미확인이고 콘솔 로그 직접 조회도 완료하지 못했다. 전체 색인 실패나 현재 배포 원인으로 단정하지 않는다.",
       "run_reference": "operations/events/EVT-32bf3b76-875e-427a-bb1a-23a7f691c1c8.json"
+    },
+    "dawn_20261205": {
+      "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+      "new_official_Google_mail": 0,
+      "fresh_Console_or_target_checks": 0,
+      "validation_or_indexing_requests": 0,
+      "Google_reclassification_complete": false
     }
   },
   "recovery": {
@@ -535,18 +542,18 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46141758029",
     "result": "정상 단일 배포의 recovery-copy 작업 성공을 확인했다. 실제 롤백·복원 시험·개인 DB 복구는 수행하지 않았다."
   },
-  "next_action": "기술 수정의 배포·CI·실제HTTPS 확인을 인수했다. 다음12/5 05:30에는 새 Google 재분류/직접 근거만 기존 일감에서 관찰하고, 변화 없는26개 전체 목록·같은검사·배포를 반복하지 않는다. Google 수렴 완료로 닫거나 validation/색인 요청·noindex 변경을 추가하지 않는다.",
+  "next_action": "정규주소 기술 수정의 실제 배포/검증 근거는 유지한다. 이번 새 Google 공식메일0은 재분류 통과가 아니며 실패26·대기9/미검사 target 상태를 보존한다. 다음 기존12/5 13:30 새 근거만 확인하고 같은 Console26개 재열람·validation/색인 요청을 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "canonical_technical_delivery_complete_Google_reclassification_observing",
     "operating_order": null,
-    "next_scheduled_step_at": "2026-12-05T05:30:00+09:00",
-    "next_review_at": "2026-12-05T05:30:00+09:00",
-    "scheduled_step": "12/5 05:30 new Google evidence only; prior technical delivery complete",
-    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
-    "replan_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
-    "replan_reason": "이번18:30 회차에서 정오 이후 메일/API·공유 기록의 새 근거를 한정 검토했다. 새 직접 실기기/펜/보조기기·개인계정/운영동선 근거는 없어 상태·P·담당과 미확인을 유지한다. 현재fcb 기술CI/HTTPS/Chrome 근거를 실사용 완료로 바꾸지 않는다. 다음 기존12/5 05:30 새 근거 관찰·13:30 계획을 잇고 테스트 푸시·반복 검사/배포·기기 접근은 하지 않는다.",
+    "next_scheduled_step_at": "2026-12-05T13:30:00+09:00",
+    "next_review_at": "2026-12-05T13:30:00+09:00",
+    "scheduled_step": "12/5 13:30 새 Google 재분류/직접 근거의 한정 관찰",
+    "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+    "replan_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+    "replan_reason": "이번05:30의 공식메일 증분 조회에서 새 Google 알림0을 확인했다. 기존 실패26·대기9와 정규주소 기술 배포를 구분하고, Console 목록/실시간 검사/재검증/색인 요청은 실행하지 않았다. 다음 기존12/5 13:30 새 근거 검토로 연결한다.",
     "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00"
   }
 }

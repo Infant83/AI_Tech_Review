@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 17,
+  "record_version": 18,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-04T09:44:07.053005+00:00",
+  "updated_at": "2026-12-04T22:06:49.956186+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -244,7 +244,7 @@
     "previous_deployment_reference_before_v3": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46134501113"
   },
   "verification": {
-    "status": "fcb710b5 실제CI 네 작업·예산·HTTPS/Chrome이 성공했다. lazy v1/v2/v3는99,376/98,661/95,684B로 유지됐고 초기86화면 최대99,511B는 기존100,000B gate를 통과했다. lazy v3 hard여유4,316B·98k검토여유2,316B, 초기 화면 최대의 hard여유489B이며 구pin·검색 자료/코어/랭킹·본문/PDF를 보존했다. 장기 성장·실제 기기 관찰은 미완료다.",
+    "status": "초기 briefing100,056/100,093/100,470B 거절의 print-only602B 완화는 DRB와 이른c2 근거로 인수했다. 자기aaba4220의5,576B 소형CI 검증과 실제HTTPS에서86초기화면 최대99,865B/기존100,000B gate·여유135B가 그대로다. lazy v1/v2/v3는99,376/98,661/96,414B·v3 hard여유3,586B/98k검토여유1,586B다. 이번 source-only 통합은 성장0이며 장기 용량·실기기/P1은 미해결이다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -801,13 +801,85 @@
       "prior_technical_proof_reused": true,
       "new_runtime_browser_or_republication": 0,
       "status_priority_owner_preserved": true
+    },
+    "historical_current_header_before_20261205_dawn": {
+      "status": "fcb710b5 실제CI 네 작업·예산·HTTPS/Chrome이 성공했다. lazy v1/v2/v3는99,376/98,661/95,684B로 유지됐고 초기86화면 최대99,511B는 기존100,000B gate를 통과했다. lazy v3 hard여유4,316B·98k검토여유2,316B, 초기 화면 최대의 hard여유489B이며 구pin·검색 자료/코어/랭킹·본문/PDF를 보존했다. 장기 성장·실제 기기 관찰은 미완료다."
+    },
+    "dawn_20261205": {
+      "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+      "event_reference": "operations/issues/events/EVT-c03b567e-755d-4004-9c9b-91e5115f5e56.json",
+      "failure_scope": "initial briefing listing, distinct from deferred v3 closure",
+      "producer_preflight_gzip": {
+        "briefings/en/page/7/index.html": 100056,
+        "briefings/page/6/index.html": 100093,
+        "briefings/page/7/index.html": 100470
+      },
+      "unchanged_hard_gate": 100000,
+      "producer_mitigation": "Pinned Terser5.44.1 printing only; no compression/mangling, readable companions retained. Existing handoff reports602B saved; no new runtime dependency/content/budget change.",
+      "producer_reported_gzip_saved": 602,
+      "DRB_source": "0f947483a079deeba21d365452596bcb38fbc73f",
+      "DRB_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47367312235",
+      "DRB_four_jobs": "success",
+      "DRB_initial_gzip_max": 99864,
+      "current_source": "c2a17f2d76ebfe470abd50ddc89a79d789d0254d",
+      "current_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47375871934",
+      "current_original_workflow_conclusion": "failure_at_recovery_retention_only",
+      "current_payload_and_release_source_digest_CRC_PASS": true,
+      "current_initial_pages": 86,
+      "current_initial_gzip_max": 99865,
+      "current_initial_hard_headroom": 135,
+      "current_lazy_gzip_v1_v2_v3": [
+        99376,
+        98661,
+        96414
+      ],
+      "current_lazy_v3_hard_headroom": 3586,
+      "current_lazy_v3_review98000_headroom": 1586,
+      "current_public_metadata_checked_at": "2026-12-04T20:37:31.833389Z",
+      "current_public_initial_over_limit": {},
+      "frozen_v1_v2_search_core_codec_v3loader_metadata_unchanged": true,
+      "current_hard_refusal_mitigated_public": true,
+      "long_term_growth_or_physical_device_completed": false,
+      "new_ADOPT_build_browser_AST_or_gzip_runtime": 0
+    },
+    "historical_current_header_early_dawn_20261205": {
+      "status": "새 DRB의 초기 briefing 목록100,056/100,093/100,470B 거절은 기존 print-only602B 완화 뒤0f947483 정상 네 작업에서 최대99,864B로 통과했다. 현재공개c2a17f2d의 소형CI·HTTPS metadata는86초기화면 최대99,865B/기존100,000B 상한·여유135B다. lazy v1/v2/v3는99,376/98,661/96,414B·v3 hard여유3,586B/98k검토여유1,586B다. 초기 목록 재발의 현재 공개 거절은 완화됐지만 장기 성장·실기기/P1은 미해결이다."
+    },
+    "own_source_budget_20261205": {
+      "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+      "source_revision": "aaba42200bed3a03647f69e29aa6765dafeca1fe",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47430941973",
+      "attempt": 1,
+      "original_workflow_conclusion": "failure_at_retention_only; separate guarded CLI policy repair complete",
+      "small_validation_checked_at": "2026-12-04T21:55:44.286278Z",
+      "small_ZIP_bytes": 5576,
+      "source_size_digest_CRC_members_PASS": true,
+      "initial_pages": 86,
+      "initial_gzip_max": 99865,
+      "unchanged_initial_hard_gate": 100000,
+      "initial_hard_headroom": 135,
+      "lazy_gzip_v1_v2_v3": [
+        99376,
+        98661,
+        96414
+      ],
+      "lazy_v3_hard_headroom": 3586,
+      "lazy_v3_review98000_headroom": 1586,
+      "source_only_payload_growth_bytes": 0,
+      "initial_maps_equal_prior_c2": true,
+      "snapshot_catalog_articles_and_raw_updates_equal_prior_c2": true,
+      "actual_HTTPS_checked_at": "2026-12-04T21:55:47.308308Z",
+      "public_comparison_checked_at": "2026-12-04T21:56:23.891539+00:00",
+      "three_selected_HTTPS_byte_checks_passed": true,
+      "fresh_browser_or_new_gzip_build": false,
+      "long_term_capacity_or_physical_device_completed": false
     }
   },
   "observation": {
-    "status": "fcb710b5 실제CI 네 작업·예산·HTTPS/Chrome이 성공했다. lazy v1/v2/v3는99,376/98,661/95,684B로 유지됐고 초기86화면 최대99,511B는 기존100,000B gate를 통과했다. lazy v3 hard여유4,316B·98k검토여유2,316B, 초기 화면 최대의 hard여유489B이며 구pin·검색 자료/코어/랭킹·본문/PDF를 보존했다. 장기 성장·실제 기기 관찰은 미완료다.",
-    "period": "2026-12-04T05:23:40.657459+00:00",
+    "status": "초기 briefing100,056/100,093/100,470B 거절의 print-only602B 완화는 DRB와 이른c2 근거로 인수했다. 자기aaba4220의5,576B 소형CI 검증과 실제HTTPS에서86초기화면 최대99,865B/기존100,000B gate·여유135B가 그대로다. lazy v1/v2/v3는99,376/98,661/96,414B·v3 hard여유3,586B/98k검토여유1,586B다. 이번 source-only 통합은 성장0이며 장기 용량·실기기/P1은 미해결이다.",
+    "period": "2026-12-04T22:06:49.956186+00:00",
     "result_scope": "Historical completed vendor minification; current candidate observations are separate below.",
-    "result": "fcb710b5 실제CI 네 작업·예산·HTTPS/Chrome이 성공했다. lazy v1/v2/v3는99,376/98,661/95,684B로 유지됐고 초기86화면 최대99,511B는 기존100,000B gate를 통과했다. lazy v3 hard여유4,316B·98k검토여유2,316B, 초기 화면 최대의 hard여유489B이며 구pin·검색 자료/코어/랭킹·본문/PDF를 보존했다. 장기 성장·실제 기기 관찰은 미완료다.",
+    "result": "초기 briefing100,056/100,093/100,470B 거절의 print-only602B 완화는 DRB와 이른c2 근거로 인수했다. 자기aaba4220의5,576B 소형CI 검증과 실제HTTPS에서86초기화면 최대99,865B/기존100,000B gate·여유135B가 그대로다. lazy v1/v2/v3는99,376/98,661/96,414B·v3 hard여유3,586B/98k검토여유1,586B다. 이번 source-only 통합은 성장0이며 장기 용량·실기기/P1은 미해결이다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -852,7 +924,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
+    "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -864,6 +936,18 @@
       "period": "2026-12-03T10:20:56.918742+00:00",
       "result": "현재62b active v2 gzip98,661B·review선661B초과/hard여유1339B로 같은P1을 진행한다. 악화안을 기각하고 원206행/13필드·UTF16 exact인 columns와 일반backward ref v3 모형95,146B를 한정 후보로 골랐다. loader증가65B를 포함한 첫경로 모형절감3450B이며 지표이동이 아니다. 제품구현·실제검증/배포와 장기용량해결은 미완료다.",
       "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md"
+    },
+    "historical_current_header_before_20261205_dawn": {
+      "status": "fcb710b5 실제CI 네 작업·예산·HTTPS/Chrome이 성공했다. lazy v1/v2/v3는99,376/98,661/95,684B로 유지됐고 초기86화면 최대99,511B는 기존100,000B gate를 통과했다. lazy v3 hard여유4,316B·98k검토여유2,316B, 초기 화면 최대의 hard여유489B이며 구pin·검색 자료/코어/랭킹·본문/PDF를 보존했다. 장기 성장·실제 기기 관찰은 미완료다.",
+      "period": "2026-12-04T05:23:40.657459+00:00",
+      "result": "fcb710b5 실제CI 네 작업·예산·HTTPS/Chrome이 성공했다. lazy v1/v2/v3는99,376/98,661/95,684B로 유지됐고 초기86화면 최대99,511B는 기존100,000B gate를 통과했다. lazy v3 hard여유4,316B·98k검토여유2,316B, 초기 화면 최대의 hard여유489B이며 구pin·검색 자료/코어/랭킹·본문/PDF를 보존했다. 장기 성장·실제 기기 관찰은 미완료다.",
+      "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md"
+    },
+    "historical_current_header_early_dawn_20261205": {
+      "status": "새 DRB의 초기 briefing 목록100,056/100,093/100,470B 거절은 기존 print-only602B 완화 뒤0f947483 정상 네 작업에서 최대99,864B로 통과했다. 현재공개c2a17f2d의 소형CI·HTTPS metadata는86초기화면 최대99,865B/기존100,000B 상한·여유135B다. lazy v1/v2/v3는99,376/98,661/96,414B·v3 hard여유3,586B/98k검토여유1,586B다. 초기 목록 재발의 현재 공개 거절은 완화됐지만 장기 성장·실기기/P1은 미해결이다.",
+      "result": "새 DRB의 초기 briefing 목록100,056/100,093/100,470B 거절은 기존 print-only602B 완화 뒤0f947483 정상 네 작업에서 최대99,864B로 통과했다. 현재공개c2a17f2d의 소형CI·HTTPS metadata는86초기화면 최대99,865B/기존100,000B 상한·여유135B다. lazy v1/v2/v3는99,376/98,661/96,414B·v3 hard여유3,586B/98k검토여유1,586B다. 초기 목록 재발의 현재 공개 거절은 완화됐지만 장기 성장·실기기/P1은 미해결이다.",
+      "period": "2026-12-04T21:18:13.755881+00:00",
+      "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md"
     }
   },
   "recovery": {
@@ -879,19 +963,19 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "이번13:30 새 정상 게시와 정규주소 후보의 예산을 인수했다. 다음 기존 다음12/5 05:30에 active lazy v3 95,684B·hard여유4,316B·98k검토여유2,316B와 실제 초기 화면 성장·새 실사용 근거를 관찰한다. 동일 전체 검사/렌더·배포를 반복하지 않으며 검토98000B 도달이나 새 실제 거절/회귀 때 기존 P1을 재평가한다.",
+  "next_action": "기존P1을 유지한다. 현재aaba의 초기 화면 여유135B와 lazy v3 여유3,586B를 구분해 다음 기존12/5 13:30에 새 성장/거절·실사용과 최소 후속 범위를 재평가한다. 이번 source-only 보존을 장기 용량 해결로 바꾸지 않으며 이미 인수한 완화·전체 빌드/브라우저 검사나 gate·본문 변경을 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "v3_deployed_scoped_validation_complete_observing",
-    "current_scheduled_step_at": "2026-12-04T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-05T05:30:00+09:00",
-    "next_review_at": "2026-12-05T05:30:00+09:00",
+    "state": "initial_listing_recurrence_mitigated_current_gate_pass_growth_observing",
+    "current_scheduled_step_at": "2026-12-05T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-05T13:30:00+09:00",
+    "next_review_at": "2026-12-05T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "12/5 05:30 new capacity/use evidence; unchanged fcb budget proof reused",
-    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
-    "replan_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
-    "replan_reason": "이번18:30 회차에서 정오 이후 메일/API·공유 기록의 새 근거를 한정 검토했다. 새 직접 실기기/펜/보조기기·개인계정/운영동선 근거는 없어 상태·P·담당과 미확인을 유지한다. 현재fcb 기술CI/HTTPS/Chrome 근거를 실사용 완료로 바꾸지 않는다. 다음 기존12/5 05:30 새 근거 관찰·13:30 계획을 잇고 테스트 푸시·반복 검사/배포·기기 접근은 하지 않는다.",
+    "scheduled_step": "12/5 05:30 DRB 초기 목록 완화와 자기aaba source-only 통합의 실제 소형CI/HTTPS 보존을 인수했다. 초기99,865B·여유135B/lazy96,414B는 동일하며 다음13:30 새 성장/거절·실사용과 최소 후속 범위를 재평가한다.",
+    "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+    "replan_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+    "replan_reason": "자기aaba source-only 정상배포/보존과 이전c2의 초기 목록 완화를 구분해 인수했다. 현재 hard 거절은 없지만 여유135B여서 기존P1/관찰을 유지한다. retain-three 원CI failure와 별도 정책 복구는 검색 회귀나 장기 용량 해결이 아니다. 다음 기존13:30 검토를 유지한다.",
     "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00"
   },
   "historical_tuple_v2_acceptance_criteria": [
