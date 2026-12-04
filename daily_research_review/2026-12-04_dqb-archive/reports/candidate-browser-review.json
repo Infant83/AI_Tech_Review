@@ -1,0 +1,17 @@
+{
+  "status": "passed_at_recorded_scopes",
+  "source_revision": "99552f8a28022119b910e018359237cd758af077",
+  "surface": "Authenticated Chrome remote DOM and screenshots of local candidate",
+  "viewports": ["1280x900", "390x844"],
+  "checks": [
+    "Korean and English article headings, separate summaries, original/update/evidence dates and current saved model disclosure were visible.",
+    "Screenshots of both language articles at both widths had no observed overlap or clipping; document and viewport widths matched at390px.",
+    "Language switch routes, citation fragment #ref-1, three APS references and separate PDF open/download links were inspected.",
+    "December4 calendar selection displayed the correct Korean editorial title, summary and separate PDF controls.",
+    "At the actual /AI_Tech_Review/ base path, Korean query returned one matching briefing and the editorial URL; switching English kept the query and returned the corresponding English title and editorial URL. Both completed results were observed after the asynchronous search finished."
+  ],
+  "preview_setup_note": "The first server exposed only the root path and its search remained pending. That temporary server was closed; a read-only preview matching the real site prefix was used for the completed search checks. No site source change was needed.",
+  "limits": ["Candidate browser review is separate from actual HTTPS verification.", "PDF original and public pages were rendered and reviewed in the separate PDF audit; this navigation check does not claim a new PDF render or research reproduction."],
+  "temporary_tabs_closed": true,
+  "viewport_override_reset": true
+}

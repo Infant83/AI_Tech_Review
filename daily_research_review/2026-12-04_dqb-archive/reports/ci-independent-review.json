@@ -1,0 +1,257 @@
+{
+  "status": "passed_at_recorded_scopes",
+  "reviewer": "dqb1204_prose",
+  "checked_at": "2026-12-04T02:22:22.932144+00:00",
+  "source_revision": "99552f8a28022119b910e018359237cd758af077",
+  "workflow_run": 47249058870,
+  "attempt": 1,
+  "job_names": [
+    "build",
+    "deploy",
+    "notify-readers",
+    "recovery-copy"
+  ],
+  "all_four_job_conclusions_success": true,
+  "deployment_evidence": {
+    "adequate_for_actual_publication_at_this_scope": true,
+    "exact_step_identity": "Deploy the verified Pages artifact",
+    "step_metadata_status": "in_progress",
+    "step_metadata_conclusion": null,
+    "step_conclusion_success_not_claimed": true,
+    "completed_deploy_log_exact_revision_created_and_success_reported": true,
+    "matching_Pages_artifact_id": 15797921168,
+    "actual_stable_sealed_HTTPS_exact_revision_verified": true,
+    "reason": "The successful completed run/job, exact action log creation/success/environment URL and actual sealed HTTPS independently establish publication. Stale individual step metadata is recorded rather than relabeled."
+  },
+  "actual_test_totals": {
+    "total": 1429,
+    "pass": 1420,
+    "fail": 0,
+    "skip": 9
+  },
+  "small_artifact_checks": [
+    {
+      "name": "publication-validation",
+      "provider_id": 15797756262,
+      "zip_bytes": 6272,
+      "zip_digest_matched_provider": true,
+      "members": [
+        {
+          "name": "payload-check.json",
+          "sha256": "d8bdb9eeb119115abba699de12a5254b0eb751defc27918714f0480adbad4303",
+          "bytes": 78633,
+          "candidate_JSON_exact": true
+        },
+        {
+          "name": "release-check.json",
+          "sha256": "6588929bb933f6e38c1971562c8edf3c677ffbfa1c8b250ba4b31d5ff17f6842",
+          "bytes": 3202,
+          "candidate_JSON_exact": true
+        },
+        {
+          "name": "report.json",
+          "sha256": "42c80ed49bdbd6ad1953c4225fb33ac2c366907f4f36e7ad34b2086533c55843",
+          "bytes": 10383,
+          "candidate_JSON_exact": true
+        }
+      ]
+    },
+    {
+      "name": "reader-publication-catalog",
+      "provider_id": 15797091254,
+      "zip_bytes": 6856,
+      "zip_digest_matched_provider": true,
+      "members": [
+        {
+          "name": "reader-publications.json",
+          "sha256": "d1d4fd13bf9d379801bb717599a730e272e6a3755adc0780e3aeee56b1668cb4",
+          "bytes": 33043,
+          "candidate_JSON_exact": true
+        }
+      ]
+    }
+  ],
+  "exact_source_blob_checks_recompared": true,
+  "reader_sync": {
+    "synced": 105,
+    "revision": "99552f8a28022119b910e018359237cd758af077",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "recovery_scope": {
+    "CI_verified_revision_files_and_inner_archive_SHA": {
+      "ok": true,
+      "revision": "99552f8a28022119b910e018359237cd758af077",
+      "files": 2999,
+      "bytes": 990966320,
+      "archive_sha256": "3a4776c8aaf42174cc4e6d1184093b94f86269192111cd727047b89816856635"
+    },
+    "current_provider_artifact_id": 15800155191,
+    "outer_provider_ZIP_SHA_distinguished_from_inner_archive_SHA": true,
+    "keep_latest_three": [
+      15800155191,
+      15751687625,
+      15743577940
+    ],
+    "deleted_old_artifacts_from_existing_policy": [
+      15710811387
+    ],
+    "complete_filtered_recovery_listing_count": 3,
+    "matching_recovery_rows_in_received_unfiltered_pages": true,
+    "unfiltered_declared_total": 151,
+    "unfiltered_received_total": 150,
+    "complete_general_artifact_inventory_not_claimed": true,
+    "local_restoration_performed": false
+  },
+  "actual_HTTPS_scope": {
+    "unique_routes": 19,
+    "requests": 20,
+    "cached_response_artifact_routes_rechecked": 18,
+    "stable_before_after_seal_exact_to_candidate": true,
+    "responses": [
+      {
+        "route": "manifest.json",
+        "status": 200,
+        "cached_raw_sha256": "f774799c592db9735dbb94c50e9cf6c56480e1bb4f00070abcc47b8ab9ec9256",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "archive-manifest.json",
+        "status": 200,
+        "cached_raw_sha256": "dc8f97481f35f84c96417329e03dcc234056ca274cb6a8f9b71c74f478231a8e",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "reader-publications.json",
+        "status": 200,
+        "cached_raw_sha256": "d1d4fd13bf9d379801bb717599a730e272e6a3755adc0780e3aeee56b1668cb4",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "reader-updates.json",
+        "status": 200,
+        "cached_raw_sha256": "5db2ec1210dab7f0c5a847bc78c9506ea9cd5221abcd6260517c1242a83e2782",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "assets/search-assets.json",
+        "status": 200,
+        "cached_raw_sha256": "cdac47377055fa61c946d60822f4cfc8365ee7f0c3d5dc3cd96358a01e129b41",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "assets/search-records-v3.json",
+        "status": 200,
+        "cached_raw_sha256": "27beed2965c0f9a94e85929e0db0c49dc75a4b3bd00de270ce8e54c717090097",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "assets/search-records-v2.json",
+        "status": 200,
+        "cached_raw_sha256": "78d37acf1e14ca55a0b8d5214b42012147417afec88900e38980a92dc203e263",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "briefings/2026-12-04/index.html",
+        "status": 200,
+        "cached_raw_sha256": "3f10e234e55a4816c43bd2f9e7693fc6425be60402ab31fe2e30b0c0baad878c",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "briefings/2026-12-04/en/index.html",
+        "status": 200,
+        "cached_raw_sha256": "f564350c1d66ec4e7dbeedcad9aee9e3e0373c83296e2cc61184ab2ced8b1748",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "briefings/index.html",
+        "status": 200,
+        "cached_raw_sha256": "1b5bc7592aafdc71e80e7bd391e18f4cf93d7a43dc983cdb6f3944d9a82ea4df",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "briefings/en/index.html",
+        "status": 200,
+        "cached_raw_sha256": "34548b3e59a6b77319af5a90d484d52cef4c2d2113891fcb1a88c3eae01bd3b4",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "archive/index.html",
+        "status": 200,
+        "cached_raw_sha256": "ab92de72e2c90f5f5c7e636f7ac7370cbfeb38030c6cba3615ae4cd9f78c6ac4",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "archive/en/index.html",
+        "status": 200,
+        "cached_raw_sha256": "12434eb79dbe7c2ff41833d37627a9eb1addcaed2e1311f6303afe0a42f91718",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "index.html",
+        "status": 200,
+        "cached_raw_sha256": "1240647612139fa0ad252ea06c798034081b68c6e89d50f919cbd74cbdc20f5a",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "en/index.html",
+        "status": 200,
+        "cached_raw_sha256": "a876dbe93fe5c6821659a981e81fb025c0f39385222aa038afdb1135a44d6992",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "archive/files/2026-12-04-daily-quantum-brief.pdf",
+        "status": 200,
+        "cached_raw_sha256": "ed94ad33982ed3ed6a88d511ac2f0e30114b265bc3e396c3062ca795654dea63",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "assets/briefings.css",
+        "status": 200,
+        "cached_raw_sha256": "27a081843b4e986f4913ab67895fdd9f69ed0af683dee04cea7e5e9c2a339372",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      },
+      {
+        "route": "assets/site-search.js",
+        "status": 200,
+        "cached_raw_sha256": "9a1a3260dca7f7e7211988e1f1cbd086f313078aa712438e0b528146ba798629",
+        "sealed_bytes_matched_after_only_recorded_edge_changes": true
+      }
+    ],
+    "PDF_sha256": "ed94ad33982ed3ed6a88d511ac2f0e30114b265bc3e396c3062ca795654dea63",
+    "PDF_bytes": 230984
+  },
+  "browser_evidence": {
+    "root_record_checked": true,
+    "status": "passed_actual_bilingual_live_review",
+    "viewports": [
+      "1280x900",
+      "390x844"
+    ],
+    "own_independent_browser_operation": false,
+    "scope": "Root recorded actual bilingual desktop/mobile, language switching, citations, calendar/search and separate PDF destinations; no new browser operation by this independent auditor."
+  },
+  "bindings": {
+    "ci-publication-review.json": "c2df24d12c053ce0863fce1e69cd5da403868af1bb7614d04a129b231d8c56b5",
+    "live-verification.json": "108309f0f5cd206c10e634032ba21eff69c0cb7f050fee50de83d8b6b2d0d9a4",
+    "browser-live-review.json": "af724cfb9e270edf9c85519a81bba100714a75a5ede01a35d7f600a8f519a6b9",
+    "candidate-independent-review.json": "5c69d608c3952b7bce8095902fa7a7ce48221586a26dc55f9f01d61ba1930dfe",
+    "ci-run47249058870/run-final.json": "17f07dbb6f8ec75a92e88ca70df577a9ec15ece704c35447c6c434e9bf34dd90",
+    "ci-run47249058870/jobs-final.json": "205c53a6ae0ea1c0d3daeaf70a9a981d14454ae91590f0db27c96fbb4f2da279",
+    "ci-run47249058870/artifacts-final.json": "8a06a671f1438d3885ddba270bde8aa24aa28418dd17070b8099e2f410a02dae",
+    "ci-run47249058870/build.log": "006c7259777a786c2ce40ab0a5e0a6dbddb086a0a4d76f7a2d6fb91948ced53c",
+    "ci-run47249058870/deploy.log": "0b7cf0bfb63b67fc6ae7a995496060d729c0835b733e1d36219d59826aab863a",
+    "ci-run47249058870/notify-readers.log": "f25575588a6f7b57d6c2b54092089c17a44312c6356c05b9753d821eb27020bc",
+    "ci-run47249058870/recovery-copy.log": "f27db08d5eb339c06114141cf2f318be293a7f2a43897d554611e389bd668866",
+    "ci-run47249058870/retention-after-filtered.json": "f6581f4e4e94d7cc003148b83c8e2c587dbd564664431f8e17525a370da753b6",
+    "ci-run47249058870/retention-after-unfiltered.json": "a581baaec0869e89661a6c85dc330eb4ea5172a2e80b0446ce6dd08462c9fd24"
+  },
+  "limits": [
+    "Provider individual-step metadata remains in_progress/null even though all four jobs and run completed successfully; no blanket claim of successful individual step conclusions.",
+    "Two small metadata ZIPs and saved logs/HTTPS responses were checked. Full Pages/recovery binary artifacts were not downloaded or restored locally. Recovery inner archive verification remains a CI execution result.",
+    "General artifact inventory total151 vs received150 is incomplete; only the complete filtered recovery listing and matching recovery rows in received general pages support the recorded latest-three scope.",
+    "No new local build, test suite, full-tree hash, PDF render, deployment, retention mutation, reader sync or scientific experiment was performed."
+  ]
+}

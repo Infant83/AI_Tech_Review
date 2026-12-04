@@ -14,4 +14,10 @@
 | [한국어](reports/briefing_ko.md) · [English](reports/briefing_en.md) · [제목·별도 요약](reports/editorial-metadata.json) | 날짜별 짧은 편집글 원고 |
 | [Ahn 원문 대조](reports/source-ahn.json) · [나머지 근거](reports/source-secondary.json) | 실제 읽은 범위·조건·판본·권리 |
 
-출처 대조와 한영·PDF 검토는 원 연구의 수치 실험 재현이나 별도 사람 심사·독자 평가를 뜻하지 않는다. 등록·후보·배포·실제 공개 확인은 별도 단계로 기록한다. 이 준비 기록만으로 실제 공개 완료를 주장하지 않는다.
+출처 대조와 한영·PDF 검토는 원 연구의 수치 실험 재현이나 별도 사람 심사·독자 평가를 뜻하지 않는다. 등록·후보·배포·실제 공개 확인의 증거는 아래 기록에 연결한다.
+
+## 실제 공개 확인
+
+[한글 편집글](https://infant83.io/AI_Tech_Review/briefings/2026-12-04/)·[English](https://infant83.io/AI_Tech_Review/briefings/2026-12-04/en/)의 실제 HTTPS·Chrome 화면을 확인하고, [공개 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-04-daily-quantum-brief.pdf)의 파일 내용·크기·SHA256을 대조했다. 배포 커밋은 `99552f8a28022119b910e018359237cd758af077`, [실제 Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/47249058870)의 build·deploy·recovery-copy·notify-readers 네 작업은 모두 성공했다. 검사는 1429건 중 1420건 통과·9건 제외·실패 0건이다.
+
+기존 기사·PDF 2,252개 경로와 기존 아카이브 항목·리뷰 목록·독자 카탈로그를 보존했다. 새 DQB 한 건을 더해 아카이브 224건·리뷰 62편·독자 카탈로그 105건이다. 한영 일반·모바일·언어 이동·인용·달력·검색과 별도 PDF 경로를 확인했다. 실제 공개 PDF는 위 검수본의 bytes·SHA256과 일치한다. 원 연구를 재현하거나 복구 사본을 로컬에서 복원한 검증으로 표현하지 않는다. 구체적인 범위는 [CI](reports/ci-publication-review.json)·[HTTPS](reports/live-verification.json)·[화면](reports/browser-live-review.json)·[독립 확인](reports/ci-independent-review.json)을 따른다.

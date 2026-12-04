@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "status": "passed_actual_four_job_CI_small_artifacts_recovery_and_reader_checks",
+  "checked_at_UTC": "2026-12-04T02:19:55.454907+00:00",
+  "reviewer": "root",
+  "source_revision": "99552f8a28022119b910e018359237cd758af077",
+  "workflow_run": 47249058870,
+  "attempt": 1,
+  "workflow_URL": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47249058870",
+  "topics": [
+    "2026-12-04-daily-quantum-brief"
+  ],
+  "baseline_derived_expectations": {
+    "baseline_revision": "ad906c3e5e82e6699da4c4b2941d9e0a53310545",
+    "baseline_catalog_sha256": "e5381fae53754e74eb1ef3e12af4ead5e455596fc2115cb6de3f9befe608553c",
+    "baseline_snapshot_sha256": "6521de1aa14832061488938ddd7aea4e7ac13059e281c6f37df100eaeaa2fc65",
+    "baseline_counts": {
+      "archive": 223,
+      "external": 1,
+      "publications": 105,
+      "reviews": 62
+    },
+    "added_archive_identities": [
+      "2026-12-04-daily-quantum-brief"
+    ],
+    "expected_catalog_articles": 105,
+    "expected_release_counts": {
+      "archive": 224,
+      "external": 1,
+      "publications": 105,
+      "reviews": 62
+    },
+    "exact_one_archive_addition_and_unchanged_existing_identities": true
+  },
+  "jobs": [
+    {
+      "id": 144759751527,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144763274837,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144763570383,
+      "name": "notify-readers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144763570619,
+      "name": "recovery-copy",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "deployment_evidence": {
+    "job_conclusion": "success",
+    "step_name": "Deploy the verified Pages artifact",
+    "step_metadata_status": "in_progress",
+    "step_metadata_conclusion": null,
+    "completed_job_log_created_exact_revision": true,
+    "completed_job_log_reported_deployment_success": true,
+    "completed_job_log_sha256": "0b7cf0bfb63b67fc6ae7a995496060d729c0835b733e1d36219d59826aab863a",
+    "limitation": "Provider step metadata retained in-progress/null conclusions despite completed successful job; exact-step identity, exact-source completed action log and actual sealed HTTPS are checked separately."
+  },
+  "test_suites": [
+    {
+      "name": "python_publication_search_preservation",
+      "total": 794,
+      "pass": 793,
+      "fail": 0,
+      "skip": 1,
+      "summary": "OK (skipped=1)"
+    },
+    {
+      "name": "multilingual_search",
+      "total": 23,
+      "suites": 0,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "reader_controls",
+      "total": 252,
+      "suites": 0,
+      "pass": 244,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 8,
+      "todo": 0
+    },
+    {
+      "name": "lecture_reader",
+      "total": 246,
+      "suites": 0,
+      "pass": 246,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "backend_authorization",
+      "total": 100,
+      "suites": 0,
+      "pass": 100,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    },
+    {
+      "name": "portable_media",
+      "total": 14,
+      "suites": 0,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skip": 0,
+      "todo": 0
+    }
+  ],
+  "test_totals": {
+    "total": 1429,
+    "pass": 1420,
+    "fail": 0,
+    "skip": 9
+  },
+  "actual_small_artifact_checks": [
+    {
+      "name": "publication-validation",
+      "provider_id": 15797756262,
+      "zip_bytes": 6272,
+      "zip_sha256": "d84c055b8847e857cd25eb5a074b504f59459af56f212f96c265512a69efa30e",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "report.json",
+          "bytes": 10383,
+          "sha256": "42c80ed49bdbd6ad1953c4225fb33ac2c366907f4f36e7ad34b2086533c55843",
+          "candidate_differing_top_level_keys": []
+        },
+        {
+          "name": "release-check.json",
+          "bytes": 3202,
+          "sha256": "6588929bb933f6e38c1971562c8edf3c677ffbfa1c8b250ba4b31d5ff17f6842",
+          "candidate_differing_top_level_keys": []
+        },
+        {
+          "name": "payload-check.json",
+          "bytes": 78633,
+          "sha256": "d8bdb9eeb119115abba699de12a5254b0eb751defc27918714f0480adbad4303",
+          "candidate_differing_top_level_keys": []
+        }
+      ]
+    },
+    {
+      "name": "reader-publication-catalog",
+      "provider_id": 15797091254,
+      "zip_bytes": 6856,
+      "zip_sha256": "1a3291ed5863229130930fd0e4f633d79dd866bd9148558207a01d73716229e7",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "reader-publications.json",
+          "bytes": 33043,
+          "sha256": "d1d4fd13bf9d379801bb717599a730e272e6a3755adc0780e3aeee56b1668cb4",
+          "candidate_differing_top_level_keys": []
+        }
+      ]
+    }
+  ],
+  "exact_source_blob_checks": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 8247,
+      "sha256": "c13c905dca9df1843e32b7d6d91c9ff3021631fb889ad733a5b53af7758645fd",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_backup.py",
+      "bytes": 11375,
+      "sha256": "bdc70fc97b4a75bc5a38597ce4d0ba0f2b2d584ae5493f4a8fa9e4e9c22f1d8f",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_artifact_retention.py",
+      "bytes": 11621,
+      "sha256": "7be88b248e19921f2584c3895352084b273d9c1ef83aaa61c4f881cfc4675354",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/reader_engagement_publish.py",
+      "bytes": 42918,
+      "sha256": "f2942288002234a7abecf50156bd6ca3b8a32e970cea8c10a05ce8046aa9a674",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/requirements-listing-images.txt",
+      "bytes": 15,
+      "sha256": "91479c3a6f15a6895a3cb1543ef75a17d86899b818ecb22f799af9eda0e66228",
+      "exact_commit_blob_matches": true
+    }
+  ],
+  "release_check": {
+    "ok": true,
+    "blockers": [],
+    "counts": {
+      "archive": 224,
+      "external": 1,
+      "publications": 105,
+      "reviews": 62
+    }
+  },
+  "payload_check": {
+    "ok": true,
+    "failures": [],
+    "warnings": [
+      "Lazy metadata search exceeds the 80KB growth warning",
+      "Public artifact exceeds 800MB; finish media migration before Pages capacity is exhausted"
+    ],
+    "lazy_search_gzip_bytes": 99376,
+    "public_artifact_bytes": 989428531
+  },
+  "full_public_validator": {
+    "validated_files": 2999,
+    "articles": 105
+  },
+  "recovery": {
+    "from_pages_verification": {
+      "ok": true,
+      "revision": "99552f8a28022119b910e018359237cd758af077",
+      "files": 2999,
+      "bytes": 990966320,
+      "archive_sha256": "3a4776c8aaf42174cc4e6d1184093b94f86269192111cd727047b89816856635"
+    },
+    "provider_outer_ZIP_digest_is_distinct_from_inner_archive_SHA": true,
+    "retention_result": {
+      "ok": true,
+      "status": "applied",
+      "keep": [
+        15800155191,
+        15751687625,
+        15743577940
+      ],
+      "delete": [
+        15710811387
+      ],
+      "applied": true,
+      "deleted": [
+        15710811387
+      ],
+      "listingAttempts": 2,
+      "currentArtifactVerified": true
+    },
+    "filtered_listing_complete_and_received_unfiltered_recovery_rows_match": true,
+    "pagination_evidence": [
+      {
+        "key": "jobs",
+        "declared_total": 4,
+        "received_rows": 4,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "All declared rows received"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 4,
+        "received_rows": 4,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "All declared rows received"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 3,
+        "received_rows": 3,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "All declared rows received"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 151,
+        "received_rows": 150,
+        "pages": 2,
+        "exact_total_match": false,
+        "scope": "Recovery entries cross-matched with exact filtered listing; incomplete general-artifact count coverage is not claimed"
+      }
+    ],
+    "latest_three_retained_ids": [
+      15800155191,
+      15751687625,
+      15743577940
+    ],
+    "old_metadata_preserved": true
+  },
+  "actual_reader_sync": {
+    "synced": 105,
+    "revision": "99552f8a28022119b910e018359237cd758af077",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "limits": [
+    "Only the two small metadata ZIPs were downloaded by the preceding evidence collector; full Pages/recovery binaries were not downloaded or restored locally. A general-artifact count/received-row discrepancy does not establish complete general-artifact metadata coverage.",
+    "Recovery verification and the inner archive SHA are CI results, not an independent local restoration.",
+    "Actual HTTPS and browser checks are separate evidence.",
+    "This helper analyzes already collected evidence only. It performs no provider call, local test/build/render/package, CI rerun, retention mutation or manual reader sync."
+  ]
+}
