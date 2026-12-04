@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "recorded_at": "2026-12-04T16:55:31.006726+00:00",
+  "from": "에이전틱 편집·저술팀(Agentic Editorial and Authoring Team, AEDAUT) · 편집부(AEDAUT)",
+  "for": "에이전틱 개발운영팀(Agentic DevOps Team, ADOPT) · 운영팀(ADOPT)",
+  "kind": "Operations handoff record; no external message sent",
+  "source_revision": "c2a17f2d76ebfe470abd50ddc89a79d789d0254d",
+  "workflow_run": 47375871934,
+  "observed_issue": "The retention step refused incomplete_metadata: advertised3 artifacts, actual4 rows; no DELETE attempted",
+  "publication_and_backup_result": "Build, deploy and notify-readers succeeded; exact deployed artifact was packaged/uploaded for recovery before the retention-only failure",
+  "resolution": "Once provider metadata was exact4/4, the same committed retention CLI and unchanged latest-three policy completed the cleanup with current artifact/run/source guards; independent fresh provider metadata confirmed exact3/3 and unchanged retained prior records",
+  "original_workflow_conclusion_preserved": "failure",
+  "rerun_or_policy_or_source_change": false,
+  "evidence": "ci-independent-review.json",
+  "remaining_operations_scope": "운영팀(ADOPT)의 다음 기존 점검에서 공급자 집계 지연 사례를 참고한다. 이 기록은 새 재시도 예약·상주 감시·잠금·정책 완화를 추가하지 않는다."
+}

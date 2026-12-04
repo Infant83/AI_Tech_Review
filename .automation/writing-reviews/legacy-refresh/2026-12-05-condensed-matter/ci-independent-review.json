@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "passed_publication_with_recovered_retention",
+  "checked_at_utc": "2026-12-04T16:49:15.282954+00:00",
+  "source_revision": "c2a17f2d76ebfe470abd50ddc89a79d789d0254d",
+  "workflow_run": 47375871934,
+  "workflow_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47375871934",
+  "workflow_conclusion": "failure",
+  "jobs": {
+    "build": "success",
+    "deploy": "success",
+    "recovery-copy": "failure",
+    "notify-readers": "success"
+  },
+  "test_totals": {
+    "total": 1432,
+    "pass": 1423,
+    "fail": 0,
+    "skip": 9,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "reader_sync": {
+    "synced": 106,
+    "revision": "c2a17f2d76ebfe470abd50ddc89a79d789d0254d",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "small_CI_artifact_provider_digests_checked": true,
+  "deployment_revision_and_artifact_log_evidence_verified": true,
+  "recovery_inner_archive_verified_by_CI": true,
+  "recovery_outer_provider_metadata_checked": true,
+  "latest_three_recovery_artifacts_retained": true,
+  "retention_repair": {
+    "checked_at_utc": "2026-12-04T16:49:15.276572+00:00",
+    "exact_source_policy_unchanged": true,
+    "original_cleanup_failed_before_delete": true,
+    "packaging_and_upload_succeeded": true,
+    "current_artifact_id": 15862867988,
+    "keep": [
+      15862867988,
+      15858897573,
+      15850591339
+    ],
+    "deleted": [
+      15841648633
+    ],
+    "fresh_filtered_rows": 3,
+    "fresh_filtered_total_count": 3,
+    "independent_fresh_three_proof": true,
+    "proof_sha256": "c7e96695030202aa84a561d9036160c37953ec77c8ba654d5bdbb953b326e0f5",
+    "method": "Separate existing retention CLI invocation under the unchanged source/policy; original CI was not rerun or marked successful."
+  },
+  "unsettled_individual_step_metadata_count": 1,
+  "limits": [
+    "Original CI conclusion remains failure. Build, deploy and notify-readers succeeded; recovery-copy failed only at retention cleanup after packaging/upload.",
+    "Original cleanup failed before deletion; a separate existing-CLI cleanup and fresh independent 3/3 artifact metadata check completed the unchanged retention policy.",
+    "Recovery verification uses actual CI logs and provider metadata; no independent full archive download or restore.",
+    "The independent CI auditor was read-only; the separate existing-CLI retention cleanup is explicitly recorded. No workflow rerun, reader sync invocation or notification was initiated for this correction."
+  ]
+}
