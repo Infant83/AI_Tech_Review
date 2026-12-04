@@ -1,0 +1,191 @@
+{
+  "issue_date": "2026-12-04",
+  "evidence_access_date": "2026-12-04",
+  "review_team": "AEDAUT",
+  "independent_reviewer_role": "Power-flow arithmetic, primary references, bilingual editorial and listing review",
+  "human_line_by_line_review_established": false,
+  "scientific_result": "pass",
+  "scientific_errata": [],
+  "exercise_read_scope": "All three original PDF pages directly extracted and read: three-bus network, reduced matrix and units, probability definitions, interval and model-error rules, solution table, boundary diagram, timing and source notes. Visual and technical PDF review is separately recorded.",
+  "interpretive_qualifications": [
+    "The joint probability j determines only flow magnitude. In this specific input/model the positive direction follows classically from x1=2x2>0. The original sign-measurement statement is qualified for general cases without such prior information; reference/phase-sensitive measurements may then be needed.",
+    "Reusing the normalized input means reusing its specification/preparation circuit and probability estimate. Each measured trial needs a fresh prepared register; it is not reuse of a measured state."
+  ],
+  "calculation": {
+    "script": "verify_exercise.py",
+    "results": "calculations.json",
+    "method": "Exact standard-library Fraction arithmetic for two-by-two solves, DC balance, joint probability and interval/decision propagation. No MATPOWER, AC solver, HHL circuit, simulator, QPU or measured runtime.",
+    "checks": [
+      "The reduced matrix is symmetric positive definite with eigenvalues1 and3, condition number3 and inverse(1/3)[[2,1],[1,2]].",
+      "Injections90/180MW give b=(.09,0)/(.18,0)rad and x=(.06,.03)/(.12,.06)rad. Monitored1-to-2 flows are30/60MW. The two other line flows and slack injections satisfy the full nodal balances.",
+      "Both normalized inputs point along(1,0), and successful outputs are(2,1)/sqrt5. With specified inverse-rotation constant C=1, r=5/9, conditional projection s=1/10 and j=1/18. j=r*s is a conditional probability identity, not statistical independence.",
+      "j=(x1−x2)^2/(2||b||^2) gives |F|=1000||b||sqrt(2j). MW/rad multiplied by the classically retained rad input norm gives MW. In general the formula must retain C; matrix rescaling and inverse-rotation normalization must be tracked together.",
+      "The supplied j interval[.045,.080] gives sqrt(2j) in[.3,.4]. DC intervals[27,36]/[54,72]MW expand by the assumed bounded5MW error to[22,41]/[49,77]MW. Decisions are pass/refine analysis. Exact classical intervals[25,35]/[55,65] give pass/alarm.",
+      "A strict alarm for180MW needs L>121/2592≈.0466820987654. At equality the conservative lower physical bound is exactly50MW and strict overload is not certified. The current.045 lower bound fails.",
+      "The same assumed j interval governs both proportional input plans. Applying two known monotone scale maps does not create a second independent confidence event.",
+      "Synthetic totals are1+.2=1.2s versus1+2+4000/500=11s. With4000 total attempts including failed flags and other costs unchanged, the8s deadline requires at least800attempts/s. Precision changes require a new attempt/depth budget.",
+      "The related review matrix[[2,1],[1,2]] has the same spectrum and computational-basis solution probabilities but the opposite relative sign and different difference-mode projection. This cross-reading was checked classically."
+    ],
+    "file_bindings": [
+      {
+        "path": "verify_exercise.py",
+        "bytes": 7336,
+        "sha256": "2478f030a94549a816513a8aec94613e191857fb660bafae16ae2075f0c07051"
+      },
+      {
+        "path": "calculations.json",
+        "bytes": 7043,
+        "sha256": "a805e0014778ed231e484473eba1f6dc48762e5de1b71b8872b70f239f99fe30"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "reference": 1,
+      "bibliography": "R. D. Zimmerman and C. E. Murillo-Sánchez, MATPOWER User’s Manual, Version 7.0 (2019), Sec. 4.2 (accessed 4 December 2026).",
+      "url": "https://matpower.app/manual/matpower/DCPowerFlow.html",
+      "manual_front_url": "https://matpower.app/manual/matpower/",
+      "official_citation_url": "https://matpower.app/manual/matpower/Citingmatpower.html",
+      "manual_version_DOI": "https://doi.org/10.5281/zenodo.3251118",
+      "related_section_url": "https://matpower.app/manual/matpower/DCModeling.html",
+      "version": "The actually linked HTML manual front identifies Version7.0, dated20June2019. This is not a latest-release or installed-software claim.",
+      "actual_read_scope": "Complete Sec.4.2, manual front and official manual-citation guidance. Related Sec.3.7 visible text and displayed expressions were read for lossless branches, near-unit voltage magnitudes, small angle differences, nodal balance and branch equation3.29. All transformer/tap derivation images were not independently audited.",
+      "claim_boundary": "Supports the reduced reference-bus linear model and angle-to-flow context. The toy network and assumed5MW error bound are not measured or validated by this documentation; MATPOWER was not run."
+    },
+    {
+      "reference": 2,
+      "bibliography": "A. W. Harrow, A. Hassidim, and S. Lloyd, Quantum algorithm for linear systems of equations, Phys. Rev. Lett. 103, 150502 (2009).",
+      "url": "https://doi.org/10.1103/PhysRevLett.103.150502",
+      "original_source_url": "https://arxiv.org/abs/0811.3171",
+      "technical_text_url": "https://arxiv.org/pdf/0811.3171v3",
+      "metadata_url": "https://api.crossref.org/works/10.1103/PhysRevLett.103.150502",
+      "published_online": "2009-10-07",
+      "preprint_history": "v1 submitted19November2008; v3 revised30September2009.",
+      "actual_read_scope": "Official arXiv record and v3 author PDF pages1–3: access/input assumptions, normalized solution versus full output, phase estimation, inverse rotation, successful-flag normalization and observable readout. Selected page4 discussion on matrix assumptions/preconditioning was read. Journal metadata was checked against publisher-deposited Crossref; full appendix/error/complexity proofs were not audited.",
+      "claim_boundary": "Provides the ideal algorithm and its input/output/resource conditions, not a power-grid implementation or the exercise’s probability interval and runtime. No original result was independently reproduced."
+    },
+    {
+      "reference": 3,
+      "bibliography": "S. Barz, I. Kassal, M. Ringbauer, Y. O. Lipp, B. Dakić, A. Aspuru-Guzik, and P. Walther, A two-qubit photonic quantum processor and its application to solving systems of linear equations, Sci. Rep. 4, 6115 (2014).",
+      "url": "https://doi.org/10.1038/srep06115",
+      "original_source_url": "https://arxiv.org/abs/1302.1210",
+      "technical_text_url": "https://arxiv.org/pdf/1302.1210v1",
+      "publisher_url": "https://www.nature.com/articles/srep06115",
+      "metadata_url": "https://api.crossref.org/works/10.1038/srep06115",
+      "published_online": "2014-08-19",
+      "preprint_history": "The5February2013 preprint title is Solving systems of linear equations on a quantum computer. The formal2014 publication uses the longer processor title cited above. All seven author names/order, including Dakić and Aspuru-Guzik, were checked.",
+      "actual_read_scope": "Official arXiv record and selected v1 PDF pages1–5: theory, optimized two-qubit/two-CNOT circuit, heralding ancilla photons, destructive second gate, output tomography/results and discussion. Official publisher metadata, abstract/introduction as returned by the indexed publisher page and publisher-deposited Crossref were read. Appendix derivations and data were not audited or reproduced.",
+      "claim_boundary": "Actual small photonic proof of principle, not a grid demonstration, scalable general-matrix hardware budget or the stated4000-trial/500-per-second performance. The2017 publisher erratum concerns licensing; no third-party result figure is reused here."
+    }
+  ],
+  "evidence_separation": [
+    "The distribution operator, line coefficients, injections, alarm limit, model-error allowance, interval and time budgets are educational synthetic inputs.",
+    "The5MW allowance is a bounded-model assumption; shot reduction does not remove it. A real bound and its confidence would need separate validation. Adding this bound to a monotone-transformed statistical interval is not combining two Gaussian standard errors.",
+    "The95% interval is supplied; no new measurement counts or confidence-interval calculation was performed. Classical exact arithmetic removes numerical error in this toy, not DC-model error.",
+    "The alarm predicate is strictly above50MW. An interval crossing or merely touching the lower alarm boundary cannot establish that all allowed values exceed it.",
+    "A single logical solution qubit is not a complete HHL resource count. Input/matrix access, phase estimation, controlled rotation, flags, measurement and errors require separate resources.",
+    "Fixed-network factorization and proportional-RHS rescaling are available to the classical baseline. Future comparisons require the same output, error/model assumptions and total costs; achieving8s alone does not beat the1.2s baseline.",
+    "AC-flow and metering validation, larger-network benchmarks and proposed quantum trials have not been performed. The manuscript’s operational suggestions are future evaluation proposals."
+  ],
+  "related_readings_reviewed": [
+    {
+      "title": "Quantum algorithms review: linear-system and observable example",
+      "ko_url": "https://infant83.io/AI_Tech_Review/reviews/2026-11-24_quantum-algorithms-principles-applications/index.html",
+      "en_url": "https://infant83.io/AI_Tech_Review/reviews/2026-11-24_quantum-algorithms-principles-applications/en/index.html",
+      "actual_read_scope": "Both source editions, lines86–94: matrix[[2,1],[1,2]], solution(2/3,−1/3), normalized state and observable distinction, HHL spectrum/resources and QSVT context.",
+      "connection": "Opposite off-diagonal signs give a distinct relative solution sign despite equal eigenvalues/conditioning and computational-basis probabilities. This makes the readout basis depend on the requested physical observable. No hardware result is transferred."
+    }
+  ],
+  "editorial_review": {
+    "status": "pass",
+    "files": [
+      {
+        "language": "ko",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-12-04_dqe-archive/reports/briefing_ko.md",
+        "link": "../../reports/briefing_ko.md",
+        "bytes": 8423,
+        "sha256": "1060f437af3a8e33196e044fa56ebcc0b51252a596e6218929ecf8345c2c094c"
+      },
+      {
+        "language": "ko",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-12-04_dqe-archive/reports/briefing_ko.html",
+        "link": "../../reports/briefing_ko.html",
+        "bytes": 8805,
+        "sha256": "434ea974f79a4eaa331172f6017d68bcfbe4c6c89fd14aaf23ef971f705fdd03"
+      },
+      {
+        "language": "en",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-12-04_dqe-archive/reports/briefing_en.md",
+        "link": "../../reports/briefing_en.md",
+        "bytes": 8659,
+        "sha256": "7604e9ae900d7881814f9dd7932c29fb71ef615f643bba6e9365a267e0ae58be"
+      },
+      {
+        "language": "en",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-12-04_dqe-archive/reports/briefing_en.html",
+        "link": "../../reports/briefing_en.html",
+        "bytes": 9049,
+        "sha256": "03c1c7b383ba2d6359cc5143b379d8271ba37879c5586a1fd85212bd3e7697f8"
+      }
+    ],
+    "title_ko": "정규화된 해를 전력 경보로 바꾸려면",
+    "title_en": "From a normalized state to a power-flow alarm",
+    "listing_summary_ko": "정규화된 해에서 선로 전력을 복원한다. 측정·모형 오차와 과부하 경계를 살피고 고전·양자 해법의 전체 시간을 비교하는 15분 문제다.",
+    "listing_summary_en": "Recover line flow from a normalized quantum state, test measurement and model uncertainty against an overload threshold, and compare total solver times in a 15-minute exercise.",
+    "registered_listing": {
+      "path": "archive/entries/2026-12-04-daily-quantum-exercise.json",
+      "link": "../../../../archive/entries/2026-12-04-daily-quantum-exercise.json",
+      "bytes": 864,
+      "sha256": "511240951803d1592b38a8987f77ba1975a2c5aca7ce20f3c47b8a2c9dc99bd9",
+      "scope": "Actual registered KO/EN titles and revised concise summaries exactly match the independently approved listing-only revision; original date/ID and PDF retained."
+    },
+    "checks": [
+      "Both complete final language manuscripts were independently read. Their opening connects normalized-state output to physical MW, error interval and operational deadline without numerical solutions.",
+      "Titles and separate summaries explain the task without solved values or adoption verdicts. Registered metadata exactly matches the reviewed values.",
+      "Each compiled edition has one initially closed details element. Numerical solutions, probability recovery, intervals, strict threshold, timing, state/input construction and adoption decisions are inside it; PDF problem/solution/editorial page guidance comes first.",
+      "The equations preserve the specified inverse-rotation constant, conditional j identity and classical input norm with MW/rad and rad units. Both plans share a normalized input, while every attempted measurement uses a fresh preparation.",
+      "The general sign-readout statement is qualified: j alone gives magnitude, but the particular known B,b imply positive flow. This qualification also appears in the public appendix; no numerical result was corrected.",
+      "The model bound is deterministic and distinct from shot uncertainty. The statistical interval and timing are supplied synthetic inputs. Equality at the alarm boundary does not establish strict overload.",
+      "Classical factorization/proportional-RHS reuse, failed flags, full quantum resources and future matched-output comparisons are retained. An800/s threshold for8s alone does not beat the1.2s classical baseline.",
+      "The outside-details related paragraph stays conceptual: the earlier positive-off-diagonal matrix changes relative sign and the difference-mode observable. Both actual linked language sections were read; no QPU result is transferred.",
+      "References occur in first-use order1–3. Manual7.0 credits, all HHL/Barz authors, formal title words and journal years agree with the PDF. The two original arXiv URLs remain distinct from their published DOIs. The manual apostrophe is a typographic variant between web and PDF.",
+      "Rendered AI paragraphs match the frozen four-role gpt-6.1-sol/ultra record. No private role participant identifiers are included."
+    ],
+    "AI_model_provenance": {
+      "link": "../ai-model-provenance.json",
+      "bytes": 737,
+      "sha256": "15c2b16c6e5aeb44d843d23c4f721e9c88f5c4f8695a501073467e223f216016",
+      "scope": "Four actual editorial role client-setting records; no private conversation identifiers."
+    },
+    "PDF_reference_check": {
+      "path": "../../dist/2026-12-04-daily-quantum-exercise.pdf",
+      "bytes": 620732,
+      "sha256": "c105282cec6ad59ef69978b331b53ddf4db797aaf310181a1576af09bac06560",
+      "scope": "Public appendix page4 directly extracted/read. Three bibliography entries match source words/credits/versions with only straight-versus-curly manual apostrophe typography; both original arXiv URLs, original MATPOWER page and two published DOIs are retained. Sign/input-reuse qualifications and model disclosure agree with both web editions. Whole-PDF visual/technical checks are separately recorded.",
+      "completed_at_utc": "2026-12-04T13:46:21Z"
+    },
+    "review_limit": "Independent agent science/editorial review is distinct from human reader testing, whole-PDF rendering, browser layout QA and final live-publication checks.",
+    "final_review_completed_at_utc": "2026-12-04T13:46:21Z",
+    "listing_only_revision_review": {
+      "status": "pass",
+      "completed_at_utc": "2026-12-04T13:51:50Z",
+      "scope": "Only the two listing summaries were condensed; titles, original date, ID, manuscript content, compiled HTML, PDF, model record and calculation files were unchanged.",
+      "semantic_review": "Both languages retain physical line-flow recovery, measurement/model uncertainty, overload threshold and full classical/quantum timing comparison. No numerical solution, adoption verdict or actual-execution claim is introduced. Recovery from a normalized state describes the exercise task; its required input norm is explicit in the unchanged body.",
+      "previous_registered_listing": {
+        "path": "archive/entries/2026-12-04-daily-quantum-exercise.json",
+        "link": "../../../../archive/entries/2026-12-04-daily-quantum-exercise.json",
+        "bytes": 1008,
+        "sha256": "bf4d16e0049c3465be79eb8cf23cdf3aa942e56804074478147a2866bbc008ce",
+        "scope": "Actual registered KO/EN titles and separate summaries exactly match the independently reviewed listing values; original date/ID preserved."
+      },
+      "unchanged_bound_files_checked": 8
+    }
+  },
+  "scientific_review_completed_at_utc": "2026-12-04T13:43:43.604815+00:00",
+  "source_content_frozen": true,
+  "source_content_frozen_at_utc": "2026-12-04T13:46:21Z"
+}

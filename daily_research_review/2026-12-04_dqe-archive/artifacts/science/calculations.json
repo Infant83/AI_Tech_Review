@@ -1,0 +1,298 @@
+{
+  "scope": "Exact two-by-two classical Fraction arithmetic and interval/decision propagation. No power-flow software, quantum circuit, simulator, QPU or measured runtime.",
+  "matrix": [
+    [
+      "2",
+      "-1"
+    ],
+    [
+      "-1",
+      "2"
+    ]
+  ],
+  "eigenvalues": [
+    1,
+    3
+  ],
+  "spectral_condition_number": 3,
+  "inverse_rotation_constant_C": 1,
+  "plans": [
+    {
+      "injection_MW": 90,
+      "b_rad": [
+        {
+          "exact": "9/100",
+          "decimal": 0.09
+        },
+        {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      ],
+      "x_rad": [
+        {
+          "exact": "3/50",
+          "decimal": 0.06
+        },
+        {
+          "exact": "3/100",
+          "decimal": 0.03
+        }
+      ],
+      "norm_b_squared_rad2": {
+        "exact": "81/10000",
+        "decimal": 0.0081
+      },
+      "norm_x_squared_rad2": {
+        "exact": "9/2000",
+        "decimal": 0.0045
+      },
+      "normalized_input_direction": [
+        1,
+        0
+      ],
+      "normalized_solution": "(2,1)/sqrt(5)",
+      "success_probability_r": {
+        "exact": "5/9",
+        "decimal": 0.5555555555555556
+      },
+      "conditional_difference_projection_s": {
+        "exact": "1/10",
+        "decimal": 0.1
+      },
+      "joint_probability_j": {
+        "exact": "1/18",
+        "decimal": 0.05555555555555555
+      },
+      "monitored_flow_1_to_2_MW": {
+        "exact": "30",
+        "decimal": 30.0
+      },
+      "other_flows_to_slack_MW": [
+        {
+          "exact": "60",
+          "decimal": 60.0
+        },
+        {
+          "exact": "30",
+          "decimal": 30.0
+        }
+      ],
+      "slack_injection_MW": -90,
+      "classical_model_error_band_MW": [
+        {
+          "exact": "25",
+          "decimal": 25.0
+        },
+        {
+          "exact": "35",
+          "decimal": 35.0
+        }
+      ],
+      "classical_decision": "pass",
+      "quantum_DC_band_MW": [
+        {
+          "exact": "27",
+          "decimal": 27.0
+        },
+        {
+          "exact": "36",
+          "decimal": 36.0
+        }
+      ],
+      "quantum_model_error_band_MW": [
+        {
+          "exact": "22",
+          "decimal": 22.0
+        },
+        {
+          "exact": "41",
+          "decimal": 41.0
+        }
+      ],
+      "quantum_decision": "pass"
+    },
+    {
+      "injection_MW": 180,
+      "b_rad": [
+        {
+          "exact": "9/50",
+          "decimal": 0.18
+        },
+        {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      ],
+      "x_rad": [
+        {
+          "exact": "3/25",
+          "decimal": 0.12
+        },
+        {
+          "exact": "3/50",
+          "decimal": 0.06
+        }
+      ],
+      "norm_b_squared_rad2": {
+        "exact": "81/2500",
+        "decimal": 0.0324
+      },
+      "norm_x_squared_rad2": {
+        "exact": "9/500",
+        "decimal": 0.018
+      },
+      "normalized_input_direction": [
+        1,
+        0
+      ],
+      "normalized_solution": "(2,1)/sqrt(5)",
+      "success_probability_r": {
+        "exact": "5/9",
+        "decimal": 0.5555555555555556
+      },
+      "conditional_difference_projection_s": {
+        "exact": "1/10",
+        "decimal": 0.1
+      },
+      "joint_probability_j": {
+        "exact": "1/18",
+        "decimal": 0.05555555555555555
+      },
+      "monitored_flow_1_to_2_MW": {
+        "exact": "60",
+        "decimal": 60.0
+      },
+      "other_flows_to_slack_MW": [
+        {
+          "exact": "120",
+          "decimal": 120.0
+        },
+        {
+          "exact": "60",
+          "decimal": 60.0
+        }
+      ],
+      "slack_injection_MW": -180,
+      "classical_model_error_band_MW": [
+        {
+          "exact": "55",
+          "decimal": 55.0
+        },
+        {
+          "exact": "65",
+          "decimal": 65.0
+        }
+      ],
+      "classical_decision": "alarm",
+      "quantum_DC_band_MW": [
+        {
+          "exact": "54",
+          "decimal": 54.0
+        },
+        {
+          "exact": "72",
+          "decimal": 72.0
+        }
+      ],
+      "quantum_model_error_band_MW": [
+        {
+          "exact": "49",
+          "decimal": 49.0
+        },
+        {
+          "exact": "77",
+          "decimal": 77.0
+        }
+      ],
+      "quantum_decision": "refine analysis"
+    }
+  ],
+  "joint_interval": {
+    "confidence": "95%, supplied by exercise",
+    "L": {
+      "exact": "9/200",
+      "decimal": 0.045
+    },
+    "U": {
+      "exact": "2/25",
+      "decimal": 0.08
+    },
+    "same_interval_for_both_proportional_inputs": true,
+    "conditional_probability_identity": "j=P(flag=1) P(difference|flag=1); no independence assumption."
+  },
+  "alarm_certification": {
+    "strict_condition": "L > (55/180)^2/2",
+    "boundary": {
+      "exact": "121/2592",
+      "decimal": 0.0466820987654321
+    },
+    "at_boundary": "The conservative lower MW bound equals50, so strict alarm is not certified.",
+    "current_lower_bound_certifies_alarm": false
+  },
+  "synthetic_time": {
+    "classical_seconds": {
+      "exact": "6/5",
+      "decimal": 1.2
+    },
+    "quantum_seconds": {
+      "exact": "11",
+      "decimal": 11.0
+    },
+    "deadline_seconds": {
+      "exact": "8",
+      "decimal": 8.0
+    },
+    "total_attempts_including_failed_flags": 4000,
+    "current_attempts_per_second": {
+      "exact": "500",
+      "decimal": 500.0
+    },
+    "minimum_rate_with_unchanged_attempt_count": {
+      "exact": "800",
+      "decimal": 800.0
+    },
+    "precision_change_requires_new_attempt_budget": true
+  },
+  "sign_scope": "The joint projection probability determines only magnitude. Here known B,b imply x1=2x2>0 and hence positive1-to-2 flow; no additional sign measurement is needed for this instance. Unknown signed quantities need a known phase/reference or other justified prior information.",
+  "normalized_input_reuse": "Reuse the input specification, state-preparation circuit and common probability estimate; each measured attempt needs a freshly prepared register.",
+  "matrix_scaling": "For general inverse-rotation constant C, j=C^2(x1-x2)^2/(2||b||^2). Matrix rescaling must be tracked consistently with C; the displayed recovery formula assumes C=1.",
+  "related_matrix_comparison": {
+    "matrix": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "solution_for_b_1_0": [
+      {
+        "exact": "2/3",
+        "decimal": 0.6666666666666666
+      },
+      {
+        "exact": "-1/3",
+        "decimal": -0.3333333333333333
+      }
+    ],
+    "normalized_solution": "(2,-1)/sqrt(5)",
+    "computational_basis_probabilities": [
+      {
+        "exact": "4/5",
+        "decimal": 0.8
+      },
+      {
+        "exact": "1/5",
+        "decimal": 0.2
+      }
+    ],
+    "conditional_difference_projection": {
+      "exact": "9/10",
+      "decimal": 0.9
+    },
+    "interpretation": "Same eigenvalues/condition number and basis probabilities as today's solution, but relative sign changes the difference-mode observable. This is a hand-calculated cross-reading, not a new QPU result."
+  }
+}
