@@ -131,7 +131,7 @@ def render_briefings(documents: list[dict], base_url: str, language: str = "ko",
     description = ("Explore research briefings by publication date and topic. Choose a day on the calendar or browse the reading list."
                    if en else "날짜별로 연구의 흐름을 살펴봅니다. 달력에서 발행일과 주제를 확인하거나, 목록에서 읽을 브리핑을 찾으세요.")
     canonical = base_url + page_directory("briefings", language, page_number)
-    alternate = prefix + page_path("briefings", "ko" if en else "en", page_number)
+    alternate = prefix + page_directory("briefings", "ko" if en else "en", page_number)
     options = "".join(f'<option value="{month}">{month_label(month, language)}</option>' for month in months)
     weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] if en else list("월화수목금토일")
     headers = "".join(f'<th scope="col">{name}</th>' for name in weekdays)

@@ -412,3 +412,58 @@ test('initial and history URLs share the raw 180 UTF-16 unit query boundary', ()
   shown(scopedDefault, within, 'reviews', 'reviews');
   }
 });
+
+test('active language links omit default scope and preserve search and target URL state', () => {
+  const source = fs.readFileSync(require.resolve('../scripts/public_assets/site-search-v3.js'), 'utf8');
+  for (const [area, defaultScope] of [['archive', 'all'], ['briefings', 'briefings'], ['lectures', 'lectures']]) {
+    for (const language of ['ko', 'en']) {
+      const events = {}, headerEvents = {}, formEvents = {}, scopeEvents = {}, clearEvents = {};
+      const input = {value: '', focus() {}, addEventListener() {}};
+      const scope = {value: defaultScope, options: ['all', 'reviews', 'lectures', 'briefings', 'books'].map(value => ({value})),
+        addEventListener: (name, callback) => { scopeEvents[name] = callback; }};
+      const form = {dataset: {root: '/AI_Tech_Review/', defaultScope, searchFormat: '3'},
+        querySelector: name => name === 'input[name=q]' ? input : scope,
+        addEventListener: (name, callback) => { formEvents[name] = callback; }};
+      const status = {}, list = {replaceChildren() {}}, more = {addEventListener() {}},
+        clear = {addEventListener: (name, callback) => { clearEvents[name] = callback; }};
+      const panel = {querySelector: name => ({'[data-search-status]': status, '[data-search-list]': list,
+        '[data-search-more]': more, '[data-search-clear]': clear})[name]};
+      const base = 'https://example.test/AI_Tech_Review/';
+      const currentPath = area + '/' + (language === 'en' ? 'en/' : '');
+      const targetPath = area + '/' + (language === 'ko' ? 'en/' : '');
+      const links = [{href: base + targetPath + '?keep=target&scope=stale#target'},
+        {href: 'https://foreign.test/?keep=foreign&scope=untouched#foreign'}];
+      const foreign = links[1].href;
+      const location = {href: base + currentPath + '?keep=current&scope=' + defaultScope + '#reading'};
+      const window = {MiniSearch: {}, SiteSearchCore: {}, SiteSearchWireV3: {version: 3},
+        addEventListener: (name, callback) => { events[name] = callback; }};
+      const header = {addEventListener: (name, callback) => { headerEvents[name] = callback; }};
+      const document = {documentElement: {lang: language}, body: {classList: {toggle() {}}},
+        querySelector: name => ({'[data-site-search]': form, '[data-site-search-results]': panel, '.site-header': header})[name],
+        querySelectorAll: () => links};
+      let fetches = 0;
+      vm.runInNewContext(source, {document, window, location, URL,
+        history: {replaceState: (state, title, value) => { location.href = new URL(value, location.href).href; }},
+        fetch: () => { fetches++; return new Promise(() => {}); }, setTimeout: () => 1, clearTimeout() {} });
+      function check(query, filter) {
+        const target = new URL(links[0].href), current = new URL(location.href);
+        for (const url of [target, current]) {
+          assert.equal(url.searchParams.get('q'), query || null);
+          assert.equal(url.searchParams.get('scope'), filter === defaultScope ? null : filter);
+        }
+        assert.equal(target.pathname, '/AI_Tech_Review/' + targetPath);
+        assert.equal(target.searchParams.get('keep'), 'target'); assert.equal(target.hash, '#target');
+        assert.equal(current.searchParams.get('keep'), 'current'); assert.equal(current.hash, '#reading');
+        assert.equal(links[1].href, foreign);
+      }
+      check('', defaultScope); assert.equal(fetches, 0);
+      input.value = '  OLED 양자  '; formEvents.submit({preventDefault() {}}); check('OLED 양자', defaultScope);
+      scope.value = defaultScope === 'reviews' ? 'books' : 'reviews'; scopeEvents.change(); check('OLED 양자', 'reviews');
+      input.value = ''; events['hub:before-language-change'](); check('', 'reviews');
+      scope.value = defaultScope; headerEvents.click({target: {closest: () => links[0]}}); check('', defaultScope);
+      const historyURL = new URL(location.href); historyURL.searchParams.set('q', 'Fock'); historyURL.searchParams.set('scope', 'books');
+      location.href = historyURL.href; events.popstate(); check('Fock', 'books');
+      clearEvents.click(); check('', defaultScope); assert.equal(fetches, 1);
+    }
+  }
+});

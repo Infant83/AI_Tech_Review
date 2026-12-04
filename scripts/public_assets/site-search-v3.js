@@ -60,7 +60,8 @@
       const target = new URL(link.href, location.href);
       if (target.origin !== root.origin) continue;
       if (query) target.searchParams.set("q", query); else target.searchParams.delete("q");
-      target.searchParams.set("scope", scope.value); link.href = target.href;
+      if (scope.value !== form.dataset.defaultScope) target.searchParams.set("scope", scope.value); else target.searchParams.delete("scope");
+      link.href = target.href;
     }
   }
   function markText(element, text) {

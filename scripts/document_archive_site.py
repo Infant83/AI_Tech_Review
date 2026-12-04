@@ -487,8 +487,8 @@ def render_archive(documents: list[dict], base_url: str, language: str = "ko", e
     prefix = page_prefix("archive", language, page_number)
     pdf_prefix = prefix + "archive/files/"
     current_url = base_url + page_directory("archive", language, page_number)
-    alternate_ko = prefix + page_path("archive", "ko", page_number)
-    alternate_en = prefix + page_path("archive", "en", page_number)
+    alternate_ko = prefix + page_directory("archive", "ko", page_number)
+    alternate_en = prefix + page_directory("archive", "en", page_number)
     title = "All-document archive" if en else "전체 자료 아카이브"
     description = ("Find preserved PDFs and official book resources by title, topic and date. Explore the Briefings calendar or study with Lecture notes."
                    if en else "발행한 PDF와 외부 서적의 공식 안내를 제목·주제·날짜로 찾습니다. 날짜별 소식은 브리핑에서, 주제별 학습은 렉처 노트에서 시작하세요.")

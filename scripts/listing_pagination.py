@@ -63,7 +63,7 @@ def pagination(area: str, language: str, number: int, total: int) -> str:
     numbers = sorted({1, pages, *range(max(1, number - 2), min(pages, number + 2) + 1)})
     parts = []
     def link(target, label, rel=""):
-        href = prefix + page_path(area, language, target)
+        href = prefix + page_directory(area, language, target)
         return f'<a href="{href}"{f" rel={chr(34)}{rel}{chr(34)}" if rel else ""}>{label}</a>'
     if number > 1:
         parts.append(link(number - 1, "Previous" if en else "이전", "prev"))

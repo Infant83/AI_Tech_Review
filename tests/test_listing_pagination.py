@@ -8,7 +8,7 @@ import unittest
 import json
 from urllib.parse import urljoin
 
-from scripts.listing_pagination import page_count, page_path, page_prefix, pagination, generated_paths
+from scripts.listing_pagination import page_count, page_path, page_prefix, page_directory, pagination, generated_paths
 from scripts.hub_layout import render_hub
 from scripts.document_archive_site import render_archive
 from scripts.briefing_site import render_briefings
@@ -53,6 +53,58 @@ class ListingPaginationTests(unittest.TestCase):
         self.assertIn('rel="prev"', text)
         self.assertEqual(page_count(55, "reviews"), 10)
         self.assertEqual(page_count(119, "archive"), 10)
+
+    def test_pager_links_use_canonical_directories_without_changing_output_paths(self):
+        root = "https://example.test/AI_Tech_Review/"
+        for area in ("reviews", "archive", "briefings"):
+            for language in ("ko", "en"):
+                expected = {root + page_directory(area, language, n)
+                            for n in range(1, page_count(121, area) + 1)}
+                for number in (1, 2, 10):
+                    with self.subTest(area=area, language=language, number=number):
+                        path = page_path(area, language, number)
+                        self.assertTrue(path.endswith("index.html"))
+                        links = Cards(pagination(area, language, number, 121), "unused", "id").links
+                        self.assertTrue(links)
+                        for href in links:
+                            self.assertIn(urljoin(root + path, href), expected)
+
+    def test_listing_language_links_match_the_declared_directory_alternates(self):
+        class LanguageLinks(HTMLParser):
+            def __init__(self, text):
+                super().__init__()
+                self.anchors, self.alternates = [], {}
+                self.feed(text)
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "a" and attrs.get("hreflang"):
+                    self.anchors.append((attrs["hreflang"], attrs["href"]))
+                if tag == "link" and attrs.get("rel") == "alternate" and attrs.get("hreflang"):
+                    self.alternates[attrs["hreflang"]] = attrs["href"]
+
+        root, docs = "https://example.test/AI_Tech_Review/", self.documents(121)
+        reviews = [{"folder": "r" + str(i), "title": doc["title"], "summary": doc["summary"],
+                    "subtitle": "Subtitle", "category": "Quantum Computing", "tags": [], "date": doc["date"],
+                    "href": f"reviews/r{i}/index.html", "metric_path": f"/AI_Tech_Review/reviews/r{i}/"}
+                   for i, doc in enumerate(docs)]
+        with TemporaryDirectory() as directory:
+            for area in ("reviews", "archive", "briefings"):
+                for language in ("ko", "en"):
+                    for number in (1, 2, 10):
+                        with self.subTest(area=area, language=language, number=number):
+                            if area == "reviews":
+                                source = render_hub(reviews, [], [], site_dir=Path(directory), language=language,
+                                                    css_version="c", js_version="j", preferences_version="p",
+                                                    library_version="l", page_number=number)
+                            else:
+                                source = (render_archive if area == "archive" else render_briefings)(
+                                    docs, root, language, page_number=number)
+                            parsed = LanguageLinks(source)
+                            self.assertTrue(parsed.anchors)
+                            for target_language, href in parsed.anchors:
+                                resolved = urljoin(parsed.alternates[language], href)
+                                self.assertEqual(resolved, parsed.alternates[target_language])
 
     def test_research_and_exercise_briefings_count_towards_generated_list_pages(self):
         docs = self.documents(12)
