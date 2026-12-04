@@ -1,0 +1,23 @@
+In boson sampling, a photonic device samples the output distribution of interfering photons. Adding input photons is difficult, but greater loss and distinguishability can reduce the interference that a classical computer must simulate. The difficulty of the distribution and the energy used to produce each sample therefore need to be considered together. Soret and colleagues connect a photonic system’s cooling, sources, detectors and controls to the cost of classical simulation.[1]
+
+In the optimized model of their public v1 preprint, the energy crossover occurs at a mean effective metric of about M=15, while the runtime crossover occurs near M=18. Between these values, the photonic device samples more slowly but uses less energy per sample. M incorporates loss and partial distinguishability; it is not the input photon count. We checked these numerical results in the January 2026 author version alongside the published abstract. A full comparison with the final text and supplement remains open, and the outcome depends on the classical algorithm, hardware efficiency and optical transmission. A separate proposed device with 24 inputs and 51 modes is a design for testing this possibility.[1]
+
+Spin research addresses the physical conditions for storing and manipulating a state. McIntyre and Loss calculate a spin Kerr-cat encoding in two low-energy levels with reduced noise sensitivity of the eight-dimensional silicon ¹²³Sb nuclear spin. Second-scale dephasing times are a noise-model prediction; high simulated electron–nuclear gate fidelity requires a larger electric-field gradient.[2] Benjamin and colleagues design AKLT interactions between effective spin-1 degrees of freedom in four-site Hubbard tripods. Matching the desired coupling ratio in a pair does not fix the unwanted interactions in a chain: next-nearest-neighbor and multispin terms depend on how three tripods are connected. Both tunneling amplitudes and connection geometry matter.[3]
+
+Gao and colleagues selectively control an electron spin and a strongly coupled ¹³C nuclear spin in hBN at room temperature, and report 1 kHz frequency-measurement precision in nuclear-memory correlation spectroscopy. Their Bell-structure tomography must be read with the pseudo-pure approximation specified in the official supplement. The fidelity of a reconstructed component, after removing an identity background absent from the differential signal, cannot be transferred directly to the full physical mixed state. Connecting the two requires the polarization and electronic-manifold calibration conditions.[4]
+
+The relationship between a prepared state and the measured observable also runs through our [review of Fock-space state preparation and readout](https://infant83.io/AI_Tech_Review/reviews/2026-11-28_fock-space-state-preparation-readout/). Here, sample difficulty under loss, noise sensitivity of protected levels, and the mixed component excluded in reconstruction each determine how a result should be interpreted. These conditions shape the assessment of a device’s cost and function.
+
+### References
+
+[1] A. Soret, N. Dridi, S. C. Wein, V. Giesz, S. Mansfield, and P.-E. Emeriau, [Quantum energetic advantage before computational advantage in boson sampling](https://doi.org/10.1103/8jyg-m72v), Phys. Rev. Lett. 137, 230602 (2026).
+
+[2] Z. M. McIntyre and D. Loss, [Spin Kerr-cat qubits](https://doi.org/10.1103/z3dj-95j6), PRX Quantum 7, 043043 (2026).
+
+[3] C. Benjamin, D. Varjas, G. Széchenyi, J. Romhányi, and L. Oroszlány, [Affleck-Kennedy-Lieb-Tasaki Hamiltonian from Hubbard tripods](https://doi.org/10.1103/4fzt-g74g), Phys. Rev. B 114, 345108 (2026).
+
+[4] X. Gao, S. Dikshit, Z. Ge, S. Vaidya, Z. Xie, P. Ju, and T. Li, [Room-temperature quantum entanglement in a van der Waals material](https://doi.org/10.1038/s41563-026-02805-1), Nat. Mater. (2026).
+
+### Writing and verification
+
+AEDAUT read the final PRB and PRX Quantum texts; the PRL abstract and public arXiv:2601.08068v1; and the hBN abstract, captions, selected official supplementary sections and public arXiv:2509.23170v1. Model outputs, experimental observables and author/final versions were distinguished. The full hBN supplement and source data were not analyzed, and no experiment, algorithm or model was independently executed. The PDF records detailed reading scopes, figure credits and follow-up proposals. Non-author reviewers checked sources, conditions, bibliography, bilingual meaning and the actual PDF. {{AI_MODEL_DISCLOSURE}} No separate human line-by-line review is recorded. Issue and evidence date: 2026-12-04; web writing date: 2026-12-05.

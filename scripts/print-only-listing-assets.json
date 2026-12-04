@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "status": "PRINTING_ONLY_SEMANTIC_AST_VERIFIED",
+  "tool": "Terser",
+  "tool_version": "5.44.1",
+  "compression": false,
+  "mangling": false,
+  "comments_preserved": "@license|@preserve",
+  "reproduce": "node scripts/print_listing_assets.cjs <verified-node_modules-directory>",
+  "parser": "Acorn 8.19.0",
+  "printer_postprocess": "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.",
+  "AST_normalization": [
+    "Positions excluded",
+    "Literal.raw excluded; template raw retained",
+    "Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method"
+  ],
+  "scope": "Readable originals preserved. No identifiers, values, branches, DOM/event behavior or runtime dependencies changed.",
+  "files": [
+    {
+      "source": "scripts/assets/briefings.source.js",
+      "output": "scripts/assets/briefings.js",
+      "source_sha256": "b3499ee4d0c3131a473353f09018944b757f3308034720d962df309a54fd96f8",
+      "output_sha256": "05f5186d5a10d68f954c6bcf9e413de29816afee564600f0a413ac9459357241",
+      "source_bytes": 20311,
+      "output_bytes": 16925,
+      "semantic_AST_equivalent": true,
+      "source_gzip_bytes": 5849,
+      "output_gzip_bytes": 5415
+    },
+    {
+      "source": "scripts/public_assets/listing-pages.source.js",
+      "output": "scripts/public_assets/listing-pages.js",
+      "source_sha256": "5f29277c8fc050625ba3880773f1928d6d4ba4502f279539eb2b190a74298d58",
+      "output_sha256": "1c32842f3f06f5dac62be09775c8f94a94329acf0198794df31d65cbbc9c6d7a",
+      "source_bytes": 4074,
+      "output_bytes": 3395,
+      "semantic_AST_equivalent": true,
+      "source_gzip_bytes": 1735,
+      "output_gzip_bytes": 1567
+    }
+  ],
+  "gzip_bytes_saved_python_budget_method": 602
+}

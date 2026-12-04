@@ -1,0 +1,65 @@
+/* Reproduce the two printing-only listing assets; never run during publication CI.
+ * Pass a verified node_modules directory containing Terser 5.44.1 and Acorn.
+ * Readable companions remain the maintenance source. No compression or mangling.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const deps = path.resolve(process.argv[2] || 'node_modules');
+const terser = require(path.join(deps, 'terser'));
+const acorn = require(path.join(deps, 'acorn'));
+const version = require(path.join(deps, 'terser/package.json')).version;
+if (version !== '5.44.1') throw new Error('Expected pinned Terser 5.44.1');
+function canonical(node) {
+  if (Array.isArray(node)) return node.map(canonical);
+  if (!node || typeof node !== 'object') return node;
+  const out = {};
+  for (const [key, value] of Object.entries(node)) {
+    if (['start', 'end', 'loc'].includes(key) || (key === 'raw' && node.type === 'Literal')) continue;
+    out[key] = canonical(value);
+  }
+  if (node.type === 'Property' && node.shorthand) {
+    if (node.computed || node.method || node.kind !== 'init' || node.key.type !== 'Identifier' ||
+        node.value.type !== 'Identifier' || node.key.name !== node.value.name) {
+      throw new Error('Unsupported shorthand normalization');
+    }
+    out.shorthand = false;
+  }
+  return out;
+}
+const digest = text => crypto.createHash('sha256').update(text).digest('hex');
+async function main() {
+  const files = [];
+  for (const output of ['scripts/assets/briefings.js', 'scripts/public_assets/listing-pages.js']) {
+    const source = output.replace('.js', '.source.js');
+    const original = fs.readFileSync(source, 'utf8');
+    const printed = await terser.minify(original, {
+      compress: false, mangle: false, format: { comments: /@license|@preserve/ }
+    });
+    let code = printed.code;
+    // Readable arrow spacing also prevents a generic credential-assignment
+    // scanner from mistaking an arrow parameter for a token assignment.
+    // Token positions, rather than text replacement, leave strings untouched.
+    const arrows = [...acorn.tokenizer(code, { ecmaVersion: 'latest' })]
+      .filter(token => token.type.label === '=>').map(token => token.end);
+    for (const end of arrows.reverse()) code = code.slice(0, end) + ' ' + code.slice(end);
+    const before = canonical(acorn.parse(original, { ecmaVersion: 'latest' }));
+    const after = canonical(acorn.parse(code, { ecmaVersion: 'latest' }));
+    if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error('Semantic AST differs: ' + output);
+    fs.writeFileSync(output, code);
+    files.push({ source, output, source_sha256: digest(original), output_sha256: digest(code),
+      source_bytes: Buffer.byteLength(original), output_bytes: Buffer.byteLength(code), semantic_AST_equivalent: true });
+  }
+  fs.writeFileSync('scripts/print-only-listing-assets.json', JSON.stringify({
+    version: 1, status: 'PRINTING_ONLY_SEMANTIC_AST_VERIFIED', tool: 'Terser', tool_version: version,
+    compression: false, mangling: false, comments_preserved: '@license|@preserve',
+    reproduce: 'node scripts/print_listing_assets.cjs <verified-node_modules-directory>',
+    parser: 'Acorn ' + require(path.join(deps, 'acorn/package.json')).version,
+    printer_postprocess: 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.',
+    AST_normalization: ['Positions excluded', 'Literal.raw excluded; template raw retained',
+      'Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method'],
+    scope: 'Readable originals preserved. No identifiers, values, branches, DOM/event behavior or runtime dependencies changed.',
+    files
+  }, null, 2) + '\n');
+}
+main().catch(error => { process.stderr.write(error.message + '\n'); process.exitCode = 1; });
