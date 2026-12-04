@@ -295,3 +295,5 @@ L025 「위상에 새긴 비용이 어떻게 좋은 해의 확률이 되는가�
 qae_l024_pdf가 공개판 조판과 선수 링크를 검수했고 qae_l024_bundle이 한영 소개와 회차 등록 원본을 준비했다. root가 독립 고전 검산과 등록·발행 통합을 담당했다. 원 작성 설정과 이번 아카이빙 설정은 `artifacts/ai-model-provenance-L025-source-author.json`과 `artifacts/ai-model-provenance-L025-archive.json`에 구분해 기록한다.
 
 신규 ID는 `2026-12-04-classiq-qae-l025-notes-ko`다. 기존 L001–L024의 PDF, 발행일, ID, 필기 주소와 고정 L003 앵커를 유지하며 최신 `notes.pdf`는 L025에 연결한다. L026 「제약을 지키는 탐색」은 다음 계획 회차다. 실제 배포 확인은 GitHub 실행과 HTTPS 검수 기록에 남긴다.
+
+2026-12-04 배포 확인. 출판 커밋 `342d0cdc8ed575a4ba15568624dc47adb145bf97`의 [GitHub Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/47335062127)에서 빌드, 배포, 복구 사본, 독자 카탈로그 동기화가 완료됐다. 실제 HTTPS에서 PDF 주소 52개의 SHA-256과 한영 필기 주소 50개를 확인했다. L025 공개판은 23쪽이며 시리즈는 25회차·472쪽이다. 폭 390px의 Chrome에서 한영 목록의 접힌 카드 요약과 펼친 회차별 링크를 확인했다. L025 필기 화면에서 마지막 23쪽이 표시됐고 새로고침 뒤 테스트 책갈피가 복원됐다. 검증에 사용한 별도 브라우저 프로필은 통계에서 제외했다.
