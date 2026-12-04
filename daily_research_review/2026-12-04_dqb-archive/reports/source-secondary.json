@@ -1,0 +1,112 @@
+{
+  "reviewer": "dqb1204_secondary",
+  "verified_at": "2026-12-04T01:51:23.741908+00:00",
+  "role": "Independent primary-source scope and claim verification; original DQB two-page text and link inspection read; no local PDF render, numerical reproduction, learning run or QPU experiment.",
+  "sources": [
+    {
+      "id": "2612.03802v1",
+      "authors": [
+        "Yuya O. Nakagawa",
+        "Soichiro Nishio",
+        "Wataru Mizukami"
+      ],
+      "title": "QSCI-Seeded DMRG: Initializing Density Matrix Renormalization Group Calculations with Quantum-Selected Configuration Interaction Wave Functions",
+      "url": "https://arxiv.org/abs/2612.03802v1",
+      "html": "https://arxiv.org/html/2612.03802v1",
+      "submitted_utc": "2026-12-02T13:16:18Z",
+      "version": "v1 only at check",
+      "peer_status": "arXiv preprint; no journal reference or acceptance record present on checked primary record",
+      "aps_reference": "Y. O. Nakagawa, S. Nishio, and W. Mizukami, QSCI-Seeded DMRG: Initializing Density Matrix Renormalization Group Calculations with Quantum-Selected Configuration Interaction Wave Functions, arXiv:2612.03802v1 (2026).",
+      "read_scope": [
+        "arXiv abstract, full author list, version history and license",
+        "HTML II.3-II.4 construction and computational details",
+        "III.1-III.3 results: Table1/Table2 and Fig2/Fig4 descriptions",
+        "IV convergence/symmetry/orbital-localization limitations and data statement; SI headings inspected, not every SI numerical table read",
+        "Official quantum-physics pastweek listing: both entries under 3 December 2026, distinct from 2 December UTC submission."
+      ],
+      "confirmed_claims": [
+        "SCI coefficients are converted/compressed to MPS, superposed coherently with random MPS (usually eta=0.2), then compressed to the same bond dimension D. This is not a statistical mixture.",
+        "20–34 spatial orbitals describes combined classical-SCI and QSCI study. The QSCI sample tests use a subset, excluding ovalene32 and octacene34 because of cost.",
+        "No input-state preparation quantum circuits were simulated: occupations were sampled ideally from squared cSCI/HBCI coefficients; the small CAS(8e,6o) NEVPT2 workflow uses ideal CASCI sampling.",
+        "The main DMRG preserves electron number and Sz, not SU(2). Spin contamination is classified by final S-squared>0.01 for singlet targets. Selected-state initialization avoids it in main SectionsIII.1/III.2; small-D NEVPT2 demonstration can still have it.",
+        "Benefits depend on initialization, bond dimension and orbitals. Boys-localized PAH orbitals remove the main initialization-energy dependence. No measured QPU preparation/sampling cost or full hardware speedup is established."
+      ],
+      "editorial_corrections": [
+        "Qualify 20–34 orbitals as overall study, not a claim all such molecules were tested by QSCI.",
+        "Specify ideal coefficient sampling without circuit simulation.",
+        "Keep OLED singlet/triplet comparison explicitly a proposed test; paper target states are singlets, not an OLED energy-gap validation.",
+        "Avoid claiming convergence always faster than occupation-informed initialization; their sweep differences have mixed signs."
+      ],
+      "code_data": "No linked project repository in checked paper. Data available from corresponding author on reasonable request. PySCF2.13.1, block20.5.3, PyCI1.0.3 are stated; did not execute them.",
+      "rights": "arXiv perpetual non-exclusive distribution license; not a blanket redistribution permission for source figures or text. Use attributed independent factual summaries and clean primary links; no source figure, full paper, code or data bundle copied.",
+      "frozen_html_sha256": "39350bdfc5208a09e20a8ec2446d2e1383cfbd969b40771e65ffc787478199ed",
+      "public_daily_listing": "2026-12-03",
+      "public_daily_listing_source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    {
+      "id": "2612.02991v1",
+      "authors": [
+        "Sheng-Chieh Tseng",
+        "Samuel Yen-Chi Chen",
+        "Ying-Jer Kao"
+      ],
+      "title": "Hybrid Quantum–Classical Proximal Policy Optimization with Variational Quantum Circuits",
+      "url": "https://arxiv.org/abs/2612.02991v1",
+      "html": "https://arxiv.org/html/2612.02991v1",
+      "submitted_utc": "2026-12-02T02:02:24Z",
+      "version": "v1 only at check",
+      "peer_status": "arXiv preprint; no journal reference or acceptance record present on checked primary record",
+      "aps_reference": "S.-C. Tseng, S. Y.-C. Chen, and Y.-J. Kao, Hybrid Quantum–Classical Proximal Policy Optimization with Variational Quantum Circuits, arXiv:2612.02991v1 (2026).",
+      "read_scope": [
+        "arXiv abstract/authors/history/license",
+        "HTMLIII architecture, environment and comparisons; IVresults/Fig4-8 captions; Vlimitations; VI conclusion",
+        "Official quantum-physics pastweek listing: both entries under 3 December 2026, distinct from 2 December UTC submission."
+      ],
+      "confirmed_claims": [
+        "151=7x7x3 symbolic view plus four orientation entries, padded to256, normalized for8-qubit amplitude embedding; trainable per-feature scaling precedes encoding.",
+        "Default303 parameters=151scaling+80VQC+63actor+9critic. VQC uses10layers.",
+        "Fig4 compares hybrid PPO/A2C/DDQN with shared50000episodes on5x5Empty using untuned common hyperparameters; PPO approaches theoretical optimum at~20000episodes; ten-seed mean and one standard deviation. This comparison is among three hybrid learners, not against a classical-only PPO.",
+        "Separate DNN–VQC PPO comparisons use common and independently Optuna-tuned settings; ~1000 DNN parameters is an approximate architecture/sample-efficiency comparison. Larger-task behavior depends on tuning; optimized classical baselines approach sample efficiency in stated limitations.",
+        "Noiseless simulation; episode/frame efficiency and parameter count do not establish wall-clock or hardware acceleration. Practical amplitude-state-preparation depth/noise remain open."
+      ],
+      "editorial_corrections": [
+        "Keep Fig4 hybrid algorithm comparison separate from VQC-vs-DNN comparison.",
+        "Do not convert parameter efficiency into gate-count, preparation-cost, latency or end-to-end speedup.",
+        "Do not assert complete experiment reproducibility; no project code/data repository found in checked manuscript."
+      ],
+      "rights": "CC BY4.0 on arXiv; attribution required. No source plot, full text, code or training data bundled in DQB archival work.",
+      "frozen_html_sha256": "15ac001098e4facd04235ee4072dba91b59d72bcc543ea82b2bfae22e6b5c243",
+      "public_daily_listing": "2026-12-03",
+      "public_daily_listing_source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    {
+      "id": "dwave-stride-2026-11-04",
+      "authors": [
+        "D-Wave Quantum Inc."
+      ],
+      "title": "D-Wave Boosts Stride Hybrid Solver Performance, Launches Developer Training to Accelerate Quantum Optimization Adoption",
+      "url": "https://www.dwavequantum.com/company/newsroom/press-release/d-wave-boosts-stride-hybrid-solver-performance-launches-developer-training-to-accelerate-quantum-optimization-adoption/",
+      "date": "2026-11-04",
+      "peer_status": "Corporate announcement, not peer-reviewed comparison",
+      "aps_reference": "D-Wave Quantum Inc., D-Wave Boosts Stride Hybrid Solver Performance, Launches Developer Training to Accelerate Quantum Optimization Adoption (4 November 2026), accessed 4 December 2026.",
+      "read_scope": [
+        "Full official release, numerical bullet claims and clarifying footnote; public events listings/search for current December webinar"
+      ],
+      "confirmed_claims": [
+        "Release is November4 and says enhanced solver then available in Leap.",
+        "For TSP up to10000locations, company reports within0.02%of proven-optimal reference in15seconds and >200times closer than previous Stride at equal runtime. This ratio measures solution-gap closeness, not relative processing speed.",
+        "This compares product versions and provides no independent all-classical-solver or quantum-component attribution benchmark."
+      ],
+      "unresolved": [
+        "Exact December17 01:00KST webinar in private DQB was not corroborated by checked public events pages. Do not silently reclassify private invitation as public verified event.",
+        "Additional targeted searches of D-Wave primary-site and info.dwavesys.com December2026 Stride event records did not locate the asserted date; preserve original privately, omit event invitation in public derivative."
+      ],
+      "editorial_corrections": [
+        "Delete private mail receipt date/time and invitation context. If retaining event date, identify primary public event evidence or omit it while preserving public Nov4 announcement.",
+        "Do not announce same product change as new onDecember4."
+      ],
+      "rights": "No general reuse license established. Independent factual description with clean official link; no private invitation URL, mail text, brand image or announcement text reproduced."
+    }
+  ],
+  "continuity_judgment": "DMRG is relevant to chemically appropriate target states and initialization but does not validate OLED gaps or hardware speedup. MiniGrid remains a separate algorithmic cost case; avoid forcing it into the chemical mechanism. Stride notice is existing industrial continuity, not new scientific evidence."
+}

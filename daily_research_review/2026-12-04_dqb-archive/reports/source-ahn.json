@@ -1,0 +1,192 @@
+{
+  "reviewer": "dqb1204_sources",
+  "reviewed_at_utc": "2026-12-04T01:50:50Z",
+  "result": "primary-source comparison complete; no claimed numerical reproduction",
+  "paper": {
+    "id": "2612.03020v1",
+    "authors": [
+      "Doyeol (David) Ahn"
+    ],
+    "title": "Frontier orbitals in sample-based quantum diagonalization of atomic layer deposition reactions: a controlled assessment",
+    "aps_reference": "D. Ahn, Frontier orbitals in sample-based quantum diagonalization of atomic layer deposition reactions: a controlled assessment, arXiv:2612.03020v1 (2026).",
+    "submitted_at_utc": "2026-12-02T02:39:35Z",
+    "official_new_listing_date": "2026-12-03",
+    "status": "Preprint v1; official arXiv record has no journal reference or journal DOI. Peer-reviewed publication not established by this check.",
+    "url": "https://arxiv.org/abs/2612.03020v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.03020v1",
+    "html_url": "https://arxiv.org/html/2612.03020v1",
+    "pdf_sha256": "0c840f7ee5fb422b276d18695d5dcd04ba409a91469b6a56f93e5f7d3a1914c4",
+    "pdf_bytes": 643567,
+    "pdf_pages": 43,
+    "metadata_caution": "The API splits this sole author's name into two author records. The PDF title page and HTML full text identify a single author; use the PDF name."
+  },
+  "read_scope": [
+    "Original DQB full text and both original-page PNGs already rendered by parent; original PDF URI inventory inspected through original-inspection.json. No new render by this agent.",
+    "arXiv official abstract/version history and quant-ph pastweek date grouping; version-pinned PDF downloaded and text extracted.",
+    "Paper introduction; Methods 2.1-2.5; Results 3.1-3.3 including Tables 1-6 and full Table6 across PDF pp22-23; selected Results3.4-3.5 and Tables7-8; full Discussion and Conclusions; Data availability and acknowledgements.",
+    "CASH-QSE review opening, active-space explanation and Sections6-8; Dec3 DQB full Korean short editorial.",
+    "Appendix A mathematical proof not independently checked; no simulation, source code, QPU job or raw data reproduction."
+  ],
+  "claims": [
+    {
+      "claim": "Orbital selection and sampling selection are distinct controls.",
+      "evidence": "Same-size CASCI(10e,10o) Table4 uses the same rigid geometries, RHF reference and no orbital optimization. Canonical five occupied/five virtual orbitals are compared with five occupied/five virtual reaction-center AVAS orbitals.",
+      "conditions": "AVAS targets ozone O2p, methyl C2p and transferred H1s. Original AVAS selects16orbitals/24electrons,15/22 at lambda1; operational main SQD space truncates to12electrons/12spatialorbitals.",
+      "locator": "Sections2.3,3.2; Table4; PDFpp5-6,12-15"
+    },
+    {
+      "claim": "Same-sized reaction-center orbital window retains static correlation missed by the canonical window during approach.",
+      "evidence": "AVAS(10e,10o) frontier natural occupations1.78/0.22 versus canonical1.99/0.01; larger AVAS(12e,12o)1.80/0.20. CASCI energy lower by76-79mEh during approach.",
+      "limit": "Lower variational CASCI energy shows additional correlation recovered within this orbital problem, not proof of a more accurate reaction profile. SC-NEVPT2 makes canonical profile monotonic; maximum profile difference6.5kcal/mol. NEVPT2 is nonvariational; its total-energy ordering does not rank windows.",
+      "locator": "Section3.2 and Table4; Discussion4"
+    },
+    {
+      "claim": "K=1 matched-size classical selectedCI has lower reported error than IBM frontier sampling at every one of the ten geometries.",
+      "evidence": "Epstein-Nesbet selection starts from HF and ranks additions using H alone, not exact ground-state weights. Errors1.9-10.3mEh vs IBM16.5-26.7mEh relative to CAS(12e,12o)FCI.",
+      "limit": "K=1, this active space, fixed selected-string count. It is not a wall-clock comparison or a claim of classical superiority for all spaces/devices.",
+      "locator": "Section3.3; Table6 PDFpp22-23"
+    },
+    {
+      "claim": "The matched count in Table6 is not the number of complete measured determinants or shots.",
+      "evidence": "Distinct alpha/beta occupation strings are pooled into one set, the same set used for both spins; product closure gives n_strings squared determinants, including some never directly measured. At6strings product space36determinants.",
+      "limit": "Use '스핀별 점유를 나타내는 비트열을 한 집합으로 모아 ... 그 수를 맞춘다' or define spin-string before abbreviating. '같은 비트열' would falsely imply identical selected sets.",
+      "locator": "Methods2.4, Section3.3, Tables5-6"
+    },
+    {
+      "claim": "Device improvement relative to HF alone is not clean evidence for the designed frontier state.",
+      "evidence": "An ideally identity-equivalent HF+CX-pairs control gives11.7-20.1mEh after recovery, lower than frontier9/10points. Main frontier20CZ depth58-68, identity23CZ depth97; HF has no2qubitgate.",
+      "limit": "Control has three extraCZ and was run the next day; author notes it can overstate frontier noise. Do not turn this into universal beneficial-noise or perfectly gate-matched causal proof.",
+      "locator": "Methods2.5; Section3.3; Table6; Discussion4"
+    },
+    {
+      "claim": "The error bars and recovery statistics need separate descriptions.",
+      "evidence": "Table6 hardware values are medians over three recovery seeds; no error bars listed there. Table5 resamples counts40times multinomially and reapplies median-three-recovery-seeds estimator, reports95% bootstrapCI; rare-string loss can shift bootstrap upward. Twenty seeds in K sweeps and five seeds in default simulated scans are separate.",
+      "locator": "Methods2.4-2.5, Section3.3; Table5,6"
+    },
+    {
+      "claim": "The ozone coordinate is a rigid cluster scan and not a computed activation barrier.",
+      "evidence": "Five rigid approach distances3.60,3.20,2.90,2.60,2.30angstrom; then fixed d2.30 with H displacement fractions0.2,0.4,0.6,0.8,1.0, no other relaxation. Later OCH3/O2 stages not computed.",
+      "locator": "Methods2.1; Section3.2; Discussion limitations"
+    }
+  ],
+  "table6": {
+    "quantity": "Error relative to CAS(12e,12o)FCI",
+    "units": "mEh",
+    "K": 1,
+    "rows": [
+      {
+        "point": "d=3.60angstrom",
+        "frontier_hardware": 20.6,
+        "pooled_strings": 21,
+        "selected_ci_matched": 1.9,
+        "identity_hardware": 16.1
+      },
+      {
+        "point": "d=3.20angstrom",
+        "frontier_hardware": 16.5,
+        "pooled_strings": 21,
+        "selected_ci_matched": 2.3,
+        "identity_hardware": 15
+      },
+      {
+        "point": "d=2.90angstrom",
+        "frontier_hardware": 20.9,
+        "pooled_strings": 18,
+        "selected_ci_matched": 3.6,
+        "identity_hardware": 16.8
+      },
+      {
+        "point": "d=2.60angstrom",
+        "frontier_hardware": 24.6,
+        "pooled_strings": 19,
+        "selected_ci_matched": 4.6,
+        "identity_hardware": 15.8
+      },
+      {
+        "point": "d=2.30angstrom(lambda=0)",
+        "frontier_hardware": 21.8,
+        "pooled_strings": 20,
+        "selected_ci_matched": 7.7,
+        "identity_hardware": 11.7
+      },
+      {
+        "point": "lambda=0.2",
+        "frontier_hardware": 18.5,
+        "pooled_strings": 23,
+        "selected_ci_matched": 6.4,
+        "identity_hardware": 19.4
+      },
+      {
+        "point": "lambda=0.4",
+        "frontier_hardware": 25.9,
+        "pooled_strings": 22,
+        "selected_ci_matched": 7.3,
+        "identity_hardware": 17.9
+      },
+      {
+        "point": "lambda=0.6",
+        "frontier_hardware": 22.9,
+        "pooled_strings": 24,
+        "selected_ci_matched": 8.5,
+        "identity_hardware": 15.5
+      },
+      {
+        "point": "lambda=0.8",
+        "frontier_hardware": 26.7,
+        "pooled_strings": 24,
+        "selected_ci_matched": 10.3,
+        "identity_hardware": 20.1
+      },
+      {
+        "point": "lambda=1.0",
+        "frontier_hardware": 20.6,
+        "pooled_strings": 23,
+        "selected_ci_matched": 8.5,
+        "identity_hardware": 18
+      }
+    ],
+    "note": "Verified against version-pinned PDF and HTML; no independent recomputation from raw hardware counts."
+  },
+  "corrections_or_clarifications_for_dqb": [
+    "Define pooled spin strings and product closure so 'same number of bitstrings' is not confused with shots or complete measured electronic configurations.",
+    "Table6 spans original PDFpp22-23; source link#page22 is a starting locator, not full-table singlepage claim.",
+    "Do not imply orbital selection was validated for accurate barriers or OLED singlet-triplet gaps; those are separate proposed applications.",
+    "Viewed both parent-rendered original DQB pages after the initial source review. Figure1 is an independent paired-dot plot of Table6 facts with10points, no error bars and separate d/lambda axis segments; all ten paired heights and ordering visually agree with the verified Table6 values. Original paper Table6 is tabular, not this design. Parent should also retain numerical preservation checks in PDF production QA."
+  ],
+  "data_and_rights": {
+    "public_data_doi": "https://doi.org/10.6084/m9.figshare.34949209",
+    "public_data_check": "HTTP404 DOI Not Found and HTTP404 EntityNotFound at public FigshareAPI on2026-12-04. A public reproducibility package was not obtained.",
+    "private_review_link": "Present in source paper; deliberately omitted here and never followed or copied into public material.",
+    "source_license": "arXiv.org perpetual non-exclusive license",
+    "allowed_scope_used": "Own scientific summary, attributed factual numerical values, own diagram/table style and clean public source links; no paper figure/design, full text, code or data bundle reproduction. Non-exclusive arXiv license is not blanket figure-reuse permission.",
+    "source_ai_disclosure": "Author acknowledgement states Claude assisted code/numerics/drafting and Codex independent verification; author takes responsibility. This is the source author's claim, not evidence our team reproduced results."
+  },
+  "editorial_relation": {
+    "existing_review_id": "2026-09-10_cash-qse-classical-quantum-chemistry",
+    "existing_review_title": "분자 계산의 일을 나누는 법: CASH-QSE로 이해하는 고전·양자 협업",
+    "relation": "Parallel method under a shared question: which classical information and quantum contribution justify the cost of a reduced electronic calculation?",
+    "inherited_discussion": "CASH-QSE preserves a classical wavefunction block and asks how to find useful added states without FCI oracle information; it uses different algorithms and idealized shot analysis.",
+    "new_evidence": "Ahn provides orbital-space, classical string-selection and identity-gate controls on one chemical cluster problem, beyond the Dec3 Hubbard sampled-subspace example.",
+    "selected_mode": "Short daily editorial with cross-reference; no deep-review publication or substantive CASH-QSE body expansion in this task.",
+    "oled_proposal": "For charge-transfer emitters compare energy-window vs donor/acceptor-projected active orbitals first, then fixed-orbital-space sampling selection; test both state energies and S1-T1 difference. Explicit proposal, not observed result.",
+    "no_ranking_by_recency": true
+  },
+  "public_sources": [
+    "https://arxiv.org/abs/2612.03020v1",
+    "https://arxiv.org/html/2612.03020v1",
+    "https://arxiv.org/pdf/2612.03020v1",
+    "https://arxiv.org/list/quant-ph/pastweek?show=2000",
+    "https://export.arxiv.org/api/query?id_list=2612.03020",
+    "https://doi.org/10.6084/m9.figshare.34949209",
+    "https://api.figshare.com/v2/articles/34949209"
+  ],
+  "figure_review": {
+    "pages_reviewed": [
+      "original-1.png",
+      "original-2.png"
+    ],
+    "new_render_by_reviewer": false,
+    "figure1": "Independent paired-dot display of Table6 factual values,10points with correct ordering and axis labels; visually matches numerical ledger. Not a copied design of Table6. No error bars invented.",
+    "page_layout": "Original both pages appear readable without clipped or overlapping text at inspected render; scientific source claim review is limited to Ahn, not independent verification of secondary papers."
+  }
+}
