@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from html.parser import HTMLParser
+import argparse
 import json
 from pathlib import Path
 import re
@@ -65,7 +66,7 @@ def verify(lang: str) -> dict[str, object]:
             tree = ET.parse(asset)
             assert tree.getroot().attrib.get("viewBox")
             assert tree.find("{http://www.w3.org/2000/svg}title") is not None
-    for value in ("97.3%", "91.7%", "92.0%", "2606.19426", "2607.13127", "2307.02129v5", "2406.00048v3", "2506.15121v3", "2509.15324v1", "2026-10-01", "OpenAI Codex Work Mode", "2026.08"):
+    for value in ("97.3%", "91.7%", "92.0%", "2606.19426", "2607.13127", "2307.02129v5", "2406.00048v3", "2506.15121v3", "2509.15324v1", "2026-10-01", "2026-12-05", "gpt-6.1-sol", "ultra", "2026.08"):
         assert value in content, f"Protected value absent: {value}"
     assert not re.search(r"(?:/workspace/|/root/|mail\.google\.com|gmail\.com|Fwd:|messageId|[\w.+-]+@[\w.-]+\.[a-z]{2,})", content, re.I)
     assert "authoring-disclosure" in content and "byline-disclosure" in content
@@ -74,6 +75,9 @@ def verify(lang: str) -> dict[str, object]:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, default=SITE)
+    SITE = parser.parse_args().site.resolve()
     manifest = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))
     matching = [entry for entry in manifest if entry["folder"] == ROOT.name]
     assert len(matching) == 1
