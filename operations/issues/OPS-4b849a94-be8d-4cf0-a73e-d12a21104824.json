@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 52,
+  "record_version": 53,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-04T05:28:06.248002+00:00",
+  "updated_at": "2026-12-04T09:44:07.053005+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -731,10 +731,25 @@
       "public_deployment_or_API_migration": false,
       "source_main_integration_revision": "a03366b9b101a2cd9d6b537049c39004656fc303",
       "source_main_push_confirmed": true
+    },
+    "local_coordinator_contract_20261204": {
+      "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+      "decision_reference": "operations/decisions/DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1.md#운영자-전용-접수-조정기-계약--2026-12-04",
+      "status": "contract_adopted_not_implemented",
+      "planned_files": [
+        "scripts/admin_local_coordinator.py",
+        "tests/test_admin_local_coordinator.py"
+      ],
+      "synthetic_guard_and_old_interfaces_unchanged": true,
+      "coordinator_generations_including_init": 42,
+      "projection_generations": 21,
+      "shared_logical_bytes": 67108864,
+      "shared_entries": 2048,
+      "source_or_remote_writes_API_activation": false
     }
   },
   "verification": {
-    "status": "a033 합성 범위·전체794 로컬 검사(793통과/기존선택1skip)와 정확 두 파일 소스통합을 완료했다. source99552의 동일 두 파일과 실제 첫 자연CI discovery 성공을 확인했다. 개별 CI 검사 수량은 읽지 않았다. 운영 접수권위·외부연속성·native/이전/API/발행은 미완료다.",
+    "status": "12/4 실제18:31 이후 정식 정적 검토에서 운영자 전용 접수 조정기 계약을 채택했다. Git은 내용 정본, 별도 비공개 조정기는 접수·키·결과 참조만 맡는다. init을 포함한 모든 후보 전이를 예약/확정하고, 보존된 조정기 아래 후보만 rollback된 경우와 양쪽/호스트 복원의 미보장을 구분했다. 두 역할 검토의 init/cap42·strict schema/lock·no_change 보완을 반영했다. 새 구현/runtime·실제 접수/cutover/API/원본/main/발행은0이다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -2165,12 +2180,24 @@
       "CI_raw_test_counts_read": false,
       "local794_not_relabelled_as_CI_count": true,
       "operational_admission_API_migration_publication": false
+    },
+    "local_coordinator_static_20261204": {
+      "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+      "roles": [
+        "authority_scope_design",
+        "independent_contract_review"
+      ],
+      "result": "PASS_after_init_schema_lock_no_change_clarifications",
+      "runtime_or_new_tests": 0,
+      "same_store_only_rollback_scope": true,
+      "joint_or_host_restore_protection_claimed": false,
+      "first_candidate_complete_lifecycle_not_helper_stub": true
     }
   },
   "observation": {
-    "status": "a033 합성 범위·전체794 로컬 검사(793통과/기존선택1skip)와 정확 두 파일 소스통합을 완료했다. source99552의 동일 두 파일과 실제 첫 자연CI discovery 성공을 확인했다. 개별 CI 검사 수량은 읽지 않았다. 운영 접수권위·외부연속성·native/이전/API/발행은 미완료다.",
-    "period": "2026-12-04T05:03:23.926125+00:00",
-    "result": "a033 합성 범위·전체794 로컬 검사(793통과/기존선택1skip)와 정확 두 파일 소스통합을 완료했다. source99552의 동일 두 파일과 실제 첫 자연CI discovery 성공을 확인했다. 개별 CI 검사 수량은 읽지 않았다. 운영 접수권위·외부연속성·native/이전/API/발행은 미완료다.",
+    "status": "12/4 실제18:31 이후 정식 정적 검토에서 운영자 전용 접수 조정기 계약을 채택했다. Git은 내용 정본, 별도 비공개 조정기는 접수·키·결과 참조만 맡는다. init을 포함한 모든 후보 전이를 예약/확정하고, 보존된 조정기 아래 후보만 rollback된 경우와 양쪽/호스트 복원의 미보장을 구분했다. 두 역할 검토의 init/cap42·strict schema/lock·no_change 보완을 반영했다. 새 구현/runtime·실제 접수/cutover/API/원본/main/발행은0이다.",
+    "period": "2026-12-04T09:44:07.053005+00:00",
+    "result": "12/4 실제18:31 이후 정식 정적 검토에서 운영자 전용 접수 조정기 계약을 채택했다. Git은 내용 정본, 별도 비공개 조정기는 접수·키·결과 참조만 맡는다. init을 포함한 모든 후보 전이를 예약/확정하고, 보존된 조정기 아래 후보만 rollback된 경우와 양쪽/호스트 복원의 미보장을 구분했다. 두 역할 검토의 init/cap42·strict schema/lock·no_change 보완을 반영했다. 새 구현/runtime·실제 접수/cutover/API/원본/main/발행은0이다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -2224,7 +2251,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
+    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -2274,23 +2301,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "합성 v2 인수와 정확 소스의 첫 자연CI를 완료로 인정한다. 다음 기존12/4 18:30에 운영 접수권위의 저장/소유·신뢰 경계·이동 anchor와 head 사이 중단/unknown·v1/v2 fence/cutover/복원 계약의 준비 범위를 검토한다. 실제 사용자 요구인 기존 리뷰1건의 허브4필드는 유지하며 새 요구/사람 승인 대기로 바꾸지 않는다. 구체 계약 채택 전 새 구현 파일/같은N0 재실험을 배정하지 않고 운영 API/이전/발행은 활성화하지 않는다.",
+  "next_action": "다음 기존12/5 05:30에 scripts/admin_local_coordinator.py와 tests/test_admin_local_coordinator.py 두 파일에서 init→reserve→project→reconcile→replay의 첫 결합 격리 후보를 시작한다. 준비 범위 독립 검토는13:30 목표다. a033 synthetic guard/FORMAT·v1/V/Q/옛 코드·키·이력을 유지하고 공유64MiB/2,048항목·후보21/조정42세대·한 outer예산/FD를 적용한다. 실제 fence/bootstrap/cutover·원본/원격/서버 인가/API/발행은 활성화하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "synthetic_and_first_natural_CI_complete_operational_contract_not_adopted",
-    "next_scheduled_step_at": "2026-12-04T18:30:00+09:00",
-    "next_review_at": "2026-12-04T18:30:00+09:00",
-    "scheduled_step": "18:30 operational authority/anchor/cutover contract prepared-scope review",
+    "state": "trusted_local_coordinator_contract_adopted_first_combined_candidate_pending",
+    "next_scheduled_step_at": "2026-12-05T05:30:00+09:00",
+    "next_review_at": "2026-12-05T13:30:00+09:00",
+    "scheduled_step": "다음 기존12/5 05:30에 scripts/admin_local_coordinator.py와 tests/test_admin_local_coordinator.py 두 파일에서 init→reserve→project→reconcile→replay의 첫 결합 격리 후보를 시작한다. 준비 범위 독립 검토는13:30 목표다. a033 synthetic guard/FORMAT·v1/V/Q/옛 코드·키·이력을 유지하고 공유64MiB/2,048항목·후보21/조정42세대·한 outer예산/FD를 적용한다. 실제 fence/bootstrap/cutover·원본/원격/서버 인가/API/발행은 활성화하지 않는다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
-    "replan_reason": "Google bounded technical delivery complete in current13:30 run; restore admin order2 to1 for unchanged18:30 prepared operational contract review. Existing requirement/code/history and P2 remain; no new adoption/implementation/API activation.",
+    "replan_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+    "replan_reason": "이번18:30 회차의 실제18:31 이후 준비 범위 정적 검토를 마쳐 조정기 계약을 채택했다. 기존 리뷰1건 허브4필드 요구·P2/순번1은 유지하며 다음 기존12/5 05:30 첫 결합 후보·13:30 준비 범위 독립 검토로 연결한다. 같은N0/합성 재실험·추가helper를 먼저 늘리지 않고 실제 운영 활성화와 신규 권한 결정은 분리한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
+    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",

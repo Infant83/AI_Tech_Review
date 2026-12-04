@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-5b6bb0ae-576f-46db-8a38-91255c5e3dba",
   "uuid": "5b6bb0ae-576f-46db-8a38-91255c5e3dba",
-  "record_version": 29,
+  "record_version": 30,
   "title": "푸시 알림의 테스트 시점 동반 수신과 지연 전달·표시 조사",
   "type": "push_delivery_observation",
   "created_at": "2026-11-10T10:55:05Z",
-  "updated_at": "2026-12-04T05:28:06.248002+00:00",
+  "updated_at": "2026-12-04T09:44:07.053005+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -258,6 +258,14 @@
       "status_priority_owner_preserved": true,
       "formal_observation_preserved_at": "2026-12-04T18:30:00+09:00",
       "next_planning_review_at": "2026-12-05T13:30:00+09:00"
+    },
+    "evening_review_20261204": {
+      "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+      "scope": "mail/API/shared-evidence review; no new physical-device or user-path evidence",
+      "public_source_unchanged": "fcb710b5a4f0113c295af3e7fffaba29bde75b2e",
+      "prior_technical_proof_reused": true,
+      "new_runtime_browser_or_republication": 0,
+      "status_priority_owner_preserved": true
     }
   },
   "observation": {
@@ -351,18 +359,18 @@
     "execution_reference": null,
     "result": "Pages/Worker배포와읽기운영검증완료. 실제롤백·개인DB복원·구독초기화·테스트푸시·과거재발송없음"
   },
-  "next_action": "공식 관찰12/4 18:30·계획12/5 13:30. 다음 자연 발행의 실제 배너→목록→배지→읽음 동선과 원래 지연 제보를 검토한다. 테스트 푸시/재발행 없이 기존 공유 근거를 재사용한다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
+  "next_action": "공식 관찰12/5 05:30·계획12/5 13:30. 다음 자연 발행의 실제 배너→목록→배지→읽음 동선과 원래 지연 제보를 검토한다. 테스트 푸시/재발행 없이 기존 공유 근거를 재사용한다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "deployed_current_title_reference_observing_existing_device_flow",
-    "next_scheduled_step_at": "2026-12-04T18:30:00+09:00",
-    "next_review_at": "2026-12-04T18:30:00+09:00",
-    "scheduled_step": "12/4 18:30 공식 관찰·12/4 13:30 계획: 다음 자연 발행의 실제 배너→목록→배지→읽음 동선과 원래 지연 제보를 검토한다. 테스트 푸시/재발행 없이 기존 공유 근거를 재사용한다.",
-    "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
-    "replan_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
-    "replan_reason": "이번12/4 13:30 계획 점검을 완료하고 기존 CI/공개·공유 기록을 재사용했다. 새 실제 기기·펜·보조기기/개인 계정·운영 동선 근거가 없어 상태·우선순위·담당과 미확인을 유지한다. fcb710b5의 기술CI/HTTPS/격리Chrome 성공은 이 실사용 관찰의 완료 근거가 아니다. 오늘18:30 공식 관찰은 아직 예정이며 다음 장기 계획 검토는12/5 13:30이다. 테스트 푸시·같은검사/배포·기기 접근을 반복하지 않는다.",
-    "next_review_if_no_new_evidence": "2026-12-04T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-05T05:30:00+09:00",
+    "next_review_at": "2026-12-05T05:30:00+09:00",
+    "scheduled_step": "12/5 05:30 새 근거 관찰·13:30 계획: 다음 자연 발행의 실제 배너→목록→배지→읽음 동선과 원래 지연 제보를 검토한다. 테스트 푸시/재발행 없이 기존 공유 근거를 재사용한다.",
+    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+    "replan_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+    "replan_reason": "이번18:30 회차에서 정오 이후 메일/API·공유 기록의 새 근거를 한정 검토했다. 새 직접 실기기/펜/보조기기·개인계정/운영동선 근거는 없어 상태·P·담당과 미확인을 유지한다. 현재fcb 기술CI/HTTPS/Chrome 근거를 실사용 완료로 바꾸지 않는다. 다음 기존12/5 05:30 새 근거 관찰·13:30 계획을 잇고 테스트 푸시·반복 검사/배포·기기 접근은 하지 않는다.",
+    "next_review_if_no_new_evidence": "2026-12-05T05:30:00+09:00",
     "planning_reassessment_at": "2026-12-01T13:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00"
   }

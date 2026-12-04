@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 16,
+  "record_version": 17,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-04T05:23:40.657459+00:00",
+  "updated_at": "2026-12-04T09:44:07.053005+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -793,6 +793,14 @@
       "unchanged_initial_hard_limit": 100000,
       "actual_HTTPS_metadata_and_Chrome": true,
       "long_term_capacity_or_physical_device_complete": false
+    },
+    "evening_review_20261204": {
+      "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+      "scope": "mail/API/shared-evidence review; no new physical-device or user-path evidence",
+      "public_source_unchanged": "fcb710b5a4f0113c295af3e7fffaba29bde75b2e",
+      "prior_technical_proof_reused": true,
+      "new_runtime_browser_or_republication": 0,
+      "status_priority_owner_preserved": true
     }
   },
   "observation": {
@@ -871,19 +879,20 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "이번13:30 새 정상 게시와 정규주소 후보의 예산을 인수했다. 다음 기존 오늘18:30에 active lazy v3 95,684B·hard여유4,316B·98k검토여유2,316B와 실제 초기 화면 성장·새 실사용 근거를 관찰한다. 동일 전체 검사/렌더·배포를 반복하지 않으며 검토98000B 도달이나 새 실제 거절/회귀 때 기존 P1을 재평가한다.",
+  "next_action": "이번13:30 새 정상 게시와 정규주소 후보의 예산을 인수했다. 다음 기존 다음12/5 05:30에 active lazy v3 95,684B·hard여유4,316B·98k검토여유2,316B와 실제 초기 화면 성장·새 실사용 근거를 관찰한다. 동일 전체 검사/렌더·배포를 반복하지 않으며 검토98000B 도달이나 새 실제 거절/회귀 때 기존 P1을 재평가한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "v3_deployed_scoped_validation_complete_observing",
     "current_scheduled_step_at": "2026-12-04T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-04T18:30:00+09:00",
-    "next_review_at": "2026-12-04T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-05T05:30:00+09:00",
+    "next_review_at": "2026-12-05T05:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "12/4 13:30 후보 예산 검증 완료; 오늘18:30 새 성장/실사용 근거 관찰",
-    "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
-    "replan_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
-    "replan_reason": "조기13:28은 경량 조회만 수행했고 98k 검토선 초과를 알렸다. 실제18:30에 최신L02498,661B·hard여유1,339B를 확인해 기존P1을 주제품1로 배정한다. hard실패/검색회귀가 확정된 것은 아니다."
+    "scheduled_step": "12/5 05:30 new capacity/use evidence; unchanged fcb budget proof reused",
+    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+    "replan_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
+    "replan_reason": "이번18:30 회차에서 정오 이후 메일/API·공유 기록의 새 근거를 한정 검토했다. 새 직접 실기기/펜/보조기기·개인계정/운영동선 근거는 없어 상태·P·담당과 미확인을 유지한다. 현재fcb 기술CI/HTTPS/Chrome 근거를 실사용 완료로 바꾸지 않는다. 다음 기존12/5 05:30 새 근거 관찰·13:30 계획을 잇고 테스트 푸시·반복 검사/배포·기기 접근은 하지 않는다.",
+    "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00"
   },
   "historical_tuple_v2_acceptance_criteria": [
     "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",
