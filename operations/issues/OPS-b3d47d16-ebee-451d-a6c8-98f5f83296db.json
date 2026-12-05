@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 19,
+  "record_version": 20,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-05T05:15:34.557154+00:00",
+  "updated_at": "2026-12-05T21:43:07.142834+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -64,7 +64,8 @@
     "tests/site_search.test.cjs",
     "tests/test_site_search.py",
     "publication_changes/classiq-qae-onboarding-updates.json",
-    "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md"
+    "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
+    "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md"
   ],
   "limitations": [
     "This was a precommit local admission failure; no CI or live outage occurred.",
@@ -286,7 +287,7 @@
     }
   },
   "verification": {
-    "status": "d0af0788이 기존 printer의 readable 원본·출력·manifest를 동기화하고 실제 RED를 막는 회귀를 추가했다. 전체 후보·독립 보존·실제CI 네 작업·HTTPS/현재3복구 확인을 마쳤다. 373PDF/26판본·기존 글별 개정 metadata를 보존했다. 현재 초기88화면 최대98,587B/여유1,413B, v3 lazy97,490B/98k검토여유510B여서 성장 P1 관찰은 유지한다.",
+    "status": "d0af의 printer 재생성 경로 수정 완료를 재사용한다. 새정상2게시와 준비소스b99의 실제CI/소형검증에서 기존100000B상한·초기/release검사가 통과했다. 현재초기88화면 최대98,990B/여유1,010B·v1/v2/v3 closure99,376/98,661/97,637B·activev3의98k검토여유363B다. 원래printer/source·과학 내용/PDF판본/reader metadata는보존됐다. 새gate실패/98ktrigger0이지만 유한성장P1관찰은 유지한다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -953,6 +954,65 @@
       "full_backup_or_PDF_body_downloads": 0,
       "manual_retention_apply_or_workflow_reruns": 0,
       "long_term_capacity_resolved": false
+    },
+    "dawn_20261206": {
+      "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+      "sources": {
+        "source-ba7d836a": {
+          "source": "ba7d836a5b1144cb88f1988dd7f98d59582a3d49",
+          "run_id": 47535920348,
+          "initial_gzip_max": 98991,
+          "closure_gzip_by_format": {
+            "v1": 99376,
+            "v2": 98661,
+            "v3": 97675
+          },
+          "source_size_digest_CRC_exact_three_members": true
+        },
+        "source-01d67d04": {
+          "source": "01d67d041305f35cbd820dabe5430b589d90b3ea",
+          "run_id": 47543221612,
+          "initial_gzip_max": 98990,
+          "closure_gzip_by_format": {
+            "v1": 99376,
+            "v2": 98661,
+            "v3": 97637
+          },
+          "source_size_digest_CRC_exact_three_members": true
+        }
+      },
+      "capacity": {
+        "actual_payload_or_release_gate_failure": false,
+        "active_v3_98000_review_triggered": false,
+        "initial_max_current": 98990,
+        "initial_hard_headroom_current": 1010,
+        "active_v3_current": 97637,
+        "active_v3_review98000_headroom_current": 363,
+        "active_v3_hard_headroom_current": 2363,
+        "existing_80KB_search_and_800MB_artifact_growth_warnings_persist": true,
+        "long_term_capacity_resolved": false
+      },
+      "checks_reused": "Original d0af source/printer regression and normal actual deployment; no repeated local whole build or browser"
+    },
+    "prepared_entry_source_budget_20261206": {
+      "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+      "source": "b99fe2415ce13bcedbe3415880dd4efe0d1e1762",
+      "run_URL": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47570814942",
+      "checked_at": "2026-12-05T21:39:28.095412Z",
+      "source_size_digest_CRC_exact_three_members": true,
+      "ZIP_bytes": 5599,
+      "initial_pages": 88,
+      "initial_gzip_max": 98990,
+      "initial_hard_headroom": 1010,
+      "closure_gzip_by_format": {
+        "v1": 99376,
+        "v2": 98661,
+        "v3": 97637
+      },
+      "active_v3_review98000_headroom": 363,
+      "active_v3_hard_headroom": 2363,
+      "new_payload_or_release_gate_failure": false,
+      "long_term_capacity_resolved": false
     }
   },
   "observation": {
@@ -1050,19 +1110,19 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "오늘18:30에 새 게시의 초기/lazy 성장·재생성 또는 검색 회귀 근거만 관찰한다. 실제 CI/HTTPS를 마친 d0af 수정은 반복하지 않는다. 다음 정식 계획은12/6 13:30이며 관리 운영 진입/fence 검토는 오늘18:30 제품 순번1로 복원한다. 기존100000 상한·과학 내용/판본·권한은 유지한다.",
+  "next_action": "다음기존12/6 13:30에 새초기/lazy성장·정상재생성/검색회귀근거와 유한용량의다음최소대응을재평가한다. 현재실패0·activev3<98000이고 printer수정은완료여서같은구현/전체빌드·배포를반복하지않는다. 관리보호경로준비는P2순번1, 기록계층화후속은순번2이며 기존100000상한·내용/판본/권한을유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "printer_lineage_delivered_growth_P1_observing",
+    "state": "printer_lineage_delivered_new_public_growth_observing",
     "current_scheduled_step_at": "2026-12-05T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-05T18:30:00+09:00",
-    "next_review_at": "2026-12-05T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-06T13:30:00+09:00",
+    "next_review_at": "2026-12-06T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "오늘18:30에 새 게시의 초기/lazy 성장·재생성 또는 검색 회귀 근거만 관찰한다. 실제 CI/HTTPS를 마친 d0af 수정은 반복하지 않는다. 다음 정식 계획은12/6 13:30이며 관리 운영 진입/fence 검토는 오늘18:30 제품 순번1로 복원한다. 기존100000 상한·과학 내용/판본·권한은 유지한다.",
-    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
-    "replan_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
-    "replan_reason": "P1 재생성 결함의 수정·독립 전체후보·실제CI/HTTPS/복구 확인을 마쳐 구현 슬롯을 종료했다. 장기 성장P1은 관찰로 유지하고 보존한 관리 후보의18:30 제품 순번1을 복원한다.",
+    "scheduled_step": "다음기존12/6 13:30에 새초기/lazy성장·정상재생성/검색회귀근거와 유한용량의다음최소대응을재평가한다. 현재실패0·activev3<98000이고 printer수정은완료여서같은구현/전체빌드·배포를반복하지않는다. 관리보호경로준비는P2순번1, 기록계층화후속은순번2이며 기존100000상한·내용/판본/권한을유지한다.",
+    "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+    "replan_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+    "replan_reason": "새정상게시2건의실제검증을재사용하고 다음기존계획회차에서성장근거를평가한다. 미수행과거관찰을완료로소급하지않는다.",
     "next_planning_reassessment_at": "2026-12-06T13:30:00+09:00",
     "operating_order": null
   },

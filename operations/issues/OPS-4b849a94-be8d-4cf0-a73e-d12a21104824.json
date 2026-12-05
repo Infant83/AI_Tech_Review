@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 56,
+  "record_version": 57,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-05T09:30:54.762974+00:00",
+  "updated_at": "2026-12-05T21:43:07.142834+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -64,7 +64,8 @@
     "operations/runs/20261127T093207Z-60f0f878-0308-40db-8f2d-8595b062c43e.md",
     "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
     "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
-    "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md"
+    "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
+    "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md"
   ],
   "limitations": [
     "개인 학습 초안 코드를 완성된 공개 게시 관리 도구로 간주하지 않음",
@@ -106,10 +107,11 @@
       "75497454864305aafae1e5c0573d34b976ebb966",
       "c7b643e8c9eea99a99788637583f5b92e353ee31",
       "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
-      "aaba42200bed3a03647f69e29aa6765dafeca1fe"
+      "aaba42200bed3a03647f69e29aa6765dafeca1fe",
+      "b99fe2415ce13bcedbe3415880dd4efe0d1e1762"
     ],
-    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/aaba42200bed3a03647f69e29aa6765dafeca1fe",
-    "deployment_reference": null,
+    "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/b99fe2415ce13bcedbe3415880dd4efe0d1e1762",
+    "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47570814942",
     "local_readonly_candidate": {
       "source_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
       "base_revision": "140858249a7625749db53b15efda83848f08b663",
@@ -778,10 +780,142 @@
       "source_candidate_preserved": "aaba42200bed3a03647f69e29aa6765dafeca1fe",
       "product_edits_or_new_runtime_or_activation": 0,
       "resume_existing_slot": "2026-12-05T18:30:00+09:00"
+    },
+    "prepared_entry_guard_20261206": {
+      "state": "prepared_source_actual_CI_HTTPS_preservation_complete_operational_OFF",
+      "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+      "base_revision": "8537788c090379d444911bef0949f68e2b5d4210",
+      "scope": [
+        "scripts/admin_projection_jobs.py",
+        "scripts/admin_local_coordinator.py",
+        "tests/test_admin_local_entry.py"
+      ],
+      "installed_selection_and_locator": {
+        "ENTRY_NAMESPACE_SHA256": null,
+        "ENTRY_BINDING_ROOT": null
+      },
+      "operational_enrollment_or_activation": false,
+      "source_and_publication_write_activation": false,
+      "historical_tool_names_keys_formats_and_caps_preserved": true,
+      "support_gap": {
+        "current_mandatory_ledgers_count_lower_bound": 181,
+        "mandatory_ledger_raw_bytes": 524501,
+        "unchanged_MAX_SELECTED_FILES": 128,
+        "scope": "Static full-project fresh-base selected-file lower bound, before model/target dist; base_limit refusal. Not an actual production failure or a claim that init/completed replay is impossible."
+      },
+      "historical_actual_source_tests": "Temporary fixture stores/random repository identity and key; no reviewed actual operational root/namespace assignment",
+      "initial_focused_tests": {
+        "tests": 18,
+        "passed": 18,
+        "duration_seconds": 26.21,
+        "candidate_accepted": false
+      },
+      "independent_findings": [
+        {
+          "version": "before_V2_runtime",
+          "finding": "Identical-byte binding replacement inode gap",
+          "state": "corrected and regression-checked"
+        },
+        {
+          "version": "V2 preacceptance",
+          "finding": "Post-control-close outer deadline check missing",
+          "state": "corrected in V3 and regression-checked"
+        },
+        {
+          "version": "V2 preacceptance",
+          "finding": "Canonical sourceCommon path missing from fresh-source binding checks",
+          "state": "corrected in V3 and regression-checked without adding a live-source dependency to completed history"
+        }
+      ],
+      "remaining": [
+        "Actual namespace/root/caller assignment and safe old-process handoff are not established.",
+        "Prepared source guard does not fence already loaded old code/noncooperating same UID or joint/host rollback.",
+        "Current181-file full-project fresh-base compatibility remains unsupported; no cap raise or provenance truncation."
+      ],
+      "V2_full_python_before_independent_corrections": {
+        "tests": 860,
+        "passed": 859,
+        "existing_skipped": 1,
+        "failures": 0,
+        "duration_seconds": 852.203,
+        "includes_initial_18_tests": true,
+        "not_final_V3_acceptance": true
+      },
+      "final_source_sha256": {
+        "scripts/admin_projection_jobs.py": "24f750b929aad2667f6462ab6e08b6994c1f8d111490fb33d3baed8841a0e3fd",
+        "scripts/admin_local_coordinator.py": "3e32b59ec337c5a0524b19f317407d67af7585bd3ba754605eacc90dd24d7086",
+        "tests/test_admin_local_entry.py": "970c87c1d4360958eb6342ff26c7a37a84922e076242b1410cca387994f8f35b"
+      },
+      "final_focused_tests": {
+        "tests": 23,
+        "passed": 23,
+        "duration_seconds": 41.356,
+        "independent_static_review": "PASS",
+        "existing_coordinator43_jobs25_pending": false
+      },
+      "independent_corrections": [
+        "Retained binding FD/readset rejects identical-byte inode replacement.",
+        "Same outer budget is checked after complete gate FD cleanup and before public API success.",
+        "Init/fresh apply and repeated final checks bind canonical source.common path plus device/inode; completed offline history paths remain independent of live source."
+      ],
+      "source_integration_revision": "b99fe2415ce13bcedbe3415880dd4efe0d1e1762",
+      "final_existing_regression": {
+        "coordinator": 43,
+        "legacy_jobs": 25,
+        "passed": 68,
+        "duration_seconds": 461.498,
+        "same_final_V3_pins_before_and_after": true
+      },
+      "final_V3_local_disjoint_tests": 91,
+      "previous_candidate_reference": "https://github.com/Infant83/AI_Tech_Review/commit/aaba42200bed3a03647f69e29aa6765dafeca1fe",
+      "previous_deployment_reference": null,
+      "actual_CI_run_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47570814942",
+      "actual_CI_state": "completed_success_attempt1",
+      "delivery_receipt": {
+        "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+        "source_revision": "b99fe2415ce13bcedbe3415880dd4efe0d1e1762",
+        "run_URL": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47570814942",
+        "attempt": 1,
+        "overall": "success",
+        "selected_jobs_checked_at": "2026-12-05T21:39:26.406702Z",
+        "all_four_jobs_and_critical_steps": "success",
+        "small_validation": {
+          "checked_at": "2026-12-05T21:39:28.095412Z",
+          "ZIP_bytes": 5599,
+          "ZIP_sha256": "66439ef0342d361cbcfe17dcfa0b6fcc544a94dcc80ba761a2122b75d0e016da",
+          "provider_source_size_digest_CRC_members_match": true,
+          "initial_pages": 88,
+          "initial_gzip_max": 98990,
+          "closure_gzip_by_format": {
+            "v1": 99376,
+            "v2": 98661,
+            "v3": 97637
+          }
+        },
+        "actual_HTTPS_checked_at": "2026-12-05T21:40:29.832514Z",
+        "source_catalog_updates_digest_bindings_and_stable_five_GETs": true,
+        "current_PDF_metadata_exact": 374,
+        "edition_metadata_exact": 26,
+        "reader_metadata_exact": 10,
+        "frozen_search_metadata_exact": 10,
+        "prior_artifact_paths_and_all_snapshot_catalog_updates_rows_preserved": true,
+        "only_artifact_metadata_change": "reader-publications.json revision/hash",
+        "new_or_missing_artifact_paths": 0,
+        "filtered_recovery": {
+          "checked_at": "2026-12-05T21:39:28.450308Z",
+          "filtered_count": 3,
+          "unexpired_count": 3,
+          "own_source_copy_present": true,
+          "filtered_size_bytes": 2694410263
+        },
+        "full_API_or_mail_checkpoint_advanced": false,
+        "raw_logs_PDF_or_full_recovery_ZIP_downloads_provider_mutations_or_manual_repair": 0,
+        "scope": "Prepared source delivery through the normal publication path; not operational enrollment, global continuity, binary restore or real-device/content review"
+      }
     }
   },
   "verification": {
-    "status": "첫 조정기 두 파일 aaba4220의 한정 소스 인수를 마쳤다. 새43대상·독립6군·실제4base/8key/21·42세대와 기존796(795통과/기존1skip)을 확인했다. 실제CI의 build/deploy/notify는 성공했으나 보존 정리만 실패했고, 같은 기존CLI의 별도 정책 정리와 fresh3/3로 보완했다. 원CI 실패와 실제 운영 비활성은 유지하며 공개369PDF/26판본·내용/구pin을 보존했다.",
+    "status": "b99fe241의 공유 보호 준비 소스는 최종91개 로컬 검사·독립 정적 검토와 실제CI attempt1 네 작업/주요 단계·HTTPS 보존을 마쳤다. 현재374PDF/26판본·기존 글/reader/search/updates metadata가 유지됐고 catalog revision만 바뀌었다. 새 소형검증·복구3개도 확인했다. 보완 전V2 전체860개 검사는 별도 버전 근거다. 선택값/locator는None·운영 문맥은 미배정이며181파일의 새 전체base는 기존128개 한도를 넘는다. 실제 운영 접수/API·원고/발행은 미활성이다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -2470,23 +2604,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "18:26 조기회차는 구간 전 경량 메일/상태 확인만 했다. 준비한 aaba/정적선택지·원key/이력·운영 비활성을 보존하고 다음 기존12/6 05:30에 실제 root/namespace·협력 호출주체와 운영 진입/fence·전체bridge 최소 계약 검토를 재개한다. 정식 준비범위 검토는13:30 목표이며 새 승인 대기가 아니다.",
+  "next_action": "다음 기존12/6 13:30에 공유 보호 후보의 최종 검증·통합 상태와181>128 새 전체 base 지원 차이의 최소 계약을 재평가한다. 실제root/namespace·협력 호출·옛 프로세스의 안전한 인계·전체bridge가 미확인인 동안 운영 활성화를 선언하지 않는다. 기록 계층화2단계 순번2와 기존P1 우선을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "early_light_checkpoint_entry_contract_resume_next_existing_slot",
-    "next_scheduled_step_at": "2026-12-06T05:30:00+09:00",
+    "state": "prepared_entry_guard_delivery_verified_inactive_full_base_gap",
+    "next_scheduled_step_at": "2026-12-06T13:30:00+09:00",
     "next_review_at": "2026-12-06T13:30:00+09:00",
-    "scheduled_step": "18:26 조기회차는 구간 전 경량 메일/상태 확인만 했다. 준비한 aaba/정적선택지·원key/이력·운영 비활성을 보존하고 다음 기존12/6 05:30에 실제 root/namespace·협력 호출주체와 운영 진입/fence·전체bridge 최소 계약 검토를 재개한다. 정식 준비범위 검토는13:30 목표이며 새 승인 대기가 아니다.",
+    "scheduled_step": "다음 기존12/6 13:30에 공유 보호 후보의 최종 검증·통합 상태와181>128 새 전체 base 지원 차이의 최소 계약을 재평가한다. 실제root/namespace·협력 호출·옛 프로세스의 안전한 인계·전체bridge가 미확인인 동안 운영 활성화를 선언하지 않는다. 기록 계층화2단계 순번2와 기존P1 우선을 유지한다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261205T092624Z-b89b7ccd-68ec-4bd2-a07b-f629fa56df6b.md",
-    "replan_reason": "trigger18:26:24.957/단계판단18:29:30은18:30 구간 전이다. 반복 대기 없이 경량 체크포인트만 남기고 예정18:30 계약을 미수행으로 보존했다. 다음 기존05:30 재개·13:30 검토로 연결하며 실제 권한/비활성은 유지한다.",
+    "replan_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+    "replan_reason": "기존새벽재개에서공유보호경로준비를선택하고현재181개등록원장의128개상한차이를확인했다. 실제운영전환/한도확대없이다음기존13:30에준비범위와지원크기계약을검토한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261205T092624Z-b89b7ccd-68ec-4bd2-a07b-f629fa56df6b.md",
+    "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2581,6 +2715,7 @@
     "local_coordinator_first_candidate_in_run": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
     "local_coordinator_source_integration_revision": "aaba42200bed3a03647f69e29aa6765dafeca1fe",
     "local_coordinator_local_validation_completed_at": "2026-12-04T21:37:30.281008+00:00",
-    "local_coordinator_formal_scope_delivery_completed_at": "2026-12-04T22:03:08.244079Z"
+    "local_coordinator_formal_scope_delivery_completed_at": "2026-12-04T22:03:08.244079Z",
+    "prepared_entry_guard_source_integration_revision": "b99fe2415ce13bcedbe3415880dd4efe0d1e1762"
   }
 }

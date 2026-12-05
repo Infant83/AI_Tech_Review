@@ -2,6 +2,20 @@
 
 공개 자료의 등록 원본과 이미 검증한 로컬 배포 묶음을 읽는 격리된 후보다. 자료를 수정하거나 게시하지 않는다. 운영 API·인증·원격 미리보기는 포함하지 않는다.
 
+현재 개발 상태와 다음 행동은 [관리 일감](../../operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json)·[현재 일정](../../operations/SCHEDULE.md)에서 이어받는다. 아래 A/B 절은 각 도구의 지원 범위를 설명한다.
+
+## 운영자 접수 조정기와 보호 경로의 준비 상태 · 12/6
+
+[`admin_local_coordinator.py`](../../scripts/admin_local_coordinator.py)의 명시적 로컬 Python API는 별도 조정기/후보 저장소에 예약·후보·결과를 보존한다. 실제 source·main·원격·원고/발행은 쓰지 않는다. 새 서버·HTTP API·일반 관리자 CLI는 연결하지 않았다. [준비 계약과 보장 범위](../../operations/decisions/DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1.md)와 원래 `continuityEstablished:false`·동일 키 재조회 규약을 따른다.
+
+[`admin_projection_jobs.py`](../../scripts/admin_projection_jobs.py)에 공유 보호 검사를 준비했다. 선택된 namespace의 옛 세 API/CLI는 binding이 없어도 작업 입력을 열기 전에 거절한다. 새 조정기는 고정한 비공개 binding·경로/anchor·원 identity·live code를 검사하며, 같은 bytes의 binding inode 교체와 fresh sourceCommon 경로/identity 변경도 거절한다. 같은 예산에서 gate→C→P→v1 순서와 최종 FD 종료 뒤 deadline 검사를 유지한다. stdout은 gate 해제 뒤 같은 예산으로 처리한다. 완료apply/replay·정확한 reconcile은 보존 근거로 조회하며 live source가 필수인 새 접수와 구분한다.
+
+설치된 선택값과 binding locator는 모두 `None`이다. 실제 운영 namespace/root/호출주체는 미배정이고 운영 접수는 미활성이다. 이미 실행 중인 옛 코드·비협력 같은UID·공동/호스트 rollback이나 power failure의 차단을 보장하지 않는다. 실제 전환에는 기존 프로세스의 안전한 인계·완전 bridge·운영 문맥 확인이 필요하다.
+
+현재 필수 등록 원장만181파일로, 새 전체base의 기존128개 상한을 넘는다. 한도와 과거 형식/도구 이름·저장 bytes는 유지하며 목록 절단·한도 확대·새 namespace로 우회하지 않는다. 이는 새 전체base의 지원 차이이며 초기화·완료 이력 조회 전체의 실패나 실제 운영 장애라는 뜻은 아니다. 다음 지원 크기 계약과 실제CI 결과는 [12/6 실행](../../operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md)에 연결한다.
+
+## 읽기 전용 목록 실행
+
 ```sh
 python3 scripts/preview_admin_inventory.py --baseline-snapshot output/verified-baseline/snapshot.json --output output/admin-preview-unique
 ```

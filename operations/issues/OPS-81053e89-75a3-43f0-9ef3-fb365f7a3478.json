@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 2,
+  "record_version": 3,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-05T09:31:44.955330+00:00",
+  "updated_at": "2026-12-05T21:34:58.646070+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -52,7 +52,8 @@
     "operations/README.md",
     "operations/SCHEDULE.md",
     "DEVELOPMENT_ROADMAP.md",
-    "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md"
+    "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
+    "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md"
   ],
   "limitations": [
     "조사는 이 저장소의 ADOPT 공용 기록 범위다. 다른 대화·외부 도구의 전체 저장 방식은 확인하지 않았다.",
@@ -121,7 +122,34 @@
         "현재상태·권한·담당·완료조건·현재검증/복구·다음행동/일정 유지",
         "현재파일과이력을합쳐이전전체키값정확복원, 누락/중복이동0, 링크/소비경로 검증"
       ],
-      "next_review_at": "2026-12-06T13:30:00+09:00"
+      "next_review_at": "2026-12-06T13:30:00+09:00",
+      "preliminary_readonly_20261206": {
+        "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+        "state": "preparation_only_no_migration_or_formal_review",
+        "findings": [
+          "A preliminary working-tree inventory observed100/104/119 nested objects before the final source-CI receipt. It includes CURRENT branches and is not move selection; re-read the committed snapshot before migration.",
+          "Actual cross-issue CI/FCC and asset references reach observation/morning_20261128, observation/midday_20261128 and observation/closing_boundary_20261128_1330/current_search_metric.",
+          "Some historical payloads refer to verification/latest_public_footprint in their original issue context; moving the payload must not silently rebase that reference."
+        ],
+        "consumer_scope": "Bounded scripts/tests/.github/.automation searches found no executable direct consumer of the three issue JSONs. README/template human/AI read contracts and unknown external consumers still require compatibility review.",
+        "next_contract": [
+          "Pin the latest COMMITTED source blob/path/issue ID/version/updated_at/raw SHA before selecting any move; the preliminary working-tree inventory is not an immutable manifest.",
+          "Record exact original RFC6901 Pointer, typed-value digest and destination Pointer; reject duplicate or ancestor-overlapping moves.",
+          "Preserve original relative/ref strings and issue context. Specify lookup of moved intra/cross-issue Pointers; do not silently change raw object shape to a ref under a claim of unchanged compatibility.",
+          "Keep original source metadata for complete immutable-snapshot reconstruction; distinguish absent/null, arrays/order and exact types. Define value encoding and semantic equality separately from raw byte equality.",
+          "Current may pin history SHA; history binds only the old source, never its own SHA or future current commit. Independently reassemble every old key/value before broadening from one closed historical subtree."
+        ],
+        "actual_moves_schema_changes_or_retrospective_completion": 0,
+        "reference_examples": {
+          "source_records": [
+            "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
+            "operations/assets/ASSET-bd169a75-2eed-4f84-9eb1-4aa5a78e6e6e.json"
+          ],
+          "target_record": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
+          "target_pointer": "/observation/closing_boundary_20261128_1330/current_search_metric",
+          "legacy_ref_strings_must_be_preserved": true
+        }
+      }
     },
     "phase3": {
       "state": "planned_after_phase2_contract",
@@ -132,7 +160,7 @@
     }
   },
   "verification": {
-    "status": "1단계 문서 계층화·월주 탐색·최근5실행 링크 보완을 완료했다. 원문 역변환/보존·변경범위 로컬링크·JSON/현재권한·114기록/KST분류·독립 정적 검토가 통과했다. 2단계 큰JSON 이력 분리/실제효과 관찰은 남아 있어 전체 일감은 진행 중이다.",
+    "status": "1단계 현재 문서·월주 색인·인계 연결의 검증 완료를 유지한다. 12/6 새벽의2단계 예비 읽기 조사에서 일감/자산의 과거 JSON Pointer 교차 참조와 상대 참조 의존을 확인하고 계약 검토 사항을 정리했다. 이동 대상 확정·schema 변경·JSON 이력 이동·정식 검토는 아직 수행하지 않았다. 기존12/6 13:30 순번2에서 최신 커밋을 고정한 뒤 참조/전체 복원 계약을 검토한다.",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
