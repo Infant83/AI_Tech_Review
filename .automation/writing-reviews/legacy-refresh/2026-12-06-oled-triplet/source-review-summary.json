@@ -1,0 +1,78 @@
+{
+  "role": "independent scientific and APS source review",
+  "article": "2026-10-02_weekly-oled-inverse-design-triplet-state-control",
+  "reviewed_at": "2026-12-05T16:08:51.794633+00:00",
+  "scope": "Existing five-source Oct2 weekly article; later access improvement on Dec6 documented separately; no new publication scope or experiment.",
+  "verdict": "Required source-condition and author-credit correction; remaining reported numerical claims match designated versions subject to contexts recorded below.",
+  "not_performed": [
+    "No quantum-device execution or independent electronic-structure calculation",
+    "No synthesis, photophysical/device experiment",
+    "No localPDF conversion, fullrender, build or packaging",
+    "No underlying polymer prior-paper full-text review",
+    "No original-source figures reused"
+  ],
+  "sources": [
+    {
+      "source": 1,
+      "url": "https://doi.org/10.1038/s41467-026-78234-0",
+      "version": "Version of record, published 2026-09-29; retrieved 2026-12-06 KST",
+      "read_scope": "Publisher abstract, selected Introduction and Results paragraphs on BRC structure, NTOs, doped-film dynamics, devices/HF, Discussion/Methods paragraphs, metadata and author list. Figures discussed through original captions/text; no supplementary PDF, source-data recalculation or experimental reproduction.",
+      "corrections": [
+        {
+          "severity": "required",
+          "issue": "Oct2 three-author credit is incomplete",
+          "fix": "Eight authors; use He et al. in prose and all eight in APS reference."
+        },
+        {
+          "severity": "required",
+          "issue": "42.6% condition absent",
+          "fix": "Identify 42.6% as maximum EQE of sensitized/hyperfluorescent BNCz-BOCz device, rather than standalone molecular efficiency or the deep-blue BNA-BOCz result."
+        },
+        {
+          "severity": "required",
+          "issue": "Full-text access limitation is now outdated",
+          "fix": "Retain Oct2 historical access limit as a dated record if needed; state Dec6 publisher HTML recheck and separate corrected conditions."
+        }
+      ],
+      "confirmed": "Nitrogen bridge joins two MR substructures; diverse nearby higher triplets and larger SOC support authors’ RISC-pathway interpretation. HF efficiency includes sensitizer triplet harvesting and Förster transfer to terminal MR emitter; terminal-emitter RISC also contributes.",
+      "avoid_adding": "Introduction and detailed film-results k_RISC values conflict for BNCz-BOCz (>1e5 versus0.5e5 s^-1); unnecessary new rate numbers should not be added. No implication that42.6% demonstrates commercial lifetime.",
+      "aps_reference": "Y.-H. He, Z. Zhang, Z.-Y. Shi, G. Yuan, Y.-Y. Li, G.-W. Chen, J.-X. Tang, and Y.-Q. Li, Bridged resonance configuration enables high-efficiency and narrow-emission in blue organic light-emitting diodes, Nat. Commun. 17, 11223 (2026)."
+    },
+    {
+      "source": 2,
+      "url": "https://arxiv.org/html/2609.34301v1",
+      "version": "2609.34301v1, 2026-09-28",
+      "read_scope": "Abstract, wrapped-sequence and AdaFO descriptions, relevant Sections4.2–4.4 passages, Tables1–3,5 and supplement confidence/SBDD100-pocket aggregate.",
+      "confirmed": "Reported ID/OOD0.89/0.72, joint0.76/0.84, heldout5000 macroR2 .910/Pearson.974, top25% MAE reduction29.1–59.9%, docking30.2→70.8%, Vina−8.76, HA85.1 all match.",
+      "necessary_context": "Hit requires within0.5 corpus sigma; SR requires Vina<-8.18,QED>0.25,normalizedSA>0.59. These are computational drug-design metrics. Confidence explicitly not calibrated posterior.",
+      "aps_reference": "Y. Li, E. Dai, L. Wang, W.-C. Ye, and L. Liu, One sequence, many decodings: CAGenMol-2 recasts drug design as masked molecular inference, arXiv:2609.34301v1 (2026)."
+    },
+    {
+      "source": 3,
+      "url": "https://arxiv.org/html/2609.34051v1",
+      "version": "2609.34051v1, 2026-09-28",
+      "read_scope": "Abstract, selected representation/generative/retrosynthesis passages, Fig6 caption and reference identifiers linked to quoted prior work. Underlying prior papers not independently reread.",
+      "confirmed": "44reaction chains/32classes/>289million hypothetical homopolymers, polyT5>100million training polymers, polyBART595Kpredicted/513Kexperimental match roadmap.",
+      "necessary_context": "Attribute figures to prior work summarized in roadmap; do not call them new experiments or OLED yields. Current manuscript already does this.",
+      "aps_reference": "A. Mahmood, J. Nistane, H. Tran, C. Kim, and R. Ramprasad, A roadmap for polymer informatics super-intelligence, arXiv:2609.34051v1 (2026)."
+    },
+    {
+      "source": 4,
+      "url": "https://arxiv.org/html/2609.36708v1",
+      "version": "2609.36708v1, 2026-09-29",
+      "read_scope": "Abstract, selected model-construction IV, computational-setup V, Results VI and Discussion VII passages, Table1. Figures discussed through original captions/text.",
+      "confirmed": "Noiseless Classiq1.25.0 UCCSD-state sampling;10000shots pertheta,5pointscan50000; CAS28e20o40qubits to monomer14e10o20;6-31G**−.908versusCPCCSD(T)−1.139kcal/mol4A; reducedspace8649.",
+      "necessary_context": "Different fragment model Hamiltonian, orthogonalization/reference correction and excluded charge transfer mean numerical proximity is not full-dimer validation. 40→20 is quantum-register size, not total runtime or complete-resource halving.",
+      "aps_reference": "R. Tajima, R. Sato, Y. Iyama, R. Kiguchi, and Y. Kitanishi, A divide-and-conquer quantum-selected configuration interaction for evaluating π–π stacking interaction energies in the benzene dimer, arXiv:2609.36708v1 (2026)."
+    },
+    {
+      "source": 5,
+      "url": "https://arxiv.org/html/2609.31077v1",
+      "version": "2609.31077v1, 2026-09-25",
+      "read_scope": "Abstract, QUBO/ansatzIII-B/C, experimentalsetupIV-A, fittedshotsIV-B/TableI, high/moderateconfidence IV-C/D passages and limitations.",
+      "confirmed": "A100 classicalstatevector/PennyLane.44.1,Lightning.44.0,JAX.7.2;30seeds;5–22qubits,p1,2,4,8,12; fitted99.99%shots<500 but22qubits subsectionmeans52.53–732.88;moderateconfidence54%810/1500 andwinningmean−8.114 match.",
+      "necessary_context": "5PTI fixed-backbone rotamer repacking, not generic folding. Winning run uses ΔE<-1.5kcal/mol vs PyRosetta-scored AlphaFold baseline. Fullresource Wstatepreparation hidden by StatePrep; claimed mixerdepth2 is not total circuitdepth. Keep authors-report attribution.",
+      "aps_reference": "S. O. M. Stewart, N. Chancellor, J. R. Hance, and I. V. Puthoor, Quantum approximate optimisation algorithm for protein sidechain packing, arXiv:2609.31077v1 (2026)."
+    }
+  ]
+}

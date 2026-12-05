@@ -1,0 +1,69 @@
+{
+  "status": "passed_at_static_review_scope",
+  "reviewed_at": "2026-12-05T16:12:47.505902+00:00",
+  "reviewer_role": "independent source reviewer; neither builder author nor adapter copier",
+  "files": {
+    "scripts/build_review.py": {
+      "sha256": "f646320e2a4fd7812bc9e8e12b5a4d7dbed33006886273344009d9b97a5f83ea",
+      "bytes": 11355
+    },
+    "scripts/build_technical_brief_pdf.py": {
+      "sha256": "64caa63b70d439e6d49ca3855e0e7b983079e1ee15420f1356dfb684fbe58916",
+      "bytes": 24312
+    },
+    "scripts/rendering-settings.json": {
+      "sha256": "cbfde1e00ccad9e5763b44af5cecf71266bab245c44a5b0b8f3afe9460b214c7",
+      "bytes": 14222
+    },
+    "scripts/web-template-ko.html": {
+      "sha256": "2a45fba5e18d8e01bed3634a39699ea4f0c4a3eafc7b3241dae67edf0916ecfe",
+      "bytes": 18282
+    },
+    "scripts/web-template-en.html": {
+      "sha256": "80d5790233f097fa0e34285e55d7b4adc39c32aa7cdb23e55fd12687702ec082",
+      "bytes": 18284
+    }
+  },
+  "checks": {
+    "python_syntax_parse_only": true,
+    "no_wrong_prior_topic_or_revision_literals": true,
+    "private_path_literal_absent": true,
+    "target_identity_and_dates": "Oct2original/Oct1evidence/Dec6revision match web+PDF constants and model provenance path.",
+    "saved_model_only": "Web validates frozen public modelJSON and exact AI_MODEL token once per manuscript; PDF validates frozenJSON and one current-model marker. No CI/globalconfig automatic substitution.",
+    "web_reference_and_fragment_scope": "Five references; generated fragments prefixed and oldIDs must resolve; duplicate/missing internal links rejected. Needs rendered candidate confirmation.",
+    "pdf_reference_scope": "Five expected anchors, matching numeric citations and exact DOI/four version-specificarXiv URLs; external generatedPDF URLset must equal sameallowlist.",
+    "protected_hero_hash_matches": {
+      "triplet_state_control_hero-web.webp": true
+    },
+    "required_images_missing": [],
+    "PDF_no_remote_asset_fetch": "Figure parser maps allowed sole hero basename to localartifacts and validates SHA; no networkrequest in builder. UnusedSVG branch also blocks externalhref/doctype/entity.",
+    "PDF_existing_output_guard": "Separate ordinaryPDF destination; explicitreplace required; checkedPDF installed atomically. Cache/QA forbidden insidepublicROOT.",
+    "fonts": "Caller supplies Unicode TTFs; glyphcoverage checked againstregular+bold and optionalsymbols; fontfilenames/hash in privateQA only, paths notpublicmetadata.",
+    "PDF_active_actions": "Expected URI/GoTo links; encrypted/OpenAction/AA/AcroForm rejected; finalmetadata languageen.",
+    "PDF_dates": "Original/evidence/editorial dates separated from actual CreationDate/ModDate.",
+    "new_language_or_cover": "Existing Englishtechnicalbrief only; one byteprotected existingconceptualhero."
+  },
+  "external_template_assets": {
+    "scripts/web-template-ko.html": [
+      "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js",
+      "https://infant83.io/AI_Tech_Review/",
+      "https://infant83.io/AI_Tech_Review/reviews/2026-10-02_weekly-oled-inverse-design-triplet-state-control/en/"
+    ],
+    "scripts/web-template-en.html": [
+      "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js",
+      "https://infant83.io/AI_Tech_Review/",
+      "https://infant83.io/AI_Tech_Review/reviews/2026-10-02_weekly-oled-inverse-design-triplet-state-control/"
+    ]
+  },
+  "required_followup": [
+    "Validate readytechnicalbriefmanuscript and finalrenderedPDF glyphs/layout/citations.",
+    "Validate actualbilingualHTML/Markdown modeltokenresolution, originalanchors, publicmetricsconfiguration, assets and language/PDF links.",
+    "Publicationmetadata current oldmodel/accesslimit/fourpage disclosures must be updated by root beforecandidate; not a builder defect."
+  ],
+  "blockers": [],
+  "limitations": [
+    "Staticcodereview only; noPDF/HTMLbuilder execution, importswithsideeffects, rasterization, render, testsuite, packaging or sitewide scan.",
+    "Font/glyph/outputchecks are builderconditions, not a claim that currentPDF has passed.",
+    "No build_review_en.py exists or is needed: bilingual adapter loops overko/en."
+  ]
+}

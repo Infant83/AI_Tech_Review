@@ -1,0 +1,77 @@
+{
+  "status": "passed_at_recorded_scopes",
+  "checked_at": "2026-12-05T16:33:33.527732+00:00",
+  "candidate_scope_audit": {
+    "status": "passed",
+    "checks": 38,
+    "failed": []
+  },
+  "common_HTML_samples": [
+    {
+      "path": "archive/index.html",
+      "baseline_bytes_bound_to_seal": true,
+      "only_exact_field_changes": [
+        "data-search-wire-version",
+        "reader-engagement-config.pageVersion"
+      ],
+      "other_bytes_exact": true,
+      "reason": "The target active v3 search row changed, so the shared search wire digest and its dependent page version change."
+    },
+    {
+      "path": "briefings/index.html",
+      "baseline_bytes_bound_to_seal": true,
+      "only_exact_field_changes": [
+        "data-search-wire-version",
+        "reader-engagement-config.pageVersion"
+      ],
+      "other_bytes_exact": true,
+      "reason": "The target active v3 search row changed, so the shared search wire digest and its dependent page version change."
+    }
+  ],
+  "declaration_transition": {
+    "removed_paths": [
+      "reviews/2026-10-02_weekly-oled-inverse-design-triplet-state-control/en/index.html",
+      "reviews/2026-10-02_weekly-oled-inverse-design-triplet-state-control/index.html"
+    ],
+    "all_other_rows_exact": true,
+    "historical_after_equals_live_baseline_and_current_before": true,
+    "reason_text_addition_only": true
+  },
+  "direct_target_metadata": {
+    "original_published": "2026-10-02",
+    "modified": "2026-12-06",
+    "titles_unchanged": true,
+    "five_reference_links_have_targets_both_languages": true,
+    "saved_model": "GPT-6.1 Sol; ultra",
+    "source_model_record": ".automation/writing-reviews/legacy-refresh/2026-12-06-oled-triplet/ai-model-provenance-final-v2.json",
+    "SVG_reported_conditions": "BNCz-BOCz HF EQEmax42.6%; QSCI10^4shots/theta",
+    "both_languages_share_existing_Korean_SVG": true
+  },
+  "limits": [
+    "Common-page raw-byte explanation is directly verified on two samples only; all archive document rows/assets and other review artifacts are separately guarded by sealed ledgers.",
+    "Own authored web adapter is not counted as independently reviewed by this agent.",
+    "No science experiment, PDF rendering, build or whole-payload hash pass in this review."
+  ],
+  "reviewed_candidate_seal_sha256": "deee2523f60db4c723138bc9cb96363a01bf80d308c08e62b61b2e427140ce47",
+  "reviewed_candidate_revision": "ba7d836a5b1144cb88f1988dd7f98d59582a3d49",
+  "precommit_candidate_only": true,
+  "final_notation_review": {
+    "old_candidate": "candidate-before-final-notation",
+    "new_candidate": "candidate-final",
+    "only_target_raw_page_changes": [
+      "index.html",
+      "en/index.html"
+    ],
+    "Korean_change": "Two formal state labels before Korean particles: S_1/T_n to semantic S<sub>1</sub>/T<sub>n</sub>.",
+    "English_change": "One missing space in registration disclosure: condition for42.6% to condition for 42.6%.",
+    "only_other_target_HTML_field_changes": [
+      "reader-engagement-config.pageVersion",
+      "reader-engagement-config.articleVersion"
+    ],
+    "all_other_target_HTML_bytes_exact_after_those_explicit_changes": true,
+    "SVG_PDF_hero_bytes_exact_against_previous_accepted_candidate": true,
+    "science_values_and_English_manuscript_unchanged": true,
+    "all_five_reference_targets_resolve_both_languages": true,
+    "next_required_step": "Root commits source then rebuilds exact-source candidate; refreshed source-bound independent audit required before completion."
+  }
+}
