@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
-SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지와 배정 비용을 낮추거나 그래프 절단값을 높이는 문제에 적용합니다. 회차별 PDF의 유도·문제·해설을 따라 상태의 변화와 계산 결과를 확인하고 직접 필기할 수 있습니다.'
-EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to minimizing energy or assignment costs and maximizing cuts in graphs. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
-INDEX_UPDATED = '2026-12-04'
-PLANNED_NEXT = dict(id='L026', status='planned-not-published', topic='제약을 지키는 탐색')
+SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 제약이 있는 배정, 그래프 절단 문제에 적용합니다. 회차별 PDF의 유도·문제·해설을 따라 상태의 변화와 계산 결과를 확인하고 직접 필기할 수 있습니다.'
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, assigning tasks under constraints and maximizing cuts in graphs. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
+INDEX_UPDATED = '2026-12-05'
+PLANNED_NEXT = dict(id='L027', status='planned-not-published', topic='최적화 실험과 튜닝 예산')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -316,6 +316,29 @@ DETAILS = {
               'glossary_page': 19,
               'reference_page': 22,
               'intro': '단일 간선과 삼각형에서 비용 위상 뒤의 혼합 연산이 측정 확률을 바꾸는 과정을 계산한다. 평균 절단값, 최적 절단의 확률과 계산 비용을 그래프와 회로 설정에 따라 비교한다.'},
+    'L026': {'archive_summary': '정확히 하나를 선택하는 문제에서 XY 교환은 선택 개수를 보존합니다. 다만 최적해에 이르려면 출발 상태와 교환으로 이동할 수 있는 경로도 살펴야 합니다. 벌점을 주는 방식과 허용 해 '
+                                 '안에서 움직이는 방식을 예제로 비교하고, 회로를 한 번 실행해 허용 최적해를 얻을 확률과 전체 비용을 따져 봅니다. 문제 8개와 해설·용어색인, 공개판 안내를 포함한 22쪽 한국어 '
+                                 '독립 학습 노트입니다.',
+              'archive_summary_en': 'In a problem that requires selecting exactly one item, XY exchange keeps the number of selections '
+                                    'fixed. Reaching an optimum also depends on the starting state and the paths allowed by the mixer. '
+                                    'The notes compare penalty-based and feasibility-preserving approaches, then examine the chance of '
+                                    'measuring a feasible optimum in one circuit execution and the total cost. Independent Korean study '
+                                    'notes with eight exercises, worked answers and a glossary. Public edition: 22 pages.',
+              'short': '제약을 지키는 탐색',
+              'en': 'Is It Enough to Search Only Feasible Solutions?',
+              'summary': '정확히 하나를 선택하는 문제에서 XY 교환은 선택 개수를 보존합니다. 다만 최적해에 이르려면 출발 상태와 교환으로 이동할 수 있는 경로도 살펴야 합니다. 벌점을 주는 방식과 허용 해 안에서 움직이는 '
+                         '방식을 예제로 비교하고, 회로를 한 번 실행해 허용 최적해를 얻을 확률과 전체 비용을 따져 봅니다.',
+              'summary_en': 'In a problem that requires selecting exactly one item, XY exchange keeps the number of selections fixed. '
+                            'Reaching an optimum also depends on the starting state and the paths allowed by the mixer. The notes '
+                            'compare penalty-based and feasibility-preserving approaches, then examine the chance of measuring a '
+                            'feasible optimum in one circuit execution and the total cost.',
+              'topics': ['허용 해와 벌점 위상', 'XY 교환·해밍 무게 보존', 'W·Dicke 상태와 초기화', '이동 그래프·도달 가능성', '순서 있는 곱과 누출', '원시 성공 확률·고전 기준선·전체 비용'],
+              'exercise_count': 8,
+              'exercise_page': 17,
+              'answer_page': 18,
+              'glossary_page': 19,
+              'reference_page': 21,
+              'intro': '한 항목을 고르는 예제에서 XY 교환과 X 혼합의 측정 분포를 계산하고, 허용 해만 남는 경우에도 초기 상태와 이동 그래프가 최적해를 제한하는 이유를 설명한다.'},
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -519,6 +542,42 @@ def l025_review_scope(english=False):
             f"{l025_model_scope(english)}</p>")
 
 
+def l026_model_scope(english=False):
+    """Read the fixed original and archival records; never infer build-time settings."""
+    parts = []
+    for label, name in [('Original authoring' if english else '원 작성', 'source-author'),
+                        ('Archival work' if english else '이번 아카이빙', 'archive')]:
+        record = json.loads((ROOT / 'artifacts' / ('ai-model-provenance-L026-' + name + '.json')).read_text())
+        roles = record.get('roles', [])
+        if not roles or any(row.get('evidence_kind') != 'turn_context' for row in roles):
+            raise ValueError('L026 requires the reviewed original and archival turn-context records')
+        rows = [row['role'] + ': ' + row['model_id'] + ' / ' + row['reasoning_effort'] for row in roles]
+        parts.append(label + ': ' + '; '.join(rows))
+    return escape(' '.join(parts))
+
+
+def l026_review_scope(english=False):
+    report = json.loads((ROOT / 'reports/l026-independent-classical-checks.json').read_text())
+    count = report['checks_total']
+    residual = report['maximum_absolute_residual']
+    tolerance = report['tolerance']
+    if (report['unit'] != 'L026' or count != 75 or report['checks_passed'] != count
+            or not 0 <= residual < tolerance or report['sdk_executed'] or report['qpu_executed']
+            or report['shots_drawn'] != 0 or report['producer_validation_suite_rerun']):
+        raise ValueError('L026 disclosure requires passing independent classical checks')
+    if english:
+        return ("<p>A separate text review checked eight exercise and answer pairs, 47 glossary entries and both diagrams against their sources. "
+                f"Independent calculations with the Python standard library passed all {count} checks. The largest absolute residual was {residual:.2g}, with a tolerance of {tolerance:.0e}. "
+                "In the three-state example, the exponential of the summed mixer Hamiltonian and the ordered product of pair exchanges both preserve feasibility. At the same angles, their probabilities of finding the optimum are approximately 100% and 55%, respectively. "
+                "The original author’s 25 check groups and comparison across two Python environments are documented separately. Classiq examples were reviewed statically. The independent calculation used no SDK, synthesis, provider simulation, QPU or actual shots. "
+                f"{l026_model_scope(english)}</p>")
+    return ("<p>별도 텍스트 감수에서 문제와 해설 8쌍, 용어 47개, 두 그림과 각각의 원본을 확인했습니다. "
+            f"독립 계산에서는 Python 표준 라이브러리로 {count}개 조건을 검산했습니다. 최대 절대 잔차는 {residual:.2g}, 허용오차는 {tolerance:.0e}였습니다. "
+            "세 상태 예제에서 합의 지수와 순서대로 적용한 쌍 교환은 모두 제약을 보존합니다. 같은 각도에서 최적해를 얻을 확률은 각각 약 100%와 55%입니다. "
+            "원 작성자의 25개 검사 묶음과 두 Python 환경의 대조는 별도 기록입니다. Classiq 예제는 정적으로 대조했습니다. 독립 계산에 SDK·합성·공급자 시뮬레이터·QPU·실제 샷을 사용하지 않았습니다. "
+            f"{l026_model_scope(english)}</p>")
+
+
 def unit_card(unit, english=False):
     prefix = '../' if english else ''
     reader = '../../reader/' if english else '../reader/'
@@ -575,10 +634,11 @@ def course_page(units, english=False):
 {l023_review_scope(english)}
 {l024_review_scope(english)}
 {l025_review_scope(english)}
+{l026_review_scope(english)}
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · Search that respects constraints is planned."
+        future = f"{PLANNED_NEXT['id']} · Optimization experiments and tuning budgets (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
@@ -593,6 +653,7 @@ def course_page(units, english=False):
 {l023_review_scope(english)}
 {l024_review_scope(english)}
 {l025_review_scope(english)}
+{l026_review_scope(english)}
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -621,6 +682,7 @@ def course_page(units, english=False):
 <section><h2>{'L023 independent exact classical checks' if english else 'L023 별도 정확 고전 검산'}</h2><p>{'Exact Fraction/integer checks of formulation, feasibility, LP bounds and decision contracts; separate from the original author’s 26-group suite.' if english else '요구 정식화·가능해·LP 경계·의사결정 조건에 대해 원 작성자의26개 검사 묶음과 별도로 작성한 정확 유리수·정수 검산입니다.'}</p><p><a href="{prefix}labs/recompute_l023.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l023-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L024 independent exact classical checks' if english else 'L024 별도 정확 고전 검산'}</h2><p>{'Compare the QUBO and Ising energies, the penalty threshold and how rounding can change the optima.' if english else 'QUBO와 Ising 에너지를 대조하고, 벌점 임계값과 계수 반올림이 최적해에 미치는 영향을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l024.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l024-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L025 independent classical checks' if english else 'L025 별도 고전 검산'}</h2><p>{'Compare QAOA cut distributions and analytic expectations for small graphs.' if english else '작은 그래프에서 QAOA의 절단값 분포와 해석식으로 구한 기댓값을 비교합니다.'}</p><p><a href="{prefix}labs/recompute_l025.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l025-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L026 independent classical checks' if english else 'L026 별도 고전 검산'}</h2><p>{'Check feasibility, reachable states and measurement probabilities in small examples.' if english else '작은 예제로 허용 여부와 도달 가능한 상태, 측정 확률을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l026.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l026-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -671,6 +733,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l024-independent-classical-checks.json', dist / 'labs/results/l024-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l025.py', dist / 'labs/recompute_l025.py')
     shutil.copyfile(ROOT / 'reports/l025-independent-classical-checks.json', dist / 'labs/results/l025-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l026.py', dist / 'labs/recompute_l026.py')
+    shutil.copyfile(ROOT / 'reports/l026-independent-classical-checks.json', dist / 'labs/results/l026-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')
