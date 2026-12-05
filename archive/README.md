@@ -549,3 +549,7 @@ v2 `manifest.json`은 `{"version": 2, "entries": "entries"}`로 고정합니다.
 ## Daily Quantum Brief · 2026-12-05
 
 검수한 4쪽 공개 편집판을 원호 날짜·문서 ID `2026-12-05-daily-quantum-brief`로 등록한다. 원 과학 2쪽과 자체 도표·URI 8개를 보존하고, 그래프 평균의 표준오차·판독 예산·긴 제목 표시를 명료하게 했다. 개인 메일·검색 경위는 삭제했다. 짧은 한영 편집글 「국소 탐색 전후의 MaxCut 비교」는 동일 후처리 전후의 해 품질을 설명하며 11월 30일의 초기해 논의를 이어받는다. 검토 범위·권리·실제 공개 상태는 [해당 호 기록](../daily_research_review/2026-12-05_dqb-archive/README.md)을 따른다.
+
+## 양자 딥러닝 · 2026-12-06
+
+Yanjun Ji의 Washington Quantum Computing Meetup 강연을 정리한 25쪽 한국어 노트를 등록했다. 기존 렉처의 편집자 표기, 청록색 제목과 주석 박스를 적용하고 목차를 한 쪽에 배치했다. 원판의 수식 22개, 각주 58개, 질의응답 8건과 학술 문헌 주소를 보존했다. 강연 화면 세 컷은 해당 시각의 공식 영상 링크로 연결했다. Bowles·Ahmed·Schuld의 벤치마크 그림은 arXiv v2 Fig. 12의 발췌 범위와 CC BY 4.0을 표시했다. [행사 안내](https://www.meetup.com/washington-quantum-computing-meetup/events/315849309/)
