@@ -1,0 +1,117 @@
+{
+  "status": "passed_at_recorded_scopes",
+  "checked_at": "2026-12-05T02:52:35.465795+00:00",
+  "source_revision": "2998e79b407fc669caf7082b5a050e9105a3415b",
+  "workflow_run": 47468531750,
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "name": "build",
+      "id": 145511199219,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy",
+      "id": 145513810666,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "recovery-copy",
+      "id": 145513999118,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "notify-readers",
+      "id": 145513999127,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "test_totals": {
+    "total": 1476,
+    "pass": 1467,
+    "fail": 0,
+    "skip": 9
+  },
+  "actual_reader_sync": {
+    "synced": 108,
+    "revision": "2998e79b407fc669caf7082b5a050e9105a3415b",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "recovery": {
+    "CI_verification": [
+      {
+        "ok": true,
+        "revision": "2998e79b407fc669caf7082b5a050e9105a3415b",
+        "files": 3019,
+        "bytes": 994746541,
+        "archive_sha256": "868ecae00ccb1bdc928ddd431c2b72c49a0458bb852d8524fa3382249c90de36"
+      }
+    ],
+    "latest_three_retained_ids": [
+      15910559359,
+      15904752337,
+      15898882017
+    ],
+    "provider_artifact": {
+      "id": 15910559359,
+      "digest": "sha256:3de8e9110eb43c92af35e54585002c90a091c170af0fc21ac8e001f0e240ba3b",
+      "size_in_bytes": 895702488
+    },
+    "large_artifact_locally_downloaded_or_restored": false
+  },
+  "small_artifacts": [
+    {
+      "name": "publication-validation",
+      "id": 15910488818,
+      "bytes": 6326,
+      "sha256": "6cf8bcf6055821e46ba45e4e5a7dcb49db94e25d02dbe5889fa5b1b13fe09e06",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "release-check.json",
+          "bytes": 3375,
+          "sha256": "27868d9ee7a2edc3269cd1ec6f2257570f5c09eb0bb06e0fdd949031a12f7473",
+          "candidate_json_equal": true
+        },
+        {
+          "name": "payload-check.json",
+          "bytes": 80023,
+          "sha256": "634f47f5c75d70bb5ba8dde17fcb33eec9ba53c13ae2f5db9a7a8d2654ba94a4",
+          "candidate_json_equal": true
+        },
+        {
+          "name": "report.json",
+          "bytes": 10566,
+          "sha256": "26e46e6ef957ccc47f0247ffdf005c505e95fdd6412f47d3e2d4878b24d6e442",
+          "candidate_json_equal": true
+        }
+      ]
+    },
+    {
+      "name": "reader-publication-catalog",
+      "id": 15910811901,
+      "bytes": 7046,
+      "sha256": "8d95287fe04a1c5bac8bf51e8660594e80ab1f0715b1c82c77d2e316c4d040dd",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "reader-publications.json",
+          "bytes": 34011,
+          "sha256": "7a5e0db21c44dc11fef1cbca44324f39605e1c33416a076d2af6f8f287b21e5c",
+          "candidate_json_equal": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Large Pages/recovery artifacts were not downloaded or locally restored. Recovery inner archive verification is a CI execution result; provider ZIP digest is a distinct outer-container digest."
+  ],
+  "evidence": "Independent agent fetched actual provider/run/jobs/logs and two small ZIPs once. Root read the frozen raw run/jobs metadata and checked completion, source, test, sync and retention guards; root HTTPS/PDF/browser verification is separate."
+}

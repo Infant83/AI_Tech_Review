@@ -17,3 +17,9 @@
 출처 대조와 한영·PDF 감수는 원 연구의 실험 재현이나 별도 사람 심사·독자 평가를 뜻하지 않는다. 등록·후보 검증과 실제 공개 확인은 각각의 수행 후 구분해 기록한다.
 
 브리핑 목록의 배포 검사에서 한 페이지가 기존 초기 전송 상한을 189바이트 초과해, 공통 빌더의 달력 JSON을 같은 필드의 열 배열로 저장하도록 조정했다. 클라이언트는 이를 기존 문서 형식으로 복원하며 이전 배열 형식도 지원한다. 한영 제목·요약·링크·날짜·태그와 기존 100KB 상한을 유지한다. 관련 기존 검사와 한영·선택 링크 보존 검사를 합친 60건이 통과했다. 최종 전송량과 실제 달력·검색 동작은 후보·공개 검증에서 별도로 확인한다.
+
+## 실제 공개 확인
+
+[한국어](https://infant83.io/AI_Tech_Review/briefings/2026-12-05/)·[English](https://infant83.io/AI_Tech_Review/briefings/2026-12-05/en/)의 실제 HTTPS와 Chrome 화면을 확인했다. [공개 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-05-daily-quantum-brief.pdf)는 HTTPS로 확보해 검수본의 바이트 수·SHA256과 대조했다. 배포 소스는 `2998e79b407fc669caf7082b5a050e9105a3415b`이며 [실제 Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/47468531750)의 build·deploy·recovery-copy·notify-readers 네 작업은 모두 성공했다. 실제 검사는 1476건 중 1467건 통과·9건 제외·실패 0건이다.
+
+기존 62개 리뷰·229개 아카이브 항목·108개 독자 항목과 2,376개 기존 리뷰·PDF·브리핑 배포 경로의 보존을 확인했다. 새 DQB를 더해 아카이브는 230건이다. 한영 본문·요약·모바일·언어 이동·인용·달력·검색·목록과 별도 PDF 경로를 확인했으며, 실제 PDF의 215,297바이트와 SHA256은 검수본과 같다. 목록 7쪽의 초기 전송량은 로컬 후보에서 98,588바이트, 실제 CI에서 98,588바이트로 기존 100,000바이트 상한을 통과했다. 복구 사본의 실제 CI 검증·최근 3개 보존과 로컬 복원 미실시, 공급자 메타데이터의 한계는 [CI 감수](reports/ci-independent-review.json)에 구분했다. 자세한 범위는 [HTTPS](reports/live-verification.json)와 [화면](reports/browser-live-review.json) 기록을 따른다.
