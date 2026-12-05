@@ -7,10 +7,12 @@ The original B1 sandbox and B2b1 projection store formats are not extended.
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack, contextmanager
 import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -41,6 +43,225 @@ LIMITS = ["local_no_change_slice_only", "changed_candidate_CAS_not_implemented",
           "not_atomic_source_snapshot", "no_power_loss_guarantee"]
 _raw, _sha, _json = projection._raw, projection._sha, projection._json
 HEX64 = projection.HEX64
+
+# Prepared support only. These are installed operator context, never request or
+# argv options. No real namespace or private control location is enrolled.
+ENTRY_NAMESPACE_SHA256 = None
+ENTRY_BINDING_ROOT = None
+ENTRY_FORMAT = "atrl-admin-local-entry-binding-v1"
+
+
+def _entry_selected(namespace):
+    selected = ENTRY_NAMESPACE_SHA256
+    if selected is None:
+        return False
+    if not isinstance(selected, str) or not HEX64.fullmatch(selected):
+        raise JobError("entry_binding_invalid")
+    return _sha(_raw(namespace)) == selected
+
+
+def _legacy_entry(namespace):
+    # Refuse before opening a request, source, old root or even its lock. Loss
+    # of the separate binding cannot reopen the selected old writer namespace.
+    if _entry_selected(namespace):
+        raise JobError("legacy_entry_fenced")
+
+
+def _entry_path(value):
+    if not isinstance(value, str) or not value or "\x00" in value:
+        raise JobError("entry_binding_invalid")
+    path = Path(value)
+    if (not path.is_absolute() or str(path) != value
+            or any(part in {".", ".."} for part in path.parts) or path == Path(path.anchor)):
+        raise JobError("entry_binding_invalid")
+    return path
+
+
+def _entry_number_identity(value):
+    return (isinstance(value, dict) and set(value) == {"device", "inode"}
+            and all(type(number) is int and number >= 0 for number in value.values()))
+
+
+def _entry_device_inode(fd):
+    info = os.fstat(fd)
+    return {"device": info.st_dev, "inode": info.st_ino}
+
+
+class _EntryStore(projection._Store):
+    """Read-only fixed control folder; strict bounded membership and FD close."""
+    def __init__(self, root, budget):
+        self.observations = {}
+        super().__init__(root, budget)
+
+    def _observe(self, name, info):
+        observation = (info.st_dev, info.st_ino, info.st_mode, info.st_uid,
+                       info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+        if name in self.observations and self.observations[name] != observation:
+            raise JobError("entry_binding_invalid")
+        self.observations[name] = observation
+
+    @contextmanager
+    def opened(self, path, limit):
+        with super().opened(path, limit) as fd:
+            self._observe(path, os.fstat(fd))
+            yield fd
+            self._observe(path, os.fstat(fd))
+
+    def scan(self):
+        self.bytes = self.files = 0
+        paths = set()
+        with os.scandir(self.directory("")) as entries:
+            for item in entries:
+                self.budget.check()
+                self.files += 1
+                if self.files > 3:
+                    raise JobError("entry_binding_invalid")
+                info = item.stat(follow_symlinks=False)
+                self._observe(item.name, info)
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                        or stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != 1
+                        or info.st_size > CONTROL_BYTES):
+                    raise JobError("entry_binding_invalid")
+                paths.add(item.name); self.bytes += info.st_size
+        if paths != {".keep", "lock", "binding.json"} or self.bytes > CONTROL_BYTES:
+            raise JobError("entry_binding_invalid")
+        self.verify()
+        return paths
+
+    def close(self):
+        failure = None
+        descriptors = [fd for fd, _ in reversed(list(self.dirs.values()))]
+        descriptors += [fd for fd, _, _ in reversed(self.anchors)]
+        self.dirs = {}; self.anchors = []
+        for fd in descriptors:
+            try:
+                os.close(fd)
+            except OSError as error:
+                failure = error
+        if failure is not None:
+            raise JobError("outcome_unknown") from None
+
+
+class _EntryBinding:
+    def __init__(self, store=None, raw=None, value=None, parents=(), configuration=None):
+        self.store, self.raw, self.value = store, raw, value
+        self.parents, self.configuration = parents, configuration
+
+    def verify(self):
+        if self.store is None:
+            return
+        if (ENTRY_NAMESPACE_SHA256, ENTRY_BINDING_ROOT) != self.configuration:
+            raise JobError("entry_binding_invalid")
+        self.store.scan()
+        if (self.store.read(".keep", 0) != b"" or self.store.read("lock", 0) != b""
+                or self.store.read("binding.json", CONTROL_BYTES) != self.raw):
+            raise JobError("entry_binding_invalid")
+        for name, parent in self.parents:
+            parent.verify()
+            if _entry_device_inode(parent.directory("")) != self.value["parents"][name]:
+                raise JobError("entry_binding_invalid")
+        self.store.budget.reserve()
+
+    def legacy(self, legacy):
+        if self.store is None:
+            return
+        source = _json(legacy["files"]["projection-identity.json"])
+        if (legacy["identitySha256"] != self.value["legacyIdentitySha256"]
+                or legacy["identity"]["projectionIdentitySha256"] != self.value["projectionIdentitySha256"]
+                or source["sourceCommon"] != self.value["sourceCommon"]):
+            raise JobError("entry_binding_invalid")
+
+    def source(self, source):
+        """Check live source only for initialization or a fresh admission.
+
+        Historical replay/reconcile uses retained sourceCommon without needing
+        the old source path to be available. A live common dir must match BOTH
+        its fixed canonical path and its device/inode; neither alone suffices.
+        """
+        if self.store is None:
+            return
+        self.store.budget.check()
+        if (_entry_path(str(source.common)) != _entry_path(self.value["paths"]["sourceCommon"])
+                or projection._common(source) != self.value["sourceCommon"]):
+            raise JobError("entry_binding_invalid")
+
+
+@contextmanager
+def _entry_gate(namespace, budget, arguments, tools):
+    """Selected cooperative gate outside C→P→v1, using the caller's budget.
+
+    The source selector remains independent of binding existence. Historical
+    reads validate retained sourceCommon, not availability of current source,
+    import or legacy paths. Already loaded old code is outside this interlock.
+    """
+    if not _entry_selected(namespace):
+        yield _EntryBinding()
+        return
+    if ENTRY_BINDING_ROOT is None:
+        raise JobError("entry_binding_invalid")
+    configuration = (ENTRY_NAMESPACE_SHA256, ENTRY_BINDING_ROOT)
+    control = _entry_path(ENTRY_BINDING_ROOT)
+    with ExitStack() as stack:
+        store = stack.enter_context(_EntryStore(control, budget))
+        # The same immutable lock inode remains open for the entire operation.
+        stack.enter_context(projection._locked(store))
+        store.scan()
+        if store.read(".keep", 0) != b"" or store.read("lock", 0) != b"":
+            raise JobError("entry_binding_invalid")
+        raw = store.read("binding.json", CONTROL_BYTES)
+        # Retain the binding's exact open inode through lock exit as well as
+        # checking its immutable readset at each verification boundary.
+        stack.enter_context(store.opened("binding.json", CONTROL_BYTES))
+        try:
+            value = _json(raw)
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            raise JobError("entry_binding_invalid") from None
+        fields = {"format", "version", "namespace", "paths", "parents", "sourceCommon",
+                  "legacyIdentitySha256", "projectionIdentitySha256", "toolCodeSha256"}
+        path_fields = {"coordinator", "projection", "legacy", "imports", "source", "baseline", "sourceCommon"}
+        if (not isinstance(value, dict) or set(value) != fields or not _version(value)
+                or value["format"] != ENTRY_FORMAT or _raw(value) != raw
+                or not isinstance(value["namespace"], dict) or _raw(value["namespace"]) != _raw(namespace)
+                or not isinstance(value["paths"], dict) or set(value["paths"]) != path_fields
+                or not isinstance(value["parents"], dict) or set(value["parents"]) != {"coordinator", "projection"}
+                or any(not _entry_number_identity(v) for v in value["parents"].values())
+                or not _entry_number_identity(value["sourceCommon"])
+                or any(not isinstance(value[n], str) or not HEX64.fullmatch(value[n])
+                       for n in ("legacyIdentitySha256", "projectionIdentitySha256"))
+                or not isinstance(value["toolCodeSha256"], dict)
+                or _raw(value["toolCodeSha256"]) != _raw(tools)):
+            raise JobError("entry_binding_invalid")
+        paths = {name: _entry_path(path) for name, path in value["paths"].items()}
+        for name, path in arguments.items():
+            if path is not None and _entry_path(str(path)) != paths[name]:
+                raise JobError("entry_binding_invalid")
+        # Only private new C/P/control may be changed. No alias or overlap with
+        # a bound read-only input, including Git common and baseline parents.
+        readonly = [paths[n] for n in ("legacy", "imports", "source", "sourceCommon")]
+        readonly.append(paths["baseline"].parent)
+        try:
+            for root in (control, paths["coordinator"], paths["projection"]):
+                _separate(root, *(p for p in (control, paths["coordinator"], paths["projection"]) if p != root), *readonly)
+        except JobError:
+            raise JobError("entry_binding_invalid") from None
+        if len({control, paths["coordinator"], paths["projection"]}) != 3:
+            raise JobError("entry_binding_invalid")
+        parents = []
+        for name in ("coordinator", "projection"):
+            parent = stack.enter_context(_EntryStore(paths[name].parent, budget))
+            if _entry_device_inode(parent.directory("")) != value["parents"][name]:
+                raise JobError("entry_binding_invalid")
+            parents.append((name, parent))
+        # Registration is on the existing JOINT budget, not a second store
+        # allowance. Parent anchors carry no retained content of their own.
+        budget.stores.append(store)
+        binding = _EntryBinding(store, raw, value, parents, configuration)
+        binding.verify()
+        _checkpoint("entry_gate_acquired")
+        try:
+            yield binding
+        finally:
+            binding.verify()
 
 
 class JobError(ValueError):
@@ -358,7 +579,9 @@ def _state(store, key, claim):
 
 
 def _initialize(root, projection_root, source_root, baseline, repository_id, principal):
-    budget = _Budget(); namespace = projection._operator(repository_id, principal)
+    namespace = projection._operator(repository_id, principal)
+    _legacy_entry(namespace)
+    budget = _Budget()
     root, projection_root, baseline = map(intake._safe, [root, projection_root, baseline])
     source = intake._GitSource(intake._safe(source_root), projection._SourceBudget(budget))
     _separate(root, source.root, source.common, baseline.parent, projection_root)
@@ -407,6 +630,7 @@ def _copy_object(original, store, oid):
 
 
 def _stage(root, projection_root, digest, repository_id, principal):
+    _legacy_entry(projection._operator(repository_id, principal))
     budget = _Budget()
     with _Store(root, budget) as store, projection._locked(store):
         identity, identity_sha, _, files = _identity(store, repository_id, principal)
@@ -471,6 +695,7 @@ def _stage(root, projection_root, digest, repository_id, principal):
 
 
 def _apply(root, request_path, digest, source_root, baseline, repository_id, principal):
+    _legacy_entry(projection._operator(repository_id, principal))
     budget = _Budget()
     incoming = intake._safe(request_path)
     payload = intake._control(incoming, admin_requests.MAX_REQUEST_BYTES, budget=projection._SourceBudget(budget))

@@ -4,7 +4,8 @@ One coordinator head selects the complete admission history. A projection head
 moves only under an exact durable reservation. These are two filesystem swaps,
 not an atomic transaction. Preserve the coordinator independently: only a
 projection-only rollback is detectable. Joint/host/same-UID rollback is outside
-this trust model. No existing writer entry point is fenced by this module.
+this trust model. A prepared shared entry guard has no enrolled namespace;
+it does not establish an operational fence or source/publication authority.
 """
 from __future__ import annotations
 
@@ -48,7 +49,8 @@ REASONS = frozenset({"invalid_arguments", "invalid_request", "invalid_local_iden
     "store_inconsistent", "outcome_unknown", "observation_changed", "bridge_conflict",
     "idempotency_conflict", "source_conflict", "projection_not_staged", "reservation_active",
     "reservation_mismatch", "key_limit", "base_limit", "generation_limit", "store_limit",
-    "job_limit", "job_timeout", "control_limit", "unsupported_output", "stdout_limit"})
+    "job_limit", "job_timeout", "control_limit", "unsupported_output", "stdout_limit",
+    "entry_binding_invalid", "legacy_entry_fenced"})
 
 
 class LocalError(ValueError):
@@ -1291,7 +1293,8 @@ def _complete(cstore, pstore, state, key, payload, evidence_raw, verify):
     _transaction(cstore, pstore, identity, (chead, cgen), plan_sha, plan, verify=verify)
 
 
-def _apply(cstore, pstore, state, request_path, source_root, baseline, tools, verify, *, replay_only=False):
+def _apply(cstore, pstore, state, request_path, source_root, baseline, tools, verify, *, replay_only=False,
+           source_check=None):
     identity, pidentity, chead, cgen, phead, pgen, bases, _ = state
     path, frozen = _request(request_path, cstore.budget)
     request = frozen.value()
@@ -1322,6 +1325,8 @@ def _apply(cstore, pstore, state, request_path, source_root, baseline, tools, ve
     importer_tools = content._tool_hashes(budget=source_budget)
     descriptor, source, tracker, source_code = intake._collect_intake(intake._safe(source_root), path,
         intake._safe(baseline), source_budget, frozen_request=frozen)
+    if source_check is not None:
+        source_check(source)
     # Discover and exclude the actual common Git dir before ANY new-store write.
     for root in (cstore.root, pstore.root):
         jobs._separate(root, source.common, source.gitdir)
@@ -1347,6 +1352,8 @@ def _apply(cstore, pstore, state, request_path, source_root, baseline, tools, ve
     def final():
         verify()
         content._final_source(source, tracker, source_code, importer_tools, cstore.budget)
+        if source_check is not None:
+            source_check(source)
         if intake._control(path, REQUEST_BYTES, budget=source_budget) != frozen.payload:
             _fail("observation_changed")
     final(); _checkpoint("before_claim_reserve"); final()
@@ -1427,6 +1434,25 @@ def _execute(action, coordinator_root, projection_root, repository_id, principal
     readonly = [legacy_root, import_root, source_root, baseline_snapshot, request_path]
     croot, proot = _paths(coordinator_root, projection_root, readonly)
     tools, verify = _codes(budget)
+    arguments = {"coordinator": croot, "projection": proot, "legacy": legacy_root,
+                 "imports": import_root, "source": source_root, "baseline": baseline_snapshot}
+    with jobs._entry_gate(namespace, budget, arguments, tools) as entry:
+        def verified():
+            verify()
+            entry.verify()
+        result = _execute_gated(action, croot, proot, namespace, legacy_root=legacy_root,
+            import_root=import_root, source_root=source_root, baseline_snapshot=baseline_snapshot,
+            request_path=request_path, digest=digest, reservation_sha256=reservation_sha256,
+            budget=budget, tools=tools, verify=verified, entry=entry)
+    # The namespace gate's parent/binding/lock/control descriptor cleanup can
+    # itself cross the deadline. API success is consumed only after all of it.
+    budget.check()
+    return result
+
+
+def _execute_gated(action, croot, proot, namespace, *, legacy_root, import_root,
+                   source_root, baseline_snapshot, request_path, digest,
+                   reservation_sha256, budget, tools, verify, entry):
     creating = action == "init"
     if creating and (croot.exists() or proot.exists()):
         _fail("outcome_unknown")
@@ -1437,12 +1463,19 @@ def _execute(action, coordinator_root, projection_root, repository_id, principal
     preflight = None
     if creating:
         source = intake._GitSource(intake._safe(source_root), content._SourceBudget(budget))
+        entry.source(source)
+        previous_verify = verify
+        def verify():
+            previous_verify()
+            source.guard()
+            entry.source(source)
         for root in (croot, proot):
             jobs._separate(root, source.common, source.gitdir)
         # Unlocked preflight writes nothing. The complete bytes are compared
         # again under C -> P -> legacy locks before bootstrap reservation.
         with _Store(legacy_root, budget, owned=False) as original:
             preflight = _legacy(original)
+        entry.legacy(preflight)
         if (not _same(preflight["identity"]["namespace"], namespace)
                 or not _same(_json(preflight["files"]["projection-identity.json"])["sourceCommon"], content._common(source))):
             _fail("bridge_conflict")
@@ -1471,15 +1504,17 @@ def _execute(action, coordinator_root, projection_root, repository_id, principal
             stack.enter_context(content._locked(original))
             _bootstrap(cstore, pstore, namespace, original, verify, preflight)
             state = _state(cstore, pstore, namespace)
+            entry.legacy(state[7])
             result = _report("initialized_local", state[2], state[4], replay=False)
         else:
             state = _state(cstore, pstore, namespace)
+            entry.legacy(state[7])
             _checkpoint("after_authority")
             if action == "reconcile":
                 result = _reconcile(cstore, pstore, state, reservation_sha256, request_path, verify)
             elif action in {"apply", "replay"}:
                 result = _apply(cstore, pstore, state, request_path, source_root, baseline_snapshot, tools, verify,
-                                replay_only=action == "replay")
+                                replay_only=action == "replay", source_check=entry.source)
             elif state[3]["activeReservationSha256"] is not None:
                 _fail("reservation_active")
             else:
