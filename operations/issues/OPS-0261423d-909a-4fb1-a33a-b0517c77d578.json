@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-0261423d-909a-4fb1-a33a-b0517c77d578",
   "uuid": "0261423d-909a-4fb1-a33a-b0517c77d578",
-  "record_version": 13,
+  "record_version": 14,
   "title": "Google 검색 발견을 위한 정규 사이트맵과 Search Console 소유권 연결",
   "type": "search_discovery",
   "created_at": "2026-11-28T11:33:01.778720+00:00",
-  "updated_at": "2026-12-04T21:18:30.756245+00:00",
+  "updated_at": "2026-12-05T05:04:16.645244+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -505,18 +505,33 @@
       "Console_reopened": false,
       "new_validation_or_indexing_requests": 0,
       "Google_reclassification_unconfirmed": true
+    },
+    "planning_reassessment_20261205_midday": {
+      "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+      "reviewed_at": "2026-12-05T05:04:16.645244+00:00",
+      "previous_schedule": {
+        "next_scheduled_step_at": "2026-12-05T13:30:00+09:00",
+        "next_review_at": "2026-12-05T13:30:00+09:00",
+        "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00",
+        "replan_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
+        "replan_reason": "이번05:30의 공식메일 증분 조회에서 새 Google 알림0을 확인했다. 기존 실패26·대기9와 정규주소 기술 배포를 구분하고, Console 목록/실시간 검사/재검증/색인 요청은 실행하지 않았다. 다음 기존12/5 13:30 새 근거 검토로 연결한다."
+      },
+      "current_status_priority_owner_and_unconfirmed_scope_preserved": true,
+      "new_direct_completion_evidence": false,
+      "next_planning_at": "2026-12-06T13:30:00+09:00",
+      "next_signal_review_at": "2026-12-05T18:30:00+09:00"
     }
   },
   "observation": {
-    "status": "18:30 회차의 공식 Gmail 경량 대조에서 정오 이후 새 Google 메일0이다. Console/기존26목록 재열람·live test·validation/색인 요청0이며 Google 재분류/전체target 색인은 미확인이다. 현재공개fcb710b5·정오 기술 배포/CI/HTTPS/Chrome 근거를 재사용하고 다음12/5 05:30 새 직접 근거만 관찰한다.",
-    "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md",
-    "result": "18:30 회차의 공식 Gmail 경량 대조에서 정오 이후 새 Google 메일0이다. Console/기존26목록 재열람·live test·validation/색인 요청0이며 Google 재분류/전체target 색인은 미확인이다. 현재공개fcb710b5·정오 기술 배포/CI/HTTPS/Chrome 근거를 재사용하고 다음12/5 05:30 새 직접 근거만 관찰한다.",
+    "status": "12/5 13:30 공식메일 전체 폴더/native-date 대조의 마지막 성공04:45:04.081578Z에서 새 Google 메일0이다. fcb710b5 기술 배포와 현재공개2998e79b를 구분하며 Google 실패26·대기9/전체target 재분류는 미확인이다. Console/같은26목록·live test·validation/색인 요청0, 다음 신호 관찰은오늘18:30·계획은12/6 13:30이다.",
+    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "result": "12/5 13:30 공식메일 전체 폴더/native-date 대조의 마지막 성공04:45:04.081578Z에서 새 Google 메일0이다. fcb710b5 기술 배포와 현재공개2998e79b를 구분하며 Google 실패26·대기9/전체target 재분류는 미확인이다. Console/같은26목록·live test·validation/색인 요청0, 다음 신호 관찰은오늘18:30·계획은12/6 13:30이다.",
     "remote_validation_route": {
       "run_reference": "operations/runs/20261128T113301Z-590b841a-d3be-421c-af58-3a8b06d9712d.md",
       "result": "기존workflow_dispatch의 non-main ref는 build/검증만 실행하고 main 조건의 배포·복구/알림은 실행하지 않는다. 로컬 큰 build를 겹치지 않는 지원 경로를 확인해 현재 사용자 작업에서 검증을 이어가며 정기 예약은 변경하지 않았다.",
       "latest_main_and_new_editorial_content_preserved": "cc977a920b1d7665a07ff2b5a3815b491c5afab3"
     },
-    "period": "2026-12-04T09:44:07.053005+00:00",
+    "period": "2026-12-05T05:04:16.645244+00:00",
     "historical_before_20261203_failure_notice": {
       "status": "12/3 실제 저녁 한정 재평가: 현재 공식 Gmail 검색0은 새 최종 검증/색인 통과 근거가 아니다. 11/30 노출 수집 시작과 이전 요청/정상 제외 분류는 당시 근거로 보존한다.",
       "result": "11/30 13:30:30 KST 받은 안내는11/28부터 일부 검색어에 사이트 페이지가 나타나 검색 노출을 수집하기 시작했다는 내용이다. 별도09:43:51 KST 메일은redirect5 검증 시작 안내로, 검증 통과/전체 색인 완료와 구분한다. 메일에 실제 클릭/노출 수치나 상위 검색어는 없으며 이번에는 GSC 화면을 새로 조회하지 않았다. 향후 검색 실적 추세는 기존 주간 점검에 합치고 정상 제외·개인 자료/과학 콘텐츠는 보존한다.",
@@ -535,6 +550,12 @@
       "fresh_Console_or_target_checks": 0,
       "validation_or_indexing_requests": 0,
       "Google_reclassification_complete": false
+    },
+    "historical_current_header_before_20261205_midday": {
+      "status": "18:30 회차의 공식 Gmail 경량 대조에서 정오 이후 새 Google 메일0이다. Console/기존26목록 재열람·live test·validation/색인 요청0이며 Google 재분류/전체target 색인은 미확인이다. 현재공개fcb710b5·정오 기술 배포/CI/HTTPS/Chrome 근거를 재사용하고 다음12/5 05:30 새 직접 근거만 관찰한다.",
+      "period": "2026-12-04T09:44:07.053005+00:00",
+      "result": "18:30 회차의 공식 Gmail 경량 대조에서 정오 이후 새 Google 메일0이다. Console/기존26목록 재열람·live test·validation/색인 요청0이며 Google 재분류/전체target 색인은 미확인이다. 현재공개fcb710b5·정오 기술 배포/CI/HTTPS/Chrome 근거를 재사용하고 다음12/5 05:30 새 직접 근거만 관찰한다.",
+      "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md"
     }
   },
   "recovery": {
@@ -542,18 +563,20 @@
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46141758029",
     "result": "정상 단일 배포의 recovery-copy 작업 성공을 확인했다. 실제 롤백·복원 시험·개인 DB 복구는 수행하지 않았다."
   },
-  "next_action": "정규주소 기술 수정의 실제 배포/검증 근거는 유지한다. 이번 새 Google 공식메일0은 재분류 통과가 아니며 실패26·대기9/미검사 target 상태를 보존한다. 다음 기존12/5 13:30 새 근거만 확인하고 같은 Console26개 재열람·validation/색인 요청을 반복하지 않는다.",
+  "next_action": "이번12/5 13:30 계획 점검을 마쳤으며 공식 관찰/새 신호는오늘18:30·다음 계획은12/6 13:30이다. 새 Google 직접 근거만 관찰한다. 공식메일 새0은 재분류 통과가 아니며 실패26·대기9/전체 target 미확인을 유지하고 같은 Console26개·validation/색인 요청을 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "canonical_technical_delivery_complete_Google_reclassification_observing",
     "operating_order": null,
-    "next_scheduled_step_at": "2026-12-05T13:30:00+09:00",
-    "next_review_at": "2026-12-05T13:30:00+09:00",
-    "scheduled_step": "12/5 13:30 새 Google 재분류/직접 근거의 한정 관찰",
-    "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
-    "replan_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md",
-    "replan_reason": "이번05:30의 공식메일 증분 조회에서 새 Google 알림0을 확인했다. 기존 실패26·대기9와 정규주소 기술 배포를 구분하고, Console 목록/실시간 검사/재검증/색인 요청은 실행하지 않았다. 다음 기존12/5 13:30 새 근거 검토로 연결한다.",
-    "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00"
+    "next_scheduled_step_at": "2026-12-05T18:30:00+09:00",
+    "next_review_at": "2026-12-05T18:30:00+09:00",
+    "scheduled_step": "12/5 13:30 계획 점검 완료; 공식 관찰/새 신호오늘18:30·다음 계획12/6 13:30. 새 Google 직접 근거만 관찰한다. 공식메일 새0은 재분류 통과가 아니며 실패26·대기9/전체 target 미확인을 유지하고 같은 Console26개·validation/색인 요청을 반복하지 않는다.",
+    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "replan_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "replan_reason": "이번13:30에 새 정상 발행·메일/API·공용 기록의 증분 근거로 장기 대기/다음 범위를 재평가했다. 이 일감의 새 직접 실기기·정확 입력/원판·문맥 근거가 없어 상태/P/담당과 기존 미확인을 유지한다. 기술 검증을 실제 기기/내용 복구 또는 Google 재분류 완료로 바꾸지 않고 다음 계획12/6 13:30, 새 신호/공식 관찰오늘18:30으로 연결한다. P1 재생성 후보 처리와 관리18:30 재개는 별도이며 새 승인 대기나 미수행 관찰 완료를 만들지 않는다.",
+    "next_planning_reassessment_at": "2026-12-06T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-05T18:30:00+09:00",
+    "planning_reassessment_at": "2026-12-05T13:30:00+09:00"
   }
 }

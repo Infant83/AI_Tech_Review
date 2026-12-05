@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e956eee1-0469-4990-8874-11b310d6c517",
   "uuid": "e956eee1-0469-4990-8874-11b310d6c517",
-  "record_version": 22,
+  "record_version": 23,
   "title": "편집 하네스 공개 버전과 글별 실제 적용 판본의 추적 정합성",
   "type": "editorial_provenance",
   "created_at": "2026-11-09T03:12:43Z",
-  "updated_at": "2026-12-04T04:46:09.251867+00:00",
+  "updated_at": "2026-12-05T05:04:16.645244+00:00",
   "status": "planned",
   "priority": "P2",
   "source": {
@@ -188,12 +188,27 @@
       "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
       "new_direct_evidence_resolving_fundamental_gap": false,
       "status_priority_owner_preserved": true
+    },
+    "planning_reassessment_20261205_midday": {
+      "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+      "reviewed_at": "2026-12-05T05:04:16.645244+00:00",
+      "previous_schedule": {
+        "next_scheduled_step_at": "2026-12-05T13:30:00+09:00",
+        "next_review_at": "2026-12-05T13:30:00+09:00",
+        "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00",
+        "replan_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
+        "replan_reason": "Bounded weekly/long-wait review found no new direct evidence; preserve priority, owner and scope, review at next existing planning slot."
+      },
+      "current_status_priority_owner_and_unconfirmed_scope_preserved": true,
+      "new_direct_completion_evidence": false,
+      "next_planning_at": "2026-12-06T13:30:00+09:00",
+      "next_signal_review_at": "2026-12-05T18:30:00+09:00"
     }
   },
   "observation": {
-    "status": "12/3 실제 저녁 한정 재평가: 새 원고의 provenance/일부 감수 기록은 정확 정책·하네스 입력판본 전체 결속/실제 사람 감수의 증거가 아니다. 관련 정합성 구현은 여전히 미완료다.",
-    "period": "2026-12-03 actual evening review",
-    "result": "새 정상 L018/DQB·photonic의 작성/발행 QA와 공개44c·공용 인계는 energy 과거 초안/현재 v2의 정확 정책·harness 입력 판본과 사람 감수를 소급 증명하지 않는다. 기존 부분 근거와 최소 기술 연결안을 보존하며 새 정확 lineage 근거가 없어 planned/P2를 유지한다.",
+    "status": "12/5 13:30 새 자연 게시의 기존 provenance·감수 기록과 정확 정책/하네스 입력 전체 결속을 구분했다. 이 추적 과제의 새 직접 결속 근거는 없으며 Git 날짜/원고 SHA를 과거 적용·실제 사람 감수 증거로 바꾸지 않는다.",
+    "period": "2026-12-05T05:04:16.645244+00:00",
+    "result": "12/5 13:30 새 자연 게시의 기존 provenance·감수 기록과 정확 정책/하네스 입력 전체 결속을 구분했다. 이 추적 과제의 새 직접 결속 근거는 없으며 Git 날짜/원고 SHA를 과거 적용·실제 사람 감수 증거로 바꾸지 않는다.",
     "checkpoint_20261113_15": {
       "result": "공용 감수 기록·EVTd950와11시 인수 이후 delta에서 새 글별 하네스 적용 commit/hash·검토 원고를 잇는 공통 근거는 없었다. 네 표시 필드 보존 해결을 전체 적용 추적으로 확대하지 않는다. Git 최신 정책을 과거 적용/사람 감수 증거로 만들지 않는다.",
       "run_reference": "operations/runs/20261113T060249Z-263dad96-9a9d-4824-be22-3266ad2c3166.md"
@@ -279,7 +294,7 @@
       "result": "공용 변경/지원 인계의 새 직접 근거가 없어 기존 차단 조건과 우선순위를 유지한다. 다음25일11시 재평가하며 새 중요 근거는 받은 기본 회차에서 먼저 판단한다.",
       "next_review_at": "2026-11-25T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
     "midday_20261126": {
       "run_reference": "operations/runs/20261126T043248Z-3eb6a539-c950-4c3f-b962-31071b1bab5d.md",
       "result": "새L017/DQB의작성/발행QA는energy과거초안/현v2의정확policy/harness입력판본을소급확정하는근거가아니다. 원고SHA·현재Git날짜를적용판본/사람감수증거로바꾸지않고기존부분기술연결안/P2를유지한다.",
@@ -299,6 +314,12 @@
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
       "result": "기존 공개 인계/연결 가능한 새근거만 재평가했으며 원래 요구한 직접 근거는 새로 확인되지 않았다. 현재 등급/상태와 미확인 범위를 유지하고29일13:30로 잇는다. 새 의미있는 제보는 그 전 받은 기존 회차에서 앞당긴다. 검색P1재발은 별도 우선 일감으로 인수했고 원본/편집 판단을 대신하지 않았다.",
       "original_source_or_private_data_rescan": false
+    },
+    "historical_current_header_before_20261205_midday": {
+      "status": "12/3 실제 저녁 한정 재평가: 새 원고의 provenance/일부 감수 기록은 정확 정책·하네스 입력판본 전체 결속/실제 사람 감수의 증거가 아니다. 관련 정합성 구현은 여전히 미완료다.",
+      "period": "2026-12-03 actual evening review",
+      "result": "새 정상 L018/DQB·photonic의 작성/발행 QA와 공개44c·공용 인계는 energy 과거 초안/현재 v2의 정확 정책·harness 입력 판본과 사람 감수를 소급 증명하지 않는다. 기존 부분 근거와 최소 기술 연결안을 보존하며 새 정확 lineage 근거가 없어 planned/P2를 유지한다.",
+      "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md"
     }
   },
   "recovery": {
@@ -306,18 +327,19 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "12/4 13:30 계획 점검에서 새 직접 근거가 없어 기존 상태·우선순위·담당을 유지했다. 다음 기존12/5 13:30. 부분 근거와 원고별 정확 정책/하네스 입력 결속의 새 근거 및 최소 기술 연결 범위를 검토한다. 현재 Git 날짜/원고 SHA만으로 과거 적용을 확정하지 않는다. 새 중대한 직접 근거는 받은 기존 회차에서 먼저 확인한다.",
+  "next_action": "이번12/5 13:30 계획 점검을 마쳤으며 다음 기존12/6 13:30에 범위를 재평가한다. 새 중요 신호는오늘18:30 기존 회차에서 먼저 확인한다. 부분 근거와 원고별 정확 정책/하네스 입력 결속의 새 근거 및 최소 기술 연결 범위를 검토한다. 현재 Git 날짜/원고 SHA만으로 과거 적용을 확정하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "minimal_linkage_design_reviewed_exact_policy_evidence_pending",
-    "next_scheduled_step_at": "2026-12-05T13:30:00+09:00",
-    "next_review_at": "2026-12-05T13:30:00+09:00",
-    "scheduled_step": "12/4 13:30 기존 계획/근거 대기 재평가: 부분 근거와 원고별 정확 정책/하네스 입력 결속의 새 근거 및 최소 기술 연결 범위를 검토한다. 현재 Git 날짜/원고 SHA만으로 과거 적용을 확정하지 않는다.",
-    "run_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
-    "replan_reference": "operations/runs/20261204T043313Z-14614153-fd5b-48bb-bd94-977d5e019855.md",
-    "replan_reason": "Bounded weekly/long-wait review found no new direct evidence; preserve priority, owner and scope, review at next existing planning slot.",
-    "planning_reassessment_at": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-05T13:30:00+09:00"
+    "next_scheduled_step_at": "2026-12-06T13:30:00+09:00",
+    "next_review_at": "2026-12-06T13:30:00+09:00",
+    "scheduled_step": "12/5 13:30 계획 점검 완료; 다음 계획12/6 13:30·새 중요 신호는오늘18:30. 부분 근거와 원고별 정확 정책/하네스 입력 결속의 새 근거 및 최소 기술 연결 범위를 검토한다. 현재 Git 날짜/원고 SHA만으로 과거 적용을 확정하지 않는다.",
+    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "replan_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "replan_reason": "이번13:30에 새 정상 발행·메일/API·공용 기록의 증분 근거로 장기 대기/다음 범위를 재평가했다. 이 일감의 새 직접 실기기·정확 입력/원판·문맥 근거가 없어 상태/P/담당과 기존 미확인을 유지한다. 기술 검증을 실제 기기/내용 복구 또는 Google 재분류 완료로 바꾸지 않고 다음 계획12/6 13:30, 새 신호/공식 관찰오늘18:30으로 연결한다. P1 재생성 후보 처리와 관리18:30 재개는 별도이며 새 승인 대기나 미수행 관찰 완료를 만들지 않는다.",
+    "planning_reassessment_at": "2026-12-05T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-06T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-05T18:30:00+09:00"
   }
 }
