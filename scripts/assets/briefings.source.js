@@ -5,6 +5,14 @@
   if (!source) return;
   let data;
   try { data = JSON.parse(source.textContent); } catch (_) { return; }
+  if (data.document_columns) {
+    const columns = data.document_columns;
+    const keys = Object.keys(columns);
+    if (!Array.isArray(columns.id) || keys.some(key => !Array.isArray(columns[key]) || columns[key].length !== columns.id.length)) return;
+    data.documents = columns.id.map((_, index) => Object.fromEntries(keys
+      .filter(key => columns[key][index] !== null)
+      .map(key => [key, columns[key][index]])));
+  }
   const byId = id => document.getElementById(id);
   const ui = {
     month: byId('briefing-month'), prev: byId('briefing-prev'), next: byId('briefing-next'),
