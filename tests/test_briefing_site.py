@@ -159,13 +159,30 @@ class BriefingSiteTests(unittest.TestCase):
 
         self.assertEqual(payload["months"], ["2026-10"])
         self.assertEqual(payload["latest_month"], "2026-10")
-        self.assertEqual(payload["documents"][0]["title"], attack)
+        self.assertEqual(payload["document_columns"]["title"][0], attack)
         self.assertNotIn("<", parser.payload)
         self.assertNotIn(">", parser.payload)
         self.assertNotIn("&", parser.payload)
         self.assertNotIn('<script>alert("unsafe")</script>', page)
         self.assertNotIn("PRIVATE_SOURCE_TITLE", page)
         self.assertNotIn("PRIVATE_MAIL_ID", page)
+
+    def test_calendar_columns_preserve_bilingual_values_links_and_missing_editorials(self) -> None:
+        first = document("2026-10-20")
+        first.update(title="한글 제목", title_en="English title", summary="한글 요약", summary_en="English summary",
+                     editorial_href="briefings/2026-10-20/index.html", editorial_en_href="briefings/2026-10-20/en/index.html")
+        second = document("2026-10-19")
+        page = briefing_site.render_briefings([second, first], BASE_URL)
+        parser = EmbeddedDataParser()
+        parser.feed(page)
+        columns = json.loads(parser.payload)["document_columns"]
+        self.assertEqual(columns["id"], [first["id"], second["id"]])
+        self.assertEqual(columns["title"], ["한글 제목", second["title"]])
+        self.assertEqual(columns["title_en"], ["English title", second["title_en"]])
+        self.assertEqual(columns["summary_en"][0], "English summary")
+        self.assertEqual(columns["editorial_href"], ["../briefings/2026-10-20/index.html", None])
+        self.assertEqual(columns["editorial_en_href"], ["../briefings/2026-10-20/en/index.html", None])
+        self.assertTrue(all(len(values) == 2 for values in columns.values()))
 
 
 if __name__ == "__main__":

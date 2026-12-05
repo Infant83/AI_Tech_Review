@@ -51,6 +51,12 @@ def calendar_months(documents: list[dict]) -> list[str]:
     return [f"{number // 12:04d}-{number % 12 + 1:02d}" for number in range(end, start - 1, -1)]
 
 
+def calendar_payload(issues: list[dict], months: list[str]) -> dict:
+    """Group identical fields for compression without dropping either language."""
+    return {"document_columns": {key: [doc.get(key) for doc in issues] for key in PUBLIC_FIELDS},
+            "months": months, "latest_month": months[0] if months else ""}
+
+
 def month_label(month: str, language: str = "ko") -> str:
     year, number = map(int, month.split("-"))
     return f"{calendar.month_name[number]} {year}" if language == "en" else f"{year}년 {number}월"
@@ -152,7 +158,7 @@ def render_briefings(documents: list[dict], base_url: str, language: str = "ko",
           <div class="briefing-row-body"><h3 lang="{escape(briefing_title_language(doc, language))}"><a href="{escape(reading)}"{briefing_reading_target(doc, language)}>{escape(briefing_title(doc, language))}</a></h3><p lang="{summary_language}">{escape(summary)}</p><div class="briefing-tags">{tags}</div></div>
           <div class="briefing-row-actions"><span>{pdf_language}</span>{editorial_action}<a href="{escape(doc['href'])}" target="_blank" rel="noopener">{'Read PDF' if en else ('PDF 읽기' if editorial_action else '읽기')} ↗</a><a href="{escape(doc['href'])}" download>{'Download' if en else '다운로드'} ↓</a></div>
         </article>''')
-    payload = json.dumps({"documents": issues, "months": months, "latest_month": latest_month}, ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(calendar_payload(issues, months), ensure_ascii=False, separators=(",", ":"))
     # Raw text script elements do not honor HTML entities. Escape their delimiters.
     payload = payload.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     empty_message = "No briefings have been published yet." if en else "아직 등록된 브리핑이 없습니다."
@@ -242,7 +248,7 @@ def validate_briefings(site_dir: Path, documents: list[dict]) -> list[str]:
                 payload = None
             prefix = page_prefix("briefings", lang, number)
             expected = briefing_documents(documents, prefix)
-            if payload != {"documents": expected, "months": calendar_months(expected), "latest_month": calendar_months(expected)[0] if expected else ""}:
+            if payload != calendar_payload(expected, calendar_months(expected)):
                 errors.append(f"briefing data differs from public registry: {relative}")
             cards = page_slice(expected, "briefings", number) if paginated else expected
             if paginated and re.findall(r'class="briefing-row" data-id="([^"]+)"', text) != [row["id"] for row in cards]:

@@ -1,0 +1,199 @@
+{
+  "reviewer": "dqb1205_secondary",
+  "verified_at": "2026-12-05T02:00:17.938092+00:00",
+  "role": "Independent primary-source comparison for DQB 2026-12-05, secondary topics",
+  "input_read_scope": {
+    "original_dqb": "original-full.txt, entire extracted two-page brief read",
+    "editorial_guidance": [
+      "REFERENCE_STYLE.md",
+      "EDITORIAL_METHOD.md (relevant evidence and provenance portions)"
+    ]
+  },
+  "model_provenance": {
+    "version": 1,
+    "system": "OpenAI Codex",
+    "scope": "recorded_editorial_work",
+    "checked_on": "2026-12-05",
+    "roles": [
+      {
+        "role": "scientific-review",
+        "model_id": "gpt-6.1-sol",
+        "reasoning_effort": "ultra",
+        "evidence_kind": "turn_context"
+      }
+    ]
+  },
+  "actions_not_performed": [
+    "No experiments or code reproduced",
+    "No QPU access",
+    "No PDF render or local build",
+    "No public edits or publication",
+    "No mail changes or external messages"
+  ],
+  "sources": [
+    {
+      "id": "biswas-qaoa-2612.04812v1",
+      "url": "https://arxiv.org/abs/2612.04812v1",
+      "full_text_url": "https://arxiv.org/html/2612.04812v1",
+      "title": "An O(p^{-1}) Scaling Law for Counterdiabatic-Inspired QAOA",
+      "authors": [
+        "Ayan Biswas",
+        "Navin Kashyap",
+        "Aditya Gopalan"
+      ],
+      "version": "arXiv:2612.04812v1",
+      "submitted_at": "2026-12-03T01:46:14Z",
+      "aps_reference": "A. Biswas, N. Kashyap, and A. Gopalan, An O(p^{-1}) scaling law for counterdiabatic-inspired QAOA, arXiv:2612.04812v1 (2026).",
+      "peer_review": "The inspected arXiv record has no journal reference; treat this version as a preprint. No independent peer-review or formal publication was established.",
+      "verified_claims": [
+        "Theorem 1 compares sufficient normalized residual-energy upper bounds O(p^{-2/3}) for the baseline discretization and O(p^{-1}) for the prescribed midpoint/CD-inspired schedule.",
+        "The theorem fixes a finite-dimensional problem instance and smooth profile. Hamiltonians are bounded and the target is an isolated nondegenerate extremal eigenstate separated by a positive gap throughout the full path, including endpoints. Constants may depend on the norm and gap; this is not a size-independent complexity guarantee.",
+        "The midpoint construction uses T=c sqrt(p), fixed c>0, and sufficiently small steps. The O(p^{-1}) bound is neither a tight exponent nor pointwise superiority at every depth.",
+        "Canonical-model state-vector simulations reach p>10^7, with syndrome-decoding simulations around 7 million layers. This is simulated circuit depth, not hardware operation or a QPU success-probability demonstration.",
+        "The equal-budget comparison uses the same noiseless state-vector simulator, one CPU thread and cumulative 900 s process-time budget. Last depth can overshoot. Optimizer settings are fixed and not tuned; one instance per figure and one machine do not establish a general ranking.",
+        "Fixed-step TQA can outperform CD-inspired schedules over portions of tested ranges. The authors explicitly state that a growing loose upper bound does not establish divergent actual errors. The improved analysis is not a mechanism unique to CD parameter choice."
+      ],
+      "code": {
+        "cited_repository": "https://github.com/ayanbsw98/CD_QAOA_Codebase",
+        "paper_code_credit": "A. Biswas (2026), CD_qaoa_codebase: Counterdiabatic-Inspired QAOA for Syndrome Decoding.",
+        "access": "Repository HTML and public GitHub API both returned HTTP 404 at this audit. Cause not established. No code, version, commit or license obtained; no execution."
+      },
+      "rights": {
+        "paper": "HTML declares arXiv.org perpetual non-exclusive license, not a Creative Commons reuse license. Summarize facts and link; no full-paper/figure redistribution authorized by this check.",
+        "code": "Unverified because linked repository unavailable."
+      },
+      "read_scope": [
+        "arXiv abstract and submission history",
+        "HTML abstract, introduction, theorem setup and theorem 1, scope/conclusion",
+        "Sections 4/5 numerical framing and selected captions",
+        "Section 6.1–6.3 CPU-budget/schedule comparison and conclusions",
+        "Code reference and license label"
+      ],
+      "access_limits": [
+        "HTML text only; no visual PDF/figure rendering",
+        "Appendix proof and all numerical data not independently rederived",
+        "Code unavailable (HTTP 404)"
+      ],
+      "editorial_action": "Use full formal title and all three authors in APS references. Keep upper-bound, uniform-gap, fixed-instance and classical-simulation qualifiers. Existing DQB shorthand is acceptable only as a descriptive heading, not an exact paper title."
+    },
+    {
+      "id": "cioli-korbany-mps-2612.04521v1",
+      "url": "https://arxiv.org/abs/2612.04521v1",
+      "full_text_url": "https://arxiv.org/html/2612.04521v1",
+      "title": "Large scale variational preparation of MPS with optimal depth scaling in correlation length",
+      "authors": [
+        "Riccardo Cioli",
+        "David Aram Korbany"
+      ],
+      "version": "arXiv:2612.04521v1",
+      "submitted_at": "2026-12-02T19:00:35Z",
+      "aps_reference": "R. Cioli and D. A. Korbany, Large scale variational preparation of MPS with optimal depth scaling in correlation length, arXiv:2612.04521v1 (2026).",
+      "peer_review": "The inspected arXiv record has no journal reference; treat this version as a preprint. No independent peer-review or formal publication was established.",
+      "verified_claims": [
+        "A classical variational algorithm compiles a finite-correlation-length, short-range-correlated MPS into a brickwork circuit of nearest-neighbor two-qubit gates.",
+        "After each local gate/SVD, the intermediate MPS is truncated. The resulting nonlinear cost includes discarded norms. Custom reverse-mode automatic-differentiation rules account for truncation; the supplement discusses gradient singularities and increasing intermediate bond dimension to avoid degeneracy.",
+        "Reported classical tests extend to chains of N=300 sites. This is neither a 300-qubit hardware preparation nor an experiment reproduced by the editorial team.",
+        "Numerical depth data are consistent with O(xi polylog(N/(xi epsilon))) on the tested families. Optimality up to logs is motivated by a lower bound for short-range-correlated states; the numerical algorithm is not a proven globally convergent compiler for every MPS.",
+        "The target-bond-dimension independence concerns the observed depth scaling/prefactor, not all classical resources. A cost/gradient evaluation has an explicit O(tau N chi_targ^3) scaling when intermediate bond dimension is O(chi_targ), and optimization iterations add cost.",
+        "The authors explicitly allow local minima and do not rule out a small polylogarithmic exponent. Reapplying optimized circuits at increased bond dimension is an author-reported truncation check, not a check performed here."
+      ],
+      "code": {
+        "status": "The full code will be available upon publication, according to the Code paragraph. No public full implementation was linked or acquired.",
+        "dependencies": [
+          "Julia ITensors",
+          "OptimKit",
+          "Zygote",
+          "ChainRulesCore",
+          "MatrixAlgebraKit"
+        ],
+        "execution": "None"
+      },
+      "rights": {
+        "paper": "HTML declares arXiv.org perpetual non-exclusive license, not a general open-content reuse permission. Summarize facts and link; no full-paper or figure republication authorized.",
+        "full_code": "Not obtained; no license established."
+      },
+      "read_scope": [
+        "arXiv abstract, all authors and submission history",
+        "HTML main-text state definitions, circuit, cost, truncation and AD passages",
+        "Numerical results, figure captions, discussion, conclusion and Code paragraph",
+        "Selected supplementary passages on gradient singularity, backward pass and bond-dimension checks"
+      ],
+      "access_limits": [
+        "No visual PDF/figure rendering",
+        "No full-code inspection because availability is deferred",
+        "No numerical reproduction or complete mathematical proof audit"
+      ],
+      "editorial_action": "Use full formal title and both authors. Say numerical data are consistent with the depth scaling; retain finite correlation length, classical simulation and truncation-gradient conditions."
+    },
+    {
+      "id": "kvantify-qrunch2-2026-12-01",
+      "url": "https://www.kvantify.com/blog/introducing-qrunch2",
+      "title": "Introducing Qrunch 2: Building Quantum Applications for Drug Discovery",
+      "authors": [
+        "Kvantify Research and Applications"
+      ],
+      "published_on": "2026-12-01",
+      "version": "Qrunch 2.0.0; release notes dated 2026-12-01",
+      "aps_reference": "Kvantify Research and Applications, Introducing Qrunch 2: Building quantum applications for drug discovery, Kvantify (December 1, 2026), https://www.kvantify.com/blog/introducing-qrunch2 (accessed December 5, 2026).",
+      "peer_review": "Official corporate product report and documentation, not an independently peer-reviewed performance benchmark.",
+      "verified_claims": [
+        "Official release combines automated reactive-region and active-space selection, classical chemistry references, simulators and CPU/GPU/QPU integrations.",
+        "Official 2.0.0 changelog confirms December 1, 2026. SqDRIFT, PRIME-SqDRIFT, QPE and BQPE functionality is introduced with Pro-license requirements. QPE workflows described in the announcement are simulated preparation for future fault-tolerant hardware, not demonstrated fault-tolerant chemistry on a QPU.",
+        "The linked November 12 dispersion study concerns a thymine dimer from DNA PDB 208D. It scans roughly 4–12 angstrom in 17 steps in simulation, with 10 active electrons and 6-31+G; BSSE was not included because the study is qualitative.",
+        "The simulated OO-BEAST-PT2 curve with 53 active orbitals has an interaction minimum near 1.5 mHa, comparable in that setup to CCSD(T) using 236 active orbitals. This is a comparison of minima in approximate models, not a universal accuracy or end-to-end runtime advantage.",
+        "Quantinuum H2 hardware runs cover two selected geometries (minimum and fully dissociated), compared to noiseless state-vector optimization traces. The full 17-point curve is not a QPU curve; the exact ground-state energy is inaccessible in the selected space, and convergence is referenced to the noiseless iteration-50 result.",
+        "OLED distance/sliding-coordinate calculations are an editorial research extension proposal, not an application established by the company report. Servier work is described as planned."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://www.kvantify.com/blog/capturing-dispersion-on-quantum-computers",
+          "title": "Capturing Dispersion on Quantum Computers",
+          "authors": [
+            "Kvantify Research and Applications"
+          ],
+          "published_on": "2026-11-12",
+          "aps_reference": "Kvantify Research and Applications, Capturing dispersion on quantum computers, Kvantify (November 12, 2026), https://www.kvantify.com/blog/capturing-dispersion-on-quantum-computers (accessed December 5, 2026)."
+        },
+        {
+          "url": "https://qrunch.docs.kvantify.net/docs/changelog.html",
+          "title": "Changelog — Kvantify Qrunch 2.0.0 documentation",
+          "version": "[2.0.0] - 2026-12-01"
+        }
+      ],
+      "code": {
+        "url": "https://github.com/Kvantify/qrunch_tutorials",
+        "repository_credit": "Kvantify, official Qrunch tutorials",
+        "head_commit": "e2df2d6c5dd367da1102579aa623f59c36c151f9",
+        "head_date": "2026-12-01T11:55:02Z",
+        "head_message": "Tutorials for qrunch 2 (#12)",
+        "license": "MIT, copyright (c) 2025 Kvantify",
+        "scope_read": "Repository metadata, current README and LICENSE only; no notebooks executed or source implementation audited. The tutorial license does not imply that the Qrunch engine or corporate article/figures are MIT."
+      },
+      "rights": {
+        "article": "Official pages show © 2026 Kvantify; no broad article/figure republication license established. Factual paraphrase and public source links only.",
+        "tutorials": "MIT with copyright/permission notice retention; Qrunch package Pro features separately licensed."
+      },
+      "read_scope": [
+        "Full official Qrunch2 announcement body",
+        "Full linked November 12 dispersion article body and captions",
+        "2.0.0 changelog feature entries for algorithms/automation",
+        "Official tutorial repository metadata, current README and LICENSE"
+      ],
+      "access_limits": [
+        "Only company-reported experiments assessed; no raw data or QPU logs independently checked",
+        "No engine source audit or notebook execution",
+        "No image/figure rendering"
+      ],
+      "editorial_action": "Keep company attribution and two-geometry hardware scope. If OLED is mentioned, label it a proposal. Keep QPE simulation distinct from hardware performance and do not generalize model compression to established chemical accuracy."
+    }
+  ],
+  "must_fix_if_used": [
+    "Replace shorthand DQB paper titles with exact formal titles and all authors in the bibliography.",
+    "Do not imply QAOA code was acquired: linked repository currently returns 404.",
+    "Do not imply MPS full code is public: source says release upon publication.",
+    "Retain residual-energy upper-bound and gapped fixed-instance qualifiers; no universal schedule ranking.",
+    "Keep 300-site MPS and >10^7-layer QAOA results explicitly classical simulations.",
+    "Keep Qrunch full curve simulated and two selected geometries on hardware; retain qualitative basis/BSSE limits when extending the chemistry argument."
+  ],
+  "continuity_judgment": "These are distinct approaches to quantum-computing workflow cost and should remain separate PDF-coverage notes unless the short editorial actually needs one. A MaxCut postprocessing editorial does not require forcing them into a common scientific mechanism. The OLED extension remains a planning proposal requiring a concrete scope and the existing individual publication approval."
+}

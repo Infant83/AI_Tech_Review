@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "reviewer": "dqb1205_majorana",
+  "role": "independent-scientific-review",
+  "checked_at_utc": "2026-12-05T02:10:35.787791+00:00",
+  "scope": "Independent gammaMF/GW final scientific comparison only; root separately confirmed source Fig7 and final PDF.",
+  "result": "pass",
+  "files": [
+    {
+      "file": "artifacts/public-archive-manifest.json",
+      "sha256": "f70ef64740a3ebde94c8453069e174d3137ca599fee9f1a4ea2599e60d11019e"
+    },
+    {
+      "file": "reports/briefing_ko.md",
+      "sha256": "6d65d6c2fe753b90c1194269f326904b0ee560942da0bf5826a9ce16722bcb85"
+    },
+    {
+      "file": "reports/briefing_en.md",
+      "sha256": "11155750e9aaf86e0ff14580d57dc16c97ab0d961d918aa033756ac63f33f857"
+    }
+  ],
+  "verified": [
+    {
+      "claim": "Classical gammaMF versus classical GW; no QPU execution claim.",
+      "status": "pass"
+    },
+    {
+      "claim": "Complete graph N100000, raw relative energy gap gammaMF lower6.8%, after same local search higher4.1%.",
+      "status": "pass"
+    },
+    {
+      "claim": "Each percentage has same-stage GW baseline; no inference that gammaMF itself worsened or that cut weight improved by6.8%.",
+      "status": "pass"
+    },
+    {
+      "claim": "K1e7 random-hyperplane candidates plus one deterministic candidate; select best and refine only that cut.",
+      "status": "pass"
+    },
+    {
+      "claim": "Same best-improvement single-vertex local search; no equality of optimization or total runtime budgets.",
+      "status": "pass"
+    },
+    {
+      "claim": "Ten random graph instances and SEM; not just optimizer-seed standard errors.",
+      "status": "pass"
+    },
+    {
+      "claim": "Sparse3regular gammaMF already worse before local search; no claim that GW is best among all raw solvers.",
+      "status": "pass"
+    },
+    {
+      "claim": "Private/public PDF notes accurately describe half filling,3 restarts,max5000Adamsteps and iidU(0,1).",
+      "status": "pass"
+    },
+    {
+      "claim": "Model disclosure/authoring scope distinguish independent agent review from experiments/human review and external DQB author model.",
+      "status": "pass"
+    },
+    {
+      "claim": "APS full4author citation and pinnedv1 used.",
+      "status": "pass"
+    },
+    {
+      "claim": "Nov30/Dec1 connect evaluation questions while distinguishing devices/problems; prospective time-to-target test explicitly future work.",
+      "status": "pass"
+    }
+  ],
+  "root_visual_evidence": {
+    "source": "root message2026-12-05",
+    "source_figure": "Fig7(b),(d), N100000complete",
+    "p_values": [
+      4.2e-16,
+      2.4e-11
+    ],
+    "both_four_stars": true,
+    "subagent_visual_inspection": false,
+    "interpretation": "Both support p<0.0001. Root directly viewed rendered source; this reviewer checked text/caption and records root confirmation separately."
+  },
+  "rights_review": "No source figure copied; independent factual two-bar summary with source/panel/version citation and corrected caption is consistent with checked scope. No blanket third-party permission claimed.",
+  "model_provenance": "model-majorana-public.json",
+  "not_performed": [
+    "PDF render",
+    "web build",
+    "scientific experiment",
+    "new source-data reconstruction",
+    "secondary source scientific reaudit"
+  ],
+  "resolved_precision_edit": {
+    "file": "artifacts/public-archive-manifest.json",
+    "location": "edition_notes, third entry",
+    "current": "이 공개판은 방향을 나타내기 위해 Δ=100(EγMF−EGW)/|EGW|를 사용한다.",
+    "reason": "The primary text does not specify whether the reported6.8%/4.1% is ratio of mean energies or mean of graph-instance relative ratios. An unqualified formula alongside10-instance means risks implying an independently verified aggregation formula.",
+    "recommended": "이 공개판은 원문의 보고 격차에 γMF의 에너지가 낮으면 음수, 높으면 양수를 붙여 표시했다. 두 막대는 각 단계의 GW가 기준이다.",
+    "values_to_keep": [
+      -6.8,
+      4.1
+    ],
+    "remaining_uncertainty": "Exact aggregation of the authors' rounded percent values was not independently determined/recomputed. This does not change reported magnitudes/directions or the stage-specific GW baseline.",
+    "status": "resolved",
+    "actual_replacement": "원문 그림 7(b), (d)[1]에서 완전 그래프의 γMF 에너지는 국소 탐색 전에는 같은 단계 GW보다 6.8% 낮고, 후에는 같은 단계 GW보다 4.1% 높다. 이 공개판은 원문의 보고 격차에 γMF의 에너지가 낮으면 음수, 높으면 양수를 붙여 표시했다. 두 막대의 기준 GW 에너지는 서로 다르다. γMF 자체가 후처리로 악화됐다는 뜻이나 최적해에 대한 오차·절단 가중치의 백분율 향상을 뜻하지 않는다. 원문의 각 점은 무작위 그래프 10개 평균, 음영은 평균의 표준오차다. N=10만의 두 대응표본 t 검정 p값은 각각 4.2×10^(-16)과 2.4×10^(-11)로 원그림에서 확인했다.",
+    "resolution": "Unqualified aggregation formula removed. Public note now labels direction of author-reported gaps without claiming independent mean-energy ratio reconstruction."
+  },
+  "open_findings": [],
+  "latest_bilingual_check": "Re-read changed public note and the scientific paragraphs of both manuscripts. Korean sparse-graph phrase now explicitly refers to many vertices; English large sparse3regular graphs has the same interpretation in context. Numerical directions, stage-specificGW baselines, K+1rounding and single-cut local search remain correct. No further gammaMF/GW scientific change required."
+}

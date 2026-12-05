@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "task": "Independent primary-source audit for DQB2026-12-05",
+  "role": "source-review",
+  "agent": "dqb1205_majorana",
+  "checked_at_utc": "2026-12-05T02:01:30.662885+00:00",
+  "paper": {
+    "title": "Combinatorial optimization with Majorana fermions",
+    "authors": [
+      "Jérémie Gince",
+      "Muhammad Zubair",
+      "Ahsan Javed Awan",
+      "Stefanos Kourtis"
+    ],
+    "id": "arXiv:2612.04502v1",
+    "submitted_utc": "2026-12-02T19:00:04Z",
+    "edition": "v1",
+    "status": "arXiv preprint; no journal reference listed in checked record",
+    "aps_reference": "J. Gince, M. Zubair, A. J. Awan, and S. Kourtis, Combinatorial optimization with Majorana fermions, arXiv:2612.04502v1 (2026).",
+    "abs_url": "https://arxiv.org/abs/2612.04502",
+    "pinned_html_url": "https://arxiv.org/html/2612.04502v1",
+    "journal_doi": null,
+    "arxiv_datacite_doi": "10.48550/arXiv.2612.04502",
+    "arxiv_doi_note": "arXiv record marked DOI pending registration when checked; not a journal DOI",
+    "length": "27pages,12figures,4tables as arXiv comments"
+  },
+  "claim_checks": [
+    {
+      "id": "execution",
+      "status": "verified",
+      "claim": "The N=100000 large-graph comparison uses fully classical gammaMF, not a QPU execution or gammaQAOA run.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS6",
+      "detail": "gammaMF optimizes one fixed-number Slater determinant at half filling. gammaQAOA runs stop at N=100 because of their larger classical cost."
+    },
+    {
+      "id": "graph_conditions",
+      "status": "verified",
+      "claim": "Large-graph results compare weighted complete and random 3-regular graphs.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS4",
+      "detail": "All edge weights are iid Uniform(0,1). Complete topology is fixed; seed selects weights. Sparse topology and weights both depend on seed."
+    },
+    {
+      "id": "readout",
+      "status": "verified",
+      "claim": "K=10000000 means random-hyperplane read-out trials.",
+      "source": "https://arxiv.org/html/2612.04502v1#S2.SS4.SSS1",
+      "detail": "Each solver using rounding adds one deterministic cut from the leading eigenvector of its correlation matrix and selects the best of K+1 candidates. This is not an equal runtime, total-compute or equal optimizer-iteration budget."
+    },
+    {
+      "id": "same_local_search",
+      "status": "verified",
+      "claim": "The best rounded cut is refined with the same greedy single-vertex local search.",
+      "source": "https://arxiv.org/html/2612.04502v1#S2.SS4.SSS1",
+      "detail": "Choose the single vertex move giving the greatest cut-weight increase; repeat until no single move improves the cut. The local search acts once on the best raw cut, rather than independently refining all K+1 candidates."
+    },
+    {
+      "id": "raw_dense",
+      "status": "verified_text",
+      "claim": "At N=100000 on complete graphs, gammaMF has energy 6.8% lower than GW before local search.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS6",
+      "detail": "Author-reported relative energy gap against raw GW; the source figure is Fig.7(b). It is not a 6.8% increase in weighted cut size, not error relative to a proved optimum, and not a runtime ratio."
+    },
+    {
+      "id": "local_dense",
+      "status": "verified_text",
+      "claim": "After local search, gammaMF has energy 4.1% above GW at N=100000 on complete graphs.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS6",
+      "detail": "Author-reported relative energy gap against the post-local-search GW result; source Fig.7(d). The baseline changes with the stage. Both energy density and energy have the same relative gap at fixed N."
+    },
+    {
+      "id": "energy_sign",
+      "status": "verified",
+      "claim": "Lower MaxCut Ising energy corresponds to greater cut weight.",
+      "source": "https://arxiv.org/html/2612.04502v1#S2.SS4.SSS1",
+      "detail": "The paper uses E=sum w_ij z_i z_j, C=(Wtot-E)/2. The displayed minus/plus signs describe only the direction of the source-reported gaps against GW at the same stage. No mean-of-ratios or ratio-of-means aggregation was independently established or recomputed."
+    },
+    {
+      "id": "seeds",
+      "status": "verified",
+      "claim": "Each Fig.7 point averages 10 random graph instances; bands are standard errors.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS6",
+      "detail": "Calling these ten independent optimization seeds alone would obscure the graph ensemble. Each fixed graph also has gammaMF optimizer restarts."
+    },
+    {
+      "id": "paired_significance",
+      "status": "verified_with_root_visual_confirmation",
+      "claim": "The caption defines paired t-test brackets and **** as p<0.0001.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.F7",
+      "detail": "Root opened the source Fig.7 image: panels(b),(d), N=100000 have p=4.2e-16 and2.4e-11, both ****. No data recomputation."
+    },
+    {
+      "id": "sparse",
+      "status": "verified",
+      "claim": "gammaMF is worse than GW on large random 3-regular instances even without local search.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS6",
+      "detail": "From N=64 gammaMF is the shallowest of three, 3-6% higher than GW energy. ADAPT-Clifford beats GW above approximately1600 in the raw comparison; do not claim GW wins over all algorithms before local search. After local search GW wins beyond N~9 at K=1e7."
+    },
+    {
+      "id": "optimization_budget",
+      "status": "verified",
+      "claim": "gammaMF uses three independently initialized descents and keeps the lowest-energy state.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS2",
+      "detail": "Adam learning rate0.05, at most5000 steps per restart, early stop at gradient norm<1e-4 times its initial value. GW mixing uses up to5000 complete vertex sweeps and tolerance1e-5 mean vector change. Steps and sweeps have different costs."
+    },
+    {
+      "id": "convergence",
+      "status": "verified",
+      "claim": "GW SDP mixing converges to its tolerance on all dense instances.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS6",
+      "detail": "Only sparse N=100000 hits the5000 sweep cap, mean change1.4e-5. Therefore dense gammaMF lead is against a converged SDP; sparse-convergence caveat must not be transferred to dense graphs."
+    },
+    {
+      "id": "readout_sensitivity",
+      "status": "verified",
+      "claim": "At N=100000, rank order is largely robust to reducing K from1e7 to1.",
+      "source": "https://arxiv.org/html/2612.04502v1#A3",
+      "detail": "gammaMF raw energy changes<0.01%; GW raw changes1.2% dense and0.7% sparse. With local search, sparse ADAPT-Clifford can beat GW at K<=2 because their energies differ by<0.28%. Caption states local-search results can be nonmonotonic in K because only the best raw cut is refined."
+    },
+    {
+      "id": "half_filling",
+      "status": "verified",
+      "claim": "gammaMF is restricted to k=N/2 occupied orbitals.",
+      "source": "https://arxiv.org/html/2612.04502v1#S2.SS4.SSS2",
+      "detail": "This optimizes a cardinality-constrained proxy. AppendixC sweeps50 fillings for N<=1024; another filling can improve individual instances, but whether this is the filling or additional optimizer runs remains unresolved."
+    },
+    {
+      "id": "sampling_equivalence",
+      "status": "verified_limited",
+      "claim": "Large-budget rounding and direct state sampling agree in the small-graph tests.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS5",
+      "detail": "Tested N14/18 with20 instances, QAOA/gammaQAOA p8 and gammaQAOA chi1. K1e7 exceeds2^18 configurations. Equivalence at large N/small K relative to2^N is not established."
+    },
+    {
+      "id": "gate_counts",
+      "status": "verified",
+      "claim": "MegaQuOp and billion-gate language describes compiled state-preparation gate counts.",
+      "source": "https://arxiv.org/html/2612.04502v1#A2",
+      "detail": "AppendixB Table4: gammaQAOA state-vector surrogate at p8 and N100 complete fSWAP circuit2.6e6 gates; gammaMF N100000 state2.5e9 gates. No corresponding large QPU experiment was executed."
+    },
+    {
+      "id": "optimality_runtime",
+      "status": "verified_boundary",
+      "claim": "The reported large-graph energy comparisons establish neither proved optimality nor end-to-end runtime speedup.",
+      "source": "https://arxiv.org/html/2612.04502v1#S3.SS1.SSS3",
+      "detail": "Arithmetic-complexity table and read-out-budget comparisons are separate from an equal-quality total wall-clock benchmark. No local rerun or reproduction was conducted."
+    }
+  ],
+  "figure7": {
+    "source_url": "https://arxiv.org/html/2612.04502v1/maxcut_gmf.svg",
+    "panels": "b: complete graphs raw rounding; d: complete graphs with local search",
+    "N": 100000,
+    "K": 10000000,
+    "weights": "iid U(0,1)",
+    "instances_per_point": 10,
+    "uncertainty": "standard error of graph-instance energies; not an independently reported CI/error bar on the derived percent differences",
+    "signed_energy_summary_percent": {
+      "raw_vs_raw_GW": -6.8,
+      "local_vs_local_GW": 4.1
+    },
+    "formula_note": "The displayed signs express the direction of the source-reported energy gaps against GW at the same stage; no ratio-of-means convention is inferred and no data were recomputed.",
+    "paired_specific_panels_status": "Root visually confirmed both dense panels at N=100000: p=4.2e-16 and2.4e-11.",
+    "reproduction": "No figure/data/benchmark reproduction by this agent."
+  },
+  "code": {
+    "paper_identified_packages": [
+      {
+        "name": "MatchCake2.0",
+        "paper_reference": 37,
+        "url": "https://doi.org/10.5281/zenodo.22917735"
+      },
+      {
+        "name": "MatchCake JOSS software paper",
+        "paper_reference": 36,
+        "url": "https://joss.theoj.org/papers/10.21105/joss.11033"
+      },
+      {
+        "name": "TorchPfaffian",
+        "paper_reference": 38,
+        "url": "https://doi.org/10.5281/zenodo.24085345"
+      }
+    ],
+    "official_repo_verified_via_JOSS": "https://github.com/MatchCake/MatchCake",
+    "repo_license": "Apache-2.0 as GitHub metadata and README",
+    "inspected_dev_commit": "fffc6d4fa88a4b79fec4aab77433ab780492b564",
+    "repo_scope": "Read public README and metadata; searched complete dev tree paths for maxcut,gmf,qaoa,majorana. No matching MaxCut/gammaMF benchmark script identified. Did not read or execute entire codebase.",
+    "zenodo_access": "Both record pages failed in web; API records returned403. Exact deposited software versions/files/licenses were not independently inspected."
+  },
+  "rights": {
+    "source_paper_license": "arXiv.org perpetual non-exclusive license1.0",
+    "license_primary_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "interpretation": "The checked license grants arXiv distribution; no broad third-party figure reuse permission was established. This audit does not clear republication of Fig7.",
+    "recommended_public_use": "Paraphrase specific numerical facts and methods with full source/panel/version citation. If chart needed, make a genuinely independent factual two-bar summary, identify author-reported energy gaps, preserve the stage-specific baseline, and do not copy source figure design or curves.",
+    "raw_paper_or_figure_publication": "Not authorized or performed by this agent.",
+    "source_code_rights_separate": true
+  },
+  "continuity": {
+    "shared_question": "How do initial solution, rounded read-out and matched classical refinement jointly determine the quality and full cost of a combinatorial-optimization workflow?",
+    "relation_choice": "Continue the existing question in a routine short briefing and cross-reference relevant earlier pieces; do not default to a new deep review.",
+    "existing": [
+      {
+        "id": "2026-11-30-daily-quantum-brief",
+        "title": "35자산 최적화의 초기해와 후속 탐색",
+        "relation": "Same question: initial seed quality versus the result after the same postprocessor. Nov30 Dirac3S physical-device result is a different platform/problem and should not be pooled with classical gammaMF as one benchmark.",
+        "read_scope": "Full Korean briefing source."
+      },
+      {
+        "id": "2026-12-01-daily-quantum-brief",
+        "title": "강화학습으로 회로를 조정하는 비용",
+        "relation": "Related full-workflow accounting: online evaluation-call reduction can coexist with larger training cost. Here, K equalizes only read-out trials; optimizer and postprocessing costs remain.",
+        "read_scope": "Full Korean briefing source."
+      },
+      {
+        "id": "2026-09-04_quantum-advantage-evidence-ledger",
+        "title": "양자 우위의 경계는 계속 다시 그려진다",
+        "relation": "Define the compared observable, target accuracy and full classical/quantum workload before interpreting an advantage.",
+        "read_scope": "Current review metadata; Korean opening and first substantive t-VMC/resource-accounting section."
+      },
+      {
+        "id": "2026-09-09_quantum-resource-aware-workflows",
+        "title": "양자 계산의 전체 비용을 설계하다",
+        "relation": "A resource saving at one stage need not reduce the cost of a complete useful result. Distinguish read-out budget, optimization cost, refinement and hardware execution.",
+        "read_scope": "Current review metadata; Korean sections1-4 opening/resource-accounting comparisons, not the full review."
+      }
+    ],
+    "new_evidence_added": "A purely classical fermion-inspired relaxation can lead before local refinement on dense graphs yet lose after an identical single-vertex routine; different graph families give different raw rankings.",
+    "scope_change": "No existing article body edited and no deep-publication proposal mature enough to request approval.",
+    "possible_future_test": "A concrete follow-up would measure time-to-target on matched graph instances for each full optimization+rounding+local-search pipeline, with half-filling/restart sweeps accounted for; proposed, not run."
+  },
+  "read_scope": {
+    "input_dqb": "Complete extracted text of the2-page original DQB and structural inspection report; no original PDF render by this agent.",
+    "source_paper": "Pinnedv1 abstract, introduction, main theory and results/discussion text read; exact methodsII.4,III.1-III.6 and AppendixB/C read. Primary focusFig7 caption and discussion. AppendixA proof details were not line-by-line audited.",
+    "source_figure": "Agent acquired original SVG; root rendered and opened Fig.7 and checked the two dense-panel annotations. Source figure is not redistributed.",
+    "external_records": "Official arXiv metadata/licence; JOSS page linking official software repository; GitHub metadata/README/tree. No third-party reporting used as scientific evidence.",
+    "project_guidance": "APS reference policy, editorial method/model disclosure, reader-friendly Korean and explanation/figure-rights guidelines reviewed at relevant sections."
+  },
+  "limits": [
+    "No original data or benchmark rerun.",
+    "No claim of human review or new QPU execution.",
+    "No full proof audit of AppendixA.",
+    "No independent extraction/recomputation of Fig7 plotted means or percentage statistic.",
+    "No Zenodo deposited files inspection because403.",
+    "Historical review continuity audit was targeted, not a re-audit of all their sources."
+  ],
+  "root_figure_confirmation": {
+    "panels": "Fig7(b),(d), N=100000",
+    "p_values": [
+      4.2e-16,
+      2.4e-11
+    ],
+    "method": "Rendered and opened the original source figure; no recomputation."
+  }
+}
