@@ -553,3 +553,5 @@ v2 `manifest.json`은 `{"version": 2, "entries": "entries"}`로 고정합니다.
 ## 양자 딥러닝 · 2026-12-06
 
 Yanjun Ji의 Washington Quantum Computing Meetup 강연을 정리한 25쪽 한국어 노트를 등록했다. 기존 렉처의 편집자 표기, 청록색 제목과 주석 박스를 적용하고 목차를 한 쪽에 배치했다. 원판의 수식 22개, 각주 58개, 질의응답 8건과 학술 문헌 주소를 보존했다. 강연 화면 세 컷은 해당 시각의 공식 영상 링크로 연결했다. Bowles·Ahmed·Schuld의 벤치마크 그림은 arXiv v2 Fig. 12의 발췌 범위와 CC BY 4.0을 표시했다. [행사 안내](https://www.meetup.com/washington-quantum-computing-meetup/events/315849309/)
+
+2026-12-06 배포 확인. 실제 HTTPS에서 한영 렉처 목록과 필기 화면을 열고 25쪽 PDF의 SHA-256이 검수본과 일치함을 확인했다. 이전 공개 PDF 주소 374개의 배포 해시도 유지됐다. [GitHub Pages 배포 기록](https://github.com/Infant83/AI_Tech_Review/actions/runs/47578934741)
