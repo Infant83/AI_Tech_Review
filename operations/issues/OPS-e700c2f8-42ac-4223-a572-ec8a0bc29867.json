@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 79,
+  "record_version": 80,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-12-05T05:15:46.705566+00:00",
+  "updated_at": "2026-12-05T09:30:54.762974+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -98,7 +98,7 @@
     "deployment_reference": null
   },
   "verification": {
-    "status": "d0af0788의47481761453 attempt1은05:14:16.473354Z 선택 조회에서 build/deploy/recovery-copy/notify-readers와 모든 중요단계가 성공했다. 5,832B 소형ZIP의 source/크기/digest/CRC·정확3구성과 초기88화면 최대98,587B/여유1,413B를 확인했다. 실제HTTPS05:13:08.780710Z의 전체 artifact metadata·후보 snapshot·raw catalog/updates·JS bytes/달력3문맥 일치와05:14:18Z 미만료 복구3개/현source·합2,686,928,669B를 확인했다. 이전c2/aaba 원실패·별도정책복구와 원DQB 같은 실패입력 미확정은 유지한다. 전수API04:34:14.139045Z·메일04:45:04.081578Z는 별도이며 수동정리/재실행·전체복구ZIP/PDF 다운로드·새브라우저/실기기검사는0이다.",
+    "status": "18:26 조기회차의 경량 확인에서 공식메일 새0을09:28:05Z, 최근Actions15실행/1페이지끝·모두terminal/새미확인실패0을09:27:52Z에 확인했다. 공개는HTTP200/d0af로 그대로다. 이전전수API04:34:14Z·d0af실제네작업/소형검증/HTTPS/복구05:14 근거를 재사용했고 새jobs/feedback/security·binary 검사는 하지 않았다. c2/aaba 원실패·별도수선과 원DQB 같은실패입력 미확정은 유지한다.",
     "checks": [
       "최초 점검: 최근 메일 4통 재검색 결과 동일·다음 페이지 없음",
       "최초 점검: 독립 Actions 조사: 실패 attempt 4건과 메일 4건 일치, 관련 내용의 후속 성공·현재 공개 계보 확인",
@@ -1038,12 +1038,27 @@
       "current_source_recovery_copy_present": true,
       "filtered_recovery_metadata_bytes_sum": 2686928669,
       "this_selected_audit_manual_retention_apply_direct_DELETE_or_rerun": 0
+    },
+    "early_evening_20261205": {
+      "run_reference": "operations/runs/20261205T092624Z-b89b7ccd-68ec-4bd2-a07b-f629fa56df6b.md",
+      "scope": "early light checkpoint only",
+      "mail_success_at": "2026-12-05T09:28:05Z",
+      "recent_run_list_success_at": "2026-12-05T09:27:52.040160Z",
+      "runs": 15,
+      "pages_end": 1,
+      "new_unknown_failures": 0,
+      "new_mail": 0,
+      "known_failures_and_delivery_proof_reused": true,
+      "public_revision": "d0af078812741ce534641abcd0f85120e7ed537f",
+      "HTTP": 200,
+      "new_full_jobs_or_feedback_or_security_check": false,
+      "provider_mutations_or_heavy_stages": 0
     }
   },
   "monitoring_baseline": {
-    "last_successful_mail_check_at": "2026-12-05T04:45:04.081578Z",
+    "last_successful_mail_check_at": "2026-12-05T09:28:05Z",
     "last_successful_actions_check_at": "2026-12-05T04:34:14.139045Z",
-    "mail_window": "이전 실제 성공부터48h겹침·공식 발신자/저장소·in:anywhere·읽음제한없이 끝까지 대조; 공식2/기존1·새1·새미해결0, 원문/메일상태변경0",
+    "mail_window": "2026-12-03T04:45:04Z..2026-12-05T09:28:05Z; whole-folder official sender/repository overlap; read-only metadata for known mail",
     "actions_window": "이전 full 성공부터48h겹침16실행/1페이지끝·새3 source 각attempt1/네작업·critical단계success·해당전수조회시 active/새실패0",
     "mail_notification_count": 2,
     "unique_mail_linked_runs": 2,
@@ -1052,19 +1067,19 @@
       "45532017728"
     ],
     "live_source_revision": "d0af078812741ce534641abcd0f85120e7ed537f",
-    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "run_reference": "operations/runs/20261205T092624Z-b89b7ccd-68ec-4bd2-a07b-f629fa56df6b.md",
     "supplemental_actions_check_at": "2026-11-22T02:16:23.765935Z",
     "supplemental_in_progress_runs": [],
     "last_full_actions_check_at": "2026-12-05T04:34:14.139045Z",
     "supplemental_successful_runs": [
       "44974749097"
     ],
-    "supplemental_scope": "선택 source delivery와 과거 실패 복구는 날짜별 이력이다. 현재 full API/mail은12/5 13:30 실제 확인이며 진행 중 새 P1 후보의 CI/공개 완료를 포함하지 않는다.",
+    "supplemental_scope": "Earlier selected delivery/checkpoints retain05:14 evidence. Latest early light recent-list09:27:52 and mail09:28:05 are separate; no new full jobs/feedback/security or source candidate work.",
     "historical_supplemental_fields_precede_current_full_check": true,
     "full_api_checkpoint_excludes_later_concurrent_DRB": false,
     "historical_resolved_failed_attempt_count": 1,
-    "new_unique_mail_linked_runs": 1,
-    "new_mail_notification_count": 1,
+    "new_unique_mail_linked_runs": 0,
+    "new_mail_notification_count": 0,
     "last_successful_new_normal_jobs_check_at": "2026-12-05T04:34:17.053369Z",
     "last_successful_known_failure_jobs_check_at": "2026-12-01T04:34:23.946033Z",
     "current_mail_linked_runs": [
@@ -1073,16 +1088,16 @@
     ],
     "current_mail_unresolved_after_followup": [],
     "unresolved_mail_linked_runs_scope": "현재48h 메일2건은 c2/aaba 원CI failure와 별도 정책 복구에 연결돼 새 미해결0이다. 원DQB45532017728의 같은 실패입력 복구 미확정은 별도 이력으로 유지한다.",
-    "remote_main_revision": "acf94ccbce0132c481c5bdc5e38a3d87fc07b3fe",
+    "remote_main_revision": "9f161ce415f794ced6659b1c680ea81f782874ed",
     "selected_delivery_jobs_evidence_captured_at": "2026-11-28T10:27:25.069581Z",
     "selected_delivery_run_recovery_checked_at": "2026-11-28T10:29:54.849890Z",
     "failed_attempt_count_scope": "현재 메일2건이 가리킨 원 failure attempt2건이다. 후속 별도 정책 복구가 원CI 결론을 성공으로 바꾸지는 않으며 새 미해결은0이다.",
     "selected_current_likes_delivery_checked_at": "2026-11-29T00:25:32.754629+00:00",
     "selected_current_likes_delivery_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
     "selected_delivery_scope": "Historical likes/workspace/early source observations remain separate from the current full Actions/mail query.",
-    "live_source_revision_checked_at": "2026-12-05T05:13:08.780710Z",
-    "live_source_scope": "Selected own-source HTTPS PASS: all artifact metadata/local candidate snapshot and raw catalog/updates exact; one JS and three calendar contexts match. Full API/mail and terminal four-job/current recovery confirmation remain separate.",
-    "mail_overlap_start": "2026-12-02T20:40:50+00:00",
+    "live_source_revision_checked_at": "2026-12-05T09:27:52.840628Z",
+    "live_source_scope": "Single compatible HTTPS release revision GET; earlier complete artifact/ZIP/recovery verification reused, no new full audit",
+    "mail_overlap_start": "2026-12-03T04:45:04Z",
     "mail_query_end": "2026-12-05T04:42:52Z",
     "actions_overlap_start": "2026-12-02T20:35:59Z",
     "actions_overlap_scope": "Actual created-time query lower bound is second-rounded down from the previous full success minus48h; known original DQB is queried separately.",
@@ -1303,12 +1318,17 @@
       "live_source_revision": "2998e79b407fc669caf7082b5a050e9105a3415b",
       "live_source_revision_checked_at": "2026-12-05T04:34:19.213882Z",
       "live_source_scope": "2998e79b raw3 HTTPS metadata의 안정성/source 및 동결 baseline만 확인; 새 후보 공개 완료·전체PDF 다운로드·실기기 관찰 아님"
-    }
+    },
+    "last_successful_recent_run_list_check_at": "2026-12-05T09:27:52.040160Z",
+    "recent_run_list_scope": "15 runs/1page/end; known completed source proof reused; full jobs/feedback/security checkpoint not repeated",
+    "current_mail_search_pages": 2,
+    "current_mail_search_pages_end": true,
+    "current_Google_mail_new": 0
   },
   "observation": {
-    "status": "d0af0788의47481761453 attempt1은05:14:16.473354Z 선택 조회에서 build/deploy/recovery-copy/notify-readers와 모든 중요단계가 성공했다. 5,832B 소형ZIP의 source/크기/digest/CRC·정확3구성과 초기88화면 최대98,587B/여유1,413B를 확인했다. 실제HTTPS05:13:08.780710Z의 전체 artifact metadata·후보 snapshot·raw catalog/updates·JS bytes/달력3문맥 일치와05:14:18Z 미만료 복구3개/현source·합2,686,928,669B를 확인했다. 이전c2/aaba 원실패·별도정책복구와 원DQB 같은 실패입력 미확정은 유지한다. 전수API04:34:14.139045Z·메일04:45:04.081578Z는 별도이며 수동정리/재실행·전체복구ZIP/PDF 다운로드·새브라우저/실기기검사는0이다.",
-    "period": "2026-12-05T05:15:46.705566+00:00",
-    "result": "d0af0788의47481761453 attempt1은05:14:16.473354Z 선택 조회에서 build/deploy/recovery-copy/notify-readers와 모든 중요단계가 성공했다. 5,832B 소형ZIP의 source/크기/digest/CRC·정확3구성과 초기88화면 최대98,587B/여유1,413B를 확인했다. 실제HTTPS05:13:08.780710Z의 전체 artifact metadata·후보 snapshot·raw catalog/updates·JS bytes/달력3문맥 일치와05:14:18Z 미만료 복구3개/현source·합2,686,928,669B를 확인했다. 이전c2/aaba 원실패·별도정책복구와 원DQB 같은 실패입력 미확정은 유지한다. 전수API04:34:14.139045Z·메일04:45:04.081578Z는 별도이며 수동정리/재실행·전체복구ZIP/PDF 다운로드·새브라우저/실기기검사는0이다.",
+    "status": "18:26 조기회차의 경량 확인에서 공식메일 새0을09:28:05Z, 최근Actions15실행/1페이지끝·모두terminal/새미확인실패0을09:27:52Z에 확인했다. 공개는HTTP200/d0af로 그대로다. 이전전수API04:34:14Z·d0af실제네작업/소형검증/HTTPS/복구05:14 근거를 재사용했고 새jobs/feedback/security·binary 검사는 하지 않았다. c2/aaba 원실패·별도수선과 원DQB 같은실패입력 미확정은 유지한다.",
+    "period": "2026-12-05T09:28:05Z",
+    "result": "18:26 조기회차의 경량 확인에서 공식메일 새0을09:28:05Z, 최근Actions15실행/1페이지끝·모두terminal/새미확인실패0을09:27:52Z에 확인했다. 공개는HTTP200/d0af로 그대로다. 이전전수API04:34:14Z·d0af실제네작업/소형검증/HTTPS/복구05:14 근거를 재사용했고 새jobs/feedback/security·binary 검사는 하지 않았다. c2/aaba 원실패·별도수선과 원DQB 같은실패입력 미확정은 유지한다.",
     "concurrent_drb_publication": {
       "checked_at": "2026-11-13T02:44:33.722384Z",
       "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43353879664",
@@ -1527,7 +1547,7 @@
       "replay": "not_printed"
     },
     "last_successful_checks": {
-      "mail_full_search_and_safe_metadata_reconciliation": "2026-12-05T04:45:04.081578Z",
+      "mail_full_search_and_safe_metadata_reconciliation": "2026-12-05T09:28:05Z",
       "mail_fresh_searches_completed": "2026-12-05T04:42:52Z",
       "full_actions_created_window": "2026-12-05T04:34:14.139045Z",
       "new_L024_jobs": "2026-12-03T09:31:59.683258Z",
@@ -2075,7 +2095,7 @@
       "actual_public_revision": "6a920806fdad48eea569d0a61f6819244876f430",
       "scope": "Use existing normal QA/cache-fix737d verification; no new browser/device/restore or B2a GitHub execution claim."
     },
-    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "run_reference": "operations/runs/20261205T092624Z-b89b7ccd-68ec-4bd2-a07b-f629fa56df6b.md",
     "evening_20261124": {
       "run_reference": "operations/runs/20261124T122500Z-a394f3d1-dbf1-496f-b161-b7dd24183516.md",
       "mail_success_at": "2026-11-24T12:25:11Z",
@@ -3162,5 +3182,5 @@
     "execution_reference": null,
     "result": "사이트·DB·글·PDF·CI 코드 변경이나 실제 롤백 없음"
   },
-  "next_action": "다음 기존12/5 18:30에 전수API·메일 각각의 마지막 실제 성공부터48h 겹친 새 기록과 용량/실사용의 새 신호를 대조한다. d0af0788의 정상 네 작업·source 결속 소형검증·실제HTTPS/현재 복구3개는 재사용한다. 이전c2/aaba 원CI failure·별도정책복구와 원DQB 같은 실패입력 미확정은 유지하고 해결된 같은메일의 반복 알림·재실행·수동정리/발송을 만들지 않는다."
+  "next_action": "다음 기존12/6 05:30에 실제 전수API/메일 각 마지막 성공부터48h를 겹친 새 근거를 확인한다. 이번18:26조기회차의 최근목록 대조와 전수jobs/feedback/security 성공시각을 혼동하지 않는다. d0af의 완료/기존원실패·별도수선은 재사용하고 같은 알림·재실행을 반복하지 않는다."
 }
