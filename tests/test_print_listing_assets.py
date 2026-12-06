@@ -46,7 +46,7 @@ class PrintListingAssetTests(unittest.TestCase):
             "Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method",
         ])
         self.assertEqual(manifest["printer_postprocess"],
-                         "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.")
+                         "Per-file tokenizer-offset spacing policies listed in files[].printer_postprocess; no string replacement.")
         records = manifest["files"]
         self.assertIsInstance(records, list)
         self.assertEqual(len(records), len(PAIRS))
@@ -55,6 +55,10 @@ class PrintListingAssetTests(unittest.TestCase):
             with self.subTest(output=record["output"]):
                 self.assertIs(record["semantic_AST_equivalent"], True)
                 self.assertEqual(record["source"], record["output"].replace(".js", ".source.js"))
+                policies = ["Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement."]
+                if record["output"] not in {"scripts/assets/briefings.js", "scripts/public_assets/listing-pages.js"}:
+                    policies.append("Single ASCII space after ternary Question tokens using tokenizer offsets; no string replacement.")
+                self.assertEqual(record["printer_postprocess"], policies)
 
     def test_source_and_output_hashes_and_sizes_match_the_committed_bytes(self):
         records = self.manifest()["files"]

@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import base64
 import hashlib
+import html
 import json
 import os
 import tempfile
@@ -23,6 +24,20 @@ CATALOG = {"revision": REVISION, "articles": [ARTICLE]}
 
 
 class ReaderEnrichmentTests(unittest.TestCase):
+    def test_printed_runtime_files_pass_the_unchanged_public_text_boundary(self):
+        from scripts.publish_public_site import public_text_risks
+        files = [reader.FRONTEND_DIR / name for name in
+                 ("reader-activity.js", "reader-engagement.js", "reader-updates.js")]
+        files += [reader.ROOT / "scripts/public_assets" / name for name in
+                  ("site-search-wire-v3.js", "site-search-v3.js")]
+        for path in files:
+            with self.subTest(asset=path.name):
+                # Never expose a matched value or its context in test output.
+                self.assertFalse(bool(public_text_risks(html.unescape(path.read_text()))),
+                                 "Public text boundary rejected " + path.name)
+        control = "const token='" + ("Synthetic_" + str(7)) * 4 + "';"
+        self.assertIn("credential-like secret", public_text_risks(html.unescape(control)))
+
     def test_injection_is_idempotent_and_preserves_existing_bytes(self):
         original = '<html>\r\n<head><link rel="icon" href="old.ico">\r\n  </head>\r\n<body><h1>원본</h1>\r\n  </body></html>'
         once = reader.enrich_html(original, "reviews/example/en/index.html", ARTICLE)

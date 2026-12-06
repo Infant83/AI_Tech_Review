@@ -22,6 +22,9 @@ const outputs = [
   'scripts/public_assets/site-search-wire-v3.js',
   'scripts/public_assets/site-search-v3.js'
 ];
+const ternarySpacing = new Set(outputs.slice(2));
+const arrowPolicy = 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.';
+const ternaryPolicy = 'Single ASCII space after ternary Question tokens using tokenizer offsets; no string replacement.';
 function canonical(node) {
   if (Array.isArray(node)) return node.map(canonical);
   if (!node || typeof node !== 'object') return node;
@@ -49,25 +52,29 @@ async function main() {
       compress: false, mangle: false, format: { comments: /@license|@preserve/ }
     });
     let code = printed.code;
-    // Readable arrow spacing also prevents a generic credential-assignment
-    // scanner from mistaking an arrow parameter for a token assignment.
-    // Token positions, rather than text replacement, leave strings untouched.
-    const arrows = [...acorn.tokenizer(code, { ecmaVersion: 'latest' })]
-      .filter(token => token.type.label === '=>').map(token => token.end);
-    for (const end of arrows.reverse()) code = code.slice(0, end) + ' ' + code.slice(end);
+    // Preserve code-expression boundaries for the unchanged public-text scan.
+    // '?' is a ternary token, distinct from optional chaining/nullish tokens.
+    // Token offsets leave literals, regexes and template raw text untouched.
+    // The two adopted listing outputs retain their Arrow-only byte recipe.
+    const questionSpace = ternarySpacing.has(output);
+    const boundaries = [...acorn.tokenizer(code, { ecmaVersion: 'latest' })]
+      .filter(token => token.type.label === '=>' || (questionSpace && token.type.label === '?'))
+      .map(token => token.end);
+    for (const end of boundaries.reverse()) code = code.slice(0, end) + ' ' + code.slice(end);
     const before = canonical(acorn.parse(original, { ecmaVersion: 'latest' }));
     const after = canonical(acorn.parse(code, { ecmaVersion: 'latest' }));
     if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error('Semantic AST differs: ' + output);
     fs.writeFileSync(output, code);
     files.push({ source, output, source_sha256: digest(original), output_sha256: digest(code),
-      source_bytes: Buffer.byteLength(original), output_bytes: Buffer.byteLength(code), semantic_AST_equivalent: true });
+      source_bytes: Buffer.byteLength(original), output_bytes: Buffer.byteLength(code), semantic_AST_equivalent: true,
+      printer_postprocess: questionSpace ? [arrowPolicy, ternaryPolicy] : [arrowPolicy] });
   }
   fs.writeFileSync('scripts/print-only-listing-assets.json', JSON.stringify({
     version: 1, status: 'PRINTING_ONLY_SEMANTIC_AST_VERIFIED', tool: 'Terser', tool_version: version,
     compression: false, mangling: false, comments_preserved: '@license|@preserve',
     reproduce: 'node scripts/print_listing_assets.cjs <verified-node_modules-directory>',
     parser: 'Acorn ' + parserVersion,
-    printer_postprocess: 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.',
+    printer_postprocess: 'Per-file tokenizer-offset spacing policies listed in files[].printer_postprocess; no string replacement.',
     AST_normalization: ['Positions excluded', 'Literal.raw excluded; template raw retained',
       'Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method'],
     scope: 'Listing, reader and active v3 search only; legacy manifest name retained. Readable originals preserved. Separate files and script execution boundaries retained; no bundle, compression, mangling, identifier/value/branch changes or runtime dependencies.',
