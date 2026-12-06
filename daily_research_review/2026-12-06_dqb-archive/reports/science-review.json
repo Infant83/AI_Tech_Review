@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-06T01:57:02.562391+00:00",
+  "reviewer_task": "dqb1206_sources",
+  "role": "source-review",
+  "result": "accepted_no_scientific_correction_required_in_reviewed_scope",
+  "reviewed_files": [
+    {
+      "role": "public_pdf",
+      "file": "2026-12-06-daily-quantum-brief.pdf",
+      "bytes": 110849,
+      "sha256": "0e50223fcd4b4b4d6f1369d629bc34afa3d003ddcb98a082845046b7ad8d2d17"
+    },
+    {
+      "role": "public_pdf_extracted_text",
+      "file": "public-full.txt",
+      "bytes": 10555,
+      "sha256": "33e3144f035ee25209087cce8ba7951cfaf6bf78abca1593b14db1986dd12b5a"
+    },
+    {
+      "role": "briefing_ko",
+      "file": "briefing_ko.md",
+      "bytes": 4190,
+      "sha256": "92068b64bcdc56dd52f43185dda645e61fb7b42bf4af39962e65ea4e2227c658"
+    },
+    {
+      "role": "briefing_en",
+      "file": "briefing_en.md",
+      "bytes": 3999,
+      "sha256": "f256f96e5a2401c23d784d723b6751a58280ef23de501e35330aaa72ad949a41"
+    },
+    {
+      "role": "editorial_metadata",
+      "file": "editorial-metadata.json",
+      "bytes": 665,
+      "sha256": "066750605c18a36617b2655c5d24ea9c8bd7d9a899e9a91976b0e55dfe0a5f5c"
+    },
+    {
+      "role": "publication_main_evidence",
+      "file": "source-main.json",
+      "bytes": 12064,
+      "sha256": "5456a24fef79c4c95a7f3620c19cd72ecddf0d06752c93c891b940ada1a16f5c"
+    },
+    {
+      "role": "publication_secondary_evidence",
+      "file": "source-secondary.json",
+      "bytes": 8733,
+      "sha256": "8a7be5deceab597ab6abc2bd97d597b751a62d59629267bb24c4d2cb6e394bbf"
+    },
+    {
+      "role": "existing_render_page_1",
+      "file": "public-1.png",
+      "bytes": 200886,
+      "sha256": "8ef0cf59dadd5fbac4a9dc8d31f75d0a78fac2ea81ff2e1dd18708ff66cb0712"
+    },
+    {
+      "role": "existing_render_page_2",
+      "file": "public-2.png",
+      "bytes": 226347,
+      "sha256": "ededec2db1ce0903ca0008b0315f7ad1100f5e95fc6e2c7abeae57290f483962"
+    },
+    {
+      "role": "existing_render_page_3",
+      "file": "public-3.png",
+      "bytes": 254747,
+      "sha256": "3b574d29b2a23bcbe28cd748118c5e4579ee425bb36203562e4be94253abe0f8"
+    },
+    {
+      "role": "existing_render_page_4",
+      "file": "public-4.png",
+      "bytes": 165869,
+      "sha256": "a05c465d84e68e855455dcda7454a2780ed75a45923ba221d02efa593aacb7a6"
+    }
+  ],
+  "exact_review_scope": [
+    "Read all four pages in the pre-existing public-full.txt extraction. Visually opened each of the four existing public PNGs without rendering again.",
+    "Read complete Korean and English editorial drafts, separate title/summary metadata, published main-source evidence and secondary-source evidence.",
+    "Independently compared all main-paper numerical/method/version claims against this reviewer’s prior author-v2 framework/Methods/Appendix C/Table II and complete fixed-commit example-code reading recorded in private source-main.json.",
+    "Compared companion-paper paragraphs against the independently recorded source-secondary.json only; did not independently reread those two primary papers in this final review.",
+    "The PDF file was hashed directly; this reviewer used root-produced extraction/renders and did not independently parse PDF structure, validate raw URI/metadata privacy, compare original-image pixel invariance or run a renderer.",
+    "Revision recheck: current KO/EN openings, revised bibliography, explicit-condition summaries and changed page-4 existing image were read; unchanged page-1/2/3 SHA-256 images preserve the earlier visual review."
+  ],
+  "checks": [
+    {
+      "item": "main_graph",
+      "status": "pass",
+      "finding": "All six plotted isotropic values, axes, T values and labels match author-v2 Table II: physical H1 compressed versus H1 noisy-emulator Trotter. Caption explicitly excludes a same-chip comparison and states no error bars in the source table."
+    },
+    {
+      "item": "postselection",
+      "status": "pass",
+      "finding": "Jy/Jx=1, T=1.2 occupation MAE .0062/.073, retained fractions .480/.147, exactly-two-particle sector and allocated 2000 shots are correctly stated in PDF and both editorial languages. Does not claim unpostselected accuracy or measured whole-state fidelity."
+    },
+    {
+      "item": "compression_mechanism",
+      "status": "pass",
+      "finding": "12-layer target at short time .4 compressed into two-layer ansatz, repeated up to three times on the 5×4 cylinder. X/Y/Z local objective is correctly distinguished from the two-boson occupation validation observable. Neither PDF nor editorial equates 3n initial operators with linear overall compile cost."
+    },
+    {
+      "item": "large_lattice_and_cost",
+      "status": "pass",
+      "finding": "PDF addendum separates 30×30 TFIM classical numerical compression from the 20-qubit physical H1 experiment. Pauli truncation, convergence and classical compilation cost remain explicit. Proposed total-work comparison is conditional future work, not a completed experiment."
+    },
+    {
+      "item": "bibliography_and_versions",
+      "status": "pass",
+      "finding": "Five authors in correct order, exact main title, Sci. Adv. 12 eaed8045 (2026), December 4 VoR bibliographic date, author-v2 numerical check, v1/v2 revision dates and lack of publisher table comparison remain correctly distinguished."
+    },
+    {
+      "item": "official_code_and_reproduction",
+      "status": "pass",
+      "finding": "c68f46c illustrative 3×3 TFIM code reading and no execution or complete H1/30×30 reproduction package are accurately disclosed. No missing license is converted into redistribution permission."
+    },
+    {
+      "item": "bilingual_equivalence",
+      "status": "pass",
+      "finding": "Korean and English main editorials retain the same model, physical/emulator distinction, sample rule, values, objective-versus-validation relation and proposed future common-error comparison. Separate summaries make no unsupported new performance claim."
+    },
+    {
+      "item": "companion_consistency",
+      "status": "pass_against_secondary_review_record",
+      "finding": "Public addendum retains 1D physical-chain/classical TN scope, per-time sweep work, GPU-only kernel setting, 20/25 split interpretation, disclosed transductive feature standardization and absence of label-use allegation."
+    },
+    {
+      "item": "visible_science_layout",
+      "status": "pass",
+      "finding": "Four existing page images have legible scientific labels, all six main graph values, complete appendix paragraphs and bibliography. No scientific value is obscured or visibly truncated."
+    }
+  ],
+  "blocking_findings": [],
+  "remaining_limits": [
+    "Acceptance applies to the exact hashes listed. Later source or PDF edits need the relevant checks renewed.",
+    "No original scientific experiment, benchmark reproduction, separate human reader study or publisher-VoR full-body comparison was performed.",
+    "Final rendered web fragments and actual deployed URLs were not available to this reviewer at this stage; root owns build/deployment checks."
+  ],
+  "revision_rechecks": [
+    {
+      "checked_at": "2026-12-06T01:57:02.562391+00:00",
+      "previous_public_pdf_sha256": "da874ce60bf2b18d84e63230372be632c7348f8f728d66ad31d9129b19506d60",
+      "current_public_pdf_sha256": "0e50223fcd4b4b4d6f1369d629bc34afa3d003ddcb98a082845046b7ad8d2d17",
+      "read_scope": "Read current complete KO/EN drafts and metadata; current extracted reference/addendum text; opened changed existing page-4 PNG. Direct SHA-256 checks show current page-1/2/3 PNGs exactly equal those already visually reviewed. Read current production-qa.json only as root-produced structural evidence. No new rendering.",
+      "verified_revision": [
+        "PDF reference 1 replaces the audit clause with arXiv:2507.01883v2 (2025), matching recorded author-v2 metadata; page 3 retains the explicit Table II read scope and source/VoR distinction.",
+        "Hard-core occupancy constraint now explicit in both editorial openings. No numerical or mechanism claim changed.",
+        "Separate summaries specify Jy/Jx=1 and T=1.2 alongside .0062 and retained 48%; cost sentence remains a practical comparison criterion, not demonstrated speedup.",
+        "Current PDF page-1/2/3 PNG hashes equal prior reviewed hashes; only page-4 bibliography layout changed and was visually rechecked."
+      ],
+      "result": "accepted_no_scientific_correction_required_in_reviewed_scope",
+      "prior_reviewed_file_hashes": [
+        {
+          "role": "public_pdf",
+          "file": "2026-12-06-daily-quantum-brief.pdf",
+          "bytes": 110950,
+          "sha256": "da874ce60bf2b18d84e63230372be632c7348f8f728d66ad31d9129b19506d60"
+        },
+        {
+          "role": "public_pdf_extracted_text",
+          "file": "public-full.txt",
+          "bytes": 10604,
+          "sha256": "f36a12f76c8ccd8cd0862c2199ed39c0e3781d63f464e13ec1e887176abb795c"
+        },
+        {
+          "role": "briefing_ko",
+          "file": "briefing_ko.md",
+          "bytes": 4227,
+          "sha256": "e9c3b5e6d96945ef7f666b719e2a24e66d9059f5a1a9a4d12c1a4f7a965d2e20"
+        },
+        {
+          "role": "briefing_en",
+          "file": "briefing_en.md",
+          "bytes": 3999,
+          "sha256": "f256f96e5a2401c23d784d723b6751a58280ef23de501e35330aaa72ad949a41"
+        },
+        {
+          "role": "editorial_metadata",
+          "file": "editorial-metadata.json",
+          "bytes": 635,
+          "sha256": "d4f898e51c4bde167e2f55230d581d0133189ae5205b95d2e98000696af89531"
+        },
+        {
+          "role": "publication_main_evidence",
+          "file": "source-main.json",
+          "bytes": 12064,
+          "sha256": "5456a24fef79c4c95a7f3620c19cd72ecddf0d06752c93c891b940ada1a16f5c"
+        },
+        {
+          "role": "publication_secondary_evidence",
+          "file": "source-secondary.json",
+          "bytes": 8733,
+          "sha256": "8a7be5deceab597ab6abc2bd97d597b751a62d59629267bb24c4d2cb6e394bbf"
+        },
+        {
+          "role": "existing_render_page_1",
+          "file": "public-1.png",
+          "bytes": 200886,
+          "sha256": "8ef0cf59dadd5fbac4a9dc8d31f75d0a78fac2ea81ff2e1dd18708ff66cb0712"
+        },
+        {
+          "role": "existing_render_page_2",
+          "file": "public-2.png",
+          "bytes": 226347,
+          "sha256": "ededec2db1ce0903ca0008b0315f7ad1100f5e95fc6e2c7abeae57290f483962"
+        },
+        {
+          "role": "existing_render_page_3",
+          "file": "public-3.png",
+          "bytes": 254747,
+          "sha256": "3b574d29b2a23bcbe28cd748118c5e4579ee425bb36203562e4be94253abe0f8"
+        },
+        {
+          "role": "existing_render_page_4",
+          "file": "public-4.png",
+          "bytes": 169165,
+          "sha256": "ac721fffb95dfbe9644f44151f87ef873a18d26d3c306691561a6eee651b3c59"
+        }
+      ]
+    }
+  ]
+}

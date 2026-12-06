@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-06T01:50:19.489734+00:00",
+  "role": "independent secondary-source research and comparison review",
+  "run": "2026-12-06",
+  "read_scope": {
+    "local": [
+      "AGENTS.md",
+      "REFERENCE_STYLE.md",
+      "SCIENTIFIC_EXPLANATION_DIRECTION.md",
+      "EDITORIAL_METHOD.md §§1–2",
+      "EDITORIAL_POLICY.md scientific/editorial and DQB sections",
+      ".automation/dqb-daily/README.md",
+      ".automation/writing-style-audit-harness.md purpose, reader flow, contextual contrast and repetition sections",
+      "2026-10-26_observable-aware-quantum-dynamics/reports/review_ko.md",
+      "2026-09-09_quantum-resource-aware-workflows/reports/2026-09-09_quantum-resource-aware-workflows_final_review.md introduction and §§1–5"
+    ],
+    "remote": [
+      "arXiv abs and v1 HTML of both assigned papers; TN main text plus Appendices A/B; kernel main text plus Appendices A–F; title searches to check publication record"
+    ],
+    "not_performed": [
+      "secondary-source PDF render or conversion",
+      "scientific code execution",
+      "benchmark reproduction",
+      "physical QPU experiment",
+      "independent reading of every cited reference",
+      "code repository audit",
+      "full site read",
+      "publication or state mutation"
+    ],
+    "original_DQB": "Both original pages read as extracted text; root visually checked both pages."
+  },
+  "sources": [
+    {
+      "id": "arxiv:2612.02594v1",
+      "url": "https://arxiv.org/abs/2612.02594v1",
+      "full_text": "https://arxiv.org/html/2612.02594v1",
+      "title": "Solving quench dynamics one sweep at a time: an efficient algorithm for computing expectation values",
+      "authors": [
+        "Stefano Carignano",
+        "Jacopo De Nardis",
+        "Luca Tagliacozzo"
+      ],
+      "v1_submitted_utc": "2026-12-01T19:00:08Z",
+      "status": "Checked arXiv record has v1 only and no journal reference; no primary acceptance/publication evidence established. Treat as preprint, not peer-reviewed result.",
+      "aps_reference": "S. Carignano, J. De Nardis, and L. Tagliacozzo, Solving quench dynamics one sweep at a time: an efficient algorithm for computing expectation values, arXiv:2612.02594v1 (2026).",
+      "mechanism_ko": "1차원 사슬의 시간발전을 접힌 2차원 시공간 텐서망으로 표현하고 공간 방향으로 수축한다. 좌우 temporal MPS 환경을 따로 근사하지 않고 둘의 reduced transition matrix를 SVD하여 목표 관측량의 기대값을 보존하도록 압축한다. 관측량 쪽부터 절단하며 공간을 왕복하는 sweep으로 서로의 환경을 개선한다.",
+      "conditions_ko": "초기 상태는 z방향 곱상태. Ising H=-Σ(XX+gZ+hX); 적분가능 (g=.7,h=0), 혼돈 (g=1.05,h=.5). dt=.1, 2차 Trotter, 열역학적 극한. 혼돈 비교 χ=384와512 수렴 확인; light-cone 비교법은 T≈30 이후 이탈. sweep 수렴 기준5×10^-3, 대개4–8 sweeps.",
+      "important_limits_ko": "2차원은 시공간 텐서망이며 물리 사슬은1차원이다. 최장시간 관측량 완화의 고전 수치 결과로 2D H1 하드코어 보손 압축회로와 같은 벤치마크가 아니다. Appendix A는 시간 T마다 sweep을 반복해야 함을 명시한다. 일반적 비용 상계·모든 모델에서의 지수 장벽 해소를 입증하지 않았다.",
+      "claim_check": "DQB secondary TN paragraph supported with those conditions; OLED/exciton application is editorial proposal, not tested paper outcome.",
+      "locators": [
+        "§2.1 operator-side truncation",
+        "§2.2 convergence criterion",
+        "§3 Eq3 and Figs4–6",
+        "§4 open bounds",
+        "Appendix A per-T repetition and operator-agnostic comparator reuse"
+      ]
+    },
+    {
+      "id": "arxiv:2612.02666v1",
+      "url": "https://arxiv.org/abs/2612.02666v1",
+      "full_text": "https://arxiv.org/html/2612.02666v1",
+      "title": "Adaptive Quantum Kernels for Small-Data Classification",
+      "authors": [
+        "Dario Melegari",
+        "Alessandro Verri",
+        "Paolo Solinas"
+      ],
+      "v1_submitted_utc": "2026-12-01T19:39:50Z",
+      "status": "Checked arXiv record has v1 only and no journal reference; no primary acceptance/publication evidence established. Treat as preprint.",
+      "aps_reference": "D. Melegari, A. Verri, and P. Solinas, Adaptive quantum kernels for small-data classification, arXiv:2612.02666v1 (2026).",
+      "mechanism_ko": "진폭 인코딩·데이터 재입력 회로의 상태 중첩 절댓값 제곱을 커널로 쓴다. 훈련 내5겹CV가 층수 L·정규화λ를 고르고, 고정한 뒤 회로θ·분류가중치w를 함께 최적화한다. Adam은 CV최대700회, 최종1000회. GPU 상태벡터 자동미분이며 QPU실행이 아니다.",
+      "conditions_ko": "Haberman306, Heart297, QSAR1055, Indian Liver579, Raisin900 표본. 각각 무작위80:20분할5회, 양자·고전 동일분할·CV폴드. 양자값은 각분할의 초기화5회 BA평균. 4데이터 평균이 높고 Raisin은 유사; 최선CV선택 고전법 대비20/25분할에서 높음,4회낮음,1회동률. 20개고전법 각각과 비교한 수치가 아니다.",
+      "transductive_preprocessing_ko": "Appendix E는 시험특징까지 포함한 전체데이터로 평균·표준편차를 정하는 transductive 전처리를 명시한다. 양쪽모델에 공통 적용했으며 시험라벨 사용은 보고되지 않았다. 새 분자의 inductive 일반화로 그대로 해석하지 않는다.",
+      "fairness_ko": "고전선택에 SVM4커널·logistic·KNN·forest·MLP와 초매개변수 탐색을 포함한다. 같은 폴드가 같은 계산·탐색 예산을 뜻하지 않는다. GPU총시간·전력·샷·잡음·QPU인코딩 비용 우위는 입증하지 않았다. CV의 L/λ 후보 집합과 양자 학습률 수치는 이번 HTML에서 확보하지 못했다.",
+      "claim_check": "DQB 20/25와GPU 주장은 supported; 사용조건을 더해 transductive 전처리를 밝히는 것이 좋다. OLED/scaffold분할·동일탐색예산은 후속검증 제안이다.",
+      "locators": [
+        "§2.1 amplitude encoding cost",
+        "§3 fivefold CV and Eq10/13",
+        "§4.1 shared splits and Table1",
+        "§4.3 Figs4/5 averaging and 20/25",
+        "Acknowledgments GPU",
+        "AppsC/D optimization details",
+        "Appendix E Eq28 and final paragraph",
+        "Appendix F classical search grid"
+      ]
+    }
+  ],
+  "editorial_connection": {
+    "priority": "Keep observable-centered classical/quantum work division as main continuity; quantum-kernel item remains peripheral methods lead.",
+    "related_articles": [
+      {
+        "id": "2026-10-26_observable-aware-quantum-dynamics",
+        "title": "관측량과 항의 크기에 맞춘 양자 동역학 계산",
+        "relation": "parallel evidence for shared question",
+        "inherits": "initial state and target observable determine meaningful error and reusable approximation",
+        "adds": "classical TN contraction can also be observable-specific; compare total work per observable/time, not only whole-state simulation or quantum gate counts",
+        "change_scope": "routine DQB link/context only; do not expand existing review without approval"
+      },
+      {
+        "id": "2026-09-09_quantum-resource-aware-workflows",
+        "title": "양자 계산의 전체 비용을 설계하다",
+        "relation": "continuation of total-work and input-quality discussion",
+        "inherits": "encoding, shots, input representation, training and inference resource costs must accompany predictive quality",
+        "adds": "same CV splits do not equal same tuning compute; disclosed transductive preprocessing changes deployment question",
+        "change_scope": "routine DQB link/context only"
+      }
+    ],
+    "recommendation_ko": "오늘은 새 심층 리뷰를 추가 제안하기보다 기존 관심사에 두 근거를 누적한다. 동역학 비교는 같은 물리계·초기상태·관측량·오차에서 고전 최적화와 시간별 재계산 비용까지 비교하도록 설계한다. 커널은 작은 재료 데이터의 분할·전처리·탐색 예산 점검에 연결하되 아직 OLED 예측 개선의 근거로 승격하지 않는다.",
+    "approval": "No new publication approval requested by this secondary research; root owns pending proposals and any substantive article expansion."
+  },
+  "scientific_review_result": "Secondary source claims accepted with explicit execution/benchmark conditions. Important additional context: kernel paper discloses transductive preprocessing of held-out test features; this is not an allegation of undisclosed label leakage."
+}

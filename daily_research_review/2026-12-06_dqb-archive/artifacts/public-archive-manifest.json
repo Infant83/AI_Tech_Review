@@ -1,0 +1,87 @@
+{
+  "issue_date": "2026-12-06",
+  "edition_date": "2026-12-06",
+  "source_pages": 2,
+  "source_sha256": "32d4af06b35ddfd4b66d224f4851ffed14b7cd5a125e4d36f9a990b1e458ebb9",
+  "source_audit_complete": true,
+  "source_name": "Daily Quantum Brief",
+  "original_uri_count": 8,
+  "omitted_original_uris": [],
+  "ai_provenance": "artifacts/ai-model-provenance.json",
+  "reproduction_performed": false,
+  "redaction_regions": {
+    "1": [
+      [
+        43,
+        610,
+        552,
+        654
+      ]
+    ]
+  },
+  "text_replacements": [],
+  "pdf_subject": "Boson occupation errors and number-sector postselection; observable-specific classical contraction and transductive kernel evaluation",
+  "edition_notes": [
+    "원호 12월 6일의 과학 본문 2쪽·자체 막대 도표·과학 URI 8개·원 제호·저자 메타데이터를 보존했다. 개인 메일·강연 수신과 검색 경위 문단은 실제 삭제했다. 아래에 원문 대조 결과와 정식 서지를 더했다. 공개 편집·추가 근거 기준일은 2026년 12월 6일이다.",
+    "D’Anna 등의 압축 회로[1]는 짧은 시간의 세밀한 Trotter 목표 연산을 적은 층의 회로로 근사한다. X·Y·Z 단일 사이트 파울리 연산자의 전파를 이용해 국소 목적함수를 고전적으로 계산하고 게이트 각도를 최적화한다. 학습에 맞춘 양은 특정 두 보손 상태의 점유수 하나가 아니다. 3n개의 초기 연산자를 쓴다는 사실은 전체 컴파일 비용의 선형 증가를 보장하지 않는다. 전파 경로는 층수에 따라 급증하며 계수·무게·작은 각도에 따른 절단과 수렴 확인을 사용한다.",
+    "그림 1은 저자 v2 표 II[1]의 Jy/Jx=1 조건이다. 5×4 원통 격자에 두 보손을 두고, t=0.4의 목표 12층을 2층으로 압축해 1·2·3회 적용한다. T=0.4·0.8·1.2에서 사이트별 점유수 평균절대오차는 실제 H1 압축 회로가 0.0039·0.0057·0.0062, Trotter 잡음 에뮬레이터가 0.072·0.096·0.073이다. 양쪽 모두 입자수가 2인 표본만 선택했다. T=1.2에서 보존 표본은 각각 48.0%·14.7%이며 등방성 사례의 할당은 2천 샷이다. 이 수치는 전체 상태 충실도나 후선택 전 정확도, 양쪽 회로의 동일 칩 실험을 뜻하지 않는다.",
+    "30×30은 별도 TFIM 모형의 고전 수치 압축 결과[1]로 900큐비트 장치 실험이 아니다. 공식 공개 코드는 고정 커밋 c68f46c의 3×3 TFIM 예시를 읽었으며 실행하지 않았다. H1 원시 샷·30×30 전체 재현 패키지는 확보하지 못했다. Science Advances 12, eaed8045와 12월 4일 발행일은 Crossref 서지로, 수치·방법은 저자 arXiv v2로 확인했다. 출판사 본문과 저자판의 표가 완전히 같다고 확인한 것은 아니다. v1 제출일은 2025년 7월 2일, v2 개정일은 2025년 11월 21일이다.",
+    "Carignano 등의 sweep[2]은 물리적으로 1차원인 사슬을 고전적으로 계산한다. 좌우 시간 방향 MPS 환경을 함께 압축해 목표 관측량의 기대값을 보존한다. 혼돈 Ising 예시는 g=1.05, h=0.5, 시간 간격 0.1, 2차 Trotter이며 결합 차원 384와 512를 대조했다. 시간 T마다 sweep을 다시 최적화하므로 관측량별 정확도와 전체 비용을 함께 봐야 한다. 2D H1 실험과 같은 문제를 겨룬 결과는 아니다.",
+    "Melegari 등의 커널[3]은 실제 QPU가 아닌 GPU 상태벡터 학습 결과다. 다섯 이진 데이터셋의 80:20 분할을 각각 다섯 번 사용했다. 20/25는 각 분할에서 CV로 선택한 고전 기준과 비교한 횟수이며, 고전 방법 20개 각각을 이겼다는 뜻이 아니다. Appendix E는 시험 특징까지 포함한 전체 데이터로 표준화하는 전이적(transductive) 전처리를 명시한다. 시험 라벨 사용은 보고하지 않는다. 같은 분할·폴드는 같은 탐색 시간 예산을 뜻하지 않으며, 새 분자에 대한 귀납적 일반화나 OLED 예측 개선은 별도 검증 과제다. [2,3]은 확인 시 v1 프리프린트다."
+  ],
+  "rights_note": "그림 1은 [1] 표 II의 사실값 여섯 개를 DQB 자체 막대로 표시했으며 원 논문의 그림 디자인을 복제하지 않았다. 원호 크레딧·공개 과학 링크·수정 기록을 보존한다. 저자 arXiv의 비독점 배포 조건이나 학술지 서지만으로 원그림·전문의 포괄적 재사용 허가를 추정하지 않는다. 공식 예시 저장소에서 재배포 라이선스는 확인되지 않아 코드를 동봉하지 않는다. 원문·원그림·코드 묶음은 재배포하지 않는다.",
+  "figure_provenance": [
+    {
+      "item": "Figure 1",
+      "kind": "Independent six-bar DQB summary of author v2 Table II occupation MAE",
+      "source_reference": 1,
+      "source_figure_copied": false,
+      "Jy_over_Jx": 1,
+      "T": [
+        0.4,
+        0.8,
+        1.2
+      ],
+      "physical_H1": [
+        0.0039,
+        0.0057,
+        0.0062
+      ],
+      "Trotter_noisy_emulator": [
+        0.072,
+        0.096,
+        0.073
+      ],
+      "postselected_two_bosons": true,
+      "plot_axes_values_placement_preserved": true
+    }
+  ],
+  "references": [
+    {
+      "number": 1,
+      "citation": "M. D’Anna, Y. Zhang, R. Wiersema, M. S. Rudolph, and J. Carrasquilla, Circuit compression for 2D quantum dynamics, Sci. Adv. 12, eaed8045 (2026). https://doi.org/10.1126/sciadv.aed8045; arXiv:2507.01883v2 (2025).",
+      "locator": "https://doi.org/10.1126/sciadv.aed8045",
+      "url": "https://doi.org/10.1126/sciadv.aed8045",
+      "additional_links": [
+        {
+          "locator": "arXiv:2507.01883v2",
+          "url": "https://arxiv.org/abs/2507.01883v2"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "citation": "S. Carignano, J. De Nardis, and L. Tagliacozzo, Solving quench dynamics one sweep at a time: an efficient algorithm for computing expectation values, arXiv:2612.02594v1 (2026).",
+      "locator": "arXiv:2612.02594v1",
+      "url": "https://arxiv.org/abs/2612.02594v1"
+    },
+    {
+      "number": 3,
+      "citation": "D. Melegari, A. Verri, and P. Solinas, Adaptive quantum kernels for small-data classification, arXiv:2612.02666v1 (2026).",
+      "locator": "arXiv:2612.02666v1",
+      "url": "https://arxiv.org/abs/2612.02666v1"
+    }
+  ],
+  "editorial_credit": "공개판 책임 편집: 김현중 · AI 보조 · 편집·추가 근거 기준일 2026-12-06",
+  "production_disclosure": "책임 편집자는 김현중이다. {{AI_MODEL_DISCLOSURE}} root는 원 DQB 두 쪽 전체를 읽고 시각 확인했으며 한영 편집글과 공개판을 작성했다. dqb1206_sources는 주 논문의 방법·표 II·판본·공식 코드의 내용을, dqb1206_secondary는 동반 두 논문의 본문·부록과 평가 조건을 독립 대조했다. dqb1206_prose의 원고·제목·별도 요약과 전체 공개 PDF 감수 범위는 동반 기록을 따른다. 수치·장치·학습 실험을 재현하거나 별도 사람 심사·독자 평가를 하지 않았다. 외부 원 DQB의 작성 모델은 이번 작업 기록으로 식별하지 않는다."
+}

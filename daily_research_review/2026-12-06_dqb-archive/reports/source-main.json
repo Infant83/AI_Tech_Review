@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-06T01:50:42.075301+00:00",
+  "review_role": "independent_primary_source_review",
+  "agent_task": "dqb1206_sources",
+  "repository_base_commit": "0be11f48bd93e4a40b33633794f86675a2cf0d5c",
+  "review_model": {
+    "version": 1,
+    "system": "OpenAI Codex",
+    "scope": "recorded_editorial_work",
+    "checked_on": "2026-12-06",
+    "roles": [
+      {
+        "role": "source-review",
+        "model_id": "gpt-6.1-sol",
+        "reasoning_effort": "ultra",
+        "evidence_kind": "turn_context"
+      }
+    ]
+  },
+  "original_dqb": {
+    "read_scope": "Read all text extracted from both original PDF pages and its complete structural inspection. Did not independently render or convert the original; root handled privacy and layout review.",
+    "original_pdf_sha256": "32d4af06b35ddfd4b66d224f4851ffed14b7cd5a125e4d36f9a990b1e458ebb9",
+    "main_graph_values_match_author_table_ii": true
+  },
+  "primary_paper": {
+    "title": "Circuit compression for 2D quantum dynamics",
+    "authors": [
+      "Matteo D’Anna",
+      "Yuxuan Zhang",
+      "Roeland Wiersema",
+      "Manuel S. Rudolph",
+      "Juan Carrasquilla"
+    ],
+    "doi": "10.1126/sciadv.aed8045",
+    "vor_url": "https://www.science.org/doi/10.1126/sciadv.aed8045",
+    "vor_metadata_verified": {
+      "provider": "Crossref DOI metadata",
+      "date": "2026-12-04",
+      "journal": "Science Advances",
+      "volume": "12",
+      "issue": "49",
+      "article": "eaed8045"
+    },
+    "aps_reference": "M. D’Anna, Y. Zhang, R. Wiersema, M. S. Rudolph, and J. Carrasquilla, Circuit compression for 2D quantum dynamics, Sci. Adv. 12, eaed8045 (2026). https://doi.org/10.1126/sciadv.aed8045",
+    "author_version": {
+      "id": "2507.01883v2",
+      "abstract_url": "https://arxiv.org/abs/2507.01883v2",
+      "html_url": "https://arxiv.org/html/2507.01883v2",
+      "pdf_table_ii_url": "https://arxiv.org/pdf/2507.01883v2#page=19",
+      "v1_submitted": "2025-07-02",
+      "v2_revised": "2025-11-21",
+      "metadata_note": "Unversioned arXiv HTML currently identifies itself as v2 and the abs page states revised 21 Nov 2025. HTML document internal date reads August 24, 2026; no new arXiv revision or publication date was inferred from it."
+    },
+    "exact_read_scope": [
+      "arXiv abstract/revision/author metadata",
+      "Author v2 HTML: abstract and introduction, complete framework and analytical-results sections incl. Eqs. (1)–(11), complete numerical-results and experimental-results sections, discussion and code-availability acknowledgement",
+      "Appendix A Methods A.1–A.4 incl. truncation/convergence and Table I",
+      "Appendix B.4–B.5 and Eq. (45) result; did not independently reproduce every algebraic step of B.1–B.3",
+      "Appendix C complete including Table II, Figure 7 caption; author HTML figure captions read; did not inspect author PDF figures visually"
+    ],
+    "access_limits": [
+      "Publisher full text not established through web DOI/publisher access; no claim that VoR body/Table II was compared to author v2. Crossref supports VoR bibliography and date only.",
+      "No publisher or Crossref reuse license established. Author v2 HTML identifies arXiv perpetual non-exclusive license; do not assume a Creative Commons license.",
+      "No supplementary dataset, H1 raw shots or complete benchmark scripts were obtained."
+    ]
+  },
+  "claim_checks": [
+    {
+      "id": "isotropic_table",
+      "status": "verified_author_v2_table_ii",
+      "conditions": {
+        "lattice": "5×4 cylinder (20 qubits), periodic in y",
+        "bosons": 2,
+        "hopping_ratio_Jy_over_Jx": 1,
+        "short_time_t": 0.4,
+        "target_layers_LU": 12,
+        "ansatz_layers_LV": 2,
+        "applications_k": [
+          1,
+          2,
+          3
+        ],
+        "times_T": [
+          0.4,
+          0.8,
+          1.2
+        ]
+      },
+      "compressed_H1_occupation_MAE": [
+        0.0039,
+        0.0057,
+        0.0062
+      ],
+      "Trotter_H1_noisy_emulator_occupation_MAE": [
+        0.072,
+        0.096,
+        0.073
+      ],
+      "reference": "More finely Trotterized reference; occupation mean absolute error across sites, after number-sector postselection.",
+      "not_equivalent_to": [
+        "unpostselected accuracy",
+        "fidelity",
+        "same-chip execution of both protocols"
+      ]
+    },
+    {
+      "id": "postselection",
+      "status": "verified_author_v2_appendix_c",
+      "allocated_shots_isotropic": 2000,
+      "compressed_number_preserving_fractions": [
+        0.818,
+        0.613,
+        0.48
+      ],
+      "Trotter_emulator_number_preserving_fractions": [
+        0.646,
+        0.341,
+        0.147
+      ],
+      "retained_sector": "Exactly two occupied sites, matching conserved boson number.",
+      "editorial_constraint": "At T=1.2, quote 48.0%/14.7% with postselection; do not describe this as total experimental throughput or end-to-end speedup. No uncertainty intervals reported in Table II."
+    },
+    {
+      "id": "anisotropic_scope",
+      "status": "checked_to_prevent_mixing",
+      "hopping_ratio_Jy_over_Jx": 0.2,
+      "allocated_shots": 1500,
+      "compressed_MAE": [
+        0.0046,
+        0.007,
+        0.0097
+      ],
+      "Trotter_emulator_MAE": [
+        0.057,
+        0.099,
+        0.088
+      ],
+      "note": "Do not mix these Table II values or main-text rounded prose values into the isotropic DQB graph."
+    },
+    {
+      "id": "largest_system",
+      "status": "verified",
+      "largest_lattice": "30×30 periodic (900 qubits)",
+      "evidence_type": "Classical numerical compression with Pauli propagation and translation invariance, not a 900-qubit device experiment.",
+      "reported_30x30_truncation": {
+        "max_weight": 10,
+        "epsilon_U": 1e-10,
+        "epsilon_V": 1e-11,
+        "max_sin_U": 12,
+        "max_sin_V": 12
+      },
+      "editorial_constraint": "Different TFIM numerical model/system from 5×4 HCB hardware example; do not combine into one experiment."
+    },
+    {
+      "id": "mechanism",
+      "status": "verified_author_v2_and_code",
+      "finding": "The target is a finer-Trotterized unitary U. A shallow circuit V with the same Trotter-inspired architecture is optimized classically by a local risk. The Haar/product-state ensemble average for that local risk is evaluated analytically as 3n weight-one Pauli transfer overlaps; PP evolves the target and ansatz sides separately and matches the resulting sparse Pauli sums. The classical information is retained in optimized gate angles; this is not simply a VQE warm-start initial state.",
+      "exact_local_risk": "R_loc = 1/2 - (1/(6n)) Σ_{P_j of weight 1} <<P_j| V(theta) U† |P_j>>",
+      "caveat": "The analytic ensemble averaging is exact for the local risk, not an assertion that the truncated numerical calculation or the complete global unitary is exact."
+    },
+    {
+      "id": "scope_of_matching",
+      "status": "verified_with_inference_marked",
+      "source": "Eqs. (7)–(10), Appendix B.5",
+      "finding": "The local risk is related to global risks by inequalities and is interpreted as a weight-one approximation of the full expected risk. It uses X/Y/Z on all sites (or symmetry-reduced representatives), not just occupation from the chosen two-boson state.",
+      "inference": "Good compressed-circuit occupation data at the tested times does not by itself establish accuracy for every observable, initial state, or longer time. Distinguish the objective used for fitting from a downstream observable used for testing."
+    },
+    {
+      "id": "total_classical_cost",
+      "status": "bounded_claim_only",
+      "source": "Appendix A.1–A.4; fixed-commit example source",
+      "finding": "3n initial Pauli strings does not mean total compilation scales linearly: propagated path number grows exponentially with layers without approximation, and source explicitly uses weight, coefficient and small-angle truncations. Target propagation, gradient tape construction, optimization, convergence checks, hardware compilation and sampling are separate cost stages.",
+      "not_demonstrated": "No complete wall-clock/energy/memory accounting showing end-to-end quantum advantage was located in reviewed scope. Matched-depth accuracy improvement is not a total-performance result."
+    },
+    {
+      "id": "convergence",
+      "status": "verified_author_v2_methods",
+      "finding": "Small 4×3 TFIM test compares local risk against exact HST/n at W_ref=12; W=8 gives satisfactory convergence there, with W=10,12 used for more demanding cases. Both objective error and optimal-parameter difference are monitored and convergence slows at longer times. This is evidence under tested truncations, not a universal convergence certificate."
+    }
+  ],
+  "official_code": {
+    "url": "https://github.com/MatteDAnna/cc2d_example",
+    "commit": "c68f46c0d099952b57bcd4ab4e04c2f1490f5bd8",
+    "commit_time": "2025-07-24T16:12:18Z",
+    "license": "No license file in complete three-blob tree; GitHub API license=null. No redistribution permission inferred.",
+    "read_scope": "Complete README, all TFIM_example.ipynb source cells and stored text outputs, complete TFIM_example_utils.jl; tree and commit metadata. Code was read, not executed.",
+    "content": [
+      "README explicitly describes an illustrative algorithm example.",
+      "3×3 TFIM; target 8 layers compressed to 2; t=0.42; J=h=1; PauliPropagation pinned 0.3.0, ReverseDiff and OptimKit unpinned.",
+      "Explicit target-side Pauli propagation, prerecord/compile ReverseDiff gradient tapes and conjugate-gradient optimization.",
+      "Notebook stored output reports 20-iteration 4.44 s optimization with requested tolerance not met, then local-risk ratio 6.2444; this is example output, not independently reproduced and not full compilation timing."
+    ],
+    "limits": [
+      "No Project.toml or Manifest.toml in repository tree.",
+      "Does not itself supply the H1 raw shot data, the 30×30 benchmark reproduction package or an independent experimental replication."
+    ]
+  },
+  "continuity": {
+    "inherit_from": "Dec 5 observable-centered work-division discussion / Nov 30 classical information encoding; use as a parallel extension of the same open question, not a new approved review.",
+    "focused_question_ko": "고전적으로 계산할 수 있는 짧은 시간의 연산자 정보를 어떤 목적함수로 얕은 회로의 각도에 옮기고, 그 회로를 반복할 때 필요한 관측량의 정확도가 어디까지 유지되는가?",
+    "new_content": "Adds an explicit mechanism for relocating classical simulation information into gate parameters and a separate physical test on occupation. Shifts attention from the size of the register to what was matched, for which time/observable and with which classical compilation/postselection cost.",
+    "proposal_action": "Do not create or repeat pending deep-review proposal. No new review approval requested. Root checks current public manifest/overlap; this child did not independently verify current publication status."
+  },
+  "suggested_editorial_point_ko": "얕은 회로를 만드는 일도 계산이다. 이 연구는 짧은 시간의 목표 동역학을 파울리 연산자로 추적한 뒤, 그 정보를 적은 층의 게이트 각도에 옮긴다. 20큐비트 실험에서 확인한 것은 두 보손 상태의 점유수다. 따라서 비교의 핵심은 큐비트 수보다, 압축할 때 맞춘 양과 반복 실행 뒤 확인한 물리량이 어떻게 이어지는가에 있다.",
+  "performed": [
+    "Read-only primary-source and code inspection",
+    "Exact Table II value cross-check",
+    "Basic JSON/HTML text parsing and SHA-256 bookkeeping"
+  ],
+  "not_performed": [
+    "No quantum/classical dynamics experiment or benchmark reproduction",
+    "No local PDF conversion or rendering",
+    "No image/video generation or build",
+    "No mail modification or external message",
+    "No public repository or state mutation"
+  ]
+}
