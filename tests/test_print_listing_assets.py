@@ -1,4 +1,4 @@
-"""Keep the recorded printing proof bound to the maintained asset pair.
+"""Bind the offline printing proof to listing, reader and active-v3 asset pairs.
 
 This CI regression reads only repository bytes and uses the Python standard
 library. It does not run the printer or require Terser/Acorn. The pinned printer
@@ -17,6 +17,11 @@ MANIFEST = ROOT / "scripts/print-only-listing-assets.json"
 PAIRS = {
     "scripts/assets/briefings.js": "scripts/assets/briefings.source.js",
     "scripts/public_assets/listing-pages.js": "scripts/public_assets/listing-pages.source.js",
+    ".automation/reader-engagement/frontend/reader-activity.js": ".automation/reader-engagement/frontend/reader-activity.source.js",
+    ".automation/reader-engagement/frontend/reader-engagement.js": ".automation/reader-engagement/frontend/reader-engagement.source.js",
+    ".automation/reader-engagement/frontend/reader-updates.js": ".automation/reader-engagement/frontend/reader-updates.source.js",
+    "scripts/public_assets/site-search-wire-v3.js": "scripts/public_assets/site-search-wire-v3.source.js",
+    "scripts/public_assets/site-search-v3.js": "scripts/public_assets/site-search-v3.source.js",
 }
 
 
@@ -35,7 +40,13 @@ class PrintListingAssetTests(unittest.TestCase):
         self.assertEqual(manifest["comments_preserved"], "@license|@preserve")
         self.assertEqual(manifest["reproduce"],
                          "node scripts/print_listing_assets.cjs <verified-node_modules-directory>")
-        self.assertRegex(manifest["parser"], r"\AAcorn [0-9]+\.[0-9]+\.[0-9]+\Z")
+        self.assertEqual(manifest["parser"], "Acorn 8.19.0")
+        self.assertEqual(manifest["AST_normalization"], [
+            "Positions excluded", "Literal.raw excluded; template raw retained",
+            "Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method",
+        ])
+        self.assertEqual(manifest["printer_postprocess"],
+                         "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.")
         records = manifest["files"]
         self.assertIsInstance(records, list)
         self.assertEqual(len(records), len(PAIRS))

@@ -58,6 +58,31 @@ class SiteSearchTests(unittest.TestCase):
         (self.root / "assets/site-search.js").write_text("tampered")
         self.assertTrue(any("site-search.js" in item for item in validate_search(self.root)))
 
+    def test_current_v3_uses_printed_cache_keys_without_shipping_readable_companions(self):
+        from scripts.site_search import SOURCE, LEGACY_SHA256, V2_SHA256, FROZEN_ASSETS
+        (self.root / "index.html").write_text(search_form() + search_script())
+        expected = build_records(self.root)
+        manifest = build_search(self.root)
+        markup = (self.root / "index.html").read_text()
+        for name in ("site-search-wire-v3.js", "site-search-v3.js"):
+            self.assertTrue((SOURCE / name.replace(".js", ".source.js")).is_file())
+            printed = (SOURCE / name).read_bytes()
+            self.assertEqual((self.root / "assets" / name).read_bytes(), printed)
+            self.assertEqual(manifest["files"][name], hashlib.sha256(printed).hexdigest())
+            self.assertNotIn(name.replace(".js", ".source.js"), manifest["files"])
+        codec = manifest["files"]["site-search-wire-v3.js"][:12]
+        loader = manifest["files"]["site-search-v3.js"][:12]
+        self.assertIn(f'data-search-codec-version="{codec}"', markup)
+        self.assertIn(f'site-search-v3.js?v={loader}', markup)
+        self.assertFalse(list((self.root / "assets").glob("*.source.js")))
+        current = decode_wire_v3(json.loads((self.root / "assets/search-records-v3.json").read_bytes()))
+        self.assertEqual(current["records"], expected)
+        for name, checksum in {**FROZEN_ASSETS, "search-records.json": LEGACY_SHA256, "search-records-v2.json": V2_SHA256}.items():
+            self.assertEqual(hashlib.sha256((self.root / "assets" / name).read_bytes()).hexdigest(), checksum)
+        for name in ("site-search-core.js", "minisearch.js"):
+            self.assertEqual((self.root / "assets" / name).read_bytes(), (SOURCE / name).read_bytes())
+        self.assertEqual(validate_search(self.root), [])
+
     def test_private_unregistered_html_is_not_discovered(self):
         (self.root / "private.html").write_text("PRIVATE_INTAKE")
         build_search(self.root)

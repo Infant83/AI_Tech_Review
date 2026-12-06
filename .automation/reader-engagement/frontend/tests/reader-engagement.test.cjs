@@ -320,7 +320,8 @@ function frontendHarness(options = {}) {
   };
   if (options.unsupported) { delete context.PushManager; delete context.Notification; delete context.navigator.serviceWorker; }
   context.window = context;
-  const initializer = source.lastIndexOf('\n  mount();');
+  // Printing keeps the initializer/name, while indentation is not semantic.
+  const initializer = source.lastIndexOf('mount();');
   assert.ok(initializer > 0, 'test harness must suppress automatic DOM mounting');
   const testSource = source.slice(0, initializer) + '\n  window.__readerTest = { state: state, subscribe: subscribeFromGesture, unsubscribe: unsubscribe, ensureDevice: ensureDevice, mount: mount, open: openDialog, close: closeDialog, like: like, share: share, copy: copyLink, loadLikes: loadLikes, updateButtons: updateButtons, prepare: prepare, render: renderDialog, deviceGuide: deviceGuide, offerInstall: offerInstall, installedApp: installedApp, install: installFromGesture, refreshHistory: refreshNotificationState, refreshTitles: refreshNotificationTitles, foregroundNotifications: refreshForegroundNotifications, validateTitleCatalog: notificationTitleCatalog, acknowledgeArticle: typeof acknowledgeCurrentArticle === "function" ? acknowledgeCurrentArticle : null, markAllRead: markAllNotificationsRead, sanitizeHistory: notificationList, notificationHint: notificationHint, action: handleAction, startMetrics: startMetrics, refreshMetrics: refreshMetrics, recordMetrics: recordMetrics, applyMetrics: applyMetrics, metricsRoot: function () { return metricsRoot; }, metricsVisitor: metricsVisitorId, metricsPageShow: metricsPageShow, resumeMetrics: resumeMetrics, scheduleMetrics: scheduleMetrics };\n})();';
   vm.runInNewContext(testSource, context);

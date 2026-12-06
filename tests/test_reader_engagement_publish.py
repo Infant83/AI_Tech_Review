@@ -7,6 +7,7 @@ import json
 import os
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -77,6 +78,61 @@ class ReaderEnrichmentTests(unittest.TestCase):
             self.assertEqual((site / "sw.js").read_bytes(), sw)
             self.assertEqual((site / "app.webmanifest").read_bytes(), manifest)
             self.assertEqual(reader.enrich_site(site, revision=REVISION, frontend_dir=frontend)["html_changed"], 0)
+
+    def test_printed_reader_assets_keep_separate_defer_boundaries_and_content_recency(self):
+        class Scripts(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.tags = []
+            def handle_starttag(self, tag, attrs):
+                if tag == "script" and "src" in dict(attrs):
+                    self.tags.append(dict(attrs))
+        names = ("reader-activity.js", "reader-engagement.js", "reader-updates.js")
+        with tempfile.TemporaryDirectory() as temporary:
+            site, frontend = self.fixture(Path(temporary))
+            reader.enrich_site(site, revision=REVISION, frontend_dir=frontend)
+            old_content = reader.strip_engagement((site / "index.html").read_text())
+            old_updates = (site / reader.UPDATES_NAME).read_bytes()
+            old_catalog = (site / reader.CATALOG_NAME).read_bytes()
+            old_pdfs = {p.relative_to(site): p.read_bytes() for p in site.rglob("*.pdf")}
+            old_insights = {name: (site / name).read_bytes() for name in reader.INSIGHTS_PAGES}
+            old_activity = hashlib.sha256((frontend / "reader-activity.js").read_bytes()).hexdigest()[:12]
+            versions = {}
+            for name in names:
+                printed = (reader.FRONTEND_DIR / name).read_bytes()
+                companion = name.replace(".js", ".source.js")
+                (frontend / name).write_bytes(printed)
+                (frontend / companion).write_bytes((reader.FRONTEND_DIR / companion).read_bytes())
+                versions[name] = hashlib.sha256(printed).hexdigest()[:12]
+            reader.enrich_site(site, revision=REVISION, frontend_dir=frontend)
+            markup = (site / "index.html").read_text()
+            parser = Scripts(); parser.feed(markup)
+            self.assertEqual([Path(tag["src"].split("?", 1)[0]).name for tag in parser.tags], list(names))
+            for tag, name in zip(parser.tags, names):
+                self.assertIn("defer", tag)
+                self.assertNotIn("async", tag)
+                self.assertEqual(tag["src"], "assets/" + name + "?v=" + versions[name])
+                self.assertEqual((site / "assets" / name).read_bytes(), (reader.FRONTEND_DIR / name).read_bytes())
+                self.assertFalse((site / "assets" / name.replace(".js", ".source.js")).exists())
+            self.assertEqual(reader.strip_engagement(markup), old_content)
+            previous = json.loads(old_updates)
+            current = json.loads((site / reader.UPDATES_NAME).read_bytes())
+            self.assertEqual({k: v for k, v in current.items() if k != "pages"},
+                             {k: v for k, v in previous.items() if k != "pages"})
+            self.assertEqual(set(current["pages"]), set(previous["pages"]))
+            expected_changes = {reader.public_path(name) for name in reader.INSIGHTS_PAGES}
+            self.assertEqual({name for name in current["pages"] if current["pages"][name] != previous["pages"][name]},
+                             expected_changes)
+            for name, old_page in old_insights.items():
+                before = ("reader-activity.js?v=" + old_activity).encode()
+                after = ("reader-activity.js?v=" + versions["reader-activity.js"]).encode()
+                actual = (site / name).read_bytes()
+                self.assertEqual(old_page.count(before), 1)
+                self.assertEqual(actual, old_page.replace(before, after))
+                self.assertEqual(reader.strip_engagement(actual.decode()).encode(), actual)
+                self.assertEqual(previous["pages"][reader.public_path(name)], hashlib.sha256(old_page).hexdigest())
+                self.assertEqual(current["pages"][reader.public_path(name)], hashlib.sha256(actual).hexdigest())
+            self.assertEqual((site / reader.CATALOG_NAME).read_bytes(), old_catalog)
+            self.assertEqual({p.relative_to(site): p.read_bytes() for p in site.rglob("*.pdf")}, old_pdfs)
 
     def test_publication_paths_reject_offsite_traversal_and_wrong_topics(self):
         for href in ["../private.html", "https://example.org/", "/other/", "reviews/%2e%2e/", "reviews//x/", "reviews/a/?redirect=x", "reviews/a/#x"]:

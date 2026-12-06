@@ -1,5 +1,6 @@
-/* Reproduce the two printing-only listing assets; never run during publication CI.
- * Pass a verified node_modules directory containing Terser 5.44.1 and Acorn.
+/* Reproduce listing, reader and active-v3 search assets; the legacy tool name stays.
+ * Never run during publication CI. Pass a verified node_modules directory
+ * containing Terser 5.44.1 and Acorn 8.19.0. All seven files stay separate.
  * Readable companions remain the maintenance source. No compression or mangling.
  */
 const fs = require('node:fs');
@@ -10,6 +11,17 @@ const terser = require(path.join(deps, 'terser'));
 const acorn = require(path.join(deps, 'acorn'));
 const version = require(path.join(deps, 'terser/package.json')).version;
 if (version !== '5.44.1') throw new Error('Expected pinned Terser 5.44.1');
+const parserVersion = require(path.join(deps, 'acorn/package.json')).version;
+if (parserVersion !== '8.19.0') throw new Error('Expected pinned Acorn 8.19.0');
+const outputs = [
+  'scripts/assets/briefings.js',
+  'scripts/public_assets/listing-pages.js',
+  '.automation/reader-engagement/frontend/reader-activity.js',
+  '.automation/reader-engagement/frontend/reader-engagement.js',
+  '.automation/reader-engagement/frontend/reader-updates.js',
+  'scripts/public_assets/site-search-wire-v3.js',
+  'scripts/public_assets/site-search-v3.js'
+];
 function canonical(node) {
   if (Array.isArray(node)) return node.map(canonical);
   if (!node || typeof node !== 'object') return node;
@@ -30,7 +42,7 @@ function canonical(node) {
 const digest = text => crypto.createHash('sha256').update(text).digest('hex');
 async function main() {
   const files = [];
-  for (const output of ['scripts/assets/briefings.js', 'scripts/public_assets/listing-pages.js']) {
+  for (const output of outputs) {
     const source = output.replace('.js', '.source.js');
     const original = fs.readFileSync(source, 'utf8');
     const printed = await terser.minify(original, {
@@ -54,11 +66,11 @@ async function main() {
     version: 1, status: 'PRINTING_ONLY_SEMANTIC_AST_VERIFIED', tool: 'Terser', tool_version: version,
     compression: false, mangling: false, comments_preserved: '@license|@preserve',
     reproduce: 'node scripts/print_listing_assets.cjs <verified-node_modules-directory>',
-    parser: 'Acorn ' + require(path.join(deps, 'acorn/package.json')).version,
+    parser: 'Acorn ' + parserVersion,
     printer_postprocess: 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.',
     AST_normalization: ['Positions excluded', 'Literal.raw excluded; template raw retained',
       'Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method'],
-    scope: 'Readable originals preserved. No identifiers, values, branches, DOM/event behavior or runtime dependencies changed.',
+    scope: 'Listing, reader and active v3 search only; legacy manifest name retained. Readable originals preserved. Separate files and script execution boundaries retained; no bundle, compression, mangling, identifier/value/branch changes or runtime dependencies.',
     files
   }, null, 2) + '\n');
 }
