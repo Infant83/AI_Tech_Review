@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 22,
+  "record_version": 23,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-06T10:50:47.076702+00:00",
+  "updated_at": "2026-12-06T20:39:51.359009+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -366,7 +366,7 @@
     }
   },
   "verification": {
-    "status": "99fa2621의실제CI 네작업/주요단계·엄격소형검증·안정HTTPS/raw3와전체봉인inventory·실제다섯JS bytes/대표한영6HTML캐시/config·복구3개를확인했다. 초기HTML/JS/CSS gzip최대99,251→95,781B(여유4,219B),activev3 98,771→98,541B(여유1,459B)로줄었다. 기존100000한도·전범위검색데이터/코어·원본문/행·PDF378/판본26보존을검증했다. Edge변형HTML전체bytes/브라우저·실기기나실제RAM/속도/모델토큰은새검증하지않았다. 98k검토선초과541B와장기성장은미해결이다.",
+    "status": "출력정리99fa 배포 근거 유지. 현재159e 경로98,722B로 hard gate 아래지만98k 검토선 위다. 두 한정 탐색은 미채택이며 장기 성장·실기기 검증은 남는다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -1154,13 +1154,43 @@
         "filtered_recovery_metadata_bytes_sum": 2702646123,
         "reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md"
       }
+    },
+    "dawn_20261207": {
+      "run_reference": "operations/runs/20261206T202724Z-54a7186c-3667-47c0-8552-7b8c3fa96a04.md",
+      "actual_public_source": "159eb94eb5e54152df673cf9deb57c26cbc24ef7",
+      "rows": 216,
+      "fields": 13,
+      "actual_four_asset_gzip_closure_bytes": 98722,
+      "hard_limit": 100000,
+      "hard_headroom": 1278,
+      "initial_max_from_sealed_metadata": 96198,
+      "initial_headroom": 3802,
+      "exact_four_asset_SHA_size_and_stable_release": true,
+      "same_v3_ordered_greedy_literal_column_pass": {
+        "saved_bytes": 24,
+        "closure_bytes": 98698,
+        "global_optimum_claim": false,
+        "adopted": false
+      },
+      "explicit_new_format_dictionary_size_probes": {
+        "entries_include_v3_fragment_literals": true,
+        "data_gzip_regressions_bytes": [
+          68,
+          83,
+          11
+        ],
+        "new_decoder_cost_included": false,
+        "adopted": false
+      },
+      "independent_static_review": "Input/release/producer bindings and arithmetic accepted; results reject these tested prototypes only.",
+      "implementation_full_build_browser_or_deployment": false
     }
   },
   "observation": {
-    "status": "d0af0788이 기존 printer의 readable 원본·출력·manifest를 동기화하고 실제 RED를 막는 회귀를 추가했다. 전체 후보·독립 보존·실제CI 네 작업·HTTPS/현재3복구 확인을 마쳤다. 373PDF/26판본·기존 글별 개정 metadata를 보존했다. 현재 초기88화면 최대98,587B/여유1,413B, v3 lazy97,490B/98k검토여유510B여서 성장 P1 관찰은 유지한다.",
-    "period": "2026-12-05T05:14:18.635645Z",
+    "status": "P1 성장 관찰·두 한정 압축 탐색 미채택",
+    "period": "2026-12-06T20:39:51.359009+00:00",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "d0af0788이 기존 printer의 readable 원본·출력·manifest를 동기화하고 실제 RED를 막는 회귀를 추가했다. 전체 후보·독립 보존·실제CI 네 작업·HTTPS/현재3복구 확인을 마쳤다. 373PDF/26판본·기존 글별 개정 metadata를 보존했다. 현재 초기88화면 최대98,587B/여유1,413B, v3 lazy97,490B/98k검토여유510B여서 성장 P1 관찰은 유지한다.",
+    "result": "현재 공개159e의 active v3 전체 경로는98,722B/상한 여유1,278B다. 다음 기존12/7 13:30에는 교차행 prefix coding 한 후보를 별도 형식의 비공개 크기 증명으로 비교한다. 전체13필드·행/순서·UTF16·coverage와 랭킹을 유지하고 새 decoder를 포함한 비용/성장 여유를 확인한다. 기존v1/v2/core와v3 문법·캐시 경로를 바꾸지 않으며 새 형식/배포 채택은 별도 검증 전이다. 이번 두 탐색은 재실행하지 않는다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1205,7 +1235,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "run_reference": "operations/runs/20261206T202724Z-54a7186c-3667-47c0-8552-7b8c3fa96a04.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1236,6 +1266,11 @@
       "result_scope": "Historical completed vendor minification; current candidate observations are separate below.",
       "result": "초기 briefing100,056/100,093/100,470B 거절의 print-only602B 완화는 DRB와 이른c2 근거로 인수했다. 자기aaba4220의5,576B 소형CI 검증과 실제HTTPS에서86초기화면 최대99,865B/기존100,000B gate·여유135B가 그대로다. lazy v1/v2/v3는99,376/98,661/96,414B·v3 hard여유3,586B/98k검토여유1,586B다. 이번 source-only 통합은 성장0이며 장기 용량·실기기/P1은 미해결이다.",
       "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md"
+    },
+    "previous_current_reference": {
+      "revision": "6faba502d32990a3db1405e781b6980b2ddbbb6f",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/observation"
     }
   },
   "recovery": {
@@ -1251,20 +1286,20 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "출력정리99fa의실제CI/HTTPS/복구 확인을마쳤다. 다음기존12/7 05:30에는 여전히98k검토선을넘는activev3(98,541B/상한여유1,459B)의손실없는성장대응을먼저검토하고, 전체달력자료 반복삽입의다음구조계약을잇는다. 100000상한·전체13필드/행·순서/랭킹·PDF를유지하며장기해결/실사용완료로닫지않는다.",
+  "next_action": "현재 공개159e의 active v3 전체 경로는98,722B/상한 여유1,278B다. 다음 기존12/7 13:30에는 교차행 prefix coding 한 후보를 별도 형식의 비공개 크기 증명으로 비교한다. 전체13필드·행/순서·UTF16·coverage와 랭킹을 유지하고 새 decoder를 포함한 비용/성장 여유를 확인한다. 기존v1/v2/core와v3 문법·캐시 경로를 바꾸지 않으며 새 형식/배포 채택은 별도 검증 전이다. 이번 두 탐색은 재실행하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "printing_delivered_growth_review_pending",
+    "state": "bounded_compression_probes_rejected_prefix_candidate_review_pending",
     "current_scheduled_step_at": "2026-12-05T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-07T05:30:00+09:00",
-    "next_review_at": "2026-12-07T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-07T13:30:00+09:00",
+    "next_review_at": "2026-12-07T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "출력정리99fa의실제CI/HTTPS/복구 확인을마쳤다. 다음기존12/7 05:30에는 여전히98k검토선을넘는activev3(98,541B/상한여유1,459B)의손실없는성장대응을먼저검토하고, 전체달력자료 반복삽입의다음구조계약을잇는다. 100000상한·전체13필드/행·순서/랭킹·PDF를유지하며장기해결/실사용완료로닫지않는다.",
-    "run_reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
-    "replan_reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
-    "replan_reason": "18:30 P1 용량검토 뒤 기능/실행경계를 보존하는 출력 정리를 이번 유일 주요 제품 구현으로 선택했다. 기록 확대/관리 새 형식은 순연하고, 장기 검색/달력 계약을 다음05:30에서 먼저 잇는다.",
-    "next_planning_reassessment_at": "2026-12-07T05:30:00+09:00",
+    "scheduled_step": "현재 공개159e의 active v3 전체 경로는98,722B/상한 여유1,278B다. 다음 기존12/7 13:30에는 교차행 prefix coding 한 후보를 별도 형식의 비공개 크기 증명으로 비교한다. 전체13필드·행/순서·UTF16·coverage와 랭킹을 유지하고 새 decoder를 포함한 비용/성장 여유를 확인한다. 기존v1/v2/core와v3 문법·캐시 경로를 바꾸지 않으며 새 형식/배포 채택은 별도 검증 전이다. 이번 두 탐색은 재실행하지 않는다.",
+    "run_reference": "operations/runs/20261206T202724Z-54a7186c-3667-47c0-8552-7b8c3fa96a04.md",
+    "replan_reference": "operations/runs/20261206T202724Z-54a7186c-3667-47c0-8552-7b8c3fa96a04.md",
+    "replan_reason": "새벽에는 현재216행 검색의 두 한정 압축 대안을 검토했다. 효과가 작거나 더 커져 제품에 채택하지 않았다. 다음 기존13:30의 단일 교차행 prefix 후보 검토를 먼저 하고 기록 확대·관리 계약을 잇는다.",
+    "next_planning_reassessment_at": "2026-12-07T13:30:00+09:00",
     "operating_order": 0
   },
   "historical_tuple_v2_acceptance_criteria": [

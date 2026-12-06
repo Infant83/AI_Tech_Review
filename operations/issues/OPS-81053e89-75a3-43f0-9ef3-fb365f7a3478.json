@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 5,
+  "record_version": 6,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-06T10:50:47.076702+00:00",
+  "updated_at": "2026-12-06T20:39:51.359009+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -125,7 +125,7 @@
         "현재상태·권한·담당·완료조건·현재검증/복구·다음행동/일정 유지",
         "현재파일과이력을합쳐이전전체키값정확복원, 누락/중복이동0, 링크/소비경로 검증"
       ],
-      "next_review_at": "2026-12-07T05:30:00+09:00",
+      "next_review_at": "2026-12-07T13:30:00+09:00",
       "preliminary_readonly_20261206": {
         "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
         "state": "preparation_only_no_migration_or_formal_review",
@@ -224,28 +224,34 @@
     ]
   },
   "observation": {
-    "status": "1단계 검증 종료 후 기존 운영 회차에서 재사용/월 경계 관찰",
-    "period": null,
-    "result": null
+    "status": "첫 문서·CI 이력 pilot 완료 근거 유지·W50 색인 연결·추가 분리 검토 대기",
+    "period": "2026-12-06T20:39:51.359009+00:00",
+    "result": "첫 CI 이력 pilot의 조회·A/B/C 복원·19검사와 실제CI/공개 근거를 유지했다. 12월 색인에 W50을 열어 이번 인계와 W49를 연결했다. P1 성장 검토 뒤 다음 기존12/7 13:30에 큰3JSON의 다음 작은 분리 대상·소비경로·원Pointer를 검토한다. 추가 이동·대형DEC·실제RAM/토큰 효과는 미완료다.",
+    "previous_current_reference": {
+      "revision": "6faba502d32990a3db1405e781b6980b2ddbbb6f",
+      "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+      "pointer": "/observation"
+    },
+    "run_reference": "operations/runs/20261206T202724Z-54a7186c-3667-47c0-8552-7b8c3fa96a04.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "첫CI완료이력의월별분리·현재/과거조회·A/B/C복원·19검사와실제CI/공개보존 완료를유지한다. 이번18:30은P1출력정리를우선해추가이동을하지않았다. 다음기존12/7 05:30 P1확인뒤큰3JSON의다음작은대상/소비경로·원Pointer 계약을검토한다. 전체분리·대형DEC·실제자원효과는미완료다.",
+  "next_action": "첫 CI 이력 pilot의 조회·A/B/C 복원·19검사와 실제CI/공개 근거를 유지했다. 12월 색인에 W50을 열어 이번 인계와 W49를 연결했다. P1 성장 검토 뒤 다음 기존12/7 13:30에 큰3JSON의 다음 작은 분리 대상·소비경로·원Pointer를 검토한다. 추가 이동·대형DEC·실제RAM/토큰 효과는 미완료다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "phase2_pilot_verified_expansion_deferred_for_P1",
     "operating_order": 1,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-07T05:30:00+09:00",
-    "next_review_at": "2026-12-07T05:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-07T05:30:00+09:00",
-    "scheduled_step": "첫CI완료이력의월별분리·현재/과거조회·A/B/C복원·19검사와실제CI/공개보존 완료를유지한다. 이번18:30은P1출력정리를우선해추가이동을하지않았다. 다음기존12/7 05:30 P1확인뒤큰3JSON의다음작은대상/소비경로·원Pointer 계약을검토한다. 전체분리·대형DEC·실제자원효과는미완료다.",
-    "run_reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
-    "replan_reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
-    "replan_reason": "새98k검토위험이남은P1출력정리 한제품을먼저검증하므로기록확대는다음기존05:30에서재개검토한다. 이전pilot완료/원본/권한/미확인범위는변경하지않는다."
+    "next_scheduled_step_at": "2026-12-07T13:30:00+09:00",
+    "next_review_at": "2026-12-07T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-07T13:30:00+09:00",
+    "scheduled_step": "첫 CI 이력 pilot의 조회·A/B/C 복원·19검사와 실제CI/공개 근거를 유지했다. 12월 색인에 W50을 열어 이번 인계와 W49를 연결했다. P1 성장 검토 뒤 다음 기존12/7 13:30에 큰3JSON의 다음 작은 분리 대상·소비경로·원Pointer를 검토한다. 추가 이동·대형DEC·실제RAM/토큰 효과는 미완료다.",
+    "run_reference": "operations/runs/20261206T202724Z-54a7186c-3667-47c0-8552-7b8c3fa96a04.md",
+    "replan_reference": "operations/runs/20261206T202724Z-54a7186c-3667-47c0-8552-7b8c3fa96a04.md",
+    "replan_reason": "새벽에는 현재216행 검색의 두 한정 압축 대안을 검토했다. 효과가 작거나 더 커져 제품에 채택하지 않았다. 다음 기존13:30의 단일 교차행 prefix 후보 검토를 먼저 하고 기록 확대·관리 계약을 잇는다."
   }
 }
