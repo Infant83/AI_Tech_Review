@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 20,
+  "record_version": 21,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-05T21:43:07.142834+00:00",
+  "updated_at": "2026-12-06T05:28:43.518037+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -65,7 +65,8 @@
     "tests/test_site_search.py",
     "publication_changes/classiq-qae-onboarding-updates.json",
     "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
-    "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md"
+    "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+    "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md"
   ],
   "limitations": [
     "This was a precommit local admission failure; no CI or live outage occurred.",
@@ -287,7 +288,7 @@
     }
   },
   "verification": {
-    "status": "d0af의 printer 재생성 경로 수정 완료를 재사용한다. 새정상2게시와 준비소스b99의 실제CI/소형검증에서 기존100000B상한·초기/release검사가 통과했다. 현재초기88화면 최대98,990B/여유1,010B·v1/v2/v3 closure99,376/98,661/97,637B·activev3의98k검토여유363B다. 원래printer/source·과학 내용/PDF판본/reader metadata는보존됐다. 새gate실패/98ktrigger0이지만 유한성장P1관찰은 유지한다.",
+    "status": "printer 재생성 경로 수정 완료를 재사용한다. 새정상QDL/L027/DQB3건의 실제CI/소형검증·안정HTTPS 보존을 확인했다. 현재초기88화면 최대99,251B/상한여유749B·activev3 closure98,771B/상한여유1,229B로98k검토선을771B 넘었다. 실제100000B hard gate 실패는 없다. 같은v3 문법32B 및 새형식 배치669B 실험은 새decoder/초기여유의 충분한 해법이 아니어 미채택이다. 내용/PDF·현재100000상한·전체행/문자·순서/랭킹을 유지하며 유한성장P1을 닫지 않는다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -1013,6 +1014,44 @@
       "active_v3_hard_headroom": 2363,
       "new_payload_or_release_gate_failure": false,
       "long_term_capacity_resolved": false
+    },
+    "capacity_review_20261206_midday": {
+      "run_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
+      "source": "92ad2f63f078170e9d49ae13b9c7f10ba5b1b45f",
+      "initial_gzip_max": 99251,
+      "initial_hard_headroom": 749,
+      "active_v3_gzip": 98771,
+      "active_v3_hard_headroom": 1229,
+      "active_v3_review98000_excess": 771,
+      "actual_hard_gate_failure": false,
+      "same_v3_probe": {
+        "records": 215,
+        "data_baseline": 88410,
+        "data_best": 88378,
+        "saved_gzip": 32,
+        "hypothetical_existing_closure": 98739,
+        "Python_decoded_13_fields_rows_order_exact": true,
+        "adopted_or_published": false
+      },
+      "new_layout_measurement_only": {
+        "trials": 21,
+        "data_best": 87741,
+        "data_saved": 669,
+        "hypothetical_old_JS_cost_closure_before_new_decoder": 98102,
+        "new_format_parser_or_cutover_or_implementation_exists": false,
+        "initial_unchanged": true,
+        "adopted_or_published": false
+      },
+      "next": "Keep P1 open; next existing18:30 choose a larger exact-lossless capacity/initial-payload contract. No field/record/ranking/coverage truncation, budget relaxation, current PDF rewrite or paid activation.",
+      "subsequent_own_source_delivery": {
+        "source": "a822d4cfe669ddbc346373ea0fd80428775a797a",
+        "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47611699341",
+        "four_jobs_and_hard_budgets_pass": true,
+        "initial_max_bytes": 99251,
+        "active_v3_bytes": 98771,
+        "review98000_still_exceeded": true,
+        "reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md"
+      }
     }
   },
   "observation": {
@@ -1110,20 +1149,20 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음기존12/6 13:30에 새초기/lazy성장·정상재생성/검색회귀근거와 유한용량의다음최소대응을재평가한다. 현재실패0·activev3<98000이고 printer수정은완료여서같은구현/전체빌드·배포를반복하지않는다. 관리보호경로준비는P2순번1, 기록계층화후속은순번2이며 기존100000상한·내용/판본/권한을유지한다.",
+  "next_action": "현재v3 98,771B로98k검토선을넘었고 초기최대99,251B/여유749B다. 정상3CI와공개를확인해실제hard실패는없다. 같은v3문법의선택실험은32B만줄여채택하지않았다. 다음기존18:30에초기/검색의구조적최소대응계약을우선검토하고 새상한거절/읽기회귀는즉시앞당긴다. 기존100000상한·전체문자/행·순서/랭킹·PDF를보존한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "printer_lineage_delivered_new_public_growth_observing",
+    "state": "capacity_review_triggered_probe_not_adopted",
     "current_scheduled_step_at": "2026-12-05T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-06T13:30:00+09:00",
-    "next_review_at": "2026-12-06T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-06T18:30:00+09:00",
+    "next_review_at": "2026-12-06T18:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "다음기존12/6 13:30에 새초기/lazy성장·정상재생성/검색회귀근거와 유한용량의다음최소대응을재평가한다. 현재실패0·activev3<98000이고 printer수정은완료여서같은구현/전체빌드·배포를반복하지않는다. 관리보호경로준비는P2순번1, 기록계층화후속은순번2이며 기존100000상한·내용/판본/권한을유지한다.",
-    "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
-    "replan_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
-    "replan_reason": "새정상게시2건의실제검증을재사용하고 다음기존계획회차에서성장근거를평가한다. 미수행과거관찰을완료로소급하지않는다.",
-    "next_planning_reassessment_at": "2026-12-06T13:30:00+09:00",
+    "scheduled_step": "현재v3 98,771B로98k검토선을넘었고 초기최대99,251B/여유749B다. 정상3CI와공개를확인해실제hard실패는없다. 같은v3문법의선택실험은32B만줄여채택하지않았다. 다음기존18:30에초기/검색의구조적최소대응계약을우선검토하고 새상한거절/읽기회귀는즉시앞당긴다. 기존100000상한·전체문자/행·순서/랭킹·PDF를보존한다.",
+    "run_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
+    "replan_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
+    "replan_reason": "새정상3게시의98k검토선교차를우선확인했고32B실험을채택하지않았다. 관리새형식/기록분리계약을읽기검토한뒤기록단일이력pilot를이번주요구현으로재배정했다. P1실패/권한과검증경계는유지한다.",
+    "next_planning_reassessment_at": "2026-12-06T18:30:00+09:00",
     "operating_order": null
   },
   "historical_tuple_v2_acceptance_criteria": [

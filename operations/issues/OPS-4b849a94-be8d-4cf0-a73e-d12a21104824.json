@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 57,
+  "record_version": 58,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-05T21:43:07.142834+00:00",
+  "updated_at": "2026-12-06T05:18:38.116110+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -65,7 +65,8 @@
     "operations/runs/20261129T043312Z-b69fdda1-df68-4f6b-9807-81248ef3584d.md",
     "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
     "operations/runs/20261130T090130Z-c304f584-a0fe-4dd5-90cb-a93ed55547ad.md",
-    "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md"
+    "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+    "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md"
   ],
   "limitations": [
     "개인 학습 초안 코드를 완성된 공개 게시 관리 도구로 간주하지 않음",
@@ -912,10 +913,33 @@
         "raw_logs_PDF_or_full_recovery_ZIP_downloads_provider_mutations_or_manual_repair": 0,
         "scope": "Prepared source delivery through the normal publication path; not operational enrollment, global continuity, binary restore or real-device/content review"
       }
+    },
+    "metadata_projection_v2_contract_review_20261206": {
+      "run_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
+      "state": "recommended_direction_for_next_contract_not_implemented",
+      "existing_v1_and_a033_caps_formats_history_unchanged": true,
+      "architecture": "Explicit NEWFORMAT separates complete immutable validation evidence from a metadata-only content tree containing exactly the target registration JSON at its original path. Receipt binds both inventories; never claims a full buildable source snapshot.",
+      "evidence": "Retain complete original B2a descriptor/digest, full ledger membership, every selected input raw blob/mode/OID/SHA including model/dist, source revision/tree/native3/raw3/request/tool context. No ledger filtering or hash-only substitute.",
+      "draft_bounds_not_adopted": {
+        "validation_files": 256,
+        "validation_raw_bytes": 4194304,
+        "raw_input_bytes_each": 1048576,
+        "content_files": 1,
+        "content_bytes": 1048576,
+        "shared_existing_limits_remain": true,
+        "not_guaranteed_four_maximum_bases_fit": true
+      },
+      "history_and_activation": "Old keys/domain/fingerprints/tool hash values/base/receipts remain exact in original typed formats. Existing C/P history requires complete bridge or refusal, never a fresh-root bypass. Selectors remainNone.",
+      "acceptance_scope": [
+        "181+ complete ledger evidence preserved, only target registration content differs",
+        "missing/added/replaced source input refusal and live-source/common revalidation for fresh admission",
+        "same-key conflict/replay, reserve/ack/unknown recovery, completed offline replay/reconcile",
+        "joint capacity and explicit old-reader rejection of new formats"
+      ]
     }
   },
   "verification": {
-    "status": "b99fe241의 공유 보호 준비 소스는 최종91개 로컬 검사·독립 정적 검토와 실제CI attempt1 네 작업/주요 단계·HTTPS 보존을 마쳤다. 현재374PDF/26판본·기존 글/reader/search/updates metadata가 유지됐고 catalog revision만 바뀌었다. 새 소형검증·복구3개도 확인했다. 보완 전V2 전체860개 검사는 별도 버전 근거다. 선택값/locator는None·운영 문맥은 미배정이며181파일의 새 전체base는 기존128개 한도를 넘는다. 실제 운영 접수/API·원고/발행은 미활성이다.",
+    "status": "b99fe241 공유 보호 준비 소스의91개 로컬 검사·독립 정적 검토와 실제CI 네 작업/HTTPS 보존 완료는 원 실행에 유지한다. 새QDL/L027/DQB3건의 정상CI와378PDF/26판본 보존도 별도 운영 근거로 인수했다. 181>128 지원차이에 대한 완전증거/등록 한파일 후보의 새형식 계약은 읽기 검토했으며 수치/구현/지원통과는 미채택이다. 보완전860검사는 별도 판본이다. 선택값/locator None·운영namespace/root 미배정, 접수/API·원고/발행은 미활성이다.",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -2604,23 +2628,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "다음 기존12/6 13:30에 공유 보호 후보의 최종 검증·통합 상태와181>128 새 전체 base 지원 차이의 최소 계약을 재평가한다. 실제root/namespace·협력 호출·옛 프로세스의 안전한 인계·전체bridge가 미확인인 동안 운영 활성화를 선언하지 않는다. 기록 계층화2단계 순번2와 기존P1 우선을 유지한다.",
+  "next_action": "관리 지원크기 계약의 읽기 검토를 완료했다. 기존181>128 한도는 유지하며 완전증거/등록 한파일 후보를 분리하는 명시적새형식 계약을 다음18:30에 더 좁힌다. 256/4MiB는 초안이며 채택/통과가 아니다. 새P1용량검토 뒤 사용자요청 기록pilot를 이번 주요구현으로 재배정했고 운영접수/None설정은 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "prepared_entry_guard_delivery_verified_inactive_full_base_gap",
-    "next_scheduled_step_at": "2026-12-06T13:30:00+09:00",
-    "next_review_at": "2026-12-06T13:30:00+09:00",
-    "scheduled_step": "다음 기존12/6 13:30에 공유 보호 후보의 최종 검증·통합 상태와181>128 새 전체 base 지원 차이의 최소 계약을 재평가한다. 실제root/namespace·협력 호출·옛 프로세스의 안전한 인계·전체bridge가 미확인인 동안 운영 활성화를 선언하지 않는다. 기록 계층화2단계 순번2와 기존P1 우선을 유지한다.",
+    "state": "admin_support_contract_reviewed_records_pilot_parallel",
+    "next_scheduled_step_at": "2026-12-06T18:30:00+09:00",
+    "next_review_at": "2026-12-06T18:30:00+09:00",
+    "scheduled_step": "관리 지원크기 계약의 읽기 검토를 완료했다. 기존181>128 한도는 유지하며 완전증거/등록 한파일 후보를 분리하는 명시적새형식 계약을 다음18:30에 더 좁힌다. 256/4MiB는 초안이며 채택/통과가 아니다. 새P1용량검토 뒤 사용자요청 기록pilot를 이번 주요구현으로 재배정했고 운영접수/None설정은 유지한다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
-    "operating_order": 1,
+    "operating_order": 2,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
-    "replan_reason": "기존새벽재개에서공유보호경로준비를선택하고현재181개등록원장의128개상한차이를확인했다. 실제운영전환/한도확대없이다음기존13:30에준비범위와지원크기계약을검토한다.",
+    "replan_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
+    "replan_reason": "새정상3게시의98k검토선교차를우선확인했고32B실험을채택하지않았다. 관리새형식/기록분리계약을읽기검토한뒤기록단일이력pilot를이번주요구현으로재배정했다. P1실패/권한과검증경계는유지한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
+    "run_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2686,7 +2710,7 @@
     "b2b2_query_source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
     "diagnostic_CLI_first_candidate_target": "2026-12-01T05:30:00+09:00",
     "diagnostic_CLI_formal_review_target": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-06T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-06T18:30:00+09:00",
     "diagnostic_CLI_implementation_started_at": "2026-11-30T20:31:38.210038+00:00",
     "diagnostic_CLI_previous_first_candidate_target": "2026-11-30T18:30:00+09:00",
     "diagnostic_CLI_initial_candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
