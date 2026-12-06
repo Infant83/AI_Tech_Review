@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "status": "passed_at_recorded_CI_scopes",
+  "checked_at_utc": "2026-12-06T02:23:30.909050+00:00",
+  "source_revision": "92ad2f63f078170e9d49ae13b9c7f10ba5b1b45f",
+  "workflow_run": 47596608455,
+  "attempt": 1,
+  "workflow_conclusion": "success",
+  "reviewer_role": "independent-CI-audit",
+  "read_only_single_pass": true,
+  "jobs": [
+    {
+      "name": "build",
+      "id": 145914949167,
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy",
+      "id": 145918436585,
+      "conclusion": "success"
+    },
+    {
+      "name": "recovery-copy",
+      "id": 145918581570,
+      "conclusion": "success"
+    },
+    {
+      "name": "notify-readers",
+      "id": 145918581627,
+      "conclusion": "success"
+    }
+  ],
+  "expected_jobs_from_exact_source_workflow": [
+    "build",
+    "deploy",
+    "notify-readers",
+    "recovery-copy"
+  ],
+  "test_totals": {
+    "total": 1501,
+    "pass": 1492,
+    "skip": 9,
+    "fail": 0,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "python_unittest": {
+    "total": 865,
+    "skip": 1
+  },
+  "tap_summaries": [
+    {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 252,
+      "pass": 244,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 8,
+      "todo": 0
+    },
+    {
+      "tests": 246,
+      "pass": 246,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 100,
+      "pass": 100,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "sealed_publication_validation": {
+    "validated_files": 3031,
+    "articles": 110
+  },
+  "actual_CI_catalog_article_count": 110,
+  "source_bindings": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 8247,
+      "sha256": "c13c905dca9df1843e32b7d6d91c9ff3021631fb889ad733a5b53af7758645fd",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/prepare_publication.py",
+      "bytes": 16473,
+      "sha256": "7cfa18a21f92a57e2b9e2f1df1bcd4f7ca975ad437f79dbb12226efa1f754dc6",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/publication_release.py",
+      "bytes": 22400,
+      "sha256": "435144a68cfdf7da56dde667c1ddd165d3a11a28a26920dfc76c597f95cd8c36",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/site_payload_budget.py",
+      "bytes": 15866,
+      "sha256": "04a74666be45cce8df629267197f3826e552b6af2bd117bcaecb91c17c4532f4",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_backup.py",
+      "bytes": 11375,
+      "sha256": "bdc70fc97b4a75bc5a38597ce4d0ba0f2b2d584ae5493f4a8fa9e4e9c22f1d8f",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/release_artifact_retention.py",
+      "bytes": 11621,
+      "sha256": "7be88b248e19921f2584c3895352084b273d9c1ef83aaa61c4f881cfc4675354",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/reader_engagement_publish.py",
+      "bytes": 42918,
+      "sha256": "f2942288002234a7abecf50156bd6ca3b8a32e970cea8c10a05ce8046aa9a674",
+      "exact_commit_blob_matches": true
+    },
+    {
+      "path": "scripts/requirements-listing-images.txt",
+      "bytes": 15,
+      "sha256": "91479c3a6f15a6895a3cb1543ef75a17d86899b818ecb22f799af9eda0e66228",
+      "exact_commit_blob_matches": true
+    }
+  ],
+  "reader_sync": {
+    "ok": true,
+    "revision": "92ad2f63f078170e9d49ae13b9c7f10ba5b1b45f",
+    "synced": 110,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "deployment": {
+    "revision_and_artifact_log_evidence_verified": true,
+    "pages_artifact_id": 15965259231,
+    "step_metadata": {
+      "name": "Deploy the verified Pages artifact",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "unsettled_step_metadata": [],
+    "actual_HTTPS_verification": "Separate exact-source root HTTPS and Chrome verification recorded in accompanying reports."
+  },
+  "recovery": {
+    "CI_from_pages_result": {
+      "ok": true,
+      "revision": "92ad2f63f078170e9d49ae13b9c7f10ba5b1b45f",
+      "files": 3031,
+      "bytes": 1001078353,
+      "archive_sha256": "4c852c890f9b7ea27ba1215599f5de94560d66094756a8b032088c91339697cd"
+    },
+    "provider_outer_artifact": {
+      "id": 15965551820,
+      "name": "publication-recovery",
+      "digest": "sha256:1b2c21f07f235511e2f6afa6cd8075775db031ab46150c95e99338afeb306bcf",
+      "size_in_bytes": 900882383
+    },
+    "inner_tar_SHA_and_outer_ZIP_digest_distinguished": true,
+    "retention_result": {
+      "ok": true,
+      "status": "applied",
+      "keep": [
+        15965551820,
+        15962170562,
+        15956884756
+      ],
+      "delete": [
+        15953923005
+      ],
+      "applied": true,
+      "deleted": [
+        15953923005
+      ],
+      "currentArtifactVerified": true
+    },
+    "complete_filtered_listing_cross_matches_general_recovery_rows": true,
+    "pagination_evidence": [
+      {
+        "key": "jobs",
+        "declared_total": 4,
+        "received_rows": 4,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "Complete declared listing"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 4,
+        "received_rows": 4,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "Complete declared listing"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 3,
+        "received_rows": 3,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "Complete declared listing"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 147,
+        "received_rows": 145,
+        "pages": 2,
+        "exact_total_match": false,
+        "scope": "General count discrepancy retained; only recovery rows are cross-matched"
+      },
+      {
+        "key": "artifacts",
+        "declared_total": 3,
+        "received_rows": 3,
+        "pages": 1,
+        "exact_total_match": true,
+        "scope": "Complete declared listing"
+      }
+    ],
+    "prior_snapshot": {
+      "prior_snapshot_sha256": "858ae5779b5c6812879610b4491eba722854b3c2c48ebf6d31a8ab63604436fd",
+      "before_ids": [
+        15953923005,
+        15956884756,
+        15962170562
+      ],
+      "removed_before_ids": [
+        15953923005
+      ],
+      "retained_prior_metadata_preserved": true
+    },
+    "large_artifact_locally_downloaded_or_restored": false
+  },
+  "small_artifacts": [
+    {
+      "name": "publication-validation",
+      "provider_id": 15965906075,
+      "zip_bytes": 6323,
+      "zip_sha256": "7bb7c6445d258f2822969648bdafaca5ede566001cba66db022ba526dcbe002c",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "release-check.json",
+          "bytes": 3348,
+          "sha256": "20516c0ae5fd43e1d9184b0eb41235018890e5fd3b907ed9ae7b3a61cf8ce73d",
+          "candidate_differing_keys": [],
+          "candidate_sha256": "20516c0ae5fd43e1d9184b0eb41235018890e5fd3b907ed9ae7b3a61cf8ce73d"
+        },
+        {
+          "name": "payload-check.json",
+          "bytes": 80023,
+          "sha256": "418a08e9eb2a8f7265ed9437428e8bbd644d938de91c5b8603278895750af04f",
+          "candidate_differing_keys": [],
+          "candidate_sha256": "418a08e9eb2a8f7265ed9437428e8bbd644d938de91c5b8603278895750af04f"
+        },
+        {
+          "name": "report.json",
+          "bytes": 10537,
+          "sha256": "9920f044c063f3a32a6b7dc9a083d1800237fe76a4800344d0004a370062e9bd",
+          "candidate_differing_keys": [],
+          "candidate_sha256": "9920f044c063f3a32a6b7dc9a083d1800237fe76a4800344d0004a370062e9bd"
+        }
+      ]
+    },
+    {
+      "name": "reader-publication-catalog",
+      "provider_id": 15965259237,
+      "zip_bytes": 7142,
+      "zip_sha256": "beff629970a21d84fd1868e665e880730cf1d85e7ac550e04fb2ad1adeb603ea",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "reader-publications.json",
+          "bytes": 34672,
+          "sha256": "617463836626aa5f0aca6846e57c4851b89ac5548c43cbe3307129572aaf622b",
+          "candidate_differing_keys": [],
+          "candidate_sha256": "617463836626aa5f0aca6846e57c4851b89ac5548c43cbe3307129572aaf622b"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No full Pages/recovery artifact download, local restore, build, test execution, render or packaging.",
+    "Recovery inner archive verification is actual CI evidence, not independently downloaded or restored here.",
+    "Actual run/job conclusions and deployment logs are checked; original CI failure and individual-step statuses are retained exactly.",
+    "Any general artifact total-count discrepancy is recorded; complete general inventory is not claimed.",
+    "No rerun, retention mutation, reader sync invocation, message or notification was initiated by this auditor."
+  ]
+}

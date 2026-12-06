@@ -15,3 +15,9 @@
 | [주 논문 근거](reports/source-main.json) · [동반 논문 근거](reports/source-secondary.json) | 실제 읽은 범위·판본·방법·코드·권리 |
 
 독립 과학·문체 감수와 전체 PDF 시각 검수는 원 연구의 실험 재현이나 별도 사람 심사·독자 평가를 뜻하지 않는다. 원고·PDF 검수, 후보 검증, 실제 공개 확인은 각 단계의 증거에 따라 따로 기록한다.
+
+## 실제 공개 확인
+
+[한국어](https://infant83.io/AI_Tech_Review/briefings/2026-12-06/) · [English](https://infant83.io/AI_Tech_Review/briefings/2026-12-06/en/)의 실제 HTTPS·Chrome 화면을 확인하고, [공개 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-06-daily-quantum-brief.pdf)는 HTTPS로 확보해 검수본의 바이트 수·SHA256과 대조했다. 배포 소스는 `92ad2f63f078170e9d49ae13b9c7f10ba5b1b45f`이며 [실제 Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/47596608455)의 build·deploy·notify-readers·recovery-copy 작업이 모두 성공했다. 실제 CI 검사는 1,501건 중 1,492건 통과·9건 제외·TODO 0건·실패 0건이다.
+
+기존 리뷰 62편·독자 자료 110건과 기존 리뷰·PDF·브리핑 2,384개 경로를 보존했다. 새 DQB를 더해 공개 아카이브는 233건에서 234건이 되었다. 공개 PDF의 110,849바이트와 SHA256은 검수본과 일치하며, 실제 HTTPS에서 받은 배포물 seal과 검토 후보도 바이트 단위로 일치했다. 복구 사본의 CI 검증·최근 3개 보존과 로컬 복원 미실시 범위는 [CI 감수](reports/ci-independent-review.json), 실제 URL·화면의 확인 범위는 [HTTPS](reports/live-verification.json)와 [Chrome](reports/browser-live-review.json) 기록에 구분했다. 이 기록은 원 연구의 실험 재현이나 사람 독자 평가를 뜻하지 않는다.
