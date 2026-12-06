@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-06T16:16:53.992041+00:00",
+  "article_id": "2026-10-03_vqe-energy-subspaces-and-digital-validation",
+  "decision": "accepted_static_review; runtime/build/output verification remains",
+  "reviewed_file": "2026-10-03_vqe-energy-subspaces-and-digital-validation/artifacts/build_review.mjs",
+  "source_sha256": {
+    "2026-10-03_vqe-energy-subspaces-and-digital-validation/artifacts/build_review.mjs": "7d2b8026010e9da383a8237e12be5f13bf96ff381d39ca0ccc8e95634c8fec43",
+    "2026-10-03_vqe-energy-subspaces-and-digital-validation/artifacts/ai-model-provenance.json": "087ab4d1cfea18996ef0e621f03b8da4a648fbfb8db788750e57a76bf9194c7a",
+    "scripts/ai_model_provenance.py": "9665f045abf4b6a93f4c9f4d00edca0a71442fe19992a1e7ed28bded87eebc63"
+  },
+  "read_scope": [
+    "Complete target builder and git diff against HEAD.",
+    "Helper import declarations and validate_public_provenance/render_disclosure (saved public JSON path only)."
+  ],
+  "findings": {
+    "blocking": [],
+    "observations": [
+      "The new dependency is Node built-in child_process.execFileSync; argument array is used without a shell.",
+      "Each manuscript must have exactly one saved-model token; a missing/duplicate token stops the build with an explicit error.",
+      "The Python invocation runs from the repository root and imports the existing helper, using only the explicit article artifact JSON path and ko/en language argument.",
+      "The helper validates a narrow allowlisted public schema and emits Markdown text; importing it and calling render_disclosure do not collect local Codex session/config metadata.",
+      "Saved provenance file currently exists; original-writing missing-model status remains explicitly disclosed in both manuscripts.",
+      "The builder requires Python3/override and the saved JSON file; errors stop generation. Parent runtime verification must confirm the configured Python and final fixed provenance JSON.",
+      "Current brand/domain/footer revision changes apply to this actually revised article. Article ID and original publication date remain fixed.",
+      "Math protection, H2→section-N anchors, TOC placement, interactive-slot replacement, lab markup/formulas/defaults, metadata/nav structure and allowlisted copied assets are unchanged by the builder patch."
+    ]
+  },
+  "preservation": {
+    "headings": {
+      "ko": {
+        "all_h2_labels_order_unchanged": true,
+        "h2_count": 14,
+        "display_equations_byte_equal": true,
+        "display_equation_count": 9,
+        "img_tags_byte_equal": true,
+        "interactive_slot_count": 1,
+        "saved_model_token_count": 1,
+        "reference_ids_unique": true
+      },
+      "en": {
+        "all_h2_labels_order_unchanged": true,
+        "h2_count": 14,
+        "display_equations_byte_equal": true,
+        "display_equation_count": 9,
+        "img_tags_byte_equal": true,
+        "interactive_slot_count": 1,
+        "saved_model_token_count": 1,
+        "reference_ids_unique": true
+      }
+    },
+    "builder_h2_anchor_algorithm_unchanged": true,
+    "lab_function_unchanged": true,
+    "asset_copy_allowlist_unchanged": true,
+    "title_strings_unchanged": true
+  },
+  "limits": [
+    "Static read review only: no builder execution, dependency/environment probe, HTML output rendering or interactive runtime check.",
+    "The unchanged builder has no explicit canonical tag addition; parent publication normalizer/current workflow remains responsible for final canonical metadata."
+  ],
+  "next_checks": [
+    "Build once in the authorized isolated runtime.",
+    "Inspect final AI assistance sentence and verify no literal token/private fields appear.",
+    "Check generated section1–14/refs1–20 links and unchanged interactive behavior in both languages."
+  ]
+}
