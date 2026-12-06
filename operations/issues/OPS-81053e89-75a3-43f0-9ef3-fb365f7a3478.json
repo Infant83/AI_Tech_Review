@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 4,
+  "record_version": 5,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-06T05:28:43.518037+00:00",
+  "updated_at": "2026-12-06T10:50:47.076702+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -125,7 +125,7 @@
         "현재상태·권한·담당·완료조건·현재검증/복구·다음행동/일정 유지",
         "현재파일과이력을합쳐이전전체키값정확복원, 누락/중복이동0, 링크/소비경로 검증"
       ],
-      "next_review_at": "2026-12-06T18:30:00+09:00",
+      "next_review_at": "2026-12-07T05:30:00+09:00",
       "preliminary_readonly_20261206": {
         "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
         "state": "preparation_only_no_migration_or_formal_review",
@@ -233,19 +233,19 @@
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "단일 CI 완료이력의 월별분리·현재/과거조회·전체타입별원본복원·19검사와 정확소스a822의실제CI/공개metadata보존을마쳤다. 다음기존18:30에는 P1용량 대응을먼저보고 큰3JSON의다음작은대상/소비경로·원Pointer 계약을검토한다. 전체분리·대형DEC·실제자원효과로닫지않는다.",
+  "next_action": "첫CI완료이력의월별분리·현재/과거조회·A/B/C복원·19검사와실제CI/공개보존 완료를유지한다. 이번18:30은P1출력정리를우선해추가이동을하지않았다. 다음기존12/7 05:30 P1확인뒤큰3JSON의다음작은대상/소비경로·원Pointer 계약을검토한다. 전체분리·대형DEC·실제자원효과는미완료다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "phase2_pilot_verified_expansion_review",
+    "state": "phase2_pilot_verified_expansion_deferred_for_P1",
     "operating_order": 1,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-06T18:30:00+09:00",
-    "next_review_at": "2026-12-06T18:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-06T18:30:00+09:00",
-    "scheduled_step": "단일 CI 완료이력의 월별분리·현재/과거조회·전체타입별원본복원·19검사와 정확소스a822의실제CI/공개metadata보존을마쳤다. 다음기존18:30에는 P1용량 대응을먼저보고 큰3JSON의다음작은대상/소비경로·원Pointer 계약을검토한다. 전체분리·대형DEC·실제자원효과로닫지않는다.",
-    "run_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
-    "replan_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
-    "replan_reason": "새정상3게시의98k검토선교차를우선확인했고32B실험을채택하지않았다. 관리새형식/기록분리계약을읽기검토한뒤기록단일이력pilot를이번주요구현으로재배정했다. P1실패/권한과검증경계는유지한다."
+    "next_scheduled_step_at": "2026-12-07T05:30:00+09:00",
+    "next_review_at": "2026-12-07T05:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-07T05:30:00+09:00",
+    "scheduled_step": "첫CI완료이력의월별분리·현재/과거조회·A/B/C복원·19검사와실제CI/공개보존 완료를유지한다. 이번18:30은P1출력정리를우선해추가이동을하지않았다. 다음기존12/7 05:30 P1확인뒤큰3JSON의다음작은대상/소비경로·원Pointer 계약을검토한다. 전체분리·대형DEC·실제자원효과는미완료다.",
+    "run_reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
+    "replan_reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
+    "replan_reason": "새98k검토위험이남은P1출력정리 한제품을먼저검증하므로기록확대는다음기존05:30에서재개검토한다. 이전pilot완료/원본/권한/미확인범위는변경하지않는다."
   }
 }
