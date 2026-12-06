@@ -555,3 +555,7 @@ v2 `manifest.json`은 `{"version": 2, "entries": "entries"}`로 고정합니다.
 Yanjun Ji의 Washington Quantum Computing Meetup 강연을 정리한 25쪽 한국어 노트를 등록했다. 기존 렉처의 편집자 표기, 청록색 제목과 주석 박스를 적용하고 목차를 한 쪽에 배치했다. 원판의 수식 22개, 각주 58개, 질의응답 8건과 학술 문헌 주소를 보존했다. 강연 화면 세 컷은 해당 시각의 공식 영상 링크로 연결했다. Bowles·Ahmed·Schuld의 벤치마크 그림은 arXiv v2 Fig. 12의 발췌 범위와 CC BY 4.0을 표시했다. [행사 안내](https://www.meetup.com/washington-quantum-computing-meetup/events/315849309/)
 
 2026-12-06 배포 확인. 실제 HTTPS에서 한영 렉처 목록과 필기 화면을 열고 25쪽 PDF의 SHA-256이 검수본과 일치함을 확인했다. 이전 공개 PDF 주소 374개의 배포 해시도 유지됐다. [GitHub Pages 배포 기록](https://github.com/Infant83/AI_Tech_Review/actions/runs/47578934741)
+
+## Classiq QAE L027 · 2026-12-06
+
+「좋은 결과를 얻는 비용은 어디까지인가」의 22쪽 공개판을 [Classiq QAE 온보딩 시리즈](../2026-11-05_classiq-qae-onboarding/README.md)에 누적한다. 원 교육 21쪽의 최적화 실험·튜닝과 검증의 분리·비용 비교, 문제 8개와 해설·용어·참고문헌을 보존한다. 기존 26회차의 ID·PDF·필기 주소를 유지하고 최신 `notes.pdf`는 L027에 연결한다. 별도 고전 검산의 범위와 원 작성자의 25개 검사 기록은 시리즈 README에 구분해 기록한다.

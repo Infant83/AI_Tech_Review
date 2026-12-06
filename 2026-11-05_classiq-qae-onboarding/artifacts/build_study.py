@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
-SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 제약이 있는 배정, 그래프 절단 문제에 적용합니다. 회차별 PDF의 유도·문제·해설을 따라 상태의 변화와 계산 결과를 확인하고 직접 필기할 수 있습니다.'
-EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, assigning tasks under constraints and maximizing cuts in graphs. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
-INDEX_UPDATED = '2026-12-05'
-PLANNED_NEXT = dict(id='L027', status='planned-not-published', topic='최적화 실험과 튜닝 예산')
+SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 제약이 있는 배정, 그래프 절단 문제에 적용합니다. 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, assigning tasks under constraints and maximizing cuts in graphs. Learn to compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
+INDEX_UPDATED = '2026-12-06'
+PLANNED_NEXT = dict(id='L028', status='planned-not-published', topic='공급망 사례 I: 배정·재고·수요')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -339,6 +339,29 @@ DETAILS = {
               'glossary_page': 19,
               'reference_page': 21,
               'intro': '한 항목을 고르는 예제에서 XY 교환과 X 혼합의 측정 분포를 계산하고, 허용 해만 남는 경우에도 초기 상태와 이동 그래프가 최적해를 제한하는 이유를 설명한다.'},
+    'L027': {'archive_summary': '네 꼭짓점을 두 개씩 나누는 가중 MaxCut 예제에서 회로를 고르는 데 쓴 표본과 최종 점검에 쓰는 새 표본을 구분합니다. 평균 비용이 낮은 회로와 좋은 허용 해를 더 자주 내는 '
+                                 '회로를 비교합니다. 같은 품질 목표와 불확실성을 기준으로 탐색부터 최종 결과까지 필요한 비용을 따져 봅니다. 문제 8개와 해설·용어색인, 공개판 안내를 포함한 22쪽 한국어 독립 학습 '
+                                 '노트입니다.',
+              'archive_summary_en': 'Use a weighted MaxCut problem with four vertices split into two equal groups to separate the '
+                                    'samples used for choosing a circuit from fresh samples for validation. Compare circuits with low '
+                                    'average costs and circuits that yield high-quality feasible solutions more often. Account for the '
+                                    'cost of tuning and validation at the same quality target and uncertainty. Independent Korean study '
+                                    'notes with eight exercises, worked answers and a glossary. Public edition: 22 pages.',
+              'short': '최적화 실험과 튜닝 예산',
+              'en': 'What Does It Really Cost to Get a Good Result?',
+              'summary': '네 꼭짓점을 두 개씩 나누는 가중 MaxCut 예제에서 회로를 고르는 데 쓴 표본과 최종 점검에 쓰는 새 표본을 구분합니다. 평균 비용이 낮은 회로와 좋은 허용 해를 더 자주 내는 회로를 '
+                         '비교합니다. 같은 품질 목표와 불확실성을 기준으로 탐색부터 최종 결과까지 필요한 비용을 따져 봅니다.',
+              'summary_en': 'Use a weighted MaxCut problem with four vertices split into two equal groups to separate the samples used '
+                            'for choosing a circuit from fresh samples for validation. Compare circuits with low average costs and '
+                            'circuits that yield high-quality feasible solutions more often. Account for the cost of tuning and '
+                            'validation at the same quality target and uncertainty.',
+              'topics': ['네 비트 균형 MaxCut', '튜닝·독립 검증 예산', '선택 편향과 Wilson 신뢰구간', '벌점 평균·허용률·성공률', '정확 열거·무작위·국소 탐색', '목표 품질·성공까지의 전체 비용'],
+              'exercise_count': 8,
+              'exercise_page': 17,
+              'answer_page': 18,
+              'glossary_page': 19,
+              'reference_page': 21,
+              'intro': '네 비트 균형 MaxCut에서 후보 선택과 최종 점검에 쓰는 표본을 나눠, 평균 비용과 좋은 허용 해를 얻을 확률, 목표 품질을 얻기까지의 비용을 대조한다.'},
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -578,6 +601,44 @@ def l026_review_scope(english=False):
             f"{l026_model_scope(english)}</p>")
 
 
+def l027_model_scope(english=False):
+    """Read the fixed original and archival records; never infer build-time settings."""
+    parts = []
+    for label, name in [('Original authoring' if english else '원 작성', 'source-author'),
+                        ('Archival work' if english else '이번 아카이빙', 'archive')]:
+        record = json.loads((ROOT / 'artifacts' / ('ai-model-provenance-L027-' + name + '.json')).read_text())
+        roles = record.get('roles', [])
+        if not roles or any(row.get('evidence_kind') != 'turn_context' for row in roles):
+            raise ValueError('L027 requires the reviewed original and archival turn-context records')
+        rows = [row['role'] + ': ' + row['model_id'] + ' / ' + row['reasoning_effort'] for row in roles]
+        parts.append(label + ': ' + '; '.join(rows))
+    return escape(' '.join(parts))
+
+
+def l027_review_scope(english=False):
+    report = json.loads((ROOT / 'reports/l027-independent-classical-checks.json').read_text())
+    summary, scope = report['summary'], report['scope']
+    count = summary['total']
+    residual = summary['maximum_identity_residual']
+    tolerance = summary['identity_tolerance']
+    if (report['status'] != 'PASS' or count != 30 or summary['passed'] != count or summary['failed'] != 0
+            or not 0 <= residual < tolerance or scope['fresh_random_draws'] != 0
+            or scope['new_synthetic_shots'] != 0 or scope['SDK_provider_QPU_runs'] != 0
+            or scope['producer_code_import_or_execution'] is not False):
+        raise ValueError('L027 disclosure requires passing independent classical checks')
+    if english:
+        return ("<p>A separate text review checked the eight exercise and answer pairs and the two diagrams against their sources. "
+                f"An independent Python calculation passed all {count} checks with a maximum absolute residual of {residual:.2g} and a tolerance of {tolerance:.0e}. "
+                "It recomputed four-bit probabilities with a Walsh–Hadamard transform and checked the archived count summaries, Wilson intervals and the calculated run count to reach a target success probability. The published input contains numerical data for these checks. "
+                "The original author recorded 25 check groups and 24,576 classical synthetic draws for one execution of the 12-seed study. A portability run reused the same seeds. The independent calculation used the archived counts and drew no new samples. It used no Classiq SDK, synthesis, provider execution or QPU. "
+                f"{l027_model_scope(english)}</p>")
+    return ("<p>별도 텍스트 감수에서 문제와 해설 8쌍, 두 그림과 그 원본을 대조했습니다. "
+            f"이번 독립 계산에서는 Python으로 {count}개 조건을 검산했습니다. 최대 절대 잔차는 {residual:.2g}, 허용오차는 {tolerance:.0e}였습니다. "
+            "Walsh–Hadamard 변환으로 네 비트의 확률을 구하고, 보존된 횟수의 집계와 Wilson 구간, 목표 성공 확률에 필요한 반복 횟수를 다시 확인했습니다. 공개 입력에는 이 검산에 필요한 수치가 들어 있습니다. "
+            "원 작성자는 25개 검사 묶음을 기록했고 시드 12개를 사용한 주 실행 한 번에서 고전 합성 샷 24,576개를 생성했습니다. 환경 대조에서도 같은 시드를 사용했습니다. 이번에는 보존된 횟수를 검산했고 새 표본을 뽑지 않았습니다. Classiq SDK를 사용하거나 회로 합성, 공급자 서비스, QPU를 실행한 결과는 아닙니다. "
+            f"{l027_model_scope(english)}</p>")
+
+
 def unit_card(unit, english=False):
     prefix = '../' if english else ''
     reader = '../../reader/' if english else '../reader/'
@@ -635,10 +696,11 @@ def course_page(units, english=False):
 {l024_review_scope(english)}
 {l025_review_scope(english)}
 {l026_review_scope(english)}
+{l027_review_scope(english)}
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · Optimization experiments and tuning budgets (planned)."
+        future = f"{PLANNED_NEXT['id']} · Supply chain case I: Assignment, inventory and demand (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
@@ -654,6 +716,7 @@ def course_page(units, english=False):
 {l024_review_scope(english)}
 {l025_review_scope(english)}
 {l026_review_scope(english)}
+{l027_review_scope(english)}
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -683,6 +746,7 @@ def course_page(units, english=False):
 <section><h2>{'L024 independent exact classical checks' if english else 'L024 별도 정확 고전 검산'}</h2><p>{'Compare the QUBO and Ising energies, the penalty threshold and how rounding can change the optima.' if english else 'QUBO와 Ising 에너지를 대조하고, 벌점 임계값과 계수 반올림이 최적해에 미치는 영향을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l024.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l024-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L025 independent classical checks' if english else 'L025 별도 고전 검산'}</h2><p>{'Compare QAOA cut distributions and analytic expectations for small graphs.' if english else '작은 그래프에서 QAOA의 절단값 분포와 해석식으로 구한 기댓값을 비교합니다.'}</p><p><a href="{prefix}labs/recompute_l025.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l025-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L026 independent classical checks' if english else 'L026 별도 고전 검산'}</h2><p>{'Check feasibility, reachable states and measurement probabilities in small examples.' if english else '작은 예제로 허용 여부와 도달 가능한 상태, 측정 확률을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l026.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l026-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L027 independent classical checks' if english else 'L027 별도 고전 검산'}</h2><p>{'Check objective and success probabilities and the cost of reaching a target on a four-bit graph.' if english else '네 비트 그래프에서 비용 기댓값과 성공 확률, 목표에 이르는 데 드는 비용을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l027.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/recompute_l027_input.json">{'Numerical input' if english else '수치 입력'}</a> · <a href="{prefix}labs/results/l027-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -735,6 +799,9 @@ def main():
     shutil.copyfile(ROOT / 'reports/l025-independent-classical-checks.json', dist / 'labs/results/l025-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l026.py', dist / 'labs/recompute_l026.py')
     shutil.copyfile(ROOT / 'reports/l026-independent-classical-checks.json', dist / 'labs/results/l026-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l027.py', dist / 'labs/recompute_l027.py')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l027_input.json', dist / 'labs/recompute_l027_input.json')
+    shutil.copyfile(ROOT / 'reports/l027-independent-classical-checks.json', dist / 'labs/results/l027-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')
