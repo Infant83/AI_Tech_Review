@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "passed_publication_with_recovered_retention",
+  "checked_at": "2026-12-07T17:17:50.904769+00:00",
+  "source_revision": "f1400539b5fdbf57a2cf1eebaa466bf3ec28f734",
+  "workflow_run": 47871183030,
+  "workflow_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47871183030",
+  "workflow_conclusion": "failure",
+  "jobs": {
+    "build": "success",
+    "deploy": "success",
+    "notify-readers": "success",
+    "recovery-copy": "failure"
+  },
+  "test_totals": {
+    "total": 1546,
+    "pass": 1537,
+    "fail": 0,
+    "skip": 9,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "reader_sync": {
+    "synced": 111,
+    "revision": "f1400539b5fdbf57a2cf1eebaa466bf3ec28f734",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "previous_deployed_revision": "bdbb1d1e5763bb418319dae2c098b26833231ef7",
+  "actual_CI_deployed_baseline_step_matched": true,
+  "Python_plus_five_TAP_summaries_bound_to_exact_commands": true,
+  "small_CI_artifact_provider_digests_checked": true,
+  "deployment_revision_and_artifact_log_evidence_verified": true,
+  "unsettled_individual_step_metadata_count": 1,
+  "recovery": {
+    "inner_archive_verified_by_actual_CI": true,
+    "inner_tar_SHA_and_outer_ZIP_digest_distinguished": true,
+    "latest_three_retained_ids": [
+      16083199784,
+      16073943412,
+      16069327211
+    ],
+    "filtered_rows_cross_match_general_recovery_rows": true,
+    "large_archive_locally_downloaded_or_restored": false
+  },
+  "limits": [
+    "Recovery verification uses actual CI evidence and provider metadata, without an independent full-archive download or restore.",
+    "No workflow rerun, retention mutation, reader-sync invocation or outgoing message by this completion helper.",
+    "The original workflow and recovery-copy conclusions remain failure. Packaging/upload succeeded; a separate unchanged-policy CLI cleanup and independent fresh 3/3 proof completed retention without rerunning CI."
+  ],
+  "original_retention_failure": {
+    "ok": false,
+    "status": "refused",
+    "reason": "incomplete_metadata",
+    "apply_requested": true,
+    "deleted": [],
+    "delete_attempted": [],
+    "unconfirmed_delete": [],
+    "metadata_counts": {
+      "page_count": 1,
+      "advertised_total_count": 4,
+      "collected_row_count": 3
+    }
+  },
+  "retention_repair": {
+    "checked_at_utc": "2026-12-07T17:17:50.353633+00:00",
+    "exact_source_policy_unchanged": true,
+    "original_cleanup_failed_before_delete": true,
+    "packaging_and_upload_succeeded": true,
+    "current_artifact_id": 16083199784,
+    "keep": [
+      16083199784,
+      16073943412,
+      16069327211
+    ],
+    "deleted": [
+      16031038603
+    ],
+    "fresh_filtered_rows": 3,
+    "fresh_filtered_total_count": 3,
+    "independent_fresh_three_proof": true,
+    "proof_sha256": "b1be27e8c3030a0143166c2510f3ea5f20ca5d6047c0e7193a226f72d04900e2",
+    "original_CI_conclusion_remains": "failure",
+    "CI_rerun_performed_by_auditor": false,
+    "retention_mutation_performed_by_auditor": false,
+    "method": "Separate existing-CLI cleanup under unchanged source/policy; original workflow and recovery-copy failure remain recorded. No workflow rerun."
+  }
+}

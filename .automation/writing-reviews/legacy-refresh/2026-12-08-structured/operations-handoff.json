@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "recorded_at": "2026-12-07T17:25:07.405415+00:00",
+  "from": "에이전틱 편집·저술팀(Agentic Editorial and Authoring Team, AEDAUT) · 편집부(AEDAUT)",
+  "for": "에이전틱 개발운영팀(Agentic DevOps Team, ADOPT) · 운영팀(ADOPT)",
+  "kind": "Operations handoff record; no external message sent",
+  "source_revision": "f1400539b5fdbf57a2cf1eebaa466bf3ec28f734",
+  "workflow_run": 47871183030,
+  "observed_issue": "The original retention CLI refused incomplete_metadata: advertised 4 artifacts, collected 3 rows; no DELETE was attempted.",
+  "publication_and_backup_result": "Build, deploy and notify-readers succeeded. Exact deployed-artifact recovery packaging/upload succeeded before the retention-only failure.",
+  "resolution": "After provider metadata was exact 4/4, the same committed CLI and unchanged keep-three policy completed a separate guarded cleanup. Independent fresh metadata confirmed the exact 3/3 keep set and unchanged retained artifact rows.",
+  "original_workflow_conclusion_preserved": "failure",
+  "original_recovery_job_conclusion_preserved": "failure",
+  "rerun_or_policy_or_source_change": false,
+  "retention_repair": {
+    "checked_at_utc": "2026-12-07T17:17:50.353633+00:00",
+    "exact_source_policy_unchanged": true,
+    "original_cleanup_failed_before_delete": true,
+    "packaging_and_upload_succeeded": true,
+    "current_artifact_id": 16083199784,
+    "keep": [
+      16083199784,
+      16073943412,
+      16069327211
+    ],
+    "deleted": [
+      16031038603
+    ],
+    "fresh_filtered_rows": 3,
+    "fresh_filtered_total_count": 3,
+    "independent_fresh_three_proof": true,
+    "proof_sha256": "b1be27e8c3030a0143166c2510f3ea5f20ca5d6047c0e7193a226f72d04900e2",
+    "original_CI_conclusion_remains": "failure",
+    "CI_rerun_performed_by_auditor": false,
+    "retention_mutation_performed_by_auditor": false,
+    "method": "Separate existing-CLI cleanup under unchanged source/policy; original workflow and recovery-copy failure remain recorded. No workflow rerun."
+  },
+  "evidence": "ci-independent-review.json",
+  "remaining_operations_scope": "운영팀(ADOPT)의 다음 기존 점검에서 공급자 집계 지연 사례를 참고한다. 새 재시도 예약·상주 감시·자동 잠금·정책 완화를 추가하지 않는다."
+}
