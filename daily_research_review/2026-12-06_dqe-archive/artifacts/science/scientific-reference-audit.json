@@ -1,0 +1,226 @@
+{
+  "issue_date": "2026-12-06",
+  "editorial_date": "2026-12-07",
+  "evidence_access_date": "2026-12-07",
+  "review_team": "AEDAUT",
+  "independent_reviewer_role": "Settlement arithmetic, QUBO, primary references, bilingual editorial and listing review",
+  "human_line_by_line_review_established": false,
+  "scientific_result": "pass",
+  "scientific_errata": [],
+  "exercise_read_scope": "All three actual original PDF pages directly extracted/read: atomic simultaneous versus sequential rules, payment diagram and amounts, starting/reserved balances, gross-value objective, balance/slack formulation, penalty proof, shot/time assumptions and future validation criteria. Visual/technical PDF review is separately recorded.",
+  "calculation": {
+    "script": "verify_exercise.py",
+    "results": "calculations.json",
+    "method": "Standard-library exact integer/Fraction enumeration of16 payment subsets and1024 payment/balance-bit strings per ledger, including direct residual-square versus expanded quadratic identity. No bank ledger, QAOA circuit, SDK, quantum simulator or QPU was executed.",
+    "checks": [
+      "Transfers A→B6, B→C5, C→A5 and A→C3 conserve total balances. Initial balances(2,0,1) permit no first sequential payment. The only simultaneous-feasible subsets are0000 and1110; the unique gross optimum16 leaves(1,1,1).",
+      "All four instructions gross19 but produce A=−2. Excluding at least one instruction loses at least3, giving an upper bound16 attained by1110. This proves the toy optimum without a probabilistic solver.",
+      "Balances are(2−6x1+5x3−3x4,6x1−5x2,1+5x2−5x3+3x4). Feasible endings are nonnegative integers summing to3, so each is in0..3 and is exactly represented by u+2v.",
+      "The10-variable QUBO is −V+P*sum(b−s)^2. At P20 the minimum is−16 and all optimal strings encode the feasible optimal batch. The expanded constant/linear/quadratic polynomial equals direct evaluation on all1024 strings per ledger.",
+      "A nonzero integer residual-square sum is at least1 and V≤19. P>19 gives infeasible-representation energy>0, while the empty feasible batch has energy0. This is sufficient, not a tight or necessary penalty bound.",
+      "After all2 units of A are reserved, available balances become(0,0,1). The old batch ends(−1,1,1); only the empty batch is feasible and its gross optimum is0. The old cycle needs at least1 available starting unit at A.",
+      "The direct encoding has4 payment and6 balance bits, hence10 data qubits before routing/workspace/physical resource accounting. Bit width depends on total balance and monetary granularity.",
+      "Synthetic serial costs are classical.8+.3+.2=1.3s and quantum fixed2.5s plus2500shots/1000=2.5s, total5s. A4s deadline with unchanged shots/other costs requires5000/3 shots/s, minimum integer1667.",
+      "The optional feasible-only payment graph has two vertices separated by three flips, so a single-payment-flip feasible-preserving mixer cannot connect them. This is a classical reachability observation, not a synthesized mixer or new lecture result."
+    ],
+    "file_bindings": [
+      {
+        "path": "verify_exercise.py",
+        "bytes": 8746,
+        "sha256": "552209c4229d164f61cea216bc673f17f3e34e85bef24a526bc64ab1f068b2a3"
+      },
+      {
+        "path": "calculations.json",
+        "bytes": 20181,
+        "sha256": "ced9f7d54d5ba7a9d5572552d86a8f724ced617b228711a6e302588f814f789b"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "reference": 1,
+      "bibliography": "Bank of England, Liquidity Saving Mechanism User Guide (February 2021), pp. 5–7 (accessed 7 December 2026).",
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/payments/liquidity-saving-mechanism-user-guide.pdf#page=5",
+      "edition": "February2021, verified from the official guide cover/header; not asserted to be the current operating rulebook.",
+      "actual_read_scope": "Official15-page PDF pages4–7: executive summary, definition and motivation, gross simultaneous settlement versus legal net settlement, urgent/nonurgent streams and offsetting cycles. Later operational controls and the full current legal agreements were not audited.",
+      "claim_boundary": "Historical operational context for matching queued instructions, not certification of the synthetic KRW batch or a current CHAPS implementation. Gross value16 is not a measured liquidity saving."
+    },
+    {
+      "reference": 2,
+      "bibliography": "L. Braine, D. J. Egger, J. Glick, and S. Woerner, Quantum algorithms for mixed binary optimization applied to transaction settlement, IEEE Trans. Quantum Eng. 2, 3101208 (2021).",
+      "url": "https://doi.org/10.1109/TQE.2021.3063635",
+      "original_source_url": "https://arxiv.org/abs/1910.05788",
+      "technical_text_url": "https://arxiv.org/pdf/1910.05788v1",
+      "publisher_metadata_url": "https://ieeexplore.ieee.org/abstract/document/9369145",
+      "metadata_url": "https://api.crossref.org/works/10.1109/TQE.2021.3063635",
+      "authors": [
+        "Lee Braine",
+        "Daniel J. Egger",
+        "Jennifer Glick",
+        "Stefan Woerner"
+      ],
+      "published_online": "2021-03-03",
+      "article_number_source": "IEEE publisher metadata confirms article sequence3101208. Crossref reports volume2/pages1–8 and is not used to infer the article number.",
+      "preprint_history": "v1 submitted13October2019; the PDF displays15October2019. This preprint history is distinct from the2021 journal publication.",
+      "actual_read_scope": "Original arXiv record and selected v1 PDF pages1–7: MBO and continuous classical slacks, VQE/QAOA formulations, weighted settlement/credit model and reported numerical/hardware results. Formal metadata and selected publisher text were checked against IEEE and publisher-deposited Crossref. Remaining references/complete proofs and experimental data were not independently audited.",
+      "experiment_boundary": "Reported tests used generic Ry/CZ variational circuits, CVaR and COBYLA. Two three-DvP cases ran in simulation and on IBM Valencia; the seven-payment/six-party case was simulated only. Benchmark objectives counted transactions; the framework also permits monetary weights. These are distinct from the toy10-bit binary-slack QAOA and supplied runtime; no production settlement or measured advantage is established here."
+    }
+  ],
+  "evidence_separation": [
+    "The institution, KRW balances/transfers, four-second deadline, shot counts/rate and timing are synthetic educational assumptions.",
+    "Gross simultaneous settlement preserves each selected instruction; it is distinct from legal net settlement. Total cash stays3 units initially, and the16-unit gross transfer total is not newly created cash or a computed liquidity saving.",
+    "Feasibility uses the expressly assumed all-or-nothing simultaneous rule. It does not show any sequential payment order is fundable and does not implement CHAPS legal finality or its full operational controls.",
+    "A candidate is valid only for the frozen available-balance/queue state. A proposed atomic compare-and-commit must validate the version and reservations together with posting; a separate pre-check cannot eliminate concurrent changes.",
+    "Balance bits are a representation of ending balances, not additional funding. Penalized energy is an optimization score; it is not the gross currency booked to the ledger.",
+    "Standard penalty-QUBO mixing may visit infeasible strings. A hard feasibility-preserving mixer needs a separate reachability/construction argument; no such implementation is claimed.",
+    "Faster effective shots can satisfy the assumed time equation without guaranteeing that the optimal feasible batch is sampled. Full costs and failures remain part of any matched classical comparison.",
+    "The proposed95-out-of100 criterion is an empirical pass fraction, not a95% confidence statement or future guarantee. Zero optimum requires a separate feasible-zero-value check, not an undefined ratio.",
+    "For maximization, achieving at least99% of a certified upper bound is sufficient relative to the optimum, but a loose bound can make the target unattainable. This future evaluation and actual settlement/quantum experiments were not performed."
+  ],
+  "related_readings_reviewed": [
+    {
+      "title": "14November DQE: route selection, original constraints and end-to-end validity",
+      "ko_url": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-11-14/",
+      "en_url": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-11-14/en/",
+      "actual_read_scope": "Both complete guide sources, including feasible route combinations, QUBO penalty comparison, whole-workflow timing and verification against original order constraints.",
+      "connection": "In both tasks a low optimization score is usable only after checking the original business constraints and timely return of a valid plan. Routing distances, penalties and hardware benchmark results are not transferred to the settlement model."
+    }
+  ],
+  "editorial_review": {
+    "status": "pass",
+    "files": [
+      {
+        "language": "ko",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_ko.md",
+        "link": "../../reports/briefing_ko.md",
+        "bytes": 10151,
+        "sha256": "bdde3c74865cda328666551b24a80b91d19a5906c5b54c0aaf8b40a95dc734c5"
+      },
+      {
+        "language": "ko",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_ko.html",
+        "link": "../../reports/briefing_ko.html",
+        "bytes": 10533,
+        "sha256": "b777bd5d70ca47ff2a41b7077aa650091d98addae40fa2d09290c04d031795f8"
+      },
+      {
+        "language": "en",
+        "kind": "manuscript",
+        "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_en.md",
+        "link": "../../reports/briefing_en.md",
+        "bytes": 9802,
+        "sha256": "9a72609be4afc05f178f69cf69417c534b8ea99f2c5e737f75c7dd6e681ef190"
+      },
+      {
+        "language": "en",
+        "kind": "compiled_fragment",
+        "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_en.html",
+        "link": "../../reports/briefing_en.html",
+        "bytes": 10192,
+        "sha256": "41ee2747fa2eaa41901f4f448e357f63ae16d913dc6462a053af377eb9ab8c1e"
+      }
+    ],
+    "title_ko": "함께 결제할 지급 지시를 고르다",
+    "title_en": "Choosing payments that can settle together",
+    "listing_summary_ko": "가용 잔액으로 함께 결제할 지급 지시를 고른다. 잔액 제약을 QUBO로 표현하고, 원장 변경과 전체 실행시간을 확인하는 15분 문제다.",
+    "listing_summary_en": "Select a payment batch within available balances, encode the constraints as a QUBO, and check ledger changes and total runtime in a 15-minute exercise.",
+    "registered_listing": {
+      "path": "archive/entries/2026-12-06-daily-quantum-exercise.json",
+      "link": "../../../../archive/entries/2026-12-06-daily-quantum-exercise.json",
+      "bytes": 826,
+      "sha256": "2d2fa8d184feb465b32677dd18ba8293abc2713eb3bd60ff823f2b6b57cc72b0",
+      "scope": "Actual registered titles and separate summaries exactly match the independently reviewed final values. Original issue date/ID remain December6; summaries frame selecting a batch under available balances rather than minimizing required funding."
+    },
+    "editorial_registration": {
+      "path": "publication/briefings/2026-12-06-daily-quantum-exercise.json",
+      "link": "../../../../publication/briefings/2026-12-06-daily-quantum-exercise.json",
+      "bytes": 288,
+      "sha256": "0b74c340ea2d4b0620c7dfab92b5035a8ddc945191aad4b2ea912c6825bbe040",
+      "updated": "2026-12-07",
+      "evidence_cutoff": "2026-12-07"
+    },
+    "checks": [
+      "Both complete final language manuscripts were independently read. Gross processing value, available liquidity, QUBO feasibility and atomic ledger approval are connected without claiming a liquidity-saving measurement.",
+      "Titles/listings describe the selection task, balance encoding, ledger changes and total time without solved values or adoption verdicts. The final summaries explicitly use available balances.",
+      "Each compiled language edition has one initially closed details element. All solved amounts, balances, proofs, QUBO formula/count, serial timing, reserve-change result and adoption criteria are inside it. Problem/solution/editorial page locations appear first.",
+      "English monetary units are KRW100million per numerical unit, making16 units KRW1.6billion. Feasible ending cash, gross instructions and penalized optimization energy remain distinct.",
+      "The penalty sufficiency argument, total-balance bit bound, exhaustive results and all timing/resource claims match the tiny independent arithmetic. Direct data qubits do not imply complete hardware resources.",
+      "Original-bank and reserved-balance cases are kept separate. The proposed atomic version/balance/reservation check commits the whole batch and is not described as an implemented financial ledger or CHAPS approval.",
+      "Empirical95-of100 is distinguished from confidence/future guarantees; zero optimum is handled without a ratio. The ratio certificate now explicitly requires a positive certified upper bound U and explains loose-bound limits.",
+      "The BOE2021 guide is historical context, not current legal/operating certification. Braine’s actual Ry/CZ circuits, continuous classical slacks and transaction-count tests are separate from the toy binary-slack QAOA and timing.",
+      "The Nov14 related guide was actually read in both languages. Its original-constraint and end-to-end comparison informs the proposed workflow; routing metrics/hardware results are not transferred.",
+      "References appear in first-use order1–2. Institution, guide edition, all four paper authors,2021 article3101208 and original2019 preprint match the appendix. Only range-dash typography differs.",
+      "Corrected English domain and h3 tokens compile normally; all extracted hrefs are whitespace-free. Rendered four-role AI paragraphs agree with the frozen gpt-6.1-sol/ultra record without private identities."
+    ],
+    "context_refinements": "Before freeze, English URL/domain and heading tokens were restored, the upper-bound ratio was qualified by U>0, and both listing summaries were refined to available-balance batch selection. Numerical content and the original PDF science were unchanged.",
+    "AI_model_provenance": {
+      "link": "../ai-model-provenance.json",
+      "bytes": 737,
+      "sha256": "2c41efab8c29c774c450b9789accc19618868780c30d52eede1e1c2db341521f",
+      "scope": "Four actual public-edition editorial role/client-setting records; not the source exercise generation model and no private conversation identifiers."
+    },
+    "PDF_reference_check": {
+      "path": "../../dist/2026-12-06-daily-quantum-exercise.pdf",
+      "bytes": 625831,
+      "sha256": "7df470f52589dafeb1777aeeaf0a99224d3133d5ae1979d10e031e807f003f4d",
+      "scope": "Public appendix page4 directly extracted/read. Two canonical bibliography entries agree with both web editions, allowing only range-dash typography; original BOE/arXiv and published DOI targets are retained. Gross/net distinction, actual research versus toyQAOA, empirical/zero-optimum interpretation, Dec6issue/Dec7editing and model disclosure agree. Whole-PDF visual/technical QA is separately recorded.",
+      "completed_at_utc": "2026-12-07T13:48:57Z"
+    },
+    "review_limit": "Independent scientific/editorial review is distinct from human reader testing, whole-PDF rendering, browser layout QA and final live publication verification.",
+    "final_review_completed_at_utc": "2026-12-07T13:48:57Z",
+    "revision_history": [
+      {
+        "kind": "English prose-only mobile wrapping revision",
+        "status": "pass",
+        "completed_at_utc": "2026-12-07T14:00:22Z",
+        "old_text": "1 second preparation/compilation/queueing/communication",
+        "new_text": "1 second total for preparation, compilation, queueing, and communication",
+        "meaning_review": "The one second is explicitly the combined total for preparation, compilation, queueing and communication. No stage duration, serial total, formula, numerical result or scientific claim changed.",
+        "previous_english_files": [
+          {
+            "language": "en",
+            "kind": "manuscript",
+            "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_en.md",
+            "link": "../../reports/briefing_en.md",
+            "bytes": 9785,
+            "sha256": "785ada59f4a95880f944d21ae31de14a6fac32d3b051d47fcafaf8a08f3ec4b7"
+          },
+          {
+            "language": "en",
+            "kind": "compiled_fragment",
+            "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_en.html",
+            "link": "../../reports/briefing_en.html",
+            "bytes": 10175,
+            "sha256": "785c32e3b9b127aa7956ec3bbbd30a638fa33e61cb46bf14d7ccbf0eac2f2feb"
+          }
+        ],
+        "current_english_files": [
+          {
+            "language": "en",
+            "kind": "manuscript",
+            "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_en.md",
+            "link": "../../reports/briefing_en.md",
+            "bytes": 9802,
+            "sha256": "9a72609be4afc05f178f69cf69417c534b8ea99f2c5e737f75c7dd6e681ef190"
+          },
+          {
+            "language": "en",
+            "kind": "compiled_fragment",
+            "path": "daily_research_review/2026-12-06_dqe-archive/reports/briefing_en.html",
+            "link": "../../reports/briefing_en.html",
+            "bytes": 10192,
+            "sha256": "41ee2747fa2eaa41901f4f448e357f63ae16d913dc6462a053af377eb9ab8c1e"
+          }
+        ],
+        "unchanged_scope": "Korean manuscript/HTML, PDF and archive PDF, titles/listing, registry/date, model JSON and calculation files are unchanged.",
+        "reverse_substitution_proof": "Replacing only the new phrase with the old phrase reproduces both previous English file byte counts and SHA256 values exactly.",
+        "verification_limit": "This review checks wording, bindings and unchanged scientific inputs; actual mobile overflow and replacement-candidate checks are handled separately."
+      }
+    ]
+  },
+  "scientific_review_completed_at_utc": "2026-12-07T13:39:59.166166+00:00",
+  "source_content_frozen": true,
+  "source_content_frozen_at_utc": "2026-12-07T13:48:57Z"
+}
