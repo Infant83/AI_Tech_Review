@@ -1,4 +1,4 @@
-"""Bind the offline printing proof to listing, reader and active-v3 asset pairs.
+"""Bind the offline printing proof to listing, reader and search asset pairs.
 
 This CI regression reads only repository bytes and uses the Python standard
 library. It does not run the printer or require Terser/Acorn. The pinned printer
@@ -22,6 +22,9 @@ PAIRS = {
     ".automation/reader-engagement/frontend/reader-updates.js": ".automation/reader-engagement/frontend/reader-updates.source.js",
     "scripts/public_assets/site-search-wire-v3.js": "scripts/public_assets/site-search-wire-v3.source.js",
     "scripts/public_assets/site-search-v3.js": "scripts/public_assets/site-search-v3.source.js",
+    "scripts/public_assets/site-search-gzip-v4.js": "scripts/public_assets/site-search-gzip-v4.source.js",
+    "scripts/public_assets/site-search-gzip-worker-v4.js": "scripts/public_assets/site-search-gzip-worker-v4.source.js",
+    "scripts/public_assets/site-search-v4.js": "scripts/public_assets/site-search-v4.source.js",
 }
 
 

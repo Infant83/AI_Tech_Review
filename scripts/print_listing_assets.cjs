@@ -1,6 +1,6 @@
-/* Reproduce listing, reader and active-v3 search assets; the legacy tool name stays.
+/* Reproduce listing, reader and search assets; the legacy tool name stays.
  * Never run during publication CI. Pass a verified node_modules directory
- * containing Terser 5.44.1 and Acorn 8.19.0. All seven files stay separate.
+ * containing Terser 5.44.1 and Acorn 8.19.0. All ten files stay separate.
  * Readable companions remain the maintenance source. No compression or mangling.
  */
 const fs = require('node:fs');
@@ -20,7 +20,10 @@ const outputs = [
   '.automation/reader-engagement/frontend/reader-engagement.js',
   '.automation/reader-engagement/frontend/reader-updates.js',
   'scripts/public_assets/site-search-wire-v3.js',
-  'scripts/public_assets/site-search-v3.js'
+  'scripts/public_assets/site-search-v3.js',
+  'scripts/public_assets/site-search-gzip-v4.js',
+  'scripts/public_assets/site-search-gzip-worker-v4.js',
+  'scripts/public_assets/site-search-v4.js'
 ];
 const ternarySpacing = new Set(outputs.slice(2));
 const arrowPolicy = 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.';
@@ -77,7 +80,7 @@ async function main() {
     printer_postprocess: 'Per-file tokenizer-offset spacing policies listed in files[].printer_postprocess; no string replacement.',
     AST_normalization: ['Positions excluded', 'Literal.raw excluded; template raw retained',
       'Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method'],
-    scope: 'Listing, reader and active v3 search only; legacy manifest name retained. Readable originals preserved. Separate files and script execution boundaries retained; no bundle, compression, mangling, identifier/value/branch changes or runtime dependencies.',
+    scope: 'Listing, reader and search only; legacy manifest name retained. Readable originals preserved. Separate files and script execution boundaries retained; no bundle, compression, mangling, identifier/value/branch changes or runtime dependencies.',
     files
   }, null, 2) + '\n');
 }

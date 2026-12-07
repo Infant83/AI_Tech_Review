@@ -317,7 +317,7 @@ test('async construction rejects duplicate IDs across separate batches', async (
 });
 
 test('initial and history URLs share the raw 180 UTF-16 unit query boundary', () => {
-  for (const loader of ['site-search.js', 'site-search-v3.js']) {
+  for (const loader of ['site-search.js', 'site-search-v3.js', 'site-search-v4.js']) {
   const source = fs.readFileSync(require.resolve('../scripts/public_assets/' + loader), 'utf8');
   function mounted(query, selectedScope, defaultScope = 'all') {
     const listeners = new Map(), replacements = [], fetches = [];
@@ -326,7 +326,9 @@ test('initial and history URLs share the raw 180 UTF-16 unit query boundary', ()
     const scope = {...node(), value: defaultScope,
       options: ['all', 'reviews', 'lectures', 'briefings', 'books'].map(value => ({value}))};
     const status = {}, list = {replaceChildren() {}}, more = node(), clear = node();
-    const form = {...node(), dataset: {root: '/AI_Tech_Review/', defaultScope},
+    const form = {...node(), dataset: {root: '/AI_Tech_Review/', defaultScope, searchFormat: '4',
+      searchWireSha256: '0'.repeat(64), searchWireVersion: '0'.repeat(12), searchCodecVersion: 'a'.repeat(12),
+      searchV3CodecVersion: 'b'.repeat(12), searchWorkerVersion: 'c'.repeat(12)},
       querySelector(selector) {
         assert.ok(['input[name=q]', 'select[name=scope]'].includes(selector));
         return selector === 'input[name=q]' ? input : scope;
@@ -353,7 +355,7 @@ test('initial and history URLs share the raw 180 UTF-16 unit query boundary', ()
       },
       querySelectorAll() { return []; },
       createElement() { assert.fail('Pending fetch must prevent index/render construction'); }};
-    const window = {MiniSearch: {}, SiteSearchCore: {
+    const window = {MiniSearch: {}, SiteSearchGzipV4: {version: 4}, SiteSearchWireV3: {version: 3}, SiteSearchCore: {
       createAsync() { assert.fail('This URL test must not build an index'); }
     }, addEventListener(name, callback) { listeners.set(name, callback); }};
     const history = {replaceState(state, title, target) {
@@ -414,14 +416,17 @@ test('initial and history URLs share the raw 180 UTF-16 unit query boundary', ()
 });
 
 test('active language links omit default scope and preserve search and target URL state', () => {
-  const source = fs.readFileSync(require.resolve('../scripts/public_assets/site-search-v3.js'), 'utf8');
+  for (const loader of ['site-search-v3.js', 'site-search-v4.js']) {
+  const source = fs.readFileSync(require.resolve('../scripts/public_assets/' + loader), 'utf8');
   for (const [area, defaultScope] of [['archive', 'all'], ['briefings', 'briefings'], ['lectures', 'lectures']]) {
     for (const language of ['ko', 'en']) {
       const events = {}, headerEvents = {}, formEvents = {}, scopeEvents = {}, clearEvents = {};
       const input = {value: '', focus() {}, addEventListener() {}};
       const scope = {value: defaultScope, options: ['all', 'reviews', 'lectures', 'briefings', 'books'].map(value => ({value})),
         addEventListener: (name, callback) => { scopeEvents[name] = callback; }};
-      const form = {dataset: {root: '/AI_Tech_Review/', defaultScope, searchFormat: '3'},
+      const form = {dataset: {root: '/AI_Tech_Review/', defaultScope, searchFormat: loader === 'site-search-v4.js' ? '4' : '3',
+        searchWireSha256: '0'.repeat(64), searchWireVersion: '0'.repeat(12), searchCodecVersion: 'a'.repeat(12),
+        searchV3CodecVersion: 'b'.repeat(12), searchWorkerVersion: 'c'.repeat(12)},
         querySelector: name => name === 'input[name=q]' ? input : scope,
         addEventListener: (name, callback) => { formEvents[name] = callback; }};
       const status = {}, list = {replaceChildren() {}}, more = {addEventListener() {}},
@@ -435,7 +440,7 @@ test('active language links omit default scope and preserve search and target UR
         {href: 'https://foreign.test/?keep=foreign&scope=untouched#foreign'}];
       const foreign = links[1].href;
       const location = {href: base + currentPath + '?keep=current&scope=' + defaultScope + '#reading'};
-      const window = {MiniSearch: {}, SiteSearchCore: {}, SiteSearchWireV3: {version: 3},
+      const window = {MiniSearch: {}, SiteSearchCore: {}, SiteSearchWireV3: {version: 3}, SiteSearchGzipV4: {version: 4},
         addEventListener: (name, callback) => { events[name] = callback; }};
       const header = {addEventListener: (name, callback) => { headerEvents[name] = callback; }};
       const document = {documentElement: {lang: language}, body: {classList: {toggle() {}}},
@@ -465,5 +470,6 @@ test('active language links omit default scope and preserve search and target UR
       location.href = historyURL.href; events.popstate(); check('Fock', 'books');
       clearEvents.click(); check('', defaultScope); assert.equal(fetches, 1);
     }
+  }
   }
 });

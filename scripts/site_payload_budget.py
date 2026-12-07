@@ -16,6 +16,7 @@ SEARCH_CLOSURES = {
     "v1": {"minisearch.js", "site-search-core.js", "search-records.json"},
     "v2": {"minisearch.js", "site-search-core.js", "site-search-wire.js", "search-records-v2.json"},
     "v3": {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "search-records-v3.json"},
+    "v4": {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "search-records-v4.json"},
 }
 LAZY_SEARCH = set().union(*SEARCH_CLOSURES.values())
 
@@ -235,7 +236,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
             if listing["variants_960_bytes"] > listing["variants_960_soft_max_bytes"]:
                 warnings.append("960px listing image choices exceed 800KB; review quality and dimensions: " + name)
         pages[name] = report
-    if search_formats - {"1", "2", "3"}:
+    if search_formats - {"1", "2", "3", "4"}:
         failures.append("Unknown search transport format")
     # Every complete path remains bounded. The loader selects one before any
     # request and never automatically falls back across formats.
@@ -244,6 +245,8 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         formats.add("v2")
     if "3" in search_formats or any((site / "assets" / name).exists() for name in ("site-search-wire-v3.js", "search-records-v3.json")):
         formats.add("v3")
+    if "4" in search_formats or any((site / "assets" / name).exists() for name in ("site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "search-records-v4.json")):
+        formats.add("v4")
     search_by_format = {}
     for name in sorted(formats):
         paths = [site / "assets" / leaf for leaf in sorted(SEARCH_CLOSURES[name])]

@@ -36,6 +36,21 @@ class ReleaseGuardTests(unittest.TestCase):
         self.change("index.html")
         self.assertTrue(release.validate_release(self.old, self.new)["ok"])
 
+    def test_active_v4_regeneration_remains_derived_while_article_edits_need_declaration(self):
+        paths = ("assets/site-search-v4.js", "assets/site-search-gzip-v4.js",
+                 "assets/site-search-gzip-worker-v4.js", "assets/search-records-v4.json")
+        for name in paths:
+            self.old["files"][name] = copy.deepcopy(self.old["files"]["index.html"])
+            self.new["files"][name] = copy.deepcopy(self.old["files"][name])
+            self.change(name)
+        result = release.validate_release(self.old, self.new)
+        self.assertTrue(result["ok"])
+        self.assertEqual(set(result["reviewed_changes"]), set(paths))
+        self.change("reviews/review/index.html")
+        rejected = release.validate_release(self.old, self.new)
+        self.assertFalse(rejected["ok"])
+        self.assertTrue(any(item.get("path") == "reviews/review/index.html" for item in rejected["blockers"]))
+
     def test_only_generated_thumbnail_cache_can_be_retired(self):
         name = "assets/listing-images/" + "a" * 64 + "-w480.webp"
         self.old["files"][name] = copy.deepcopy(self.old["files"]["index.html"])

@@ -34,7 +34,7 @@ jobs:
       - name: Check publication, search and preservation rules
         run: python3 -m unittest discover -s tests
       - name: Check multilingual search ranking
-        run: node --test tests/site_search.test.cjs tests/course_navigation.test.cjs
+        run: node --test tests/site_search.test.cjs tests/site_search_gzip.test.cjs tests/course_navigation.test.cjs
       - name: Check reader controls and notification permission handling
         working-directory: .automation/reader-engagement/frontend
         run: |

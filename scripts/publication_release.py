@@ -46,6 +46,7 @@ GENERATED = frozenset({
     "assets/search-assets.json", "assets/listing-images/manifest.json",
     "assets/site-search-wire.js", "assets/search-records-v2.json",
     "assets/site-search-v3.js", "assets/site-search-wire-v3.js", "assets/search-records-v3.json",
+    "assets/site-search-v4.js", "assets/site-search-gzip-v4.js", "assets/site-search-gzip-worker-v4.js", "assets/search-records-v4.json",
     "assets/listing-pages.js", "sitemap.xml",
 })
 

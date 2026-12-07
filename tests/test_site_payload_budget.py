@@ -52,7 +52,7 @@ class PayloadBudgetTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 check_budget(self.site, baseline_payload=invalid)
 
-    def test_all_three_complete_search_paths_are_bounded_and_new_assets_stay_lazy(self):
+    def test_all_four_complete_search_paths_are_bounded_and_new_assets_stay_lazy(self):
         from scripts.site_payload_budget import SEARCH_CLOSURES, compressed
         (self.site / "index.html").write_text('<form data-site-search data-search-format="2"></form>')
         for name in set().union(*SEARCH_CLOSURES.values()):
@@ -87,8 +87,42 @@ class PayloadBudgetTests(unittest.TestCase):
             path.write_bytes(original)
             (self.site / "index.html").write_text('<form data-site-search data-search-format="3"></form><script src="assets/' + name + '"></script>')
             self.assertTrue(any("before interaction" in error for error in check_budget(self.site)["failures"]))
-        (self.site / "index.html").write_text('<form data-site-search data-search-format="4"></form>')
+        (self.site / "index.html").write_text('<form data-site-search data-search-format="5"></form>')
         self.assertTrue(any("Unknown search" in error for error in check_budget(self.site)["failures"]))
+
+    def test_v4_counts_both_decoders_worker_data_and_rejects_eager_or_missing_assets(self):
+        from scripts.site_payload_budget import SEARCH_CLOSURES, compressed
+        import random
+        for name in set().union(*SEARCH_CLOSURES.values()):
+            (self.site / "assets" / name).write_text(name)
+        normal = '<form data-site-search data-search-format="4"></form>'
+        (self.site / "index.html").write_text(normal)
+        report = check_budget(self.site)
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["lazy_search_gzip_by_format"]["v4"],
+                         sum(compressed(self.site / "assets" / name) for name in SEARCH_CLOSURES["v4"]))
+        self.assertEqual(set(report["lazy_search_files_by_format"]["v4"]),
+                         {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js",
+                          "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "search-records-v4.json"})
+        for name in ("site-search-wire-v3.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "search-records-v4.json"):
+            path = self.site / "assets" / name
+            original = path.read_bytes()
+            path.write_bytes(random.Random(4).randbytes(100_100))
+            self.assertTrue(any("Lazy metadata" in error for error in check_budget(self.site)["failures"]))
+            path.write_bytes(original)
+            (self.site / "index.html").write_text(normal + '<link rel="preload" href="assets/' + name + '">')
+            self.assertTrue(any("before interaction" in error for error in check_budget(self.site)["failures"]))
+            (self.site / "index.html").write_text(normal)
+            path.unlink()
+            self.assertTrue(any("requires missing" in error for error in check_budget(self.site)["failures"]))
+            path.write_bytes(original)
+
+    def test_v4_initial_loader_remains_in_initial_budget(self):
+        import random
+        path = self.site / "assets/site-search-v4.js"
+        path.write_bytes(random.Random(40).randbytes(100_100))
+        (self.site / "index.html").write_text('<script src="assets/site-search-v4.js"></script>')
+        self.assertTrue(any("Initial HTML/JS/CSS" in error for error in check_budget(self.site)["failures"]))
 
     def listing_fixture(self, *, small=10_000, large=20_000, highlight=True):
         article = self.site / "reviews/example/index.html"
