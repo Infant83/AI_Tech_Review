@@ -1,0 +1,92 @@
+{
+  "status": "passed_at_recorded_CI_scopes",
+  "workflow_run": 47734685234,
+  "attempt": 1,
+  "source_revision": "d5b7c0501c08fe8b2aa1869f853403164cca8bd7",
+  "jobs": [
+    {
+      "name": "build",
+      "id": 146351850847,
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy",
+      "id": 146356758832,
+      "conclusion": "success"
+    },
+    {
+      "name": "notify-readers",
+      "id": 146356952906,
+      "conclusion": "success"
+    },
+    {
+      "name": "recovery-copy",
+      "id": 146356952940,
+      "conclusion": "success"
+    }
+  ],
+  "actual_deployed_baseline_revision": "a474bd12d3b50db22254ee5e9fd67008d4999e05",
+  "test_totals": {
+    "total": 1523,
+    "pass": 1514,
+    "fail": 0,
+    "skip": 9,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "sealed_publication_validation": {
+    "validated_files": 3041,
+    "articles": 111
+  },
+  "reader_sync": {
+    "synced": 111,
+    "revision": "d5b7c0501c08fe8b2aa1869f853403164cca8bd7",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "actual_CI_catalog_article_count": 111,
+  "limits": [
+    "No full Pages/recovery artifact download, local restore, build, test execution, render or packaging.",
+    "Recovery inner archive verification is actual CI evidence, not independently downloaded or restored here.",
+    "Actual run/job conclusions and deployment logs are checked; original CI failure and individual-step statuses are retained exactly.",
+    "Any general artifact total-count discrepancy is recorded; complete general inventory is not claimed.",
+    "No rerun, retention mutation, reader sync invocation, message or notification was initiated by this auditor."
+  ],
+  "recovery": {
+    "CI_from_pages_result": {
+      "ok": true,
+      "revision": "d5b7c0501c08fe8b2aa1869f853403164cca8bd7",
+      "files": 3041,
+      "bytes": 1002583069,
+      "archive_sha256": "ab42c927224e0f2ae53ed0dcf24f0b9fc5ae4f45ba62e6453b0c4d0ba66d5c66"
+    },
+    "outer_artifact": {
+      "id": 16023971163,
+      "name": "publication-recovery",
+      "size_in_bytes": 902057066,
+      "digest": "sha256:815d8893ac43e12e0bc8fac6ffa6308507edf31eacc3b764799ec56385914005",
+      "expired": false
+    },
+    "retention_result": {
+      "ok": true,
+      "status": "applied",
+      "keep": [
+        16023971163,
+        16017869285,
+        15998097569
+      ],
+      "delete": [
+        15994349413
+      ],
+      "applied": true,
+      "deleted": [
+        15994349413
+      ],
+      "listingAttempts": 2,
+      "currentArtifactVerified": true
+    },
+    "scope": "Actual CI logs and provider metadata; no independently downloaded recovery binary or restoration."
+  }
+}

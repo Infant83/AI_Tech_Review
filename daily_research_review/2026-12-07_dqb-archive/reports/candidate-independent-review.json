@@ -1,0 +1,89 @@
+{
+  "status": "passed_at_recorded_scopes",
+  "source_revision": "d5b7c0501c08fe8b2aa1869f853403164cca8bd7",
+  "source_base_revision": "21c107952523661750003a51d4a7457814a1bc4f",
+  "actual_public_baseline_revision": "a474bd12d3b50db22254ee5e9fd67008d4999e05",
+  "counts": {
+    "baseline_reviews": 62,
+    "candidate_reviews": 62,
+    "baseline_archive": 236,
+    "candidate_archive": 237,
+    "candidate_DQB": 105,
+    "baseline_catalog": 111,
+    "candidate_catalog": 111,
+    "preserved_old_review_archive_briefing_paths": 2391,
+    "old_artifact_paths": 3037,
+    "new_artifact_paths": 3040
+  },
+  "precommit_to_exact_visual_input_comparison": {
+    "scope": "Seven inputs underlying root-reported KO/EN article, archive/calendar landing UI checks. This role compares bytes and records any exact source-revision-only textual substitution; it performs no browser or visual inspection.",
+    "routes": [
+      {
+        "path": "briefings/2026-12-07/index.html",
+        "precommit_sha256": "10d0a2bf3c76b47c4e893a3549769cfd6a749c0bb3614cf8ee58daedc5f8a389",
+        "exact_candidate_sha256": "10d0a2bf3c76b47c4e893a3549769cfd6a749c0bb3614cf8ee58daedc5f8a389",
+        "precommit_bytes": 10019,
+        "exact_candidate_bytes": 10019,
+        "byte_identical": true
+      },
+      {
+        "path": "briefings/2026-12-07/en/index.html",
+        "precommit_sha256": "08c7c45449c9c36be96498a59175f90d1c63a481424e2cf9ebe1cda5e130f556",
+        "exact_candidate_sha256": "08c7c45449c9c36be96498a59175f90d1c63a481424e2cf9ebe1cda5e130f556",
+        "precommit_bytes": 9833,
+        "exact_candidate_bytes": 9833,
+        "byte_identical": true
+      },
+      {
+        "path": "archive/files/2026-12-07-daily-quantum-brief.pdf",
+        "precommit_sha256": "ca8aa2273fa6a07843f88e6c79a2976db3dbd760be5688bf1a26d6796743e34a",
+        "exact_candidate_sha256": "ca8aa2273fa6a07843f88e6c79a2976db3dbd760be5688bf1a26d6796743e34a",
+        "precommit_bytes": 150877,
+        "exact_candidate_bytes": 150877,
+        "byte_identical": true
+      },
+      {
+        "path": "briefings/index.html",
+        "precommit_sha256": "47b3ae0dc30330c66d30d8cea32dae100c22136cce0c62afb54c55e1c68d6e04",
+        "exact_candidate_sha256": "47b3ae0dc30330c66d30d8cea32dae100c22136cce0c62afb54c55e1c68d6e04",
+        "precommit_bytes": 142386,
+        "exact_candidate_bytes": 142386,
+        "byte_identical": true
+      },
+      {
+        "path": "briefings/en/index.html",
+        "precommit_sha256": "444e339057b08c7e3e1f6f32b37de42c13d01653f78e0f6517ed02cc3dbb4271",
+        "exact_candidate_sha256": "444e339057b08c7e3e1f6f32b37de42c13d01653f78e0f6517ed02cc3dbb4271",
+        "precommit_bytes": 143068,
+        "exact_candidate_bytes": 143068,
+        "byte_identical": true
+      },
+      {
+        "path": "archive/index.html",
+        "precommit_sha256": "839c2f3a32fa158e61a8195e39edda231f44bdc16880b8959294614cd1848c90",
+        "exact_candidate_sha256": "839c2f3a32fa158e61a8195e39edda231f44bdc16880b8959294614cd1848c90",
+        "precommit_bytes": 36567,
+        "exact_candidate_bytes": 36567,
+        "byte_identical": true
+      },
+      {
+        "path": "archive/en/index.html",
+        "precommit_sha256": "4ef8644def095fac6de1d1514aaee1d5b3353be48176f6877e30418648566286",
+        "exact_candidate_sha256": "4ef8644def095fac6de1d1514aaee1d5b3353be48176f6877e30418648566286",
+        "precommit_bytes": 36076,
+        "exact_candidate_bytes": 36076,
+        "byte_identical": true
+      }
+    ],
+    "all_byte_identical": true
+  },
+  "limits": [
+    "Only scoped changed sources, compact metadata/calendar HTML and three copies of the explicit new 150 KB PDF are read; no full candidate tree hashing.",
+    "Previous binary/page artifact preservation uses sealed baseline/current hash-size ledgers plus root preservation report. Actual baseline compact review/archive/search JSONs are independently hash-bound and compared row by row; only the explicit new PDF is independently rehashed.",
+    "Scientific and PDF visual reviews are consumed with exact current hash bindings. This role performs a strict PDF parse/text privacy check, but no new visual inspection/render, experiment, browser QA or deployment verification.",
+    "This role drafted the prose and now performs an independent operational release-integrity check against the source/release evidence. Independent primary scientific review belongs to dqb1207_research and independent PDF visual review to dqb1207_secondary; this role does not substitute for those reviews."
+  ],
+  "checks_passed": 166,
+  "failures": [],
+  "reviewer_role": "Independent operational integrity check; draft writer role is disclosed separately."
+}

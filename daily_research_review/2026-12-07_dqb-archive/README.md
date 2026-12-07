@@ -8,6 +8,10 @@
 - 과학 근거·역할별 감수: `reports/source-audit.json`, `editorial-review.json`
 - 공개판 변경·권리·서지: `artifacts/public-archive-manifest.json`
 - 전체 PDF·구조·URI·시각 검사: `artifacts/public-pdf-qa.json`
-- 실제 공개 확인: 완료 후 `reports/completion.json`에 배포 커밋·Actions·HTTPS·화면 확인을 별도로 기록한다.
+- 실제 공개 확인: `reports/completion.json`에 배포 커밋·Actions·HTTPS·화면 확인을 구분해 기록했다.
 
 원 논문·코드·장치 실험을 재현하거나 별도 사람 심사·독자 평가를 실시하지 않았다. 원본과 내부 검사 자료는 비공개 보존하며 공개 배포물에 포함하지 않는다.
+
+## 실제 공개 확인 · 2026-12-07
+
+소스 `d5b7c0501c08fe8b2aa1869f853403164cca8bd7`의 [Actions 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/47734685234)에서 build·deploy·notify-readers·recovery-copy가 모두 성공했다. 전체 공개 파일 3,041개와 카탈로그 111건을 검증했고 기존 리뷰 62편을 보존했다. 기록된 실제 HTTPS 23개 경로를 확인하고, 봉인 대상 자산의 해시·바이트와 공개 PDF를 검수본에 대조했다. 공개 release는 전후 조회의 일관성을 확인했다. 실제 Chrome의 한영 화면·모바일·목록·검색·PDF 경로 확인은 동반 기록을 따른다. [국문](https://infant83.io/AI_Tech_Review/briefings/2026-12-07/) · [English](https://infant83.io/AI_Tech_Review/briefings/2026-12-07/en/) · [PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-07-daily-quantum-brief.pdf). 별도 심층 리뷰 제안·승인 요청은 추가하지 않았다.
