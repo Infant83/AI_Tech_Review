@@ -2,13 +2,13 @@
   "format": "ai-tech-review-course-registry",
   "version": 1,
   "series_id": "classiq-qae-onboarding",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "title": "Classiq QAE 온보딩 시리즈",
   "title_en": "Classiq QAE Onboarding Series",
-  "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 제약이 있는 배정, 그래프 절단 문제에 적용합니다. 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.",
-  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, assigning tasks under constraints and maximizing cuts in graphs. Learn to compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.",
+  "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정과 재고 계획에 적용합니다. 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.",
+  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments and inventory under constraints. Learn to compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.",
   "official_Classiq_course": false,
-  "latest_unit": "L027",
+  "latest_unit": "L028",
   "units": [
     {
       "id": "L001",
@@ -765,12 +765,40 @@
       "answer_pdf_page": 18,
       "glossary_pdf_page": 19,
       "reference_pdf_page": 21
+    },
+    {
+      "id": "L028",
+      "date": "2026-12-07",
+      "title": "어디서 보낼지 정하면 계획도 끝나는가",
+      "title_en": "Does Choosing Where to Ship From Complete the Plan?",
+      "archive_id": "2026-12-07-classiq-qae-l028-notes-ko",
+      "summary": "두 거점이 두 기간의 수요를 제때 채우려면 어느 곳에서 보낼지와 언제 생산할지를 함께 정해야 합니다. 한 개를 미리 생산해 재고로 넘길 수 있을 때 이 예제의 최적비용은 9이며, 중간 재고를 금지하면 14입니다. 열거와 하한으로 정답을 확인하고, 이진 비용식의 해에서 생산·출하·재고를 다시 구해 원래 제약을 확인합니다.",
+      "summary_en": "To fill all orders on time using two sites over two periods, choose both where to ship from and when to produce. In this example, making one unit early and carrying it as inventory brings the minimum cost to 9. Requiring zero inventory between periods raises it to 14. Check the optimum by enumeration and a lower bound, then recover production, shipments and inventory from a solution to the binary cost model.",
+      "status": "available",
+      "language": "ko",
+      "pdf": "2026-12-07-classiq-qae-l028-notes-ko.pdf",
+      "public_pages": 22,
+      "original_pages": 21,
+      "sha256": "f13f330d3bc634d11069ed378c5277a2f64d0a675728bbc39b5a6b42446a2dcf",
+      "topics": [
+        "공급망 배정·기간별 수요",
+        "생산 용량·재고·물량 보존",
+        "정확 열거·동적 계획법",
+        "최적성 하한·시간확장 흐름",
+        "QUBO 벌점과 슬랙 변수",
+        "복호와 원 제약 재검사"
+      ],
+      "exercises": 8,
+      "exercise_pdf_page": 17,
+      "answer_pdf_page": 18,
+      "glossary_pdf_page": 19,
+      "reference_pdf_page": 21
     }
   ],
   "planned_next": {
-    "id": "L028",
+    "id": "L029",
     "status": "planned-not-published",
-    "topic": "공급망 사례 I: 배정·재고·수요"
+    "topic": "공급망 사례 II: 라우팅·스케줄링·분해"
   },
   "source_zip_available": false,
   "original_validation_suite_independently_rerun": false

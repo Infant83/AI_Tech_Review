@@ -77,7 +77,7 @@ LECTURE_BUNDLES = {
         "start_anchor": "study-guide",
         "navigation": (("study-guide", "학습 안내"), ("units", "회차별 학습"), ("practice", "별도 재계산"), ("references", "출처")),
         "publication_note": (
-            "2026-12-06 · 책임 편집자 김현중 · AI 보조 OpenAI Codex. "
+            "2026-12-07 · 책임 편집자 김현중 · AI 보조 OpenAI Codex. "
             "L001–L003의 공개판 정제·20조건 부분검산은 public_pdf_qa/auth_audit의 기존 작업이다. "
             "L004의 공개판 보존·개인정보·링크·전체 조판 검수는 qae_l004_public이, 등록·발행 통합은 root가 담당했다. "
             "L005의 같은 공개판 검수는 qae_l005_public이, 핵심 통계 유도·일부 수치의 별도 검토는 qae_l005_science가 맡았다. "
@@ -105,6 +105,7 @@ LECTURE_BUNDLES = {
             "L025의 공개판 검수는 qae_l024_pdf가, 한영 소개와 등록 원본은 qae_l024_bundle이 담당했다. root는 단일 간선·삼각형·경로·정사각형의 QAOA 결과를 별도 검산하고 등록·발행을 통합했다. 별도 텍스트 감수에서 문제와 해설 8쌍, 수식 표기, 그림 두 점과 각각의 출처를 대조했다. "
             "L026 원고 감수에서 문제와 해설 8쌍, 용어 47개와 두 그림을 대조했다. 편집부는 공개판과 선수 링크를 검수하고 한영 소개를 정리했다. 원 작성자의 25개 검사와 별도로 Python 표준 라이브러리의 75개 조건을 검산했다. "
             "L027 원고 감수에서 문제·해설 8쌍과 두 그림의 원본을 대조했다. 편집부는 공개판과 선수 링크를 검수하고 한영 소개를 정리했다. 원 작성자의 25개 검사와 별도로 네 비트 확률·기록된 횟수의 집계·신뢰구간·성공 예산 30개 조건을 확인했다. "
+            "L028 공개판과 선수 링크를 검수하고 공급망 예제의 한영 소개를 정리했다. 정수·유리수 32개 조건을 별도로 검산해 원 작성자의 26개 검사와 구분했다. "
             "Classiq 공식 강의가 아닌 자체 집필 과정이며 원판 검증 전체를 이번 아카이빙에서 새로 재실행하지 않았다. "
             "영문 입구는 한국어 PDF의 안내다."
         ),
@@ -137,6 +138,7 @@ LECTURE_BUNDLES = {
             "2026-12-04-classiq-qae-l025-notes-ko.pdf",
             "2026-12-05-classiq-qae-l026-notes-ko.pdf",
             "2026-12-06-classiq-qae-l027-notes-ko.pdf",
+            "2026-12-07-classiq-qae-l028-notes-ko.pdf",
             "labs/reference_checks.py", "labs/results/reference-checks.json",
             "labs/recompute_l020.py", "labs/results/l020-independent-classical-checks.json",
             "labs/recompute_l021.py", "labs/results/l021-independent-classical-checks.json",
@@ -147,6 +149,7 @@ LECTURE_BUNDLES = {
             "labs/recompute_l026.py", "labs/results/l026-independent-classical-checks.json",
             "labs/recompute_l027.py", "labs/recompute_l027_input.json",
             "labs/results/l027-independent-classical-checks.json",
+            "labs/recompute_l028.py", "labs/results/l028-independent-classical-checks.json",
         ),
     },
     "2026-11-04-quantum-computing-applications-lecture-notes-ko": {

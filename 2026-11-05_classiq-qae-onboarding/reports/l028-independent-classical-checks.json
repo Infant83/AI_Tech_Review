@@ -1,0 +1,898 @@
+{
+  "unit": "L028",
+  "status": "PASS",
+  "checks_total": 32,
+  "checks_passed": 32,
+  "tolerance": 0,
+  "maximum_absolute_residual": 0,
+  "execution_scope": "Independent exact int/Fraction enumeration, reconstructed physical-flow constraints, inventory DP, a 10-node residual min-cost-flow implementation, Boolean finite differences and Walsh sums. No producer code, quantum state, samples, SDK or external solver executed.",
+  "sdk_executed": false,
+  "qpu_executed": false,
+  "shots_drawn": 0,
+  "producer_validation_suite_rerun": false,
+  "summary": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "tolerance": 0,
+    "maximum_matching_identity_residual": 0,
+    "arithmetic": "exact integers and Fraction"
+  },
+  "checks": [
+    {
+      "name": "01 original candidate count",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "02 original feasible plans and optimum",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "03 reduced feasibility count",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "04 full original-reduced plan bijection",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "05 all reconstructed constraints agree with reduced inequalities",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "06 cost elimination identity on every five-bit assignment",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "07 original-cost range including infeasible decisions",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "08 optimum physical plan decomposition",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "valid": true,
+        "cost": 9,
+        "production_cost": 8,
+        "shipping_cost": 0,
+        "holding_cost": 1,
+        "production": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "middle_inventory": [
+          1,
+          0
+        ],
+        "terminal_inventory": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "09 symbolic continuous lower-bound certificate",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "10 nonnegative certificate terms on feasible bits",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "11 inventory-forbidden counterfactual",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "12 independent inventory-DP optimum",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "13 transition counts and retained-state units",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "minimum": 9,
+        "stages": [
+          {
+            "attempted": 32,
+            "accepted": 10,
+            "start_states": 1,
+            "end_states": 5
+          },
+          {
+            "attempted": 60,
+            "accepted": 7,
+            "start_states": 5,
+            "end_states": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "14 independently constructed min-cost flow",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "delivered_units": 4,
+        "total_cost": 9,
+        "augmentations": 4,
+        "nodes": 10
+      }
+    },
+    {
+      "name": "15 no-storage min-cost flow agrees with counterfactual",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "delivered_units": 4,
+        "total_cost": 14,
+        "augmentations": 4,
+        "nodes": 10
+      }
+    },
+    {
+      "name": "16 positive lead-time cannot meet first deadline",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "delivered_units": 3,
+        "total_cost": 7,
+        "augmentations": 3,
+        "nodes": 10
+      }
+    },
+    {
+      "name": "17 zero-residual encodings versus original decoded feasibility",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "18 exactly one correct slack encoding per feasible plan",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "19 residual zero implies valid original physical plan",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "20 squared B-residual signs and constants",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "21-24 exact energy table lambda 0",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "lambda": 0,
+        "minimum": 8,
+        "maximum": 21,
+        "range": 13,
+        "ground_indices": [
+          672,
+          673,
+          674,
+          675,
+          676,
+          677,
+          678,
+          679,
+          680,
+          681,
+          682,
+          683,
+          684,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          691,
+          692,
+          693,
+          694,
+          695,
+          696,
+          697,
+          698,
+          699,
+          700,
+          701,
+          702,
+          703
+        ],
+        "decoded_feasible_ground_count": 0
+      }
+    },
+    {
+      "name": "21-24 exact energy table lambda 1",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "lambda": 1,
+        "minimum": 9,
+        "maximum": 44,
+        "range": 35,
+        "ground_indices": [
+          658,
+          688
+        ],
+        "decoded_feasible_ground_count": 1
+      }
+    },
+    {
+      "name": "21-24 exact energy table lambda 2",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "lambda": 2,
+        "minimum": 9,
+        "maximum": 77,
+        "range": 68,
+        "ground_indices": [
+          658
+        ],
+        "decoded_feasible_ground_count": 1
+      }
+    },
+    {
+      "name": "21-24 exact energy table lambda 14",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": {
+        "lambda": 14,
+        "minimum": 9,
+        "maximum": 473,
+        "range": 464,
+        "ground_indices": [
+          658
+        ],
+        "decoded_feasible_ground_count": 1
+      }
+    },
+    {
+      "name": "25 optimum ten-bit encoding",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "26 unit-penalty infeasible tie witness",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "27 strict penalty bound and fractional example",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "28 truth-table finite differences reconstruct quadratic on all 1024 rows",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "29 QUBO constant and nonzero coupling count",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "30 Walsh Ising constant and coefficient identities",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "31 Ising energies equal original residual energies everywhere",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    },
+    {
+      "name": "32 symmetric versus upper-triangular coefficient convention",
+      "passed": true,
+      "residual": 0,
+      "tolerance": 0,
+      "detail": null
+    }
+  ],
+  "inputs": {
+    "capacity_A": [
+      3,
+      0
+    ],
+    "capacity_B": [
+      1,
+      2
+    ],
+    "production_A": [
+      1,
+      4
+    ],
+    "production_B": [
+      2,
+      4
+    ],
+    "shipping_A": [
+      0,
+      3
+    ],
+    "shipping_B": [
+      3,
+      0
+    ],
+    "holding": [
+      1,
+      1
+    ],
+    "demands": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "initial_inventory": [
+      0,
+      0
+    ],
+    "terminal_inventory": [
+      0,
+      0
+    ],
+    "lambdas": [
+      0,
+      1,
+      2,
+      14
+    ],
+    "main_lambda": 2
+  },
+  "input_sha256": "2a1daadbd55d555a5b79aeb33a68dbf91f01a3d8a3199c433c3b764528636fda",
+  "code_sha256": "79b9cc888ecd41a419acd60f5ea5fcf6166ce74b35027d9767625ddcd8f20a5b",
+  "environment": {
+    "python": "3.9.6",
+    "implementation": "CPython"
+  },
+  "scope": {
+    "original_candidates": 384,
+    "original_feasible": 14,
+    "reduced_candidates": 32,
+    "reduced_feasible": 14,
+    "classical_bitstrings": 1024,
+    "formal_binary_variables": 10,
+    "max_flow_network_nodes": 10,
+    "maximum_quantum_statevector_dimension": 0,
+    "quantum_statevectors_or_dense_quantum_matrices_built": false,
+    "fresh_random_draws": 0,
+    "synthetic_shots": 0,
+    "physical_shots": 0,
+    "QAOA_runs": 0,
+    "external_solver_runs": 0
+  },
+  "optimal_original_plan": {
+    "valid": true,
+    "cost": 9,
+    "production_cost": 8,
+    "shipping_cost": 0,
+    "holding_cost": 1,
+    "production": [
+      2,
+      0,
+      1,
+      1
+    ],
+    "middle_inventory": [
+      1,
+      0
+    ],
+    "terminal_inventory": [
+      0,
+      0
+    ]
+  },
+  "inventory_DP": {
+    "minimum": 9,
+    "stages": [
+      {
+        "attempted": 32,
+        "accepted": 10,
+        "start_states": 1,
+        "end_states": 5
+      },
+      {
+        "attempted": 60,
+        "accepted": 7,
+        "start_states": 5,
+        "end_states": 1
+      }
+    ]
+  },
+  "independent_min_cost_flow": {
+    "delivered_units": 4,
+    "total_cost": 9,
+    "augmentations": 4,
+    "nodes": 10
+  },
+  "no_storage_min_cost_flow": {
+    "delivered_units": 4,
+    "total_cost": 14,
+    "augmentations": 4,
+    "nodes": 10
+  },
+  "delayed_A_flow": {
+    "delivered_units": 3,
+    "total_cost": 7,
+    "augmentations": 3,
+    "nodes": 10
+  },
+  "energy_tables": [
+    {
+      "lambda": 0,
+      "minimum": 8,
+      "maximum": 21,
+      "range": 13,
+      "ground_indices": [
+        672,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703
+      ],
+      "decoded_feasible_ground_count": 0
+    },
+    {
+      "lambda": 1,
+      "minimum": 9,
+      "maximum": 44,
+      "range": 35,
+      "ground_indices": [
+        658,
+        688
+      ],
+      "decoded_feasible_ground_count": 1
+    },
+    {
+      "lambda": 2,
+      "minimum": 9,
+      "maximum": 77,
+      "range": 68,
+      "ground_indices": [
+        658
+      ],
+      "decoded_feasible_ground_count": 1
+    },
+    {
+      "lambda": 14,
+      "minimum": 9,
+      "maximum": 473,
+      "range": 464,
+      "ground_indices": [
+        658
+      ],
+      "decoded_feasible_ground_count": 1
+    }
+  ],
+  "QUBO": {
+    "constant": 46,
+    "linear": [
+      -16,
+      -10,
+      -21,
+      -15,
+      -1,
+      -10,
+      -16,
+      6,
+      -6,
+      -8
+    ],
+    "upper_triangular": [
+      [
+        0,
+        1,
+        8
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        0,
+        4,
+        -4
+      ],
+      [
+        0,
+        5,
+        4
+      ],
+      [
+        0,
+        6,
+        8
+      ],
+      [
+        0,
+        7,
+        -4
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        -4
+      ],
+      [
+        1,
+        5,
+        4
+      ],
+      [
+        1,
+        6,
+        8
+      ],
+      [
+        1,
+        7,
+        -4
+      ],
+      [
+        2,
+        3,
+        8
+      ],
+      [
+        2,
+        4,
+        4
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        2,
+        6,
+        8
+      ],
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        2,
+        9,
+        8
+      ],
+      [
+        3,
+        4,
+        4
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        3,
+        6,
+        8
+      ],
+      [
+        3,
+        8,
+        4
+      ],
+      [
+        3,
+        9,
+        8
+      ],
+      [
+        4,
+        7,
+        4
+      ],
+      [
+        4,
+        8,
+        4
+      ],
+      [
+        4,
+        9,
+        8
+      ],
+      [
+        5,
+        6,
+        8
+      ],
+      [
+        8,
+        9,
+        8
+      ]
+    ]
+  },
+  "Ising": {
+    "constant": "59/2",
+    "fields": [
+      3,
+      0,
+      "-1/2",
+      "-7/2",
+      "-7/2",
+      -1,
+      -2,
+      -2,
+      -2,
+      -4
+    ],
+    "couplings": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        4,
+        -1
+      ],
+      [
+        0,
+        5,
+        1
+      ],
+      [
+        0,
+        6,
+        2
+      ],
+      [
+        0,
+        7,
+        -1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4,
+        -1
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        1,
+        6,
+        2
+      ],
+      [
+        1,
+        7,
+        -1
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        2,
+        6,
+        2
+      ],
+      [
+        2,
+        8,
+        1
+      ],
+      [
+        2,
+        9,
+        2
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        3,
+        6,
+        2
+      ],
+      [
+        3,
+        8,
+        1
+      ],
+      [
+        3,
+        9,
+        2
+      ],
+      [
+        4,
+        7,
+        1
+      ],
+      [
+        4,
+        8,
+        1
+      ],
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        5,
+        6,
+        2
+      ],
+      [
+        8,
+        9,
+        2
+      ]
+    ]
+  },
+  "elapsed_microseconds_telemetry_not_benchmark": 268660
+}
