@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 7,
+  "record_version": 8,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-07T05:27:10.430814+00:00",
+  "updated_at": "2026-12-07T09:44:50.235863+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -89,11 +89,12 @@
   ],
   "change": {
     "commits": [
-      "a822d4cfe669ddbc346373ea0fd80428775a797a"
+      "a822d4cfe669ddbc346373ea0fd80428775a797a",
+      "efc404b3640b1f96fd587303756a4a0bdc0faeba"
     ],
     "candidate_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
     "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47611699341",
-    "scope": "현재 문서·월주 탐색과 단일 완료 CI 이력의 읽기 전용 조회/복원 도구. 콘텐츠·게시 권한/형식·운영 활성화 변경은 없다. helper/검사의 정상 CI와 실제 공개 보존은 별도로 확인했다.",
+    "scope": "현재 문서·월주 탐색과 CI/FCC 두 일감의 같은 완료분기 조회·복원 계약. 이번은 기존 도구를 바꾸지 않은 운영data/docs 확대이며 사이트 runtime/출판 입력·배포는 변경하지 않았다.",
     "phase1": {
       "state": "implemented_preservation_link_and_independent_review_passed",
       "run_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
@@ -114,7 +115,7 @@
       "entry_documents_reduction_percent": 67.07
     },
     "phase2": {
-      "state": "single_closed_branch_verified_CI_and_public_preserved",
+      "state": "same_closed_pointer_verified_across_two_issues_multi_lineage_pending",
       "targets": [
         "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
         "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
@@ -125,7 +126,7 @@
         "현재상태·권한·담당·완료조건·현재검증/복구·다음행동/일정 유지",
         "현재파일과이력을합쳐이전전체키값정확복원, 누락/중복이동0, 링크/소비경로 검증"
       ],
-      "next_review_at": "2026-12-07T18:30:00+09:00",
+      "next_review_at": "2026-12-08T05:30:00+09:00",
       "preliminary_readonly_20261206": {
         "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
         "state": "preparation_only_no_migration_or_formal_review",
@@ -186,6 +187,29 @@
         },
         "only_public_change": "reader-publications.json revision/hash; sealed snapshot/initial payload map and all previous paths/rows exact, updates raw bytes exact",
         "delivery_evidence_reference": "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md"
+      },
+      "expansion_20261207_evening": {
+        "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+        "source_issue_path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
+        "source_A": "e389d19cb7cca58f9d3f2d73ee9672bfd01af3b8",
+        "source_A_record_version": 76,
+        "migration_B": "efc404b3640b1f96fd587303756a4a0bdc0faeba",
+        "migration_B_record_version": 77,
+        "source_pointer": "/verification/legacy_cover_deployment_20261127",
+        "history_path": "operations/history/2026-12/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131-v76.json",
+        "history_SHA": "b032e442ba70e66ecc462b6e97faad9d00a7d7b91035bcc7a8fd1e77e78c9b4a",
+        "existing_dedicated_tests_passed": 19,
+        "independent_static_review": "PASS; own FCC context despite equal CI payload, all nonselected values preserved",
+        "actual_full_A_B_and_C_B_A_typed_inverse": "PASS",
+        "equal_value_wrong_issue_archive_substitution": "rejected invalid_history",
+        "A_to_B_current_file_reduction_bytes": 1560,
+        "added_archive_bytes": 2775,
+        "net_logical_bytes_increase": 1215,
+        "same_issue_multiple_lineages_supported": false,
+        "full_three_JSON_or_DEC_migration_complete": false,
+        "actual_RAM_tokens_speed_or_physical_savings_measured": false,
+        "runtime_dependency_or_publication_input_changes": false,
+        "new_site_build_CI_or_deployment": "not applicable; repository operations data/docs only"
       }
     },
     "phase3": {
@@ -199,7 +223,7 @@
     }
   },
   "verification": {
-    "status": "현재문서/월주색인의1단계와 CI의완료된11/27한분기 이력pilot를검증했다. 전용19검사·독립정적검토·실제A/B/C의모든키/타입/값복원과a822의실제CI 네작업/주요단계·안정HTTPS/source·봉인metadata/복구3개확인을마쳤다. 현재조회는과거Git/archive를열지않고 원상태/권한/새메일/API를유지한다. 큰3JSON 전체분리·대형DEC·실제자원효과는미완료다.",
+    "status": "현재 문서/월주 색인·첫CI pilot에 이어 FCC의 같은 완료분기 한 개를 확대했다. 기존19검사·별도 일감 문맥 거절·실제 A/B/C 전체 타입 복원과 독립 검토를 통과했다. 큰JSON 전체/동일일감 다중계보·대형DEC·실제자원효과는 후속이다.",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
@@ -217,41 +241,52 @@
       "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md"
     ],
     "remaining_limits": [
-      "큰3JSON 전체분리는 미완료이며 이번 CI 완료이력 한분기만 이동했다. 알려진 소비경로와 확인되지 않은 외부 소비자의 호환 범위를 구분한다.",
+      "큰3JSON 전체분리는 미완료이며 CI/FCC 두 일감의 같은 완료분기만 각각 분리했다. 동일일감 다중 원판본/Pointer와 알려지지 않은 외부 소비자 호환은 미지원·미확인이다.",
       "실제 RAM/토큰·속도·장기 인계 효과와 이후 월 경계 갱신은 관찰 전이다.",
       "대형 DEC의 계약/과거 감수 이력 분리는3단계 후속이며 아직 시행하지 않았다.",
       "A/B 로컬Git 객체 없는 shallow 환경의 과거 조회/재조립은 명확히 실패한다. 자동 fetch·추정 복원·raw-object 이전형태 호환은 제공하지 않는다."
-    ]
+    ],
+    "evening_20261207": {
+      "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+      "extension_reference": "/change/phase2/expansion_20261207_evening",
+      "prior_CI_archive_and_snapshot_reference_unchanged": true,
+      "current_and_historical_lookup_contexts_separate": true,
+      "previous_remaining_limits_reference": {
+        "revision": "e389d19cb7cca58f9d3f2d73ee9672bfd01af3b8",
+        "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+        "pointer": "/verification/remaining_limits"
+      }
+    }
   },
   "observation": {
-    "status": "첫 pilot 근거 유지·W50 안정 앵커 보완·추가 이동 전",
-    "period": "2026-12-07T05:27:10.430814+00:00",
-    "result": "W50 제목과 기록 수를 분리해 주차 링크를 안정화하고 기존 count1 앵커를 보존했다. 첫 CI 이력 pilot·19검사/A·B·C 복원·실제 게시 근거는 유지했다. 다음 기존12/7 18:30에 P1 운영 확인 뒤 큰3JSON의 작은 과거분기 한 개와 소비경로/원Pointer를 먼저 선정한다. 추가 이력 이동·대형DEC·실제RAM/토큰 효과는 미완료다.",
+    "status": "두 일감의 같은 완료분기 검증·다중 계보 계약 전",
+    "period": "2026-12-07T09:44:50.235863+00:00",
+    "result": "두 일감의 같은 완료분기까지 정확한 원 Pointer·별도 source/archive·A/B/C 복원을 검증했다. 다음12/8 05:30에는 새 인계만 확인하고,13:30 관리 계약 뒤 같은 일감의 여러 원판본을 연결하는 계약을 검토한다. 현 도구의 단일 source/B 제약을 완화해 임의 이동하지 않으며 큰3JSON·대형DEC·RAM/토큰 효과는 미완료다.",
     "previous_current_reference": {
-      "revision": "9a6e1aad59d8cc7b4123d81ab43c0b13b7d124e9",
+      "revision": "e389d19cb7cca58f9d3f2d73ee9672bfd01af3b8",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261207T042659Z-6ca25723-61e2-48a1-8766-38f7b3f25659.md"
+    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "W50 제목과 기록 수를 분리해 주차 링크를 안정화하고 기존 count1 앵커를 보존했다. 첫 CI 이력 pilot·19검사/A·B·C 복원·실제 게시 근거는 유지했다. 다음 기존12/7 18:30에 P1 운영 확인 뒤 큰3JSON의 작은 과거분기 한 개와 소비경로/원Pointer를 먼저 선정한다. 추가 이력 이동·대형DEC·실제RAM/토큰 효과는 미완료다.",
+  "next_action": "두 일감의 같은 완료분기까지 정확한 원 Pointer·별도 source/archive·A/B/C 복원을 검증했다. 다음12/8 05:30에는 새 인계만 확인하고,13:30 관리 계약 뒤 같은 일감의 여러 원판본을 연결하는 계약을 검토한다. 현 도구의 단일 source/B 제약을 완화해 임의 이동하지 않으며 큰3JSON·대형DEC·RAM/토큰 효과는 미완료다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "phase2_pilot_verified_expansion_deferred_for_P1",
-    "operating_order": 1,
+    "state": "two_issues_closed_branch_verified_multi_lineage_contract_pending",
+    "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-07T18:30:00+09:00",
-    "next_review_at": "2026-12-07T18:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-07T18:30:00+09:00",
-    "scheduled_step": "W50 제목과 기록 수를 분리해 주차 링크를 안정화하고 기존 count1 앵커를 보존했다. 첫 CI 이력 pilot·19검사/A·B·C 복원·실제 게시 근거는 유지했다. 다음 기존12/7 18:30에 P1 운영 확인 뒤 큰3JSON의 작은 과거분기 한 개와 소비경로/원Pointer를 먼저 선정한다. 추가 이력 이동·대형DEC·실제RAM/토큰 효과는 미완료다.",
-    "run_reference": "operations/runs/20261207T042659Z-6ca25723-61e2-48a1-8766-38f7b3f25659.md",
-    "replan_reference": "operations/runs/20261207T042659Z-6ca25723-61e2-48a1-8766-38f7b3f25659.md",
-    "replan_reason": "13:30 P1 prefix 후보는400B 개선에 그쳐 미채택했다. 전체 자료를 보존하는 gzip 전송 한 건을 구현·검증했고, 기록 추가 분리와 관리 계약은 기존18:30으로 인계한다."
+    "next_scheduled_step_at": "2026-12-08T13:30:00+09:00",
+    "next_review_at": "2026-12-08T05:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-08T13:30:00+09:00",
+    "scheduled_step": "두 일감의 같은 완료분기까지 정확한 원 Pointer·별도 source/archive·A/B/C 복원을 검증했다. 다음12/8 05:30에는 새 인계만 확인하고,13:30 관리 계약 뒤 같은 일감의 여러 원판본을 연결하는 계약을 검토한다. 현 도구의 단일 source/B 제약을 완화해 임의 이동하지 않으며 큰3JSON·대형DEC·RAM/토큰 효과는 미완료다.",
+    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+    "replan_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+    "replan_reason": "12/7 18:30에 P1 새 회귀가 없음을 확인한 뒤 FCC의 완료 이력 한 분기를 추가 분리·복원 검증했다. 같은 일감의 다중 계보는 새 계약이 필요하다. 오래 지연된 관리 지원 계약을12/8 13:30 주요 작업으로 앞세우고 기록 확장은 후속 검토로 둔다."
   }
 }

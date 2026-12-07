@@ -58,7 +58,7 @@ PY
 - 구현·독립 검증·실제 배포·운영 관찰·사람 감수는 별도 사실이다. 요약 과정에서 미확인을 완료로 승격하거나 기존 승인 범위를 확대하지 않는다.
 - 실행에는 관련 OPS/DEC와 직전 인계를 링크로 남긴다. 일감에서 실행으로, 실행에서 일감으로 탐색할 수 있게 한다. 링크가 없던 과거 기록을 보완할 때는 정확한 원 참조로 대조하고 후행 보완임을 표시한다.
 - 큰 JSON의 이력 분리는 [기록 구조 일감](issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json)에서 별도로 진행한다. 선택한 원 JSON Pointer·기준 판본·이력 경로를 보존하고 이전 키·값 전체의 복원 검증을 요구한다. 날짜가 붙은 키라는 이유만으로 현재 근거를 옮기지 않는다.
-- 첫 CI 이력 시험에는 [읽기 전용 조회와 재조립 계약](history/README.md)을 적용했다. `scripts/operations_history.py lookup`으로 현재 Pointer를 읽을 때에는 current JSON만 열고, 분리한 Pointer에 한해 봉인된 과거 근거를 검증한다. 전체 이력을 펼치는 `reconstruct`는 명시적으로 요청한 때만 수행한다. 조회 결과의 현재/과거 문맥을 보존하며 raw-object 호환이나 전체 JSON 분리 완료로 확대하지 않는다.
+- CI·FCC 두 일감의 같은 완료분기에 [읽기 전용 조회와 재조립 계약](history/README.md)을 적용했다. `scripts/operations_history.py lookup`으로 현재 Pointer를 읽을 때에는 current JSON만 열고, 분리한 Pointer에 한해 봉인된 과거 근거를 검증한다. 전체 이력을 펼치는 `reconstruct`는 명시적으로 요청한 때만 수행한다. 같은 값이어도 각 원 issue·판본 문맥을 보존한다. 한 일감의 다중 계보·raw-object 호환이나 전체 JSON 분리 완료로 확대하지 않는다.
 
 ## 상태와 우선순위
 

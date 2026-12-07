@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 24,
+  "record_version": 25,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-07T05:27:10.430814+00:00",
+  "updated_at": "2026-12-07T09:44:50.235863+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -381,7 +381,7 @@
     }
   },
   "verification": {
-    "status": "전체217행·13필드와 원 v3 bytes/랭킹·기존382PDF/26판본을 보존한 gzip 전송9a6를 검증했다. 초기96,622B·active v4 96,788B/여유3,212B이며 frozen v1/v2/v3는99,376/98,661/99,450B다. 원CI의 build/deploy/notify와 복구 포장·업로드는 성공했지만 보존 단계는 목록4대3 불일치로 삭제 전에 실패했다. 실제HTTPS/공개Chrome과 별도 keep3 보존 수선을 확인했다. 원CI 결론은 failure로 유지한다. 장기 성장·물리 기기/전체 브라우저·native heap 상한 보장은 미완료다.",
+    "status": "공개9a6의 release/catalog가 기존 수락본과 정확히 같아 v4 예산·자료 보존 근거를 재사용한다. 공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -1272,13 +1272,22 @@
         "manual_retention_policy_repaired": true,
         "full_backup_body_or_private_DB_restore_or_quota_cost_claim": false
       }
+    },
+    "evening_20261207": {
+      "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+      "public_metadata_checked_at": "2026-12-07T09:33:18.978297Z",
+      "source": "9a6e1aad59d8cc7b4123d81ab43c0b13b7d124e9",
+      "exact_accepted_release_catalog": true,
+      "active_v4_prior_CI_bytes_reused": 96788,
+      "new_gzip_assets_build_or_browser_measurement": false,
+      "new_natural_content_publication": false
     }
   },
   "observation": {
-    "status": "검색 v4 공개 확인·원CI 보존 실패/별도 수선·성장 관찰",
-    "period": "2026-12-07T05:27:10.430814+00:00",
+    "status": "공개 v4 동일·새 회귀 없음·기존 전달/보존 수선 근거 재사용",
+    "period": "2026-12-07T09:44:50.235863+00:00",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "전체217행·13필드와 원 v3 bytes/랭킹·기존382PDF/26판본을 보존한 gzip 전송9a6를 검증했다. 초기96,622B·active v4 96,788B/여유3,212B이며 frozen v1/v2/v3는99,376/98,661/99,450B다. 원CI의 build/deploy/notify와 복구 포장·업로드는 성공했지만 보존 단계는 목록4대3 불일치로 삭제 전에 실패했다. 실제HTTPS/공개Chrome과 별도 keep3 보존 수선을 확인했다. 원CI 결론은 failure로 유지한다. 장기 성장·물리 기기/전체 브라우저·native heap 상한 보장은 미완료다.",
+    "result": "공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1323,7 +1332,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261207T042659Z-6ca25723-61e2-48a1-8766-38f7b3f25659.md",
+    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1356,7 +1365,7 @@
       "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md"
     },
     "previous_current_reference": {
-      "revision": "9a6e1aad59d8cc7b4123d81ab43c0b13b7d124e9",
+      "revision": "e389d19cb7cca58f9d3f2d73ee9672bfd01af3b8",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/observation"
     }
@@ -1374,20 +1383,20 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음 기존12/7 18:30에 정상 게시 후 active v4 전체coverage·실제 공개source/캐시 호환과100000B 상한을 관찰한다. 새 실패가 없으면 기록 추가 분리를 주요 제품 작업으로 재개한다. v1/v2/v3 pin·원본13필드/행/순서/랭킹·PDF를 유지하며 장기 검색 성장과 실기기 관찰은 열린 상태로 둔다.",
+  "next_action": "공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "public_verified_original_CI_retention_failure_repaired",
+    "state": "public_v4_unchanged_prior_delivery_and_retention_repair_reused",
     "current_scheduled_step_at": "2026-12-07T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-07T18:30:00+09:00",
-    "next_review_at": "2026-12-07T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-08T05:30:00+09:00",
+    "next_review_at": "2026-12-08T05:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "다음 기존12/7 18:30에 정상 게시 후 active v4 전체coverage·실제 공개source/캐시 호환과100000B 상한을 관찰한다. 새 실패가 없으면 기록 추가 분리를 주요 제품 작업으로 재개한다. v1/v2/v3 pin·원본13필드/행/순서/랭킹·PDF를 유지하며 장기 검색 성장과 실기기 관찰은 열린 상태로 둔다.",
-    "run_reference": "operations/runs/20261207T042659Z-6ca25723-61e2-48a1-8766-38f7b3f25659.md",
-    "replan_reference": "operations/runs/20261207T042659Z-6ca25723-61e2-48a1-8766-38f7b3f25659.md",
-    "replan_reason": "13:30 P1 prefix 후보는400B 개선에 그쳐 미채택했다. 전체 자료를 보존하는 gzip 전송 한 건을 구현·검증했고, 기록 추가 분리와 관리 계약은 기존18:30으로 인계한다.",
-    "next_planning_reassessment_at": "2026-12-07T18:30:00+09:00",
+    "scheduled_step": "공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
+    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+    "replan_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+    "replan_reason": "12/7 18:30에 P1 새 회귀가 없음을 확인한 뒤 FCC의 완료 이력 한 분기를 추가 분리·복원 검증했다. 같은 일감의 다중 계보는 새 계약이 필요하다. 오래 지연된 관리 지원 계약을12/8 13:30 주요 작업으로 앞세우고 기록 확장은 후속 검토로 둔다.",
+    "next_planning_reassessment_at": "2026-12-08T13:30:00+09:00",
     "operating_order": 0
   },
   "historical_tuple_v2_acceptance_criteria": [
