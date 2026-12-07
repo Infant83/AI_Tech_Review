@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "article_id": "2026-10-06_quantum-quasiparticles-and-structured-computation",
+  "review_date": "2026-12-08",
+  "original_publication_date": "2026-10-06",
+  "scientific_evidence_cutoff": "2026-10-06",
+  "editorial_revision_date": "2026-12-08",
+  "base_commit": "bdbb1d1e5763bb418319dae2c098b26833231ef7",
+  "publication_status": "not_certified_by_this_record",
+  "status": "static_review_passed_runtime_and_visual_verification_not_certified",
+  "reviewer_role": "Independent source-builder static review",
+  "reviewer": "legacy1208_preflight",
+  "reviewed_builders": [
+    {
+      "file": "2026-10-06_quantum-quasiparticles-and-structured-computation/artifacts/build_review.mjs",
+      "sha256": "4a7332cb888c19c0971a41fd22c232010a7fe03137ed2262f3ab3a72d93669ec",
+      "bytes": 5800,
+      "scope": "Complete current source and diff from base; not executed by this reviewer."
+    },
+    {
+      "file": "2026-10-06_quantum-quasiparticles-and-structured-computation/artifacts/build_assets.py",
+      "sha256": "774a0e0babef4aba79ecf41fbd9f684213544aab2d91da5e66c8e5ec6150af57",
+      "bytes": 6475,
+      "scope": "Complete current source and diff from base; not executed by this reviewer."
+    },
+    {
+      "file": "2026-10-06_quantum-quasiparticles-and-structured-computation/artifacts/build_pdf.py",
+      "sha256": "e7d6ccb9dfd37d3366b03ccec2669cda4c8999c18c685d424731f9fd8221ded4",
+      "bytes": 9392,
+      "scope": "Complete current source and diff from base; not executed by this reviewer."
+    }
+  ],
+  "findings": [
+    {
+      "file": "build_review.mjs",
+      "result": "Saved public model provenance is rendered by the shared helper through an exactly-once manuscript token. Existing math-map guard, canonical language links, current journal name, original publication date and revision date are retained in the source-builder flow."
+    },
+    {
+      "file": "build_assets.py",
+      "result": "The font-only path subsets both manuscripts and rendered model disclosure, then returns before hero, diagram or equation generation; existing scientific graphics are preserved on that path."
+    },
+    {
+      "file": "build_pdf.py",
+      "result": "Source-hash-keyed MuPDF rasterization reads existing SVGs without rewriting their geometry; ref-N list IDs become ReportLab named destinations for retained citation links. Historical authoring note is labeled separately from current brand/revision metadata."
+    }
+  ],
+  "static_checks": {
+    "math_tokens_per_language": 45,
+    "existing_math_map_covers_all_tokens": true,
+    "unchanged_scientific_assets_from_base": 48,
+    "asset_breakdown": {
+      "equation_svgs": 45,
+      "explanatory_svgs": 2,
+      "math_map": 1
+    }
+  },
+  "remaining_static_blockers": [],
+  "required_separate_verification": [
+    "Actual isolated-runtime source builds and emitted saved-model disclosure",
+    "PDF internal/external link annotations",
+    "Every-page PDF visual review, Korean glyphs, inline/display math, tables, long references and footer/history dates",
+    "Generated/public asset integrity and actual deployment/live URLs"
+  ],
+  "not_performed": [
+    "Builder execution or PDF conversion/rendering by this reviewer",
+    "Font subsetting or generated-output inspection by this reviewer",
+    "Scientific experiment/source-code reproduction",
+    "Deployment or live-URL verification"
+  ]
+}

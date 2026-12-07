@@ -3,6 +3,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 import html
 import re
+import hashlib
+import fitz
 import subprocess
 import sys
 from PIL import Image as PILImage
@@ -63,9 +65,13 @@ class DOM(HTMLParser):
 def png(src):
     p=ROOT/'artifacts'/src
     if p.suffix!='.svg':return p
-    out=TEMP/(p.stem+'.png')
-    if not out.exists() or out.stat().st_mtime < p.stat().st_mtime:
-        subprocess.run(['inkscape',str(p),'--export-type=png',f'--export-filename={out}','--export-dpi=220'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    # Existing SVG paths/geometry are rasterized with the isolated MuPDF runtime.
+    # The private cache is keyed by source bytes, not checkout timestamps.
+    digest=hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    out=TEMP/(p.stem+'-'+digest+'.png')
+    if not out.exists():
+        with fitz.open(p) as drawing:
+            drawing[0].get_pixmap(matrix=fitz.Matrix(220/72,220/72),alpha=False).save(out)
     return out
 
 def inline(node):
@@ -124,7 +130,9 @@ def flow(node,lang):
     if node.tag=='ol':
         result=[]
         for i,c in enumerate((c for c in node.children if isinstance(c,Node) and c.tag=='li'),1):
-            result.append(Paragraph(str(i)+'. '+inline(c),STYLES['small']))
+            anchor=c.attrs.get('id','')
+            target=('<a name="'+html.escape(anchor,quote=True)+'"/>') if re.fullmatch(r'ref-\d+',anchor) else ''
+            result.append(Paragraph(target+str(i)+'. '+inline(c),STYLES['small']))
         return result
     if node.tag=='div' and cls=='footer':return []
     result=[]
@@ -134,7 +142,7 @@ def flow(node,lang):
 def footer(canvas,doc):
     canvas.saveState();canvas.setStrokeColor(LINE);canvas.line(51,40,A4[0]-51,40)
     canvas.setFont('Review',7.2);canvas.setFillColor(MUTED)
-    canvas.drawString(51,28,'AI Tech Review Letters · 2026-10-06')
+    canvas.drawString(51,28,'Agentic Tech Review Letters · 2026-10-06 · 2026-12-08')
     canvas.drawRightString(A4[0]-51,28,str(doc.page));canvas.restoreState()
 
 def main():
@@ -144,10 +152,10 @@ def main():
         main=parser.root.find_all('main')[0]
         story=flow(main,lang)
         story.extend([Spacer(1,18),HRFlowable(width='100%',color=LINE),Spacer(1,10)])
-        note=('책임편집: 김현중 · AI 보조 작성: OpenAI Codex Work Mode. 출처 검증, 한영 작성, 과학 감수와 도표·PDF 검수를 수행했다. 사람의 주제·게시 요청은 확인했으며 문장 단위 사람 검토나 논문의 독립 실험 재현은 수행하지 않았다. 핵심 5편은 동료평가 전이며 OLED 연결은 리뷰어 해석이다. 근거 확인일: 2026-10-06.' if lang=='ko' else 'Responsible editor: Hyun-Jung Kim. AI-assisted production: OpenAI Codex Work Mode. Primary-source checking, bilingual writing, scientific copyediting, and figure/PDF verification were performed. Topic and publication were requested by the editor; no line-by-line human approval or independent experimental reproduction was performed. The five core papers are preprints. OLED applications are reviewer interpretations. Evidence cutoff: 2026-10-06.')
+        note=('초판 작성 기록(2026-10-06). 책임편집: 김현중 · AI 보조 작성: OpenAI Codex Work Mode. 출처 검증, 한영 작성, 과학 감수와 도표·PDF 검수를 수행했다. 사람의 주제·게시 요청은 확인했으며 문장 단위 사람 검토나 논문의 독립 실험 재현은 수행하지 않았다. 핵심 5편은 동료평가 전이며 OLED 연결은 리뷰어 해석이다. 근거 확인일: 2026-10-06.' if lang=='ko' else 'Original authoring record (2026-10-06). Responsible editor: Hyun-Jung Kim. AI-assisted production: OpenAI Codex Work Mode. Primary-source checking, bilingual writing, scientific copyediting, and figure/PDF verification were performed. Topic and publication were requested by the editor; no line-by-line human approval or independent experimental reproduction was performed. The five core papers are preprints. OLED applications are reviewer interpretations. Evidence cutoff: 2026-10-06.')
         story.append(Paragraph(note,STYLES['small']))
         out=d/f'review_{lang}.pdf'
-        doc=SimpleDocTemplate(str(out),pagesize=A4,leftMargin=51,rightMargin=51,topMargin=48,bottomMargin=55,title=main.find_all('h1')[0].get_text(),author='Hyun-Jung Kim / AI Tech Review Letters')
+        doc=SimpleDocTemplate(str(out),pagesize=A4,leftMargin=51,rightMargin=51,topMargin=48,bottomMargin=55,title=main.find_all('h1')[0].get_text(),author='Hyun-Jung Kim / Agentic Tech Review Letters')
         doc.build(story,onFirstPage=footer,onLaterPages=footer)
         print(out.name,'created')
 

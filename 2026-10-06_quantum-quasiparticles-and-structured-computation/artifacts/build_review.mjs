@@ -1,18 +1,22 @@
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 const {marked}=await import(pathToFileURL(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'marked/lib/marked.esm.js')));
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const titles={ko:'엑시톤에서 최적해까지: 물리적 구조가 바꾸는 양자계산 비용',en:'From Excitons to Optimal Solutions: How Physical Structure Changes Quantum Resource Costs'};
 const desc={ko:'OLED에 연결되는 엑시톤·GW/BSE의 물리부터 내결함성 자원 절충, D-Wave 표본 다양성, 상태준비와 QML·오류정정의 검증 조건까지 풀어 설명합니다.',en:'An accessible technical review of excitons and GW/BSE, fault-tolerant resource tradeoffs, D-Wave sampling diversity, state preparation, and fair QML and QEC validation.'};
-const base='https://infant83.github.io/AI_Tech_Review/reviews/'+path.basename(root)+'/';
+const base='https://infant83.io/AI_Tech_Review/reviews/'+path.basename(root)+'/';
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const mathMap=JSON.parse(fs.readFileSync(path.join(root,'artifacts','math_map.json'),'utf8'));
 const fontLicense=fs.readFileSync(path.join(root,'artifacts','font-license.txt'),'utf8');
 const css='/* Embedded Noto Sans KR subset. (c) 2014-2021 Adobe, with Reserved Font Name Source.\n'+fontLicense.replaceAll('*/','')+'\n*/\n'+fs.readFileSync(path.join(root,'artifacts','font.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'artifacts','review.css'),'utf8');
 for(const lang of ['ko','en']){
   const ko=lang==='ko';
-  const src=fs.readFileSync(path.join(root,'reports',`review_${lang}.md`),'utf8');
+  const raw=fs.readFileSync(path.join(root,'reports',`review_${lang}.md`),'utf8');
+  if(raw.split('{{AI_MODEL_DISCLOSURE}}').length!==2)throw Error('Expected one saved-model disclosure token');
+  const disclosure=execFileSync(process.env.PYTHON || 'python3',['-c',"import json,sys; from scripts.ai_model_provenance import render_disclosure; print(render_disclosure(json.load(open(sys.argv[1])),sys.argv[2]))",path.join(root,'artifacts','ai-model-provenance.json'),lang],{cwd:path.dirname(root),encoding:'utf8'}).trim();
+  const src=raw.replace('{{AI_MODEL_DISCLOSURE}}',disclosure);
   const math=[];
   const protectedSource=src.replace(/\$\$([\s\S]*?)\$\$|\\\(([\s\S]*?)\\\)/g,(_,a,b)=>{
     const tex=(a||b).trim(),file=mathMap[tex];
@@ -32,7 +36,7 @@ for(const lang of ['ko','en']){
   body=body.slice(0,figEnd)+`<details class="toc"><summary>${ko?'내용 살펴보기':'Contents'}</summary><ol>${toc.join('')}</ol></details>`+body.slice(figEnd);
   const dir=path.join(root,'dist',ko?'':'en');fs.mkdirSync(dir,{recursive:true});
   const url=base+(ko?'':'en/'),other=base+(ko?'en/':'');
-  const content=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titles[lang])}</title><meta name="description" content="${esc(desc[lang])}"><link rel="stylesheet" href="review.css"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="ko" href="${base}"><link rel="alternate" hreflang="en" href="${base}en/"><link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:title" content="${esc(titles[lang])}"><meta property="og:description" content="${esc(desc[lang])}"><meta property="og:url" content="${url}"><meta property="og:type" content="article"><meta property="og:image" content="${base}hero.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${base}hero.webp"><meta name="author" content="${ko?'김현중':'Hyun-Jung Kim'}"><meta property="article:published_time" content="2026-10-06"></head><body><header><a class="brand" href="https://infant83.github.io/AI_Tech_Review/">AI TECH REVIEW LETTERS</a><div class="topline-actions"><nav class="language-switcher" aria-label="${ko?'언어':'Language'}"><span class="language-current" lang="${lang}" aria-current="page">${ko?'한국어':'English'}</span><a lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}" href="${other}">${ko?'English':'한국어'}</a></nav></div></header><main>${body}<div class="footer">AI Tech Review Letters · 2026-10-06</div></main></body></html>`;
+  const content=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titles[lang])}</title><meta name="description" content="${esc(desc[lang])}"><link rel="stylesheet" href="review.css"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="ko" href="${base}"><link rel="alternate" hreflang="en" href="${base}en/"><link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:title" content="${esc(titles[lang])}"><meta property="og:description" content="${esc(desc[lang])}"><meta property="og:url" content="${url}"><meta property="og:type" content="article"><meta property="og:image" content="${base}hero.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${base}hero.webp"><meta name="author" content="${ko?'김현중':'Hyun-Jung Kim'}"><meta property="article:published_time" content="2026-10-06"><meta property="article:modified_time" content="2026-12-08"></head><body><header><a class="brand" href="https://infant83.io/AI_Tech_Review/">AGENTIC TECH REVIEW LETTERS</a><div class="topline-actions"><nav class="language-switcher" aria-label="${ko?'언어':'Language'}"><span class="language-current" lang="${lang}" aria-current="page">${ko?'한국어':'English'}</span><a lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}" href="${other}">${ko?'English':'한국어'}</a></nav></div></header><main>${body}<div class="footer">Agentic Tech Review Letters · 2026-10-06 · ${ko?'편집 개정':'Editorial revision'} 2026-12-08</div></main></body></html>`;
   fs.writeFileSync(path.join(dir,'index.html'),content);
   fs.writeFileSync(path.join(dir,'review.css'),css);
   for(const file of ['hero.webp',`model_${lang}.svg`,...new Set([...content.matchAll(/src="(math_\d+\.svg)"/g)].map(m=>m[1]))])fs.copyFileSync(path.join(root,'artifacts',file),path.join(dir,file));

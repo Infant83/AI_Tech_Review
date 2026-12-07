@@ -8,7 +8,6 @@ import sys
 import subprocess
 from PIL import Image, ImageOps
 from fontTools import subset
-from matplotlib.mathtext import math_to_image
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'artifacts'
@@ -56,21 +55,32 @@ def diagram(lang):
     text(32, 493, '설명용 도표 · 논문의 자원추정이나 새 실험 결과를 재현한 그림이 아니다.' if ko else 'Teaching diagram · not a reproduced resource estimate or new experiment.', 18, '#58656d')
     return ''.join(out) + '</g></svg>'
 
+def subset_font(font_path):
+    texts = ''.join(p.read_text() for p in (ROOT / 'reports').glob('review_*.md'))
+    sys.path.insert(0,str(ROOT.parent))
+    from scripts.ai_model_provenance import render_disclosure
+    provenance=json.loads((ART/'ai-model-provenance.json').read_text())
+    texts += render_disclosure(provenance,'ko') + render_disclosure(provenance,'en')
+    options = subset.Options()
+    font = subset.load_font(str(font_path), options)
+    sub = subset.Subsetter(options=options)
+    sub.populate(text=texts + '김현중 책임편집 검증 범위 AI 보조 공개 게시 요청 문장 단위 사람 검토 없음 한영 번역 연구 도표 참고 링크 과학 감수 독립 재현 아님 물리 모형 전전자 배경 분극 상관을 유효량에 담는다 소수 전자 정공을 명시한다 논리 회로와 출력 모형의 고유값을 계산한다 물리오차 차폐 타당성 입력의 준비비용 상태의 겹침 대칭 인코딩 총 계산비용 오류정정 반복 후처리 설명용 도표 논문의 자원추정이나 새 실험 결과를 재현한 그림이 아니다 같은 계산 안에서도 검증은 세 갈래다 ' + ''.join(chr(i) for i in range(32,127)))
+    sub.subset(font)
+    subset.save_font(font, str(ART / 'review-font.ttf'), options)
+    font_data = base64.b64encode((ART / 'review-font.ttf').read_bytes()).decode()
+    (ART / 'font.css').write_text('@font-face{font-family:"Review Sans";src:url(data:font/ttf;base64,' + font_data + ') format("truetype");font-weight:100 900;font-display:swap;}')
+
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='--font-only':
+        subset_font(Path(sys.argv[2])); return
     if len(sys.argv) > 1:
         hero = Image.open(sys.argv[1]).convert('RGB')
         ImageOps.fit(hero, (1600, 900)).save(ART / 'hero.webp', quality=90, method=6)
     texts = ''.join(p.read_text() for p in (ROOT / 'reports').glob('review_*.md'))
     font_path = Path(sys.argv[2]) if len(sys.argv) > 2 else None
     if font_path:
-        options = subset.Options()
-        font = subset.load_font(str(font_path), options)
-        sub = subset.Subsetter(options=options)
-        sub.populate(text=texts + '김현중 책임편집 검증 범위 AI 보조 공개 게시 요청 문장 단위 사람 검토 없음 한영 번역 연구 도표 참고 링크 과학 감수 독립 재현 아님 물리 모형 전전자 배경 분극 상관을 유효량에 담는다 소수 전자 정공을 명시한다 논리 회로와 출력 모형의 고유값을 계산한다 물리오차 차폐 타당성 입력의 준비비용 상태의 겹침 대칭 인코딩 총 계산비용 오류정정 반복 후처리 설명용 도표 논문의 자원추정이나 새 실험 결과를 재현한 그림이 아니다 같은 계산 안에서도 검증은 세 갈래다 ' + ''.join(chr(i) for i in range(32,127)))
-        sub.subset(font)
-        subset.save_font(font, str(ART / 'review-font.ttf'), options)
-        font_data = base64.b64encode((ART / 'review-font.ttf').read_bytes()).decode()
-        (ART / 'font.css').write_text('@font-face{font-family:"Review Sans";src:url(data:font/ttf;base64,' + font_data + ') format("truetype");font-weight:100 900;font-display:swap;}')
+        subset_font(font_path)
+    from matplotlib.mathtext import math_to_image
     expressions = {}
     for lang in ['ko', 'en']:
         (ART / f'model_{lang}.svg').write_text(diagram(lang))

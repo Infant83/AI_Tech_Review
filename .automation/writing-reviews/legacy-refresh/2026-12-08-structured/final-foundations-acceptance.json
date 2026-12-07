@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "article_id": "2026-10-06_quantum-quasiparticles-and-structured-computation",
+  "review_date": "2026-12-08",
+  "original_publication_date": "2026-10-06",
+  "scientific_evidence_cutoff": "2026-10-06",
+  "editorial_revision_date": "2026-12-08",
+  "base_commit": "bdbb1d1e5763bb418319dae2c098b26833231ef7",
+  "publication_status": "not_certified_by_this_record",
+  "status": "accepted_at_recorded_main_science_scope",
+  "reviewer_role": "BSE and foundational primary-source/APS review",
+  "reviewer": "legacy1208_preflight",
+  "reviewed_manuscripts": [
+    {
+      "language": "ko",
+      "file": "2026-10-06_quantum-quasiparticles-and-structured-computation/reports/review_ko.md",
+      "sha256": "f557ad1230d8e90eeb0fd33005ea762f17f6b34bf3849604e028132e07af6359",
+      "bytes": 25727
+    },
+    {
+      "language": "en",
+      "file": "2026-10-06_quantum-quasiparticles-and-structured-computation/reports/review_en.md",
+      "sha256": "3847b6dd3bf737488401f5be1af6d74833c163eb72c0987baa944130ec13063d",
+      "bytes": 25292
+    }
+  ],
+  "read_scope": [
+    "Complete current KO/EN introduction and sections 1–3, BSE/GW explanatory equations, resource table, pedagogical cost ledger, references and authoring/history disclosure.",
+    "References 1–3 checked against primary source metadata and the selected source passages described below. Other references were checked structurally here; their scientific source review is recorded separately."
+  ],
+  "sources": [
+    {
+      "reference": 1,
+      "url": "https://arxiv.org/html/2610.02916v1",
+      "version": "v1",
+      "read_scope": "Abstract, metadata and introduction; complete II.1–II.2; III.1; III.3 block-encoding/QPE passages including Eq. 25; selected III.4–III.5 fitting/scaling passages; complete IV.1–IV.3 and Figs. 2–4 captions; Table 2; complete Appendix F; Appendix G introductory conditions and relevant diamond rows; selected conclusion.",
+      "limits": "Not all Appendices A–E or circuit formulas audited; source figure images not visually reviewed. Later v2 results were not substituted for original v1 evidence."
+    },
+    {
+      "reference": 2,
+      "url": "https://doi.org/10.1103/RevModPhys.74.601",
+      "read_scope": "Official bibliographic metadata, public abstract and one-page publisher reprint cover only.",
+      "limits": "Full Onida text unavailable and not read; no claim to an equation-by-equation Onida audit. GW/BSE background was additionally checked in the main v1 paper."
+    },
+    {
+      "reference": 3,
+      "url": "https://doi.org/10.22331/q-2019-07-12-163",
+      "author_version_url": "https://arxiv.org/pdf/1610.06546v3",
+      "read_scope": "Official metadata/abstract and selected 2019 author-version PDF passages: standard-form Definition 1, normalized projection, Sec. 2 Eqs. 2–7, Theorem 2 and LCU Eqs. 8–9.",
+      "limits": "No complete proof audit."
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "BSE-FIG3-CONDITIONS",
+      "result": "Both captions now specify Fig. 3, Sec. IV.2 and Appendix F, no space-group adaptation, THC fitting threshold 0.1 mEh MP2 energy error per primitive cell, and extrapolated N_k=1000 entries."
+    },
+    {
+      "id": "BSE-EQUATION-SCOPE",
+      "result": "Both schematic single-pair equations are explicitly scoped to static screening and the Tamm–Dancoff approximation."
+    }
+  ],
+  "resource_checks": {
+    "material": "diamond",
+    "electron_hole_pairs": 3,
+    "k_points": 1000,
+    "atoms": 2000,
+    "target_eigenvalue_precision_eV": 0.1,
+    "logical_qubits": [
+      33000,
+      266
+    ],
+    "bse_toffoli": [
+      550000000000.0,
+      20000000000000.0
+    ],
+    "full_hamiltonian_baseline_toffoli": [
+      3.7e+17,
+      4.2e+18
+    ],
+    "conditions": "Initial trial-state preparation excluded. BSE excitation energies and full-Hamiltonian total energies use different physical/basis approximations; no wall-time speedup or OLED device validation established."
+  },
+  "textual_checks": {
+    "math_tokens_per_language": 45,
+    "math_sequence_unchanged_from_base": true,
+    "first_citation_and_reference_anchor_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ko_en_reference_entries_identical": true
+  },
+  "remaining_required_corrections": [],
+  "not_performed": [
+    "Source-code or experiment reproduction",
+    "Full technical audit of every cited paper",
+    "Generated HTML/PDF rendering or visual approval",
+    "Human peer review or reader study",
+    "Deployment or live-URL verification"
+  ]
+}
