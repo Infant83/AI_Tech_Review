@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 78,
+  "record_version": 79,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-07T09:44:50.235863+00:00",
+  "updated_at": "2026-12-07T20:45:04.449062+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -272,7 +272,7 @@
     }
   },
   "verification": {
-    "status": "현재/원본 조회 계약을 FCC의 같은 완료분기로 확대했다. 기존CI이력과 같은 완료분기를 FCC 원판본/Pointer로 분리하고 모든 나머지 현재 값은 고정 B에 보존했다. 현재9a6 공개 metadata는 동일하며05:24의 별도 keep3 수선/최근3개·합2,706,136,050B는 당시 근거를 재사용했다. 다음12/8 05:30 새 용량·보존 신호만 확인한다. 기존 R2 결정/PR15·12/4 주간·12/1 월간과12/11·1/1 다음시각을 유지한다.",
+    "status": "현재f140 공개 metadata와 원CI 보존 실패/편집부의 별도 수선 완료를 인수했다. 새DRB/DQE와 structured 개정의 기존 게시 근거를 인수했다. 공개f140은3,051파일/논리1,005,163,554B·384PDF/26판본이며 기존 모든 경로가 있고 해당 글의 선언된 PDF3경로만 변경됐다. f140 보존 실패/별도 수선은 편집부의17:17 근거를 재사용했다. 다음13:30 새 용량·보존 신호를 확인하며 기존 R2 결정/PR15·주간12/4·월간12/1·다음12/11/1/1은 유지한다.",
     "checks": [
       "기존 후보 정리 도구 dry-run 성공; 계획·실제 삭제 0",
       "초기조사: 출판 원본·공개 파일·정리 도구·CI 코드 변경 없음",
@@ -396,27 +396,31 @@
       "provider_connection": "19시 기존 인계 화면은 여전히 정상 공급자 로그인/암호 입력 필요. 앞선 CLI 거절 뒤 계정/R2 접근·사용량/청구 복원을 확인한 새 근거 없음. 재시도·새 권한·인증 변경 없이 인계 유지."
     },
     "latest_public_footprint": {
-      "source_revision": "9a6e1aad59d8cc7b4123d81ab43c0b13b7d124e9",
-      "checked_at": "2026-12-07T09:33:18.978297Z",
-      "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
-      "artifact_files_excluding_release": 3044,
-      "artifact_bytes_excluding_release": 1001163975,
-      "release_metadata_bytes": 1561493,
-      "all_public_files_including_release": 3045,
-      "all_public_logical_bytes_including_release": 1002725468,
-      "PDF_paths": 382,
+      "source_revision": "f1400539b5fdbf57a2cf1eebaa466bf3ec28f734",
+      "checked_at": "2026-12-07T20:32:27.593910Z",
+      "run_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
+      "artifact_files_excluding_release": 3050,
+      "artifact_bytes_excluding_release": 1003598971,
+      "release_metadata_bytes": 1564583,
+      "all_public_files_including_release": 3051,
+      "all_public_logical_bytes_including_release": 1005163554,
+      "PDF_paths": 384,
       "edition_paths": 26,
       "catalog_articles": 111,
-      "scope": "Fresh exact release/catalog bytes equal accepted9a6; complete sealed metadata reused. No fresh assets/PDF/body, gzip measurement, providerquota/cost or backup enumeration. Filtered recovery sum retains separate05:24 receipt timestamp.",
-      "source_bound_candidate_table_snapshot_exact": true,
-      "all382_PDF_and26_edition_metadata_preserved": true,
-      "manual_recovery_retention_apply_runs": 1,
-      "recovery_artifacts_deleted_count": 1,
-      "public_file_deletions_source_deploy_notify_reruns_PDF_downloads_R2_activation": 0,
+      "all_prior_artifact_paths_retained": true,
+      "changed_prior_PDF_paths": [
+        "reviews/2026-10-06_quantum-quasiparticles-and-structured-computation/en/review_en.pdf",
+        "reviews/2026-10-06_quantum-quasiparticles-and-structured-computation/review_en.pdf",
+        "reviews/2026-10-06_quantum-quasiparticles-and-structured-computation/review_ko.pdf"
+      ],
+      "changed_PDF_scope": "Three declared existing structured-review PDF routes; publication changes and scientific/PDF approval remain AEDAUT evidence. No fresh PDF body downloads by this audit.",
       "current_account_quota_or_cost_measured": false,
-      "filtered_recovery_metadata_sum_measured": true,
-      "filtered_recovery_metadata_sum_bytes": 2706136050,
-      "filtered_recovery_metadata_checked_at": "2026-12-07T05:24:14.637649+00:00"
+      "new_backup_metadata_enumeration_or_sum_measured": false,
+      "current_backup_sum_bytes": null,
+      "retention_three_copy_proof_reference": ".automation/writing-reviews/legacy-refresh/2026-12-08-structured/operations-handoff.json",
+      "retention_proof_checked_at": "2026-12-07T17:17:50.353633+00:00",
+      "manual_retention_apply_reruns_source_deploy_notify_DB_restore_R2_activation_this_round": 0,
+      "scope": "Fresh complete sealed metadata/source/catalog binding and source-bound smallCI summary only; no fullbinary/device/providerquota or restore claim."
     },
     "editorial_pdf_exclusion_boundary": {
       "run_reference": "operations/runs/20261114T020235Z-677211c3-6aa1-4b1b-89b5-e3429cb48e26.md",
@@ -1644,12 +1648,27 @@
       "net_logical_bytes_increase": 1215,
       "real_RAM_tokens_speed_or_physical_savings_measured": false,
       "new_site_runtime_build_deploy_or_backup_deletion": false
+    },
+    "previous_footprint_reference_20261208_dawn": {
+      "revision": "1c7efd0f6a4d5d80610c14ae9aaa67f4112b5af7",
+      "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
+      "pointer": "/verification/latest_public_footprint"
+    },
+    "dawn_20261208": {
+      "run_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
+      "original_f140_workflow_conclusion": "failure",
+      "original_guard_reason": "incomplete_metadata4vs3",
+      "original_delete_attempted": 0,
+      "separate_guarded_repair_completed_before_this_round": true,
+      "repeat_repair_or_retention_policy_source_change": false,
+      "actual_PDF_bodies_or_quota_cost_measured": false,
+      "weekly_monthly_evidence_reused": true
     }
   },
   "observation": {
-    "status": "두 번째 일감의 원판본 보존·현재와 과거 조회 분리·공개 변경 없음",
-    "period": "2026-12-07T09:44:50.235863+00:00",
-    "result": "기존CI이력과 같은 완료분기를 FCC 원판본/Pointer로 분리하고 모든 나머지 현재 값은 고정 B에 보존했다. 현재9a6 공개 metadata는 동일하며05:24의 별도 keep3 수선/최근3개·합2,706,136,050B는 당시 근거를 재사용했다. 다음12/8 05:30 새 용량·보존 신호만 확인한다. 기존 R2 결정/PR15·12/4 주간·12/1 월간과12/11·1/1 다음시각을 유지한다.",
+    "status": "새 공개 용량 metadata·선언된 기존PDF개정·별도 보존 수선 인수",
+    "period": "2026-12-07T20:45:04.449062+00:00",
+    "result": "새DRB/DQE와 structured 개정의 기존 게시 근거를 인수했다. 공개f140은3,051파일/논리1,005,163,554B·384PDF/26판본이며 기존 모든 경로가 있고 해당 글의 선언된 PDF3경로만 변경됐다. f140 보존 실패/별도 수선은 편집부의17:17 근거를 재사용했다. 다음13:30 새 용량·보존 신호를 확인하며 기존 R2 결정/PR15·주간12/4·월간12/1·다음12/11/1/1은 유지한다.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -2272,7 +2291,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+    "run_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -2784,7 +2803,7 @@
       "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md"
     },
     "previous_current_reference": {
-      "revision": "efc404b3640b1f96fd587303756a4a0bdc0faeba",
+      "revision": "1c7efd0f6a4d5d80610c14ae9aaa67f4112b5af7",
       "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
       "pointer": "/observation"
     }
@@ -2811,17 +2830,17 @@
     },
     "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "기존CI이력과 같은 완료분기를 FCC 원판본/Pointer로 분리하고 모든 나머지 현재 값은 고정 B에 보존했다. 현재9a6 공개 metadata는 동일하며05:24의 별도 keep3 수선/최근3개·합2,706,136,050B는 당시 근거를 재사용했다. 다음12/8 05:30 새 용량·보존 신호만 확인한다. 기존 R2 결정/PR15·12/4 주간·12/1 월간과12/11·1/1 다음시각을 유지한다.",
+  "next_action": "새DRB/DQE와 structured 개정의 기존 게시 근거를 인수했다. 공개f140은3,051파일/논리1,005,163,554B·384PDF/26판본이며 기존 모든 경로가 있고 해당 글의 선언된 PDF3경로만 변경됐다. f140 보존 실패/별도 수선은 편집부의17:17 근거를 재사용했다. 다음13:30 새 용량·보존 신호를 확인하며 기존 R2 결정/PR15·주간12/4·월간12/1·다음12/11/1/1은 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "new_R2_usage_billing_decision_pending_PR_wording_unintegrated",
-    "next_scheduled_step_at": "2026-12-08T05:30:00+09:00",
-    "next_review_at": "2026-12-08T05:30:00+09:00",
-    "scheduled_step": "기존CI이력과 같은 완료분기를 FCC 원판본/Pointer로 분리하고 모든 나머지 현재 값은 고정 B에 보존했다. 현재9a6 공개 metadata는 동일하며05:24의 별도 keep3 수선/최근3개·합2,706,136,050B는 당시 근거를 재사용했다. 다음12/8 05:30 새 용량·보존 신호만 확인한다. 기존 R2 결정/PR15·12/4 주간·12/1 월간과12/11·1/1 다음시각을 유지한다.",
-    "replan_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
-    "replan_reason": "12/7 18:30에 P1 새 회귀가 없음을 확인한 뒤 FCC의 완료 이력 한 분기를 추가 분리·복원 검증했다. 같은 일감의 다중 계보는 새 계약이 필요하다. 오래 지연된 관리 지원 계약을12/8 13:30 주요 작업으로 앞세우고 기록 확장은 후속 검토로 둔다.",
-    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+    "next_scheduled_step_at": "2026-12-08T13:30:00+09:00",
+    "next_review_at": "2026-12-08T13:30:00+09:00",
+    "scheduled_step": "새DRB/DQE와 structured 개정의 기존 게시 근거를 인수했다. 공개f140은3,051파일/논리1,005,163,554B·384PDF/26판본이며 기존 모든 경로가 있고 해당 글의 선언된 PDF3경로만 변경됐다. f140 보존 실패/별도 수선은 편집부의17:17 근거를 재사용했다. 다음13:30 새 용량·보존 신호를 확인하며 기존 R2 결정/PR15·주간12/4·월간12/1·다음12/11/1/1은 유지한다.",
+    "replan_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
+    "replan_reason": "05:30는 새 운영 신호/기존 게시 인수만 수행했다. 새 미해결이나 한도 거절이 없어13:30 관리 지원 계약 주요 작업·기록 계약 후속 순서를 유지한다.",
+    "run_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -2833,7 +2852,7 @@
     "integration_pending": false,
     "local_minimum_delivery_completed": true,
     "weekly_structure_review_at": "2026-12-04T13:30:00+09:00",
-    "external_storage_next_review_at": "2026-12-08T05:30:00+09:00",
+    "external_storage_next_review_at": "2026-12-08T13:30:00+09:00",
     "retention_guard_next_observation": "next_existing_normal_publication_or_new_failure",
     "retention_guard_first_actual_CI_observation_reference": "operations/runs/20261122T015838Z-3ba14e8e-9790-4e31-8554-905ccfcb168d.md",
     "current_footprint_reference": "verification/latest_public_footprint; prior immutable B reference at verification/previous_public_footprint_reference",

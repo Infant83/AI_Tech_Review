@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 25,
+  "record_version": 26,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-07T09:44:50.235863+00:00",
+  "updated_at": "2026-12-07T20:45:04.449062+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -381,7 +381,7 @@
     }
   },
   "verification": {
-    "status": "공개9a6의 release/catalog가 기존 수락본과 정확히 같아 v4 예산·자료 보존 근거를 재사용한다. 공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
+    "status": "현재f140 active v4는97,168B/여유2,832B·초기97,156B다. 기존100000B gate를 통과했고98k 검토선까지832B가 남는다. 99,450B는 frozen v3이며 현재 active 수치가 아니다. 현재행수 미추출·장기성장/실기기는 미완료다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -1281,13 +1281,37 @@
       "active_v4_prior_CI_bytes_reused": 96788,
       "new_gzip_assets_build_or_browser_measurement": false,
       "new_natural_content_publication": false
+    },
+    "dawn_20261208": {
+      "run_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
+      "current_public_source": "f1400539b5fdbf57a2cf1eebaa466bf3ec28f734",
+      "current_CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47871183030",
+      "selected_validation_at": "2026-12-07T20:33:25.952937Z",
+      "source_provider_digest_size_CRC_exact_members_schema_verified": true,
+      "small_ZIP_bytes": 5823,
+      "active_search_format": "v4",
+      "active_gzip_bytes": 97168,
+      "hard_headroom": 2832,
+      "review98000_headroom": 832,
+      "initial_max_gzip": 97156,
+      "initial_hard_headroom": 2844,
+      "frozen_v1_v2_v3_gzip": [
+        99376,
+        98661,
+        99450
+      ],
+      "current_search_rows": null,
+      "row_count_scope": "Bounded report does not provide row count; current data body was not fetched.",
+      "all6_current_paths_present_runtime_and_legacy_pins_metadata_unchanged": true,
+      "new_local_build_browser_asset_or_PDF_body_checks": false,
+      "original_f140_retention_failure_and_separate_repair_distinct": true
     }
   },
   "observation": {
-    "status": "공개 v4 동일·새 회귀 없음·기존 전달/보존 수선 근거 재사용",
-    "period": "2026-12-07T09:44:50.235863+00:00",
+    "status": "현재active v4 소형CI/공개metadata 확인·한도 내 성장 관찰",
+    "period": "2026-12-07T20:45:04.449062+00:00",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
+    "result": "현재f140의 정확한 소형CI 검증에서 active v4 97,168B/여유2,832B·98k검토여유832B, 초기97,156B/여유2,844B를 확인했다. frozen v1/v2/v3는99,376/98,661/99,450B이며 current가 아니다. 다음13:30 새 게시/거절·coverage와 한도를 관찰한다. 현재행수 미추출·장기성장·실기기는 미완료이며 관리 지원 계약 우선순위를 유지한다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1332,7 +1356,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
+    "run_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1365,7 +1389,7 @@
       "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md"
     },
     "previous_current_reference": {
-      "revision": "e389d19cb7cca58f9d3f2d73ee9672bfd01af3b8",
+      "revision": "1c7efd0f6a4d5d80610c14ae9aaa67f4112b5af7",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/observation"
     }
@@ -1383,19 +1407,19 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
+  "next_action": "현재f140의 정확한 소형CI 검증에서 active v4 97,168B/여유2,832B·98k검토여유832B, 초기97,156B/여유2,844B를 확인했다. frozen v1/v2/v3는99,376/98,661/99,450B이며 current가 아니다. 다음13:30 새 게시/거절·coverage와 한도를 관찰한다. 현재행수 미추출·장기성장·실기기는 미완료이며 관리 지원 계약 우선순위를 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "public_v4_unchanged_prior_delivery_and_retention_repair_reused",
+    "state": "f140_v4_current_measured_under_98000_review_line",
     "current_scheduled_step_at": "2026-12-07T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-08T05:30:00+09:00",
-    "next_review_at": "2026-12-08T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-08T13:30:00+09:00",
+    "next_review_at": "2026-12-08T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "공개9a6 source/release/catalog의 동일성으로 기존 v4 전체경로96,788B·여유3,212B와 초기96,622B 근거를 재사용했다. 새 자연 게시가 없어 재생성/브라우저를 반복하지 않았다. 다음12/8 05:30 새 게시·거절·coverage·캐시 회귀와 기존 상한만 확인하며 장기 성장·실기기는 열린 상태다.",
-    "run_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
-    "replan_reference": "operations/runs/20261207T092905Z-07a858d7-2d2f-480e-8c74-ae42fccb6de9.md",
-    "replan_reason": "12/7 18:30에 P1 새 회귀가 없음을 확인한 뒤 FCC의 완료 이력 한 분기를 추가 분리·복원 검증했다. 같은 일감의 다중 계보는 새 계약이 필요하다. 오래 지연된 관리 지원 계약을12/8 13:30 주요 작업으로 앞세우고 기록 확장은 후속 검토로 둔다.",
+    "scheduled_step": "현재f140의 정확한 소형CI 검증에서 active v4 97,168B/여유2,832B·98k검토여유832B, 초기97,156B/여유2,844B를 확인했다. frozen v1/v2/v3는99,376/98,661/99,450B이며 current가 아니다. 다음13:30 새 게시/거절·coverage와 한도를 관찰한다. 현재행수 미추출·장기성장·실기기는 미완료이며 관리 지원 계약 우선순위를 유지한다.",
+    "run_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
+    "replan_reference": "operations/runs/20261207T202814Z-17cae039-0b76-484c-be51-737b2a94d9c2.md",
+    "replan_reason": "05:30는 새 운영 신호/기존 게시 인수만 수행했다. 새 미해결이나 한도 거절이 없어13:30 관리 지원 계약 주요 작업·기록 계약 후속 순서를 유지한다.",
     "next_planning_reassessment_at": "2026-12-08T13:30:00+09:00",
     "operating_order": 0
   },
