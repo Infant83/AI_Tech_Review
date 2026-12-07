@@ -1,0 +1,139 @@
+{
+  "issue_date": "2026-12-07",
+  "reviewed_on": "2026-12-07",
+  "original_pages_reviewed": 2,
+  "original_pages_visually_reviewed": 2,
+  "primary": {
+    "citation": "M. Quartey, O. Kerppo, O. Niemimäki, W. Steadman, L. T. Zhang, and V. Lahtinen, Quantum hardware measurement experiments for the lattice Boltzmann method, arXiv:2612.05814v1 [quant-ph] (2026).",
+    "version": "v1",
+    "submitted_at_utc": "2026-12-03T14:33:49Z",
+    "read_scope": "Full sections I–VI, equations 1–15, Table 1 and captions 1–9; figure images not visually inspected.",
+    "table1": [
+      {
+        "backend": "IBM ibm_boston",
+        "execution": "real superconducting QPU",
+        "energy": 0.0631,
+        "energy_se": 0.003,
+        "relative_deviation_pct": -9.09,
+        "relative_se_pct": 4.32,
+        "retention": 0.0766,
+        "two_qubit_gates": 461,
+        "conditions": "Pauli twirling and dynamical decoupling"
+      },
+      {
+        "backend": "IQM Emerald",
+        "execution": "real superconducting QPU",
+        "energy": 0.0635,
+        "energy_se": 0.0032,
+        "relative_deviation_pct": -8.61,
+        "relative_se_pct": 4.64,
+        "retention": 0.0878,
+        "two_qubit_gates": 447
+      },
+      {
+        "backend": "Quantinuum H2-1",
+        "execution": "real trapped-ion QPU",
+        "energy": 0.0685,
+        "energy_se": 0.0029,
+        "relative_deviation_pct": -1.41,
+        "relative_se_pct": 4.15,
+        "retention": 0.0791,
+        "two_qubit_gates": 222
+      },
+      {
+        "backend": "Quantinuum H2-Emulator",
+        "execution": "classical noisy emulator",
+        "energy": 0.0657,
+        "energy_se": 0.0028,
+        "relative_deviation_pct": -5.34,
+        "relative_se_pct": 4.05,
+        "retention": 0.0853,
+        "two_qubit_gates": 222
+      },
+      {
+        "backend": "Aer noiseless",
+        "execution": "classical noiseless simulator with sampled shots",
+        "energy": 0.0673,
+        "energy_se": 0.0027,
+        "relative_deviation_pct": -3.14,
+        "relative_se_pct": 3.94,
+        "retention": 0.0751,
+        "two_qubit_gates": null
+      }
+    ],
+    "shot_budget": {
+      "T1_shots": 10000,
+      "T3_shots_approx": 600000,
+      "ratio_approx": 60,
+      "type": "Shot-budget estimate from variance model, not actual elapsed-time measurement or quantum speedup."
+    },
+    "source_internal_cautions": [
+      {
+        "location": "Eq. 8 versus Eq. 7; confirmed HTML MathML alttext",
+        "issue": "Eq. 8 displays density and velocity weights without the s^2 factors that Eq. 7 defines. Reported baseline variance 0.0785 is consistent with Eq. 7 weights and s^2=4, not blindly copying Eq. 8 as printed.",
+        "action": "Omit the variance equation from routine briefing; retain verified reported shot-budget conditions. No author erratum claimed."
+      },
+      {
+        "location": "V.3.1 first paragraph versus Figure 8 caption/formula and next paragraph",
+        "issue": "Sentence says one qubit per doubling of square side, but n_total=8+2log2N and 12-to-20 increase from N=4-to-64 imply two qubits per doubling of both axes.",
+        "action": "Use explicit validated counts or logarithmic growth statement; do not repeat one-qubit sentence."
+      }
+    ]
+  },
+  "secondary": [
+    {
+      "citation": "E. Pelofske, Benchmarking two analog quantum computer modalities with quantum annealing of maximum independent set problems, arXiv:2611.40254v1 (2026).",
+      "version": "v1",
+      "submitted_utc": "2026-11-30T01:33:52Z",
+      "read_scope": "Abstract, main text I-IV, Table 1, Figs. 1-3 captions, Appendices A-B and data availability. References scanned for data/code. No raw-data download or reanalysis.",
+      "checks": [
+        "Nine unit-disk graphs. Largest243 vertices,838 edges,exact classical tensor-network MIS64; Advantage2_system1 best64,Aquila55.",
+        "Table1 aggregates90,000 Advantage2 shots over9 anneal times versus40,000 Aquila shots over4;10,000/config. Valid retention for243-node case0.1678 versus0.0176.",
+        "Discarded broken chains versus invalid missing-atom initial configurations; quality statistics conditional on feasible postselection. No classical repair.",
+        "Paper explicitly says classical tensor networks solve these small sparse instances efficiently and quantum devices give no speedup here. Full device-to-device wall time unavailable."
+      ],
+      "code_data_status": "Bloqade.jl and GenericTensorNetworks.jl are cited tools. Paper reports Zenodo raw data; DOI endpoint unavailable via web. Nothing executed.",
+      "urls": {
+        "metadata": "https://arxiv.org/abs/2611.40254v1",
+        "full_text": "https://arxiv.org/html/2611.40254v1#S2.T1",
+        "reported_raw_data": "https://doi.org/10.5281/zenodo.24664711"
+      }
+    },
+    {
+      "citation": "N. Carmel and N. H. Lindner, The computational reach of classical analogues of Hamiltonian decoded quantum interferometry, arXiv:2612.04667v1 (2026).",
+      "version": "v1",
+      "submitted_utc": "2026-12-02T21:47:52Z",
+      "read_scope": "Abstract/introduction/TableI; IV.A access and approximation; IV.B code condition; V relevant observable identities; VI graph/block MPS construction/proof passages; VII limits; availability and ref52. Other appendices not fully audited. Remote PDF text only; HTML404.",
+      "checks": [
+        "Degree-ell pilot MPS rank at most ell+1 under specific anticommutation ordering/block-boundary conditions. Block local dimension2^M matters; M=O(log m) for efficient class.",
+        "Efficient classical construction/access and task-specific distance/decoding required:partition function d>2ell;known-kappa-term Pauli expectation d>2ell+kappa;unknown decomposition ordinary decoder d>4ell.",
+        "No generic molecular-H guarantee or active-space numerical speedup established. DQB active-space contraction suggestion is future work."
+      ],
+      "code_data_status": "Author-linked releasev1.0.0 verified, shortcommit9a2f80b; publication and code/data for Figs1/5. Repository contents not independently audited or executed.",
+      "urls": {
+        "metadata": "https://arxiv.org/abs/2612.04667v1",
+        "full_text": "https://arxiv.org/pdf/2612.04667v1",
+        "official_release": "https://github.com/nadavcarmeltechnion/classical_reach_pilot_HDQI/releases/tag/v1.0.0"
+      }
+    },
+    {
+      "citation": "M. Raffel, A. Mote, A. Goyal, and L. Chen, SpeedForce: Hardware-aligned message passing for neural network interatomic potentials, arXiv:2612.04770v1 (2026).",
+      "version": "v1",
+      "submitted_utc": "2026-12-03T00:36:58Z",
+      "read_scope": "Abstract/introduction;6.2 inference/memory and Figs2-3;6.4 synthetic fusion setup;AppendixC dataset/baseline/scaling setup;AppendixD checkpointing. Kernel mathematics not fully audited. Metadata and external code links checked.",
+      "checks": [
+        "412,776-atom periodic BPH zeolite,5-Angstrom cutoff,single80GBNVIDIAH100,about402ms energy+force inference. Largest baseline success47,040;GrACE not uniquely sole model successful at that size.",
+        "First98-atom testframe replicated;cached GPU graphs reused on unchanged structure,5 warm-ups then mean20 timed evaluations. Graph rebuilding and MD integration/other trajectory overhead excluded.",
+        "Float32 stated only for separate RTX5090 synthetic fusion ablation; H100 scaling precision not explicitly stated in reviewed text. Do not label402ms FP32.",
+        "Separate checkpointing reaches1,016,064 atoms;402ms main run is noncheckpointed. Not universal capacity, excited-state accuracy, full-MD or DFT acceleration."
+      ],
+      "code_data_status": "HTML links baseline repositories, no author SpeedForce repository identified. No implementation executed or own-code license verified.",
+      "urls": {
+        "metadata": "https://arxiv.org/abs/2612.04770v1",
+        "full_text": "https://arxiv.org/html/2612.04770v1"
+      }
+    }
+  ],
+  "independent_reproduction": false,
+  "human_peer_review": false
+}

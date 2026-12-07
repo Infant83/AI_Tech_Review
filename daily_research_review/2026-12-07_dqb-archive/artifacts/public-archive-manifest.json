@@ -1,0 +1,97 @@
+{
+  "issue_date": "2026-12-07",
+  "edition_date": "2026-12-07",
+  "source_pages": 2,
+  "source_sha256": "abd35d76146764e4204a3ba2dafa687e45e69e5898279c72d249d2db8f2a6456",
+  "source_audit_complete": true,
+  "source_name": "Daily Quantum Brief",
+  "original_uri_count": 8,
+  "omitted_original_uris": [],
+  "ai_provenance": "artifacts/ai-model-provenance.json",
+  "reproduction_performed": false,
+  "redaction_regions": {
+    "1": [
+      [
+        43,
+        630,
+        552,
+        670
+      ]
+    ]
+  },
+  "text_replacements": [],
+  "pdf_subject": "Acoustic-energy measurement and postselection shot budgets; MIS benchmark conditions, conditional HDQI classical reach, and cached-graph interatomic inference",
+  "edition_notes": [
+    "원호 12월 7일의 과학 본문 2쪽·자체 도표·과학 URI 8개·원 제호와 저자 메타데이터를 보존했다. 개인 자료의 수신·검색 경위를 담은 마지막 문단은 실제 삭제했다. 아래에 원문 대조 결과와 정식 서지를 더했다. 공개 편집·추가 근거 기준일은 2026년 12월 7일이다.",
+    "Quartey 등의 격자 볼츠만 실험[1]은 주기 경계의 2차원 선형 음향 모형에서 한 격자점에 밀도 펄스를 두고 시작한다. 전체 음향 에너지는 이 진폭 부호화에서 계산 기저에 대각인 관측량이다. 보조 큐비트의 성공 조건과 밀도·속도 성분을 읽으면 전체 격자장의 복원이 필요하지 않다. 추정에는 실패한 샷까지 포함한 전체 시도 횟수를 분모로 쓴 확률과 초기 부호화의 정규화와 비유니터리 회로 삽입에서 생기는 전체 배율이 필요하다. 살아남은 샷의 성분 비율만으로 원 에너지를 얻는 것은 아니다.",
+    "그림 1은 [1] 표 1의 4×4 격자·시간 1단계·장치별 1만 샷 조건이다. IBM Boston, IQM Emerald, Quantinuum H2-1의 상대 에너지 편차는 각각 −9.09±4.32%, −8.61±4.64%, −1.41±4.15%다. 가로선은 샷 표본의 ±1 표준오차이며, 원 논문 그림 7의 95% 구간과 구분한다. 아래 두 행은 H2 잡음 에뮬레이터와 무잡음 Aer의 고전 모사다. 한 번의 실행에서 얻은 통계 오차막대는 장치의 날짜별 편향·보정 오차를 모두 포함하지 않는다.",
+    "이상적인 후선택 통과율은 1·2·3단계에서 약 7.6%·0.52%·0.11%다[1]. 상대 표준오차 4%를 유지할 때 저자가 산정한 샷 예산은 약 1만 회에서 60만 회로 늘어난다. 약 60배는 샷 예산의 추정이며 실행시간 실측이 아니다. 다단계 실제 장치 결과는 IBM Boston이고 H2는 잡음 에뮬레이터다. 샷 수를 늘려도 잡음에 의한 기대값 편향은 자동으로 사라지지 않는다. 큰 격자의 상태벡터·표본 검증과 실제 장치의 실험 범위도 구별한다.",
+    "Pelofske의 독립집합 비교[2]는 중성원자 배치에 맞는 단위원판 그래프 9개를 쓴다. 가장 큰 243정점 사례의 정확한 고전 해와 Advantage2의 최선 유효 해는 64, Aquila는 55다. 표 1은 설정당 1만 샷을 서로 다른 어닐링 시간에 모아 각각 총 9만·4만 샷을 비교한다. 이 사례의 유효 표본 비율은 각각 약 0.1678·0.0176이다. 유효 해 조건과 버린 표본이 다르므로 같은 총비용 비교로 읽을 수 없다. 이 작은 사례에서는 효율적인 고전 텐서망 대비 양자 가속도 보고하지 않는다.",
+    "Carmel·Lindner의 HDQI 이론[3]에서는 특정 반교환 그래프·블록 경계 조건에서 차수 ℓ 필터의 보조 상태를 결합 차원 최대 ℓ+1의 MPS로 표현한다. 블록의 국소 차원, 효율적인 고전 구성·접근, 관측량별 코드 거리와 복호 조건도 계산 비용을 좌우한다. 모든 분자 해밀토니언에 적용되는 일반 명제가 아니다. 원호의 활성 공간 제안은 후속 검증 과제다. 저자 공식 v1.0.0 코드 공개는 확인했으나 내용을 전면 감사하거나 실행하지 않았다.",
+    "SpeedForce[4]의 412,776원자·약 402 ms는 80 GB H100 한 장에서 고정된 주기 BPH 제올라이트의 에너지·힘을 추론한 조건이다. GPU 그래프를 캐시하고 워밍업 5회 뒤 20회 평균을 냈으며 그래프 재구성과 MD 적분·전체 궤적 비용은 제외한다. H100 측정의 수치 정밀도는 대조한 본문에 명시되어 있지 않다. 비교 모델의 최대 성공 크기 47,040원자와 함께 읽되 OLED 여기상태 정확도·전체 MD 비용·DFT 대비 가속으로 확장하지 않는다. 네 자료는 확인한 arXiv 메타데이터상 v1 프리프린트다."
+  ],
+  "rights_note": "그림 1은 [1] 표 1의 사실값과 샷 표준오차를 DQB 자체 점·가로선으로 재작성했으며 원 논문의 그림 디자인을 복제하지 않았다. 원호 크레딧·과학 링크·수정 기록을 보존한다. arXiv의 비독점 배포 조건만으로 원그림·전문·코드의 포괄적 재사용 허가를 추정하지 않는다. 원 논문 전문·원그림·코드는 동봉하지 않는다.",
+  "figure_provenance": [
+    {
+      "item": "Figure 1",
+      "kind": "Independent DQB redraw of Table 1 relative acoustic-energy deviations and one-standard-error intervals",
+      "source_reference": 1,
+      "source_figure_copied": false,
+      "grid": "4x4",
+      "time_steps": 1,
+      "shots_per_backend": 10000,
+      "values_pct": [
+        -9.09,
+        -8.61,
+        -1.41,
+        -5.34,
+        -3.14
+      ],
+      "one_SE_pct": [
+        4.32,
+        4.64,
+        4.15,
+        4.05,
+        3.94
+      ],
+      "physical_QPU_rows": [
+        1,
+        2,
+        3
+      ],
+      "classical_simulation_rows": [
+        4,
+        5
+      ],
+      "plot_axes_values_placement_preserved": true
+    }
+  ],
+  "references": [
+    {
+      "number": 1,
+      "citation": "M. Quartey, O. Kerppo, O. Niemimäki, W. Steadman, L. T. Zhang, and V. Lahtinen, Quantum hardware measurement experiments for the lattice Boltzmann method, arXiv:2612.05814v1 [quant-ph] (2026).",
+      "locator": "arXiv:2612.05814v1",
+      "url": "https://arxiv.org/html/2612.05814v1"
+    },
+    {
+      "number": 2,
+      "citation": "E. Pelofske, Benchmarking two analog quantum computer modalities with quantum annealing of maximum independent set problems, arXiv:2611.40254v1 (2026).",
+      "locator": "arXiv:2611.40254v1",
+      "url": "https://arxiv.org/html/2611.40254v1#S2.T1"
+    },
+    {
+      "number": 3,
+      "citation": "N. Carmel and N. H. Lindner, The computational reach of classical analogues of Hamiltonian decoded quantum interferometry, arXiv:2612.04667v1 (2026).",
+      "locator": "arXiv:2612.04667v1",
+      "url": "https://arxiv.org/pdf/2612.04667v1"
+    },
+    {
+      "number": 4,
+      "citation": "M. Raffel, A. Mote, A. Goyal, and L. Chen, SpeedForce: Hardware-aligned message passing for neural network interatomic potentials, arXiv:2612.04770v1 (2026).",
+      "locator": "arXiv:2612.04770v1",
+      "url": "https://arxiv.org/html/2612.04770v1"
+    }
+  ],
+  "editorial_credit": "공개판 책임 편집: 김현중 · AI 보조 · 편집·추가 근거 기준일 2026-12-07",
+  "production_disclosure": "책임 편집자는 김현중이다. {{AI_MODEL_DISCLOSURE}} root는 원 DQB 두 쪽 전체를 읽고 시각 확인했으며 공개판과 한영 편집글을 편집했다. dqb1207_research는 주 논문 전체 본문·표 1·식·그림 캡션과 판본, 기존 글의 연결을 대조했다. dqb1207_secondary는 동반 세 논문의 본문·부록 중 관련 계산 조건과 판본·코드 공개 정보를 대조했다. dqb1207_prose는 한영 원고·제목·별도 요약을 작성·감수했다. 그림 자체의 원 논문 시각 검사나 수치·장치 실험 재현, 별도 사람 심사·독자 평가는 수행하지 않았다. 외부 원 DQB의 작성 모델은 이번 작업 기록으로 식별하지 않는다."
+}
