@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import traceback
 import unittest
 from unittest.mock import patch
 
@@ -318,6 +319,26 @@ class TargetHistoryTests(unittest.TestCase):
         for invalid in (b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":1e999}', b"[" * 70 + b"null" + b"]" * 70):
             real.write_bytes(invalid); ref["archive_sha256"] = self.file_sha(self.h2); self.save()
             self.rejected(self.lookup)
+
+    def test_native_error_details_are_suppressed_in_rendered_exception_chains(self):
+        secret = "PRIVATE_SYNTHETIC_HISTORY_INPUT_DETAIL"
+
+        def chained_error(*args):
+            try:
+                raise OSError(secret)
+            except OSError:
+                old.fail("invalid_history")
+
+        for failure, reason in ((OSError(secret), "history_unavailable"),
+                                (chained_error, "invalid_history")):
+            with self.subTest(reason=reason), patch.object(old.Reader, "read", side_effect=failure):
+                with self.assertRaises(old.HistoryError) as caught:
+                    self.lookup()
+                error = caught.exception
+                self.assertEqual(str(error), reason)
+                self.assertTrue(error.__suppress_context__)
+                rendered = "".join(traceback.format_exception(type(error), error, error.__traceback__))
+                self.assertNotIn(secret, rendered)
 
     def test_one_cumulative_reader_output_and_input_exact_edges_and_final_deadline(self):
         readers = []

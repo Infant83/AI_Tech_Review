@@ -194,10 +194,10 @@ def _call(operation, issue_path, target_revision, root, requested_pointer=None):
         return _finish(reader, {"scope": SCOPE, "target_revision": target_revision,
             "origin": _origin(kind, ref, source, reconstructed=True),
             "verification": "canonical_typed_equality", "value": result})
-    except old.HistoryError:
-        raise
+    except old.HistoryError as error:
+        raise old.HistoryError(str(error)) from None
     except (OSError, ValueError, TypeError, KeyError, UnicodeError, RecursionError, subprocess.SubprocessError):
-        old.fail("history_unavailable")
+        raise old.HistoryError("history_unavailable") from None
 
 
 def lookup_at(issue_path, requested_pointer, target_revision, *, root=ROOT):
