@@ -291,7 +291,10 @@ class SourceEvidenceTests(unittest.TestCase):
         model.write_bytes(original)
         ledger = self.source / "publication_changes/fixture.json"
         depth = min(sys.getrecursionlimit() + 100, 10000)
-        ledger.write_bytes(b"[" * depth + b'"PRIVATE_SYNTHETIC_JSON_BODY_MUST_NOT_ESCAPE"' + b"]" * depth)
+        # Python/C decoder depth accounting differs across supported versions.
+        # One missing close makes this invalid even when a parser accepts the
+        # finite depth; recursion normalization is separately exercised below.
+        ledger.write_bytes(b"[" * depth + b'"PRIVATE_SYNTHETIC_JSON_BODY_MUST_NOT_ESCAPE"' + b"]" * (depth - 1))
         with self.assertRaises(evidence.EvidenceError) as caught:
             self.census()
         self.assertEqual(caught.exception.code, "invalid_json")
