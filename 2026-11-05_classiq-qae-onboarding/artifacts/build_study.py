@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
-SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정과 재고 계획에 적용합니다. 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
-EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments and inventory under constraints. Learn to compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
-INDEX_UPDATED = '2026-12-07'
-PLANNED_NEXT = dict(id='L029', status='planned-not-published', topic='공급망 사례 II: 라우팅·스케줄링·분해')
+SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. Learn to compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
+INDEX_UPDATED = '2026-12-08'
+PLANNED_NEXT = dict(id='L030', status='planned-not-published', topic='최적화·공급망 고객 캡스톤')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -386,6 +386,29 @@ DETAILS = {
               'glossary_page': 19,
               'reference_page': 21,
               'intro': '두 거점·두 기간의 교육용 공급망에서 생산·출하·재고를 함께 정한다. 최적값을 열거와 하한으로 확인하고 QUBO 최저 에너지의 결정값을 원 물량과 납기로 복원한다.'},
+    'L029': {'archive_summary': '트럭 두 대가 고객 네 곳에 배송하고 상차장 하나를 나눠 씁니다. 이동 비용이 12인 가장 짧은 경로 조합은 한 차량의 작업 시간이 한도를 넘습니다. 방문 순서와 상차 일정을 함께 '
+                                 '검사하면 모든 조건을 지키는 최적비용은 20입니다. 어떤 조건에서 경로 후보를 제외할 수 있는지 살피고, 복원한 일정과 하한을 맞춰 이 값을 확인합니다. 문제 8개와 해설·용어색인, '
+                                 '공개판 안내를 포함한 22쪽 한국어 독립 학습 노트입니다.',
+              'archive_summary_en': 'Two trucks serve four customers from a shared loading dock. The shortest pair of routes costs 12 in '
+                                    'travel, but one truck exceeds its route-duration limit. Checking the routes and loading schedule '
+                                    'together gives a minimum feasible cost of 20. The notes show when a route may be excluded and '
+                                    'certify the optimum by matching a lower bound to a recovered schedule. Independent Korean study '
+                                    'notes with eight exercises, worked answers and a glossary. Public edition: 22 pages.',
+              'short': '공급망 사례 II: 라우팅·스케줄링·분해',
+              'en': 'Do Shorter Routes Meet the Deadline?',
+              'summary': '트럭 두 대가 고객 네 곳에 배송하고 상차장 하나를 나눠 씁니다. 이동 비용이 12인 가장 짧은 경로 조합은 한 차량의 작업 시간이 한도를 넘습니다. 방문 순서와 상차 일정을 함께 검사하면 모든 '
+                         '조건을 지키는 최적비용은 20입니다. 어떤 조건에서 경로 후보를 제외할 수 있는지 살피고, 복원한 일정과 하한을 맞춰 이 값을 확인합니다.',
+              'summary_en': 'Two trucks serve four customers from a shared loading dock. The shortest pair of routes costs 12 in travel, '
+                            'but one truck exceeds its route-duration limit. Checking the routes and loading schedule together gives a '
+                            'minimum feasible cost of 20. The notes show when a route may be excluded and certify the optimum by '
+                            'matching a lower bound to a recovered schedule.',
+              'topics': ['차량 경로와 서비스 시간', '공유 상차장과 배송 일정', '경로 열·집합 분할', '완화 하한·유효 절단', '제한 후보집합·복원', 'QUBO 벌점·고전 사전 단순화'],
+              'exercise_count': 8,
+              'exercise_page': 17,
+              'answer_page': 18,
+              'glossary_page': 19,
+              'reference_page': 21,
+              'intro': '트럭 두 대가 공용 상차장을 쓰는 예제에서 경로와 일정을 함께 검사한다. 거리만 고려한 비용 12의 계획을 제외하고 허용 일정의 비용 20과 하한을 대조한다.'},
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -698,6 +721,41 @@ def l028_review_scope(english=False):
             f"{l028_model_scope(english)}</p>")
 
 
+def l029_model_scope(english=False):
+    """Read the fixed original and archival records; never infer build-time settings."""
+    parts = []
+    for label, name in [('Original authoring' if english else '원 작성', 'source-author'),
+                        ('Archival work' if english else '이번 아카이빙', 'archive')]:
+        record = json.loads((ROOT / 'artifacts' / ('ai-model-provenance-L029-' + name + '.json')).read_text())
+        roles = record.get('roles', [])
+        if not roles or any(row.get('evidence_kind') != 'turn_context' for row in roles):
+            raise ValueError('L029 requires the reviewed original and archival turn-context records')
+        rows = [row['role'] + ': ' + row['model_id'] + ' / ' + row['reasoning_effort'] for row in roles]
+        parts.append(label + ': ' + '; '.join(rows))
+    return escape(' '.join(parts))
+
+
+def l029_review_scope(english=False):
+    report = json.loads((ROOT / 'reports/l029-independent-classical-checks.json').read_text())
+    count = report['checks_total']
+    if (report['unit'] != 'L029' or report['status'] != 'PASS' or count != 33 or report['checks_passed'] != count
+            or report['maximum_absolute_residual'] != 0 or report['tolerance'] != 0
+            or report['sdk_executed'] or report['qpu_executed'] or report['shots_drawn'] != 0
+            or report['producer_validation_suite_rerun']):
+        raise ValueError('L029 disclosure requires passing independent exact classical checks')
+    if english:
+        return (f"<p>Independent Python calculations passed all {count} checks in exact integer and rational arithmetic with zero tolerance and zero residual. "
+                "Sixteen of the 48 labeled plans satisfied the route and loading constraints. The feasible minimum cost was 20. The route-duration test raised the relaxed lower bound from 12 to 20. "
+                "The calculation also checked all 64 strings for the six decision bits. Presolving the same instance fixed every bit. "
+                "The original author's 26 check groups and the reported Python environment comparison are documented separately. The independent run used no quantum statevector, random draws, external solver, Classiq SDK, QAOA or QPU. "
+                f"{l029_model_scope(english)}</p>")
+    return (f"<p>독립 Python 계산은 정수와 유리수로 {count}개 조건을 검산했습니다. 허용오차와 잔차는 모두 0이었습니다. "
+            "차량과 방문·상차 순서를 구분한 계획 48개 중 16개가 조건을 만족했습니다. 최적비용은 20이었고, 경로 시간 검사를 적용하자 완화 문제의 하한도 12에서 20으로 올라갔습니다. "
+            "이진 변수 여섯 개의 배정 64개를 전수 계산했습니다. 같은 예제를 고전적으로 사전 단순화하면 이진 변수 값이 모두 결정됩니다. "
+            "원 작성자의 26개 검사와 Python 환경 대조는 별도로 기록했습니다. 독립 계산에서는 양자 상태벡터를 만들거나 난수 표본을 생성하지 않았습니다. 외부 솔버·Classiq SDK·QAOA·QPU를 실행하지 않았습니다. "
+            f"{l029_model_scope(english)}</p>")
+
+
 def unit_card(unit, english=False):
     prefix = '../' if english else ''
     reader = '../../reader/' if english else '../reader/'
@@ -757,10 +815,11 @@ def course_page(units, english=False):
 {l026_review_scope(english)}
 {l027_review_scope(english)}
 {l028_review_scope(english)}
+{l029_review_scope(english)}
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · Supply chain case II: Routing, scheduling and decomposition (planned)."
+        future = f"{PLANNED_NEXT['id']} · Client capstone on optimization and supply chains (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
@@ -778,6 +837,7 @@ def course_page(units, english=False):
 {l026_review_scope(english)}
 {l027_review_scope(english)}
 {l028_review_scope(english)}
+{l029_review_scope(english)}
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -809,6 +869,7 @@ def course_page(units, english=False):
 <section><h2>{'L026 independent classical checks' if english else 'L026 별도 고전 검산'}</h2><p>{'Check feasibility, reachable states and measurement probabilities in small examples.' if english else '작은 예제로 허용 여부와 도달 가능한 상태, 측정 확률을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l026.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l026-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L027 independent classical checks' if english else 'L027 별도 고전 검산'}</h2><p>{'Check objective and success probabilities and the cost of reaching a target on a four-bit graph.' if english else '네 비트 그래프에서 비용 기댓값과 성공 확률, 목표에 이르는 데 드는 비용을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l027.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/recompute_l027_input.json">{'Numerical input' if english else '수치 입력'}</a> · <a href="{prefix}labs/results/l027-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L028 independent classical checks' if english else 'L028 별도 고전 검산'}</h2><p>{'Check exact supply-chain costs, binary penalties and recovery of the original quantities.' if english else '공급망 비용과 이진 벌점을 정확히 계산하고 원래 물량이 복원되는지 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l028.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l028-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L029 independent classical checks' if english else 'L029 별도 고전 검산'}</h2><p>{'Check routes, shared-dock schedules, lower bounds and exact binary penalties.' if english else '경로와 상차 일정을 검산하고 최적성 하한과 이진 벌점을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l029.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l029-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -866,6 +927,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l027-independent-classical-checks.json', dist / 'labs/results/l027-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l028.py', dist / 'labs/recompute_l028.py')
     shutil.copyfile(ROOT / 'reports/l028-independent-classical-checks.json', dist / 'labs/results/l028-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l029.py', dist / 'labs/recompute_l029.py')
+    shutil.copyfile(ROOT / 'reports/l029-independent-classical-checks.json', dist / 'labs/results/l029-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')
