@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 12,
+  "record_version": 13,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-08T10:20:55.862941+00:00",
+  "updated_at": "2026-12-08T10:24:28.645865+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -118,7 +118,7 @@
       "entry_documents_reduction_percent": 67.07
     },
     "phase2": {
-      "state": "two_selected_source_v2_real_cut_and_selected_CI_passed_source_integration_ready",
+      "state": "two_selected_source_v2_real_cut_selected_CI_passed_source_integrated",
       "targets": [
         "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
         "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
@@ -234,11 +234,13 @@
       "full_three_JSON_or_general_lineage_complete": false,
       "candidate_CI_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/48036188495",
       "candidate_source": "4cf54dbd97bdfa22cba41aa57f4527248a77063c",
-      "source_integration_status": "ready_not_yet_observed"
+      "source_integration_status": "remote_main_source_confirmed",
+      "source_main_revision": "67ea9b1dd6a0e1af882efe26a0dc64abf3ddbb2f",
+      "source_main_observed_at": "2026-12-08T10:23:08.371411+00:00"
     }
   },
   "verification": {
-    "status": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+    "status": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
@@ -322,14 +324,20 @@
       "candidate_CI_source": "4cf54dbd97bdfa22cba41aa57f4527248a77063c",
       "candidate_CI_attempt": 1,
       "candidate_CI_observed_at": "2026-12-08T10:20:55.862941+00:00",
-      "source_integration_status": "ready_not_yet_observed",
-      "selected_CI_scope": "Exact4cf candidate; later bookkeeping SHA differs. No new deployment/recovery-copy/reader notification; full API/mail checkpoints unchanged."
+      "source_integration_status": "remote_main_source_confirmed",
+      "selected_CI_scope": "Exact4cf candidate; later bookkeeping SHA differs. No new deployment/recovery-copy/reader notification; full API/mail checkpoints unchanged.",
+      "source_main_revision": "67ea9b1dd6a0e1af882efe26a0dc64abf3ddbb2f",
+      "source_main_observed_at": "2026-12-08T10:23:08.371411+00:00",
+      "post_source_HTTPS_metadata_checked_at": "2026-12-08T10:22:20.239976+00:00",
+      "post_source_public_revision": "d8ed129ffdb532d83a6f4de3fb9837df08da7d8a",
+      "post_source_release_catalog_bytes_unchanged": true,
+      "push_workflow_runs_at_source_check": 0
     }
   },
   "observation": {
     "status": "12/8 저녁 목표 판본 조회 검증·운영 인수",
-    "period": "2026-12-08T09:56:20.770237+00:00",
-    "result": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확 후보 CI/소스 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+    "period": "2026-12-08T10:24:28.645865+00:00",
+    "result": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
     "previous_current_reference": {
       "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
@@ -342,17 +350,17 @@
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+  "next_action": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "two_target_v2_real_cut_and_selected_CI_passed_source_integration_ready",
+    "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
     "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
     "next_scheduled_step_at": "2026-12-09T05:30:00+09:00",
     "next_review_at": "2026-12-09T05:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-09T05:30:00+09:00",
-    "scheduled_step": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+    "scheduled_step": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
     "run_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
     "replan_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
     "replan_reason": "18:30에 두 원판본 조회와 작은 실제 이관을 검증했다. 관리 consumer/bridge는 다음 기존05:30 새 위험 확인 뒤 재개하고 기록의 추가 확대는 별도 계약으로 둔다."
