@@ -1,0 +1,93 @@
+{
+  "status": "passed_at_recorded_CI_scopes",
+  "workflow_run": 47968941735,
+  "attempt": 1,
+  "source_revision": "d8ed129ffdb532d83a6f4de3fb9837df08da7d8a",
+  "workflow_conclusion": "success",
+  "jobs": [
+    {
+      "name": "build",
+      "id": 147149775409,
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy",
+      "id": 147156428181,
+      "conclusion": "success"
+    },
+    {
+      "name": "notify-readers",
+      "id": 147156656058,
+      "conclusion": "success"
+    },
+    {
+      "name": "recovery-copy",
+      "id": 147156656116,
+      "conclusion": "success"
+    }
+  ],
+  "actual_deployed_baseline_revision": "e62a029221620c1799535ccef325c689a1ea74c6",
+  "test_totals": {
+    "total": 1546,
+    "pass": 1537,
+    "fail": 0,
+    "skip": 9,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "sealed_publication_validation": {
+    "validated_files": 3060,
+    "articles": 112
+  },
+  "reader_sync": {
+    "synced": 112,
+    "revision": "d8ed129ffdb532d83a6f4de3fb9837df08da7d8a",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0,
+    "baseline": false
+  },
+  "actual_CI_catalog_article_count": 112,
+  "limits": [
+    "No full Pages/recovery artifact download, local restore, build, test execution, render or packaging.",
+    "Recovery inner archive verification is actual CI evidence, not independently downloaded or restored here.",
+    "Actual source workflow and all four jobs succeeded. Their conclusions, deployment logs and step statuses were checked; the initial local collector input-shape failure is preserved separately.",
+    "Any general artifact total-count discrepancy is recorded; complete general inventory is not claimed.",
+    "No rerun, retention mutation, reader sync invocation, message or notification was initiated by this auditor."
+  ],
+  "recovery": {
+    "CI_from_pages_result": {
+      "ok": true,
+      "revision": "d8ed129ffdb532d83a6f4de3fb9837df08da7d8a",
+      "files": 3060,
+      "bytes": 1006246837,
+      "archive_sha256": "ce9316cfe6906d8b6af491a84efea1ef4d443267a73c3e0453cd6cf30caec2bf"
+    },
+    "outer_artifact": {
+      "id": 16127074069,
+      "name": "publication-recovery",
+      "size_in_bytes": 904950300,
+      "digest": "sha256:c7fc837c488a6c3f7c162c8551a38a2bb1e52342b56e0907e07d9e1d93587c0b",
+      "expired": false
+    },
+    "retention_result": {
+      "ok": true,
+      "status": "applied",
+      "keep": [
+        16127074069,
+        16121735562,
+        16083199784
+      ],
+      "delete": [
+        16073943412
+      ],
+      "applied": true,
+      "deleted": [
+        16073943412
+      ],
+      "listingAttempts": 2,
+      "currentArtifactVerified": true
+    },
+    "scope": "Actual CI logs and provider metadata; no independently downloaded recovery binary or restoration."
+  }
+}
