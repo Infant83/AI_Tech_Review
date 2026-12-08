@@ -579,3 +579,7 @@ Yanjun Ji의 Washington Quantum Computing Meetup 강연을 정리한 25쪽 한�
 ## Classiq QAE L029 · 2026-12-08
 
 「짧은 경로를 고르면 납기도 지키는가」의 22쪽 공개판을 [Classiq QAE 온보딩 시리즈](../2026-11-05_classiq-qae-onboarding/README.md)에 누적한다. 원 교육 21쪽의 배송 경로·공유 상차 일정, 분해에 따른 최적성 확인과 QUBO 복호, 문제 8개와 해설·용어·참고문헌을 보존한다. 기존 28회차의 ID·PDF·필기 주소를 유지하고 최신 `notes.pdf`는 L029에 연결한다. 별도 고전 검산의 범위와 원 작성자의 26개 검사 기록은 시리즈 README에 구분해 기록한다.
+
+## Daily Quantum Brief · 2026-12-08
+
+검수한 4쪽 공개 편집판을 원호 날짜·ID로 등록한다. 원 과학 두 쪽·원그림 두 패널·과학 URI 8개를 보존하고 개인 수집 문단을 실제 삭제했다. 물의 회로별 에너지 추정, Q2FMM 자원·분자 스핀 조건과 AFQMC 수정 기준값의 비교를 편집주에 구분했다. 한영 편집글 「바닥상태 아래로 내려간 에너지 추정값」은 기존 VQE·HI-VQE의 변분성 논의를 이어간다. [원고·권리·감수와 실제 공개 상태](../daily_research_review/2026-12-08_dqb-archive/README.md)는 단계별로 기록한다.

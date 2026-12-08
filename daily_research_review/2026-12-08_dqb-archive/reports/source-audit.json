@@ -1,0 +1,309 @@
+{
+  "issue_date": "2026-12-08",
+  "reviewed_on": "2026-12-08",
+  "original_pages_reviewed": 2,
+  "original_pages_visually_reviewed": 2,
+  "primary": {
+    "article": {
+      "title": "Circuit-dependent noise induces a non-variational bias in energy estimation on quantum computers",
+      "authors": [
+        "Dustin R. Broderick",
+        "Qiaohong Wang",
+        "Kevin J. Sung",
+        "Gavin O. Jones",
+        "Yukio Kawashima",
+        "Yu-ya Ohnishi",
+        "Tanvi Gujarati",
+        "Matthew R. Hermes",
+        "Laura Gagliardi",
+        "Mario Motta"
+      ],
+      "version": "arXiv:2612.06436v1",
+      "submitted_at_UTC": "2026-12-03T19:09:18Z",
+      "peer_review_status": "preprint; arXiv record has only v1 and no journal reference at check",
+      "url": "https://arxiv.org/html/2612.06436v1",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "APS_citation_all_authors": "D. R. Broderick, Q. Wang, K. J. Sung, G. O. Jones, Y. Kawashima, Y.-y. Ohnishi, T. Gujarati, M. R. Hermes, L. Gagliardi, and M. Motta, Circuit-dependent noise induces a non-variational bias in energy estimation on quantum computers, arXiv:2612.06436v1 (2026)."
+    },
+    "read_scope": [
+      "Original two-page DQB extracted text, complete",
+      "arXiv abstract/submission history/license, main scientific narrative, equations (1)-(7), Figure1-3 captions, supplemental I.1-I.5, S1-S2 captions and TableS1; relevant bibliography for methods/code",
+      "Original Figure1 PNG opened visually; panels1c/1d preserve different y-axis ranges and r/p/c, RHF-zero and model-exact dashed lines",
+      "Official repository README and complete water.py, recovery.py; selected experiment.py, stilbene.py, requirements and plot-selection passages; raw CSV contents parsed only for precise diamond selectors and reference rows",
+      "Current public KO pages for Oct3 VQE, Oct21 sparse reference and Nov10 HI-VQE fetched HTTP200 and their relevant variationality/estimator passages read; corresponding local source passages and registrations inspected"
+    ],
+    "source_claim_checks": [
+      {
+        "claim": "Fixed RHF preparation rather than optimized better wavefunction",
+        "decision": "confirmed",
+        "where": "main QPU settings/results and SI.I.2-I.3"
+      },
+      {
+        "claim": "Water post-selection -0.07±0.01 Ha relative to RHF and about -0.02 Ha relative to same-model exact",
+        "decision": "confirmed",
+        "where": "main QPU results, Fig1c, selected official CSV"
+      },
+      {
+        "claim": "Stilbene configuration recovery below RHF but above same-active-space CASCI",
+        "decision": "confirmed",
+        "where": "main results/Fig1d, selected official CSV"
+      },
+      {
+        "claim": "Term-dependent effective states can yield a sum not representable by one physical density matrix",
+        "decision": "confirmed",
+        "where": "main eqs3-6; homogeneous noise sufficient for bound; nonuniform circuit counts only operative proxy"
+      },
+      {
+        "claim": "Post-selection alone universally destroys the bound",
+        "decision": "reject overgeneralization",
+        "where": "noise inhomogeneity and estimator structure are the mechanism; the paper also shows raw-sample nonvariationality for a separate FeS regime"
+      },
+      {
+        "claim": "Configuration recovery in sample-selected classical diagonalization has the same problem",
+        "decision": "reject overgeneralization",
+        "where": "main Implications explicitly distinguishes classical variational subspace solution from direct term-wise expectation estimation"
+      },
+      {
+        "claim": "One physical state is bounded by global Hamiltonian minimum",
+        "decision": "confirmed with comparison scope",
+        "where": "when comparing chemical-sector FCI/CASCI, keep same model and intended electron/spin sector explicit"
+      },
+      {
+        "claim": "Water 1,008,216 total shots establishes removal of systematic bias",
+        "decision": "reject",
+        "where": "TableS1 totals and termwise mechanism; increasing shots targets statistical error, not the studied systematic inconsistency"
+      }
+    ],
+    "conditions": {
+      "hardware": "ibm_boston, IBM Heron r3; Jordan-Wigner; dynamical decoupling enabled",
+      "water": {
+        "electrons": 10,
+        "spatial_orbitals": 7,
+        "qubits": 14,
+        "basis": "STO-3G",
+        "reference_exact": "full CI in the same finite molecular model",
+        "total_shots": 1008216,
+        "max_2q_depth": 12,
+        "max_2q_gates": 40
+      },
+      "stilbene": {
+        "electrons": 14,
+        "spatial_orbitals": 14,
+        "qubits": 28,
+        "basis": "6-31G",
+        "geometry": "90-degree twisted",
+        "active_space": "pi and pi-star orbitals",
+        "reference_exact": "CASCI for selected active space, not full-basis full-molecule truth",
+        "total_shots": 1033717,
+        "max_2q_depth": 27,
+        "max_2q_gates": 198
+      },
+      "Hamiltonian": "Cholesky double factorization, tolerance1e-5; distinct orbital rotations for terms",
+      "recovery_occupancy": "RHF1RDM diagonal rotated separately into each measurement basis; known controlled reference, not inferred unknown correlated-state occupancy",
+      "postselection": "Requires correct alpha and beta electron counts separately; particle-number-conserving errors remain undetected",
+      "same_shots": "r/p/c apply alternative processing to the same raw batch; discarded shots count toward acquisition cost",
+      "statistical_caveat": "The paper reports the rounded offset. Water selected CSV E_std is0.0128717Ha; do not describe the one point as a high-significance certification or a lower physical state. Controlled analysis supports the mechanism."
+    },
+    "official_code": {
+      "repo": "https://github.com/dustinrb/factorized_expectations",
+      "commit": "02657e9a900bec8d7c5e009ab226f8b360d9da5d",
+      "commit_date": "2026-12-04T17:28:34Z",
+      "executed": false,
+      "raw_QPU_bitstrings_distributed": false,
+      "license_file_in_recursive_tree": false,
+      "warning": "Repository contains several hardware compilations; Fig1 exact diamond selectors were independently read from plot script. Do not combine other rows into the displayed Figure1."
+    },
+    "selected_data_arithmetic": {
+      "water": {
+        "selection_confirmed_in": "plots/make_figures.jl constants and fig1_hardware",
+        "row_selector": {
+          "sampler": "hardware_agg_diamond",
+          "noise": "None"
+        },
+        "RHF_hartree": -74.9631463874886,
+        "same_model_exact_hartree": -75.01277542934051,
+        "exact_minus_RHF_hartree": -0.04962904185190098,
+        "methods": {
+          "None": {
+            "E_minus_RHF_hartree": 0.8260403038307373,
+            "E_minus_exact_hartree": 0.8756693456826383,
+            "E_std_hartree": 0.017144922388956017,
+            "actual_samples": 1008216
+          },
+          "postselect": {
+            "E_minus_RHF_hartree": -0.06848469627875886,
+            "E_minus_exact_hartree": -0.018855654426857882,
+            "E_std_hartree": 0.01287174067752109,
+            "actual_samples": 783698
+          },
+          "recovery": {
+            "E_minus_RHF_hartree": -0.044542273365820506,
+            "E_minus_exact_hartree": 0.005086768486080473,
+            "E_std_hartree": 0.011427925216633723,
+            "actual_samples": 1008216
+          }
+        }
+      },
+      "stilbene": {
+        "selection_confirmed_in": "plots/make_figures.jl constants and fig1_hardware",
+        "row_selector": {
+          "sampler": "sing_090_1414",
+          "noise": "_hardware_diamond_n1000000"
+        },
+        "RHF_hartree": -536.7997792221149,
+        "same_model_exact_hartree": -537.0529436079383,
+        "exact_minus_RHF_hartree": -0.2531643858234247,
+        "methods": {
+          "None": {
+            "E_minus_RHF_hartree": 0.2918323421322384,
+            "E_minus_exact_hartree": 0.5449967279556631,
+            "E_std_hartree": 0.009968828328275408,
+            "actual_samples": 1033717
+          },
+          "postselect": {
+            "E_minus_RHF_hartree": 0.07793996019472615,
+            "E_minus_exact_hartree": 0.33110434601815086,
+            "E_std_hartree": 0.008475494771711205,
+            "actual_samples": 502714
+          },
+          "recovery": {
+            "E_minus_RHF_hartree": -0.07001625279667678,
+            "E_minus_exact_hartree": 0.18314813302674793,
+            "E_std_hartree": 0.005852256724206732,
+            "actual_samples": 1033717
+          }
+        }
+      }
+    },
+    "continuity": [
+      {
+        "id": "2026-10-03_vqe-energy-subspaces-and-digital-validation",
+        "title": "VQE의 현재와 다음 단계: 에너지 최소화, 부분공간 계산, 디지털 검증",
+        "relation": "Concrete follow-through of existing physical-state versus estimator distinction",
+        "inherited": "Current published page already says Tr(rho H)>=E0, while finite-shot and some mitigation estimates can be lower. It was editorially revised2026-12-07.",
+        "new_evidence": "Fixed-RHF water/stilbene circuit-dependent measurement bias is a physical-QPU case with term-level mechanism and distinct reference lines.",
+        "scope": "Routine briefing link only; no existing body expansion or title change."
+      },
+      {
+        "id": "2026-10-21_sparse-reference-quantum-chemistry",
+        "title": "양자화학의 에너지 차이를 읽는 법: 희소 기준상태와 혼합 추정량",
+        "relation": "Parallel estimator mechanism for shared question of which quantity is evaluated",
+        "inherited": "Approximate-target mixed estimator need not be a variational expectation value; existing teaching counterexample.",
+        "new_evidence": "Today the loss of common-state interpretation arises across different measurement circuits, not from the same overlap-ratio estimator.",
+        "scope": "Optional contextual link; no claim they are the same method."
+      },
+      {
+        "id": "2026-11-10_qunova-hivqe-quantum-chemistry",
+        "title": "분자를 계산하는 두 컴퓨터: 양자 이득은 어디서 오는가",
+        "relation": "Parallel work-division comparison that prevents overgeneralizing configuration-recovery results",
+        "inherited": "QPU samples select configurations; classical exact-integral projected-Hamiltonian diagonalization sets coefficients and maintains Rayleigh-Ritz bound.",
+        "new_evidence": "The same sample-repair concept used in direct term-wise energy estimation has a different guarantee.",
+        "scope": "Briefing contextual link; preserve existing scientific statements and all approvals."
+      }
+    ],
+    "planning": {
+      "mode": "routine_short_editorial_continuity",
+      "new_deep_review_proposal": false,
+      "existing_pending_approvals_unchanged": true,
+      "reason": "Specific new evidence deepens an already published estimator/variationality question; no need for a new stand-alone review or repeated approval request."
+    },
+    "limits": [
+      "No QPU calls, simulator execution, local PDF rendering, new physical experiments or independent reproduction.",
+      "Selected official CSV arithmetic is a check of author data, not experimental replication.",
+      "No code execution or missing-license code redistribution; only reference/link use.",
+      "Existing public pages inspected at relevant passages, not a new full scientific audit of all three reviews.",
+      "No source paper correction required for the central DQB claims at the recorded scopes."
+    ]
+  },
+  "secondary": [
+    {
+      "id": "10.1038/s41534-026-01387-9",
+      "title": "A quantum algorithm with polylogarithmic depth per Trotter step for the extended Hubbard model",
+      "authors": [
+        "Yu Wang",
+        "Martina Nibbi",
+        "Maxine Luo",
+        "Isabel Nha Minh Le",
+        "Yanbin Chen",
+        "J. Ignacio Cirac",
+        "Christian B. Mendl"
+      ],
+      "aps_reference": "Y. Wang, M. Nibbi, M. Luo, I. N. M. Le, Y. Chen, J. I. Cirac, and C. B. Mendl, A quantum algorithm with polylogarithmic depth per Trotter step for the extended Hubbard model, npj Quantum Inf. 12, 215 (2026).",
+      "published_online": "2026-12-07",
+      "author_version": "arXiv:2512.03898v5, revised 2026-06-30; v1 submitted 2025-12-03T15:48:08Z",
+      "urls": [
+        "https://www.nature.com/articles/s41534-026-01387-9",
+        "https://arxiv.org/abs/2512.03898v5",
+        "https://api.crossref.org/works/10.1038/s41534-026-01387-9"
+      ],
+      "read_scope": "Publisher HTML: abstract, introduction, entire Results and Discussion, data availability and license. Author-v5 remote PDF: introduction, resource-count sections, Appendix D. Publisher supplement link identified but remote extraction unavailable; not read. Journal and v5 appendix sets differ and were not assumed identical.",
+      "checks": [
+        "2D second-quantized extended Hubbard, chiefly open boundaries; hierarchical multipole compute-reuse-uncompute circuit.",
+        "Per-Trotter-step depth polylogarithmic; total depth O-tilde(N^(1/2)t^(3/2)/sqrt(epsilon)), total gate count O-tilde(N^(3/2)t^(3/2)/sqrt(epsilon)); balanced error components, suppressed polylogs and Hamiltonian coefficients.",
+        "Logical primitive-gate analysis; routing/long-range gates, ancilla, arithmetic and FMM errors matter. No measured classical-over-QPU speedup.",
+        "Publisher states no datasets generated/analyzed. No dedicated code link found in inspected sections. CC BY 4.0."
+      ],
+      "DQB_assessment": "Accurate at its stated circuit-resource level. Do not promote the single-step scaling into whole-simulation polylog depth or practical runtime advantage."
+    },
+    {
+      "id": "10.1021/jacs.6c14631",
+      "title": "Triangulene-Based Diradicals as a Blueprint for Molecular Quantum Platforms with Optical Addressability and Long Spin Coherence Times",
+      "authors": [
+        "Arup Sarkar",
+        "Cathal Hogan",
+        "Conor Ryan",
+        "Lorenzo A. Mariano",
+        "Alessandro Lunghi"
+      ],
+      "aps_reference": "A. Sarkar, C. Hogan, C. Ryan, L. A. Mariano, and A. Lunghi, Triangulene-based diradicals as a blueprint for molecular quantum platforms with optical addressability and long spin coherence times, J. Am. Chem. Soc. (2026), doi:10.1021/jacs.6c14631.",
+      "published_online": "2026-12-02",
+      "author_version": "arXiv:2607.08634v1, submitted 2026-07-09T16:04:38Z",
+      "urls": [
+        "https://doi.org/10.1021/jacs.6c14631",
+        "https://arxiv.org/html/2607.08634v1",
+        "https://api.crossref.org/works/10.1021/jacs.6c14631"
+      ],
+      "read_scope": "Crossref publisher-deposited date/authors/title; author-v1 HTML abstract/introduction, selected electronic-structure and vibronic-method passages, Results passages including Table 1/Figs 2,6,7 and ISC/Table 2, discussion/conclusion. ACS full text returned HTTP403; journal body, ESI and code not read.",
+      "checks": [
+        "Multireference CASSCF/NEVPT2 calculations, spin-phonon dynamics and CCE nuclear-spin dephasing; theoretical, no new molecular-qubit control/readout experiment.",
+        "Singlet above triplet ground state: vertical energies about 0.52 eV (1), 0.46 eV (2).",
+        "Hahn-echo T2=0.21 ms concerns deuterated compound 3a in an external nuclear-spin-free environment at 10 K; B=0.33 T normal to molecular plane. Keep separate from core compound2 T1=27 ms at300K.",
+        "Low-energy vibrations, functionalization and environment affect coherence. A gap or optical transition alone does not determine lifetime. Author-v1 CC BY4.0; journal license not inferred."
+      ],
+      "DQB_assessment": "Numbers and caveats supported by author-v1; current publication date supported by official Crossref. No proof obtained that VoR body is unchanged from v1."
+    },
+    {
+      "id": "arXiv:2612.06829v1",
+      "title": "Auxiliary-Field Quantum Monte Carlo with Correlated Variational Trial Wave Functions: Symmetry Projection, Benchmarks, and Analysis",
+      "authors": [
+        "Zixiang Lu",
+        "Zhuboyan Guo",
+        "Zhi-Yu Xiao",
+        "Shiwei Zhang"
+      ],
+      "aps_reference": "Z. Lu, Z. Guo, Z.-Y. Xiao, and S. Zhang, Auxiliary-field quantum Monte Carlo with correlated variational trial wave functions: Symmetry projection, benchmarks, and analysis, arXiv:2612.06829v1 (2026).",
+      "submitted_utc": "2026-12-04T04:04:38Z",
+      "peer_review_status": "arXiv v1 preprint; no formal journal reference observed",
+      "urls": [
+        "https://arxiv.org/abs/2612.06829v1",
+        "https://arxiv.org/html/2612.06829v1"
+      ],
+      "read_scope": "Author HTML abstract/introduction, selected Methods II.1-II.5 and Results III.1-III.4 passages including full Table1, Table2 discussion and figure captions, summary/data-availability/SI description. SI S1-S6 named but no downloadable SI link exposed in inspected HTML; full SI and implementation not read.",
+      "checks": [
+        "Classical multi-GPU JAX optimization of VAF trial functions followed by constrained/phaseless AFQMC; no QPU. Spin projection is sampled with auxiliary fields.",
+        "TS12: four atoms C/O/Si/S and eight diatomics NH/PH/NF/NO-/O2/PF/SO/S2; adiabatic gaps, stated equilibrium geometries, aug-cc-pVTZ/QZ correlation-energy CBS extrapolation X^-3.",
+        "RMSD0.55 kcal/mol uses revised experimental references for NF, SO and S2; original TS12 references give0.99 kcal/mol. Paper reports all12 within chemical accuracy under its revised comparison.",
+        "Finite sampled paths P, time step and correlation strength require joint convergence checks; mixed-estimator noncommuting spin observables are only semiquantitative. No direct transfer of TS12 gap error to large OLED emitters or lifetime accuracy."
+      ],
+      "DQB_assessment": "Add revised-reference qualification when using0.55. This is a material condition omitted by the short DQB, not grounds for treating all AFQMC energies as variational."
+    }
+  ],
+  "secondary_findings_resolved": [
+    "If0.55 kcal/mol appears in public prose/PDF context, qualify revised experimental references (NF,SO,S2);0.99 against original TS12.",
+    "JACS journal full text inaccessible; author-v1 scope must be explicit wherever validation is described.",
+    "Keep predicted T2(3a,deuterated,external nuclear-spin-free,10K) distinct from T1(2,300K) and from optical excited-state lifetimes."
+  ],
+  "independent_reproduction": false,
+  "human_peer_review": false
+}
