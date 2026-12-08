@@ -14,6 +14,7 @@ import json
 import math
 from pathlib import Path
 import stat
+import subprocess
 
 from scripts import admin_inventory as inventory
 from scripts import admin_requests as requests
@@ -252,7 +253,8 @@ def _call(function, *args):
         raise
     except (intake.IntakeError, inventory.InventoryError, requests.PreflightError) as error:
         raise EvidenceError(error.code) from None
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, UnicodeError) as error:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, UnicodeError,
+            SyntaxError, RecursionError, subprocess.SubprocessError) as error:
         code = getattr(error, "code", None)
         if code not in {"job_limit", "job_timeout", "import_limit", "import_timeout"}:
             code = "invalid_evidence_context"

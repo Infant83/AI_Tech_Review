@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -12,6 +14,7 @@ from unittest.mock import patch
 
 from scripts import admin_source_evidence as evidence
 from scripts import admin_source_intake as intake
+from scripts import admin_inventory as inventory
 from scripts import admin_requests as requests
 from scripts import admin_request_jobs as synthetic
 from scripts import admin_local_coordinator as local
@@ -265,6 +268,46 @@ class SourceEvidenceTests(unittest.TestCase):
         changes.mkdir()
         empty = self.census()
         self.assertEqual(next(r for r in empty["directories"] if r["path"] == "publication_changes")["members"], [])
+
+    def test_malformed_and_deep_model_or_JSON_errors_are_bounded_and_private(self):
+        model = self.source / evidence.MODEL
+        original = model.read_bytes()
+        marker = b"PRIVATE_SYNTHETIC_MODEL_BODY_MUST_NOT_ESCAPE"
+        malformed = original + b"\n" + marker + b" = (\n"
+        annotation = b"    summary: str\n"
+        self.assertIn(annotation, original)
+        # The model checker unparses each field annotation. A large top-level
+        # expression may parse successfully and never be traversed by it.
+        deep_ast = original.replace(annotation,
+            b"    summary: " + b"str+" * 5000 + b"str\n", 1) + b"\n# " + marker + b"\n"
+        for raw in (malformed, deep_ast):
+            model.write_bytes(raw)
+            with self.subTest(kind="malformed" if raw == malformed else "deep_AST"):
+                with self.assertRaises(evidence.EvidenceError) as caught:
+                    self.census()
+                self.assertEqual(caught.exception.code, "invalid_evidence_context")
+                self.assertNotIn(marker.decode(), str(caught.exception))
+                self.assertNotIn(str(self.parent), str(caught.exception))
+        model.write_bytes(original)
+        ledger = self.source / "publication_changes/fixture.json"
+        depth = min(sys.getrecursionlimit() + 100, 10000)
+        ledger.write_bytes(b"[" * depth + b'"PRIVATE_SYNTHETIC_JSON_BODY_MUST_NOT_ESCAPE"' + b"]" * depth)
+        with self.assertRaises(evidence.EvidenceError) as caught:
+            self.census()
+        self.assertEqual(caught.exception.code, "invalid_json")
+        self.assertNotIn("PRIVATE_SYNTHETIC_JSON_BODY", str(caught.exception))
+
+    def test_dependency_recursion_and_subprocess_exceptions_are_sanitized(self):
+        secret = "PRIVATE_SYNTHETIC_DEPENDENCY_DETAIL"
+        errors = (RecursionError(secret), subprocess.SubprocessError(secret),
+                  subprocess.TimeoutExpired([secret], 1, output=secret))
+        for error in errors:
+            with self.subTest(kind=type(error).__name__), \
+                 patch.object(inventory, "_check_models", side_effect=error):
+                with self.assertRaises(evidence.EvidenceError) as caught:
+                    self.census()
+                self.assertEqual(caught.exception.code, "invalid_evidence_context")
+                self.assertNotIn(secret, str(caught.exception))
 
     def test_encoded_size_preflight_exact_and_one_byte_over_before_raw_copy(self):
         first = self.attest()
