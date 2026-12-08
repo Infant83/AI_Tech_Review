@@ -39,7 +39,7 @@
 | 4 통계·개인 공간·알림 | [통계 최소 기능](operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json), [개인 공간의 첫 저장 상태 표시](operations/issues/OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682.json), 명시적 일괄 읽음의 기술 배포를 확인했다. | 실계정·실물 기기·전체 개인 공간/설정과 개인 DB 복구 등 과제별 미확인은 유지한다. |
 | 4 검색·유지보수 | 손실 없는 전송의 기술 배포·검증은 [검색 용량 일감](operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)에 연결한다. | 장기 용량·실사용 성능·실제 계정 비용은 별도 관찰·확인이 필요하다. |
 
-운영 기록은 [계층화 일감](operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json)에서 현재 문서·월주 요약·원 근거를 분리한다. 현재 문서와 월주 색인에 이어, CI·FCC 두 일감의 같은 완료분기에 [현재/과거 조회·원본 재조립 계약](operations/history/README.md)을 적용·검증했다. 같은 일감의 다중 원판본 계약·큰 세 JSON의 확대 분리와 대형 결정 기록 정리는 후속 단계로 유지한다. [월·주 색인](operations/summaries/README.md)에서 최근 인계를 찾는다.
+운영 기록은 [계층화 일감](operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json)에서 현재 문서·월주 요약·원 근거를 분리한다. 현재 문서와 월주 색인에 이어, CI·FCC 두 일감의 같은 완료분기에 [현재/과거 조회·원본 재조립 계약](operations/history/README.md)을 적용·검증했다. 별도 [목표 판본 v2](operations/decisions/DEC-e0eeebe2-7b08-4651-90e7-cf7ca35ac9e6.md)는 FCC의 두 원 source와 한 추가 완료 분기를 선택 조회/역변환하는 범위에서 구현·실제 이관을 검증했다. 세 번째 cut·일반 계보 병합·큰 세 JSON의 확대 분리와 대형 결정 기록 정리는 후속 단계로 유지한다. [월·주 색인](operations/summaries/README.md)에서 최근 인계를 찾는다.
 
 [자료와 파일 구조의 정리](SITE_OPERATIONS.md#자료와-파일-구조의-정리)는 전 단계의 상시 유지보수로 병행한다. 더는 필요하지 않은 관리 경로를 줄이고 원본·생성·설정·복구의 역할을 명확히 하되, 실제 의존과 기존 게시·판본·동시 작업을 확인한 범위에서 진행한다.
 

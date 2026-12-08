@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 27,
+  "record_version": 28,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-08T05:29:30.023454+00:00",
+  "updated_at": "2026-12-08T09:56:20.770237+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -381,7 +381,7 @@
     }
   },
   "verification": {
-    "status": "현재 d8의 정확한 소형CI 검증에서 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기90화면 최대97,097B/여유2,903B를 확인했다. frozen v1/v2/v3 99,376/98,661/99,450B는 current가 아니다. 현재행수는 보고서 미제공이며 장기성장·실기기는 남는다. 다음18:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
+    "status": "현재 공개d8/카탈로그 bytes가 정오와 같아 기존 정확 소형CI의 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기97,097B/여유2,903B를 재사용한다. 새 ZIP/검색본문을 읽은 값이 아니다. frozen v3 99,450B·현재행수 미추출과 장기성장/실기기는 구분한다. 다음05:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -398,7 +398,8 @@
       "https://infant83.io/AI_Tech_Review/publication-release.json",
       "https://infant83.io/AI_Tech_Review/lectures/classiq-qae-onboarding/",
       "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
-      "operations/runs/20261208T042751Z-ff7c1e97-80f3-4f73-9e99-fe2c56b0daca.md"
+      "operations/runs/20261208T042751Z-ff7c1e97-80f3-4f73-9e99-fe2c56b0daca.md",
+      "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md"
     ],
     "remaining_limits": [
       "Gzip bytes are the existing build budget metric, not measured device latency or network transfer.",
@@ -1310,13 +1311,17 @@
     "midday_20261208": {
       "run_reference": "operations/runs/20261208T042751Z-ff7c1e97-80f3-4f73-9e99-fe2c56b0daca.md",
       "scope": "Current summary; exact verification and incomplete boundaries are in the linked run."
+    },
+    "evening_20261208": {
+      "run_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
+      "scope": "Current summary and limited v2 migration, not a new publication/device/DB restore claim."
     }
   },
   "observation": {
-    "status": "12/8 정오 검증·현재 근거 인수",
-    "period": "2026-12-08T05:29:30.023454+00:00",
+    "status": "12/8 저녁 목표 판본 조회 검증·운영 인수",
+    "period": "2026-12-08T09:56:20.770237+00:00",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "현재 d8의 정확한 소형CI 검증에서 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기90화면 최대97,097B/여유2,903B를 확인했다. frozen v1/v2/v3 99,376/98,661/99,450B는 current가 아니다. 현재행수는 보고서 미제공이며 장기성장·실기기는 남는다. 다음18:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
+    "result": "현재 공개d8/카탈로그 bytes가 정오와 같아 기존 정확 소형CI의 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기97,097B/여유2,903B를 재사용한다. 새 ZIP/검색본문을 읽은 값이 아니다. frozen v3 99,450B·현재행수 미추출과 장기성장/실기기는 구분한다. 다음05:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1361,7 +1366,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261208T042751Z-ff7c1e97-80f3-4f73-9e99-fe2c56b0daca.md",
+    "run_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1394,7 +1399,7 @@
       "run_reference": "operations/runs/20261204T203502Z-96516272-0083-4a69-83ed-220ec86a1b0a.md"
     },
     "previous_current_reference": {
-      "revision": "5bf89fb342a654c7fe4f60122911ceca387cafc0",
+      "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/observation"
     }
@@ -1412,20 +1417,20 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "현재 d8의 정확한 소형CI 검증에서 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기90화면 최대97,097B/여유2,903B를 확인했다. frozen v1/v2/v3 99,376/98,661/99,450B는 current가 아니다. 현재행수는 보고서 미제공이며 장기성장·실기기는 남는다. 다음18:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
+  "next_action": "현재 공개d8/카탈로그 bytes가 정오와 같아 기존 정확 소형CI의 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기97,097B/여유2,903B를 재사용한다. 새 ZIP/검색본문을 읽은 값이 아니다. frozen v3 99,450B·현재행수 미추출과 장기성장/실기기는 구분한다. 다음05:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "d8_active_v4_97813_under_98000_review_line",
     "current_scheduled_step_at": "2026-12-07T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-08T18:30:00+09:00",
-    "next_review_at": "2026-12-08T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-09T05:30:00+09:00",
+    "next_review_at": "2026-12-09T05:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "현재 d8의 정확한 소형CI 검증에서 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기90화면 최대97,097B/여유2,903B를 확인했다. frozen v1/v2/v3 99,376/98,661/99,450B는 current가 아니다. 현재행수는 보고서 미제공이며 장기성장·실기기는 남는다. 다음18:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
-    "run_reference": "operations/runs/20261208T042751Z-ff7c1e97-80f3-4f73-9e99-fe2c56b0daca.md",
+    "scheduled_step": "현재 공개d8/카탈로그 bytes가 정오와 같아 기존 정확 소형CI의 active v4 97,813B/하드여유2,187B·98k검토여유187B, 초기97,097B/여유2,903B를 재사용한다. 새 ZIP/검색본문을 읽은 값이 아니다. frozen v3 99,450B·현재행수 미추출과 장기성장/실기기는 구분한다. 다음05:30 새 게시/거절·coverage와 한도를 우선 확인한다.",
+    "run_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
     "replan_reference": "operations/runs/20261208T042751Z-ff7c1e97-80f3-4f73-9e99-fe2c56b0daca.md",
     "replan_reason": "이번 정오의 현재 공개/검증 근거를 확인했다. 다음 기존18:30에 새 게시·용량·보존 변화만 확인하며 기존 관찰·권한 경계를 유지한다.",
-    "next_planning_reassessment_at": "2026-12-08T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-09T05:30:00+09:00",
     "operating_order": 0
   },
   "historical_tuple_v2_acceptance_criteria": [

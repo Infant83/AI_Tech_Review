@@ -60,4 +60,29 @@ python3 scripts/operations_history.py reconstruct operations/issues/OPS-fcc466c7
 
 읽기 도구는 archive/snapshot의 제어 참조·SHA·source·Pointer와 원본을 검증하며 중복/중첩 이동·잘못된 타입·과도한 참조·외부 파일 경로·심볼릭/하드 링크·변조를 거절한다. 보존 payload 안의 원 참조 문자열은 바꾸지 않으며, 그 일반 링크 그래프나 모든 순환 관계를 감사하는 도구는 아니다. 로컬 Git 조회는 고정한 commit과 public issue 경로에 한정하고 네트워크 취득이나 원본 쓰기를 하지 않는다. 전체 재조립은 명시적으로 요청한 때만 수행하며 기본 탐색에서 과거 전체를 자동으로 펼치지 않는다.
 
-현재 지원은 **같은 허용 Pointer를 두 일감에서 각각 한 번 분리한 범위**다. 한 일감의 여러 원판본/분리 시점을 섞는 계약은 아직 없다. 같은 일감의 재조립은 단일 source와 고정 B를 요구하므로 새 Pointer나 참조를 임의 추가하지 않는다. 다음 확대는 기존 이력과 현재 값의 출처·목표 판본을 선택하는 계약부터 검토한다. 큰 세 JSON의 전체 분리, 대형 DEC의 다음 분리, 모든 외부 소비자 호환과 실제 RAM·모델 토큰·속도 개선을 완료한 것으로 확대하지 않는다. 기존 ID와 원 실행·판단·승인 범위도 유지한다.
+기존 v1 지원은 **같은 허용 Pointer를 두 일감에서 각각 한 번 분리한 범위**다. v1의 재조립은 단일 source와 고정 B를 계속 요구하며 새 Pointer나 참조를 v1에 임의 추가하지 않는다. 아래 v2도 큰 세 JSON의 전체 분리, 대형 DEC의 다음 분리, 모든 외부 소비자 호환과 실제 RAM·모델 토큰·속도 개선을 완료한 것으로 확대하지 않는다. 기존 ID와 원 실행·판단·승인 범위도 유지한다.
+
+## 두 원판본을 선택하는 읽기 전용 v2
+
+[한정 계약](../decisions/DEC-e0eeebe2-7b08-4651-90e7-cf7ca35ac9e6.md)에 따라 FCC의 완료된 `/verification/evening_20261207` 한 분기를 [v80 v2 archive](2026-12/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131-v80-v2.json)로 옮겼다. [이번 실행](../runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md)은 구현·33검사·실제 두 source의 조회/역변환·독립 검증·원격 CI와 소스 인수를 구별한다. 기존 v1 코드·명령·archive와 efc/a822 snapshot은 그대로다.
+
+| 선택할 원 source | 의미 |
+| --- | --- |
+| [A1 e389, FCC v76](https://github.com/Infant83/AI_Tech_Review/blob/e389d19cb7cca58f9d3f2d73ee9672bfd01af3b8/operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json) | 첫 legacy 분기가 있던 원본. 뒤의 evening 분기는 아직 없다. |
+| [A2 4902, FCC v80](https://github.com/Infant83/AI_Tech_Review/blob/4902149573706eceb5f06233b1b0b1c4f69c5ef0/operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json) | 첫 v1 참조와 legacy 분기의 부재를 유지하며, 새 evening 분기가 있던 원본. |
+
+새 API는 전체40hex 원 source를 명시한다. 현재 C의 값이나 다른 판본에서 값을 채워 넣지 않으며, 그 source에 없던 Pointer는 `pointer_missing`이다. `history_refs_v2`는 기존 `history_refs`와 별도이며 이번 한 항목만 지원한다. 세 번째 cut·자동 최신 선택/계보 병합은 후속이다.
+
+```sh
+python3 -B - <<'PY'
+from scripts.operations_history_v2 import lookup_at
+issue = "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json"
+target = "4902149573706eceb5f06233b1b0b1c4f69c5ef0"
+result = lookup_at(issue, "/verification/evening_20261207/source_pointer", target)
+print(result["origin"]["revision"], result["value"])
+PY
+```
+
+`lookup_at`은 선택한 H/A를 검증하며 B를 읽거나 전체 역변환을 실행하지 않는다. snapshot/transition 검증 여부는 false다. 전체 역변환은 `reconstruct_at(issue, target)`을 명시한 때만 수행하며, C의 세 snapshot seal과 고정 B를 검증해 전체 typed A와 비교한다. B2는 [b825117b의 FCC v81](https://github.com/Infant83/AI_Tech_Review/blob/b825117b1fa52d587cb28a768adcf8a66beae8c9/operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json)이다. A2의 기존 v1 참조를 지우거나 옛 legacy 값을 다시 채워 복원하지 않는다. 원 파일 bytes의 직접 복구는 고정 A의 Git blob을 사용한다.
+
+현재 값은 기존 v1 `lookup`으로 계속 조회할 수 있고 과거 Git/archive가 없어도 동작한다. 새 API는 선택하지 않은 H1/A1을 A2 조회·복원에 요구하지 않으며 자동 fetch·쓰기·원본 변경이 없다. 이번 A2→B2 current JSON 감소414B와 새 H2 1,809B는 저장량·RAM·토큰·속도 절감 측정이 아니다.
