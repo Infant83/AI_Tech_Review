@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 11,
+  "record_version": 12,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-08T09:56:20.770237+00:00",
+  "updated_at": "2026-12-08T10:20:55.862941+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -118,7 +118,7 @@
       "entry_documents_reduction_percent": 67.07
     },
     "phase2": {
-      "state": "two_selected_source_v2_real_cut_verified_CI_pending",
+      "state": "two_selected_source_v2_real_cut_and_selected_CI_passed_source_integration_ready",
       "targets": [
         "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
         "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
@@ -213,7 +213,8 @@
         "actual_RAM_tokens_speed_or_physical_savings_measured": false,
         "runtime_dependency_or_publication_input_changes": false,
         "new_site_build_CI_or_deployment": "not applicable; repository operations data/docs only"
-      }
+      },
+      "next_contract_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md#다음-이관의-설계-범위"
     },
     "phase3": {
       "state": "planned_after_phase2_contract",
@@ -230,11 +231,14 @@
       "deployment_reference": null,
       "publication_deployment_required": false,
       "old_deployment_reference_scope": "Existing deployment_reference is historical first v1 delivery, not this v2 source/data change.",
-      "full_three_JSON_or_general_lineage_complete": false
+      "full_three_JSON_or_general_lineage_complete": false,
+      "candidate_CI_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/48036188495",
+      "candidate_source": "4cf54dbd97bdfa22cba41aa57f4527248a77063c",
+      "source_integration_status": "ready_not_yet_observed"
     }
   },
   "verification": {
-    "status": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확 후보 CI/소스 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+    "status": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
@@ -254,7 +258,7 @@
       "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md"
     ],
     "remaining_limits": [
-      "큰3JSON 전체분리는 미완료이며 CI/FCC 두 일감의 같은 완료분기만 각각 분리했다. 동일일감 다중 원판본/Pointer와 알려지지 않은 외부 소비자 호환은 미지원·미확인이다.",
+      "큰3JSON 전체 분리는 미완료다. 기존 v1은 CI/FCC의 같은 완료분기를 각1회 지원하며, 별도 v2는 FCC의 두 명시 원판본과 추가 완료분기 하나를 지원한다. 세 번째 cut·일반 다중 Pointer/계보와 알려지지 않은 외부 소비자 호환은 미지원·미확인이다.",
       "실제 RAM/토큰·속도·장기 인계 효과와 이후 월 경계 갱신은 관찰 전이다.",
       "대형 DEC의 계약/과거 감수 이력 분리는3단계 후속이며 아직 시행하지 않았다.",
       "A/B 로컬Git 객체 없는 shallow 환경의 과거 조회/재조립은 명확히 실패한다. 자동 fetch·추정 복원·raw-object 이전형태 호환은 제공하지 않는다."
@@ -307,13 +311,19 @@
       "source_A2": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
       "snapshot_B2": "b825117b1fa52d587cb28a768adcf8a66beae8c9",
       "H2_SHA256": "c8192ca29c772254d74127adf61b1dc7ce31390d883dce38f3070b4e5bae2528",
-      "candidate_CI_status": "not_started",
+      "candidate_CI_status": "success_build_and_critical_steps_three_publication_jobs_skipped",
       "remaining_scope": "One legacy cut plus one v2 sibling only; third cut/general lineage, whole largeJSON/DEC and real resource impact remain.",
       "local_tests_seconds": 12.094,
       "final_source_post_C2_checks_passed": 4,
       "final_source_post_C2_checked_at": "2026-12-08T10:03:30.866600Z",
       "module_SHA256": "2565b3d2c48d1dca4975e213d097366e641f68ff269f40a538f5ec02a9ce8943",
-      "tests_SHA256": "a7790ecb6681db85ea3a51f9b6cda168fee4d4db32f808d23aa3de358d014b58"
+      "tests_SHA256": "a7790ecb6681db85ea3a51f9b6cda168fee4d4db32f808d23aa3de358d014b58",
+      "candidate_CI_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/48036188495",
+      "candidate_CI_source": "4cf54dbd97bdfa22cba41aa57f4527248a77063c",
+      "candidate_CI_attempt": 1,
+      "candidate_CI_observed_at": "2026-12-08T10:20:55.862941+00:00",
+      "source_integration_status": "ready_not_yet_observed",
+      "selected_CI_scope": "Exact4cf candidate; later bookkeeping SHA differs. No new deployment/recovery-copy/reader notification; full API/mail checkpoints unchanged."
     }
   },
   "observation": {
@@ -332,17 +342,17 @@
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확 후보 CI/소스 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+  "next_action": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "two_target_v2_real_cut_and_typed_inverse_passed_CI_pending",
+    "state": "two_target_v2_real_cut_and_selected_CI_passed_source_integration_ready",
     "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
     "next_scheduled_step_at": "2026-12-09T05:30:00+09:00",
     "next_review_at": "2026-12-09T05:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-09T05:30:00+09:00",
-    "scheduled_step": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확 후보 CI/소스 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+    "scheduled_step": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main 인수 뒤 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
     "run_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
     "replan_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
     "replan_reason": "18:30에 두 원판본 조회와 작은 실제 이관을 검증했다. 관리 consumer/bridge는 다음 기존05:30 새 위험 확인 뒤 재개하고 기록의 추가 확대는 별도 계약으로 둔다."
