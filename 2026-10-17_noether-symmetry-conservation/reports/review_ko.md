@@ -14,17 +14,17 @@
 
 이때 대칭은 유용한 질문을 준다. 분자 전체를 조금 옮겼다는 이유로 내부 에너지가 달라져야 하는가? 같은 배치를 통째로 회전했을 때 에너지는 유지되고 힘의 방향은 함께 회전하는가? 외부 조건이 시간에 따라 바뀌지 않는 닫힌 모형에서 에너지가 계속 증가한다면 무엇이 잘못됐는가?
 
-노터 제1정리는 이런 질문들을 하나의 수학적 관계로 연결한다. **운동 경로 전체에 값을 매기는 작용에 적절한 연속 대칭이 있으면, 운동방정식을 따르는 해에서 보존되는 양을 얻는다.** 이 관계를 알면 법칙에 맞는 모형을 설계하고 계산 결과에 생긴 오류를 검사할 수 있다. 먼저 계의 경계와 외부 조건에 맞는 대칭을 정하고, 다음으로 물리 모형과 학습 구조가 그 관계를 따르는지, 마지막으로 수치 계산의 결과에서도 유지되는지 확인한다. 정확한 보존법칙을 가진 모형을 택하는 것과 그 모형을 정확히 배우고 계산하는 것은 각각 확인해야 할 문제다. [2–4]
+노터 제1정리는 이런 질문들을 하나의 수학적 관계로 연결한다. **운동 경로 전체에 값을 매기는 작용에 적절한 연속 대칭이 있으면, 운동방정식을 따르는 해에서 보존되는 양을 얻는다.** 이 관계를 알면 법칙에 맞는 모형을 설계하고 계산 결과에 생긴 오류를 검사할 수 있다. 먼저 계의 경계와 외부 조건에 맞는 대칭을 정하고, 다음으로 물리 모형과 학습 구조가 그 관계를 따르는지, 마지막으로 수치 계산의 결과에서도 유지되는지 확인한다. 정확한 보존법칙을 가진 모형을 택하는 것과 그 모형을 정확히 배우고 계산하는 것은 각각 확인해야 할 문제다. [1–3]
 
-출발점은 Shalma Wegsman의 Quanta Magazine 기사 「How Noether’s Theorem Revolutionized Physics」다. 2025년 2월 7일 발행된 이 기사는 일반상대론의 에너지 문제와 에미 노터의 1918년 연구를 연결해 설명한다. 공유된 LinkedIn 글은 같은 기사를 다시 소개한 것이다. 아래의 수학과 계산 응용은 원 기사에 관련 원전·연구를 더해 전개한다. [1]
+출발점은 Shalma Wegsman의 Quanta Magazine 기사 「How Noether’s Theorem Revolutionized Physics」다. 2025년 2월 7일 발행된 이 기사는 일반상대론의 에너지 문제와 에미 노터의 1918년 연구를 연결해 설명한다. 공유된 LinkedIn 글은 같은 기사를 다시 소개한 것이다. 아래의 수학과 계산 응용은 원 기사에 관련 원전·연구를 더해 전개한다. [4]
 
 ## 2. ‘바꾸어도 같다’는 말의 정확한 대상
 
 대칭은 언제나 무엇을 바꾸고 무엇을 같다고 보는지 정해야 한다. 원을 회전해도 모양이 같다는 기하학적 대칭과, 실험 전체를 같은 거리만큼 옮겨도 같은 법칙이 적용된다는 물리적 대칭은 연결되어 있지만 대상이 다르다. 이처럼 모든 위치를 같은 만큼 옮기는 변환을 병진(translation)이라 한다. 물리학에서는 개별 사진이나 순간 상태보다 운동을 정하는 법칙과 작용의 변환을 살핀다.
 
-자유입자는 한 방향으로 움직이므로 그 궤적의 그림은 모든 회전에 대해 똑같지 않다. 그래도 자유입자의 법칙에는 특별히 선호되는 공간 방향이 없다. **법칙의 대칭과 특정 해의 대칭을 구분해야 한다.** 반대로 지지대에 고정한 용수철에서 질점만 옮기면 늘어난 길이가 바뀐다. 그 질점의 운동만 기술한 모형에는 그 방향의 병진 대칭이 없다. 장치와 환경 중 무엇을 계에 포함했는지가 중요하다. [2,3]
+자유입자는 한 방향으로 움직이므로 그 궤적의 그림은 모든 회전에 대해 똑같지 않다. 그래도 자유입자의 법칙에는 특별히 선호되는 공간 방향이 없다. **법칙의 대칭과 특정 해의 대칭을 구분해야 한다.** 반대로 지지대에 고정한 용수철에서 질점만 옮기면 늘어난 길이가 바뀐다. 그 질점의 운동만 기술한 모형에는 그 방향의 병진 대칭이 없다. 장치와 환경 중 무엇을 계에 포함했는지가 중요하다. [1,2]
 
-노터 제1정리에서 핵심이 되는 것은 매끄럽게 조금씩 바꿀 수 있는 연속 대칭이다. 이동 거리나 회전각을 조금씩 바꾸는 변환이 대표적이다. 시간 병진은 같은 실험을 언제 시작하느냐에 따라 법칙이 달라지지 않는다는 조건이다. 예를 들어 초시계의 0초를 나중으로 옮겨도, 외부 조건이 일정한 용수철의 운동을 정하는 법칙은 같다. 시간의 진행 방향을 뒤집는 시간반전과는 다른 변환이다. 삼각형의 120도 회전이나 좌우 반사 같은 이산 대칭에는 이처럼 아주 작은 변환에서 출발하는 논법을 그대로 적용할 수 없다. [2,3]
+노터 제1정리에서 핵심이 되는 것은 매끄럽게 조금씩 바꿀 수 있는 연속 대칭이다. 이동 거리나 회전각을 조금씩 바꾸는 변환이 대표적이다. 시간 병진은 같은 실험을 언제 시작하느냐에 따라 법칙이 달라지지 않는다는 조건이다. 예를 들어 초시계의 0초를 나중으로 옮겨도, 외부 조건이 일정한 용수철의 운동을 정하는 법칙은 같다. 시간의 진행 방향을 뒤집는 시간반전과는 다른 변환이다. 삼각형의 120도 회전이나 좌우 반사 같은 이산 대칭에는 이처럼 아주 작은 변환에서 출발하는 논법을 그대로 적용할 수 없다. [1,2]
 
 | 변환과 성립 조건 | 대응하는 보존량 | 조건을 바꾸는 예 |
 |---|---|---|
@@ -43,7 +43,7 @@ $$
 S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,dt.
 $$
 
-실제 운동은 끝점을 고정한 허용된 작은 경로 변형에 대해 작용의 일차 변화가 0이 되는 조건을 만족한다. 이를 작용이 정류한다고 말하며, 작용이 언제나 최소라는 뜻은 아니다. 이 조건에서 오일러–라그랑주 방정식을 얻는다. 좌표 \(q_i\)에 대응하는 정준 운동량(canonical momentum) \(p_i\)는 \(L\)을 속도 \(\dot q_i\)로 미분해 정의한다. 단순한 용수철 질점에서는 \(p=m\dot x\)지만, 정준 운동량을 모든 모형에서 속도 자체로 바꿔 쓸 수는 없다. 좌표가 위치이면 \(p_i\)의 단위는 kg·m/s이고, 좌표가 각도이면 대응 운동량은 각운동량이다. [2,3]
+실제 운동은 끝점을 고정한 허용된 작은 경로 변형에 대해 작용의 일차 변화가 0이 되는 조건을 만족한다. 이를 작용이 정류한다고 말하며, 작용이 언제나 최소라는 뜻은 아니다. 이 조건에서 오일러–라그랑주 방정식을 얻는다. 좌표 \(q_i\)에 대응하는 정준 운동량(canonical momentum) \(p_i\)는 \(L\)을 속도 \(\dot q_i\)로 미분해 정의한다. 단순한 용수철 질점에서는 \(p=m\dot x\)지만, 정준 운동량을 모든 모형에서 속도 자체로 바꿔 쓸 수는 없다. 좌표가 위치이면 \(p_i\)의 단위는 kg·m/s이고, 좌표가 각도이면 대응 운동량은 각운동량이다. [1,2]
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial\dot q_i}-\frac{\partial L}{\partial q_i}=0,
@@ -59,7 +59,7 @@ $$
 =\frac{dB}{dt}.
 $$
 
-따라서 \(Q=\sum_i p_i\eta_i-B\)의 시간 미분은 0이다. 이는 해를 따라 성립한다. 대칭 변환에서 작용의 변화가 경계에만 남는다는 조건과, 운동방정식에서 나타나는 전미분이 만나 보존량을 만든 것이다. 라그랑지안 자체가 한 글자도 변하지 않아야 한다는 요구보다 넓다. [2,3]
+따라서 \(Q=\sum_i p_i\eta_i-B\)의 시간 미분은 0이다. 이는 해를 따라 성립한다. 대칭 변환에서 작용의 변화가 경계에만 남는다는 조건과, 운동방정식에서 나타나는 전미분이 만나 보존량을 만든 것이다. 라그랑지안 자체가 한 글자도 변하지 않아야 한다는 요구보다 넓다. [1,2]
 
 시간까지 함께 바꾸면 식에 한 항이 더 들어간다. \(t'=t+\epsilon\tau\), \(q_i'(t')=q_i(t)+\epsilon\eta_i\)라고 정의하고, 변환한 \(L\,dt\)의 일차 변화가 \(\epsilon\,dB\)라고 하자. 여기서 \(\tau\)는 작은 시간 변화를 정한다. 매개변수의 단위는 변환마다 선택하며, \(\epsilon\tau\)는 시간, \(\epsilon\eta_i\)는 좌표, \(\epsilon B\)는 작용의 단위를 갖는다. 해밀토니안(Hamiltonian)이 \(H=\sum_i p_i\dot q_i-L\)일 때 아래의 보존량을 얻는다.
 
@@ -67,7 +67,7 @@ $$
 Q=\sum_i p_i\eta_i-H\tau-B,\qquad \frac{dQ}{dt}=0.
 $$
 
-공간 병진에서는 \(\tau=0\)이고 일정한 \(\eta_i\) 방향의 운동량을 얻는다. 회전에서는 \(\boldsymbol\eta=\boldsymbol\omega\times\mathbf r\)를 넣어 \(\mathbf r\times\mathbf p\)와 연결한다. 시간 병진을 \(\tau=1,\eta_i=0,B=0\)으로 잡으면 \(Q=-H\)다. 전체 부호는 변환 방향의 관례이며, 보존되는 에너지는 \(H\)로 표현하면 된다. 일반적인 라그랑지안에서 \(H\)가 일상적인 \(T+V\)와 같은지는 별도로 확인한다. [3]
+공간 병진에서는 \(\tau=0\)이고 일정한 \(\eta_i\) 방향의 운동량을 얻는다. 회전에서는 \(\boldsymbol\eta=\boldsymbol\omega\times\mathbf r\)를 넣어 \(\mathbf r\times\mathbf p\)와 연결한다. 시간 병진을 \(\tau=1,\eta_i=0,B=0\)으로 잡으면 \(Q=-H\)다. 전체 부호는 변환 방향의 관례이며, 보존되는 에너지는 \(H\)로 표현하면 된다. 일반적인 라그랑지안에서 \(H\)가 일상적인 \(T+V\)와 같은지는 별도로 확인한다. [2]
 
 구동되는 용수철은 조건의 의미를 잘 보여 준다. \(L=m\dot x^2/2-k(t)x^2/2\)에서는 강성 \(k(t)\)가 외부에서 변한다. 운동방정식을 만족하는 운동에 대해 다음이 성립한다.
 
@@ -87,15 +87,15 @@ $$
 \qquad \frac{dQ_V}{dt}=-\oint_{\partial V}\mathbf j\cdot d\mathbf A.
 $$
 
-전하의 경우 \(\rho_Q\)는 C/m³, \(\mathbf j\)는 A/m²이며 표면 적분은 A다. 지역 안의 전하가 줄어도 그만큼 밖으로 흘렀다면 보존식은 정확히 성립한다. 제1정리도 장 이론에서는 이런 **국소 연속방정식**을 준다. 전체 적분을 일정한 보존량으로 쓰려면 유출과 경계조건을 확인해야 한다. [4]
+전하의 경우 \(\rho_Q\)는 C/m³, \(\mathbf j\)는 A/m²이며 표면 적분은 A다. 지역 안의 전하가 줄어도 그만큼 밖으로 흘렀다면 보존식은 정확히 성립한다. 제1정리도 장 이론에서는 이런 **국소 연속방정식**을 준다. 전체 적분을 일정한 보존량으로 쓰려면 유출과 경계조건을 확인해야 한다. [3]
 
-두 정리의 구별은 ‘전체 공간인가 작은 공간인가’에 있지 않다. 제1정리는 이동 거리나 회전각처럼 상수 매개변수로 기술하는 연속 대칭을 다룬다. 제2정리는 변환 매개변수를 시공간의 임의 함수로 허용하는 국소 대칭을 다루며, 운동방정식들 사이의 미분 항등식을 준다. 이 항등식은 운동방정식을 푼 뒤에만 성립하는 관계가 아니다. [2]
+두 정리의 구별은 ‘전체 공간인가 작은 공간인가’에 있지 않다. 제1정리는 이동 거리나 회전각처럼 상수 매개변수로 기술하는 연속 대칭을 다룬다. 제2정리는 변환 매개변수를 시공간의 임의 함수로 허용하는 국소 대칭을 다루며, 운동방정식들 사이의 미분 항등식을 준다. 이 항등식은 운동방정식을 푼 뒤에만 성립하는 관계가 아니다. [1]
 
-전자기학에서는 같은 전기장과 자기장을 서로 다른 퍼텐셜로 표현할 수 있다. 이런 표현의 변환이 게이지 변환(gauge transformation)이다. 일반상대론에서 같은 시공간을 다른 좌표로 기술하는 자유도 제2정리의 배경이 된다. 같은 물리 상태에 여러 표현이 대응하므로 방정식 전체가 서로 독립적이지 않다. 전자기 전하를 설명할 때도 물질장의 전역 위상 대칭에서 얻는 전류, 국소 게이지 불변성이 주는 제약, 경계에 정의하는 전하를 구분해야 한다. 국소 게이지 자유도 하나하나를 새로운 독립 보존량으로 세지는 않는다. [2,4,5]
+전자기학에서는 같은 전기장과 자기장을 서로 다른 퍼텐셜로 표현할 수 있다. 이런 표현의 변환이 게이지 변환(gauge transformation)이다. 일반상대론에서 같은 시공간을 다른 좌표로 기술하는 자유도 제2정리의 배경이 된다. 같은 물리 상태에 여러 표현이 대응하므로 방정식 전체가 서로 독립적이지 않다. 전자기 전하를 설명할 때도 물질장의 전역 위상 대칭에서 얻는 전류, 국소 게이지 불변성이 주는 제약, 경계에 정의하는 전하를 구분해야 한다. 국소 게이지 자유도 하나하나를 새로운 독립 보존량으로 세지는 않는다. [1,3,5]
 
 아래 도표의 1–3번 상자를 위에서 아래로 읽으면 제1정리에서 영역의 보존량까지 이어지는 조건을 볼 수 있다. 작용의 대칭에서 출발하더라도 실제 운동이 방정식을 만족해야 보존식을 얻고, 선택한 영역의 총량이 일정하려면 경계의 순유출도 없어야 한다. 맨 아래 별도 상자는 제2정리가 주는 방정식 사이의 항등식을 설명한다. ‘국소 보존식’의 국소성과 ‘국소 대칭’의 국소성은 같은 뜻으로 쓰인 것이 아니다.
 
-<figure><img src="symmetry_ko.svg" alt="위에서 아래로 작용의 연속 대칭, 운동방정식, 경계 순유출 조건을 읽고 맨 아래 별도 상자에서 노터 제2정리의 역할을 구별하는 도표"><figcaption>노터 정리와 연속방정식의 관계를 재구성한 설명 도표. 국소 연속방정식이 성립해도 경계를 통한 순유출이 있으면 영역 안의 총량은 바뀐다. 제2정리는 앞의 세 단계와 구분해 표시했다. 특정 실험의 측정 결과가 아니다. [2–4]</figcaption></figure>
+<figure><img src="symmetry_ko.svg" alt="위에서 아래로 작용의 연속 대칭, 운동방정식, 경계 순유출 조건을 읽고 맨 아래 별도 상자에서 노터 제2정리의 역할을 구별하는 도표"><figcaption>노터 정리와 연속방정식의 관계를 재구성한 설명 도표. 국소 연속방정식이 성립해도 경계를 통한 순유출이 있으면 영역 안의 총량은 바뀐다. 제2정리는 앞의 세 단계와 구분해 표시했다. 특정 실험의 측정 결과가 아니다. [1–3]</figcaption></figure>
 
 ## 5. 팽창하는 우주의 빛은 왜 에너지를 잃는가
 
@@ -147,7 +147,7 @@ $$
 
 아래 곡선의 1로부터의 차이를 초기 에너지에 대한 비율로 읽으면, 이 구간에서 최대 절대 상대 에너지 오차는 심플렉틱 오일러 약 5.26%, velocity Verlet 약 0.25%다. 두 방법의 에너지는 제한된 범위에서 오르내렸고 전진 오일러처럼 계속 증가하지 않았다. 같은 방정식에서도 계산 방법이 오차의 누적을 바꾼다는 뜻이다. 이 수치는 선택한 진동자와 시간 간격의 결과이며, 작은 에너지 오차만으로 진동의 타이밍까지 정확하다거나 모든 심플렉틱 방법이 모든 다른 방법보다 우수하다고 결론 내릴 수는 없다.
 
-같은 설계 문제는 입자와 장을 함께 계산할 때도 나타난다. 입자-격자(particle-in-cell) 방법은 입자의 운동과 격자 위 전자기장을 결합해 플라스마를 계산한다. Xiao 등의 Vlasov–Maxwell 연구는 입자와 전자기장의 이산 라그랑지안, 게이지 불변성, 비정준 심플렉틱 구조를 함께 설계한다. 연구진은 전하 보존을 유지하는 알고리즘을 구성하고, 플라스마 파동의 감쇠와 전파를 다루는 비선형 Landau 감쇠·전자 Bernstein 파동 사례로 검증했다. 이는 장시간 플라스마 계산의 구체적 방법론이며, 해당 결과만으로 핵융합 장치의 제어 성능까지 판단할 수는 없다. [8]
+같은 설계 문제는 입자와 장을 함께 계산할 때도 나타난다. 입자-격자(particle-in-cell) 방법은 입자의 운동과 격자 위 전자기장을 결합해 플라스마를 계산한다. Xiao 등의 Vlasov–Maxwell 연구는 입자와 전자기장의 이산 라그랑지안, 게이지 불변성, 비정준 심플렉틱 구조를 함께 설계한다. 연구진은 전하 보존을 유지하는 알고리즘을 구성하고, 플라스마 파동의 감쇠와 전파를 다루는 비선형 Landau 감쇠·전자 Bernstein 파동 사례로 검증했다. [8]
 
 ## 7. 과학 AI는 보존법칙을 학습할까, 구조로 가질까
 
@@ -160,7 +160,7 @@ $$
 
 시간에 명시적으로 의존하지 않는 매끄러운 \(H_\theta\)라면, 두 변화율을 \(dH_\theta/dt\)에 대입했을 때 두 항이 상쇄되어 연속시간에서는 0이 된다. 여기서 보존되는 것은 **학습된 함수**다. 이를 실제 계산으로 옮기려면 함수 학습, 해밀턴 방정식으로 얻은 연속 운동, 한 단계씩 진행하는 수치 적분을 나누어 보아야 한다. \(H_\theta\)가 실제 에너지를 잘못 배워도 그 함수 자체는 보존될 수 있고, 연속 운동에서 보존되더라도 앞 절처럼 적분 오차가 생길 수 있다. 정준 좌표와 운동량의 대응이 맞는지도 별도 조건이다. 원 연구는 스프링·진자·이체 운동과 영상 기반 예시를 사용했으며, 마찰을 다루려면 추가 모델링이 필요하다고 명시한다. [9]
 
-라그랑지안 신경망(Lagrangian Neural Network, LNN)은 좌표와 속도에서 \(L_\theta(q,\dot q)\)를 학습한 뒤 오일러–라그랑주 방정식으로 운동을 구한다. 정준 운동량을 직접 알기 어려울 때 장점이 있다. 다만 학습한 식에서 가속도를 유일하게 풀려면, 속도에 대한 이차 미분을 모은 헤세 행렬(Hessian)이 비특이해야 한다. 시간 의존성, 제약과 소산을 어떻게 포함하는지도 중요하다. 원 논문은 이중 진자, 상대론적 입자, 1차원 파동방정식 등을 제시한 2020년 워크숍 연구다. 이 예시만으로 산업용 디지털 트윈의 신뢰성을 보장할 수는 없다. [10]
+라그랑지안 신경망(Lagrangian Neural Network, LNN)은 좌표와 속도에서 \(L_\theta(q,\dot q)\)를 학습한 뒤 오일러–라그랑주 방정식으로 운동을 구한다. 정준 운동량을 직접 알기 어려울 때 장점이 있다. 다만 학습한 식에서 가속도를 유일하게 풀려면, 속도에 대한 이차 미분을 모은 헤세 행렬(Hessian)이 비특이해야 한다. 시간 의존성, 제약과 소산을 어떻게 포함하는지도 중요하다. 원 논문은 이중 진자, 상대론적 입자, 1차원 파동방정식 등을 제시한 2020년 워크숍 연구다. [10]
 
 이 접근의 실용적 가치는 학습할 함수와 운동 사이의 관계를 물리에 맞게 제한하는 데 있다. 이때 관측하는 자유도가 마찰, 반응, 환경이나 외부 구동과 에너지를 주고받는데 그 교환을 생략한 보존 모형을 강제하면 잘못된 운동을 얻는다. 화학반응 자체가 닫힌 전체 계의 에너지 보존을 없애는 것은 아니다. 어떤 에너지를 모형 안에 포함했는지 정하고, 필요한 일·열의 전달, 소산과 제어 입력을 넣어 관측되는 변화를 설명해야 한다.
 
@@ -180,7 +180,7 @@ OLED·분자재료 연구로 연결한다면, 먼저 전자 바닥상태 퍼텐�
 
 ## 9. 양자계산에서는 대칭이 오류를 가려낸다
 
-앞의 방법들은 대칭을 만족하는 모형과 계산을 설계했다. 이미 계산한 결과에서 대칭이 어긋난 성분을 찾는 데도 같은 생각을 쓸 수 있다. 양자계에서는 관측량을 나타내는 연산자가 해밀토니안과 교환하고, 그 연산자에 명시적 시간 의존성이 없으면 닫힌 계의 시간 진화에서 그 양이 보존된다. ‘교환한다’는 것은 두 연산을 적용하는 순서를 바꿔도 결과가 같다는 뜻이다. 이 관계로 계산이 유지해야 할 입자수나 대칭 부분공간을 정하고 결과를 검사할 수 있다. 허용된 상태의 범위를 좁히는 효과와 계산 전체가 더 빨라지는 효과는 각각 평가해야 한다. [4,12]
+앞의 방법들은 대칭을 만족하는 모형과 계산을 설계했다. 이미 계산한 결과에서 대칭이 어긋난 성분을 찾는 데도 같은 생각을 쓸 수 있다. 양자계에서는 관측량을 나타내는 연산자가 해밀토니안과 교환하고, 그 연산자에 명시적 시간 의존성이 없으면 닫힌 계의 시간 진화에서 그 양이 보존된다. ‘교환한다’는 것은 두 연산을 적용하는 순서를 바꿔도 결과가 같다는 뜻이다. 이 관계로 계산이 유지해야 할 입자수나 대칭 부분공간을 정하고 결과를 검사할 수 있다. 허용된 상태의 범위를 좁히는 효과와 계산 전체가 더 빨라지는 효과는 각각 평가해야 한다. [3,12]
 
 Sagastizabal 등의 2019년 연구는 초전도 회로 양자전기역학(circuit QED) 프로세서의 두 큐비트로 수소 분자의 바닥상태를 추정하면서 패리티(parity) 대칭을 검증했다. 여기서 패리티는 두 큐비트의 여기 개수가 짝수인지 홀수인지를 \(+1\), \(-1\)로 구별하는 이산 대칭의 표지다. 목표 상태는 홀수 패리티 부분공간에 있어야 하는데, 큐비트 이완과 잔여 여기는 그 밖의 성분을 만든다. 연구진은 측정한 파울리 연산자의 기대값으로 상태와 에너지를 추정하고, 목표 부분공간에 해당하는 값으로 후처리해 오차를 줄였다. 이는 실제 소규모 양자 장치의 실험이며, 매 실행에서 별도 패리티 측정으로 표본을 직접 버리는 절차와 구분해야 한다. [12]
 
@@ -193,7 +193,7 @@ $$
 
 위 식의 \(\Pi\rho\Pi\)는 고른 성분이며, 이를 \(p_{\rm keep}\)로 나누어 전체 확률을 다시 1로 맞춘다. 독립 표본을 실제로 선별하고 성공 확률이 \(p_{\rm keep}\)인 이상적인 절차라면, 같은 수의 유지 표본을 얻는 데 평균적으로 약 \(1/p_{\rm keep}\)배의 시도가 필요하다. 이는 직접 선별의 비용을 설명하는 교육용 관계이며, 위 실험의 측정 비용을 그대로 나타내는 식은 아니다. 논문에서는 필요한 파울리 기대값을 후처리하며, 이 수소 분자 해밀토니안의 \(ZZ\) 패리티 검증에는 원래 에너지 추정에 필요한 항 외에 추가 측정항이 필요하지 않았다. 측정항의 수가 같아도 통계 오차와 추정량의 분산은 별도로 평가해야 한다. 목표 부분공간 안에 남는 오류는 이 검사만으로 찾지 못한다. [12]
 
-패리티는 연속적으로 조금씩 바꾸는 대칭이 아니므로 이 사례를 노터 제1정리의 직접 적용이라고 부를 수는 없다. 여기까지의 연결은 대칭을 모형과 알고리즘의 제약으로 정하고, 그 제약을 결과 검증에도 활용한다는 것이다. 이 작은 장치의 검증 결과가 오류정정의 완전한 대체나 양자 우위를 입증하는 것도 아니다.
+패리티는 연속적으로 조금씩 바꾸는 대칭이 아니므로 이 사례를 노터 제1정리의 직접 적용이라고 부를 수는 없다. 여기까지의 연결은 대칭을 모형과 알고리즘의 제약으로 정하고, 그 제약을 결과 검증에도 활용한다는 것이다.
 
 ## 10. 대칭이 ‘깨진다’는 세 가지 다른 상황
 
@@ -227,19 +227,19 @@ $$
 
 ## 참고문헌과 원문
 
-1. Wegsman, S. *How Noether’s Theorem Revolutionized Physics*. Quanta Magazine, 2025-02-07. [기사](https://www.quantamagazine.org/how-noethers-theorem-revolutionized-physics-20250207/). 역사와 문제의식의 출발점.
-2. Noether, E. *Invariante Variationsprobleme* (1918), 235–257. M. A. Tavel 영문 번역, *Transport Theory and Statistical Physics* **1**(3), 186–207 (1971). [DOI](https://doi.org/10.1080/00411457108231446) · [영문 원문, arXiv:physics/0503066v3, 2018-05-30](https://arxiv.org/html/physics/0503066v3). 제1·2정리는 §1–2.
-3. Harvey Mudd College Physics 111 자료. *Symmetries and Conservation Laws*, Chapter 6, §6.4–6.5. [원문 PDF](https://www.physics.hmc.edu/~saeta/courses/p111/uploads/Y2012/Ch06.pdf). Saeta 교수의 강의 웹사이트에서 제공하는 교재 장으로, PDF에 명시되지 않은 저자는 지정하지 않았다. 시간 변환·경계항을 포함한 역학 설명.
-4. Tong, D. *Quantum Field Theory*, §1.3, Symmetries and Noether’s theorem. [공식 강의 노트](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html). 전류·전하·경계조건과 양자 이론의 배경.
-5. Avery, S. G.; Schwab, B. U. W. *Noether’s Second Theorem and Ward Identities for Gauge Symmetries*. *Journal of High Energy Physics* **2016**, 31. [arXiv:1510.07038](https://arxiv.org/abs/1510.07038) · [DOI](https://doi.org/10.1007/JHEP02(2016)031). 국소 대칭과 항등식, 경계의 역할.
-6. Tong, D. *General Relativity*, Chapter 4, 특히 §4.3 및 §4.5–4.6. [공식 강의 노트](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html). 공변 보존, Killing 대칭, 에너지와 우주론.
-7. Marsden, J. E.; West, M. *Discrete mechanics and variational integrators*. *Acta Numerica* **10**, 357–514 (2001). [DOI](https://doi.org/10.1017/S096249290100006X) · [저자 해설](https://lagrangeweb.web.engr.illinois.edu/var_int/). 이산 작용, 운동량과 심플렉틱 구조.
-8. Xiao, J. et al. *Explicit high-order non-canonical symplectic particle-in-cell algorithms for Vlasov-Maxwell systems*. *Physics of Plasmas* **22**, 112504 (2015). [DOI](https://doi.org/10.1063/1.4935904) · [arXiv:1510.06972v2, 2016-03-12](https://arxiv.org/abs/1510.06972v2). 플라스마 수치계산 사례.
-9. Greydanus, S.; Dzamba, M.; Yosinski, J. *Hamiltonian Neural Networks*. NeurIPS 2019. [원문](https://arxiv.org/html/1906.01563) · [학회](https://papers.neurips.cc/paper_files/paper/2019/hash/26cd8ecadce0d4efd6cc8a8725cbd1f8-Abstract.html). §2의 구조와 §3.2의 보존량 해석.
-10. Cranmer, M. et al. *Lagrangian Neural Networks*. ICLR 2020 Deep Differential Equations Workshop. [arXiv:2003.04630v2, 2020-07-30](https://arxiv.org/abs/2003.04630v2) · [저자 코드](https://github.com/MilesCranmer/lagrangian_nns). 학회 본회의 논문과 구분하는 워크숍 연구.
-11. Batzner, S. et al. *E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials*. *Nature Communications* **13**, 2453 (2022). [DOI](https://doi.org/10.1038/s41467-022-29939-5) · [공개 원고](https://arxiv.org/html/2101.03164). Methods의 에너지·힘 구성.
-12. Sagastizabal, R. et al. *Experimental error mitigation via symmetry verification in a variational quantum eigensolver*. *Physical Review A* **100**, 010302(R) (2019). [DOI](https://doi.org/10.1103/PhysRevA.100.010302) · [공개 원고](https://arxiv.org/html/1902.11258). 공개 원고의 제목은 *Error Mitigation by Symmetry Verification on a Variational Quantum Eigensolver*.
-13. Kaplunovsky, V. *Spontaneous Symmetry Breaking*, University of Texas 강의자료 (2020). [원문 PDF](https://web2.ph.utexas.edu/~vadim/Classes/2020f/SSB.pdf). 법칙·바닥상태의 대칭과 보존 전류.
-14. Fujikawa, K. *Path-Integral Measure for Gauge-Invariant Fermion Theories*. *Physical Review Letters* **42**, 1195–1198 (1979). [DOI·원문](https://doi.org/10.1103/PhysRevLett.42.1195). 축 이상과 적분측도. [Tong, Gauge Theory §3.2–3.4](https://www.damtp.cam.ac.uk/user/tong/gaugetheory/3anom.pdf)는 이상과 상쇄의 보충 설명.
+1. E. Noether, Invariante Variationsprobleme, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. 1918, 235–257 (1918); E. Noether, Invariant variation problems, translated by M. A. Tavel, [Transp. Theory Stat. Phys. 1, 186–207 (1971)](https://doi.org/10.1080/00411457108231446).
+2. Harvey Mudd College, Symmetries and conservation laws, Physics 111 course materials, Chap. 6, Secs. 6.4–6.5, [lecture notes](https://www.physics.hmc.edu/~saeta/courses/p111/uploads/Y2012/Ch06.pdf) (accessed 9 December 2026).
+3. D. Tong, Quantum field theory, Sec. 1.3, University of Cambridge [lecture notes](https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html) (accessed 9 December 2026).
+4. S. Wegsman, How Noether’s theorem revolutionized physics, [Quanta Magazine (7 February 2025)](https://www.quantamagazine.org/how-noethers-theorem-revolutionized-physics-20250207/).
+5. S. G. Avery and B. U. W. Schwab, Noether’s second theorem and Ward identities for gauge symmetries, [J. High Energy Phys. 02 (2016) 031](https://doi.org/10.1007/JHEP02(2016)031).
+6. D. Tong, General relativity, Chap. 4, Secs. 4.3 and 4.5–4.6, University of Cambridge [lecture notes](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html) (accessed 9 December 2026).
+7. J. E. Marsden and M. West, Discrete mechanics and variational integrators, [Acta Numer. 10, 357–514 (2001)](https://doi.org/10.1017/S096249290100006X).
+8. J. Xiao, H. Qin, J. Liu, Y. He, R. Zhang, and Y. Sun, Explicit high-order non-canonical symplectic particle-in-cell algorithms for Vlasov-Maxwell systems, [Phys. Plasmas 22, 112504 (2015)](https://doi.org/10.1063/1.4935904).
+9. S. Greydanus, M. Dzamba, and J. Yosinski, Hamiltonian neural networks, in [Advances in Neural Information Processing Systems, Vol. 32](https://papers.neurips.cc/paper_files/paper/2019/hash/26cd8ecadce0d4efd6cc8a8725cbd1f8-Abstract.html), edited by H. Wallach, H. Larochelle, A. Beygelzimer, F. d’Alché-Buc, E. Fox, and R. Garnett (Curran Associates, 2019).
+10. M. Cranmer, S. Greydanus, S. Hoyer, P. Battaglia, D. Spergel, and S. Ho, Lagrangian neural networks, ICLR 2020 Deep Differential Equations Workshop (2020), [arXiv:2003.04630v2](https://arxiv.org/abs/2003.04630v2).
+11. S. Batzner, A. Musaelian, L. Sun, M. Geiger, J. P. Mailoa, M. Kornbluth, N. Molinari, T. E. Smidt, and B. Kozinsky, E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials, [Nat. Commun. 13, 2453 (2022)](https://doi.org/10.1038/s41467-022-29939-5).
+12. R. Sagastizabal, X. Bonet-Monroig, M. Singh, M. A. Rol, C. C. Bultink, X. Fu, C. H. Price, V. P. Ostroukh, N. Muthusubramanian, A. Bruno, M. Beekman, N. Haider, T. E. O’Brien, and L. DiCarlo, Experimental error mitigation via symmetry verification in a variational quantum eigensolver, [Phys. Rev. A 100, 010302(R) (2019)](https://doi.org/10.1103/PhysRevA.100.010302).
+13. V. Kaplunovsky, Spontaneous symmetry breaking, University of Texas at Austin [lecture notes](https://web2.ph.utexas.edu/~vadim/Classes/2020f/SSB.pdf), QFT course 2020–2021 (accessed 9 December 2026).
+14. K. Fujikawa, Path-integral measure for gauge-invariant fermion theories, [Phys. Rev. Lett. 42, 1195–1198 (1979)](https://doi.org/10.1103/PhysRevLett.42.1195); D. Tong, Gauge theory, Chap. 3, Secs. 3.2–3.4, University of Cambridge [lecture notes](https://www.damtp.cam.ac.uk/user/tong/gaugetheory/3anom.pdf) (accessed 9 December 2026).
 
 <p class="downloads"><a href="review_ko.pdf">한국어 PDF</a> · <a href="en/index.html">English review</a> · <a href="en/review_en.pdf">English PDF</a></p>

@@ -6,7 +6,7 @@
     "title": "대칭에서 보존법칙으로: 노터 정리와 과학 계산의 설계 원리",
     "subtitle": "작용의 대칭에서 보존량을 유도하고, 시뮬레이션과 학습 모형을 설계하고 검사하는 기준으로 연결한다",
     "date": "2026-10-17",
-    "updated": "2026-10-22",
+    "updated": "2026-12-10",
     "category": "AI for Science",
     "tags": [
       "Noether’s Theorem",
@@ -29,8 +29,8 @@
     "responsible_editor_en": "Hyun-Jung Kim",
     "ai_system": "OpenAI Codex",
     "ai_system_ko": "OpenAI Codex",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_model": "10 December 2026 revision roles: gpt-6.1-sol, reasoning effort ultra (recorded turn settings); original model identifier not retained.",
+    "ai_model_ko": "2026-12-10 개정 네 역할: gpt-6.1-sol, 추론 강도 ultra(턴 설정 기록); 최초 작성 모델 식별자는 미보존.",
     "agents": [
       {
         "name": "root",
@@ -86,6 +86,26 @@
         "name": "noether_output_qa",
         "role": "2026-10-22 complete bilingual PDF visual inspection, responsive HTML and privacy/link checks",
         "role_ko": "2026-10-22 한영 PDF 전 페이지 시각 검수·반응형 HTML·비공개 경로 및 링크 검사"
+      },
+      {
+        "name": "root",
+        "role": "2026-12-10 bilingual integration, targeted prose/reference revision and publication checks",
+        "role_ko": "2026-12-10 한영 통합·문체·인용 정리 및 게시 확인"
+      },
+      {
+        "name": "legacy1210_source",
+        "role": "2026-12-10 independent primary-source, scientific-condition and APS bibliography audit",
+        "role_ko": "2026-12-10 독립 원문·과학적 조건·APS 서지 감수"
+      },
+      {
+        "name": "legacy1210_prose",
+        "role": "2026-12-10 independent bilingual argument/prose audit",
+        "role_ko": "2026-12-10 독립 한영 논지·문체 감수"
+      },
+      {
+        "name": "legacy1210_preflight",
+        "role": "2026-12-10 existing asset and output-path audit, source-builder support and independent PDF-output review",
+        "role_ko": "2026-12-10 기존 자산·출력 경로 감사·빌더 지원·독립 PDF 출력 감수"
       }
     ],
     "agent_roles": [],
@@ -104,8 +124,8 @@
     "evidence_cutoff": "2026-10-22",
     "human_review_level": "topic, revision and public posting explicitly requested; no line-by-line human approval or reader-comprehension study",
     "human_review_level_ko": "주제・개편・공개 게시 요청 확인; 문장 단위 사람 승인・독자 이해도 평가 없음",
-    "disclosure_note_ko": "2026-10-22 개편에 공통 설명 준칙 1.0을 적용해 용어의 첫 설명, 문단 연결과 도표 해석을 보완하고 원전을 재대조했습니다. 진동자 계산은 교육 예제로 논문 실험 재현이나 비용을 맞춘 적분기 벤치마크가 아닙니다. HNN의 학습 함수 보존, 실제 에너지의 정확성, 수치 적분 오차와 이산 패리티 검증을 구분했습니다. OLED 연결은 응용 제안이며 독립 실험・양자 우위・소자 성능을 새로 검증하지 않았습니다. 기존 개념 표지 아래 한영 비디오 abstract를 추가했으며, 코드로 그린 과학 도식과 로컬 합성 내레이션을 사용했습니다. 각 언어의 자막과 시각 설명 transcript를 제공합니다. 사람의 청취·발음·이해도 평가는 수행하지 않았습니다. 정확한 작성 모델 식별자는 미보존입니다.",
-    "disclosure_note_en": "The 22 October 2026 revision applies shared explanation guidance 1.0 to first-use terms, argument continuity and figure interpretation, with a primary-source recheck. The oscillator is a teaching calculation, not an experimental reproduction or cost-matched integrator benchmark. Conservation of an HNN's learned function, true-energy accuracy, integration error and discrete parity verification are distinguished. OLED applications remain proposals; no new experiment, quantum advantage or device validation is claimed. A bilingual video abstract below the existing conceptual cover uses scientific diagrams drawn in code and local synthetic narration, with language-specific captions and visual-description transcripts. No human listening, pronunciation or comprehension assessment was performed. Exact authoring-model identifier not retained."
+    "disclosure_note_ko": "2026-10-22 개편에 공통 설명 준칙 1.0을 적용해 용어의 첫 설명, 문단 연결과 도표 해석을 보완하고 원전을 재대조했습니다. 진동자 계산은 교육 예제로 논문 실험 재현이나 비용을 맞춘 적분기 벤치마크가 아닙니다. HNN의 학습 함수 보존, 실제 에너지의 정확성, 수치 적분 오차와 이산 패리티 검증을 구분했습니다. OLED 연결은 응용 제안이며 독립 실험・양자 우위・소자 성능을 새로 검증하지 않았습니다. 기존 개념 표지 아래 한영 비디오 abstract를 추가했으며, 코드로 그린 과학 도식과 로컬 합성 내레이션을 사용했습니다. 각 언어의 자막과 시각 설명 transcript를 제공합니다. 사람의 청취·발음·이해도 평가는 수행하지 않았습니다. 정확한 작성 모델 식별자는 미보존입니다. 2026-12-10 개정에서는 세 연구 소개 말미의 미제기 성과에 대한 유보를 덜고 APS 최초 인용순·원제·공저자·정식 서지를 정리했다. 원 발행일 2026-10-17과 과학적 근거 기준 2026-10-22를 유지하며 이번 원출처 재확인과 구분한다. 이번 개정 모델·추론 강도는 별도 기록의 실제 클라이언트 설정으로, 서버 가중치 판본을 독립 확인하거나 최초 모델을 복원한 것은 아니다.",
+    "disclosure_note_en": "The 22 October 2026 revision applies shared explanation guidance 1.0 to first-use terms, argument continuity and figure interpretation, with a primary-source recheck. The oscillator is a teaching calculation, not an experimental reproduction or cost-matched integrator benchmark. Conservation of an HNN's learned function, true-energy accuracy, integration error and discrete parity verification are distinguished. OLED applications remain proposals; no new experiment, quantum advantage or device validation is claimed. A bilingual video abstract below the existing conceptual cover uses scientific diagrams drawn in code and local synthetic narration, with language-specific captions and visual-description transcripts. No human listening, pronunciation or comprehension assessment was performed. Exact authoring-model identifier not retained. The 10 December 2026 revision removes unraised performance caveats from three research discussions and updates first-citation order, original titles, author credits and formal APS bibliography. Original publication on 17 October 2026 and the scientific evidence cutoff of 22 October 2026 are retained, separately from the present source recheck. Revision model/effort records identify actual client settings, not independently verified backend weights or a reconstruction of the original model."
   },
   "source_sha256": "9c70bac500e85a3b02606492c1f8fa52778f9721f939c68aa20533cab21733fd"
 }

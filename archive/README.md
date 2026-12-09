@@ -583,3 +583,7 @@ Yanjun Ji의 Washington Quantum Computing Meetup 강연을 정리한 25쪽 한�
 ## Daily Quantum Brief · 2026-12-08
 
 검수한 4쪽 공개 편집판을 원호 날짜·ID로 등록했다. 원 과학 두 쪽·원그림 두 패널·과학 URI 8개를 보존하고 개인 수집 문단을 실제 삭제했다. 물의 회로별 에너지 추정, Q2FMM 자원·분자 스핀 조건과 AFQMC 수정 기준값의 비교를 편집주에 구분했다. 한영 편집글 「바닥상태 아래로 내려간 에너지 추정값」은 기존 VQE·HI-VQE의 변분성 논의를 이어간다. [원고·권리·감수와 실제 공개 확인](../daily_research_review/2026-12-08_dqb-archive/README.md)에 소스 커밋·Actions·HTTPS·실제 원격 브라우저 확인을 구분해 기록했다.
+
+## Noether review revision - 2026-12-10
+
+The existing Korean15-page and English18-page Noether PDFs were synchronized with the bilingual prose and APS bibliography revision. Original issue dates, document IDs and URLs are retained. Source recheck, actual editorial model records and independent full-page reviews are distinguished from prior production history. [Editorial and publication status](../.automation/writing-reviews/legacy-refresh/2026-12-10-noether/README.md).

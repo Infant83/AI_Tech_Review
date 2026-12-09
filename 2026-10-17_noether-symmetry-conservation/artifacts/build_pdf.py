@@ -33,7 +33,7 @@ try {
   await page.evaluate(()=>document.fonts.ready);
   await page.waitForFunction(()=>[...document.images].every(image=>image.complete&&image.naturalWidth>0));
   const title=await page.title();
-  const footer=`<div style="width:100%;margin:0 18mm;color:#66716f;font:8px Arial,sans-serif;border-top:1px solid #d9e1dc;padding-top:9px;display:flex;justify-content:space-between"><span>AI Tech Review Letters · 2026-10-17</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+  const footer=`<div style="width:100%;margin:0 18mm;color:#66716f;font:8px Arial,sans-serif;border-top:1px solid #d9e1dc;padding-top:9px;display:flex;justify-content:space-between"><span>Agentic Tech Review Letters · First published 2026-10-17 · Revised 2026-12-10</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
   await page.pdf({path:path.join(dir,`review_${lang}.pdf`),format:'A4',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:footer,margin:{top:'18mm',bottom:'20mm',left:'18mm',right:'18mm'},tagged:true,outline:true});
   await page.emulateMedia({media:'screen'});
   await page.screenshot({path:path.join(cfg.qa,`${lang}-desktop.png`),fullPage:false});

@@ -16,23 +16,47 @@ function resolveDependency(spec){
 }
 const {marked}=await import(pathToFileURL(resolveDependency('marked')));
 const requireModule=spec=>localRequire(resolveDependency(spec));
-const {mathjax}=requireModule('mathjax-full/js/mathjax.js');
-const {TeX}=requireModule('mathjax-full/js/input/tex.js');
-const {SVG}=requireModule('mathjax-full/js/output/svg.js');
-const {liteAdaptor}=requireModule('mathjax-full/js/adaptors/liteAdaptor.js');
-const {RegisterHTMLHandler}=requireModule('mathjax-full/js/handlers/html.js');
-const {AllPackages}=requireModule('mathjax-full/js/input/tex/AllPackages.js');
-const adaptor=liteAdaptor();RegisterHTMLHandler(adaptor);
-const mathDocument=mathjax.document('',{InputJax:new TeX({packages:AllPackages}),OutputJax:new SVG({fontCache:'local'})});
+// Existing equation SVGs are content-addressed by their exact TeX and mode.
+// Reuse them byte-for-byte; MathJax 3.2.2 is needed only for a new equation.
+let adaptor,mathDocument;
+function renderNewMath(tex,display){
+ if(!mathDocument){
+  const {mathjax}=requireModule('mathjax-full/js/mathjax.js');
+  const {TeX}=requireModule('mathjax-full/js/input/tex.js');
+  const {SVG}=requireModule('mathjax-full/js/output/svg.js');
+  const {liteAdaptor}=requireModule('mathjax-full/js/adaptors/liteAdaptor.js');
+  const {RegisterHTMLHandler}=requireModule('mathjax-full/js/handlers/html.js');
+  const {AllPackages}=requireModule('mathjax-full/js/input/tex/AllPackages.js');
+  adaptor=liteAdaptor();RegisterHTMLHandler(adaptor);
+  mathDocument=mathjax.document('',{InputJax:new TeX({packages:AllPackages}),OutputJax:new SVG({fontCache:'local'})});
+ }
+ return adaptor.outerHTML(mathDocument.convert(tex,{display,em:16,ex:8,containerWidth:760}));
+}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const cutoff='2026-10-22';
-const revision='2026-10-22';
+const revision='2026-12-10';
 const onlyLanguage=process.argv.find(a=>a.startsWith('--language='))?.split('=')[1];
 if(onlyLanguage&&!['ko','en'].includes(onlyLanguage))throw Error('--language must be ko or en.');
 const publicBase=process.argv.find(a=>a.startsWith('--public-base='))?.split('=').slice(1).join('=')?.replace(/\/?$/,'/')||'';
 const videoPreview=process.argv.includes('--video-preview');
 const descriptors={ko:'작용의 대칭에서 보존량을 유도하고, 용수철의 수치 오차와 학습 모형의 정확성을 구분해 과학 계산을 설계하고 검사하는 방법.',en:'From action symmetries to conserved quantities: using oscillator errors and learned dynamics to distinguish physical constraints from numerical and model accuracy.'};
 const titles={ko:'대칭에서 보존법칙으로: 노터 정리와 과학 계산의 설계 원리',en:'From Symmetry to Conservation: Noether’s Theorems in Scientific Computing'};
+const modelProvenance=JSON.parse(fs.readFileSync(path.join(artifacts,'ai-model-provenance-20261210.json'),'utf8'));
+const editorialRoles=new Set(['authoring','editing','independent-review','source-review']);
+if(modelProvenance.version!==1||modelProvenance.system!=='OpenAI Codex'||
+ modelProvenance.scope!=='recorded_editorial_work'||!/^\d{4}-\d{2}-\d{2}$/.test(modelProvenance.checked_on)||
+ !Array.isArray(modelProvenance.roles)||modelProvenance.roles.length!==4||
+ new Set(modelProvenance.roles.map(row=>row.role)).size!==4||
+ modelProvenance.roles.some(row=>!editorialRoles.has(row.role)||
+  typeof row.model_id!=='string'||!row.model_id||typeof row.reasoning_effort!=='string'||
+  !row.reasoning_effort||row.evidence_kind!=='turn_context'))throw Error('Unconfirmed editorial model record.');
+function editorialModelText(ko){
+ const roles=ko?{authoring:'저술',editing:'문체 편집','independent-review':'출력 독립 감수','source-review':'원문 감수'}:
+  {authoring:'authoring',editing:'editing','independent-review':'independent output review','source-review':'source review'};
+ return modelProvenance.roles.map(row=>`${roles[row.role]}: ${row.model_id} (${ko?'추론 강도':'reasoning effort'} ${row.reasoning_effort}; ${row.evidence_kind})`).join('; ')+
+  (ko?` · 설정 확인 UTC ${modelProvenance.checked_on}. 기록된 클라이언트 턴 설정이며 서버 가중치 판본을 독립 확인한 것은 아니다. 외부 자료나 최초 작성 모델을 소급 식별하지 않는다.`:
+  ` · Settings checked on ${modelProvenance.checked_on} UTC. These are recorded client turn settings, not an independent identification of backend weights. They do not retroactively identify original authoring models or models used in external sources.`);
+}
 const outputFiles=[];
 // Embed openly licensed subsets so the public stylesheet has no sibling-font dependency.
 let stylesheet=fs.readFileSync(path.join(artifacts,'review.css'),'utf8');
@@ -67,21 +91,37 @@ function disclosure(ko){
   ['Verification scope','Public primary sources, bibliographic records, central formulas and interpretation boundaries; bilingual values/symbols, local assets, tables, equations and page output. No independent experimental reproduction.'],
   ['Human review','Topic, writing, revision and public posting explicitly requested; no line-by-line human approval, human listening/pronunciation review or reader-comprehension study.'],['Sources rechecked',cutoff]
  ];
+ rows.push(...(ko?[
+  ['원 발행·당시 근거 기준','2026-10-17 · 2026-10-22'],
+  ['이번 원출처 재확인','2026-12-09 UTC(2026-12-10 한국시간). 당시 과학적 근거 기준은 2026-10-22로 유지한다.'],
+  ['2026-12-10 편집 개정','편집부(AEDAUT): root 저술·통합, legacy1210_source 원문·서지 감수, legacy1210_prose 문체 감수, legacy1210_preflight 출력 독립 감수. 원 발행일과 당시 근거 기준을 보존하며 한영 문장의 연결·반복과 참고문헌을 검토했다.'],
+  ['이번 개정의 범위','기존 수식·수치·설명 그림·개념 표지·영상 자료를 보존한다. 기존 제작·검증 이력과 이번 감수를 구분하며 별도 실험 재현·모델 학습·사람의 문장별 심사나 독자 평가는 수행하지 않았다.'],
+  ['이번 편집 역할의 AI 설정',editorialModelText(true)]
+ ]:[
+  ['Original publication and prior evidence cutoff','17 October 2026 · 22 October 2026'],
+  ['Source recheck for this revision','9 December 2026 UTC (10 December in Korea). The prior scientific evidence cutoff remains 22 October 2026.'],
+  ['Editorial revision on 10 December 2026','AEDAUT: root authored and integrated; legacy1210_source reviewed sources and bibliography; legacy1210_prose reviewed the prose; legacy1210_preflight independently reviewed outputs. The original publication date and prior evidence cutoff are retained while bilingual flow, repetition and references are reviewed.'],
+  ['Scope of this revision','Existing equations, numerical values, explanatory figures, conceptual cover and video materials are retained. Earlier production and verification records are distinct from this review. No new experiment reproduction, model training, line-by-line human review or reader study was performed.'],
+  ['AI settings for this editorial work',editorialModelText(false)]
+ ]));
  return `<!-- AI Tech Review Authoring Disclosure --><section class="authoring-disclosure" id="authoring-disclosure" aria-labelledby="disclosure-heading"><h2 id="disclosure-heading">${ko?'작성·검증 정보':'How this review was made'}</h2><dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${ko?'원문의 보고 결과, 리뷰의 설명용 재구성과 후속 응용 제안을 구분한다. 표지는 AI로 만든 개념 그림이며 실험 영상이나 계산 데이터가 아니다.':'Reported results, teaching reconstructions and proposed applications are distinguished. The AI-generated cover is conceptual and contains no experimental image or numerical evidence.'}</p></section><!-- End AI Tech Review Authoring Disclosure -->`;
 }
 
-function mathImage(tex,display){
+function mathImage(tex,display,lang){
  const id=crypto.createHash('sha256').update((display?'display:':'inline:')+tex).digest('hex').slice(0,14);
  const filename=`math_${id}.svg`;
- const rendered=adaptor.outerHTML(mathDocument.convert(tex,{display,em:16,ex:8,containerWidth:760}));
+ const languageCache=path.join(root,'dist',lang==='ko'?'':'en',filename);
+ const existing=fs.existsSync(languageCache)?languageCache:path.join(artifacts,filename);
+ if(fs.existsSync(existing)&&fs.lstatSync(existing).isSymbolicLink())throw Error(`Linked equation asset: ${filename}`);
+ const cached=fs.existsSync(existing);
+ const rendered=cached?fs.readFileSync(existing,'utf8'):renderNewMath(tex,display);
  const svg=rendered.match(/<svg[\s\S]*<\/svg>/)?.[0];
  if(!svg||/data-mjx-error|merror/.test(svg))throw Error(`Math typesetting failed: ${tex}`);
- const clean=svg.replace(/<title>[\s\S]*?<\/title>/,'');
- fs.writeFileSync(path.join(artifacts,filename),clean);
+ if(!cached)fs.writeFileSync(existing,svg.replace(/<title>[\s\S]*?<\/title>/,''));
  const width=svg.match(/\bwidth="([\d.]+)ex"/)?.[1]||'1';
  const height=svg.match(/\bheight="([\d.]+)ex"/)?.[1]||'1';
  const valign=svg.match(/vertical-align:\s*([^;" ]+)/)?.[1]||'0';
- return {filename,html:display?`<div class="math-block"><img src="${filename}" alt="${esc(tex)}" style="width:${width}ex;height:auto"></div>`:`<img class="math-inline" src="${filename}" alt="${esc(tex)}" style="width:${width}ex;height:${height}ex;vertical-align:${valign}">`};
+ return {filename,source:existing,html:display?`<div class="math-block"><img src="${filename}" alt="${esc(tex)}" style="width:${width}ex;height:auto"></div>`:`<img class="math-inline" src="${filename}" alt="${esc(tex)}" style="width:${width}ex;height:${height}ex;vertical-align:${valign}">`};
 }
 
 for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
@@ -90,7 +130,7 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
  const title=source.match(/^#\s+(.+)$/m)?.[1]?.trim()||titles[lang];
  const math=[];
  const safe=source.replace(/\$\$([\s\S]*?)\$\$|\\\(([\s\S]*?)\\\)/g,(_,a,b)=>{
-  const result=mathImage((a||b).trim(),a!==undefined);math.push(result);
+  const result=mathImage((a||b).trim(),a!==undefined,lang);math.push(result);
   return a!==undefined?`\n\nMATHBLOCK${math.length-1}END\n\n`:`MATHINLINE${math.length-1}END`;
  });
  let body=marked.parse(safe,{gfm:true});
@@ -102,7 +142,7 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
  let count=0;const toc=[];
  body=body.replace(/<h2(?:\s[^>]*)?>(.*?)<\/h2>/g,(_,text)=>{const id=`section-${++count}`;toc.push(`<li><a href="#${id}">${text}</a></li>`);return `<h2 id="${id}">${text}</h2>`});
  body=body.replaceAll('<table>',`<div class="table-scroll" role="region" tabindex="0" aria-label="${ko?'비교와 응용 표':'Comparison and applications table'}"><table>`).replaceAll('</table>','</table></div>');
- const editor=`<div class="editor-line">${ko?'책임 편집: 김현중 · AI 보조 작성: Codex · 개정·근거 재확인: 2026년 10월 22일':'Responsible editor: Hyun-Jung Kim · AI assistance: Codex · Revised and sources rechecked: 22 October 2026'} · <a href="#authoring-disclosure">${ko?'작성·검증 범위':'Production and verification'}</a></div>`;
+ const editor=`<div class="editor-line">${ko?'책임 편집: 김현중 · AI 보조 작성: Codex · 원 발행: 2026년 10월 17일 · 당시 근거 기준: 2026년 10월 22일 · 편집 개정: 2026년 12월 10일':'Responsible editor: Hyun-Jung Kim · AI assistance: Codex · First published: 17 October 2026 · Prior evidence cutoff: 22 October 2026 · Editorial revision: 10 December 2026'} · <a href="#authoring-disclosure">${ko?'작성·검증 범위':'Production and verification'}</a></div>`;
  const heroEnd=body.indexOf('</figure>');
  const video=videoModule({lang,artifacts,publicBase,preview:videoPreview});
  const tocHTML=`<details class="toc"><summary>${ko?'내용 살펴보기':'Contents'}</summary><ol>${toc.join('')}</ol></details>`;
@@ -118,8 +158,8 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
  const localBadge=publicBase?'':`<span class="local-status">${ko?'로컬 검토본':'Local review copy'}</span>`;
  const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(descriptors[lang])}"><meta name="author" content="${ko?'김현중':'Hyun-Jung Kim'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(descriptors[lang])}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">${metadata}<link rel="stylesheet" href="review.css?v=${styleVersion}"></head><body>
-<header><a class="brand" href="https://infant83.github.io/AI_Tech_Review/">AI TECH REVIEW LETTERS</a><div class="topline-actions">${localBadge}<nav class="language-switcher" aria-label="${ko?'언어 선택':'Language'}"><span class="language-current" aria-current="page" lang="${lang}">${ko?'한국어':'English'}</span><a href="${other}" lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}">${ko?'English':'한국어'}</a></nav><a class="download" href="review_${lang}.pdf">PDF ↓</a></div></header>
-<main class="paper"><div class="issue-meta"><span>RESEARCH LETTER</span><span>2026.10.17</span><span>${ko?'물리학 · 과학 계산 · 과학기계학습':'PHYSICS · SCIENTIFIC COMPUTING · SCIENTIFIC ML'}</span></div><article>${body}${disclosure(ko)}</article><div class="downloads"><a href="review_${lang}.pdf">${ko?'한국어 PDF 내려받기':'Download English PDF'}</a><a href="${other}">${ko?'English version':'한국어판'}</a></div><footer class="footer">AI Tech Review Letters · ${cutoff}<br>${ko?'연속대칭, 보존량과 계산의 구조를 연결하는 해설.':'An explainer connecting continuous symmetry, conservation and computational structure.'}</footer></main></body></html>\n`;
+<header><a class="brand" href="https://infant83.io/AI_Tech_Review/">Agentic Tech Review Letters</a><div class="topline-actions">${localBadge}<nav class="language-switcher" aria-label="${ko?'언어 선택':'Language'}"><span class="language-current" aria-current="page" lang="${lang}">${ko?'한국어':'English'}</span><a href="${other}" lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}">${ko?'English':'한국어'}</a></nav><a class="download" href="review_${lang}.pdf">PDF ↓</a></div></header>
+<main class="paper"><div class="issue-meta"><span>RESEARCH LETTER</span><span>2026.10.17</span><span>${ko?'물리학 · 과학 계산 · 과학기계학습':'PHYSICS · SCIENTIFIC COMPUTING · SCIENTIFIC ML'}</span></div><article>${body}${disclosure(ko)}</article><div class="downloads"><a href="review_${lang}.pdf">${ko?'한국어 PDF 내려받기':'Download English PDF'}</a><a href="${other}">${ko?'English version':'한국어판'}</a></div><footer class="footer">Agentic Tech Review Letters · ${ko?'원 발행 2026-10-17 · 당시 근거 기준 ':'First published 2026-10-17 · Prior evidence cutoff '}${cutoff} · ${ko?'편집 개정 ':'Editorial revision '}${revision}<br>${ko?'연속대칭, 보존량과 계산의 구조를 연결하는 해설.':'An explainer connecting continuous symmetry, conservation and computational structure.'}</footer></main></body></html>\n`;
  fs.writeFileSync(path.join(dir,'index.html'),html.replace('</body>',`<script src="noether-video-player.js?v=${playerVersion}" defer></script></body>`));
  fs.writeFileSync(path.join(dir,'review.css'),stylesheet);
  const assetNames=new Set(['review-regular.woff2','review-bold.woff2','font-license.txt',...video.assets,...math.map(x=>x.filename)]);
@@ -128,8 +168,10 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
  }
  for(const filename of assetNames){
   if(path.basename(filename)!==filename)throw Error(`Only flat local assets are allowed: ${filename}`);
-  const asset=path.join(artifacts,filename);if(!fs.existsSync(asset))throw Error(`Missing asset: ${filename}`);
-  fs.copyFileSync(asset,path.join(dir,filename));
+  const equation=math.find(item=>item.filename===filename);
+  const asset=equation?equation.source:path.join(artifacts,filename);if(!fs.existsSync(asset))throw Error(`Missing asset: ${filename}`);
+  const destination=path.join(dir,filename);
+  if(path.resolve(asset)!==path.resolve(destination))fs.copyFileSync(asset,destination);
  }
  for(const filename of fs.readdirSync(dir)){
   if(/^math_[0-9a-f]+\.svg$/.test(filename)&&!assetNames.has(filename))fs.unlinkSync(path.join(dir,filename));
