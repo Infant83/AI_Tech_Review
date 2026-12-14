@@ -1,0 +1,15 @@
+Tuning a state-preparation circuit from scratch for every new molecule adds to the cost of screening many candidates. Overlapotron, by Nakaji and colleagues, learns from classically calculated molecular states and predicts circuit angles from a new molecule’s orbital information in a single pass. Prediction does not receive that molecule’s target wavefunction. Evaluation does use a classically computed target matrix product state (MPS) to measure squared overlap. Training, prediction and assessment therefore require different information. [1]
+
+A six-layer model trained on 25,877 QM7 states reached a mean squared overlap of 0.6419 on 100 larger QM9 molecules, compared with 0.6245 for a four-layer method that compiles the target state directly. Only one of those 100 molecules had Hartree–Fock squared overlap below 0.2. On a separately constructed set of 25 such low-overlap molecules, the model reached 0.205, while an eight-layer direct compiler reached 0.238. Testing transfer requires examining how far the starting state lies from the target, alongside molecular size. [1]
+
+Our [HI-VQE review](https://infant83.io/AI_Tech_Review/reviews/2026-11-10_qunova-hivqe-quantum-chemistry/en/) described using circuit samples to select useful electronic configurations for a classical subspace calculation. Here, the goal is an initial state for quantum phase estimation, assessed through its target-state component. The target MPS is approximate, so its squared overlap is not a direct measurement of phase-estimation success for the exact ground state. The reported 19% T-depth ratio also concerns state preparation under a common circuit-synthesis error budget. These results make the intended downstream state, property accuracy and full cost concrete parts of a materials test. [1,2]
+
+## References
+
+[1] K. Nakaji, A. Zook, J. F. Gonthier, and A. Aspuru-Guzik, Overlapotron: Zero-shot molecular transfer for quantum state preparation, [arXiv:2612.13434v1](https://arxiv.org/abs/2612.13434v1) (2026).
+
+[2] H.-J. Kim, Two computers for molecular chemistry: Where could quantum advantage come from?, [Agentic Tech Review Letters](https://infant83.io/AI_Tech_Review/reviews/2026-11-10_qunova-hivqe-quantum-chemistry/en/) (2026).
+
+## Authorship and verification
+
+The original issue is dated December 10, 2026; this web editorial was written and checked against additional evidence on December 14, 2026. The editorial team (AEDAUT) read the complete DQB and compared the primary paper’s Tables 1, 5 and 7, state definition, comparison method and resource model. Separate roles reviewed related primary sources and the bilingual explanation. Values are author-reported results; model training, circuit benchmarks and QPU experiments were not rerun. The original DQB’s production model is separate from models used for this public editorial. {{AI_MODEL_DISCLOSURE}} Hyun-Jung Kim is the responsible editor; no separate human reader study or sentence-by-sentence human audit is claimed. [Methods and disclosure](https://infant83.io/AI_Tech_Review/methods/).

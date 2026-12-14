@@ -1,0 +1,69 @@
+{
+  "issue_date": "2026-12-09",
+  "editorial_date": "2026-12-14",
+  "source_pages": 2,
+  "original_uri_count": 7,
+  "source_audit_complete": true,
+  "redaction_regions": {
+    "1": [
+      [
+        42,
+        609,
+        553,
+        653
+      ]
+    ]
+  },
+  "text_replacements": [],
+  "omitted_original_uris": [],
+  "ai_provenance": "artifacts/ai-model-provenance-verified.json",
+  "editorial_credit": "원호: Daily Quantum Brief, 2026-12-09. 공개 편집·추가 근거 확인: 편집부(AEDAUT), 2026-12-14. 원 과학 본문·도표·출처 연결은 유지하고 개인 자료 조회 경위를 삭제했다. 아래 편집주와 정식 서지는 이번 공개판의 추가 내용이다.",
+  "edition_notes": [
+    "[1,2] LuWu v2의 식 (1)과 그림 3은 입력·출력 자원의 합계로 감소율을 계산한다. 동일한 74개 회로에서 저자 결과표를 산술 대조하면 깊이 감소율은 LuWu 54.06%, GUOQ 15.43%, Quartz 11.57%로 원 도표의 정수 반올림과 맞는다. 전체 131개 회로의 T 감소율 57.14%와 T가 있는 117개 회로의 감소율 중앙값 42.86%는 서로 다른 통계다. 컴파일러와 벤치마크를 재실행한 결과는 아니다.",
+    "[1,2] 언어모델은 최적화 절차를 탐색하는 데 쓰이며 완성된 G33 실행 중에는 호출하지 않는다. README는 허용 규칙 17개 중 C++ 커널에 11개가 구현되고 G33이 9개를 사용한다고 명시한다. 해당 커널의 정확 위상 표현은 제한된 분모의 π 유리수배를 사용한다. 비유니터리·동적 회로 확장은 추가 Python 절차를 포함하므로 같은 17개 규칙 커널의 결과와 구별한다. 이번 감수는 구현의 형식 증명이나 독립 실행 검증을 수행하지 않았다. 별도 대규모 상태벡터 동등성 검사를 피하는 구조지만, 공개 구현에는 트레이스 재생과 최종 D=0 형태 검사도 포함된다.",
+    "[3] 상태 준비의 깊이 109는 7큐비트 무작위 상태에서 10회 중 가장 얕게 찾은 값이다. 원문의 거리 척도는 1−F이며 목표가 0.01인 근사 준비다. 정확한 Iten 분해의 725와 동일 정확도의 가속비로 계산하지 않는다. 5큐비트 0.64·0.74는 fake IBM Fez 잡음 모사의 10회 평균이며 그림 10의 오차막대는 표준편차다.",
+    "[4] LoPi의 약 0.3%는 강한 Z 편향 잡음과 이동·측정·게이트 성능을 정한 모형의 조건이다. CZ와 CNOT의 허용 오류는 별도 조정한 설정이며 함께 실증한 장치 값이 아니다. 수 mm²는 d=27, 결손 1%, 4.2µm 피치·20층 등의 가정으로 계산한 핵심 논리 용량의 면적이다. 측정·디코더·보정 등 지원 시스템은 제외됐고 전체 알고리즘의 상세 컴파일은 후속 과제다.",
+    "[5,6] 2쪽 산업 문단을 보충한다. 공식 발표에는 미사일 방어 계획의 개념 시연에서 하이브리드 솔버가 고전 방식보다 10배 빨랐다는 회사 보고가 포함돼 있다. 이를 새로운 독립 벤치마크로 확인한 것은 아니며, 여기서 그 성능을 재현하지 않았다. 확인한 거래 상태는 12월 4일 계약 체결·12월 8일 발표이고, 발표 당시 종결 예상은 조건부 2027년 1분기였다. 원호의 ‘새로운 성능 검증이 없다’는 표현을 성능 주장 자체가 없었다는 뜻으로 읽지 않도록 이 보충을 남긴다."
+  ],
+  "references": [
+    {
+      "number": 1,
+      "citation": "T. Zhang, L. Chen, and H. Zhai, An efficient, universal and scalable quantum circuit optimizer, arXiv:2612.04231v2 (2026).",
+      "locator": "arXiv:2612.04231v2",
+      "url": "https://arxiv.org/abs/2612.04231v2"
+    },
+    {
+      "number": 2,
+      "citation": "T. Zhang, L. Chen, and H. Zhai, LuWu: An efficient, universal and scalable quantum circuit optimizer, version 2.0.0, commit cc40dec0135367726e17dced0648664852c8ed20 (2026).",
+      "locator": "cc40dec0135367726e17dced0648664852c8ed20",
+      "url": "https://github.com/ZhangTao1999/LuWu_Quantum_Compiler/tree/cc40dec0135367726e17dced0648664852c8ed20"
+    },
+    {
+      "number": 3,
+      "citation": "M. Mordacci and M. Amoretti, Curriculum learning-based agent for approximate quantum state preparation, arXiv:2612.05973v1 (2026).",
+      "locator": "arXiv:2612.05973v1",
+      "url": "https://arxiv.org/abs/2612.05973v1"
+    },
+    {
+      "number": 4,
+      "citation": "Z. Cai, T. Chan, H. Jnane, R. Meister, S. Pexton, A. Siegel, A. Strikis, Z. Sun, T. R. Bromley, and S. C. Benjamin, Towards utility-scale quantum computing using ‘LoPi’ spin shuttling latticeworks, arXiv:2612.08202v1 (2026).",
+      "locator": "arXiv:2612.08202v1",
+      "url": "https://arxiv.org/abs/2612.08202v1"
+    },
+    {
+      "number": 5,
+      "citation": "D-Wave Quantum Inc., Form 8-K, earliest event December 4, 2026, SEC accession 0001907982-26-000194 (2026).",
+      "locator": "0001907982-26-000194",
+      "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000194/qbts-20261204.htm"
+    },
+    {
+      "number": 6,
+      "citation": "Davidson Technologies, Inc., Davidson announces agreement to be acquired by D-Wave (December 8, 2026).",
+      "locator": "Davidson announces agreement to be acquired by D-Wave",
+      "url": "https://www.davidson-tech.com/davidson-announces-agreement-to-be-acquired-by-d-wave/"
+    }
+  ],
+  "production_disclosure": "편집부(AEDAUT)의 총괄은 원 DQB 전쪽·LuWu 본문·공식 표·관련 기존 리뷰를 확인했고, 별도 원문 대조 역할은 상태 준비·LoPi·거래 공시의 해당 절과 그림을, 독립 감수 역할은 주요 근거와 한영 설명·공개 출력의 기록된 범위를 검토했다. {{AI_MODEL_DISCLOSURE}} 원 DQB 제작 모델은 확인되지 않았다. 책임 편집자는 김현중이다. 원 연구의 장치·코드·전체 벤치마크를 재실행하거나 사람 독자 평가를 실시하지 않았다.",
+  "rights_note": "사용자가 승인한 DQB 공개 보관 흐름에 따른 공개 편집판이다. 원문 1쪽의 도표는 원 논문 그림 3의 표시값을 별도 조판한 수치 도표이며 해당 출처 크레딧을 보존한다. 외부 논문 그림을 새로 복사하지 않았다. 개인 자료 수집 경위를 실제 삭제하고 과학 내용·수치·원호 날짜·제호·과학 링크를 보존했다. 추가 편집주·서지·수정일은 원 과학 두 쪽과 구분한다.",
+  "pdf_subject": "2026-12-09 issue; ATRL public edition and evidence checked 2026-12-14"
+}

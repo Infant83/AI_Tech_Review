@@ -1,0 +1,138 @@
+{
+  "issue_date": "2026-12-14",
+  "editorial_date": "2026-12-14",
+  "source_pages": 2,
+  "original_uri_count": 4,
+  "source_audit_complete": true,
+  "redaction_regions": {
+    "1": [
+      [
+        140.37,
+        350.8,
+        151.35,
+        365
+      ],
+      [
+        42,
+        514,
+        553,
+        543
+      ]
+    ]
+  },
+  "technical_glyph_correction": {
+    "page": 1,
+    "source_origin": [
+      140.36000061035156,
+      360.9999694824219
+    ],
+    "source_glyph_id": 0,
+    "source_trace_unicode": "U+FFFD",
+    "source_extracted_unicode": "U+0000",
+    "reason": "The embedded font uses its visible .notdef box for the chemical subscript. No subscript2 glyph exists in the embedded subsets; changing only ToUnicode would mislabel the box.",
+    "replacement": "2",
+    "replacement_origin": [
+      142.8,
+      363.0
+    ],
+    "replacement_font_size": 7.5,
+    "adjacent_characters": [
+      {
+        "unicode": 72,
+        "origin": [
+          132.35198974609375,
+          360.9999694824219
+        ]
+      },
+      {
+        "unicode": 47,
+        "origin": [
+          151.36000061035156,
+          360.9999694824219
+        ]
+      }
+    ],
+    "visible_technical_change": true,
+    "CMap_only_repair": false
+  },
+  "text_replacements": [
+    {
+      "page": 1,
+      "origin": [
+        142.8,
+        363.0
+      ],
+      "replacement": "2",
+      "font_size": 7.5,
+      "color": [
+        0.12549019607843137,
+        0.21568627450980393,
+        0.2784313725490196
+      ],
+      "role": "technical_glyph_correction"
+    },
+    {
+      "page": 1,
+      "origin": [
+        44,
+        525
+      ],
+      "replacement": "공개 편집주(12/14): 43 meV 이내는 Optimized 회로와 재표본화 기준값의 비교다.",
+      "font_size": 8.8,
+      "color": [
+        0.1,
+        0.25,
+        0.3
+      ]
+    },
+    {
+      "page": 1,
+      "origin": [
+        44,
+        539
+      ],
+      "replacement": "독립 시험 500개에서 최대 23.41 meV다. 전파 1회는 한 샷이며 확률 추정에는 반복이 필요하다.",
+      "font_size": 8.8,
+      "color": [
+        0.1,
+        0.25,
+        0.3
+      ]
+    }
+  ],
+  "omitted_original_uris": [],
+  "ai_provenance": "artifacts/ai-model-provenance-verified.json",
+  "editorial_credit": "원호: Daily Quantum Brief, 2026-12-14. 공개 편집·추가 근거 확인: 편집부(AEDAUT), 같은 날. 과학 수치·자체 재도표·공개 링크를 유지하고 수신·조회 문맥을 삭제한다. H₂의 원래 누락 글리프를 좁은 영역의 낮춘 2로 고치며, 표면 퍼텐셜 오차의 비교 대상과 전파 샷의 분모를 원쪽 편집주 및 아래 기록으로 명시한다.",
+  "edition_notes": [
+    "[1] 분자 일곱 종은 H2·LiH·BeH2·H2O·NH3·C2·HCl이며 8–20큐비트, 유지한 비항등 파울리 항184–5,834개다. D는 두 큐비트 brickwall 층 수이며 한 큐비트 Clifford 층은 별도다. 공동 최적화의 D=0·1·2·3 샷 비율 중앙값은0.94·0.76·0.45·0.36, Greedy는1.19·1.00·0.90·0.99다. D3의0.36은 분자별 비율 일곱 개의 중앙값으로64% 감소를 뜻하며, 모든 분자의 공통 감소율이나 합산 샷 비율이 아니다.",
+    "[1] 목표 평균절대오차1.6mHa의 기준은 결합 차원16 참조 MPS에서 계산한 유지 해밀토니안의 기댓값이다. 정확한 바닥상태와의 차이까지1.6mHa라는 뜻은 아니다. seed5개별100개 측정 궤적의 오차를 멱법칙에 맞춰 임계 샷 수를 얻는다. 원문 그림2의 분자별 오차막대는1,000회 궤적 bootstrap의1표준오차이며 기준선 분모·탐색·모형 불확실성을 모두 담지는 않는다. 원호 중앙값 도표의 오차막대는 원 논문에 제공되지 않았다.",
+    "[1] LiH는D2보다D3에서 더 많은 샷이 필요하다. 상태 독립적 탐색 목적함수의 감소가 참조 상태의 실제 오차 감소를 보증하지 않는다. 탐색은 휴리스틱이며 전역 최적 회로의 인증이 아니다. 이상적 측정 모사로, 상태 준비·게이트 잡음과 소요시간·고전 탐색 비용을 포함한 장치 우위는 시험하지 않았다. 보충 알고리즘과 선택한 통계 절을 읽었으며 별도 저자 구현 저장소는 확인하지 못했다.",
+    "[2] 그림6b는 균일한 결합 크기에 반강자성 결합 하나를 둔 변형 고리다. N=7·11·15·21에서 바닥상태 공간 확률>0.99를 목표로 패리티 QAOA는4층이었다. 층당 CNOT 수는 표준2N, 패리티2(N−1)이고 CNOT 깊이는 각각6, N+1이다. 조사 크기에서 총 개수는 표준O(N²)·패리티O(N), 총 깊이는 양쪽O(N)이며 패리티 계수가 약 두 배다. 정확한 고전 상태벡터 모사·게이트 집계 결과이며 범용 QUBO·QPU 실행시간의 결론으로 일반화하지 않는다.",
+    "[3] 표면 산란 원호의43meV 문장을 정정·한정한다. 고정 구리 표면의 여섯 핵 좌표에 대한 H₂/Cu(111) CRP 퍼텐셜에서, Optimized 고정소수점 회로를 재표본화한 부동소수점 Vref와 비교했다. 독립 시험500개에서 최대23.41meV이고43meV 초과는0개다. Radical 설정은 최대80.08meV이며10개가43meV를 넘는다. 이 차이는 원래CRP·DFT·재표본화의 전체 물리 오차가 아니다. 비트 폭 선택에 쓴14,231개 구성과 독립 시험500개도 구별한다.",
+    "[3] Optimized 자원은 단계당 Toffoli 계열181,678개, 최대 동시 논리 큐비트 상한 추정1,960개다. 시간 간격5원자단위로6,000단계 전파하는 한 샷당 약11억 게이트가 필요하다. 한 입사 에너지의 확률을1%p 통계 오차로 추정하려면 약2,500샷, 약2.7조 게이트다. Toffoli·controlled SWAP·temporary AND를 논문 방식으로 합산하며 측정은 별도다. 오류정정 뒤 실제 실행시간이나 물리 장치 측정값은 아니다.",
+    "[3] 공개 저장소의 실제 자원 표·구현 파일과 선택한 설명을 확인했다. Qualtran0.7.0 회로 그래프와 basis/phase 검증, 별도의 고전6차원 파동묶음 검증을 구별한다. 원래CRP Fortran 코드·입력은 포함되지 않고 재표본화 표와 시험 값이 제공된다. 저장소를 읽었으나 실행·데이터 재계산·전파 재현은 하지 않았다."
+  ],
+  "references": [
+    {
+      "number": 1,
+      "citation": "L. Lu, W.-Y. Liu, and H. Zhu, Joint optimization of shallow Clifford measurements for molecular energy estimation, arXiv:2612.17178v1 (2026).",
+      "locator": "arXiv:2612.17178v1",
+      "url": "https://arxiv.org/abs/2612.17178v1"
+    },
+    {
+      "number": 2,
+      "citation": "R. Wang, A. Weidinger, G. B. Mbeng, W. Lechner, and G. E. Santoro, Parity mapping for quantum optimization on frustrated Ising rings, Quantum Sci. Technol. 11, 0450f9 (2026), doi:10.1088/2058-9565/aec6d6.",
+      "locator": "doi:10.1088/2058-9565/aec6d6",
+      "url": "https://doi.org/10.1088/2058-9565/aec6d6"
+    },
+    {
+      "number": 3,
+      "citation": "Y. Liu, C. Feniou, E. Koridon, J. Tura, and S. Polla, Fault-tolerant quantum simulation of diatomic molecule–surface reactive scattering on fitted potential energy surfaces, arXiv:2612.11020v1 (2026).",
+      "locator": "arXiv:2612.11020v1",
+      "url": "https://arxiv.org/abs/2612.11020v1"
+    }
+  ],
+  "production_disclosure": "편집부(AEDAUT)의 원문 대조 역할은 원 DQB 전쪽의 추출 텍스트·공개 링크, 세 연구의 기록된 원문·선택 보충 절과 표면 산란 코드 저장소 일부, 기존 관련 리뷰를 읽었다. 통합 편집 역할은 원 DQB 두 쪽 이미지를 열어 누락 글리프를 확인했다. 공개 출력과 독립 문장 검토의 범위·결과는 해당 감수 기록에 구분한다. {{AI_MODEL_DISCLOSURE}} 원 DQB 제작 모델은 확인되지 않았다. 책임 편집자는 김현중이다. 회로 탐색·QPU 실행·연구 재현이나 사람 독자 평가는 실시하지 않았다.",
+  "rights_note": "사용자가 승인한 DQB 공개 보관 흐름의 편집판이다. 원호 그림은 Lu 등의 그림2와 본문 중앙값을 재작성한 수치 도표로 원 출처·도표를 보존한다. Lu·Wang 논문은CCBY4.0이며 Liu 프리프린트는arXiv 비독점 배포 허락이다. 논문 그림·제삼자 도상을 새로 복사하지 않았다. 호 날짜·제호·과학 수치·공개 링크를 유지하고 개인 수신·조회 문맥은 실제 삭제하며, 누락 글리프의 시각적 수선과 설명 정정은 명시한다.",
+  "pdf_subject": "2026-12-14 issue; ATRL public edition and evidence checked 2026-12-14"
+}

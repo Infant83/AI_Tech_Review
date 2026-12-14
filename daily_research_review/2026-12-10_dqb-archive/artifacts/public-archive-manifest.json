@@ -1,0 +1,135 @@
+{
+  "issue_date": "2026-12-10",
+  "editorial_date": "2026-12-14",
+  "source_pages": 2,
+  "original_uri_count": 6,
+  "source_audit_complete": true,
+  "redaction_regions": {
+    "0": [
+      [
+        42,
+        650,
+        553,
+        671
+      ]
+    ],
+    "1": [
+      [
+        43,
+        399,
+        164.5,
+        412
+      ],
+      [
+        42,
+        522,
+        553,
+        551
+      ],
+      [
+        42,
+        552,
+        553,
+        582
+      ]
+    ]
+  },
+  "text_replacements": [
+    {
+      "page": 0,
+      "origin": [
+        44,
+        664
+      ],
+      "replacement": "공개 편집주(12/14): 본문의 겹침은 표적 MPS와의 제곱 겹침 p를 뜻한다.",
+      "font_size": 9.2,
+      "color": [
+        0.1,
+        0.25,
+        0.3
+      ]
+    },
+    {
+      "page": 1,
+      "origin": [
+        44,
+        409
+      ],
+      "replacement": "공식 행사 안내:",
+      "font_size": 9.6,
+      "color": [
+        0.1,
+        0.25,
+        0.3
+      ]
+    },
+    {
+      "page": 1,
+      "origin": [
+        44,
+        560
+      ],
+      "replacement": "공개 편집주(12/14): 커널 연구는 유한 샷과 별도의 전역 탈분극 잡음 모사를 포함한다.",
+      "font_size": 9.2,
+      "color": [
+        0.1,
+        0.25,
+        0.3
+      ]
+    },
+    {
+      "page": 1,
+      "origin": [
+        44,
+        574
+      ],
+      "replacement": "원문의 “샷 잡음만”은 연구 전체의 범위를 설명하지 못하므로 이 보충으로 정정한다.",
+      "font_size": 9.2,
+      "color": [
+        0.1,
+        0.25,
+        0.3
+      ]
+    }
+  ],
+  "omitted_original_uris": [],
+  "ai_provenance": "artifacts/ai-model-provenance-verified.json",
+  "editorial_credit": "원호: Daily Quantum Brief, 2026-12-10. 공개 편집·추가 근거 확인: 편집부(AEDAUT), 2026-12-14. 과학 수치·원 도표·과학 링크를 보존하고 개인 수신·조회 문맥을 삭제했다. 제곱 겹침의 정의와 잡음 모사 범위를 원쪽의 공개 편집주 및 아래 기록으로 보완한다.",
+  "edition_notes": [
+    "[1] 원호의 겹침 수치는 p=|<표적|회로상태>|²인 제곱 겹침이다. 새 분자의 표적 상태를 넣지 않는 것은 회로 각도 예측 단계이며, 보고된 평가는 고전 DMRG-MPS 표적을 사용한다. 분자 표적의 결합 차원은 250이고 500·1000 대조도 확인했지만 정확한 바닥상태 수렴을 보증하는 결과는 아니다.",
+    "[1] 표 1의 100개 QM9 분자에서 3개 훈련 seed를 분자별로 평균한 뒤 평균±표준오차를 계산했다. 모델 0.6419±0.0124, 분자별 변분 개선을 하지 않은 4층 직접 합성 0.6245±0.0119이며 짝비교 차이는 0.0174, 95% 신뢰구간 [0.0123,0.0226]이다. 화학식별 군집 신뢰구간은 [0.0106,0.0243]이다. 주 평가군에서 HF 제곱 겹침이 0.2 미만인 분자는 하나뿐이며, 별도 25개 저겹침 평가에서 모델 0.205±0.029와 8층 기준선 0.238±0.028을 구별한다.",
+    "[1] 회로당 합성 오차 예산은 10^-3이다. 직접 합성 기준선의 한 큐비트 유니터리를 회전 하나로 계산하는 모형에서 T 수는 108,402/129,420, T 깊이는 3,796/19,696이다. 전결합 연결을 가정하며 라우팅·오류정정·매직 상태 공장·위상 추정의 반복 및 전체 시간을 포함하지 않는다. 논문의 공개 코드·데이터 제공 예고와 실제 검증한 자료를 구분하며 훈련이나 벤치마크를 재실행하지 않았다.",
+    "[2] 2,202개는 전체 문제군이며 모든 장치가 모든 그래프를 풀었다는 뜻이 아니다. 장치별 성공 부분집합·임베딩 실패를 별도로 집계한다. WMC의 보고 평균은 QPU 92.66%, 고전 HPC 신경망 99.78%, SpiNNaker2 신경망 99.88%다. QPU는 여러 어닐링 시간 중 가장 좋은 해를 비교했으며 이 표는 동일 실행시간·소비에너지 우위의 평가가 아니다.",
+    "[3] 잡음 범위를 정정한다. 논문은 고전 상태벡터 계산에서 유한 샷과 별도의 전역 탈분극 잡음 민감도 분석을 다룬다. 평균 순위 3.09·3.60이 유의하게 구별되지 않는다는 결과는 동등성 증명이 아니다. 검출 가능 차이 중앙값 24.3%p는 80% 검정력과 Holm 첫 단계 α=0.05/876 조건에서 비대조 인코딩–데이터셋 쌍을 기준으로 계산했다. 348개 중 분산이 0인 26개 셀을 제외했다. 출판사 페이지는 12월 9일 게재된 심사 완료 Article in Press로 표시하며 최종 조판본과 구별한다.",
+    "[4] 행사 시각은 2026-12-16 11:00 ET, 한국시간 12월 17일 01:00으로 보존한다. 공식 연결 등록 안내의 America/New_York 시각을 확인했으며 행사 페이지 달력의 America/Los_Angeles 표기와는 구별했다. 최대 1만 지점 비교는 Stride 이전 버전과의 비교다. 이 공개판은 행사 참석이나 예약·메일 발송을 수행한 기록이 아니다."
+  ],
+  "references": [
+    {
+      "number": 1,
+      "citation": "K. Nakaji, A. Zook, J. F. Gonthier, and A. Aspuru-Guzik, Overlapotron: Zero-shot molecular transfer for quantum state preparation, arXiv:2612.13434v1 (2026).",
+      "locator": "arXiv:2612.13434v1",
+      "url": "https://arxiv.org/abs/2612.13434v1"
+    },
+    {
+      "number": 2,
+      "citation": "K. K. Singh, J. Luboeinski, A. K. Karnad, C. D. Gonzalez Calaza, K. Michielsen, G. Trensch, and S. Diaz-Pier, Benchmarking of QUBO solvers across heterogeneous computing substrates: Event-based, classical, and quantum, arXiv:2612.13573v1 (2026).",
+      "locator": "arXiv:2612.13573v1",
+      "url": "https://arxiv.org/abs/2612.13573v1"
+    },
+    {
+      "number": 3,
+      "citation": "A. Tripathi, A. Rasool, N. Khare, and M. K. Jhariya, A statistically rigorous benchmark of quantum feature maps across data types, Sci. Rep. (2026), doi:10.1038/s41598-026-83414-5.",
+      "locator": "doi:10.1038/s41598-026-83414-5",
+      "url": "https://doi.org/10.1038/s41598-026-83414-5"
+    },
+    {
+      "number": 4,
+      "citation": "D-Wave, Exploring the enhanced Stride hybrid solver for quantum optimization (accessed December 14, 2026).",
+      "locator": "Exploring the enhanced Stride hybrid solver for quantum optimization",
+      "url": "https://www.dwavequantum.com/events-section/events/exploring-the-enhanced-stride-hybrid-solver-for-quantum-optimization/"
+    }
+  ],
+  "production_disclosure": "편집부(AEDAUT)의 총괄은 원 DQB 전쪽·Overlapotron의 해당 절과 표·기존 리뷰를 확인했다. 독립 원문 대조 역할은 상태 준비·MaxCut 및 기존 글의 관련 절을 읽었고 별도 커널·행사 대조 역할이 출판본의 해당 절과 공개 행사 안내를 확인했다. 한영 문장·공개 PDF는 기록된 별도 출력 감수를 따른다. {{AI_MODEL_DISCLOSURE}} 원 DQB 제작 모델은 확인되지 않았다. 책임 편집자는 김현중이다. 연구의 모델 훈련·QPU·벤치마크 재실행이나 사람 독자 평가는 실시하지 않았다.",
+  "rights_note": "사용자가 승인한 DQB 공개 보관 흐름의 편집판이다. 원호의 도표는 논문 표 1의 수치를 별도 조판한 도표로 원 출처를 유지한다. 논문 그림이나 제삼자 도상을 새로 복사하지 않았다. 과학 수치·호 날짜·제호·공개 원문 링크와 고정 행사 시각을 보존하며 수신·조회 경위는 실제 삭제했다. 정의와 잘못된 잡음 범위 설명의 보충·정정은 원쪽의 편집주와 이 개정 기록에 명시한다.",
+  "pdf_subject": "2026-12-10 issue; ATRL public edition and evidence checked 2026-12-14"
+}

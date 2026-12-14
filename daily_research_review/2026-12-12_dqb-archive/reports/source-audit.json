@@ -1,0 +1,227 @@
+{
+  "issue_date": "2026-12-12",
+  "reviewed_on": "2026-12-14",
+  "review_role": "independent source review",
+  "status": "completed_at_recorded_scopes",
+  "primary": {
+    "title": "Performant Generative AI with Quantum Priors",
+    "authors": [
+      "Ian Lu",
+      "J. Quetzalcóatl Toledo-Marín",
+      "Vladimir Vargas-Calderón",
+      "Anahita Mansouri Bigvand",
+      "Jack Raymond",
+      "Mahdieh Malekian",
+      "Pau Farré",
+      "Steve Sidhu",
+      "Geoffrey Fox",
+      "Karsten Kreis",
+      "Rishit Sheth",
+      "Firas Hamze",
+      "Kevin Chern",
+      "Mohammad Amin"
+    ],
+    "version": "arXiv:2612.15807v1",
+    "submitted_UTC": "2026-12-09T21:26:43Z",
+    "status": "preprint; only v1 and no journal reference observed in current official record",
+    "urls": [
+      "https://arxiv.org/abs/2612.15807v1",
+      "https://arxiv.org/html/2612.15807v1#S5.T3"
+    ],
+    "license": "arXiv perpetual non-exclusive distribution license; not a general CC reuse grant",
+    "execution": "Advantage2_system5 hardware samples plus classical GPU model training/decoding",
+    "resource_counts": {
+      "latent_data_spins": 4096,
+      "data_data_couplers": 35501,
+      "field_ancillas_programmed": 462,
+      "ancillas_reserved": 513,
+      "ancillas_reserved_unused": 51,
+      "all_programmed_qubits": 4558,
+      "all_programmed_couplers": 39597,
+      "training_sample_bank": 10000000
+    },
+    "FID_conditions": {
+      "generated_images": 50000,
+      "features": "Inception network",
+      "lower_is_better": true,
+      "error_bar_training_seed_runs": 3,
+      "anneal_range": "5 ns–200 µs",
+      "best_region": "about 50 ns",
+      "Bernoulli_comparator": "same model architecture with uniform independent Bernoulli prior; models are trained for their respective priors",
+      "AFHQ_exception": true,
+      "Table1_selection": "best FID across annealing times; selected published baselines, not equal-budget universal comparison",
+      "Table2": "CelebA64, 50 ns; three trials each; best of six EMA checkpoints at 350k–400k steps"
+    },
+    "Table3": {
+      "dataset": "CelebA",
+      "resolution": [
+        64,
+        64
+      ],
+      "batch_size": 2048,
+      "anneal_ns": 50,
+      "warmed_trials": 20,
+      "columns": [
+        "programming",
+        "anneal",
+        "readout",
+        "delay",
+        "GPU_decoder",
+        "total"
+      ],
+      "time_microseconds": [
+        16.2,
+        0.05,
+        59.4,
+        20.6,
+        653.1,
+        749.4
+      ],
+      "energy_mJ": [
+        202,
+        0.625,
+        743,
+        256,
+        392,
+        1594
+      ],
+      "programming_amortized": true,
+      "excluded": [
+        "queue",
+        "network",
+        "training"
+      ],
+      "QPU_power_basis": "published assumptions from paper reference 3; underlying reference not independently audited",
+      "GPU_energy_basis": "assumed 600 W maximum RTX PRO 6000 board power, not measured total facility energy",
+      "error_bars_in_table": false
+    },
+    "interpretation": "Quality improves against the Bernoulli control except AFHQ. This does not establish equal-quality classical end-to-end speed or energy advantage. Reused training banks avoid an online QPU call at each update.",
+    "read_scope": [
+      "Official abstract/history/license.",
+      "Selected main introduction, hardware/prior and training passages; Results FID conditions and Tables 1–3, conclusion.",
+      "Supplement S3/Fig11 resource accounting and selected S4 12-spin characterization passages; not all supplement equations/proofs."
+    ],
+    "code_data_scope": "No dedicated implementation or raw bank download link identified in inspected sections or targeted searches; no code obtained/executed, no QPU call; this is not proof that none exists."
+  },
+  "QAOA": {
+    "title": "The Power of Depth in QAOA",
+    "authors": [
+      "Dylan Herman",
+      "Guneykan Ozgul",
+      "Sami Boulebnane",
+      "Junhyung Lyle Kim",
+      "Ruslan Shaydulin",
+      "Shouvanik Chakrabarti"
+    ],
+    "version": "arXiv:2612.17208v1",
+    "submitted_UTC": "2026-12-10T17:59:29Z",
+    "status": "preprint; only v1 and no journal reference observed",
+    "url": "https://arxiv.org/html/2612.17208v1",
+    "license": "arXiv perpetual non-exclusive distribution license",
+    "Theorem2_2": {
+      "parameters": "fixed integer p>=1; N divisible by 2^p−1, N>=7(2^p−1); k=floor((N/(2^p−1)−1)/3); p<=2^k−1",
+      "objective": "constructed hidden parity-constraint ensemble; known optimum −2, integer gap >=1",
+      "angles": "gamma=pi/2; beta_j=(pi/4)2^(j−p), shared across instances",
+      "initial_state": "uniform |+>^N; transverse-field mixer −sum X",
+      "upper_failure_bound": "min(1,16p^3 2^(−k)), every allowed instance",
+      "classical_lower_bound": "constant ensemble-average success needs Omega(2^k) queries; q=2^o(N) gives exponentially small success at fixed p",
+      "fewer_query_quantum_algorithm_success_upper_bound": "min(1,(2+8q^2)/(2^k−q−1)), q<p, ensemble average for algorithms fixed independently of sampled instance"
+    },
+    "oracle": "Definition 2.1: coherent modular addition |s,a>→|s,a+C(s) mod 2^L>; one query per cost phase. Standard XOR access would require two queries per phase.",
+    "gate_scope": "p evaluation calls plus O(pN+L) known gates with elementary exact rotations; §6.1 gives polynomial Clifford+T compilation preserving exponential failure with sufficiently precise rotations. QAOA layers are not physical native-device depth.",
+    "Proposition2_4": "For q<p, direct QAOA measurement fails exponentially on every allowed instance even with instance-specific optimal angles; this statement excludes arbitrary classical postprocessing.",
+    "important_scope": "Success concerns an optimal candidate string, not only low expected objective. General algorithm lower bounds average over the sampled ensemble. No factory-QUBO runtime or hardware benchmark follows.",
+    "read_scope": [
+      "Official abstract/history/license.",
+      "Selected §1–2 ensemble, oracle, Theorem2.2, fixed-oracle hierarchy, Proposition2.4; §6.1 finite-gate statements/proof passages."
+    ],
+    "code_data_scope": "No dedicated experimental code/data link identified in inspected material; no full proof audit, formal verification or implementation performed."
+  },
+  "RIS": {
+    "title": "Scalable Decomposition-based Quantum Optimization for Wireless Communications: Algorithm and Evaluation",
+    "authors": [
+      "Gan Zheng",
+      "Ioannis Krikidis"
+    ],
+    "version": "arXiv:2612.09623v1",
+    "submitted_UTC": "2026-12-06T11:10:13Z",
+    "url": "https://arxiv.org/html/2612.09623v1",
+    "license": "CC BY 4.0",
+    "status": "Official arXiv comments say accepted for IEEE Wireless Communications Letters. Final publisher version/DOI not established here; cite inspected author v1.",
+    "conditions": {
+      "RIS_elements": 100,
+      "phase_options": "0 or pi",
+      "subproblem_variables": 8,
+      "QAOA_p": 2,
+      "channel_realizations": 100,
+      "COBYLA_max_iterations": 50,
+      "outer_iteration_cap": 30,
+      "optimization_shots": 1000,
+      "measurement_shots": 1000,
+      "noiseless_framework": "PennyLane",
+      "CPU": "Intel i7-9700K",
+      "noisy_framework": "Qiskit Aer"
+    },
+    "TableII_N100": {
+      "normalized_SNR": 0.9892,
+      "without_final_single_bit_flipping": 0.9891,
+      "denominator": "optimum obtained by cited classical method [12]; not success probability"
+    },
+    "TableIII_N100_time_seconds": 82,
+    "TableV_scope": "IBEX/Garnet calibration-data emulators, N=12–24; not the N=100 hardware execution",
+    "correction": "Label acceptance accurately; do not promote near-optimal normalized SNR into probability of exact optimum or measured QPU speed.",
+    "read_scope": [
+      "Official abstract/history/license/acceptance comment.",
+      "Algorithm 1, cross-block effective fields, RIS model, numerical settings and Tables I–V; selected VI–VII discussion."
+    ],
+    "code_data_scope": "No dedicated repository or supplement identified in inspected article; no simulator, emulator or QPU execution."
+  },
+  "Peierls": {
+    "title": "Orbital-induced Peierls transitions: how orbitals orchestrate lattice instability",
+    "authors": [
+      "Takashi Mizokawa",
+      "Sergey V. Streltsov"
+    ],
+    "journal": "npj Quantum Materials",
+    "doi": "10.1038/s41535-026-00960-x",
+    "published_online": "2026-12-11",
+    "received": "2026-06-25",
+    "accepted": "2026-10-25",
+    "status": "peer-reviewed accepted Article in Press; publisher says final Version of Record will replace it; volume/article number not supplied",
+    "preprint": "arXiv:2609.18614v1",
+    "preprint_submitted_UTC": "2026-09-16T13:03:30Z",
+    "preprint_body_date": "2026-09-17",
+    "urls": [
+      "https://www.nature.com/articles/s41535-026-00960-x",
+      "https://www.nature.com/articles/s41535-026-00960-x_reference.pdf",
+      "https://arxiv.org/abs/2609.18614v1",
+      "https://arxiv.org/pdf/2609.18614v1"
+    ],
+    "publisher_license": "CC BY-NC-ND 4.0; adaptations are not authorized by that license; third-party exceptions must be checked",
+    "findings": [
+      "Orbital anisotropy can generate effectively one-dimensional bands in higher-dimensional crystals. Jahn–Teller band shifts can alter nesting.",
+      "Directional hopping alone is not a sufficient transition test: electron–phonon coupling, lattice stiffness/phonons, correlations and local orbital molecules matter.",
+      "Wannier is not mentioned in the inspected publisher/preprint text; using it for model construction is editorial reasoning, not a quoted review prescription."
+    ],
+    "data_code": "Publisher data statement says no datasets generated or analysed; no code-availability section identified.",
+    "read_scope": [
+      "Official indexed publisher metadata, version notice and rights text; direct HTML open failed.",
+      "Official Article-in-Press remote PDF parsed excerpts: introduction, orbital geometry/local effects, calculation methods, data statement.",
+      "Official preprint abstract/history and selected remotely parsed PDF introduction/geometry; not a full page-by-page comparison."
+    ]
+  },
+  "editorial_actions": [
+    "Qualify Lu 4096 as latent/data spins when discussing complete hardware footprint.",
+    "Preserve FID sample/seed/selection conditions, AFHQ exception and power assumptions.",
+    "Distinguish the QAOA ensemble theorem, RIS normalized-SNR simulation and image time/energy units.",
+    "Mark RIS acceptance and Peierls Article-in-Press status; retain original issue date separately from Dec14 evidence date.",
+    "Treat OLED/DFT and Wannier follow-up suggestions as editorial proposals, not demonstrated source outcomes."
+  ],
+  "independent_reproduction": false,
+  "human_peer_review": false,
+  "read_scope_limits": [
+    "Original two pages read by authoring role; separate source role inspected the explicitly recorded source passages, not all proofs/supplements.",
+    "No training, simulator, emulator, QPU or benchmark rerun.",
+    "New short bilingual editorial only; existing articles and deep-review approval states unchanged."
+  ]
+}

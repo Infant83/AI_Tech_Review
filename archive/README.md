@@ -587,3 +587,21 @@ Yanjun Ji의 Washington Quantum Computing Meetup 강연을 정리한 25쪽 한�
 ## Noether review revision - 2026-12-10
 
 The existing Korean15-page and English18-page Noether PDFs were synchronized with the bilingual prose and APS bibliography revision. Original issue dates, document IDs and URLs are retained. Source recheck, actual editorial model records and independent full-page reviews are distinguished from prior production history. [Editorial and publication status](../.automation/writing-reviews/legacy-refresh/2026-12-10-noether/README.md). Publication of source `092e6e5e188f15fc37bd2a320128e65dceb0ed23` is verified in [workflow run 48367845678](https://github.com/Infant83/AI_Tech_Review/actions/runs/48367845678): build, deploy, notify-readers and backup verification/upload succeeded. The original workflow and recovery-copy failure at keep-three retention remain recorded; retention is pending with ADOPT in [the existing issue](../operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json). Scoped HTTPS and recorded browser checks passed under successor release `f8d3ef01c2264dbb31a0b8536a81506c1573ee09`; original source and current verified release are distinguished.
+
+
+## Daily Quantum Brief · 2026-12-09
+
+원호 날짜·문서 ID를 유지한 4쪽 공개 편집판이다. 원 과학 본문 두 쪽·수치 도표·과학 URI 7개를 보존하고 개인 자료 조회 문단을 삭제했다. LuWu의 비교군과 통계·규칙 구현, 상태 준비의 오차, LoPi의 모형 조건과 회사 성능 주장·거래 상태를 편집주에 구분했다. 별도 한영 편집글은 동등성을 보존하는 변환 안에서 최적화기를 탐색한 방법을 기존 양자 소프트웨어 논의와 연결한다. 웹 작성·추가 근거 기준일은 2026-12-14이다. [원문·권리·전체 PDF·한영·실제 공개 상태](../daily_research_review/2026-12-09_dqb-archive/README.md)를 구분해 기록한다.
+
+
+## Daily Quantum Brief · 2026-12-10–14
+
+원호 날짜·문서 ID를 유지한 각 4쪽 공개 편집판과 별도 한영 짧은 편집글을 등록한다. 원 과학 두 쪽과 자체 수치 도표를 대조하고 개인 수신·조회 문맥을 실제 삭제했다. 11일 호의 삭제 문맥에 있던 Nature 과학 URI 두 개는 부록 출처로 옮겼다. 다른 과학 URI와 위치는 유지한다. 14일 호의 누락된 H₂ 아래첨자는 원 논문과 대조해 좁은 영역에서 수선하고 수정 기록에 명시했다.
+
+- [12월 10일](../daily_research_review/2026-12-10_dqb-archive/README.md): 분자 사이 상태 준비 학습, 제곱 겹침과 저겹침 평가, 커널 잡음 범위를 구별한다.
+- [12월 11일](../daily_research_review/2026-12-11_dqb-archive/README.md): 궤도 갱신과 참조 오차, 화물 분석 행의 분모와 체인 강도 오류를 설명한다.
+- [12월 12일](../daily_research_review/2026-12-12_dqb-archive/README.md): 저장 표본의 훈련 재사용, 생성 비용 경계와 QAOA 확률 경계를 구별한다.
+- [12월 13일](../daily_research_review/2026-12-13_dqb-archive/README.md): 분자 스핀의 저장·선택 판독, 이미 수행한 동위원소 대조와 제어 조건을 읽는다.
+- [12월 14일](../daily_research_review/2026-12-14_dqb-archive/README.md): 측정 회로의 공동 설계, 샷 비율과 감소율, 표면 퍼텐셜 오차와 전파 샷 비용을 나눈다.
+
+웹 편집·추가 근거 기준일은 2026-12-14이다. 각 원고·출처 감사·편집판 manifest·전체 PDF QA에 실제 작성·감수 범위를 기록한다. 원 연구를 재실행하거나 사람 독자 평가를 수행한 것으로 표시하지 않는다. 준비·등록·배포와 실제 HTTPS 확인은 별도 단계로 확인한다. 기존 심층 리뷰 본문이나 승인 대기 기획은 이 등록으로 확장·승인되지 않는다.

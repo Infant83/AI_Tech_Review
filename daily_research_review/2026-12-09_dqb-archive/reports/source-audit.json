@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "issue_date": "2026-12-09",
+  "editorial_and_evidence_date": "2026-12-14",
+  "original_read_scope": {
+    "full_text_pages": 2,
+    "all_original_pages_rendered_and_opened": true,
+    "scientific_uri_annotations": 7
+  },
+  "main_source": {
+    "authors": [
+      "Tao Zhang",
+      "Linghui Chen",
+      "Hui Zhai"
+    ],
+    "title": "An Efficient, Universal and Scalable Quantum Circuit Optimizer",
+    "url": "https://arxiv.org/abs/2612.04231v2",
+    "version": "v2",
+    "first_submission_UTC": "2026-12-02",
+    "v2_submission_UTC": "2026-12-07",
+    "status": "arXiv preprint; no journal reference on checked abstract page",
+    "read_scope": [
+      "v2 HTML main text, Eq.(1), Figs.1–3 captions and benchmark discussion",
+      "official repository README, CITATION.cff, MIT LICENSE, baseline configuration and stored result tables at cc40dec0135367726e17dced0648664852c8ed20",
+      "independent source role inspected stored wrapper/kernel/readout snippets; not a complete native implementation audit"
+    ],
+    "repository_commit": "cc40dec0135367726e17dced0648664852c8ed20",
+    "arithmetic_check": {
+      "scope": "Arithmetic on author-supplied stored result tables only; no compiler, circuit or QPU execution/reproduction.",
+      "repository_commit": "cc40dec0135367726e17dced0648664852c8ed20",
+      "matched_subset": 74,
+      "metrics": [
+        "t_count",
+        "two_qubit_native",
+        "total_native",
+        "depth"
+      ],
+      "computed_reductions_percent": {
+        "LuWu": {
+          "t_count": 41.60183678473507,
+          "two_qubit_native": 23.89014666797913,
+          "total_native": 44.115499300188645,
+          "depth": 54.06192992015921
+        },
+        "GUOQ": {
+          "t_count": 37.330866454158404,
+          "two_qubit_native": 19.00383896052761,
+          "total_native": 33.032617294468444,
+          "depth": 15.430358454358075
+        },
+        "Quartz": {
+          "t_count": 33.98943402955797,
+          "two_qubit_native": 12.052367358992027,
+          "total_native": 29.048256556928134,
+          "depth": 11.568622805562795
+        }
+      },
+      "all131_T_aggregate_percent": 57.13917175831635,
+      "all131_T_per_circuit_median_percent": 42.85714285714286,
+      "source_file_sha256": {
+        "luwu-results-exp19_superopt_1h_unseen74.json": "dcda06041cc0a2d613ba0c3c439064aa16945f2cd95fd14663e453da933d2c02",
+        "luwu-results-unitary_212_g0_g33.json": "5130d84a5594c62d685eff1d2bdcc7655447b8b2ea885b4272575462feb07823"
+      },
+      "T_median_denominator_nonzero_input_circuits": 117,
+      "T_zero_input_circuits_excluded_from_percentage_median": 14
+    },
+    "implementation_scope": "offline agent optimizer discovery; deterministic deployed G33, fixed sound ZX rewrite sandbox, exact phase domain and terminal structure/trace checks; no independent compiler execution or formal proof replay"
+  },
+  "secondary_sources": [
+    {
+      "id": "mordacci-amoretti-state-preparation",
+      "authors": [
+        "Marco Mordacci",
+        "Michele Amoretti"
+      ],
+      "title": "Curriculum Learning-Based Agent for Approximate Quantum State Preparation",
+      "arxiv": "2612.05973v1",
+      "doi": "10.48550/arXiv.2612.05973",
+      "status": "arXiv preprint; no journal reference shown; arXiv labels its DOI pending registration. DOI resolver could not be read with web tool.",
+      "urls": [
+        "https://arxiv.org/abs/2612.05973",
+        "https://arxiv.org/html/2612.05973v1",
+        "https://arxiv.org/pdf/2612.05973v1"
+      ],
+      "version_history": {
+        "latest_visible": "v1",
+        "submitted_utc": "2026-12-03T15:57:12Z",
+        "later_versions_visible": false,
+        "date_note": "PDF internal date Dec 4; submission history Dec 3. Do not silently equate them."
+      },
+      "read_scope": [
+        "abstract/history",
+        "HTML sections 3.3–3.4,4,4.1; Eq.9; Table3; Figures7–10",
+        "PDF text pp.1,12–14",
+        "Original HTML Figures7–10 visually inspected in isolated remote browser screenshots; no local renderer"
+      ],
+      "claim_checks": [
+        {
+          "claim": "7-qubit depth",
+          "result": "supported with conditions",
+          "evidence": "Fig.9 and §4, PDF pp.12–13",
+          "values": {
+            "RL_best_discovered": 109,
+            "Iten_Qiskit_exact": 725,
+            "Plesch_Brukner_exact": 753
+          },
+          "conditions": [
+            "random states",
+            "best circuit across 10 runs; not global optimum",
+            "distance/infidelity target 0.01, unlike exact references",
+            "Rx,Ry,Rz,CNOT basis; Qiskit optimization level0",
+            "7-qubit stage capped at72h"
+          ]
+        },
+        {
+          "claim": "5-qubit Fez fidelity",
+          "result": "supported as noise simulation",
+          "evidence": "Fig.10 and §4.1, PDF pp.13–14",
+          "values": {
+            "Iten_Qiskit": 0.64,
+            "RL": 0.74
+          },
+          "conditions": [
+            "random states",
+            "fake ibm_fez Heron backend; no QPU execution",
+            "10-run mean; error bars standard deviation"
+          ]
+        }
+      ],
+      "visual_caution": "Fig.8 displays the labelled Min CNOT series above Mean at7 qubits. Avoid assigning strict CNOT extrema to79/89 without clarification."
+    },
+    {
+      "id": "cai-lopi",
+      "authors": [
+        "Zhenyu Cai",
+        "Tim Chan",
+        "Hamza Jnane",
+        "Richard Meister",
+        "Shaun Pexton",
+        "Adam Siegel",
+        "Armands Strikis",
+        "Zhu Sun",
+        "Thomas R. Bromley",
+        "Simon C. Benjamin"
+      ],
+      "title": "Towards utility-scale quantum computing using 'LoPi' spin shuttling latticeworks",
+      "arxiv": "2612.08202v1",
+      "doi": "10.48550/arXiv.2612.08202",
+      "status": "arXiv preprint; no journal reference shown; arXiv DOI label pending registration. Resolver unreadable with web tool.",
+      "urls": [
+        "https://arxiv.org/abs/2612.08202",
+        "https://arxiv.org/html/2612.08202v1",
+        "https://arxiv.org/pdf/2612.08202v1"
+      ],
+      "version_history": {
+        "latest_visible": "v1",
+        "submitted_utc": "2026-12-04T19:00:05Z",
+        "later_versions_visible": false,
+        "date_note": "HTML date Dec4; PDF internal date Dec8. Version remains v1 in current history."
+      },
+      "read_scope": [
+        "abstract/history",
+        "§III.1–4; Tables1–2; AppendixA.4 and Tables6–7; §V adder comparison; §VI area estimate",
+        "PDF title page and p.14 capacity derivation"
+      ],
+      "claim_checks": [
+        {
+          "claim": "0.3% two-qubit error",
+          "result": "conditional modelling specification",
+          "evidence": "§III.2, Table1, AppendixA.4.3, Tables6–7",
+          "conditions": [
+            "strong Z-biased XZZX CZ+CNOT noise; not generic threshold",
+            "CZ3.0e-3 and CNOT3.1e-3 tuned separately, not demonstrated together",
+            "shuttle3e-4 per edge; measurement1e-3 in0.5µs are targets",
+            "Table1 Λ10.5±0.2; d≈23 to extrapolated1e-13"
+          ]
+        },
+        {
+          "claim": "few mm² for FeMoco/RSA",
+          "result": "core logical-capacity estimate",
+          "evidence": "§VI, Fig.1(a), Fig.3; PDF p.14",
+          "conditions": [
+            "d27 allows1% dropout",
+            "4.2µm pitch;118µm stack width;20layers yield≈1400logical/mm²",
+            "supporting measurement,decoder,calibration bulk excluded",
+            "full-algorithm compilation remains future work"
+          ]
+        }
+      ],
+      "editorial_limit": "Distinguish simulated memory/error suppression and capacity estimates from a built utility-scale machine or completed FeMoco execution."
+    },
+    {
+      "id": "d-wave-davidson-agreement",
+      "corporate_authors": [
+        "D-Wave Quantum Inc.",
+        "Davidson Technologies, Inc."
+      ],
+      "titles": [
+        "Form8-K: D-Wave Quantum Inc., earliest event December4,2026",
+        "Davidson Announces Agreement to Be Acquired by D-Wave",
+        "D-Wave Announces Agreement to Acquire Davidson Technologies, Inc."
+      ],
+      "doi": null,
+      "status": "Corporate agreement announcement and SEC current report; not a scientific paper.",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000194/qbts-20261204.htm",
+        "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000194/exhibit991pressrelease1.htm",
+        "https://www.davidson-tech.com/davidson-announces-agreement-to-be-acquired-by-d-wave/",
+        "https://ir.dwavequantum.com/news/news-details/2026/D-Wave-Announces-Agreement-to-Acquire-Davidson-Technologies-Inc-/default.aspx",
+        "https://www.dwavequantum.com/company/newsroom/press-release/"
+      ],
+      "read_scope": [
+        "SEC Items7.01,8.01,9.01 and Exhibit99.1",
+        "Davidson and D-Wave announcements; latest official newsroom list"
+      ],
+      "claim_checks": [
+        {
+          "claim": "acquisition",
+          "result": "agreement, not completed acquisition",
+          "evidence": "SEC Item8.01; official announcement closing paragraph",
+          "conditions": [
+            "signed Dec4; announced Dec8",
+            "all Davidson outstanding equity",
+            "expected closing Q1 2027, subject to conditions",
+            "price/payment not disclosed in reviewed announcement/report"
+          ]
+        },
+        {
+          "claim": "10x solver speed-up",
+          "result": "company-reported proof-of-concept comparison only",
+          "evidence": "Exhibit99.1; official announcement collaboration paragraph",
+          "conditions": [
+            "hybrid quantum-classical solver versus classical-only approaches in missile-defence planning POC",
+            "comparison conditions/results not independently reproduced here",
+            "does not establish general quantum advantage"
+          ]
+        }
+      ],
+      "later_change_check": {
+        "through": "2026-12-14",
+        "result": "No later closing/update found in official newsroom list or targeted search; this is absence of found evidence, not proof none exists.",
+        "source_issue_date_distinction": "Q1 2027 remains an announced expectation, not observed completion."
+      }
+    }
+  ],
+  "existing_review_relation": {
+    "id": "2026-10-25_quantum-software-platforms-ai-agents",
+    "title": "양자 소프트웨어의 두 경쟁 경로: 회로 합성, AI 에이전트와 생태계의 주도권",
+    "live_page_checked": true,
+    "read_scope": "specification, circuit equivalence, physical execution and specialist optimizer discussion",
+    "relation": "short parallel method case: equivalence-preserving optimization procedure discovery",
+    "existing_review_body_changed": false
+  },
+  "rights": {
+    "original_archive_authority": "existing user-authorized DQB archival flow",
+    "original_chart": "original DQB independently typeset numerical bars; paper Fig.3 data credit retained; arithmetic checked from pinned stored tables",
+    "new_external_figure_copied": false,
+    "paper_license": "arXiv perpetual non-exclusive; no paper artwork newly reproduced",
+    "repository_license": "MIT; no compiler source included in public payload"
+  },
+  "not_performed": [
+    "QPU execution",
+    "compiler or training benchmark reproduction",
+    "full native code audit or formal proof replay",
+    "full-algorithm LoPi compilation",
+    "independent corporate performance verification",
+    "human reader study or sentence-by-sentence human audit"
+  ],
+  "source_review_complete_at_declared_scopes": true
+}

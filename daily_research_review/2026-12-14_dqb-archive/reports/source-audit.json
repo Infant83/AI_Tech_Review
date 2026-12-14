@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "issue_date": "2026-12-14",
+  "editorial_and_evidence_date": "2026-12-14",
+  "original_full_text_pages": 2,
+  "complete_extracted_text_read": true,
+  "complete_public_link_list_read": true,
+  "original_all_pages_rendered_and_opened": true,
+  "original_visual_review_scope": "Integrating editor opened both original page images. This source-review/authoring role inspected extracted text, text boxes, font metadata and glyph traces without rendering.",
+  "public_original_uri_count": 4,
+  "sources": [
+    {
+      "id": "joint-clifford-measurements",
+      "title": "Joint Optimization of Shallow Clifford Measurements for Molecular Energy Estimation",
+      "authors": [
+        "Luyu Lu",
+        "Wen-Yuan Liu",
+        "Huangjun Zhu"
+      ],
+      "version": "arXiv:2612.17178v1",
+      "submitted_UTC": "2026-12-10T17:41:36Z",
+      "status": "preprint; current official record shows only v1, no journal reference",
+      "license": "CC BY 4.0",
+      "urls": [
+        "https://arxiv.org/abs/2612.17178v1",
+        "https://arxiv.org/html/2612.17178v1#S0.F2"
+      ],
+      "platform": "ideal measurement simulation, common reference MPS, classical circuit/schedule search; no QPU experiment",
+      "benchmark": {
+        "molecules": [
+          "H2",
+          "LiH",
+          "BeH2",
+          "H2O",
+          "NH3",
+          "C2",
+          "HCl"
+        ],
+        "qubits_range": [
+          8,
+          20
+        ],
+        "retained_Pauli_terms_range": [
+          184,
+          5834
+        ],
+        "Hamiltonian": "same Jordan–Wigner Hamiltonian per molecule, nonidentity coefficients |cP|>=1e−5",
+        "reference_MPS_bond_dimension": 16,
+        "target_MAE_mHa": 1.6,
+        "error_reference": "expectation of retained Hamiltonian on reference MPS, not exact ground state",
+        "depth_definition": "D counts only two-qubit brickwall layers; one-qubit Clifford boundaries are additional"
+      },
+      "median_ratios_vs_product_basis_ShadowGrouping": {
+        "depths": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "Greedy": [
+          1.19,
+          1.0,
+          0.9,
+          0.99
+        ],
+        "Joint": [
+          0.94,
+          0.76,
+          0.45,
+          0.36
+        ],
+        "depth3_reduction_percent": 64,
+        "aggregation": "median across seven molecular ratios; not a common saving on every molecule or summed shots"
+      },
+      "statistics": {
+        "seeds": 5,
+        "measurement_trajectories_per_seed": 100,
+        "threshold": "power-law fit Ab^(−c) per seed; median fitted shot threshold",
+        "figure2_error_bars": "one SE from 1000 pooled-trajectory bootstrap replicates, numerator uncertainty only; denominator/design/model/stopping uncertainties excluded",
+        "overall_seven_molecule_median_error_bar": "not supplied"
+      },
+      "mechanism": "Jointly optimize gate-slot distributions across layers with exact Pauli-transfer tensor-network gradients, then conditionally project to deterministic circuits and allocate shots. Both arms share the alphabet and outer allocation loop.",
+      "negative_case": "LiH needs more shots at D3 than D2 although the state-independent objective decreases; the confidence proxy is not the actual state-specific error.",
+      "important_limits": [
+        "Empirical chemical-accuracy thresholds are not confidence guarantees or total molecular ground-state accuracy.",
+        "Search remains heuristic; failing to find a better circuit does not certify global optimum.",
+        "Noise, preparation/circuit duration and classical search cost are outside the reported ideal-shot comparison."
+      ],
+      "code_SI_scope": "Read main theorem/search/benchmark passages, End Matter benchmark protocol and selected S5.2/S5.3. Algorithms S1/S2 are supplied; benchmark Hamiltonians cite Hadfield adaptiveshadows commit1a987b7. No separate author implementation repository identified in inspected text; no code obtained/executed or full proof audit.",
+      "read_scope": [
+        "Official abstract, submission history, license.",
+        "Main confidence/schedule statements, Clifford layout, interlayer search mechanism and Figure2/3 captions plus molecular results.",
+        "End Matter benchmark protocol; selected supplemental MPS/retained-Hamiltonian/statistical and fixed-budget baseline passages."
+      ]
+    },
+    {
+      "id": "parity-ising-rings",
+      "title": "Parity mapping for quantum optimization on frustrated Ising rings",
+      "authors": [
+        "Ruiyi Wang",
+        "Anita Weidinger",
+        "Glen Bigan Mbeng",
+        "Wolfgang Lechner",
+        "Giuseppe E. Santoro"
+      ],
+      "journal": "Quantum Science and Technology",
+      "volume": "11",
+      "article": "0450f9",
+      "year": 2026,
+      "doi": "10.1088/2058-9565/aec6d6",
+      "published": "2026-12-07",
+      "received": "2026-08-17",
+      "revised": "2026-11-17",
+      "accepted": "2026-11-25",
+      "status": "published peer-reviewed journal article",
+      "license": "CC BY 4.0",
+      "preprint": "arXiv:2608.12213v1",
+      "preprint_submitted_UTC": "2026-08-12T16:05:05Z",
+      "urls": [
+        "https://iopscience.iop.org/article/10.1088/2058-9565/aec6d6/meta",
+        "https://iopscience.iop.org/article/10.1088/2058-9565/aec6d6/pdf",
+        "https://arxiv.org/html/2608.12213v1"
+      ],
+      "Figure6b": {
+        "instance": "modified ring: uniform coupling magnitudes with one antiferromagnetic bond; constraint is active",
+        "N": [
+          7,
+          11,
+          15,
+          21
+        ],
+        "target_ground_space_probability": ">0.99",
+        "parity_layers": 4,
+        "standard_CNOTs_per_layer": "2N",
+        "standard_CNOT_depth_per_layer": 6,
+        "parity_CNOTs_per_layer": "2(N−1)",
+        "parity_CNOT_depth_per_layer": "N+1",
+        "total_scaling_in_studied_sizes": {
+          "standard_count": "O(N^2)",
+          "standard_depth": "O(N)",
+          "parity_count": "O(N)",
+          "parity_depth": "O(N), prefactor approximately twice standard"
+        }
+      },
+      "conditions": "Exact Qiskit state-vector calculations and gate compilation/counting. Larger-size parameters use extrapolation from N11 followed by local re-optimization. Finite-size result, not a general industrial-QUBO theorem or device-time measurement.",
+      "QA_separate_caution": "Ideal global-constraint QA gap improvement changes when hardware-motivated ancillas/local constraints are included; do not substitute that separate result for Figure6b.",
+      "code_data_scope": "Publisher says supporting data are in article/any supplements. Read selected Appendix A simulator details; no dedicated GitHub link identified. No execution.",
+      "read_scope": [
+        "Official final publisher metadata, rights, Figure6 caption/resource paragraphs and AppendixA simulation passages.",
+        "Selected official remote PDF publication/citation information.",
+        "Preprint abstract/history and matching resource passages; not a full final-versus-v1 comparison."
+      ]
+    },
+    {
+      "id": "surface-wavepacket-resources",
+      "title": "Fault-tolerant quantum simulation of diatomic molecule–surface reactive scattering on fitted potential energy surfaces",
+      "authors": [
+        "Yingjian Liu",
+        "César Feniou",
+        "Emiel Koridon",
+        "Jordi Tura",
+        "Stefano Polla"
+      ],
+      "version": "arXiv:2612.11020v1",
+      "submitted_UTC": "2026-12-07T13:08:44Z",
+      "status": "preprint; only v1 and no journal reference observed",
+      "license": "arXiv perpetual non-exclusive distribution license",
+      "urls": [
+        "https://arxiv.org/abs/2612.11020v1",
+        "https://arxiv.org/html/2612.11020v1",
+        "https://github.com/EugeneLIU2000/qualtran-crp-propagator"
+      ],
+      "physical_model": "H2/Cu(111), Born–Oppenheimer static-surface approximation; fixed copper atoms, six nuclear Cartesian degrees of freedom on classically fitted CRP PES, not concurrent electronic propagation.",
+      "PES_error_test": {
+        "reference": "resampled floating-point Vref, distinct from original CRP and DFT accuracy",
+        "independent_test_configurations": 500,
+        "bit_width_selection_configurations": 14231,
+        "energy_strata_counts": [
+          125,
+          125,
+          250
+        ],
+        "energy_strata_eV": [
+          "<=1",
+          "1–10",
+          ">10"
+        ],
+        "precision_profiles": [
+          "F16",
+          "Optimized",
+          "Radical"
+        ],
+        "max_test_error_meV": [
+          23.57,
+          23.41,
+          80.08
+        ],
+        "configurations_exceeding_43meV": [
+          0,
+          0,
+          10
+        ],
+        "Optimized_selection_set_max_meV": 28.51,
+        "warning": "43meV success applies to F16/Optimized arithmetic versus Vref, not Radical or complete physical-PES error."
+      },
+      "resource_estimate": {
+        "framework": "Qualtran0.7.0 executable gate graphs and exact kickmix basis/phase simulation",
+        "profile": "Optimized",
+        "system_qubits": 60,
+        "phase_gradient_qubits": 36,
+        "peak_logical_qubits_upper_estimate": 1960,
+        "Toffoli_like_per_step": 181678,
+        "steps_per_propagation_shot": 6000,
+        "timestep_atomic_units": 5,
+        "total_time_atomic_units": 30000,
+        "Toffoli_per_propagation_shot_approx": 1100000000,
+        "shots_for_one_percentage_point_statistical_error_approx": 2500,
+        "Toffoli_for_that_probability_estimate_approx": 2700000000000,
+        "count_convention": "Toffoli plus controlled swaps and temporary AND operations under paper accounting; measurements separate; not native pulse count or fault-tolerant wall time"
+      },
+      "physical_accuracy_scope": "Separate classical six-dimensional TDWP sensitivity tests cover a stated energy window. Resampling errors can greatly exceed arithmetic errors; the full operator-norm/Trotter bound is not small for chosen parameters. No actual QPU dynamics or new molecular-beam experiment.",
+      "official_code_review": {
+        "repository": "EugeneLIU2000/qualtran-crp-propagator",
+        "access": "connected GitHub read-only fetch",
+        "license": "Apache2.0 per repository metadata/README; full license text not separately audited",
+        "read": [
+          "root README",
+          "requirements.txt",
+          "data/README.md",
+          "gate_level_errors/README.md",
+          "implementations/optimized directory",
+          "implementations/optimized/resources.json",
+          "implementations/optimized/estimate_resources.py",
+          "implementations/optimized/implementation.py"
+        ],
+        "file_blob_identifiers": {
+          "README.md": "d7563e4fea3ed9123d3cc4ee6f1e50ac9e57c2d1",
+          "resources.json": "12759db22b6a37a15fc9714bf095b31f6c3d35b7",
+          "estimate_resources.py": "7410629f822e6cfa96cb776abb0bf0f00a86dc07",
+          "implementation.py": "0f304b19e405a0a20a66d2dea626ca26ebf2328e"
+        },
+        "whole_commit_captured": false,
+        "source_executed": false,
+        "important_availability": "Actual files include executable snapshots, tables and test data despite stale repository description saying code will be added. Original CRP Fortran code/input data are excluded; sampled original values are provided."
+      },
+      "read_scope": [
+        "Official abstract/history/license and selected main physical model, first-quantized encoding, measurement and IV.1–IV.3 numerical/resource passages.",
+        "Selected appendix resource-ledger conventions and public code/data statement.",
+        "Official repository material listed above; no dataset parsing or source execution."
+      ]
+    }
+  ],
+  "continuity": {
+    "live_catalog_revision_reused_from_same_run": "f8d3ef01c2264dbb31a0b8536a81506c1573ee09",
+    "catalog": "https://infant83.io/AI_Tech_Review/reader-publications.json",
+    "items": [
+      {
+        "id": "2026-10-21_sparse-reference-quantum-chemistry",
+        "title": "양자화학의 에너지 차이를 읽는 법: 희소 기준상태와 혼합 추정량",
+        "relation": "Strong direct continuation of measurement-group variance and repeated state preparation. Lu changes measurement bases/schedules; the earlier article changes the estimated expression using a sparse reference. Keep mechanisms distinct.",
+        "read_scope": "Registration and source measurement sections; current live corresponding paragraphs, HTTP200."
+      },
+      {
+        "id": "2026-10-26_observable-aware-quantum-dynamics",
+        "title": "관측량과 항의 크기에 맞춘 양자 동역학 계산",
+        "relation": "Separate propagation approximation, random circuit trajectories and final measurement shots. Relevant to both Lu sampling and Liu nuclear propagation, without equating error metrics.",
+        "read_scope": "Registration and source opening/design sections; current live matching distinctions, HTTP200."
+      },
+      {
+        "id": "2026-12-07-daily-quantum-brief",
+        "title": "에너지 하나를 읽은 뒤에도 남는 샷 비용",
+        "relation": "Recent editorial on precision-specific shot budgets versus systematic bias and runtime.",
+        "read_scope": "Local bilingual-source Korean manuscript and live corresponding paragraphs, HTTP200."
+      },
+      {
+        "id": "2026-09-09_quantum-resource-aware-workflows",
+        "title": "양자 계산의 전체 비용을 설계하다",
+        "relation": "Gate count, layer depth, repeated shots and classical work must share a complete target budget.",
+        "read_scope": "Relevant registration/source/live passages already checked in the preceding Dec12 research task of this same run; reused, not newly re-read."
+      }
+    ],
+    "change_scope": "Routine new editorial links only; no existing body changes or new deep review proposal."
+  },
+  "public_edition_actions": [
+    "Preserve two original scientific pages, the recreated Figure2 numerical chart and all four original scientific URI annotations.",
+    "Remove the final private collection/status paragraph using declared text redaction.",
+    "Report median ratio0.36 as36% remaining and64% reduction; retain the seven-molecule denominator and LiH negative case.",
+    "Narrowly replace the visible missing glyph after H with a lowered2; explicitly identify the visual technical correction rather than relabel a missing box through ToUnicode.",
+    "Correct the surface arithmetic claim to Optimized fixed point versus resampled Vref: maximum23.41meV on500 independent configurations; Radical exceeds43meV at10 configurations.",
+    "Clarify approximately1.1billion Toffoli-like gates per propagation shot; about2500 shots and2.7trillion gates for a one-percentage-point probability estimate."
+  ],
+  "light_pdf_inspection": {
+    "pages": 2,
+    "format": "PDF1.4",
+    "author": "Daily Quantum Brief",
+    "creation_and_original_modification": "2026-12-14T08:23:27+09:00",
+    "page2_private_collection_rectangle_pt": [
+      42,
+      514,
+      553,
+      543
+    ],
+    "technical_glyph": {
+      "page": 2,
+      "font": "NotoSansKR-Thin",
+      "glyph_id": 0,
+      "glyph_name": ".notdef",
+      "trace_unicode": "U+FFFD",
+      "extracted_unicode": "U+0000",
+      "embedded_subscript2_present": false,
+      "glyph_has_missing_box_outline": true,
+      "CMap_only_repair_rejected": true,
+      "declared_redaction_rectangle_pt": [
+        140.37,
+        350.8,
+        151.35,
+        365
+      ],
+      "replacement": "lowered ASCII2",
+      "adjacent_H_and_slash_preservation_required": true
+    },
+    "public_derivative_generated_or_rendered_by_this_role": false
+  },
+  "rights_scope": {
+    "DQB_public_edition": "User-authorized DQB public-archive workflow; source credit and issue identity retained.",
+    "chart": "Original DQB caption identifies a recreation from Lu etal.Figure2 and the reported molecular medians, not a newly copied paper image. Numerical chart retained with full primary citation.",
+    "Lu_paper_license": "CCBY4.0; primary source linked. No new paper figure copied.",
+    "Wang_paper_license": "CCBY4.0; citation/links only, no new paper figure copied.",
+    "Liu_preprint_license": "arXiv perpetual nonexclusive distribution license; citation/links only, no new paper figure copied.",
+    "code_license_scope": "Surface repository metadata/README says Apache2.0; full license text not separately audited. No code redistributed."
+  },
+  "read_scope_limits": [
+    "The complete extracted original text and public link list were read. Original visual checks by the integrating editor are distinguished from this role’s light text/font inspection.",
+    "Only the listed primary-source passages, selected supplements and selected repository files were read; no complete proof or all-code audit.",
+    "No local PDF generation/rendering, circuit execution, QPU call, numerical experiment or independent reproduction was performed by this role.",
+    "Independent prose review, final public HTML/PDF binding, candidate release checks, deployment and live Dec14 verification are separate pending stages.",
+    "A source paper’s AI disclosure does not identify the original DQB authoring model or this editorial model."
+  ],
+  "source_audit_complete_at_recorded_scopes": true,
+  "independent_prose_review_status": "pending",
+  "public_pdf_output_review_status": "pending",
+  "independent_reproduction": false,
+  "human_reader_evaluation": false
+}
