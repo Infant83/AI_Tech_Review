@@ -15,6 +15,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "scripts/print-only-listing-assets.json"
 PAIRS = {
+    "scripts/public_assets/site-search-core.js": "scripts/public_assets/site-search-core.source.js",
     "scripts/assets/briefings.js": "scripts/assets/briefings.source.js",
     "scripts/public_assets/listing-pages.js": "scripts/public_assets/listing-pages.source.js",
     ".automation/reader-engagement/frontend/reader-activity.js": ".automation/reader-engagement/frontend/reader-activity.source.js",

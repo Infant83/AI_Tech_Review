@@ -69,7 +69,7 @@ class SiteSearchTests(unittest.TestCase):
         expected = build_records(self.root)
         manifest = build_search(self.root)
         markup = (self.root / "index.html").read_text()
-        for name in ("site-search-wire-v3.js", "site-search-v3.js", "site-search-v4.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js"):
+        for name in ("site-search-core.js", "site-search-wire-v3.js", "site-search-v3.js", "site-search-v4.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js"):
             self.assertTrue((SOURCE / name.replace(".js", ".source.js")).is_file())
             printed = (SOURCE / name).read_bytes()
             self.assertEqual((self.root / "assets" / name).read_bytes(), printed)

@@ -1,6 +1,6 @@
 /* Reproduce listing, reader and search assets; the legacy tool name stays.
  * Never run during publication CI. Pass a verified node_modules directory
- * containing Terser 5.44.1 and Acorn 8.19.0. All ten files stay separate.
+ * containing Terser 5.44.1 and Acorn 8.19.0. All files stay separate.
  * Readable companions remain the maintenance source. No compression or mangling.
  */
 const fs = require('node:fs');
@@ -23,7 +23,8 @@ const outputs = [
   'scripts/public_assets/site-search-v3.js',
   'scripts/public_assets/site-search-gzip-v4.js',
   'scripts/public_assets/site-search-gzip-worker-v4.js',
-  'scripts/public_assets/site-search-v4.js'
+  'scripts/public_assets/site-search-v4.js',
+  'scripts/public_assets/site-search-core.js'
 ];
 const ternarySpacing = new Set(outputs.slice(2));
 const arrowPolicy = 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.';

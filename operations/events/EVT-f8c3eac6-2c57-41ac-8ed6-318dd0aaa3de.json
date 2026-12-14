@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "EVT-f8c3eac6-2c57-41ac-8ed6-318dd0aaa3de",
+  "issue_id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
+  "created_at": "2026-12-14T14:59:21.607911+00:00",
+  "base_record_version": 32,
+  "observation": "12월 14일 DRB를 추가한 후보 8d97ffad에서 지연 검색 v4 전송량 추정치가 100,177 B로 기존 한도를 177 B 넘었다. 운영팀(ADOPT)의 기존 출력 도구에 공통 검색 코어를 추가했다. 편집부(AEDAUT)의 문안과 검색 행, 동결 자산, 100,000 B 한도를 유지했다. 같은 후보에 공통 파일 교체분을 적용한 예상치는 99,958 B다. 원본과 출력본의 구문 트리 및 4개 형식별 23개 질의와 5개 범위에서 동기·비동기 검색 결과, 순서와 점수가 일치했다. 배포와 실전송 결과는 별도 확인한다.",
+  "evidence": [
+    "scripts/print-only-listing-assets.json",
+    "scripts/public_assets/site-search-core.source.js",
+    "tests/test_print_listing_assets.py",
+    "tests/test_site_search.py",
+    "https://github.com/Infant83/AI_Tech_Review/commit/8d97ffada5bc7ae23546b9af59c2e44ade42f996"
+  ],
+  "proposed_next_action": "기존 12월 15일 05시 30분 운영에서 최종 CI와 캐시를 확인한다. 예상 여유는 42 B이므로 P1을 유지해 검색 데이터 증가에 대응한다."
+}
