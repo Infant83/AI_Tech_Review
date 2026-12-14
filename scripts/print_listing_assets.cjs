@@ -24,7 +24,11 @@ const outputs = [
   'scripts/public_assets/site-search-gzip-v4.js',
   'scripts/public_assets/site-search-gzip-worker-v4.js',
   'scripts/public_assets/site-search-v4.js',
-  'scripts/public_assets/site-search-core.js'
+  'scripts/public_assets/site-search-core.js',
+  'scripts/public_assets/site-search-v5.js',
+  'scripts/public_assets/site-search-lzma-v5.js',
+  'scripts/public_assets/site-search-lzma-worker-v5.js',
+  'scripts/public_assets/site-search-lzma-byte-v5.js'
 ];
 const ternarySpacing = new Set(outputs.slice(2));
 const arrowPolicy = 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.';

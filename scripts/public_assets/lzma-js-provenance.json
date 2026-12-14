@@ -1,0 +1,93 @@
+{
+  "format": "vendored-javascript-provenance",
+  "version": 1,
+  "library": {
+    "name": "LZMA-JS",
+    "version": "2.3.2",
+    "license": "MIT",
+    "maintenance": "Local guarded fork of the pinned 2017 baseline"
+  },
+  "upstream": {
+    "repository": "https://github.com/LZMA-JS/LZMA-JS",
+    "commit": "8f98fe85a1ef78ab6e9d26ab85ce338f50095a23",
+    "member": "src/lzma-d.js",
+    "source_url": "https://raw.githubusercontent.com/LZMA-JS/LZMA-JS/8f98fe85a1ef78ab6e9d26ab85ce338f50095a23/src/lzma-d.js",
+    "git_blob": "040bffb634ddad87413c5d68e7c5d4c09ca1421c",
+    "source_bytes": 31795,
+    "source_sha256": "5995a52fee48eb099976d754de8dda1d5d2b8f0400c2393faefacc4bbf7e6f7b"
+  },
+  "license": {
+    "file": "lzma-js-LICENSE.txt",
+    "sha256": "2a85a87a012b6f2099902bc20e94f4292c222a80f66072ecf5151d1377377385",
+    "exact_upstream_copy": true,
+    "notice_in_printed_byte_decoder": true
+  },
+  "local_changes": [
+    "Explicit byte-only API; remove Unicode conversion, callbacks and implicit stock Worker routing",
+    "Fixed property/dictionary/known-size preflight before decoder buffers",
+    "Preallocated output and dictionary; counters before literal/copy writes and flush copies",
+    "Hard input EOF; actual EOS plus exact output and complete compressed consumption",
+    "Bounded integer SDK UInt32 range-Code zero comparison, including the -2^32 JS Number alias",
+    "Finite entropy/input/chunk/model/production work accounting",
+    "Dedicated Worker with same-origin versioned decoder import, digest checks and termination on every outcome"
+  ],
+  "guards": {
+    "dictionary_bytes": 1048576,
+    "raw_bytes": 2097152,
+    "compressed_bytes": 2097152,
+    "operation_limit": 134217728,
+    "worker_deadline_ms": 15000,
+    "worker_deadline_scope": "Worker phase only; main-thread hash/JSON/v3 codec have bounded input and cancellation checks",
+    "heap_peak_guaranteed": false
+  },
+  "generator": {
+    "implementation": "Python standard library lzma",
+    "format": "FORMAT_ALONE",
+    "filter": "FILTER_LZMA1",
+    "preset": 6,
+    "dict_size": 1048576,
+    "lc": 3,
+    "lp": 0,
+    "pb": 2,
+    "known_size_header": true,
+    "cross_version_compressed_bytes_guaranteed": false
+  },
+  "printing": {
+    "tool": "Terser5.44.1",
+    "parser": "Acorn8.19.0",
+    "compression": false,
+    "mangling": false,
+    "manifest": "../print-only-listing-assets.json"
+  },
+  "verification": {
+    "byte_and_worker_tests": "tests/site_search_lzma.test.cjs",
+    "python_tests": "tests/test_site_search_lzma.py",
+    "integrity_note": "Hashes bind exact bytes; they are not independent origin signatures."
+  },
+  "outputs": {
+    "site-search-v5.js": {
+      "source": "site-search-v5.source.js",
+      "source_sha256": "872cd6d62ef27131dab32792016454f5f3b85c89d7b57fc2f5b153186b135aab",
+      "sha256": "fbc38ef5947a163bd88dc7e29b0ffe8922705ed9078b7fb1c0d30cd08a17f9a1",
+      "bytes": 8573
+    },
+    "site-search-lzma-v5.js": {
+      "source": "site-search-lzma-v5.source.js",
+      "source_sha256": "6c8a1015e77d3672f23ac2551bec5e3282256407b4fbe21d6d90c788b5f18998",
+      "sha256": "2b9d2c3117ce86383a0d5705048875dae6308b2d0f671faf699c4a534e1c3cbb",
+      "bytes": 3955
+    },
+    "site-search-lzma-worker-v5.js": {
+      "source": "site-search-lzma-worker-v5.source.js",
+      "source_sha256": "b8ac4ca23b51cc848cd706f9164ba5697e37816898bd30c938578bdc01508498",
+      "sha256": "8181100f76b77b57389fa2f18d245423b83f3907127408ef7d1cfb91abc69690",
+      "bytes": 1556
+    },
+    "site-search-lzma-byte-v5.js": {
+      "source": "site-search-lzma-byte-v5.source.js",
+      "source_sha256": "9e47f35fd8577b799f8186823f6afc841dcce28168bfa5f38f257b8a97267b32",
+      "sha256": "b1098880a9791f4e1826667d9a18bc2959391bc6e76920e1fa9510a28a4d29ee",
+      "bytes": 20760
+    }
+  }
+}

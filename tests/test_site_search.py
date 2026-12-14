@@ -9,6 +9,7 @@ import unittest
 from scripts.site_search import build_records, build_search, validate_search, search_form, search_results, search_script
 from scripts.site_search_wire import decode_wire_v3
 from scripts.site_search_gzip import decode_gzip_transport
+from scripts.site_search_lzma import decode_lzma_transport
 
 
 class SiteSearchTests(unittest.TestCase):
@@ -41,8 +42,8 @@ class SiteSearchTests(unittest.TestCase):
         (self.root / "archive-manifest.json").write_text(json.dumps({"documents": self.documents, "external_resources": []}))
 
     def current_records(self):
-        raw = (self.root / "assets/search-records-v4.json").read_bytes()
-        return decode_wire_v3(json.loads(decode_gzip_transport(raw)))
+        raw = (self.root / "assets/search-records-v5.json").read_bytes()
+        return decode_wire_v3(json.loads(decode_lzma_transport(raw)))
 
     def test_bilingual_variants_are_one_record_and_only_public_study_headings_are_indexed(self):
         records = build_records(self.root)
@@ -63,29 +64,30 @@ class SiteSearchTests(unittest.TestCase):
         (self.root / "assets/site-search.js").write_text("tampered")
         self.assertTrue(any("site-search.js" in item for item in validate_search(self.root)))
 
-    def test_current_v4_uses_printed_cache_keys_without_shipping_readable_companions(self):
-        from scripts.site_search import SOURCE, LEGACY_SHA256, V2_SHA256, V3_SHA256, FROZEN_ASSETS
+    def test_current_v5_uses_printed_cache_keys_without_shipping_readable_companions(self):
+        from scripts.site_search import SOURCE, LEGACY_SHA256, V2_SHA256, V3_SHA256, V4_SHA256, FROZEN_ASSETS
         (self.root / "index.html").write_text(search_form() + search_script())
         expected = build_records(self.root)
         manifest = build_search(self.root)
         markup = (self.root / "index.html").read_text()
-        for name in ("site-search-core.js", "site-search-wire-v3.js", "site-search-v3.js", "site-search-v4.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js"):
+        for name in ("site-search-core.js", "site-search-wire-v3.js", "site-search-v3.js", "site-search-v5.js", "site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js"):
             self.assertTrue((SOURCE / name.replace(".js", ".source.js")).is_file())
             printed = (SOURCE / name).read_bytes()
             self.assertEqual((self.root / "assets" / name).read_bytes(), printed)
             self.assertEqual(manifest["files"][name], hashlib.sha256(printed).hexdigest())
             self.assertNotIn(name.replace(".js", ".source.js"), manifest["files"])
-        codec = manifest["files"]["site-search-gzip-v4.js"][:12]
-        loader = manifest["files"]["site-search-v4.js"][:12]
+        codec = manifest["files"]["site-search-lzma-v5.js"][:12]
+        loader = manifest["files"]["site-search-v5.js"][:12]
         self.assertIn(f'data-search-codec-version="{codec}"', markup)
-        self.assertIn(f'site-search-v4.js?v={loader}', markup)
+        self.assertIn(f'site-search-v5.js?v={loader}', markup)
         self.assertIn('data-search-v3-codec-version="' + manifest["files"]["site-search-wire-v3.js"][:12] + '"', markup)
-        self.assertIn('data-search-worker-version="' + manifest["files"]["site-search-gzip-worker-v4.js"][:12] + '"', markup)
-        self.assertIn('data-search-wire-sha256="' + manifest["files"]["search-records-v4.json"] + '"', markup)
+        self.assertIn('data-search-worker-version="' + manifest["files"]["site-search-lzma-worker-v5.js"][:12] + '"', markup)
+        self.assertIn('data-search-wire-sha256="' + manifest["files"]["search-records-v5.json"] + '"', markup)
+        self.assertIn('data-search-byte-decoder-version="' + manifest["files"]["site-search-lzma-byte-v5.js"][:12] + '"', markup)
         self.assertFalse(list((self.root / "assets").glob("*.source.js")))
         current = self.current_records()
         self.assertEqual(current["records"], expected)
-        for name, checksum in {**FROZEN_ASSETS, "search-records.json": LEGACY_SHA256, "search-records-v2.json": V2_SHA256, "search-records-v3.json": V3_SHA256}.items():
+        for name, checksum in {**FROZEN_ASSETS, "search-records.json": LEGACY_SHA256, "search-records-v2.json": V2_SHA256, "search-records-v3.json": V3_SHA256, "search-records-v4.json": V4_SHA256}.items():
             self.assertEqual(hashlib.sha256((self.root / "assets" / name).read_bytes()).hexdigest(), checksum)
         for name in ("site-search-core.js", "minisearch.js"):
             self.assertEqual((self.root / "assets" / name).read_bytes(), (SOURCE / name).read_bytes())
@@ -98,7 +100,7 @@ class SiteSearchTests(unittest.TestCase):
         current = self.current_records()
         self.assertNotIn("PRIVATE_INTAKE", json.dumps(current))
 
-    def test_current_forms_select_v4_and_all_three_frozen_pins_are_not_current_coverage(self):
+    def test_current_forms_select_v5_and_all_four_frozen_pins_are_not_current_coverage(self):
         (self.root / "index.html").write_text(search_form() + search_script())
         build_search(self.root)
         self.assertEqual(validate_search(self.root), [])
@@ -106,6 +108,7 @@ class SiteSearchTests(unittest.TestCase):
         from scripts.site_search import LEGACY_SHA256, V2_SHA256, FROZEN_ASSETS
         frozen_v2 = (self.root / "assets/search-records-v2.json").read_bytes()
         frozen_v3 = (self.root / "assets/search-records-v3.json").read_bytes()
+        frozen_v4 = (self.root / "assets/search-records-v4.json").read_bytes()
         self.assertEqual(hashlib.sha256(frozen_v2).hexdigest(), V2_SHA256)
         for name, checksum in FROZEN_ASSETS.items():
             self.assertEqual(hashlib.sha256((self.root / "assets" / name).read_bytes()).hexdigest(), checksum)
@@ -113,9 +116,9 @@ class SiteSearchTests(unittest.TestCase):
         current = self.current_records()
         self.assertEqual(current["records"], build_records(self.root))
         markup = (self.root / "index.html").read_text()
-        (self.root / "index.html").write_text(markup.replace(' data-search-format="4"', ''))
+        (self.root / "index.html").write_text(markup.replace(' data-search-format="5"', ''))
         self.assertTrue(any("form transport/version" in error for error in validate_search(self.root)))
-        (self.root / "index.html").write_text(markup.replace(' data-search-format="4"', ' data-search-format="1" data-search-format="4"'))
+        (self.root / "index.html").write_text(markup.replace(' data-search-format="5"', ' data-search-format="1" data-search-format="5"'))
         self.assertTrue(any("form transport/version" in error for error in validate_search(self.root)))
         (self.root / "index.html").write_text(markup)
         self.documents[0]["summary"] = "새 게시 metadata"
@@ -124,28 +127,30 @@ class SiteSearchTests(unittest.TestCase):
         self.assertEqual((self.root / "assets/search-records.json").read_bytes(), legacy)
         self.assertEqual((self.root / "assets/search-records-v2.json").read_bytes(), frozen_v2)
         self.assertEqual((self.root / "assets/search-records-v3.json").read_bytes(), frozen_v3)
+        self.assertEqual((self.root / "assets/search-records-v4.json").read_bytes(), frozen_v4)
         self.assertEqual(self.current_records()["records"], build_records(self.root))
         (self.root / "assets/search-records.json").write_bytes(legacy + b" ")
         self.assertTrue(any("legacy search snapshot" in error for error in validate_search(self.root)))
 
     def test_wire_raw_byte_limit_cannot_be_hidden_by_json_whitespace(self):
         build_search(self.root)
-        wire = self.root / "assets/search-records-v4.json"
+        wire = self.root / "assets/search-records-v5.json"
         from scripts.site_search_wire import MAX_WIRE_BYTES
         wire.write_bytes(wire.read_bytes() + b" " * MAX_WIRE_BYTES)
         manifest = json.loads((self.root / "assets/search-assets.json").read_text())
-        manifest["files"]["search-records-v4.json"] = hashlib.sha256(wire.read_bytes()).hexdigest()
+        manifest["files"]["search-records-v5.json"] = hashlib.sha256(wire.read_bytes()).hexdigest()
         (self.root / "assets/search-assets.json").write_text(json.dumps(manifest))
         self.assertTrue(any("raw byte limit" in error for error in validate_search(self.root)))
 
-    def test_current_form_cannot_use_cached_old_loader_or_wrong_v4_hash(self):
+    def test_current_form_cannot_use_cached_old_loader_or_wrong_v5_hash(self):
         page = self.root / "index.html"
         page.write_text(search_form() + search_script())
         build_search(self.root)
         normal = page.read_text()
-        for change in (normal.replace("site-search-v4.js", "site-search.js"),
-                       normal.replace("site-search-v4.js", "site-search-v3.js"),
-                       normal.replace("site-search-v4.js?v=", "site-search-v4.js?v=wrong"),
+        for change in (normal.replace("site-search-v5.js", "site-search-v4.js"),
+                       normal.replace("site-search-v5.js", "site-search.js"),
+                       normal.replace("site-search-v5.js", "site-search-v3.js"),
+                       normal.replace("site-search-v5.js?v=", "site-search-v5.js?v=wrong"),
                        normal.replace('src="assets/', 'src="https://outside.invalid/assets/'),
                        normal.replace('src="assets/', 'src="../assets/'),
                        normal.replace('src="assets/', 'src="other/assets/'),
@@ -180,7 +185,33 @@ class SiteSearchTests(unittest.TestCase):
         manifest_path.write_text(json.dumps(manifest))
         self.assertTrue(any("v3 search snapshot" in error for error in validate_search(self.root)))
 
-    def test_every_v4_helper_worker_full_digest_stamp_is_required_and_unique(self):
+    def test_frozen_v4_data_and_runtime_pins_reject_coherent_tampering(self):
+        from scripts.site_search import V4_SHA256, V4_METADATA
+        manifest = build_search(self.root)
+        path = self.root / "assets/search-records-v4.json"
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), V4_SHA256)
+        self.assertEqual(manifest["frozen_v4"], V4_METADATA)
+        self.assertEqual(len(decode_wire_v3(json.loads(decode_gzip_transport(path.read_bytes())))["records"]), 229)
+        path.write_bytes(path.read_bytes() + b" ")
+        manifest["files"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        (self.root / "assets/search-assets.json").write_text(json.dumps(manifest))
+        self.assertTrue(any("v4 search snapshot" in error for error in validate_search(self.root)))
+
+    def test_guarded_lzma_provenance_license_and_output_pins(self):
+        from scripts.site_search import SOURCE
+        provenance = json.loads((SOURCE / "lzma-js-provenance.json").read_text())
+        self.assertEqual(provenance["upstream"]["commit"], "8f98fe85a1ef78ab6e9d26ab85ce338f50095a23")
+        self.assertEqual(provenance["upstream"]["source_sha256"], "5995a52fee48eb099976d754de8dda1d5d2b8f0400c2393faefacc4bbf7e6f7b")
+        self.assertEqual(hashlib.sha256((SOURCE / "lzma-js-LICENSE.txt").read_bytes()).hexdigest(), provenance["license"]["sha256"])
+        for output, expected in provenance["outputs"].items():
+            self.assertEqual(hashlib.sha256((SOURCE / output).read_bytes()).hexdigest(), expected["sha256"])
+        byte_decoder = (SOURCE / "site-search-lzma-byte-v5.js").read_text()
+        self.assertIn("Permission is hereby granted", byte_decoder)
+        self.assertIn("@license", byte_decoder)
+        self.assertEqual(provenance["guards"]["dictionary_bytes"], 1048576)
+        self.assertEqual(provenance["guards"]["raw_bytes"], 2097152)
+
+    def test_every_v5_helper_worker_full_digest_stamp_is_required_and_unique(self):
         from scripts.site_search import STAMP_KEYS
         page = self.root / "index.html"
         page.write_text(search_form() + search_script())
@@ -208,12 +239,12 @@ class SiteSearchTests(unittest.TestCase):
 
     def test_nonstandard_json_constant_cannot_hide_behind_a_duplicate_key(self):
         build_search(self.root)
-        wire = self.root / "assets/search-records-v4.json"
+        wire = self.root / "assets/search-records-v5.json"
         original = wire.read_bytes()
         for constant in (b"NaN", b"Infinity", b"-Infinity"):
-            wire.write_bytes(original.replace(b'{"version":4,', b'{"version":' + constant + b',"version":4,', 1))
+            wire.write_bytes(original.replace(b'{"version":5,', b'{"version":' + constant + b',"version":5,', 1))
             manifest = json.loads((self.root / "assets/search-assets.json").read_text())
-            manifest["files"]["search-records-v4.json"] = hashlib.sha256(wire.read_bytes()).hexdigest()
+            manifest["files"]["search-records-v5.json"] = hashlib.sha256(wire.read_bytes()).hexdigest()
             (self.root / "assets/search-assets.json").write_text(json.dumps(manifest))
             self.assertTrue(any("Nonfinite" in error for error in validate_search(self.root)))
 

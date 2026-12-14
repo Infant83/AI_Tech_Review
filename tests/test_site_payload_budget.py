@@ -88,7 +88,7 @@ class PayloadBudgetTests(unittest.TestCase):
             path.write_bytes(original)
             (self.site / "index.html").write_text('<form data-site-search data-search-format="3"></form><script src="assets/' + name + '"></script>')
             self.assertTrue(any("before interaction" in error for error in check_budget(self.site)["failures"]))
-        (self.site / "index.html").write_text('<form data-site-search data-search-format="5"></form>')
+        (self.site / "index.html").write_text('<form data-site-search data-search-format="6"></form>')
         self.assertTrue(any("Unknown search" in error for error in check_budget(self.site)["failures"]))
 
     def test_v4_counts_both_decoders_worker_data_and_rejects_eager_or_missing_assets(self):
@@ -124,6 +124,32 @@ class PayloadBudgetTests(unittest.TestCase):
         path.write_bytes(random.Random(40).randbytes(100_100))
         (self.site / "index.html").write_text('<script src="assets/site-search-v4.js"></script>')
         self.assertTrue(any("Initial HTML/JS/CSS" in error for error in check_budget(self.site)["failures"]))
+
+    def test_v5_byte_decoder_worker_helper_and_data_are_all_counted_and_lazy(self):
+        from scripts.site_payload_budget import SEARCH_CLOSURES, compressed
+        import random
+        for name in set().union(*SEARCH_CLOSURES.values()):
+            (self.site / "assets" / name).write_text(name)
+        normal = '<form data-site-search data-search-format="5"></form>'
+        (self.site / "index.html").write_text(normal)
+        result = check_budget(self.site)
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["lazy_search_gzip_by_format"]["v5"], sum(compressed(self.site / "assets" / name) for name in SEARCH_CLOSURES["v5"]))
+        self.assertEqual(set(result["lazy_search_files_by_format"]["v5"]), {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "search-records-v5.json"})
+        for name in ("site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "search-records-v5.json"):
+            path = self.site / "assets" / name; original = path.read_bytes()
+            path.write_bytes(random.Random(5).randbytes(100100))
+            self.assertTrue(any("Lazy metadata" in value for value in check_budget(self.site)["failures"]))
+            path.write_bytes(original)
+            (self.site / "index.html").write_text(normal + '<link rel="preload" href="assets/' + name + '">')
+            self.assertTrue(any("before interaction" in value for value in check_budget(self.site)["failures"]))
+            (self.site / "index.html").write_text(normal); path.unlink()
+            self.assertTrue(any("requires missing" in value for value in check_budget(self.site)["failures"]))
+            path.write_bytes(original)
+        path = self.site / "assets/site-search-v5.js"
+        path.write_bytes(random.Random(6).randbytes(100100))
+        (self.site / "index.html").write_text('<script src="assets/site-search-v5.js"></script>')
+        self.assertTrue(any("Initial HTML/JS/CSS" in value for value in check_budget(self.site)["failures"]))
 
     def calendar_fixture(self, *, relative="briefings/page/2/index.html", summary="한영 <본문> & detail"):
         from scripts.briefing_site import PUBLIC_FIELDS
