@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "document_id": "2026-12-08-daily-quantum-exercise",
+  "issue_date": "2026-12-08",
+  "editorial_evidence_date": "2026-12-14",
+  "review_role": "AEDAUT independent scientific and reference review",
+  "review_status": "PASS — science, references, full bilingual manuscripts, compiled fragments, listing, public PDF text and frozen provenance bound",
+  "source_exercise_scope": "All three source pages read as extracted text, including problem conditions, solutions, figures described in the text, units and source links. Visual PDF review is separately assigned and is not claimed by this reviewer.",
+  "scientific_numerical_erratum_required": false,
+  "all_data_synthetic": true,
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 9909,
+      "sha256": "b45d53f9902cf407faea7859cb89e483d190ca2eac60a17881a84fc0ea0abdf7"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 5608,
+      "sha256": "b5399abcc8b24019af9297eaa945a894add22b1bca01c0a475d3849e54d8ac16"
+    }
+  },
+  "references": [
+    {
+      "number": 1,
+      "citation": "C. Lee, H. Yan, L. E. Brus, T. F. Heinz, J. Hone, and S. Ryu, Anomalous lattice vibrations of single- and few-layer MoS₂, ACS Nano 4, 2695 (2010).",
+      "doi": "10.1021/nn1003937",
+      "url": "https://doi.org/10.1021/nn1003937",
+      "author_count": 6,
+      "all_authors_listed": true,
+      "read_source": "https://arxiv.org/pdf/1005.2509v1",
+      "version": "arXiv:1005.2509v1, submitted 14 May 2010",
+      "actual_read_scope": "Selected manuscript pages 1–5: sample preparation/AFM layer identification, two Raman-mode trends and their difference, substrate comparison and physical discussion. No independent experiment or complete supporting-information audit.",
+      "directly_supported_claim": "Exfoliated MoS₂ layer counts were independently assessed by AFM; the two measured Raman modes respond differently to thickness. These measurements motivate independent structural evidence, not the synthetic A/B matrix parameters.",
+      "bibliographic_checks": "Official arXiv record and publisher-deposited Crossref metadata. Publisher title has single- and few-layer; preprint title omits that linking hyphen. Published 2010, volume 4, pages 2695–2700. Direct ACS page was unavailable to the browsing client."
+    },
+    {
+      "number": 2,
+      "citation": "S. McArdle, A. Mayorov, X. Shan, S. Benjamin, and X. Yuan, Digital quantum simulation of molecular vibrations, Chem. Sci. 10, 5725 (2019).",
+      "doi": "10.1039/c9sc01313j",
+      "url": "https://doi.org/10.1039/c9sc01313j",
+      "author_count": 5,
+      "all_authors_listed": true,
+      "read_source": "https://arxiv.org/pdf/1811.04069v3",
+      "version": "arXiv:1811.04069v3, submitted 23 January 2020; PDF dated 24 January 2020; formal journal publication 2019",
+      "actual_read_scope": "Selected manuscript pages 3–7, including vibrational Hamiltonian/qubit encoding, QPE and UVCC discussion, numerical H₂O/SO₂ spectra and H₂O variational ground-state example. Also official arXiv record and RSC primary search-exposed sections III–IV/VI; not a full published-paper or appendix audit.",
+      "directly_supported_claim": "The paper proposes digital vibrational simulation, considers preparation/overlap and long phase-estimation circuits, and reports numerical small-molecule tests. It does not measure this thin film or the exercise QPE runtime.",
+      "bibliographic_checks": "Publisher-deposited Crossref metadata and official arXiv/RSC source records agree on five authors, Chem. Sci. 10, 5725–5735 (2019). Direct RSC article opens failed in the browsing client; the later arXiv version was actually read."
+    }
+  ],
+  "interpretive_supplements": [
+    "cm^-1 denotes energy wavenumber for H/(hc). The given matrix is not a mass-weighted force-constant matrix whose eigenvalues are angular-frequency squares.",
+    "The two transitions share a vibrational ground state, so its energy cancels from their separation. One generic ground-state VQE result alone does not provide both required excited levels.",
+    "Worst-case peak and level errors add as bounds. A shared additive zero offset cancels; a scale error or unequal drift need not cancel.",
+    "The initial closed intervals retain both candidates only through endpoint contact. The refined measurement excludes both under the stipulated candidate set and bounds; this supports withholding identification and checking the model/candidates, not proving a specific missing structure.",
+    "The QPE 1/2 effective probability includes identifiable valid output and is stipulated for independent repeats. The four-event union bound certifies joint success of at least 96.875% for 7 attempts per level; it does not require independence between target groups. No QPE circuit, hardware or error-correction resources were executed or estimated from a device.",
+    "One data qubit describes one candidate two-dimensional excited subspace; this excludes phase registers, controls and error correction. The four levels are acquired sequentially, so four simultaneous data registers are not implied.",
+    "The 0.1 cm^-1 nominal QPE-to-observation gaps assume returned centers equal exact values. Actual allowed estimates can shift both centers so that both candidates overlap the refined observation. Rebuild intervals at actual returned centers.",
+    "With per-level bound epsilon, the worst prediction edges under the same rule are 22+4epsilon and 24-4epsilon. Epsilon<0.15 cm^-1 is a strict sufficient uniform bound for preserving the empty-candidate result over all allowed centers; equality retains endpoint contact. This is a sensitivity supplement, not an additional mandatory experiment.",
+    "5/14 seconds per QPE trial is a deadline-only target at the fixed 28-trial budget. Fixed QPE cost of 5 seconds already exceeds the stipulated classical 3.2 seconds, so this target does not establish a speed advantage."
+  ],
+  "calculation_scope": "Closed-form 2×2 classical eigenpairs, exact rational interval arithmetic, peak-error corners, the supplied success bound, serial costs and all sixteen per-level QPE-error corners. No physical spectroscopy, VQE/QPE simulation, QPU or operational process decision performed.",
+  "related_reading": {
+    "ko_source": "../../../../2026-11-27_foundational-potentials-research-workflows/reports/review_ko.md",
+    "en_source": "../../../../2026-11-27_foundational-potentials-research-workflows/reports/review_en.md",
+    "selected_scope": "Both language sections at source lines 31–53: equal minima with different curvature, teaching chain, actual phonon-softening comparison, force/displacement/model validation.",
+    "ko_url": "https://infant83.io/AI_Tech_Review/reviews/2026-11-27_foundational-potentials-research-workflows/",
+    "en_url": "https://infant83.io/AI_Tech_Review/reviews/2026-11-27_foundational-potentials-research-workflows/en/",
+    "connection": "A more accurate eigensolver cannot repair an inappropriate physical model; distinguish measured-frequency and model validation. No numerical MLIP result is transferred to this Raman exercise."
+  },
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-14T13:46:07Z",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Exactly one initially closed details element in each compiled fragment; numerical answers, calculations and disposition remain inside.",
+    "listing_metadata": {
+      "title": "라만 피크와 구조 판정",
+      "title_en": "Raman peaks and structure",
+      "summary": "계측·모형·계산 오차와 전체 시간을 따지는 15분 라만 분광 문제다.",
+      "summary_en": "A 15-minute Raman exercise on error bounds and total runtime."
+    },
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "context_refinements": [
+      "The final valid-result probability wording includes identifiability/readout assumptions, rather than equating success probability solely with state overlap.",
+      "The English common additive calibration offset is distinct from vibrational zero-point energy.",
+      "Both listing summaries include measurement, model and calculation errors, total time and the need for further evidence.",
+      "The strict uniform epsilon sensitivity calculation is an editorial supplement; the source requests reassessment at actual centers and is not numerically corrected."
+    ],
+    "reader_flow": "Measurement intervals and candidate interpretation lead to required excited levels, then readout-dependent stability, joint success and end-to-end timing. The related force-constant discussion supplies model-validation context without transferring an experimental result.",
+    "scope_note": "The body records the coordinating reviewer’s selected Lee pp.1–4 and McArdle III/IV.1 read scope. This independent audit separately records the wider selected pages actually read; neither claims every appendix or experiment.",
+    "human_sentence_review": "Not performed",
+    "revision_history": [
+      {
+        "reviewed_at": "2026-12-14T13:56:42Z",
+        "scope": "Only the two listing summary fields were condensed after a candidate search-payload limit failure. No budget, runtime, manuscript, title, tag, PDF, model or calculation change.",
+        "previous_registered_entry": {
+          "bytes": 910,
+          "sha256": "5b3de6bffcb7c01fc77c844e251839124e6bca17e36cb1f66462f4cace1813a7"
+        },
+        "previous_listing_metadata": {
+          "title": "라만 피크 간격과 구조 판정의 오차",
+          "title_en": "Raman peak separation and uncertainty in structure assignment",
+          "summary": "두 라만 피크의 간격을 구조 예측과 비교한다. 계측·모형·계산의 오차와 전체 시간을 나눠, 어떤 자료를 더 확보할지 판단하는 15분 문제다.",
+          "summary_en": "Compare Raman peak separation with structural predictions, track measurement, model, and calculation errors alongside total time, and decide what further evidence is needed in a 15-minute exercise."
+        },
+        "replacement_registered_entry": {
+          "bytes": 727,
+          "sha256": "cbf39e4bd960fdd281dc1c2971125c570f84b7a60d362150b2f753ed85e61e86"
+        },
+        "other_ten_frozen_input_bindings_verified_unchanged": true,
+        "review_status": "PASS; scientific meaning and educational scope preserved, with no numerical answers or dispositions in either summary."
+      },
+      {
+        "reviewed_at": "2026-12-14T14:10:14Z",
+        "scope": "Only bilingual titles, bilingual listing summaries and tags were condensed after the second candidate search-payload limit failure. ID, issue date, series, source title and all scientific content remain unchanged.",
+        "previous_registered_entry": {
+          "bytes": 727,
+          "sha256": "cbf39e4bd960fdd281dc1c2971125c570f84b7a60d362150b2f753ed85e61e86"
+        },
+        "previous_listing_metadata": {
+          "title": "라만 피크 간격과 구조 판정의 오차",
+          "title_en": "Raman peak separation and uncertainty in structure assignment",
+          "summary": "라만 피크의 구조 판별력을 계측·모형·계산 오차와 전체 시간으로 따지는 15분 문제다.",
+          "summary_en": "A 15-minute exercise on Raman structure assignment, error budgets and total runtime."
+        },
+        "previous_tags": [
+          "quantum",
+          "exercise",
+          "Raman",
+          "spectroscopy",
+          "QPE"
+        ],
+        "replacement_registered_entry": {
+          "bytes": 574,
+          "sha256": "d3a2be0b6c198e37f8e128c81d473fb4992b86c0835dead3f3d9391886e49e96"
+        },
+        "replacement_tags": [
+          "Raman",
+          "QPE"
+        ],
+        "other_ten_frozen_input_bindings_verified_unchanged": true,
+        "review_status": "PASS; Raman structure-assignment subject, educational error-bound and end-to-end timing scope preserved. No numerical answers, dispositions or performance claims in either summary."
+      }
+    ],
+    "latest_listing_revision_reviewed_at": "2026-12-14T14:10:14Z",
+    "listing_tags": [
+      "Raman",
+      "QPE"
+    ]
+  },
+  "public_pdf_review": {
+    "status": "PASS for independently read appendix text, exact references, version/model disclosure and links; visual production review is separate",
+    "path": "../../dist/2026-12-08-daily-quantum-exercise.pdf",
+    "pages": 4,
+    "bytes": 626408,
+    "sha256": "0a8b35c25b233106edd41f37377487da0eeb50dd14bf721a4b49c4fb8271d6fd",
+    "reference_page": 4,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 22,
+    "unique_URI_targets": [
+      "https://arxiv.org/abs/1005.2509",
+      "https://arxiv.org/abs/1811.04069",
+      "https://doi.org/10.1021/nn1003937",
+      "https://doi.org/10.1039/c9sc01313j"
+    ],
+    "visual_scope": "PDF worker and coordinator independently report full original/public page views; this reviewer performed full source text and final appendix text/URI review, not another rendering."
+  },
+  "reviewed_at": "2026-12-14T13:42:22.156709+00:00",
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 8174,
+      "sha256": "e31282465516c57ca469e30f86cb89fe4fb475017d5829929e1bd3ea334ae558"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 8556,
+      "sha256": "692099bcd1fba0ff34ef2f0205753b1c554be5a45a4df8b5fa2e45f68fb37985"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 8134,
+      "sha256": "189910e3dfd8d52fa6c7a79318b906fcabd268667843945ccfdb30174cd10b7b"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 8524,
+      "sha256": "09ad5e7585cb80d39a179ed28c832796409f21497ca6ffb0d9f1af84c58d1394"
+    },
+    "../../../../archive/entries/2026-12-08-daily-quantum-exercise.json": {
+      "bytes": 574,
+      "sha256": "d3a2be0b6c198e37f8e128c81d473fb4992b86c0835dead3f3d9391886e49e96"
+    },
+    "../../../../publication/briefings/2026-12-08-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "e1241c23c8d7b4263356344b20a781f42122cd874b177f55aa437f051421fd15"
+    },
+    "../../dist/2026-12-08-daily-quantum-exercise.pdf": {
+      "bytes": 626408,
+      "sha256": "0a8b35c25b233106edd41f37377487da0eeb50dd14bf721a4b49c4fb8271d6fd"
+    },
+    "../../../../archive/files/2026-12-08-daily-quantum-exercise.pdf": {
+      "bytes": 626408,
+      "sha256": "0a8b35c25b233106edd41f37377487da0eeb50dd14bf721a4b49c4fb8271d6fd"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 737,
+      "sha256": "2fba1bc1f45797165ef3c5befd71159f29d443ed15d70d45f7f2bb83f1c49050"
+    },
+    "verify_exercise.py": {
+      "bytes": 9909,
+      "sha256": "b45d53f9902cf407faea7859cb89e483d190ca2eac60a17881a84fc0ea0abdf7"
+    },
+    "calculations.json": {
+      "bytes": 5608,
+      "sha256": "b5399abcc8b24019af9297eaa945a894add22b1bca01c0a475d3849e54d8ac16"
+    }
+  },
+  "frozen_model_sha256": "2fba1bc1f45797165ef3c5befd71159f29d443ed15d70d45f7f2bb83f1c49050",
+  "final_scientific_editorial_review_completed_at": "2026-12-14T13:46:07Z"
+}

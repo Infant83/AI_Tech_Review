@@ -1,0 +1,214 @@
+{
+  "issue_date": "2026-12-08",
+  "editorial_evidence_date": "2026-12-14",
+  "scope": "Synthetic classical verification; no actual spectrum, quantum circuit, QPU or runtime measurement.",
+  "units": "H/(hc) and its eigenvalues have wavenumber units cm^-1; E=hc times wavenumber. This matrix is not a force-constant dynamical matrix with eigenvalues omega^2.",
+  "matrices": {
+    "A": {
+      "matrix_H_over_hc_cm_inverse": [
+        [
+          390,
+          6
+        ],
+        [
+          6,
+          406
+        ]
+      ],
+      "eigenvalues_cm_inverse": [
+        388.0,
+        408.0
+      ],
+      "gap_cm_inverse": 20.0,
+      "unnormalized_eigenvectors": [
+        [
+          3,
+          -1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "pauli_I_X_Z_cm_inverse": [
+        398.0,
+        6,
+        -8.0
+      ]
+    },
+    "B": {
+      "matrix_H_over_hc_cm_inverse": [
+        [
+          386,
+          5
+        ],
+        [
+          5,
+          410
+        ]
+      ],
+      "eigenvalues_cm_inverse": [
+        385.0,
+        411.0
+      ],
+      "gap_cm_inverse": 26.0,
+      "unnormalized_eigenvectors": [
+        [
+          5,
+          -1
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "pauli_I_X_Z_cm_inverse": [
+        398.0,
+        5,
+        -12.0
+      ]
+    }
+  },
+  "observed_center_gap_cm_inverse": 23.0,
+  "model_gap_uncertainty_cm_inverse": 2.0,
+  "model_intervals_cm_inverse": {
+    "A": [
+      18.0,
+      22.0
+    ],
+    "B": [
+      24.0,
+      28.0
+    ]
+  },
+  "measurement": {
+    "initial": {
+      "per_peak_error_bound_cm_inverse": 0.5,
+      "gap_error_bound_cm_inverse": 1.0,
+      "observed_interval_cm_inverse": [
+        22.0,
+        24.0
+      ],
+      "retained_candidates_closed_endpoint_rule": [
+        "A",
+        "B"
+      ]
+    },
+    "remeasured": {
+      "per_peak_error_bound_cm_inverse": 0.2,
+      "gap_error_bound_cm_inverse": 0.4,
+      "observed_interval_cm_inverse": [
+        22.6,
+        23.4
+      ],
+      "retained_candidates_closed_endpoint_rule": []
+    }
+  },
+  "common_additive_zero_shift_cancels": true,
+  "common_scale_error_or_differential_drift_not_covered": true,
+  "qpe": {
+    "assumed_identifiable_effective_success_per_target_per_independent_trial": 0.5,
+    "four_target_levels": 4,
+    "minimum_trials_per_target_under_given_union_bound": 7,
+    "total_trials": 28,
+    "failure_union_bound_at_n6": 0.0625,
+    "failure_union_bound_at_n7": 0.03125,
+    "success_lower_bound_at_n7": 0.96875,
+    "independent_all_four_exact_success_at_n7_if_independent_target_groups": 0.9691143073141575,
+    "per_level_error_bound_cm_inverse": 0.25,
+    "gap_readout_error_bound_cm_inverse": 0.5,
+    "nominal_exact_center_intervals_cm_inverse": {
+      "A": [
+        17.5,
+        22.5
+      ],
+      "B": [
+        23.5,
+        28.5
+      ]
+    },
+    "nominal_remaining_gaps_cm_inverse": {
+      "A": 0.1,
+      "B": 0.1
+    },
+    "data_qubits_per_two_state_candidate": 1,
+    "phase_ancillas_and_error_correction_not_included_in_data_qubit_count": true
+  },
+  "time": {
+    "classical_total_seconds": 3.2,
+    "qpe_total_seconds": 16.2,
+    "deadline_seconds": 15.0,
+    "qpe_fixed_cost_seconds": 5.0,
+    "maximum_trial_seconds_for_deadline_only_exact": "5/14",
+    "maximum_trial_seconds_for_deadline_only": 0.35714285714285715,
+    "fixed_qpe_cost_already_exceeds_classical_total": true
+  },
+  "decision_stability_supplement": {
+    "meaning": "Re-evaluate intervals around actual successful QPE estimates. Nominal exact-center separation alone does not guarantee the classical empty-candidate result.",
+    "counterexample": {
+      "per_level_errors_cm_inverse": [
+        -0.25,
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "estimated_gap_centers_cm_inverse": {
+        "A": 20.5,
+        "B": 25.5
+      },
+      "prediction_intervals_cm_inverse": {
+        "A": [
+          18.0,
+          23.0
+        ],
+        "B": [
+          23.0,
+          28.0
+        ]
+      },
+      "retained_candidates": [
+        "A",
+        "B"
+      ]
+    },
+    "uniform_per_level_threshold_cm_inverse": 0.15,
+    "threshold_is_strict": true,
+    "strictness_reason": "Equality permits endpoint contact, which retains a candidate under the exercise rule.",
+    "sufficient_for_all_allowed_estimate_centers_under_the_same_interval_rule": true,
+    "not_an_extra_mandatory_hardware_specification": true,
+    "corner_cases_enumerated": 16,
+    "stability_checks": [
+      {
+        "epsilon_cm_inverse": 0.0,
+        "guaranteed_empty_for_all_allowed_centers": true,
+        "worst_A_upper_edge": 22.0,
+        "worst_B_lower_edge": 24.0
+      },
+      {
+        "epsilon_cm_inverse": 0.1,
+        "guaranteed_empty_for_all_allowed_centers": true,
+        "worst_A_upper_edge": 22.4,
+        "worst_B_lower_edge": 23.6
+      },
+      {
+        "epsilon_cm_inverse": 0.149,
+        "guaranteed_empty_for_all_allowed_centers": true,
+        "worst_A_upper_edge": 22.596,
+        "worst_B_lower_edge": 23.404
+      },
+      {
+        "epsilon_cm_inverse": 0.15,
+        "guaranteed_empty_for_all_allowed_centers": false,
+        "worst_A_upper_edge": 22.6,
+        "worst_B_lower_edge": 23.4
+      },
+      {
+        "epsilon_cm_inverse": 0.25,
+        "guaranteed_empty_for_all_allowed_centers": false,
+        "worst_A_upper_edge": 23.0,
+        "worst_B_lower_edge": 23.0
+      }
+    ]
+  },
+  "verification": "PASS: eigenpairs, trace/determinant, all peak-error corners, closed interval decisions, union-bound minimum, serial costs and all sixteen QPE level-error corners."
+}
