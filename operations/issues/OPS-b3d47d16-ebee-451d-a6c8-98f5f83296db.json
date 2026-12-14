@@ -2,12 +2,12 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 31,
+  "record_version": 32,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-14T10:29:02.032200+00:00",
-  "status": "validating",
+  "updated_at": "2026-12-14T10:50:37.197662+00:00",
+  "status": "in_progress",
   "priority": "P1",
   "source": {
     "kind": "publication_validation",
@@ -113,10 +113,14 @@
       "5f4f257fafc6181567cdc5e36c4f93cd6943f376",
       "8a3229455a712668d94a7bfc67480bdc41894293",
       "99fa26217d981024571a7ca812a91e7f4806143c",
-      "9a6e1aad59d8cc7b4123d81ab43c0b13b7d124e9"
+      "9a6e1aad59d8cc7b4123d81ab43c0b13b7d124e9",
+      "375bf5aaf0376e0f434d561d726e23dedf31c228",
+      "291de7f4f523ca9420f666f81d426cce8b92c1e5",
+      "e87873bf0656033ff5240de8067266a09c8bff73",
+      "19b6423df530b92452752baa49fc3fb1e5b847fe"
     ],
-    "candidate_reference": "operations/runs/20261206T093418Z-ce46fd40-9907-40e6-92f3-bcf5ab7c2e1e.md",
-    "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/47638552461",
+    "candidate_reference": "operations/runs/20261214T093031Z-5e839897-9cbf-4d51-8d05-4d2a615e4437.md",
+    "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49265388501",
     "recurrence_20261128": {
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
       "events": [
@@ -387,16 +391,22 @@
       "runtime_candidate_revision": "375bf5aaf0376e0f434d561d726e23dedf31c228",
       "budget_reference_followup_revision": "291de7f4f523ca9420f666f81d426cce8b92c1e5",
       "current_candidate_revision": "e87873bf0656033ff5240de8067266a09c8bff73",
-      "state": "exact_source_CI_and_local_browser_verified_ready_for_normal_integration",
+      "state": "normal_main_deployed_four_jobs_HTTPS_and_scoped_production_Chrome_verified",
       "stable_path": "assets/briefing-calendar-v1.json",
       "cache_contract": "Mutable versioned path + exactraw fullSHA/length; old descriptor mismatch preservesSSR/latestintent and explicitretry/reopen; not historicalimmutable retention.",
-      "deployment_reference": null,
+      "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49265388501",
       "runtime_asset_sha256": "1e503353795020abb33cc48f31963263ffd5dc263b346856d4822e0fceab72f0",
-      "validation_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49262703484"
+      "validation_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49262703484",
+      "main_integration_revision": "19b6423df530b92452752baa49fc3fb1e5b847fe"
+    },
+    "previous_delivery_reference_20261214": {
+      "revision": "19b6423df530b92452752baa49fc3fb1e5b847fe",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/change/deployment_reference"
     }
   },
   "verification": {
-    "status": "calendar_v1_exact_source_CI_and_local_browser_verified_integration_pending",
+    "status": "calendar_v1_deployed_verified_v4_growth_remains_P1",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -423,7 +433,7 @@
       "The predeployment full687 preceded the final nonstandard-JSON guard; targeted36 Python/19 Node followed it. A later integrated local full710(709pass/one existing skip) includes the unchanged final search source and V addition. No numeric CI test count is inferred.",
       "The8MiB receiver limit bounds JavaScript accumulation and cancellation. It is not a bound on every native fetch buffer or total process memory. Original/expanded payload and record-count caps remain separate.",
       "Fixed legacy v1 provides compatibility with its pinned0fa192-row snapshot, not all future data or freshness for every old cached page.",
-      "현재 실제 공개98f1의 검색v4는99,896B/하드여유104B·초기99,627B/여유373B다. 달력 후보는 초기/지연 합계와 보존을 로컬 확인했으며 보정 소스CI·통합/공개 확인은 진행 중이다. v4 성장·실기기/실제네트워크/과금 미확인은 유지한다."
+      "현재 공개19b의 초기 최대는68,292B/하드여유31,708B이며 달력 첫 JSON34,826B·같은페이지 cold증가최대3,632B다. 검색v4는99,896B/하드여유104B로 P1 후속이 남는다. 구 descriptor의 명시적 재열기 경계·장기성장·실기기/실제속도/과금 미확인은 유지한다."
     ],
     "recurrence_review_20261128": {
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
@@ -1351,14 +1361,14 @@
     "evening_20261214": {
       "run_reference": "operations/runs/20261214T093031Z-5e839897-9cbf-4d51-8d05-4d2a615e4437.md",
       "source_candidate_revision": "e87873bf0656033ff5240de8067266a09c8bff73",
-      "current_public_source_revision": "98f1d231d55b8309c28af7a14bf14ae7fc752f1b",
-      "scope": "One bounded calendar delivery candidate, exact public-registry/SSR preservation, isolated Chrome, verifier correction and deterministic async fixture; corrected source CI and production integration pending.",
+      "current_public_source_revision": "19b6423df530b92452752baa49fc3fb1e5b847fe",
+      "scope": "Bounded calendar delivery completed through exact-source CI, normal main publication, actual HTTPS and scoped production Chrome. V4 growth, physical devices, latency and actual restore/billing remain separate.",
       "implementation_complete": true,
       "independent_static_review_complete": true,
-      "production_deployment_complete": false,
+      "production_deployment_complete": true,
       "active_v4_gzip_bytes": 99896,
       "v4_hard_headroom_bytes": 104,
-      "current_initial_max_gzip_bytes": 99627,
+      "current_initial_max_gzip_bytes": 68292,
       "local_runtime_candidate_initial_max_gzip_bytes": 68255,
       "local_runtime_candidate_deferred_calendar_gzip_bytes": 34826,
       "local_runtime_candidate_cold_max_gzip_bytes": 103081,
@@ -1372,7 +1382,7 @@
       "decision_reference": "operations/decisions/DEC-0f9810c0-2205-43c3-a05c-11d4f9773b94.md",
       "physical_device_or_mobile_latency_measured": false,
       "all_hard_limits_unchanged": true,
-      "metric_scope": "Local complete runtime375 artifact; final e878 adds39B gzip in error controls and test-only event waiting. Corrected exact-source CI metrics stillpending.",
+      "metric_scope": "Local375 figures are retained explicitly; final e878 and normal19b source-bound CI agree at68292 initial/34826 deferred/103118cold. Actual public source19b assets and scoped productionChrome verified.",
       "corrected_candidate_CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49262703484",
       "corrected_candidate_CI_conclusion": "success",
       "corrected_candidate_CI_source": "e87873bf0656033ff5240de8067266a09c8bff73",
@@ -1383,14 +1393,29 @@
       "candidate_deferred_calendar_gzip_bytes": 34826,
       "candidate_max_cold_gzip_bytes": 103118,
       "candidate_max_same_page_cold_growth_bytes": 3632,
-      "candidate_full_release_and_payload_passed": true
+      "candidate_full_release_and_payload_passed": true,
+      "preintegration_public_source_revision": "98f1d231d55b8309c28af7a14bf14ae7fc752f1b",
+      "production_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49265388501",
+      "production_four_jobs_success": true,
+      "actual_public_initial_max_gzip_bytes": 68292,
+      "actual_public_deferred_calendar_gzip_bytes": 34826,
+      "actual_public_cold_max_gzip_bytes": 103118,
+      "actual_public_max_same_page_cold_growth": 3632,
+      "actual_HTTPS_checked_at": "2026-12-14T10:43:07.008330+00:00",
+      "production_Chrome_checked_at": "2026-12-14T10:45:34.017079+00:00",
+      "release_SHA256": "acb8362f9fd0cf8ba8b3d1910006154277532dde51727e9762f87090fb807744",
+      "catalog_SHA256": "78511cc56c8eb597973ba19a3c67afbf07a32b569b7c2f75f1f66de0d40b201f",
+      "source_bound_main_validation_artifact": 16741335664,
+      "source_bound_main_validation_ZIP_SHA256": "1651f454e8cab31cba72040b09f12d1c37e8917778aea3494c582242142fbc01",
+      "original_candidate_failures_rewritten": false,
+      "preintegration98f1_initial_max_gzip_bytes": 99627
     }
   },
   "observation": {
-    "status": "candidate_validation_in_progress",
-    "period": "2026-12-14 18:30 current local verification; corrected-source CI/integration pending",
+    "status": "calendar_delivery_complete_v4_growth_in_progress",
+    "period": "2026-12-14 18:30 round; actual19b publication and closing mail/API/Chrome verified",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "현재 공개98f1의 v4하드여유104B를 P1으로 유지한다. 달력 후보150행/26화면 보존·로컬 전송/Chrome 검증을 마쳤고 최종e878의 전체CI는 성공했고 통합/공개 확인은 진행 중이다. 로컬375 초기68,255B를 실제 공개값으로 바꾸지 않으며 v4성장·실기기/실제속도 미확인은 유지한다.",
+    "result": "달력 지연 읽기를 정상19b로 배포하고 네 작업·실제 HTTPS·격리 공개Chrome을 확인했다.150행/26화면·398PDF/28판본과246갱신자료행을 보존했다. 초기 최대99,627→68,292B지만 검색v4하드여유104B는 그대로다. 이 초기 개선을 P1 전체 해결·실기기/체감속도 검증으로 확대하지 않는다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1495,16 +1520,16 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "달력 지연 후보의 성공한 보정 소스의 단일 통합·실제 HTTPS를 확인한다. 다음 기존12/15 05:30에는 새 공개/캐시·CI 근거와 검색v4 성장(현재하드여유104B)을 우선 확인한다. 초기 분리를 v4 한도 해결·실제 속도 개선 완료로 확대하지 않는다.",
+  "next_action": "달력 기술 배포/공개 확인은 완료했다. 다음 기존12/15 05:30에는 새 캐시/CI·피드백과 검색v4 성장(현재하드여유104B)을 최우선으로 이어간다. 전체 metadata/품질·구판 호환을 보존하며 내용 축약·한도 완화로 통과시키지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "calendar_v1_exact_source_CI_passed_normal_integration_pending",
+    "state": "calendar_v1_delivered_v4_growth_open",
     "current_scheduled_step_at": "2026-12-14T18:30:00+09:00",
     "next_scheduled_step_at": "2026-12-15T05:30:00+09:00",
     "next_review_at": "2026-12-15T05:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "달력 지연 후보의 보정 소스CI·단일 통합·실제 HTTPS를 확인한다. 다음 기존12/15 05:30에는 새 공개/캐시·CI 근거와 검색v4 성장(현재하드여유104B)을 우선 확인한다. 초기 분리를 v4 한도 해결·실제 속도 개선 완료로 확대하지 않는다.",
+    "scheduled_step": "달력 기술 배포/공개 확인은 완료했다. 다음 기존12/15 05:30에는 새 캐시/CI·피드백과 검색v4 성장(현재하드여유104B)을 최우선으로 이어간다. 전체 metadata/품질·구판 호환을 보존하며 내용 축약·한도 완화로 통과시키지 않는다.",
     "run_reference": "operations/runs/20261214T093031Z-5e839897-9cbf-4d51-8d05-4d2a615e4437.md",
     "replan_reference": "operations/runs/20261214T093031Z-5e839897-9cbf-4d51-8d05-4d2a615e4437.md",
     "replan_reason": "현재98f1의 v4하드여유104B로 P1 유지. 달력 후보의 구현·독립 검증을 기존18:30에 진행했고 미완료CI/공개와 v4후속을 다음05:30에 잇는다. 관리13:30·기록18:30 기존계획은 유지한다.",
