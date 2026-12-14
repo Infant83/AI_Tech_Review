@@ -105,6 +105,57 @@ class BriefingSiteTests(unittest.TestCase):
         self.assertEqual(briefing_site.calendar_months(items), ["2025-01", "2024-12", "2024-11"])
         self.assertEqual(briefing_site.calendar_months([]), [])
 
+    def test_lazy_descriptor_preserves_exact_payload_across_languages_and_depths(self):
+        import hashlib
+        from urllib.parse import urljoin
+        items = [document("2024-02-29", str(number)) for number in range(27)]
+        items[0].update(title="Closing </script> & 🧪", editorial_href="briefings/2024-02-29/index.html",
+                        editorial_en_href="briefings/2024-02-29/en/index.html")
+        raw = briefing_site.calendar_data_bytes(items)
+        self.assertTrue(raw.endswith(b"\n"))
+        canonical = json.loads(raw)
+        self.assertEqual(canonical, briefing_site.calendar_payload(briefing_site.briefing_documents(items), ["2024-02"]))
+        self.assertNotIn(b"PRIVATE", raw)
+        for language in ("ko", "en"):
+            for number in (1, 2, 3):
+                parser = EmbeddedDataParser()
+                parser.feed(briefing_site.render_briefings(items, BASE_URL, language, page_number=number, calendar_data=raw))
+                descriptor = json.loads(parser.payload)
+                self.assertEqual(descriptor["sha256"], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(descriptor["bytes"], len(raw))
+                projected = json.loads(raw)
+                for key in ("href", "editorial_href", "editorial_en_href"):
+                    projected["document_columns"][key] = [None if value is None else descriptor["prefix"] + value for value in projected["document_columns"][key]]
+                expected = briefing_site.calendar_payload(briefing_site.briefing_documents(items, descriptor["prefix"]), ["2024-02"])
+                self.assertEqual(projected, expected)
+                self.assertEqual(urljoin(BASE_URL + briefing_site.page_directory("briefings", language, number), descriptor["src"]).split("?")[0], BASE_URL + briefing_site.CALENDAR_DATA_HREF)
+
+    def test_shared_calendar_generator_rejects_records_the_consumer_cannot_use(self):
+        mutations = [{"title": None}, {"summary": None}, {"language": "fr"}, {"date": "2024-02-30"},
+                     {"tags": None}, {"href": "archive/%2e%2e/private.pdf"}]
+        for mutation in mutations:
+            item = document("2024-02-29")
+            item.update(mutation)
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                briefing_site.calendar_data_bytes([item])
+        item = document("2024-02-29")
+        with self.assertRaises(ValueError):
+            briefing_site.calendar_data_bytes([item, item.copy()])
+
+    def test_shared_calendar_caps_use_browser_utf16_units_at_astral_boundaries(self):
+        item = document("2024-02-29")
+        item["tags"] = ["🧪" * 1000]
+        self.assertEqual(json.loads(briefing_site.calendar_data_bytes([item]))["document_columns"]["tags"][0], item["tags"])
+        item["tags"][0] += "x"
+        with self.assertRaises(ValueError):
+            briefing_site.calendar_data_bytes([item])
+        item["tags"] = []
+        item["title"] = "🧪" * 50_000
+        briefing_site.calendar_data_bytes([item])
+        item["title"] += "x"
+        with self.assertRaises(ValueError):
+            briefing_site.calendar_data_bytes([item])
+
     def test_leap_year_calendar_uses_monday_first_and_keeps_february_29(self) -> None:
         items = [document("2024-02-01"), document("2024-02-29")]
         parser = CalendarParser()

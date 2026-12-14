@@ -19,6 +19,16 @@ SEARCH_CLOSURES = {
     "v4": {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "search-records-v4.json"},
 }
 LAZY_SEARCH = set().union(*SEARCH_CLOSURES.values())
+CALENDAR_ASSET = "assets/briefing-calendar-v1.json"
+CALENDAR_MAX_BYTES = 8_000_000
+# The pre-split loader at source 37419af3775f16efb7aa02b3496726089ab5b5e3.
+# This measurement reference is not shipped as a second browser runtime. It
+# reconstructs the old inline cost for the *current* public calendar records.
+CALENDAR_INLINE_REFERENCE = {
+    "version": 1,
+    "loader_sha256": "09d0fc35799796536d04e1972ded8c5c0f50d15fcda7496b0c9f150980bf0c62",
+    "loader_gzip_bytes": 5_532,
+}
 
 
 def compressed(path: Path) -> int:
@@ -34,12 +44,17 @@ class Resources(HTMLParser):
         self.images = []
         self.stack = []
         self.card_count = 0
+        self.briefing_data = []
+        self.briefing_script = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "form" and any(key == "data-site-search" for key, _ in attrs):
             if sum(key == "data-search-format" for key, _ in attrs) > 1:
                 self.search_formats.add("duplicate")
         attrs = dict(attrs)
+        if tag == "script" and attrs.get("id") == "briefing-data":
+            self.briefing_data.append([])
+            self.briefing_script = len(self.briefing_data) - 1
         if "data-site-search" in attrs:
             self.has_search = True
             self.search_formats.add(attrs.get("data-search-format", "1"))
@@ -62,10 +77,16 @@ class Resources(HTMLParser):
             self.stack.append((tag, context))
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.briefing_script = None
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index][0] == tag:
                 del self.stack[index:]
                 break
+
+    def handle_data(self, data):
+        if self.briefing_script is not None:
+            self.briefing_data[self.briefing_script].append(data)
 
 
 def resource_file(site: Path, page: Path, url: str) -> Path:
@@ -87,7 +108,8 @@ def resource_file(site: Path, page: Path, url: str) -> Path:
 def page_payload(site: Path, relative: str) -> dict:
     root, page = site.resolve(), site / relative
     parser = Resources()
-    parser.feed(page.read_text(encoding="utf-8"))
+    markup = page.read_text(encoding="utf-8")
+    parser.feed(markup)
     local, external = {page.resolve()}, []
     for url in parser.urls:
         parts = urlsplit(url)
@@ -96,10 +118,97 @@ def page_payload(site: Path, relative: str) -> dict:
             continue
         target = resource_file(site, page, url)
         local.add(target)
-    return {"gzip_bytes": sum(compressed(path) for path in local),
+    report = {"gzip_bytes": sum(compressed(path) for path in local),
             "local_files": sorted(path.relative_to(root).as_posix() for path in local),
             "external_resources": sorted(external), "has_search": parser.has_search,
             "search_formats": sorted(parser.search_formats)}
+    if len(parser.briefing_data) > 1:
+        raise ValueError("Duplicate briefing calendar data descriptor")
+    if parser.briefing_data:
+        try:
+            descriptor = json.loads("".join(parser.briefing_data[0]))
+        except (ValueError, TypeError) as error:
+            raise ValueError("Invalid briefing calendar JSON") from error
+        if not isinstance(descriptor, dict):
+            raise ValueError("Invalid briefing calendar data")
+        # Full inline payloads remain compatible and have no delayed cost.
+        if "format" not in descriptor and not ({"documents", "document_columns"} & descriptor.keys()):
+            raise ValueError("Invalid briefing calendar data descriptor")
+        if "format" in descriptor:
+            required = {"format", "src", "sha256", "bytes", "prefix", "months", "latest_month"}
+            prefix = "../" * (len(Path(relative).parts) - 1)
+            digest = descriptor.get("sha256")
+            if (set(descriptor) != required or descriptor.get("format") != "briefing-calendar-v1"
+                    or not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)
+                    or descriptor.get("prefix") != prefix
+                    or descriptor.get("src") != prefix + CALENDAR_ASSET + "?sha=" + digest
+                    or type(descriptor.get("bytes")) is not int
+                    or not 1 <= descriptor["bytes"] <= CALENDAR_MAX_BYTES
+                    or not isinstance(descriptor.get("months"), list)
+                    or len(descriptor["months"]) > 1_200
+                    or not all(isinstance(month, str) and re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", month)
+                               for month in descriptor["months"])
+                    or descriptor.get("latest_month") != (descriptor["months"][0] if descriptor["months"] else "")):
+                raise ValueError("Invalid briefing calendar data descriptor")
+            target = resource_file(site, page, descriptor["src"])
+            if target != (site / CALENDAR_ASSET).resolve() or target.stat().st_size != descriptor["bytes"]:
+                raise ValueError("Briefing calendar length/path differs from descriptor")
+            # Check length before reading, and stop if an in-flight replacement
+            # grows. The generated public JSON is bounded independently of gzip.
+            with target.open("rb") as stream:
+                raw = stream.read(descriptor["bytes"] + 1)
+            if len(raw) != descriptor["bytes"] or hashlib.sha256(raw).hexdigest() != digest:
+                raise ValueError("Briefing calendar bytes differ from descriptor")
+            try:
+                payload = json.loads(raw.decode("utf-8"))
+            except (UnicodeError, ValueError) as error:
+                raise ValueError("Invalid deferred briefing calendar JSON") from error
+            if (not isinstance(payload, dict) or payload.get("months") != descriptor["months"]
+                    or payload.get("latest_month") != descriptor["latest_month"]):
+                raise ValueError("Briefing calendar bootstrap differs from data")
+            try:
+                from .briefing_site import PUBLIC_FIELDS
+            except ImportError:
+                from briefing_site import PUBLIC_FIELDS
+            columns = payload.get("document_columns")
+            if (set(payload) != {"document_columns", "months", "latest_month"}
+                    or not isinstance(columns, dict) or tuple(columns) != PUBLIC_FIELDS
+                    or not isinstance(columns.get("id"), list) or len(columns["id"]) > 10_000
+                    or any(not isinstance(values, list) or len(values) != len(columns["id"])
+                           for values in columns.values())):
+                raise ValueError("Invalid deferred briefing calendar columns")
+            for key in ("href", "editorial_href", "editorial_en_href"):
+                if any(value is not None and not isinstance(value, str) for value in columns[key]):
+                    raise ValueError("Invalid deferred briefing calendar URL column")
+                columns[key] = [prefix + value if value is not None else None for value in columns[key]]
+            inline = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+            inline = inline.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+            pattern = r'(<script\b(?=[^>]*\bid=[\"\x27]briefing-data[\"\x27])[^>]*>).*?(</script\s*>)'
+            old_markup, replaced = re.subn(pattern, lambda match: match[1] + inline + match[2],
+                                           markup, flags=re.IGNORECASE | re.DOTALL)
+            old_version = CALENDAR_INLINE_REFERENCE["loader_sha256"][:12]
+            old_markup, scripts = re.subn(r'(assets/briefings\.js\?v=)[a-f0-9]{12}',
+                                          lambda match: match[1] + old_version, old_markup)
+            loader = (site / "assets/briefings.js").resolve()
+            if replaced != 1 or scripts != 1 or loader not in local:
+                raise ValueError("Calendar reference requires the generated briefing loader and single descriptor")
+            old_initial = (len(gzip.compress(old_markup.encode("utf-8"), mtime=0))
+                           + sum(compressed(path) for path in local if path not in {page.resolve(), loader})
+                           + CALENDAR_INLINE_REFERENCE["loader_gzip_bytes"])
+            delayed = len(gzip.compress(raw, mtime=0))
+            report["briefing_calendar"] = {
+                "format": descriptor["format"], "file": CALENDAR_ASSET,
+                "raw_bytes": len(raw), "sha256": digest,
+                "deferred_gzip_bytes": delayed, "max_deferred_gzip_bytes": 100_000,
+                "cold_initial_plus_calendar_gzip_bytes": report["gzip_bytes"] + delayed,
+                "warm_additional_body_gzip_bytes": 0,
+                "warm_assumption": "Matching bytes already reusable in the browser cache; request/header/revalidation costs are not modeled.",
+                "cold_growth_checked": True,
+                "same_source_inline_initial_gzip_bytes": old_initial,
+                "max_cold_initial_plus_calendar_gzip_bytes": old_initial + 5_000,
+                "inline_reference": dict(CALENDAR_INLINE_REFERENCE),
+            }
+    return report
 
 
 def listing_payload(site: Path, relative: str) -> dict | None:
@@ -220,6 +329,14 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         search_formats.update(report["search_formats"])
         if any(Path(path).name in LAZY_SEARCH for path in report["local_files"]):
             failures.append("Search engine/index loaded before interaction: " + name)
+        if CALENDAR_ASSET in report["local_files"]:
+            failures.append("Briefing calendar data loaded before interaction: " + name)
+        calendar = report.get("briefing_calendar")
+        if calendar:
+            if calendar["deferred_gzip_bytes"] > calendar["max_deferred_gzip_bytes"]:
+                failures.append("Deferred briefing calendar exceeds 100KB gzip: " + name)
+            if calendar["cold_initial_plus_calendar_gzip_bytes"] > calendar["max_cold_initial_plus_calendar_gzip_bytes"]:
+                failures.append("Initial plus first calendar exceeds same-source inline baseline +5KB: " + name)
         maximum = 100_000
         if baseline_payload is not None and name in baseline_payload:
             maximum = min(baseline_payload[name] + 5_000, 100_000)
@@ -273,7 +390,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
             "lazy_search_gzip_bytes": search_bytes, "lazy_search_gzip_by_format": search_by_format,
             "lazy_search_files_by_format": {name: sorted(SEARCH_CLOSURES[name]) for name in sorted(formats)},
             "browser_icons_gzip_bytes": icon_bytes, "public_artifact_bytes": total_bytes,
-            "limits": "Local HTML/JS/CSS gzip estimates and separate listing-image byte models exclude external fonts, edge scripts and API traffic. No claim of mobile speed or network transfer."}
+            "limits": "Local HTML/JS/CSS gzip estimates, delayed calendar bytes/cold sums and separate listing-image byte models exclude external fonts, edge scripts and API traffic. Calendar warm body zero is conditional on a reusable matching cached response; headers and revalidation are not modeled. The versioned pre-split loader measurement reconstructs same-source inline cost, not a prior deployment. No claim of mobile speed or measured network transfer."}
 
 
 def main(argv=None) -> int:

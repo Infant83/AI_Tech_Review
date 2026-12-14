@@ -12,13 +12,13 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 try:
-    from .briefing_site import render_briefings, validate_briefings
+    from .briefing_site import render_briefings, validate_briefings, calendar_data_bytes, CALENDAR_DATA_HREF
     from .briefing_routes import BRIEFING_SERIES
     from .site_search import search_head, search_form, search_results, search_script
     from .listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link, current_source_title
 except ImportError:
-    from briefing_site import render_briefings, validate_briefings
+    from briefing_site import render_briefings, validate_briefings, calendar_data_bytes, CALENDAR_DATA_HREF
     from briefing_routes import BRIEFING_SERIES
     from site_search import search_head, search_form, search_results, search_script
     from listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
@@ -960,6 +960,7 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
         supplement_members = [item["document_id"] for doc in documents for item in doc.get("study_supplements", [])]
         if len(supplement_members) != len(set(supplement_members)):
             raise ValueError("Lecture supplement belongs to more than one parent")
+        calendar_data = calendar_data_bytes(documents)
         for lang, prefix in (("ko", "../"), ("en", "../../")):
             page = temporary_root / "lectures" / ("en/index.html" if lang == "en" else "index.html")
             page.parent.mkdir(parents=True, exist_ok=True)
@@ -970,7 +971,7 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
                 page.parent.mkdir(parents=True, exist_ok=True)
                 page_root = page_prefix("briefings", lang, number)
                 navigation = render_library_navigation(documents, "briefings", lang, page_root)
-                page.write_text(decorate(render_briefings(documents, base_url, lang, navigation, LIBRARY_ASSET_VERSION, number), page_root), encoding="utf-8")
+                page.write_text(decorate(render_briefings(documents, base_url, lang, navigation, LIBRARY_ASSET_VERSION, number, calendar_data=calendar_data), page_root), encoding="utf-8")
         # Read all source assets before replacing any published output.
         briefing_assets = {name: (Path(__file__).parent / "assets" / name).read_text(encoding="utf-8") for name in ("briefings.css", "briefings.js")}
         staging = Path(temporary) / "archive"
@@ -1008,6 +1009,7 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
         shutil.move(str(temporary_root / "briefings"), str(target))
     (site_dir / "archive-manifest.json").write_text(json.dumps({"version": 1, "documents": documents, "external_resources": external_resources}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     assets = site_dir / "assets"
+    (site_dir / CALENDAR_DATA_HREF).write_bytes(calendar_data)
     (assets / "archive.css").write_text(ARCHIVE_CSS.strip() + "\n", encoding="utf-8")
     (assets / "archive.js").write_text(ARCHIVE_JS.strip() + "\n", encoding="utf-8")
     for name, text in briefing_assets.items():

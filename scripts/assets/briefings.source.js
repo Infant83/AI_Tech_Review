@@ -5,6 +5,7 @@
   if (!source) return;
   let data;
   try { data = JSON.parse(source.textContent); } catch (_) { return; }
+  const deferred = data.format === 'briefing-calendar-v1';
   if (data.document_columns) {
     const columns = data.document_columns;
     const keys = Object.keys(columns);
@@ -53,49 +54,164 @@
     if (text !== undefined) item.textContent = text;
     return item;
   };
-  const documents = (Array.isArray(data.documents) ? data.documents : [])
-    .filter(item => item && validDate(item.date) && typeof item.id === 'string' && typeof item.href === 'string')
-    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
-  const months = [...new Set(documents.map(item => item.date.slice(0, 7)))].sort();
-  if (!months.length) return;
-  const firstMonth = months[0];
-  const latestMonth = months[months.length - 1];
+  const documents = [];
+  const documentsByDate = new Map(), searchText = new Map();
+  const install = payload => {
+    documents.splice(0, documents.length, ...(Array.isArray(payload.documents) ? payload.documents : [])
+      .filter(item => item && validDate(item.date) && typeof item.id === 'string' && typeof item.href === 'string')
+      .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)));
+    documentsByDate.clear(); searchText.clear();
+    documents.forEach(item => {
+      if (!documentsByDate.has(item.date)) documentsByDate.set(item.date, []);
+      documentsByDate.get(item.date).push(item);
+      searchText.set(item.id, clean([item.title, item.title_en, item.summary, item.summary_en,
+        item.date, item.series, ...(Array.isArray(item.tags) ? item.tags : [])].join(' ')));
+    });
+  };
+  if (!deferred) install(data);
+  const months = deferred ? data.months : [...new Set(documents.map(item => item.date.slice(0, 7)))].sort().reverse();
+  if (!Array.isArray(months) || !months.length || months.length > 1200 || months.some(month => !validMonth(month))) return;
+  const firstMonth = months[months.length - 1], latestMonth = months[0];
   const calendarMonths = [];
-  for (let month = firstMonth; month <= latestMonth; month = monthStep(month, 1)) calendarMonths.push(month);
+  for (let month = firstMonth; month <= latestMonth; month = monthStep(month, 1)) {
+    if (calendarMonths.length >= 1200) return;
+    calendarMonths.push(month);
+  }
   const inRange = value => validMonth(value) && value >= firstMonth && value <= latestMonth;
-  const documentsByDate = new Map();
-  const searchText = new Map();
-  documents.forEach(item => {
-    if (!documentsByDate.has(item.date)) documentsByDate.set(item.date, []);
-    documentsByDate.get(item.date).push(item);
-    searchText.set(item.id, clean([item.title, item.title_en, item.summary, item.summary_en,
-      item.date, item.series, ...(Array.isArray(item.tags) ? item.tags : [])].join(' ')));
-  });
   const rows = new Map([...ui.list.querySelectorAll('.briefing-row')].map(row => [row.dataset.id, row]));
   const pagination = document.querySelector('[data-list-pagination]'), more = byId('briefing-more');
   const firstOffset = pagination ? (Number(pagination.dataset.page) - 1) * 12 : 0;
   const state = { month: latestMonth, date: null, query: '', all: false, limit: 12, offset: firstOffset };
+  let ready = !deferred, flight = null, pendingFocus = null, pendingUpdateLocation = true, pendingScroll = false, pendingMore = null;
   const sharedSearch = Boolean(document.querySelector('[data-site-search]'));
   const readLocation = () => {
     const parameters = new URLSearchParams(location.search);
     const month = parameters.get('month');
     const date = parameters.get('date');
     state.month = inRange(month) ? month : latestMonth;
-    state.date = validDate(date) && documentsByDate.has(date) ? date : null;
+    state.locationMonth = state.month;
+    state.date = validDate(date) && inRange(date.slice(0, 7)) && (!ready || documentsByDate.has(date)) ? date : null;
     if (state.date) state.month = state.date.slice(0, 7);
     state.query = sharedSearch ? '' : (parameters.get('q') || '').slice(0, 300).trim();
-    state.all = !state.date && (parameters.get(sharedSearch ? 'period' : 'scope') === 'all' || Boolean(pagination && !parameters.has('month') && !parameters.has('date')));
+    state.locationAll = parameters.get(sharedSearch ? 'period' : 'scope') === 'all' || Boolean(pagination && !parameters.has('month') && !parameters.has('date'));
+    state.all = !state.date && state.locationAll;
     state.offset = state.all && !state.query ? firstOffset : 0;
   };
-  const writeLocation = () => {
+  const selectionURL = (explicit = false) => {
     const url = new URL(location.href);
     (sharedSearch ? ['month', 'date', 'period'] : ['month', 'date', 'q', 'scope']).forEach(key => url.searchParams.delete(key));
-    if (state.month !== latestMonth || state.date) url.searchParams.set('month', state.month);
+    if (explicit || state.month !== latestMonth || state.date) url.searchParams.set('month', state.month);
     if (state.date) url.searchParams.set('date', state.date);
     if (state.query && !sharedSearch) url.searchParams.set('q', state.query);
     if (state.all) url.searchParams.set(sharedSearch ? 'period' : 'scope', 'all');
+    return url;
+  };
+  const writeLocation = () => {
+    const url = selectionURL();
     const next = `${url.pathname}${url.search}${url.hash}`;
     if (next !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(null, '', next);
+  };
+  const fields = ['id', 'date', 'series', 'title', 'title_en', 'summary', 'summary_en', 'tags', 'language', 'href', 'editorial_href', 'editorial_en_href'];
+  const urls = ['href', 'editorial_href', 'editorial_en_href'];
+  const ownKeys = (value, expected) => value && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).length === expected.length && expected.every(key => Object.hasOwn(value, key));
+  const safePath = value => typeof value === 'string' && value.length <= 2000
+    && !/[\\%?#\x00-\x20]/.test(value) && !value.startsWith('/') && !value.includes(':')
+    && value.split('/').every(part => part && part !== '.' && part !== '..');
+  const validate = payload => {
+    if (!ownKeys(payload, ['document_columns', 'months', 'latest_month']) || !ownKeys(payload.document_columns, fields)) throw Error('shape');
+    const columns = payload.document_columns, total = columns.id?.length;
+    if (!Number.isInteger(total) || total > 10000 || fields.some(key => !Array.isArray(columns[key]) || columns[key].length !== total)) throw Error('columns');
+    if (JSON.stringify(payload.months) !== JSON.stringify(months) || payload.latest_month !== latestMonth) throw Error('months');
+    const ids = new Set();
+    for (let i = 0; i < total; i++) {
+      for (const key of fields) {
+        const value = columns[key][i];
+        if (key === 'tags') {
+          if (!Array.isArray(value) || value.length > 100 || value.some(tag => typeof tag !== 'string' || tag.length > 2000)) throw Error('tags');
+        } else if (value !== null && (typeof value !== 'string' || value.length > 100000)) throw Error('value');
+        if (urls.includes(key) && value !== null && !safePath(value)) throw Error('path');
+      }
+      if (typeof columns.id[i] !== 'string' || !columns.id[i] || ids.has(columns.id[i]) || !validDate(columns.date[i])
+          || !inRange(columns.date[i].slice(0, 7)) || !['weekly-review', 'daily-research', 'daily-quantum', 'daily-quantum-exercise'].includes(columns.series[i])
+          || !['ko', 'en'].includes(columns.language[i]) || !columns.href[i]
+          || ['title', 'summary'].some(key => typeof columns[key][i] !== 'string')) throw Error('record');
+      ids.add(columns.id[i]);
+    }
+    const actualMonths = [...new Set(columns.date.map(day => day.slice(0, 7)))].sort();
+    if (!actualMonths.length || actualMonths[0] !== firstMonth || actualMonths[actualMonths.length - 1] !== latestMonth) throw Error('range');
+    return { documents: columns.id.map((_, i) => Object.fromEntries(fields.filter(key => columns[key][i] !== null)
+      .map(key => [key, urls.includes(key) ? data.prefix + columns[key][i] : columns[key][i]]))) };
+  };
+  const status = deferred ? element('p', 'briefing-data-status') : null;
+  if (status) { status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); ui.month.closest('.briefing-tools').after(status); }
+  const showStatus = failed => {
+    if (!status) return;
+    status.replaceChildren(document.createTextNode(failed
+      ? (en ? 'Calendar data could not be verified. The published list and links remain available. ' : '달력 자료를 확인하지 못했습니다. 기존 목록과 링크는 계속 사용할 수 있습니다. ')
+      : (en ? 'Loading calendar data…' : '달력 자료를 읽고 있습니다…')));
+    if (!failed) return;
+    const retry = element('button', '', en ? 'Retry calendar' : '달력 다시 읽기'); retry.type = 'button';
+    retry.addEventListener('click', () => activate(true));
+    const reopen = element('a', '', en ? 'Reopen page with this selection' : '현재 선택으로 페이지 다시 열기');
+    reopen.href = selectionURL(true).href;
+    status.append(retry, document.createTextNode(' '), reopen);
+  };
+  const load = async retry => {
+    if (!ownKeys(data, ['format', 'src', 'sha256', 'bytes', 'prefix', 'months', 'latest_month'])
+        || !/^[a-f0-9]{64}$/.test(data.sha256) || !Number.isSafeInteger(data.bytes) || data.bytes < 1 || data.bytes > 8000000
+        || !/^(?:\.\.\/){1,5}$/.test(data.prefix) || data.src !== `${data.prefix}assets/briefing-calendar-v1.json?sha=${data.sha256}`
+        || data.latest_month !== latestMonth || calendarMonths.slice().reverse().some((month, i) => month !== months[i]) || calendarMonths.length !== months.length) throw Error('descriptor');
+    const url = new URL(data.src, location.href), pageRoot = new URL(data.prefix, location.href);
+    const route = location.pathname.match(/\/briefings\/(?:en\/)?(?:page\/[1-9][0-9]*\/)?(?:index\.html)?$/);
+    if (!route || url.origin !== location.origin || pageRoot.pathname !== location.pathname.slice(0, route.index + 1)
+        || url.pathname !== pageRoot.pathname + 'assets/briefing-calendar-v1.json' || url.hash) throw Error('url');
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(url.href, { credentials: 'same-origin', mode: 'same-origin', redirect: 'error',
+        cache: retry ? 'reload' : 'default', signal: controller.signal });
+      if (!response.ok || response.redirected || (response.url && response.url !== url.href)) throw Error('http');
+      const declared = response.headers.get('Content-Length');
+      if (!response.headers.get('Content-Encoding') && declared !== null && (!/^[0-9]+$/.test(declared) || Number(declared) !== data.bytes)) throw Error('length');
+      if (!response.body?.getReader) throw Error('stream');
+      const reader = response.body.getReader(), chunks = []; let size = 0;
+      try {
+        for (;;) {
+          const chunk = await reader.read(); if (chunk.done) break;
+          size += chunk.value.byteLength;
+          if (size > data.bytes || size > 8000000) throw Error('length');
+          chunks.push(chunk.value);
+        }
+      } catch (error) { await reader.cancel().catch(() => {}); throw error; }
+      finally { reader.releaseLock(); }
+      if (size !== data.bytes) throw Error('length');
+      const raw = new Uint8Array(size); let offset = 0;
+      for (const chunk of chunks) { raw.set(chunk, offset); offset += chunk.byteLength; }
+      const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', raw))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+      if (hash !== data.sha256) throw Error('digest');
+      return validate(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)));
+    } finally { clearTimeout(timer); }
+  };
+  const activate = (retry = false) => {
+    if (ready) return Promise.resolve(true);
+    if (flight) return flight;
+    showStatus(false);
+    flight = load(retry).then(payload => {
+      install(payload); ready = true;
+      if (state.date && !documentsByDate.has(state.date)) {
+        state.date = null; state.month = state.locationMonth || latestMonth; state.all = Boolean(state.locationAll);
+        state.offset = state.all && !state.query ? firstOffset : 0;
+      }
+      status.replaceChildren();
+      const focus = pendingFocus, scroll = pendingScroll, updateLocation = pendingUpdateLocation, moreFocus = pendingMore;
+      pendingFocus = null;
+      // Keep a user's focus elsewhere while an earlier request was pending.
+      render(focus && ui.calendar.contains(document.activeElement) ? focus : null, updateLocation, false);
+      if (scroll && ui.calendar.contains(document.activeElement)) scrollToPanel();
+      if (moreFocus && document.activeElement === moreFocus.origin) ui.list.children[moreFocus.index]?.querySelector('a')?.focus();
+      return true;
+    }).catch(() => { showStatus(true); return false; }).finally(() => { flight = null; });
+    return flight;
   };
   const topicTitle = item => (en ? item.title_en || item.title : item.title || item.title_en) || item.date;
   const editorialHref = item => en ? item.editorial_en_href : item.editorial_href;
@@ -264,8 +380,21 @@
   };
   const render = (focusDate = null, updateLocation = true, resetList = true) => {
     if (resetList) { state.limit = 12; state.offset = 0; }
+    pendingScroll = false; pendingMore = null;
+    if (!ready) {
+      pendingFocus = focusDate; pendingUpdateLocation = updateLocation;
+      ui.month.value = state.month; ui.all.checked = state.all;
+      ui.clear.hidden = !state.date;
+      ui.calendar.querySelectorAll('button.day-select').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.date === state.date));
+      });
+      ui.prev.disabled = state.month <= firstMonth; ui.next.disabled = state.month >= latestMonth;
+      if (updateLocation) writeLocation();
+      if (flight) { if (status.querySelector('a')) status.querySelector('a').href = selectionURL(true).href; }
+      activate(); return;
+    }
     ui.month.value = state.month;
-    ui.search.value = state.query;
+    if (!composing && ui.search.value !== state.query) ui.search.value = state.query;
     ui.all.checked = state.all;
     ui.prev.disabled = state.month <= firstMonth;
     ui.next.disabled = state.month >= latestMonth;
@@ -286,10 +415,13 @@
     if (updateLocation) writeLocation();
     if (focusDate) {
       const focused = ui.calendar.querySelector(`button[data-date="${focusDate}"]`);
-      if (focused) focused.focus({ preventScroll: true });
+      if (focused) {
+        ui.calendar.querySelectorAll('.day-select').forEach(button => { button.tabIndex = button === focused ? 0 : -1; });
+        focused.focus({ preventScroll: true });
+      }
     }
   };
-  ui.month.replaceChildren(...calendarMonths.reverse().map(month => {
+  ui.month.replaceChildren(...calendarMonths.slice().reverse().map(month => {
     const option = element('option', '', monthLabel(month));
     option.value = month;
     return option;
@@ -329,21 +461,23 @@
     ui.month.focus({ preventScroll: true });
   });
   ui.reset.addEventListener('click', () => {
+    if (!ready && state.month === latestMonth && !state.date && !state.query && !state.all) return;
     Object.assign(state, { month: latestMonth, date: null, query: '', all: false });
     render();
     ui.search.focus({ preventScroll: true });
+  });
+  const scrollToPanel = () => ui.panel.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest'
   });
   ui.calendar.addEventListener('click', event => {
     const button = event.target.closest('button.day-select');
     if (!button || button.disabled) return;
     state.date = button.dataset.date;
+    state.month = state.date.slice(0, 7);
     state.all = false;
     render(state.date);
     if (event.detail > 0 && window.matchMedia('(max-width: 720px)').matches) {
-      ui.panel.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-        block: 'nearest'
-      });
+      if (ready) scrollToPanel(); else pendingScroll = true;
     }
   });
   ui.calendar.addEventListener('keydown', event => {
@@ -359,17 +493,32 @@
     } else date.setUTCDate(date.getUTCDate() + step);
     for (let attempts = 0; attempts < 31; attempts++, date.setUTCDate(date.getUTCDate() + step)) {
       const value = date.toISOString().slice(0, 10);
-      if (!value.startsWith(state.month)) return;
+      if (!value.startsWith(button.dataset.date.slice(0, 7))) return;
       const candidate = ui.calendar.querySelector(`button[data-date="${value}"]`);
       if (candidate && !candidate.disabled) {
         ui.calendar.querySelectorAll('.day-select').forEach(item => { item.tabIndex = item === candidate ? 0 : -1; });
         candidate.focus();
+        if (!ready) { pendingFocus = value; pendingScroll = false; }
         return;
       }
     }
   });
   window.addEventListener('popstate', () => { readLocation(); render(null, false); });
-  if (more) more.addEventListener('click', () => { const previous = state.limit; state.limit += 12; render(null, true, false); ui.list.children[previous]?.querySelector('a')?.focus(); });
+  if (more) more.addEventListener('click', () => {
+    const previous = state.limit, focusIndex = pendingMore?.index ?? previous;
+    state.limit += 12; render(null, true, false);
+    if (ready) ui.list.children[previous]?.querySelector('a')?.focus();
+    else pendingMore = { index: focusIndex, origin: more };
+  });
   readLocation();
-  render(null, true, false);
+  if (!deferred) render(null, true, false);
+  else {
+    ui.all.checked = state.all;
+    if (more && pagination) more.hidden = firstOffset + 12 >= Number(pagination.dataset.total);
+    const buttons = [...ui.calendar.querySelectorAll('button.day-select:not(:disabled)')];
+    buttons.forEach((button, index) => { button.tabIndex = index === 0 ? 0 : -1; });
+    const parameters = new URLSearchParams(location.search);
+    if (['month', 'date', sharedSearch ? 'period' : 'scope'].some(key => parameters.has(key))
+        || (!sharedSearch && parameters.has('q'))) activate();
+  }
 })();

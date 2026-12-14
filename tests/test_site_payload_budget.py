@@ -1,6 +1,7 @@
 import tempfile
 import hashlib
 import json
+import gzip
 from pathlib import Path
 import unittest
 
@@ -123,6 +124,115 @@ class PayloadBudgetTests(unittest.TestCase):
         path.write_bytes(random.Random(40).randbytes(100_100))
         (self.site / "index.html").write_text('<script src="assets/site-search-v4.js"></script>')
         self.assertTrue(any("Initial HTML/JS/CSS" in error for error in check_budget(self.site)["failures"]))
+
+    def calendar_fixture(self, *, relative="briefings/page/2/index.html", summary="한영 <본문> & detail"):
+        from scripts.briefing_site import PUBLIC_FIELDS
+        # Page discovery follows registrations, rather than filesystem globbing.
+        # Only the series/count participates in this isolated payload fixture.
+        (self.site / "archive-manifest.json").write_text(json.dumps({"documents": [
+            {"id": f"registered-{index}", "series": "daily-quantum"} for index in range(13)]}))
+        document = {"id": "sample", "date": "2026-12-14", "series": "daily-quantum",
+                    "title": "공개 브리핑", "title_en": "Public briefing", "summary": summary,
+                    "summary_en": "English summary", "tags": ["Quantum"], "language": "ko",
+                    "href": "archive/files/sample.pdf", "editorial_href": None,
+                    "editorial_en_href": "briefings/2026-12-14/en/index.html"}
+        payload = {"document_columns": {key: [document[key]] for key in PUBLIC_FIELDS},
+                   "months": ["2026-12"], "latest_month": "2026-12"}
+        raw = (json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        (self.site / "assets/briefing-calendar-v1.json").write_bytes(raw)
+        (self.site / "assets/briefings.js").write_text("/* current lazy loader */")
+        prefix = "../" * (len(Path(relative).parts) - 1)
+        digest = hashlib.sha256(raw).hexdigest()
+        descriptor = {"format": "briefing-calendar-v1", "src": prefix + "assets/briefing-calendar-v1.json?sha=" + digest,
+                      "sha256": digest, "bytes": len(raw), "prefix": prefix,
+                      "months": ["2026-12"], "latest_month": "2026-12"}
+        page = self.site / relative
+        page.parent.mkdir(parents=True, exist_ok=True)
+        markup = '<p>SSR content remains here</p><script type="application/json" id="briefing-data">{}</script><script src="{}assets/briefings.js?v=000000000000"></script>'
+        def write(value):
+            page.write_text(markup.format(json.dumps(value, ensure_ascii=False, separators=(",", ":")), prefix), encoding="utf-8")
+        write(descriptor)
+        return relative, payload, raw, descriptor, write
+
+    def test_calendar_data_is_separate_from_initial_and_cold_reference_keeps_bilingual_projection(self):
+        from scripts.site_payload_budget import CALENDAR_INLINE_REFERENCE, compressed
+        name, payload, raw, _, _ = self.calendar_fixture()
+        report = check_budget(self.site)
+        self.assertTrue(report["ok"], report["failures"])
+        page = report["pages"][name]
+        calendar = page["briefing_calendar"]
+        self.assertNotIn("assets/briefing-calendar-v1.json", page["local_files"])
+        self.assertEqual(calendar["deferred_gzip_bytes"], len(gzip.compress(raw, mtime=0)))
+        self.assertEqual(calendar["cold_initial_plus_calendar_gzip_bytes"], page["gzip_bytes"] + calendar["deferred_gzip_bytes"])
+        self.assertEqual(calendar["warm_additional_body_gzip_bytes"], 0)
+        self.assertTrue(calendar["cold_growth_checked"])
+        self.assertEqual(calendar["inline_reference"], CALENDAR_INLINE_REFERENCE)
+        # Independently form the former inline page, including its exact raw-text
+        # escaping, old cache version and all three URL columns at page depth3.
+        payload["document_columns"]["href"] = ["../../../archive/files/sample.pdf"]
+        payload["document_columns"]["editorial_en_href"] = ["../../../briefings/2026-12-14/en/index.html"]
+        inline = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+        old_page = ('<p>SSR content remains here</p><script type="application/json" id="briefing-data">'
+                    + inline + '</script><script src="../../../assets/briefings.js?v='
+                    + CALENDAR_INLINE_REFERENCE["loader_sha256"][:12] + '"></script>')
+        expected = len(gzip.compress(old_page.encode("utf-8"), mtime=0)) + CALENDAR_INLINE_REFERENCE["loader_gzip_bytes"]
+        self.assertEqual(calendar["same_source_inline_initial_gzip_bytes"], expected)
+        self.assertEqual(calendar["max_cold_initial_plus_calendar_gzip_bytes"], expected + 5_000)
+        self.assertEqual(page["gzip_bytes"], compressed(self.site / name) + compressed(self.site / "assets/briefings.js"))
+
+    def test_calendar_cold_budget_counts_new_loader_growth_independently_of_initial_cap(self):
+        import random
+        name, _, _, _, _ = self.calendar_fixture()
+        (self.site / "assets/briefings.js").write_bytes(random.Random(14).randbytes(11_000))
+        result = check_budget(self.site)
+        self.assertLess(result["pages"][name]["gzip_bytes"], 100_000)
+        self.assertTrue(any("same-source inline baseline +5KB" in failure for failure in result["failures"]))
+
+    def test_calendar_deferred_limit_is_enforced_even_when_initial_is_small(self):
+        import base64
+        import random
+        self.calendar_fixture(summary=base64.b64encode(random.Random(15).randbytes(180_000)).decode("ascii"))
+        result = check_budget(self.site)
+        self.assertTrue(any("Deferred briefing calendar exceeds" in failure for failure in result["failures"]))
+
+    def test_calendar_corruption_missing_asset_and_eager_loading_cannot_pass_as_zero_cost(self):
+        name, _, raw, _, _ = self.calendar_fixture()
+        asset = self.site / "assets/briefing-calendar-v1.json"
+        asset.write_bytes(raw[:-1] + b" ")
+        with self.assertRaisesRegex(ValueError, "bytes differ"):
+            check_budget(self.site)
+        asset.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing or invalid"):
+            check_budget(self.site)
+        asset.write_bytes(raw)
+        page = self.site / name
+        page.write_text(page.read_text() + '<link rel="preload" href="../../../assets/briefing-calendar-v1.json">')
+        self.assertTrue(any("calendar data loaded before interaction" in failure for failure in check_budget(self.site)["failures"]))
+
+    def test_calendar_descriptor_rejects_url_escape_wrong_prefix_length_and_unknown_format(self):
+        _, _, _, descriptor, write = self.calendar_fixture()
+        changes = [{"src": "https://example.test/calendar.json"},
+                   {"src": descriptor["src"] + "#fragment"},
+                   {"src": descriptor["src"] + "&other=1"},
+                   {"prefix": "../"}, {"bytes": True}, {"bytes": 8_000_001},
+                   {"sha256": "0" * 64}, {"format": "briefing-calendar-v2"},
+                   {"unknown": "must not be hidden"}]
+        for change in changes:
+            with self.subTest(change=change):
+                write({**descriptor, **change})
+                with self.assertRaisesRegex(ValueError, "descriptor"):
+                    check_budget(self.site)
+
+    def test_legacy_inline_calendar_remains_initial_only(self):
+        (self.site / "index.html").write_text('<script id="briefing-data" type="application/json">{"documents":[],"months":[],"latest_month":""}</script>')
+        self.assertNotIn("briefing_calendar", page_payload(self.site, "index.html"))
+
+    def test_duplicate_calendar_descriptor_is_rejected(self):
+        name, _, _, _, _ = self.calendar_fixture()
+        page = self.site / name
+        page.write_text(page.read_text() + '<script id="briefing-data">{}</script>')
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            check_budget(self.site)
 
     def listing_fixture(self, *, small=10_000, large=20_000, highlight=True):
         article = self.site / "reviews/example/index.html"

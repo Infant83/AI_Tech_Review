@@ -20,6 +20,9 @@ except ImportError:
     from site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link
     from briefing_routes import BRIEFING_SERIES, editorial_paths
 
+CALENDAR_DATA_HREF = "assets/briefing-calendar-v1.json"
+CALENDAR_MAX_BYTES = 8_000_000
+
 PUBLIC_FIELDS = ("id", "date", "series", "title", "title_en", "summary", "summary_en", "tags", "language", "href", "editorial_href", "editorial_en_href")
 
 
@@ -54,6 +57,53 @@ def calendar_months(documents: list[dict]) -> list[str]:
 def calendar_payload(issues: list[dict], months: list[str]) -> dict:
     """Group identical fields for compression without dropping either language."""
     return {"document_columns": {key: [doc.get(key) for doc in issues] for key in PUBLIC_FIELDS},
+            "months": months, "latest_month": months[0] if months else ""}
+
+
+def calendar_data_bytes(documents: list[dict]) -> bytes:
+    """One exact public payload; no page-relative links or build-time metadata."""
+    issues = briefing_documents(documents)
+    if len(issues) > 10_000:
+        raise ValueError("Briefing calendar exceeds the bounded record/month limit")
+    # Browser String.length counts UTF-16 units, including two for astral text.
+    units = lambda value: len(value.encode("utf-16-le", errors="surrogatepass")) // 2
+    identities = set()
+    for item in issues:
+        if (not isinstance(item.get("id"), str) or not item["id"] or item["id"] in identities
+                or item.get("language") not in {"ko", "en"}
+                or not isinstance(item.get("title"), str) or not isinstance(item.get("summary"), str)
+                or not isinstance(item.get("date"), str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", item["date"])
+                or not item.get("href") or "tags" not in item):
+            raise ValueError("Invalid briefing calendar public record")
+        try:
+            date.fromisoformat(item["date"])
+        except ValueError as error:
+            raise ValueError("Invalid briefing calendar public date") from error
+        identities.add(item["id"])
+        for key, value in item.items():
+            if key == "tags":
+                if not isinstance(value, list) or len(value) > 100 or any(not isinstance(tag, str) or units(tag) > 2_000 for tag in value):
+                    raise ValueError("Invalid bounded briefing calendar tags")
+            elif value is not None and (not isinstance(value, str) or units(value) > 100_000):
+                raise ValueError("Invalid bounded briefing calendar value")
+            if key in {"href", "editorial_href", "editorial_en_href"} and value is not None:
+                if (not value or units(value) > 2_000 or re.search(r"[\\%?#\x00-\x20:]", value)
+                        or any(part in {"", ".", ".."} for part in value.split("/"))):
+                    raise ValueError("Invalid briefing calendar public path")
+    months = calendar_months(issues)
+    if len(months) > 1_200:
+        raise ValueError("Briefing calendar exceeds the bounded record/month limit")
+    raw = (json.dumps(calendar_payload(issues, months), ensure_ascii=False,
+                      separators=(",", ":")) + "\n").encode("utf-8")
+    if len(raw) > CALENDAR_MAX_BYTES:
+        raise ValueError("Briefing calendar exceeds the bounded raw data limit")
+    return raw
+
+
+def calendar_descriptor(raw: bytes, prefix: str, months: list[str]) -> dict:
+    digest = hashlib.sha256(raw).hexdigest()
+    return {"format": "briefing-calendar-v1", "src": prefix + CALENDAR_DATA_HREF + "?sha=" + digest,
+            "sha256": digest, "bytes": len(raw), "prefix": prefix,
             "months": months, "latest_month": months[0] if months else ""}
 
 
@@ -125,7 +175,7 @@ def render_detail(documents: list[dict], language: str = "ko") -> str:
     return "".join(cards)
 
 
-def render_briefings(documents: list[dict], base_url: str, language: str = "ko", navigation: str = "", asset_version: str = "", page_number: int = 1) -> str:
+def render_briefings(documents: list[dict], base_url: str, language: str = "ko", navigation: str = "", asset_version: str = "", page_number: int = 1, *, calendar_data: bytes | None = None) -> str:
     en = language == "en"
     script_version = hashlib.sha256((Path(__file__).parent / "assets" / "briefings.js").read_bytes()).hexdigest()[:12]
     prefix = page_prefix("briefings", language, page_number)
@@ -158,7 +208,7 @@ def render_briefings(documents: list[dict], base_url: str, language: str = "ko",
           <div class="briefing-row-body"><h3 lang="{escape(briefing_title_language(doc, language))}"><a href="{escape(reading)}"{briefing_reading_target(doc, language)}>{escape(briefing_title(doc, language))}</a></h3><p lang="{summary_language}">{escape(summary)}</p><div class="briefing-tags">{tags}</div></div>
           <div class="briefing-row-actions"><span>{pdf_language}</span>{editorial_action}<a href="{escape(doc['href'])}" target="_blank" rel="noopener">{'Read PDF' if en else ('PDF 읽기' if editorial_action else '읽기')} ↗</a><a href="{escape(doc['href'])}" download>{'Download' if en else '다운로드'} ↓</a></div>
         </article>''')
-    payload = json.dumps(calendar_payload(issues, months), ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(calendar_payload(issues, months) if calendar_data is None else calendar_descriptor(calendar_data, prefix, months), ensure_ascii=False, separators=(",", ":"))
     # Raw text script elements do not honor HTML entities. Escape their delimiters.
     payload = payload.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     empty_message = "No briefings have been published yet." if en else "아직 등록된 브리핑이 없습니다."
@@ -248,7 +298,15 @@ def validate_briefings(site_dir: Path, documents: list[dict]) -> list[str]:
                 payload = None
             prefix = page_prefix("briefings", lang, number)
             expected = briefing_documents(documents, prefix)
-            if payload != calendar_payload(expected, calendar_months(expected)):
+            if isinstance(payload, dict) and payload.get("format") == "briefing-calendar-v1":
+                raw = calendar_data_bytes(documents)
+                data_path = site_dir / CALENDAR_DATA_HREF
+                if not data_path.is_file() or data_path.is_symlink() or data_path.read_bytes() != raw:
+                    errors.append(f"briefing calendar asset missing or changed: {relative}")
+                expected_payload = calendar_descriptor(raw, prefix, calendar_months(expected))
+            else:
+                expected_payload = calendar_payload(expected, calendar_months(expected))
+            if payload != expected_payload:
                 errors.append(f"briefing data differs from public registry: {relative}")
             cards = page_slice(expected, "briefings", number) if paginated else expected
             if paginated and re.findall(r'class="briefing-row" data-id="([^"]+)"', text) != [row["id"] for row in cards]:
