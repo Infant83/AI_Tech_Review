@@ -41,7 +41,7 @@ python artifacts/build_pdf.py --node /path/to/node --modules /path/to/node_modul
 
 도표 코드는 [공식 코드 고정 commit](https://github.com/em819/omat24-chemenv-subset/tree/723696de2c26584b8a907ef900690c0caf3c7b68)의 공개 집계값을 사용한다. 모델 재학습·DFT·MD를 재실행하지 않는다. 빌더는 공개 게시·아카이브 등록·Git 작업을 수행하지 않는다.
 
-## 편집과 검증
+## 원 발행 당시의 편집과 검증 · 2026-10-19
 
 책임 편집자는 김현중 / Hyun-Jung Kim이며 AI 보조는 OpenAI Codex다. 실제 기록된 역할은 `root`의 자료 대조·CSV 산술·한국어 집필·표지·게시 통합, `identify_paper`의 독립 식별·선행연구·영어판, `critical_audit`의 수치·방법론 감사, `publication_build`의 도표·조판·폰트·HTML/PDF와 출력 검사다. 정확한 작성 모델 식별자는 미보존이며, 발행 요청을 문장별 사람 승인으로 간주하지 않는다.
 
