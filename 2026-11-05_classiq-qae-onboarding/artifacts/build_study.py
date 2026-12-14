@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
-SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
-EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. Learn to compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
-INDEX_UPDATED = '2026-12-08'
-PLANNED_NEXT = dict(id='L030', status='planned-not-published', topic='최적화·공급망 고객 캡스톤')
+SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 평균 비용 뒤에 가려진 위험을 따져보고, 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. Look beyond average costs to assess risk and compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
+INDEX_UPDATED = '2026-12-14'
+PLANNED_NEXT = dict(id='L031', status='planned-not-published', topic='금융 모형·위험중립 기댓값·MC')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -409,6 +409,23 @@ DETAILS = {
               'glossary_page': 19,
               'reference_page': 21,
               'intro': '트럭 두 대가 공용 상차장을 쓰는 예제에서 경로와 일정을 함께 검사한다. 거리만 고려한 비용 12의 계획을 제외하고 허용 일정의 비용 20과 하한을 대조한다.'},
+    'L030': dict(
+        short='최적화·공급망 고객 캡스톤',
+        en='Optimization and Supply Chain Client Capstone',
+        summary='가격과 배송 서비스 시간이 달라지는 네 시나리오에서 재고를 미리 확보할지, 초과근무 허가를 예약할지 결정합니다. '
+                '평균 비용이 가장 낮은 계획은 꼬리 비용 상한을 넘습니다. 재고와 허가를 모두 확보하면 평균 비용은 0.5 CU 늘고, '
+                '비용이 가장 큰 25%의 평균은 38 CU에서 32 CU로 내려갑니다. 납기 조건, 성공 확률과 전체 계산 비용을 '
+                '고객 수용 기준에 연결합니다.',
+        summary_en='Decide whether to procure inventory in advance and reserve an overtime permit across four scenarios '
+                   'with different prices and delivery service times. The lowest-mean-cost plan exceeds the tail-cost cap. '
+                   'Making both commitments increases mean cost by 0.5 cost units and reduces average cost in the worst quarter '
+                   'from 38 to 32 cost units. Connect the original delivery constraints, success probability and total computational '
+                   'cost to the client’s acceptance criteria.',
+        topics=['선구매·초과근무 예약', '가격·서비스 시간 시나리오', '평균비용·꼬리위험', '원 배송 제약과 납기',
+                '성공 확률과 전체 계산 비용', '고객 수용 기준'],
+        exercise_count=8, exercise_page=17, answer_page=18, glossary_page=19, reference_page=21,
+        intro='재고를 미리 확보하는 선택과 초과근무 허가 예약을 네 시나리오에서 비교한다. 평균비용과 비용 상위 25%의 평균을 '
+              '계산해 꼬리비용 한도를 지키는 계획을 고르고, 배송 제약과 계산 비용을 고객 수용 기준에 연결한다.'),
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -816,10 +833,11 @@ def course_page(units, english=False):
 {l027_review_scope(english)}
 {l028_review_scope(english)}
 {l029_review_scope(english)}
+<p>{'L030 connects scenario costs and delivery constraints to the client’s acceptance criteria. The supplementary code and results state the scope of the separate classical checks.' if english else 'L030은 시나리오별 비용과 납기 조건을 고객 수용 기준에 연결합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · Client capstone on optimization and supply chains (planned)."
+        future = f"{PLANNED_NEXT['id']} · Financial models, risk-neutral expectations and Monte Carlo (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
@@ -838,6 +856,7 @@ def course_page(units, english=False):
 {l027_review_scope(english)}
 {l028_review_scope(english)}
 {l029_review_scope(english)}
+<p>{'L030 connects scenario costs and delivery constraints to the client’s acceptance criteria. The supplementary code and results state the scope of the separate classical checks.' if english else 'L030은 시나리오별 비용과 납기 조건을 고객 수용 기준에 연결합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -870,6 +889,7 @@ def course_page(units, english=False):
 <section><h2>{'L027 independent classical checks' if english else 'L027 별도 고전 검산'}</h2><p>{'Check objective and success probabilities and the cost of reaching a target on a four-bit graph.' if english else '네 비트 그래프에서 비용 기댓값과 성공 확률, 목표에 이르는 데 드는 비용을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l027.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/recompute_l027_input.json">{'Numerical input' if english else '수치 입력'}</a> · <a href="{prefix}labs/results/l027-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L028 independent classical checks' if english else 'L028 별도 고전 검산'}</h2><p>{'Check exact supply-chain costs, binary penalties and recovery of the original quantities.' if english else '공급망 비용과 이진 벌점을 정확히 계산하고 원래 물량이 복원되는지 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l028.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l028-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L029 independent classical checks' if english else 'L029 별도 고전 검산'}</h2><p>{'Check routes, shared-dock schedules, lower bounds and exact binary penalties.' if english else '경로와 상차 일정을 검산하고 최적성 하한과 이진 벌점을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l029.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l029-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L030 independent classical checks' if english else 'L030 별도 고전 검산'}</h2><p>{'Compare mean and tail costs across the four scenarios and check the client’s acceptance criteria.' if english else '네 시나리오에서 평균비용과 꼬리비용을 비교하고 고객 수용 기준을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l030.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l030-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -929,6 +949,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l028-independent-classical-checks.json', dist / 'labs/results/l028-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l029.py', dist / 'labs/recompute_l029.py')
     shutil.copyfile(ROOT / 'reports/l029-independent-classical-checks.json', dist / 'labs/results/l029-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l030.py', dist / 'labs/recompute_l030.py')
+    shutil.copyfile(ROOT / 'reports/l030-independent-classical-checks.json', dist / 'labs/results/l030-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')
