@@ -180,6 +180,44 @@ class PayloadBudgetTests(unittest.TestCase):
         self.assertEqual(calendar["max_cold_initial_plus_calendar_gzip_bytes"], expected + 5_000)
         self.assertEqual(page["gzip_bytes"], compressed(self.site / name) + compressed(self.site / "assets/briefings.js"))
 
+    def test_calendar_reference_rebinds_real_reader_config_to_exact_old_html(self):
+        import copy
+        from scripts.reader_engagement_publish import enrich_html
+        from scripts.site_payload_budget import CALENDAR_INLINE_REFERENCE, compressed
+        name, payload, _, _, _ = self.calendar_fixture()
+        page = self.site / name
+        new_base = '<html><head></head><body>' + page.read_text() + '</body></html>'
+        projected = copy.deepcopy(payload)
+        for key in ("href", "editorial_href", "editorial_en_href"):
+            projected["document_columns"][key] = [None if value is None else "../../../" + value for value in projected["document_columns"][key]]
+        inline = json.dumps(projected, ensure_ascii=False, separators=(",", ":")).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+        old_base = new_base[:new_base.index('id="briefing-data">') + len('id="briefing-data">')] + inline + new_base[new_base.index('</script>'):]
+        old_base = old_base.replace('assets/briefings.js?v=000000000000', 'assets/briefings.js?v=' + CALENDAR_INLINE_REFERENCE["loader_sha256"][:12])
+        versions = {}
+        for asset in ("reader-activity.css", "reader-engagement.css", "reader-activity.js", "reader-engagement.js", "reader-updates.js"):
+            (self.site / "assets" / asset).write_text("/* fixture " + asset + " */")
+            versions[asset] = hashlib.sha256(asset.encode()).hexdigest()[:12]
+        (self.site / "app.webmanifest").write_text('{}')
+        actual_old = enrich_html(old_base, name, None, asset_versions=versions)
+        actual_new = enrich_html(new_base, name, None, asset_versions=versions)
+        self.assertNotEqual(actual_old, actual_new)
+        page.write_text(actual_new)
+        report = page_payload(self.site, name)
+        other = sum(compressed(self.site / path) for path in report["local_files"]
+                    if path not in {name, "assets/briefings.js"})
+        reconstructed_html_gzip = (report["briefing_calendar"]["same_source_inline_initial_gzip_bytes"]
+                                   - other - CALENDAR_INLINE_REFERENCE["loader_gzip_bytes"])
+        self.assertEqual(reconstructed_html_gzip, len(gzip.compress(actual_old.encode("utf-8"), mtime=0)))
+        # Ambiguous or malformed enrichment must not silently become a reference.
+        config = actual_new[actual_new.index('<script type="application/json" id="reader-engagement-config">'):]
+        config = config[:config.index('</script>') + len('</script>')]
+        for malformed in (actual_new.replace('</body>', config + '</body>'),
+                          actual_new.replace(config, '<script type="application/json" id="reader-engagement-config">{broken}</script>'),
+                          actual_new.replace(config, '<script type="application/json" id="reader-engagement-config">{}</script>')):
+            with self.subTest(malformed=malformed[-100:]), self.assertRaisesRegex(ValueError, "reader engagement"):
+                page.write_text(malformed)
+                page_payload(self.site, name)
+
     def test_calendar_cold_budget_counts_new_loader_growth_independently_of_initial_cap(self):
         import random
         name, _, _, _, _ = self.calendar_fixture()

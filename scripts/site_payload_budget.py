@@ -192,6 +192,31 @@ def page_payload(site: Path, relative: str) -> dict:
             loader = (site / "assets/briefings.js").resolve()
             if replaced != 1 or scripts != 1 or loader not in local:
                 raise ValueError("Calendar reference requires the generated briefing loader and single descriptor")
+            # Enrichment binds pageVersion to the undecorated HTML. Restore that
+            # binding too; retaining the new stub's digest changes old HTML bytes.
+            config_pattern = r'(<script\b(?=[^>]*\bid=[\"\x27]reader-engagement-config[\"\x27])[^>]*>)(.*?)(</script\s*>)'
+            config_starts = re.findall(r'<script\b(?=[^>]*\bid=[\"\x27]reader-engagement-config[\"\x27])[^>]*>', old_markup, flags=re.I)
+            configs = list(re.finditer(config_pattern, old_markup, flags=re.I | re.S))
+            if len(config_starts) > 1 or len(configs) != len(config_starts):
+                raise ValueError("Invalid or duplicate reader engagement config in calendar reference")
+            if configs:
+                try:
+                    from .reader_engagement_publish import json_script, strip_engagement
+                except ImportError:
+                    from reader_engagement_publish import json_script, strip_engagement
+                match = configs[0]
+                try:
+                    config = json.loads(match[2])
+                except (ValueError, TypeError) as error:
+                    raise ValueError("Invalid reader engagement config in calendar reference") from error
+                if (not isinstance(config, dict) or not isinstance(config.get("pageVersion"), str)
+                        or not re.fullmatch(r"[a-f0-9]{64}", config["pageVersion"])):
+                    raise ValueError("Invalid reader engagement pageVersion in calendar reference")
+                undecorated = strip_engagement(old_markup)
+                if re.search(config_pattern, undecorated, flags=re.I | re.S):
+                    raise ValueError("Reader engagement config is outside its generated block")
+                config["pageVersion"] = hashlib.sha256(undecorated.encode("utf-8")).hexdigest()
+                old_markup = old_markup[:match.start(2)] + json_script(config) + old_markup[match.end(2):]
             old_initial = (len(gzip.compress(old_markup.encode("utf-8"), mtime=0))
                            + sum(compressed(path) for path in local if path not in {page.resolve(), loader})
                            + CALENDAR_INLINE_REFERENCE["loader_gzip_bytes"])
