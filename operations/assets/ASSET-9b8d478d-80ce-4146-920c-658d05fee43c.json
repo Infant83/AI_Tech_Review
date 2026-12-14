@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "ASSET-9b8d478d-80ce-4146-920c-658d05fee43c",
-  "record_version": 2,
+  "record_version": 3,
   "asset_key": "public-site",
   "name": "공개 웹저널과 PDF 리더",
   "status": "active",
@@ -16,7 +16,11 @@
   ],
   "source_references": [
     "PUBLICATION_WORKFLOW.md",
-    "SITE_OPERATIONS.md"
+    "SITE_OPERATIONS.md",
+    "scripts/site_search_lzma.py",
+    "scripts/public_assets/lzma-js-provenance.json",
+    "scripts/public_assets/lzma-js-LICENSE.txt",
+    "operations/decisions/DEC-c4cc039e-d2ad-425f-b394-7fb21fe3f08d.md"
   ],
   "access_boundary": "공개 읽기; 관리·쓰기 권한은 별도 API와 CI에서 검사",
   "verification": {
@@ -27,11 +31,36 @@
     "not_verified": [
       "도메인 공급자 계정 권한 전체",
       "CSP 호환성·위협 범위 전체"
-    ]
+    ],
+    "search_v5_20261215": {
+      "source_revision": "3a85aeed75919f184a2c7c4ab51ddfac69fd1211",
+      "implementation_source": "8de9eb9151f2d276be37f8732e9aa9033265f4ae",
+      "run_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
+      "state": "normal_main_four_jobs_actual_HTTPS_public_Chrome_verified",
+      "component": "Pinned MIT LZMA-JS2.3.2 locally maintained bounded byte decoder fork; Pythonstdlib offline encoder; same-origin static Worker",
+      "trust_boundary": "Public unsigned compressed envelope -> compressed length/SHA and bounded header -> byte dictionary/output/finite operations/actual EOS -> exact raw length/SHA (Worker and parent) -> fatalUTF8 and unchanged v3 semantic bounds; digest is not publisher authentication",
+      "limits": {
+        "dictionary_bytes": 1048576,
+        "raw_and_compressed_each_max_bytes": 2097152,
+        "operations": 134217728,
+        "Worker_deadline_ms": 15000
+      },
+      "retained_compatibility": "Existing v1-v3 plus exact public7313 v4 snapshot and runtime pins; newest pages select v5; no automatic cross-format fallback",
+      "service_permissions_or_runtime_npm_install_added": false,
+      "scope_limits": [
+        "No complete CSP/provider permissions or vulnerability database audit claim",
+        "No independent browser-wide process heap or total-pipeline15s guarantee",
+        "Real-device latency and non-Chrome portability remain unverified"
+      ],
+      "checked_at": "2026-12-14T22:03:23.882387+00:00",
+      "normal_CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49401613412",
+      "public_binary_assets_exact": true,
+      "real_devices_and_other_browser_engines_verified": false
+    }
   },
   "lifecycle": {
     "retirement_trigger": "기능 종료·서비스 대체 시 의존 관계·데이터 보존·권한 회수를 확인",
     "recovery_reference": "SITE_OPERATIONS.md"
   },
-  "updated_at": "2026-11-09T01:46:51Z"
+  "updated_at": "2026-12-14T22:08:47.938484+00:00"
 }

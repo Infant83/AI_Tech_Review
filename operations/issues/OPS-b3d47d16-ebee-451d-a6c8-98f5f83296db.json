@@ -2,12 +2,12 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 33,
+  "record_version": 34,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-14T21:49:54.964403+00:00",
-  "status": "in_progress",
+  "updated_at": "2026-12-14T22:08:47.938484+00:00",
+  "status": "observing",
   "priority": "P1",
   "source": {
     "kind": "publication_validation",
@@ -118,10 +118,12 @@
       "375bf5aaf0376e0f434d561d726e23dedf31c228",
       "291de7f4f523ca9420f666f81d426cce8b92c1e5",
       "e87873bf0656033ff5240de8067266a09c8bff73",
-      "19b6423df530b92452752baa49fc3fb1e5b847fe"
+      "19b6423df530b92452752baa49fc3fb1e5b847fe",
+      "8de9eb9151f2d276be37f8732e9aa9033265f4ae",
+      "3a85aeed75919f184a2c7c4ab51ddfac69fd1211"
     ],
-    "candidate_reference": "operations/runs/20261214T093031Z-5e839897-9cbf-4d51-8d05-4d2a615e4437.md",
-    "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49265388501",
+    "candidate_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
+    "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49401613412",
     "recurrence_20261128": {
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
       "events": [
@@ -410,13 +412,25 @@
       "base_revision": "34f67c61b5f473f40cb1e04164efd37ec9f0e248",
       "branch": "codex/search-capacity-prototype-20261215",
       "workspace": "managed:public-media-versioning/tech-review",
-      "state": "full_candidate_exact_CI_and_local_Chrome_passed_normal_integration_pending",
+      "state": "accepted_into_main3a85_delivery_verified_separately",
       "decision_reference": "operations/decisions/DEC-c4cc039e-d2ad-425f-b394-7fb21fe3f08d.md",
       "run_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md"
+    },
+    "lzma_v5_delivery_20261215": {
+      "source_revision": "3a85aeed75919f184a2c7c4ab51ddfac69fd1211",
+      "implementation_source_revision": "8de9eb9151f2d276be37f8732e9aa9033265f4ae",
+      "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49401613412",
+      "run_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
+      "state": "deployed_verified"
+    },
+    "previous_current_deployment_reference_before_v5": {
+      "revision": "3a85aeed75919f184a2c7c4ab51ddfac69fd1211",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/change/deployment_reference"
     }
   },
   "verification": {
-    "status": "v5_candidate_validation_current7313_v4_headroom42",
+    "status": "v5_normal_main_deployed_four_jobs_HTTPS_public_Chrome_verified",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -1457,14 +1471,52 @@
         "own_preview_server_stopped": true,
         "production_browser_not_yet_complete": true
       },
-      "actual_v5_publication_complete": false
+      "actual_v5_publication_complete": false,
+      "scope": "Candidate before main3a85: publication_complete false is the state at that check; superseded by verification/lzma_v5_delivery_20261215."
+    },
+    "lzma_v5_delivery_20261215": {
+      "source_revision": "3a85aeed75919f184a2c7c4ab51ddfac69fd1211",
+      "implementation_source_revision": "8de9eb9151f2d276be37f8732e9aa9033265f4ae",
+      "normal_CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49401613412",
+      "attempt": 1,
+      "four_jobs_success": true,
+      "source_bound_small_validation_passed": true,
+      "validation_ZIP_bytes": 7480,
+      "validation_ZIP_SHA256": "23f5b92778a03406311eab44a8c2e0bfbfc5edf08761270379e7d314a901ad92",
+      "active_format": "v5",
+      "active_gzip_bytes": 95413,
+      "active_hard_headroom_bytes": 4587,
+      "active_review98000_headroom_bytes": 2587,
+      "retained_v4_generic_max_gzip_bytes": 99958,
+      "initial_92_pages_max_gzip_bytes": 68682,
+      "calendar_deferred_gzip_bytes": 35173,
+      "max_cold_gzip_bytes": 103855,
+      "max_same_source_inline_cold_growth_bytes": 3724,
+      "all_existing_gates_unchanged_and_passed": true,
+      "actual_HTTPS_checked_at": "2026-12-14T22:01:45.593834+00:00",
+      "public_Chrome_checked_at": "2026-12-14T22:03:23.882387+00:00",
+      "release_SHA256": "6bd0b7e57916783dd8167bbcda7ea681077e78d61c575cb4d9cfbfc0381259bb",
+      "catalog_SHA256": "19c6c036735fcca4275c29bc3edd31e0c6c5392295f0f4fbbb68d3b707bafcbe",
+      "PDF_paths_preserved": 402,
+      "edition_paths_preserved": 30,
+      "reviews_study_paths_preserved": 2029,
+      "catalog_articles_unchanged": 113,
+      "reader_update_articles_unchanged": 248,
+      "preserved_v3_raw_bytes": 276661,
+      "preserved_v3_raw_SHA256": "d44bf370e415f44d6e7082efc1cb6e29c4523535491581ed7027838522a47423",
+      "public_Chrome_KO1280_EN320": true,
+      "profile_excluded_before_navigation": true,
+      "public_Chrome_closed": true,
+      "real_devices_other_engines_network_latency_verified": false,
+      "run_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
+      "decision_reference": "operations/decisions/DEC-c4cc039e-d2ad-425f-b394-7fb21fe3f08d.md"
     }
   },
   "observation": {
-    "status": "v5_candidate_validation_current7313_v4_headroom42",
-    "period": "2026-12-15 05:30 round; current7313 and separate8de9 candidate",
+    "status": "v5_normal_main_deployed_four_jobs_HTTPS_public_Chrome_verified",
+    "period": "2026-12-15 05:30 round; normal3a85 publicv5 verified",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "현재 공개7313의 v4는99,958B/여유42B다. 독립 검증한 LZMA v5 소스8de9의 전체 후보 검증을 진행하며 기존 v1–v4·원본·검색 값을 보존한다. 새 후보의 공개 배포는 아직 완료하지 않았다.",
+    "result": "검색v5의 정상main3a85 네 작업·HTTPS·공개 한영 Chrome을 확인했다. active95,413B/하드여유4,587B와 동결v4 max99,958B를 구분한다. 기존402PDF/30판본·원값/순위·갱신/카탈로그를 보존했고 장기 성장·실기기는 미확인이다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1579,22 +1631,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "8de9 코드·전체 후보·정확 CI·로컬 Chrome을 통과했다. 최신main34f67/공개7313 인수 뒤 기존 단일 정상main 경로로 통합하고 네 작업·HTTPS·공개 Chrome을 확인한다.07:30 경계 미완료는 기존13:30에 정확 위치로 잇는다.",
+  "next_action": "기존12/15 13:30에 새 CI·게시·캐시와 active v5 성장을 관찰해 우선순위를 재평가한다. active98,000B 검토선/100,000B hard와 동결v4 max를 구분한다. 새 이상이 없으면 관리 입력 consumer·미수행 주간 구조 검토를 기존 순서로 잇는다. 실기기/다른 엔진·장기 성장/전체 저장 경고는 남기고 동일 빌드/게시를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "v5_validated_normal_integration_current_public_v4",
+    "state": "v5_deployed_observation_before_existing_midday_queue",
     "current_scheduled_step_at": "2026-12-15T05:30:00+09:00",
     "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
     "next_review_at": "2026-12-15T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "8de9 코드·전체 후보·정확 CI·로컬 Chrome을 통과했다. 최신main34f67/공개7313 인수 뒤 기존 단일 정상main 경로로 통합하고 네 작업·HTTPS·공개 Chrome을 확인한다.07:30 경계 미완료는 기존13:30에 정확 위치로 잇는다.",
+    "scheduled_step": "기존12/15 13:30에 새 CI·게시·캐시와 active v5 성장을 관찰해 우선순위를 재평가한다. active98,000B 검토선/100,000B hard와 동결v4 max를 구분한다. 새 이상이 없으면 관리 입력 consumer·미수행 주간 구조 검토를 기존 순서로 잇는다. 실기기/다른 엔진·장기 성장/전체 저장 경고는 남기고 동일 빌드/게시를 반복하지 않는다.",
     "run_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
     "replan_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
-    "replan_reason": "새7313 v4여유42B와 DRB 로컬 재발로 기존 P1을 유지한다. 같은 기존 회차의 구현·검증을 이어가며 미완료는13:30으로 연결한다.",
+    "replan_reason": "05:30 회차 안에 v5 구현·독립/전체 후보·정확 CI·통합·실제 공개 확인을 마쳤다. 다음13:30은 짧은 P1 관찰/재평가 뒤 기존 관리·주간 구조 작업을 잇는다. 과거 미수행과 검증 요건은 유지한다.",
     "next_planning_reassessment_at": "2026-12-15T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "Bounded v5 candidate; live remainsv4 until normal publication verified."
+    "current_scheduled_step_scope": "Normal3a85 verified; existing13:30 observation/planning and downstream queue remain."
   },
   "historical_tuple_v2_acceptance_criteria": [
     "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",
