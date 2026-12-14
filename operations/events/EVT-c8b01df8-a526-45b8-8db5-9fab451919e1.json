@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "EVT-c8b01df8-a526-45b8-8db5-9fab451919e1",
+  "issue_id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
+  "created_at": "2026-12-13T23:31:30.295185+00:00",
+  "base_record_version": 92,
+  "observation": "12/14 08:26 구간 밖 지연 수신에서 새 DRB sourcef8d3ef0의 CI48575877742 attempt1을 확인했다. build·deploy·notify-readers 및 새 복구 사본 검증/패키징·업로드는 성공했고, keep3 단계는 metadata_changed로 부분 중단됐다. 원 CI는 정리 대상 artifact16121735562의 삭제 시도/완료1개와 불확정 삭제0을 기록한다. 현재 publication-recovery 목록은 광고/수집4행으로 일치하며 모두 미만료이고 최신3개(sourcef8d3/092/d8)의 metadata가 존재한다. 이는23:29UTC의 읽기 전용 snapshot이며 새 삭제/수선/복원 실행은 아니다. 현재 HTTPS release/catalog200·sourcef8d3를 확인했다. Noether의 별도 완료 기록은 원092 게시/backup 검증을 재사용하되 원실패 수선·최신3개 정리는 미완료로 보존한다. DRB 원실패를 다른 성공으로 덮거나 keep3 완료로 처리하지 않는다.",
+  "evidence": [
+    "https://github.com/Infant83/AI_Tech_Review/actions/runs/48575877742",
+    "https://github.com/Infant83/AI_Tech_Review/commit/f8d3ef01c2264dbb31a0b8536a81506c1573ee09",
+    "operations/events/EVT-77570bfb-9702-42e7-a52a-c8c469befab1.json",
+    "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json"
+  ],
+  "proposed_next_action": "다음 기존12/14 13:30에 실제 시간/동시 진행을 확인하고 기존 CI·복구 보존 일감과 이전 Noether 이벤트를 함께 통합한다. 현재/이전 source·run·artifact를 보존한 새 전체 metadata와 완전성/현재 사본 보호를 재확인한 뒤 기존 keep3 후처리를 판단한다. 원CI 전체 재실행이나 기준 완화로 해결하지 않는다. metadata_changed의 지속 원인과 게시 동시성·공급자 목록 일관성은 미확정이다. 새 공개f8d3의 검색 용량/소형 검증을 우선 확인하며 d8/092의 옛 수치를 현재로 재사용하지 않는다. 기존 게시물의 과학 내용·발행 판단은 편집부(AEDAUT), 기술 후처리는 운영팀(ADOPT) 담당으로 유지한다."
+}

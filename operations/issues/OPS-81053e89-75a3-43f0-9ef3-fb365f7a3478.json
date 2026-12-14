@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 13,
+  "record_version": 14,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-08T10:24:28.645865+00:00",
+  "updated_at": "2026-12-14T04:43:17.029022+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -129,7 +129,7 @@
         "현재상태·권한·담당·완료조건·현재검증/복구·다음행동/일정 유지",
         "현재파일과이력을합쳐이전전체키값정확복원, 누락/중복이동0, 링크/소비경로 검증"
       ],
-      "next_review_at": "2026-12-09T05:30:00+09:00",
+      "next_review_at": "2026-12-15T18:30:00+09:00",
       "preliminary_readonly_20261206": {
         "run_reference": "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
         "state": "preparation_only_no_migration_or_formal_review",
@@ -240,7 +240,7 @@
     }
   },
   "verification": {
-    "status": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+    "status": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다.",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
@@ -332,37 +332,42 @@
       "post_source_public_revision": "d8ed129ffdb532d83a6f4de3fb9837df08da7d8a",
       "post_source_release_catalog_bytes_unchanged": true,
       "push_workflow_runs_at_source_check": 0
+    },
+    "midday_20261214": {
+      "run_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md",
+      "scope": "Current source-bound normal-CI reconciliation and proposed P1 scope; no new runtime/site deployment or full backup restore by ADOPT.",
+      "existing_source_proofs_reused_not_rerun": true
     }
   },
   "observation": {
-    "status": "12/8 저녁 목표 판본 조회 검증·운영 인수",
-    "period": "2026-12-08T10:24:28.645865+00:00",
-    "result": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+    "status": "12/14 정오 · 미완료 인계 통합과 기간 묶음 계약 유지",
+    "period": "2026-12-14T04:43:17.029022+00:00",
+    "result": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다.",
     "previous_current_reference": {
       "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md"
+    "run_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
+  "next_action": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
     "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-09T05:30:00+09:00",
-    "next_review_at": "2026-12-09T05:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-09T05:30:00+09:00",
-    "scheduled_step": "기존 v1을 보존한 별도 목표 판본 v2·33검사와 실제 두 source 조회/역변환11건·별도20검증을 통과했다. FCC의 완료된 evening분기만 H2로 옮기고 A2→B2→C2를 봉인했다. 현재 source/참조를 과거 값과 섞지 않는다. 정확4cf 후보의 원격CI build·필수단계 성공/게시3작업 skip을 확인했다. source-only main67ea 인수와 공개d8 metadata 불변을 확인했다. 다음05:30 운영 사용과 누락을 확인하고 세 번째 cut·큰3JSON/DEC 확대는 후속 계약으로 둔다. RAM/토큰/속도 절감은 측정하지 않았다.",
-    "run_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
-    "replan_reference": "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md",
-    "replan_reason": "18:30에 두 원판본 조회와 작은 실제 이관을 검증했다. 관리 consumer/bridge는 다음 기존05:30 새 위험 확인 뒤 재개하고 기록의 추가 확대는 별도 계약으로 둔다."
+    "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
+    "next_review_at": "2026-12-15T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-15T18:30:00+09:00",
+    "scheduled_step": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다.",
+    "run_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md",
+    "replan_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md",
+    "replan_reason": "구간 밖 관찰을 실제 정상 보존 성공과 통합했고 새 초기/검색 여유372/553B를 P1로 우선한다. 지난 목표는 미수행으로 보존하고 기존 회차 안에서 다음 계획/검토를 연결한다."
   }
 }
