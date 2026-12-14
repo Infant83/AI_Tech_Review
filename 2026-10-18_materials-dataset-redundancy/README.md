@@ -1,6 +1,14 @@
 # OMat24 데이터 중복성과 학습 집합 압축
 
-2026년 10월 19일 발행하는 한영 AI Tech Review 패키지다. 한국어를 기본 언어로 제공하며, 두 언어의 완전한 리뷰 PDF를 문서 아카이브에도 등록한다. 검토 대상은 Moerman·Poltavsky·Charkin-Gorbulin·Tkatchenko의 [arXiv:2610.14392v1](https://arxiv.org/abs/2610.14392v1)이다.
+2026년 10월 19일 발행한 한영 AI Tech Review 패키지다. 한국어를 기본 언어로 제공하며, 두 언어의 완전한 리뷰 PDF를 문서 아카이브에도 등록한다. 검토 대상은 Moerman·Poltavsky·Charkin-Gorbulin·Tkatchenko의 [arXiv:2610.14392v1](https://arxiv.org/abs/2610.14392v1)이다.
+
+## 2026-12-15 편집 개정
+
+Agentic Tech Review Letters의 편집부(AEDAUT)가 환경 토큰·에너지면 곡률·힘 오차 지표의 설명을 다듬고, 무작위 추출의 원소 포함 절차와 Li 평가의 모델별 수렴 집합을 명확히 했다. 원 발행일과 근거 기준일은 2026-10-19로 유지하며, 원출처 재대조일은 2026-12-14 UTC다. 기존 수치·표지·도표·제목·허브 요약은 유지한다. 본문·캡션의 최초 인용 순서에 따라 여섯 APS 참고문헌을 연결하고, 정식 출판 서지와 해당 소프트웨어 판본의 제작자 크레딧을 확인했다.
+
+이번 개정의 실제 대화별 설정은 `artifacts/ai-model-provenance-20261215.json`에 기록했다. 편집·출력·게시 통합은 `root`, 독립 원출처·수치·서지 대조는 `legacy1215_preflight`, 독립 한영 문체·PDF 페이지 감수는 `omat24_prose_audit`, 읽기 전용 게시 경로 사전 확인은 `omat24_build_route`가 수행했다. 원 작성 모델의 미보존 기록과 원 제작 역할은 보존하며, 새 모델 학습·DFT·MD·사람 독자 실험은 수행하지 않았다.
+
+개정 PDF는 한국어 6쪽·영어 7쪽이다. 13쪽 전체를 각각 렌더링해 별도 에이전트가 실제로 열어 보았고, 표·차트·참고문헌·공개정보·쪽수에서 잘림과 겹침을 발견하지 못했다. 기존 원판은 아카이브의 내용 해시 주소로 보존한다. 후보·배포·실제 공개 확인 상태는 [순차 개편 기록](../.automation/writing-reviews/legacy-refresh/2026-12-15-omat24/README.md)에 구분해 남긴다.
 
 - [한국어 리뷰](https://infant83.github.io/AI_Tech_Review/reviews/2026-10-18_materials-dataset-redundancy/)
 - [English edition](https://infant83.github.io/AI_Tech_Review/reviews/2026-10-18_materials-dataset-redundancy/en/)
@@ -9,8 +17,8 @@
 ## 패키지 구성
 
 - `reports/review_ko.md`, `reports/review_en.md`: 본문 원고.
-- `dist/index.html`, `dist/review_ko.pdf`: 한국어 HTML과 5쪽 PDF.
-- `dist/en/index.html`, `dist/en/review_en.pdf`: 영어 HTML과 6쪽 PDF.
+- `dist/index.html`, `dist/review_ko.pdf`: 개정 한국어 HTML과 6쪽 PDF.
+- `dist/en/index.html`, `dist/en/review_en.pdf`: 개정 영어 HTML과 7쪽 PDF.
 - `dist/review_ko.md`, `dist/en/review_en.md`: 작성·검증 공시를 포함한 Markdown 배포본.
 - `artifacts/hero.webp`: 내장 imagegen으로 생성한 개념 표지. 실제 원자 구조나 정량 결과가 아니다.
 - `artifacts/force_mae_ko.svg`, `artifacts/force_mae_en.svg`: 저자 공개 CSV의 벌크 힘 성분 MAE를 재도식화한 결정론적 도표.
