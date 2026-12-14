@@ -151,10 +151,11 @@
       ? (en ? 'Calendar data could not be verified. The published list and links remain available. ' : '달력 자료를 확인하지 못했습니다. 기존 목록과 링크는 계속 사용할 수 있습니다. ')
       : (en ? 'Loading calendar data…' : '달력 자료를 읽고 있습니다…')));
     if (!failed) return;
-    const retry = element('button', '', en ? 'Retry calendar' : '달력 다시 읽기'); retry.type = 'button';
+    const retry = element('button', 'briefing-clear-search', en ? 'Retry calendar' : '달력 다시 읽기'); retry.type = 'button';
     retry.addEventListener('click', () => activate(true));
-    const reopen = element('a', '', en ? 'Reopen page with this selection' : '현재 선택으로 페이지 다시 열기');
+    const reopen = element('a', 'briefing-clear-search', en ? 'Reopen page with this selection' : '현재 선택으로 페이지 다시 열기');
     reopen.href = selectionURL(true).href;
+    reopen.style.display = 'inline-flex'; reopen.style.alignItems = 'center';
     status.append(retry, document.createTextNode(' '), reopen);
   };
   const load = async retry => {
