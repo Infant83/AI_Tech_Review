@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "ASSET-a15d4863-0120-4c81-8962-7ff5bc0c94e7",
-  "record_version": 2,
+  "record_version": 3,
   "asset_key": "agent-execution",
   "name": "운영·편집 에이전트 실행 환경",
   "status": "configured",
@@ -15,7 +15,10 @@
   "source_references": [
     "AGENTS.md",
     "DEVELOPMENT_OPERATIONS_POLICY.md",
-    "SECURITY_OPERATIONS.md"
+    "SECURITY_OPERATIONS.md",
+    "scripts/admin_source_candidate.py",
+    "tests/test_admin_source_candidate.py",
+    "operations/decisions/DEC-6a6a8c89-6813-483a-8448-0ac0e2d3f3a0.md"
   ],
   "access_boundary": "사용자 지시와 외부 자료를 구분; 원시 문맥·세션·로그는 Git·공개 산출물에서 제외",
   "verification": {
@@ -26,11 +29,25 @@
     "not_verified": [
       "호스트·앱 부재 시 연속 실행",
       "모든 외부 연결 권한·수명주기 전수 감사"
-    ]
+    ],
+    "source_candidate_v2_20261215": {
+      "state": "operator_only_memory_consumer_exact_CI_passed_source_integrated",
+      "source_revision": "b80bff14a98082d0bdc3d310cf3fb33b95e60f87",
+      "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+      "same_outer_read_deadline_and_final_live_validation": true,
+      "private_full_evidence_and_one_candidate": "Never publish the returned bytes or treat a digest as authority",
+      "source_store_Git_writes": 0,
+      "old_maps_limits_None_selectors_unchanged": true,
+      "loaded_code_fence_or_whole_host_connection_audit_complete": false,
+      "operational_root_namespace_writer_HTTP_enabled_by_this_component": false,
+      "remote_control_changes_by_this_task": false,
+      "candidate_CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49513506743",
+      "candidate_CI_publication_three_skipped": true
+    }
   },
   "lifecycle": {
     "retirement_trigger": "기능 종료·서비스 대체 시 의존 관계·데이터 보존·권한 회수를 확인",
     "recovery_reference": "SITE_OPERATIONS.md"
   },
-  "updated_at": "2026-11-09T01:46:51Z"
+  "updated_at": "2026-12-15T10:03:41.324779+00:00"
 }

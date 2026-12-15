@@ -47,6 +47,8 @@
 
 12/15 새벽은 [LZMA v5 한정 계약](operations/decisions/DEC-c4cc039e-d2ad-425f-b394-7fb21fe3f08d.md)의8de9 구현·독립/전체 후보·비main CI 뒤 정상3a85 네 작업·실제 HTTPS·공개 한영 Chrome을 확인했다. active95,413B/여유4,587B·초기68,682B이며 원값/순위·v1–v4·402PDF/30판본과 갱신 연결을 보존했다. generic max99,958B는 동결v4다. 전체 용량·장기 성장·실기기/다른 엔진은 미확인으로 남기고 다음13:30 새 관찰/재평가 뒤 기존 관리·주간 구조 과제를 잇는다. [완료 인계](operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md)를 따른다.
 
+12/15 저녁은 [관리 메모리 후보 소비 계약](operations/decisions/DEC-6a6a8c89-6813-483a-8448-0ac0e2d3f3a0.md)에 따라 원 frozen 수명의 전체근거와 등록 한 후보를 연결하는 b80b 두 파일을 구현했다. 누적97 unique 검사 사슬·독립 감수와 현재 source의 무제출/무변경 proof를 통과했고 정확 CI를 통과해 source-only로 인수한다. 운영 source/store/Git 쓰기·root/namespace·전체bridge/접수/API/발행은미활성이다. 다음기존05:30 후속 계약과13:30 계획은 [이번 인계](operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md)에 연결한다.
+
 구체적인 과제별 착수·검토 목표·선행 조건·지연 조정은 [운영 일정표](operations/SCHEDULE.md)에서 관리한다. 아래 공수는 초기 작업량 추정이며 이번 주의 제품 완료 납기가 아니다.
 
 ## 첫 실행에서 할 일

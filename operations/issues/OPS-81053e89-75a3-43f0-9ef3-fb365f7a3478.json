@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 15,
+  "record_version": 16,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-15T04:28:46.393881+00:00",
+  "updated_at": "2026-12-15T10:03:41.324779+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -240,7 +240,7 @@
     }
   },
   "verification": {
-    "status": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다.",
+    "status": "existing_v1_v2_two_source_evidence_preserved_period_cohort_unstarted",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
@@ -369,38 +369,56 @@
       "public_release_metadata_only": true,
       "next_existing_slot": "2026-12-15T18:30:00+09:00",
       "no_heavy_or_new_scheduler_or_wait_loop": true
+    },
+    "evening_20261215": {
+      "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+      "primary_admin_consumer_taken": true,
+      "new_period_cohort_contract_or_migration_started": false,
+      "old_v1_v2_and_two_source_33test_evidence_preserved": true,
+      "next_review": "2026-12-16T05:30:00+09:00",
+      "next_formal_planning": "2026-12-16T13:30:00+09:00"
+    },
+    "previous_current_summary_before_evening_20261215": {
+      "revision": "368c7b656d6218af55961adc3dcb870a3f9f41c1",
+      "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+      "pointers": [
+        "/verification/status",
+        "/observation/status",
+        "/observation/period",
+        "/observation/result"
+      ]
     }
   },
   "observation": {
-    "status": "12/14 정오 · 미완료 인계 통합과 기간 묶음 계약 유지",
-    "period": "2026-12-14T04:43:17.029022+00:00",
-    "result": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다.",
+    "status": "12/15 저녁 · 선접수 관리consumer 완료와 기간묶음 미착수 인계",
+    "period": "2026-12-15 18:30 round",
+    "result": "기존v1/v2·두원판본/33검사 근거는 유지했다. 이번주요구현은관리consumer로서새기간묶음/추가이관/일반계보/큰JSON·DEC분리는미착수다. 다음12/16 05:30 착수가능성·13:30 반복순연/정식우선순위를재평가하며 실제RAM/토큰/속도효과는미측정이다.",
     "previous_current_reference": {
       "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md"
+    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "기존18:30에 관리 계획 선행을 확인한 뒤 완료 기간 묶음 계약의 착수 가능성을 재평가한다. 주요 구현은 한 과제씩이며 미착수 시 다음12/16 05:30에서 재검토한다. v1/v2·두 원판본/33검사와 미실행 추가 이관을 유지한다.",
+  "next_action": "이번18:30은 기존순서의 관리consumer 구현·검증/통합을 주요 작업으로 수행해 기간묶음은 미착수다. 다음기존12/16 05:30에 관리후속과 착수가능성을 검토하고 반복순연/기간묶음의 정식우선순위는13:30에 재평가한다. v1/v2·두 원판본/33검사·미실행 추가이관/일반계보를 보존한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
     "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
-    "next_review_at": "2026-12-15T18:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-15T18:30:00+09:00",
-    "scheduled_step": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다.",
-    "run_reference": "operations/runs/20261215T042846Z-4b155ad5-300c-4afc-b414-040d5620ec1d.md",
-    "replan_reference": "operations/runs/20261215T042846Z-4b155ad5-300c-4afc-b414-040d5620ec1d.md",
-    "replan_reason": "13:25 조기 기동은13:30 배정 구간 전이므로 경량 조회·체크포인트만 남겼다.13:30 수행/누락 완료를 소급 기록하지 않고 무거운 작업은 기존18:30에 재개한다. 동일 슬롯의 주요 과제는 기존 순서 한 개씩이며 검증·권한은 유지한다.",
+    "next_scheduled_step_at": "2026-12-16T13:30:00+09:00",
+    "next_review_at": "2026-12-16T05:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-16T13:30:00+09:00",
+    "scheduled_step": "이번18:30은 기존순서의 관리consumer 구현·검증/통합을 주요 작업으로 수행해 기간묶음은 미착수다. 다음기존12/16 05:30에 관리후속과 착수가능성을 검토하고 반복순연/기간묶음의 정식우선순위는13:30에 재평가한다. v1/v2·두 원판본/33검사·미실행 추가이관/일반계보를 보존한다.",
+    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "replan_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "replan_reason": "선접수 동급 관리consumer를 이번주요작업으로 선택했다. 기간묶음은 미착수·보존하고 다음오전 정식계획에서 반복순연을 다시판단한다. 날짜변경은 검증생략이나 내용/게시권한 변경 근거가 아니다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",

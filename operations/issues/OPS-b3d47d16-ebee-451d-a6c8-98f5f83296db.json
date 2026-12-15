@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 35,
+  "record_version": 36,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-15T04:28:46.393881+00:00",
+  "updated_at": "2026-12-15T10:03:41.324779+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -457,7 +457,7 @@
       "The predeployment full687 preceded the final nonstandard-JSON guard; targeted36 Python/19 Node followed it. A later integrated local full710(709pass/one existing skip) includes the unchanged final search source and V addition. No numeric CI test count is inferred.",
       "The8MiB receiver limit bounds JavaScript accumulation and cancellation. It is not a bound on every native fetch buffer or total process memory. Original/expanded payload and record-count caps remain separate.",
       "Fixed legacy v1 provides compatibility with its pinned0fa192-row snapshot, not all future data or freshness for every old cached page.",
-      "현재7313 검색v4는99,958B/여유42B다. 8de9 v5의 대상검사·95,413B 추정과 제품 전체 후보/브라우저/CI/공개 단계를 구분한다. 실기기·체감속도·native/process peak·장기 성장 미확인은 유지한다."
+      "현재공개53ac active v5는96,274B/하드여유3,726B·98k여유1,726B이며 동결v4 max99,958B와 다르다. 3a85의v5구현/정상배포·Chrome은당시완료근거이고 현재53ac exactbudget은재사용했다. 실기기·체감속도·native/process peak·장기 성장 미확인은 유지한다."
     ],
     "recurrence_review_20261128": {
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
@@ -1542,13 +1542,29 @@
       "public_release_metadata_only": true,
       "next_existing_slot": "2026-12-15T18:30:00+09:00",
       "no_heavy_or_new_scheduler_or_wait_loop": true
+    },
+    "evening_20261215": {
+      "source_revision": "53acbbd67c4c1f2f0b8db77509cbbc4610347d5d",
+      "active_v5_gzip_bytes": 96274,
+      "hard_headroom_bytes": 3726,
+      "review98000_headroom_bytes": 1726,
+      "initial_max_gzip_bytes": 68616,
+      "retained_v4_gzip_max": 99958,
+      "exact_source_validation_reused_from": "2026-12-15T04:27:19.190352Z",
+      "new_same_source_build_or_gzip_or_deployment": false,
+      "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md"
+    },
+    "previous_remaining_limit_reference_before_evening_20261215": {
+      "revision": "368c7b656d6218af55961adc3dcb870a3f9f41c1",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/verification/remaining_limits"
     }
   },
   "observation": {
-    "status": "v5_normal_main_deployed_four_jobs_HTTPS_public_Chrome_verified",
-    "period": "2026-12-15 05:30 round; normal3a85 publicv5 verified",
+    "status": "current53ac_v5_budget_healthy_observation",
+    "period": "2026-12-15 18:30 round",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "검색v5의 정상main3a85 네 작업·HTTPS·공개 한영 Chrome을 확인했다. active95,413B/하드여유4,587B와 동결v4 max99,958B를 구분한다. 기존402PDF/30판본·원값/순위·갱신/카탈로그를 보존했고 장기 성장·실기기는 미확인이다.",
+    "result": "현재53ac source가 이른 낮과 같아 정확 검증을 재사용했다. active96,274B/하드여유3,726B·98k여유1,726B와 동결v4 max99,958B를 구분한다. 새차단/동일구현재실행0이며 관리consumer를 진행했다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1593,7 +1609,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
+    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1663,20 +1679,20 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "현재53ac active v5 96,274B/여유3,726B·98k검토 여유1,726B를 인수한다. 다음18:30에 새 게시/캐시·성장을 관찰하며 동결v4 99,958B를 active로 오인하지 않는다. 같은 구현/빌드/게시를 반복하지 않는다.",
+  "next_action": "다음 기존12/16 05:30에 새 게시·CI/캐시와 active v5 성장만 관찰한다. source별 정확 검증을 재사용하고 새98k/100k 경계 변화가 있으면 우선 재평가한다. 같은 구현/전체빌드/게시를 반복하지 않으며 실기기·장기성장/전체저장 경고는 남긴다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "v5_deployed_observation_before_existing_midday_queue",
     "current_scheduled_step_at": "2026-12-15T05:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
-    "next_review_at": "2026-12-15T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-16T05:30:00+09:00",
+    "next_review_at": "2026-12-16T05:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "기존12/15 13:30에 새 CI·게시·캐시와 active v5 성장을 관찰해 우선순위를 재평가한다. active98,000B 검토선/100,000B hard와 동결v4 max를 구분한다. 새 이상이 없으면 관리 입력 consumer·미수행 주간 구조 검토를 기존 순서로 잇는다. 실기기/다른 엔진·장기 성장/전체 저장 경고는 남기고 동일 빌드/게시를 반복하지 않는다.",
-    "run_reference": "operations/runs/20261215T042846Z-4b155ad5-300c-4afc-b414-040d5620ec1d.md",
-    "replan_reference": "operations/runs/20261215T042846Z-4b155ad5-300c-4afc-b414-040d5620ec1d.md",
-    "replan_reason": "13:25 조기 기동은13:30 배정 구간 전이므로 경량 조회·체크포인트만 남겼다.13:30 수행/누락 완료를 소급 기록하지 않고 무거운 작업은 기존18:30에 재개한다. 동일 슬롯의 주요 과제는 기존 순서 한 개씩이며 검증·권한은 유지한다.",
-    "next_planning_reassessment_at": "2026-12-15T18:30:00+09:00",
+    "scheduled_step": "다음 기존12/16 05:30에 새 게시·CI/캐시와 active v5 성장만 관찰한다. source별 정확 검증을 재사용하고 새98k/100k 경계 변화가 있으면 우선 재평가한다. 같은 구현/전체빌드/게시를 반복하지 않으며 실기기·장기성장/전체저장 경고는 남긴다.",
+    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "replan_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "replan_reason": "현재동일source/기존gate 통과·새실패0으로 짧은 관찰을 마쳐 관리consumer를 진행했다. 다음기존회차에 새변화만 대조한다.",
+    "next_planning_reassessment_at": "2026-12-16T13:30:00+09:00",
     "operating_order": 0,
     "current_scheduled_step_scope": "Normal3a85 verified; existing13:30 observation/planning and downstream queue remain.",
     "previous_goal_before_early_midday_20261215": {
