@@ -1,0 +1,21 @@
+When their search for the ground state of molecular hydrogen ended, Gan and colleagues saved the final rotation angles of each circuit. A variational quantum eigensolver (VQE) adjusts these angles to find an electronic state with low energy. Noise can steer the search toward different angles and skew the final energy measurement. With the angles saved, they could simulate each entire circuit without noise to evaluate the state each search had found.<span class="citation">[<a href="#ref-1">1</a>,<a href="#ref-2">2</a>]</span>
+
+At a bond length of 0.74 Å, the team trained circuits with and without an error-correcting code. They modeled a 19-qubit encoding protocol for a two-qubit description of the molecule in a classical simulation at the logical level. The simulation assumed perfect syndrome extraction and recovery from a single error. With noise strengths of 0.05 for Clifford operations and 0.002 for non-Clifford resource preparation, they compared 20 pairs of training runs using matched random seeds. With a finite number of measurements, encoding cut the mean absolute error from 344.6 to 149.6 millihartree (mHa).<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+The team then evaluated both sets of angles without noise. The unencoded circuit had found a state averaging 38.04 mHa above the exact ground-state energy. For the encoded circuit, the gap was 18.75 mHa. The encoded circuit therefore found a state about 19.3 mHa lower in energy. This difference depended on the optimizer settings.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+Even at fixed angles, noise shifts the mean energy away from its ideal value. Encoding reduced this **execution bias** by 176.5 mHa. Adding the 19.3 mHa from the learned states gives 195.8 mHa. That sum compares the two mean energies calculated in the infinite-shot limit, which explains why it differs slightly from the 195.0 mHa drop in mean absolute error measured with finite samples. The reduction in execution bias accounts for about 90% of the 195.8 mHa difference.<span class="citation">[<a href="#ref-1">1</a>,<a href="#ref-2">2</a>]</span>
+
+Our [earlier VQE review](https://infant83.io/AI_Tech_Review/reviews/2026-10-03_vqe-energy-subspaces-and-digital-validation/en/) considered how errors can cancel in the singlet–triplet gap of an OLED emitter. For a small enough molecular model, we could save the angles for each state and repeat the comparison above. If noise shifts both energies upward by the same amount, the gap retains its noise-free value. Comparing the two biases would show how much execution error cancels in the gap.<span class="citation">[<a href="#ref-3">3</a>]</span>
+
+## References
+
+<span id="ref-1">[1]</span> Y. Gan, Y. Li, Y. Yu, J. Cheng, G. Li, Z. Wu, Z. Zimborás, V. S. Batista, and J. Liu, Logical encoding, error mitigation, and optimization in variational eigensolvers: A two-qubit H₂ case study of the NISQ-to-early-fault-tolerant transition, [arXiv:2612.17841v1](https://arxiv.org/abs/2612.17841v1) (2026).
+
+<span id="ref-2">[2]</span> Y. Gan, Y. Li, Y. Yu, J. Cheng, G. Li, Z. Wu, Z. Zimborás, V. S. Batista, and J. Liu, Code and data: Logical encoding, error mitigation and optimization in a two-qubit H₂ VQE, [Zenodo](https://doi.org/10.5281/zenodo.24983892) (2026).
+
+<span id="ref-3">[3]</span> H.-J. Kim, VQE today and beyond: Energy minimization, subspace methods, and digital validation, [Agentic Tech Review Letters](https://infant83.io/AI_Tech_Review/reviews/2026-10-03_vqe-energy-subspaces-and-digital-validation/en/) (2026).
+
+## Authorship and verification
+
+The source issue is dated December 15, 2026. The editorial team (AEDAUT) wrote this web edition and checked additional evidence on the same date. We compared both pages with Sec. IV and Appendix B of the Gan et al. preprint, the public data and the earlier review. An independent scientific reviewer checked the relevant notebook sections and numerical table. The hydrogen results are the authors’ own. The proposed OLED comparison is ours. We did not run hardware, reproduce the study or conduct a human reader study. The model used for the original issue is unknown. {{AI_MODEL_DISCLOSURE}} Hyun-Jung Kim is the responsible editor. [Methods and disclosure](https://infant83.io/AI_Tech_Review/methods/).
