@@ -19,3 +19,7 @@ SCIP의 공식 차량 경로 예제에서 일부 경로로 시작하는 절차�
 ## 게시 검증
 
 문서 ID는 `2026-12-10-daily-quantum-exercise`이다. ADOPT의 기술 검증과 AEDAUT의 발행 판단은 [게시 기록](artifacts/publication-qa.json)에 남긴다. 동일 날짜의 DQB·DRB는 각자의 경로와 ID를 유지한다.
+
+[한국어 안내](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-10/) · [English](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-10/en/) · [문제와 해설 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-10-daily-quantum-exercise.pdf)
+
+[배포 기록](https://github.com/Infant83/AI_Tech_Review/actions/runs/49556426243)에서 빌드, 배포, 복구 사본, 독자용 목록 동기화가 모두 성공했다. 원호 날짜는 12월 10일이며 공개 시각은 `2026-12-15T14:05:01Z`이다. 배포 소스는 `7524ad930690282b9212a84efd3e577c9524bc4d`이다. 실제 한영 주소의 본문과 PDF를 내려받아 검수한 사본과 SHA-256을 대조했다. 첫 호와 별도 기획호를 포함해 DQE 15건의 PDF가 모두 등록 해시와 일치했다. 독자별 알림 수신 여부는 확인 범위에 포함하지 않았다.
