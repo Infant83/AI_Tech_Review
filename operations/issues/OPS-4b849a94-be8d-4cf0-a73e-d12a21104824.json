@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 65,
+  "record_version": 66,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-14T04:43:17.029022+00:00",
+  "updated_at": "2026-12-15T04:28:46.393881+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -2579,6 +2579,38 @@
       "run_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md",
       "scope": "Current source-bound normal-CI reconciliation and proposed P1 scope; no new runtime/site deployment or full backup restore by ADOPT.",
       "existing_source_proofs_reused_not_rerun": true
+    },
+    "early_midday_20261215": {
+      "run_reference": "operations/runs/20261215T042846Z-4b155ad5-300c-4afc-b414-040d5620ec1d.md",
+      "actual_early_check_at": "2026-12-15T04:28:46.393881+00:00",
+      "trigger": "2026-12-15T04:25:25.957Z",
+      "heavy_stage": null,
+      "source_revision": "53acbbd67c4c1f2f0b8db77509cbbc4610347d5d",
+      "new_normal_runs": [
+        49421007003,
+        49429854733,
+        49444485598
+      ],
+      "new_three_four_jobs_success": true,
+      "actions_list_count": 14,
+      "known_failure_ids": [
+        49261402997,
+        49259400932
+      ],
+      "new_unresolved": 0,
+      "mail_count": 2,
+      "mail_pages": 1,
+      "mail_end": true,
+      "current_v5_gzip_bytes": 96274,
+      "hard_headroom_bytes": 3726,
+      "review98000_headroom_bytes": 1726,
+      "initial_max_gzip_bytes": 68616,
+      "retained_v4_max_gzip_bytes": 99958,
+      "validation_ZIP_bytes": 7701,
+      "validation_ZIP_SHA256": "5e80b2b2e88811e27ea603a1167e1de9c774224f07cdd5a176cdeccb8f88d8c6",
+      "public_release_metadata_only": true,
+      "next_existing_slot": "2026-12-15T18:30:00+09:00",
+      "no_heavy_or_new_scheduler_or_wait_loop": true
     }
   },
   "observation": {
@@ -2699,23 +2731,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "이번에는 두 보존 실패의 후속 정상화 인수와 P1 용량 재평가를 우선했다. 기존 c00/evidence·실제568 proof와128/None·old형식을 보존하며 consumer/전체bridge 계획 검토는 다음12/15 13:30에 P1 상태를 먼저 확인한 뒤 재개한다. 실운영 root/namespace·loaded-code fence·접수/API·writer·발행은 미활성이다.",
+  "next_action": "기존18:30에 P1 새 관찰 뒤 consumer/전체bridge 계획 계약을 먼저 검토한다. c00 evidence·실제568·128/None/구형식과 미활성 운영root/namespace·API/writer를 보존한다. 이번13:25는 미착수 체크포인트다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "evidence_source_integrated_consumer_bridge_design_followup",
-    "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
-    "next_review_at": "2026-12-15T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
+    "next_review_at": "2026-12-15T18:30:00+09:00",
     "scheduled_step": "이번에는 두 보존 실패의 후속 정상화 인수와 P1 용량 재평가를 우선했다. 기존 c00/evidence·실제568 proof와128/None·old형식을 보존하며 consumer/전체bridge 계획 검토는 다음12/15 13:30에 P1 상태를 먼저 확인한 뒤 재개한다. 실운영 root/namespace·loaded-code fence·접수/API·writer·발행은 미활성이다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md",
-    "replan_reason": "구간 밖 관찰을 실제 정상 보존 성공과 통합했고 새 초기/검색 여유372/553B를 P1로 우선한다. 지난 목표는 미수행으로 보존하고 기존 회차 안에서 다음 계획/검토를 연결한다.",
+    "replan_reference": "operations/runs/20261215T042846Z-4b155ad5-300c-4afc-b414-040d5620ec1d.md",
+    "replan_reason": "13:25 조기 기동은13:30 배정 구간 전이므로 경량 조회·체크포인트만 남겼다.13:30 수행/누락 완료를 소급 기록하지 않고 무거운 작업은 기존18:30에 재개한다. 동일 슬롯의 주요 과제는 기존 순서 한 개씩이며 검증·권한은 유지한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261214T042752Z-7ed121cb-b11f-4854-b3d8-22d691c7c2d4.md",
+    "run_reference": "operations/runs/20261215T042846Z-4b155ad5-300c-4afc-b414-040d5620ec1d.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -2781,7 +2813,7 @@
     "b2b2_query_source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
     "diagnostic_CLI_first_candidate_target": "2026-12-01T05:30:00+09:00",
     "diagnostic_CLI_formal_review_target": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-15T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-15T18:30:00+09:00",
     "diagnostic_CLI_implementation_started_at": "2026-11-30T20:31:38.210038+00:00",
     "diagnostic_CLI_previous_first_candidate_target": "2026-11-30T18:30:00+09:00",
     "diagnostic_CLI_initial_candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
@@ -2811,6 +2843,13 @@
     "local_coordinator_source_integration_revision": "aaba42200bed3a03647f69e29aa6765dafeca1fe",
     "local_coordinator_local_validation_completed_at": "2026-12-04T21:37:30.281008+00:00",
     "local_coordinator_formal_scope_delivery_completed_at": "2026-12-04T22:03:08.244079Z",
-    "prepared_entry_guard_source_integration_revision": "b99fe2415ce13bcedbe3415880dd4efe0d1e1762"
+    "prepared_entry_guard_source_integration_revision": "b99fe2415ce13bcedbe3415880dd4efe0d1e1762",
+    "previous_goal_before_early_midday_20261215": {
+      "state": "evidence_source_integrated_consumer_bridge_design_followup",
+      "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
+      "next_review_at": "2026-12-15T13:30:00+09:00",
+      "next_planning_reassessment_at": "2026-12-15T13:30:00+09:00",
+      "scheduled_step": "이번에는 두 보존 실패의 후속 정상화 인수와 P1 용량 재평가를 우선했다. 기존 c00/evidence·실제568 proof와128/None·old형식을 보존하며 consumer/전체bridge 계획 검토는 다음12/15 13:30에 P1 상태를 먼저 확인한 뒤 재개한다. 실운영 root/namespace·loaded-code fence·접수/API·writer·발행은 미활성이다."
+    }
   }
 }
