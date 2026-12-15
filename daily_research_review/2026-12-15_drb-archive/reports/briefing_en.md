@@ -1,0 +1,15 @@
+Choosing an operating frequency for a superconducting qubit involves two calculations. How much will stray microwaves from neighbouring control lines disturb this qubit? And when its own control line carries a pulse, how strongly will its neighbours respond?
+
+Wesdorp and colleagues at IQM estimated both effects as they retuned the qubits one at a time. Their reference layout assigned neighbouring qubits to two frequency groups about 90 MHz apart. When 46 qubits ran different random sequences in parallel, the mean error per 16 ns quarter turn rose from 0.043% in individual operation to 0.102%. After retuning, the corresponding errors were 0.034% and 0.036%.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+The distribution shows which qubits gained the most. When a control line couples strongly to a second qubit, operating the pair at similar frequencies makes it easier for a pulse intended for one to rotate the other. Retuning helped the qubits with unusually high parallel errors while largely preserving the performance of those that already worked well. The trade-off was a wider span between the lowest and highest frequencies on the chip. In a separate experiment with 20 ns gates, the team reoptimised the frequencies and shaped pulses on 12 control lines to suppress spectral components that drove unwanted transitions. The mean parallel error was 0.047% across a span of 197 MHz.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+In a silicon spin array, Wu and colleagues measured the disturbance as a shift in phase. The team drove each neighbour of an idle central spin separately and fitted the phase shifts on that spin. The sum of the two fits closely predicted the shift when both neighbours were driven together.<span class="citation">[<a href="#ref-2">2</a>]</span> Pairwise calibration can save work when those measurements also predict what happens under a larger set of drives. A useful next test for the superconducting chip is whether the same frequency assignment retains its benefit in circuits that also run entangling gates.
+
+## References
+
+<ol class="reference-list"><li id="ref-1">J. J. Wesdorp et al., <a href="https://doi.org/10.1103/qhss-mgkt">Mitigating crosstalk errors for simultaneous single-qubit gates on a superconducting quantum processor</a>, PRX Quantum <strong>7</strong>, 043051 (2026).</li><li id="ref-2">Y.-H. Wu, L. C. Camenzind, P. Bütler, I. K. Jin, A. Noiri, K. Takeda, T. Nakajima, T. Kobayashi, G. Scappucci, H.-S. Goan, and S. Tarucha, <a href="https://doi.org/10.1038/s41567-026-03466-2">Simultaneous high-fidelity single-qubit gates in a spin qubit array</a>, Nat. Phys. (2026).</li></ol>
+
+## Writing and verification
+
+The ATRL editorial team (AEDAUT) checked the published text and captions for Figs. 2, 3 and 6 of Wesdorp et al. against preprint v1 and consulted the published discussion of Figs. 4 and 5 in the October paper by Wu et al. Errors are mean single-qubit gate estimates from randomized benchmarking. We did not reanalyse the raw data. There was no separate human review. Issue date and evidence cutoff are 15 December 2026. {{AI_MODEL_DISCLOSURE}}
