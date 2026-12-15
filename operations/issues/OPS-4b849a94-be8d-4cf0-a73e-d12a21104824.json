@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 67,
+  "record_version": 68,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-15T10:03:41.324779+00:00",
+  "updated_at": "2026-12-15T20:46:22.307637+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -987,10 +987,17 @@
       "revision": "368c7b656d6218af55961adc3dcb870a3f9f41c1",
       "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
       "pointer": "/change/candidate_reference"
+    },
+    "bridge_preflight_contract_20261216": {
+      "reference": "operations/decisions/DEC-426de316-3c95-4162-b345-c267d0b8d090.md",
+      "status": "readonly_full_history_and_fresh_feasibility_contract_reviewed_only",
+      "implementation_started": false,
+      "actual_C_P_V1_history_fit_verified": false,
+      "source_code_or_selectors_changed": false
     }
   },
   "verification": {
-    "status": "memory_candidate_v2_operator_source_integrated_no_admission_or_public_deployment",
+    "status": "full_history_readonly_preflight_contract_reviewed_implementation_and_operational_bridge_pending",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -2707,12 +2714,41 @@
         "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md"
       },
       "source_integration": "b80b code accepted by fast-forward; incorporated in source-only main child with this completion record"
+    },
+    "morning_20261216": {
+      "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+      "contract_reference": "operations/decisions/DEC-426de316-3c95-4162-b345-c267d0b8d090.md",
+      "scope": "Contract and one new-input memory proof; no inspector implementation or whole C/P/V1 history fit trial.",
+      "proof_source": "90e0d8f6dff27d989e8391e6b74c90e21364d794",
+      "provided_public_baseline": "198d1f45aeaf503e7f1f4a511ba1314d7e6ea94f",
+      "source_files": 294,
+      "external_files": 5,
+      "raw_bytes": 10605879,
+      "evidence_encoded_bytes": 14337574,
+      "plan_encoded_bytes": 14345517,
+      "largest_retained_input_bytes": 2714989,
+      "outer_read_bytes": 60161959,
+      "outer_read_limit": 134217728,
+      "elapsed_seconds": 4.565,
+      "source_external_Git_status_refs_index_unchanged": true,
+      "API_source_store_Git_writes": 0,
+      "full_raw_plan_retained": false,
+      "old128_4MiB_1MiB_compatible": false,
+      "contract_blockers": [
+        "old frozen evidence single4MiB versus memory32MiB",
+        "logical evidence entries differ from actual C/P/binding files and directories",
+        "all history and capacity retained; old V1 upper limits do not guarantee C/P fit",
+        "state replay can multiply evidence reads; stage-first4base/8changed example72E"
+      ],
+      "independent_review": "Two store-scope/example-order corrections applied; no product source edit or new tests.",
+      "existing_b80b_97unique_and_CI_reused": true,
+      "operational_activation": false
     }
   },
   "observation": {
-    "status": "memory_candidate_v2_operator_source_integrated_no_admission_or_public_deployment",
-    "period": "2026-12-15 18:30 round",
-    "result": "한 frozen 요청의 원 collector context에서 메모리 후보를 만들고 전체 evidence를 최종 검증하는 두 파일을 구현했다.97 unique 사슬·독립 감수·현재b80b/제공53ac 무제출 proof와 exact non-main CI를 통과해 소스로 인수한다. 기존128/None·역사map·전체bridge/운영쓰기 미활성은 유지하며 실제게시배포는 필요없다.",
+    "status": "full_history_readonly_preflight_contract_reviewed_inspector_not_implemented",
+    "period": "2026-12-16 05:30 round",
+    "result": "기존b80b consumer/97 unique·정확CI는재사용하고 현재90e0/공개198d의한무제출메모리proof를확인했다. 전체이력read-only/preflight 후속계약감수완료, 단건4MiB·실제store항목·72E예의읽기증폭을명시했다. inspector/전체C/P/V1fit·운영root/fence·접수/저장/발행은미완료다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -2766,7 +2802,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -2820,6 +2856,11 @@
       "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
       "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
       "pointer": "/observation"
+    },
+    "previous_current_reference_before_morning_20261216": {
+      "revision": "90e0d8f6dff27d989e8391e6b74c90e21364d794",
+      "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
+      "pointer": "/observation"
     }
   },
   "recovery": {
@@ -2827,23 +2868,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "다음 기존12/16 05:30에서 새신호/P1 확인 뒤 전체 C/P+선택V1 bridge의 형식별 이력/공유64MiB·2048·8key/4base·21/42세대, 실제root/namespace와 loaded-code fence의 후속 계약을 검토한다. 메모리 준비를 admission/저장/발행으로 재사용하지 않는다.",
+  "next_action": "13:30 새신호/정식계획 뒤18:30에 새 읽기전용 inspector의 형식별 역사·실제 경로별 보존/읽기 계획·합성 종료군을 재개한다. 기존 원key/epoch/map·128/4MiB/1MiB/두None을 유지하고 메모리 성공을 접수/저장/발행으로 쓰지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "memory_candidate_v2_source_integrated_full_bridge_next_contract",
-    "next_scheduled_step_at": "2026-12-16T05:30:00+09:00",
-    "next_review_at": "2026-12-16T05:30:00+09:00",
-    "scheduled_step": "다음 기존12/16 05:30에서 새신호/P1 확인 뒤 전체 C/P+선택V1 bridge의 형식별 이력/공유64MiB·2048·8key/4base·21/42세대, 실제root/namespace와 loaded-code fence의 후속 계약을 검토한다. 메모리 준비를 admission/저장/발행으로 재사용하지 않는다.",
+    "state": "readonly_full_history_preflight_contract_reviewed_implementation_pending",
+    "next_scheduled_step_at": "2026-12-16T18:30:00+09:00",
+    "next_review_at": "2026-12-16T13:30:00+09:00",
+    "scheduled_step": "13:30 새신호/정식계획 뒤18:30에 새 읽기전용 inspector의 형식별 역사·실제 경로별 보존/읽기 계획·합성 종료군을 재개한다. 기존 원key/epoch/map·128/4MiB/1MiB/두None을 유지하고 메모리 성공을 접수/저장/발행으로 쓰지 않는다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
-    "operating_order": 1,
+    "operating_order": 2,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
-    "replan_reason": "이번18:30에 한정consumer의 구현·독립검토·97 unique 사슬·현재native proof·exactCI 및 source-only 인수를 마쳤다. 다음05:30은 전체bridge/loaded-code fence 후속계약이며 저장·운영 활성화 완료로 확대하지 않는다.",
+    "replan_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+    "replan_reason": "이번05:30의 관리후속계약·기간묶음착수가능성 조사를 완료했다. 새 P0/미해결P1 차단이 없어 반복순연한 기간묶음 계약을13:30 주요목표로 잠정배정하고 관리 inspector 범위는18:30 재개목표로 연결한다. 13:30 새신호·사용자우선순위·반복순연 정식재평가가 먼저이며 검증/권한·기존3회는 유지한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",

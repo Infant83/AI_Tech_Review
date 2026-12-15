@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 16,
+  "record_version": 17,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-15T10:03:41.324779+00:00",
+  "updated_at": "2026-12-15T20:46:22.307637+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -240,7 +240,7 @@
     }
   },
   "verification": {
-    "status": "existing_v1_v2_two_source_evidence_preserved_period_cohort_unstarted",
+    "status": "closed_period_cohort_contract_ready_for_existing_midday_slot_no_migration",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
@@ -387,38 +387,62 @@
         "/observation/period",
         "/observation/result"
       ]
+    },
+    "morning_20261216": {
+      "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+      "status": "Bounded readiness investigation completed; contract and implementation/migration/tests not yet executed.",
+      "proposed_issue": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "observation_source_A0": "90e0d8f6dff27d989e8391e6b74c90e21364d794",
+      "final_source_A_sealed": false,
+      "selected_closed_period_KST": [
+        "2026-12-05T13:30:00+09:00",
+        "2026-12-06T07:30:00+09:00"
+      ],
+      "proposed_pointers": [
+        "/verification/printer_lineage_delivery_20261205_midday",
+        "/verification/prepared_entry_source_budget_20261206"
+      ],
+      "prerequisites": [
+        "separate limited format and explicit API; old v1/v2 unchanged",
+        "committed A and acyclic H/B/C seals; two exact typed moves",
+        "current authority/checkpoints/unresolved failure branches excluded",
+        "one Reader within old limits, independent reconstruction and refusal matrix before migration"
+      ],
+      "existing_two_target_33_checks_reused": true,
+      "new_migration_or_tests": 0,
+      "RAM_tokens_speed_effect": "unmeasured"
     }
   },
   "observation": {
-    "status": "12/15 저녁 · 선접수 관리consumer 완료와 기간묶음 미착수 인계",
-    "period": "2026-12-15 18:30 round",
-    "result": "기존v1/v2·두원판본/33검사 근거는 유지했다. 이번주요구현은관리consumer로서새기간묶음/추가이관/일반계보/큰JSON·DEC분리는미착수다. 다음12/16 05:30 착수가능성·13:30 반복순연/정식우선순위를재평가하며 실제RAM/토큰/속도효과는미측정이다.",
+    "status": "cohort_readiness_completed_contract_targeted_midday",
+    "period": "2026-12-16 05:30 round",
+    "result": "P1 한 일감의 완료된 두Pointer를 첫 한정계약 후보로 조사했다. 기존 v1/v2는 새대상/thirdcut을 지원하지 않으며 최종A·별도형식·봉인/소비자 계약·검사는13:30 후속이다. 실제이관/새코드/새시험0이다.",
     "previous_current_reference": {
       "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md"
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "이번18:30은 기존순서의 관리consumer 구현·검증/통합을 주요 작업으로 수행해 기간묶음은 미착수다. 다음기존12/16 05:30에 관리후속과 착수가능성을 검토하고 반복순연/기간묶음의 정식우선순위는13:30에 재평가한다. v1/v2·두 원판본/33검사·미실행 추가이관/일반계보를 보존한다.",
+  "next_action": "13:30에 새P0/P1·사용자 우선순위·반복순연을 정식재평가한 뒤 P1 한 일감의12/5 낮~12/6 새벽 완료 두분기만 대상으로 별도 기간묶음 계약을 주요 작업으로 검토한다. 최종committed A를 다시고정하고 v1/v2·두원판본/33검사·현재권한/열린실패를 보존한다. 구현/이관은 아직 미착수다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
-    "operating_order": 2,
+    "state": "closed_period_two_pointer_contract_readiness_completed",
+    "operating_order": 1,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
     "next_scheduled_step_at": "2026-12-16T13:30:00+09:00",
-    "next_review_at": "2026-12-16T05:30:00+09:00",
+    "next_review_at": "2026-12-16T13:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-16T13:30:00+09:00",
-    "scheduled_step": "이번18:30은 기존순서의 관리consumer 구현·검증/통합을 주요 작업으로 수행해 기간묶음은 미착수다. 다음기존12/16 05:30에 관리후속과 착수가능성을 검토하고 반복순연/기간묶음의 정식우선순위는13:30에 재평가한다. v1/v2·두 원판본/33검사·미실행 추가이관/일반계보를 보존한다.",
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
-    "replan_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
-    "replan_reason": "선접수 동급 관리consumer를 이번주요작업으로 선택했다. 기간묶음은 미착수·보존하고 다음오전 정식계획에서 반복순연을 다시판단한다. 날짜변경은 검증생략이나 내용/게시권한 변경 근거가 아니다.",
+    "scheduled_step": "13:30에 새P0/P1·사용자 우선순위·반복순연을 정식재평가한 뒤 P1 한 일감의12/5 낮~12/6 새벽 완료 두분기만 대상으로 별도 기간묶음 계약을 주요 작업으로 검토한다. 최종committed A를 다시고정하고 v1/v2·두원판본/33검사·현재권한/열린실패를 보존한다. 구현/이관은 아직 미착수다.",
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+    "replan_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+    "replan_reason": "이번05:30의 관리후속계약·기간묶음착수가능성 조사를 완료했다. 새 P0/미해결P1 차단이 없어 반복순연한 기간묶음 계약을13:30 주요목표로 잠정배정하고 관리 inspector 범위는18:30 재개목표로 연결한다. 13:30 새신호·사용자우선순위·반복순연 정식재평가가 먼저이며 검증/권한·기존3회는 유지한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",

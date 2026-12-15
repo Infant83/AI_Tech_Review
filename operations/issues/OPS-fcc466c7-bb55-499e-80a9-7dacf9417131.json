@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 91,
+  "record_version": 92,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-15T10:03:41.324779+00:00",
+  "updated_at": "2026-12-15T20:46:22.307637+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -273,7 +273,7 @@
     }
   },
   "verification": {
-    "status": "current53ac_stable_metadata_and_bounded_weekly_read_review_completed",
+    "status": "current198d_public_metadata_and_filtered_recovery_inherited_weekly1215_reused",
     "checks": [
       "기존 후보 정리 도구 dry-run 성공; 계획·실제 삭제 0",
       "초기조사: 출판 원본·공개 파일·정리 도구·CI 코드 변경 없음",
@@ -1873,12 +1873,64 @@
       "root_worktrees_at_read_review": 24,
       "later_new_consumer_worktree_protected": true,
       "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md"
+    },
+    "morning_20261216": {
+      "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+      "public_source": "198d1f45aeaf503e7f1f4a511ba1314d7e6ea94f",
+      "artifact_files": 3164,
+      "artifact_logical_bytes": 1056745190,
+      "release_raw_bytes": 1622204,
+      "public_paths_including_release": 3165,
+      "public_logical_bytes_including_release": 1058367394,
+      "PDF_paths": 415,
+      "edition_paths": 30,
+      "previous409PDF_path_size_SHA_all_preserved": true,
+      "addedPDFpaths": 6,
+      "allPDF_redownload_render": false,
+      "filtered_recovery": {
+        "checked_at": "2026-12-15T20:33:24.009453Z",
+        "filter": "publication-recovery",
+        "filtered_count": 3,
+        "end_reached": true,
+        "all_unexpired": true,
+        "latest_source_included": true,
+        "metadata_bytes_sum": 2864151260,
+        "source_sizes": [
+          {
+            "source": "198d1f45aeaf503e7f1f4a511ba1314d7e6ea94f",
+            "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49594502533",
+            "ZIP_metadata_bytes": 954790516,
+            "expires_at": "2027-01-14T17:06:00Z"
+          },
+          {
+            "source": "ffe06ed3ca68409989959b3d06ef8eba9a7e2cbf",
+            "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49569750123",
+            "ZIP_metadata_bytes": 954803077,
+            "expires_at": "2027-01-14T15:13:38Z"
+          },
+          {
+            "source": "7524ad930690282b9212a84efd3e577c9524bc4d",
+            "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49556426243",
+            "ZIP_metadata_bytes": 954557667,
+            "expires_at": "2027-01-14T14:05:48Z"
+          }
+        ],
+        "scope": "Three name-filtered artifact metadata rows, not total artifact cardinality, actual deletion count, physical storage, billing or restore proof.",
+        "actual_provider_delete_count": "not_read_from_logs",
+        "manual_delete_or_restore_count": 0
+      },
+      "weekly_read_review_reused": "2026-12-15 actual completion; no repeated full weekly/retention dryrun",
+      "next_weekly_existing_slot": "2026-12-18T13:30:00+09:00",
+      "monthly_existing_completion": "2026-12-01; next2027-01-01",
+      "new_proven_deletable_candidates": 0,
+      "manual_deletion_restore": 0,
+      "R2_newbilling_activation_or_PR_merge": false
     }
   },
   "observation": {
-    "status": "current53ac_stable_metadata_and_bounded_weekly_read_review_completed",
-    "period": "2026-12-15 18:30 round",
-    "result": "현재53ac stable metadata3,141경로·논리1,048,255,325B·409PDF/30판본을 인수했다. 이전notes 별칭의 원bytes는L030 두 경로에 정확 보존된다. 복구3개 미만료/현재source포함이다. 이번 실제 주간 읽기 검토에서 새 입증된 삭제후보0·삭제0이며12/11 미수행/12/1 월간·R2과금/PR 미통합은 보존한다.",
+    "status": "current198d_public_and_recovery_metadata_inherited",
+    "period": "2026-12-16 05:30 round",
+    "result": "현재198d 공개3,165경로·논리1,058,367,394B·415PDF/30판본이다. 이전409PDF는path/size/SHA모두유지·새6경로다. 복구필터3개미만료/현재포함·ZIPmetadata합2,864,151,260B이며quota/청구/실복원/삭제수는아니다. 새입증삭제후보0·삭제0·12/15주간완료재사용/R2과금·PR미통합유지.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -2501,7 +2553,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -3059,17 +3111,17 @@
     },
     "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "이번 실제 주간 구조 읽기 검토를 마쳤다. 다음 기존12/16 13:30에서 새 저장/용량·정리 근거와 미결정 R2/PR 문구 범위를 재평가하고 다음 주간 목표는 기존12/18 13:30에 둔다. 기존12/1 월간 공개복원/다음1/1을 유지하며 삭제·새과금·전체복원은 하지 않는다.",
+  "next_action": "다음기존12/16 13:30 새공개증가·복구/R2·PR 결정근거를대조한다. 기존12/15주간읽기완료·12/11미수행·월간12/1을재사용하고 다음주간12/18 13:30·월간1/1을기존회차에서잇는다. 원본/PDF/공개URL·현재작업을보존하며입증삭제후보가없으면삭제하지않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "weekly_read_review_completed_R2_billing_PR_pending",
     "next_scheduled_step_at": "2026-12-16T13:30:00+09:00",
     "next_review_at": "2026-12-16T13:30:00+09:00",
-    "scheduled_step": "이번 실제 주간 구조 읽기 검토를 마쳤다. 다음 기존12/16 13:30에서 새 저장/용량·정리 근거와 미결정 R2/PR 문구 범위를 재평가하고 다음 주간 목표는 기존12/18 13:30에 둔다. 기존12/1 월간 공개복원/다음1/1을 유지하며 삭제·새과금·전체복원은 하지 않는다.",
-    "replan_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "scheduled_step": "다음기존12/16 13:30 새공개증가·복구/R2·PR 결정근거를대조한다. 기존12/15주간읽기완료·12/11미수행·월간12/1을재사용하고 다음주간12/18 13:30·월간1/1을기존회차에서잇는다. 원본/PDF/공개URL·현재작업을보존하며입증삭제후보가없으면삭제하지않는다.",
+    "replan_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
     "replan_reason": "기존 관리 consumer를 주요 구현으로 수행하고 FCC는 독립된 작은 주간 읽기검토만 완료했다.12/11 회차를 소급 완료하지 않으며 actual삭제/복원/요금/권한 결정을 분리한다.",
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [

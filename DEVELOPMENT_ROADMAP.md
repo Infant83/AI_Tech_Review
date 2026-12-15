@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | 0·1 운영 기반 | 정책·공용 일감·실행 기록을 준비했고 실제 작업의 기준선과 피드백을 연결한다. | 실제 사용의 누락·중복·부담과 재개 가능성을 계속 확인한다. |
 | 2 읽기 관리 | [로컬 읽기 전용 목록](.automation/admin-readonly/README.md)의 독립 감수와 소스 통합을 마쳤다. 기존 자료를 바꾸지 않고 JSON/로컬 목록을 생성한다. | 미리보기 관리 전체와 공개 관리자 배포·실사용은 후속이다. |
-| 3 편집·게시 연결 | 입력 사전검사, 독립 후보 보존, 무변경 접수·역사 조회, [전체 근거/단일 등록의 읽기 전용 분리](operations/decisions/DEC-caa07384-74a5-4e4f-881c-dc7f0e47c4e6.md)와 [운영자 전용 접수 조정기](operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json)와 공유 보호 경로의 한정 로컬 준비 소스를 인수했다. | 읽기 전용 어댑터의 새 consumer/전체base 저장·한도/이력 계약과 실제 root/namespace·협력 호출주체의 fence·완전 bridge는 남아 있다. 운영 접수·source writer·서버 인가/API·발행은 미활성이다. 소스 인수를 전체 단계 완료로 표시하지 않는다. |
+| 3 편집·게시 연결 | 입력 사전검사, 독립 후보 보존, 무변경 접수·역사 조회, [전체 근거/단일 등록의 읽기 전용 분리](operations/decisions/DEC-caa07384-74a5-4e4f-881c-dc7f0e47c4e6.md)와 [운영자 전용 접수 조정기](operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json)와 공유 보호 경로의 한정 로컬 준비 소스를 인수했다. | 메모리 consumer는 source-only로 인수했으며 전체 역사 읽기/저장 가능성 inspector는 계약 감수 상태다. inspector 구현·전체base 저장 형식/한도·실제 root/namespace·협력 호출주체의 fence·완전 bridge는 남아 있다. 운영 접수·source writer·서버 인가/API·발행은 미활성이다. 소스 인수를 전체 단계 완료로 표시하지 않는다. |
 | 4 PDF 읽기 | [연속 표시·확대·해상도, 링크·목차/점프 복귀·판본별 로컬 위치](operations/issues/OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f.json)의 기술 배포와 독립 공개 Chrome 검증을 마쳤다. | 실제 iPhone/iPad/Pencil·Safari·운영 계정 원격 동기화는 미검증이고 전체화면 위치 누적은 관찰 중이다. PDF 본문 검색은 미구현이다. |
 | 4 통계·개인 공간·알림 | [통계 최소 기능](operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json), [개인 공간의 첫 저장 상태 표시](operations/issues/OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682.json), 명시적 일괄 읽음의 기술 배포를 확인했다. | 실계정·실물 기기·전체 개인 공간/설정과 개인 DB 복구 등 과제별 미확인은 유지한다. |
 | 4 검색·유지보수 | 손실 없는 전송의 기술 배포·검증은 [검색 용량 일감](operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)에 연결한다. | 장기 용량·실사용 성능·실제 계정 비용은 별도 관찰·확인이 필요하다. |
@@ -48,6 +48,8 @@
 12/15 새벽은 [LZMA v5 한정 계약](operations/decisions/DEC-c4cc039e-d2ad-425f-b394-7fb21fe3f08d.md)의8de9 구현·독립/전체 후보·비main CI 뒤 정상3a85 네 작업·실제 HTTPS·공개 한영 Chrome을 확인했다. active95,413B/여유4,587B·초기68,682B이며 원값/순위·v1–v4·402PDF/30판본과 갱신 연결을 보존했다. generic max99,958B는 동결v4다. 전체 용량·장기 성장·실기기/다른 엔진은 미확인으로 남기고 다음13:30 새 관찰/재평가 뒤 기존 관리·주간 구조 과제를 잇는다. [완료 인계](operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md)를 따른다.
 
 12/15 저녁은 [관리 메모리 후보 소비 계약](operations/decisions/DEC-6a6a8c89-6813-483a-8448-0ac0e2d3f3a0.md)에 따라 원 frozen 수명의 전체근거와 등록 한 후보를 연결하는 b80b 두 파일을 구현했다. 누적97 unique 검사 사슬·독립 감수와 현재 source의 무제출/무변경 proof를 통과했고 정확 CI를 통과해 source-only로 인수한다. 운영 source/store/Git 쓰기·root/namespace·전체bridge/접수/API/발행은미활성이다. 다음기존05:30 후속 계약과13:30 계획은 [이번 인계](operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md)에 연결한다.
+
+12/16 새벽은 [전체 관리 이력의 읽기/저장 가능성 계약](operations/decisions/DEC-426de316-3c95-4162-b345-c267d0b8d090.md)을 독립 감수하고 현재90e0/공개198d의 한 무제출 메모리 proof를 확인했다. inspector 구현·전체 C/P/V1 fit·저장/fence/운영 활성화는 후속이며 기존 한도/형식을 유지한다. 기간묶음은 P1 한 일감의 완료2Pointer 계약 착수가능성만 조사했고 다음13:30 정식재평가 뒤 주요 계약 목표로, 관리 후속은18:30 재개 목표로 [인계](operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md)한다.
 
 구체적인 과제별 착수·검토 목표·선행 조건·지연 조정은 [운영 일정표](operations/SCHEDULE.md)에서 관리한다. 아래 공수는 초기 작업량 추정이며 이번 주의 제품 완료 납기가 아니다.
 

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 36,
+  "record_version": 37,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-15T10:03:41.324779+00:00",
+  "updated_at": "2026-12-15T20:46:22.307637+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -430,7 +430,7 @@
     }
   },
   "verification": {
-    "status": "v5_normal_main_deployed_four_jobs_HTTPS_public_Chrome_verified",
+    "status": "current198d_v5_validation_passed_growth_observing",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -457,7 +457,7 @@
       "The predeployment full687 preceded the final nonstandard-JSON guard; targeted36 Python/19 Node followed it. A later integrated local full710(709pass/one existing skip) includes the unchanged final search source and V addition. No numeric CI test count is inferred.",
       "The8MiB receiver limit bounds JavaScript accumulation and cancellation. It is not a bound on every native fetch buffer or total process memory. Original/expanded payload and record-count caps remain separate.",
       "Fixed legacy v1 provides compatibility with its pinned0fa192-row snapshot, not all future data or freshness for every old cached page.",
-      "현재공개53ac active v5는96,274B/하드여유3,726B·98k여유1,726B이며 동결v4 max99,958B와 다르다. 3a85의v5구현/정상배포·Chrome은당시완료근거이고 현재53ac exactbudget은재사용했다. 실기기·체감속도·native/process peak·장기 성장 미확인은 유지한다."
+      "현재공개198d active v5는96,958B/하드여유3,042B·98k여유1,042B이며 동결v4 max99,958B와 다르다. 3a85의v5구현/정상배포·Chrome은당시완료근거로유지하며 이번198d exactbudget은새source-bound CI검증이다. 실기기·체감속도·native/process peak·장기성장·전체공개용량 경고/실제계정비용 미확인은 유지한다."
     ],
     "recurrence_review_20261128": {
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
@@ -1558,13 +1558,36 @@
       "revision": "368c7b656d6218af55961adc3dcb870a3f9f41c1",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/verification/remaining_limits"
+    },
+    "morning_20261216": {
+      "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+      "source": "198d1f45aeaf503e7f1f4a511ba1314d7e6ea94f",
+      "CI_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49594502533",
+      "validation_checked_at": "2026-12-15T20:36:19.289331Z",
+      "source_size_digest_CRC_members_match": true,
+      "active_v5_gzip_bytes": 96958,
+      "growth_from53ac_bytes": 684,
+      "hard100000_headroom_bytes": 3042,
+      "review98000_headroom_bytes": 1042,
+      "frozen_v4_generic_max_bytes": 99958,
+      "initial_max_bytes": 68465,
+      "deferred_calendar_bytes": 35959,
+      "cold_max_bytes": 104424,
+      "same_source_inline_max_growth_bytes": 3603,
+      "payload_release_pass": true,
+      "remaining_scope": "Long-term growth, whole artifact warning, actual devices/other engines and real account cost remain unverified."
+    },
+    "previous_current_remaining_limit_before_morning_20261216": {
+      "revision": "90e0d8f6dff27d989e8391e6b74c90e21364d794",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/verification/remaining_limits/6"
     }
   },
   "observation": {
-    "status": "current53ac_v5_budget_healthy_observation",
-    "period": "2026-12-15 18:30 round",
+    "status": "current198d_v5_budget_passed_growth_review_pending",
+    "period": "2026-12-16 05:30 round",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "현재53ac source가 이른 낮과 같아 정확 검증을 재사용했다. active96,274B/하드여유3,726B·98k여유1,726B와 동결v4 max99,958B를 구분한다. 새차단/동일구현재실행0이며 관리consumer를 진행했다.",
+    "result": "정확198d CI source-bound 소형ZIP과 실제HTTPS baseline을 대조했다. active96,958B/하드여유3,042B·98k검토선여유1,042B이며53ac보다684B 증가했다. generic99,958B는동결v4다. 실기기속도/장기용량완료로표시하지않는다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1609,7 +1632,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1679,19 +1702,19 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음 기존12/16 05:30에 새 게시·CI/캐시와 active v5 성장만 관찰한다. source별 정확 검증을 재사용하고 새98k/100k 경계 변화가 있으면 우선 재평가한다. 같은 구현/전체빌드/게시를 반복하지 않으며 실기기·장기성장/전체저장 경고는 남긴다.",
+  "next_action": "다음기존12/16 13:30에 새게시·CI/캐시와active v5 성장을 먼저 대조하고98k검토선/100k hard의새변화면 우선재평가한다. 현재96,958B/여유1,042B·3,042B와기존정확검증을재사용하며 동일빌드/게시를반복하지않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "v5_deployed_observation_before_existing_midday_queue",
+    "state": "current198d_v5_growth_observing_before_midday_cohort_contract",
     "current_scheduled_step_at": "2026-12-15T05:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-16T05:30:00+09:00",
-    "next_review_at": "2026-12-16T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-16T13:30:00+09:00",
+    "next_review_at": "2026-12-16T13:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "다음 기존12/16 05:30에 새 게시·CI/캐시와 active v5 성장만 관찰한다. source별 정확 검증을 재사용하고 새98k/100k 경계 변화가 있으면 우선 재평가한다. 같은 구현/전체빌드/게시를 반복하지 않으며 실기기·장기성장/전체저장 경고는 남긴다.",
-    "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
-    "replan_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md",
-    "replan_reason": "현재동일source/기존gate 통과·새실패0으로 짧은 관찰을 마쳐 관리consumer를 진행했다. 다음기존회차에 새변화만 대조한다.",
+    "scheduled_step": "다음기존12/16 13:30에 새게시·CI/캐시와active v5 성장을 먼저 대조하고98k검토선/100k hard의새변화면 우선재평가한다. 현재96,958B/여유1,042B·3,042B와기존정확검증을재사용하며 동일빌드/게시를반복하지않는다.",
+    "run_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+    "replan_reference": "operations/runs/20261215T203206Z-0e3b8a14-ab14-41f2-bb85-c51c287f9acc.md",
+    "replan_reason": "이번05:30의 관리후속계약·기간묶음착수가능성 조사를 완료했다. 새 P0/미해결P1 차단이 없어 반복순연한 기간묶음 계약을13:30 주요목표로 잠정배정하고 관리 inspector 범위는18:30 재개목표로 연결한다. 13:30 새신호·사용자우선순위·반복순연 정식재평가가 먼저이며 검증/권한·기존3회는 유지한다.",
     "next_planning_reassessment_at": "2026-12-16T13:30:00+09:00",
     "operating_order": 0,
     "current_scheduled_step_scope": "Normal3a85 verified; existing13:30 observation/planning and downstream queue remain.",
