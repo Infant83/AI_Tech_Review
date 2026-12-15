@@ -1,0 +1,72 @@
+{
+  "scope": "Independent exact arithmetic for L031 and recomputation from the printed synthetic count table.",
+  "source_author_validation_suite_rerun": false,
+  "random_paths_generated_for_this_check": 0,
+  "sdk_synthesis_sampling_qpu_or_market_services_run": false,
+  "path_order": [
+    "UU",
+    "UD",
+    "DU",
+    "DD"
+  ],
+  "pricing_up_probability": "5/8",
+  "pricing_path_probabilities": [
+    "25/64",
+    "15/64",
+    "15/64",
+    "9/64"
+  ],
+  "discount_factor": "400/441",
+  "risk_neutral_price_cu": "6875/441",
+  "physical_discounted_mean_cu": "1100/49",
+  "difference_cu": "3025/441",
+  "control_coefficient": "825/1196",
+  "variances_cu_squared": [
+    "24578125/64827",
+    "968000000/19383273"
+  ],
+  "control_to_original_variance_ratio": "512/3887",
+  "hoeffding_radii_cu_approx": [
+    0.8468887,
+    0.42486055
+  ],
+  "printed_count_table_totals": [
+    19220,
+    11730,
+    11513,
+    6689
+  ],
+  "approximate_interval_inclusions_out_of_twelve": [
+    12,
+    9
+  ],
+  "ideal_indicator_probability": "25/64",
+  "check_count": 25,
+  "checks": [
+    "no-arbitrage inequality and risk-neutral up probability",
+    "four risk-neutral path masses sum to one",
+    "the four paths end at three prices and only UU pays",
+    "terminal payoff expectation and one discount",
+    "recombining terminal states preserves the European payoff",
+    "risk-neutral backward induction agrees with the terminal sum",
+    "initial hedge has the stated shares and debt",
+    "node hedges replicate all four terminal payoffs",
+    "both hedge rebalances are self-financing",
+    "discounted stock has mean 100 under pricing probability",
+    "call price lies between its exact no-arbitrage bounds",
+    "zero and high strikes yield stock value and zero respectively",
+    "physical mean targets a different quantity",
+    "importance reweighting recovers the price",
+    "incomplete market admits different call prices with the same stock mean",
+    "optimal fixed control coefficient preserves the pricing mean",
+    "exact variance reduction agrees with the lecture",
+    "actual support of the controlled payoff determines its narrower range",
+    "Hoeffding radii for the two payoff ranges",
+    "published count table has the stated size and column totals",
+    "pooled payoff from the count table equals the mean of its equally sized rows",
+    "first-row estimates and first-row approximate confidence bounds",
+    "published approximate intervals include the exact price in 12 and 9 rows",
+    "ideal normalized payoff and squared-weight counterexample",
+    "a tenth of a current currency unit maps to the stated probability error"
+  ]
+}

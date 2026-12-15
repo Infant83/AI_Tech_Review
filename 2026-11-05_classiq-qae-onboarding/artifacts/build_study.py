@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
-SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 평균 비용 뒤에 가려진 위험을 따져보고, 결과의 불확실성과 전체 계산 비용을 비교하는 법을 익힙니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
-EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. Look beyond average costs to assess risk and compare uncertainty and total computational cost. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
-INDEX_UPDATED = '2026-12-14'
-PLANNED_NEXT = dict(id='L031', status='planned-not-published', topic='금융 모형·위험중립 기댓값·MC')
+SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 평균 비용 뒤에 가려진 위험을 따져보고, 금융 예제에서는 주식과 현금으로 만든 복제 가격을 표본 계산과 대조합니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. Look beyond average costs to assess risk, then compare a replication price with sampling estimates in a financial example. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
+INDEX_UPDATED = '2026-12-15'
+PLANNED_NEXT = dict(id='L032', status='planned-not-published', topic='Quantum Monte Carlo Integration')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -426,6 +426,28 @@ DETAILS = {
         exercise_count=8, exercise_page=17, answer_page=18, glossary_page=19, reference_page=21,
         intro='재고를 미리 확보하는 선택과 초과근무 허가 예약을 네 시나리오에서 비교한다. 평균비용과 비용 상위 25%의 평균을 '
               '계산해 꼬리비용 한도를 지키는 계획을 고르고, 배송 제약과 계산 비용을 고객 수용 기준에 연결한다.'),
+    'L031': dict(
+        short='복제 가격과 고전 Monte Carlo',
+        en='Financial Models and Risk-Neutral Expectations',
+        summary='두 기간 주가 모형에서 주식과 현금으로 콜옵션의 지급액을 복제합니다. 복제에 드는 비용으로 위험중립 확률과 '
+                '옵션의 현재 가격을 구합니다. 정확한 가격인 약 15.59 통화 단위를 기준으로 고전 Monte Carlo의 표본 오차와 '
+                '제어변량의 효과를 살핍니다. 같은 가격 기댓값을 보조 큐비트의 측정 확률로 표현하는 조건도 다룹니다.',
+        summary_en='Match a call option’s payoff with stock and cash in a two-period stock model. Use replication to derive the '
+                   'risk-neutral probabilities and the option’s present price. The exact price, about 15.59 currency units, provides '
+                   'a benchmark for classical Monte Carlo and the effects of a control variate. The notes also show how to encode '
+                   'the same pricing expectation as a measurement probability on an ancilla qubit.',
+        archive_summary='두 기간 모형의 콜옵션을 주식과 현금으로 복제해 위험중립 확률과 현재 가격을 구합니다. '
+                        '정확한 가격을 기준으로 고전 Monte Carlo의 표본 오차를 비교하고, 제어변량으로 분산을 줄이는 조건을 살핍니다. '
+                        '문제 8개와 해설·용어색인을 포함한 25쪽 한국어 독립 학습 노트입니다.',
+        archive_summary_en='Replicate a call option with stock and cash in a two-period model to derive the risk-neutral '
+                           'probabilities and present price. Use the exact price to check classical Monte Carlo estimates '
+                           'and examine how a control variate reduces sampling variance. A 25-page Korean study note with '
+                           'eight exercises, worked answers and a glossary.',
+        topics=['무차익·복제와 자기금융', '위험중립 확률과 할인', '두 기간 이항모형의 콜옵션 가격',
+                '고전 Monte Carlo·표본 오차', '제어변량과 유한표본 오차 한계', '기댓값의 진폭 인코딩'],
+        exercise_count=8, exercise_page=20, answer_page=21, glossary_page=22, reference_page=24,
+        intro='주식과 현금으로 지급액을 복제하고 위험중립 확률과 현재 가격을 구한다. 고전 Monte Carlo와 제어변량의 '
+              '오차를 비교하고 같은 기댓값을 양자 회로의 측정 확률로 표현하는 조건을 살핀다.'),
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -834,10 +856,11 @@ def course_page(units, english=False):
 {l028_review_scope(english)}
 {l029_review_scope(english)}
 <p>{'L030 connects scenario costs and delivery constraints to the client’s acceptance criteria. The supplementary code and results state the scope of the separate classical checks.' if english else 'L030은 시나리오별 비용과 납기 조건을 고객 수용 기준에 연결합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
+<p>{'L031 uses a synthetic two-period market to compare replication, the exact option price and classical Monte Carlo. The accompanying code and results describe the separate checks.' if english else 'L031은 가상의 두 기간 시장에서 복제 비용으로 구한 옵션 가격을 고전 Monte Carlo 추정값과 대조합니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · Financial models, risk-neutral expectations and Monte Carlo (planned)."
+        future = f"{PLANNED_NEXT['id']} · {PLANNED_NEXT['topic']} (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
@@ -857,6 +880,7 @@ def course_page(units, english=False):
 {l028_review_scope(english)}
 {l029_review_scope(english)}
 <p>{'L030 connects scenario costs and delivery constraints to the client’s acceptance criteria. The supplementary code and results state the scope of the separate classical checks.' if english else 'L030은 시나리오별 비용과 납기 조건을 고객 수용 기준에 연결합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
+<p>{'L031 uses a synthetic two-period market to compare replication, the exact option price and classical Monte Carlo. The accompanying code and results describe the separate checks.' if english else 'L031은 가상의 두 기간 시장에서 복제 비용으로 구한 옵션 가격을 고전 Monte Carlo 추정값과 대조합니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -890,6 +914,7 @@ def course_page(units, english=False):
 <section><h2>{'L028 independent classical checks' if english else 'L028 별도 고전 검산'}</h2><p>{'Check exact supply-chain costs, binary penalties and recovery of the original quantities.' if english else '공급망 비용과 이진 벌점을 정확히 계산하고 원래 물량이 복원되는지 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l028.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l028-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L029 independent classical checks' if english else 'L029 별도 고전 검산'}</h2><p>{'Check routes, shared-dock schedules, lower bounds and exact binary penalties.' if english else '경로와 상차 일정을 검산하고 최적성 하한과 이진 벌점을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l029.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l029-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L030 independent classical checks' if english else 'L030 별도 고전 검산'}</h2><p>{'Compare mean and tail costs across the four scenarios and check the client’s acceptance criteria.' if english else '네 시나리오에서 평균비용과 꼬리비용을 비교하고 고객 수용 기준을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l030.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l030-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L031 independent classical checks' if english else 'L031 별도 고전 검산'}</h2><p>{'Check replication, the risk-neutral price and the control variate in a two-period model.' if english else '두 기간 모형의 복제, 위험중립 가격과 제어변량을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l031.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l031-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -951,6 +976,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l029-independent-classical-checks.json', dist / 'labs/results/l029-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l030.py', dist / 'labs/recompute_l030.py')
     shutil.copyfile(ROOT / 'reports/l030-independent-classical-checks.json', dist / 'labs/results/l030-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l031.py', dist / 'labs/recompute_l031.py')
+    shutil.copyfile(ROOT / 'reports/l031-independent-classical-checks.json', dist / 'labs/results/l031-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')
