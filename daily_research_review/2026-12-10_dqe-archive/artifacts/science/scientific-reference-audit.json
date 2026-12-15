@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "document_id": "2026-12-10-daily-quantum-exercise",
+  "issue_date": "2026-12-10",
+  "editorial_evidence_date": "2026-12-15",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles technical publication checks.",
+  "review_status": "PASS for science, references, bilingual manuscripts, compiled fragments, listing, public and archive PDFs, and recorded editorial settings.",
+  "source_exercise_scope": "Read all three original pages in extracted text and shared Poppler page images. Checked the six two-stop rows and costs in Fig. 1, all three dispatch bars in Fig. 2, solution text and formulas, time assumptions, and the 36 link annotations on page 3 (15 SCIP, 21 arXiv). The 15-minute questions are on page 1. Answers start on page 2.",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "Delivery instance, costs, one-mark verified-hit probability and all timings.",
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 7223,
+      "sha256": "198674dc124497f097eab5411cc4077d243c7387e20cf9dcd7099b95ef982b6d"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 6414,
+      "sha256": "4be7ee22397433c41e111ba07285b69a48983abe52f5a222a9c4c7deb31df793"
+    }
+  },
+  "references": [
+    {
+      "number": 1,
+      "citation": "A. Bley, Vehicle Routing, SCIP Doxygen Documentation, version 0.1 (accessed 15 December 2026).",
+      "url": "https://www.scipopt.org/scip/doc/html/VRP_MAIN.php",
+      "author_count": 1,
+      "all_authors_listed": true,
+      "actual_read_scope": "Complete official Vehicle Routing example page, including the mixed-integer model, pricing expression, dynamic program, branching, and pricer description. The page credits Andreas Bley and labels the example version 0.1.",
+      "directly_supported_claim": "SCIP starts from a subset of tours and uses dynamic programming to price prospective columns.",
+      "scope_limit": "SCIP allows repeated customers in tours of at most k visits and uses edge variables. The exercise has exactly two distinct stops per route and six synthetic costs. Its numerical instance and proposed larger time-window tests are separate from the SCIP example."
+    },
+    {
+      "number": 2,
+      "citation": "M. Boyer, G. Brassard, P. Høyer, and A. Tapp, Tight bounds on quantum searching, Fortschr. Phys. 46, 493 (1998).",
+      "doi": "10.1002/(SICI)1521-3978(199806)46:4/5<493::AID-PROP493>3.0.CO;2-P",
+      "url": "https://doi.org/10.1002/%28SICI%291521-3978%28199806%2946%3A4/5%3C493%3A%3AAID-PROP493%3E3.0.CO%3B2-P",
+      "read_source": "https://arxiv.org/pdf/quant-ph/9605034",
+      "version": "arXiv:quant-ph/9605034v1, submitted 23 May 1996",
+      "author_count": 4,
+      "all_authors_listed": true,
+      "actual_read_scope": "Original manuscript pp. 1–3, sections 2 and 3 including Eqs. (2)–(3), the t=N/4 special case in section 3.1 and the opening of section 4. Wiley article metadata and abstract were accessible. The published full text was not reviewed.",
+      "directly_supported_claim": "For t marked indices among N, an ideal uniform start and j iterations give total marked probability sin²((2j+1)θ), with sin²θ=t/N. The one-step certainty at t=N/4 and the two-mark calculation use this formula.",
+      "bibliographic_checks": "The arXiv record lists 493–506. Wiley and its Crossref deposit list volume 46, issues 4–5, pp. 493–505, June 1998. The formal citation follows that issue and first page. Wiley also lists a later online release date in 1999.",
+      "scope_limit": "The independent 0.8 verified-hit assumption, deadlines, route costs and approval criteria belong to the exercise."
+    }
+  ],
+  "supplementary_source_check": {
+    "role": "Background check of the phase marking and diffusion convention.",
+    "doi": "10.1145/237814.237866",
+    "published_record": "L. K. Grover, A fast quantum mechanical algorithm for database search, in Proceedings of the Twenty-Eighth Annual ACM Symposium on Theory of Computing (ACM Press, 1996), pp. 212–219.",
+    "read_source": "https://arxiv.org/pdf/quant-ph/9605043",
+    "actual_read_scope": "arXiv:quant-ph/9605043v3, 19 November 1996, pp. 3–4, sections 2–4. The revised manuscript explains the diffusion operator as a reflection about the mean. ACM bibliographic fields were checked via Crossref."
+  },
+  "interpretive_supplements": [
+    "The exact-cover rows imply two vehicles even with fractional route choices. Adding AC alone leaves B covered only by AB and D only by CD. Both original variables must equal one, forcing the AC variable to zero.",
+    "Every admissible dispatch covers each customer exactly once. For nonnegative fractional or integer choices the cost equals the sum of all four prices plus the weighted sum of reduced costs. A nonnegative reduced cost on each allowed route therefore supplies an LP lower bound. A violated inequality is evidence about the selected dual prices. It need not predict immediate savings.",
+    "With AB and CD registered, each of the three price vectors saturates those two inequalities at 11 and 9. Their common dual value 20 matches AB+CD. The sum of the reduced costs of AC and BD equals 19−20=−1 in every case. A restricted lower bound applies to its registered set only.",
+    "At the supplied initial prices only AC is negative. Reusing the second price vector at the start marks BD instead. Prices (5,6,3.5,5.5) mark both AC and BD at −0.5 apiece. In the latter case one ideal iteration gives probability 1/4 per route and 1/2 in total on the two marked routes.",
+    "The three complete dispatches cost 20, 19 and 22 in units of KRW 10,000. With all six routes the prices (5,5,3,6) give nonnegative reduced costs and sum to 19. The feasible integer dispatch AC+BD attains that bound, saving KRW 10,000, or 5%. In general a full pricing check at an optimal restricted LP proves full LP optimality. An open integrality gap may need further work.",
+    "Two qubits index four routes. A reversible implementation also needs to account for data access, arithmetic, marking and uncomputation. The ideal one-iteration calculation and the assumed independent success probability describe different models.",
+    "The three-trial miss probability 0.008 is conditional on one marked route and the specified independent trials. It does not give a posterior probability after observing three misses. A failed search cannot certify absence of an improving route.",
+    "The 1.00 s worst-case budget and 0.32 s scan cover only the first pricing round. The trial budget leaves no room before the deadline. For a larger pilot, the source proposes matched instances, zero violations, zero certified cost gap and faster complete approval in at least 99% of trials, including setup, failures, exact fallback and certification. This describes a proposed comparison."
+  ],
+  "calculation_scope": "Standard-library exact rational checks of all feasible two-route pairs, primal and dual certificates, phase reflection and its triple-angle probability identity, independent trials and serial time budgets. No dispatch software, quantum simulator, QPU or physical runtime measurements.",
+  "related_reading": [
+    {
+      "source": "../../../../archive/files/2026-11-13-classiq-qae-l007-notes-ko.pdf",
+      "selected_scope": "Classiq QAE L007 Korean PDF pages 4 and 10 (printed 3 and 9), sections 2.1–2.2 and 6.3. Reviewed phase kickback, uncomputation, Grover rotation and amortizing reusable input preparation across distinct tasks.",
+      "connection": "The exercise must count preparation and verification under its own one-round assumptions."
+    },
+    {
+      "ko_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_ko.md",
+      "en_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_en.md",
+      "selected_scope": "Both language versions around Fig. 3. The four-cycle MaxCut example marks two of sixteen candidates under a cut-value predicate.",
+      "connection": "This exercise instead marks a negative reduced cost under a specific dual solution. The ideal probability depends on the marked fraction and number of iterations."
+    }
+  ],
+  "reviewed_at": "2026-12-15T13:39:04+00:00",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-15T13:41:21+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "One initially closed details element in each language. Numerical solutions, the choice of dispatch and alternative prices fall inside it.",
+    "listing_metadata": {
+      "title": "배송 경로의 감소비용과 두 차량의 배차 승인",
+      "title_en": "From reduced route costs to a two-vehicle dispatch decision",
+      "summary": "새 경로를 찾은 배차팀은 운행비를 얼마나 아낄 수 있을까? 그로버 탐색이 찾아낸 후보를 다른 차량의 경로와 짝짓고, 더 싼 배차가 없는지 검증해 본다.",
+      "summary_en": "How much would a new route save? Pair a candidate from Grover search with a route for the second vehicle, then check whether a cheaper dispatch is possible."
+    },
+    "listing_tags": [
+      "Vehicle Routing",
+      "Column Generation",
+      "Grover"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "reader_flow": "The second vehicle needs the two remaining stops. This motivates checking complete dispatches, examining which routes the dual prices mark and separating search from the lower-bound proof. The proposed trial measures the process through approval.",
+    "scope_note": "The web guide includes an additional two-mark price vector. The public PDF appendix instead develops the alternative singleton mark and invariant pair sum. Both retain the original one-mark success and timing assumptions.",
+    "context_refinements": [
+      "The revised guide identifies the per-trial success probability as an assumption. An ideal single iteration with one mark has unit success probability.",
+      "Both versions distinguish the 99% target for finding a route, the calculated 99.2% for up to three trials and the separate 99% frequency proposed for a faster field decision.",
+      "The guide specifies when BD enters the pool, the common cost basis for a pilot and separate links to the two relevant lecture pages."
+    ],
+    "human_sentence_review": "No independent human review documented."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-10-daily-quantum-exercise.pdf",
+    "pages": 4,
+    "bytes": 632081,
+    "sha256": "b2a1bd1e43427f3611b203fbff18a661b4fb9531d008308070aa3f9e705b60cf",
+    "reference_page": 4,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 39,
+    "unique_URI_targets": [
+      "https://arxiv.org/abs/quant-ph/9605034",
+      "https://doi.org/10.1002/%28SICI%291521-3978%28199806%2946%3A4/5%3C493%3A%3AAID-PROP493%3E3.0.CO%3B2-P",
+      "https://www.scipopt.org/scip/doc/html/VRP_MAIN.php"
+    ],
+    "visual_scope": "Inspected shared Poppler renders for all original pages and public pages 3–4. Shared public pages 1–2 rendered identically to the originals. Compared extracted text of all shared pages, with the recent-issue list removed on page 3, and read the new appendix and its links. Verified identical PDF bytes in the archive."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 7505,
+      "sha256": "70a8898d5c9aeca9b40cd63defe77335b33c22fb01514303415081b80fff1ee1"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 7964,
+      "sha256": "69d51c9a7ad9eb735bf8e3a5014842f6a5db5921c8bf4d6cde24d6ba46c1e0c2"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6995,
+      "sha256": "5dd7d2df280764680e55af11bb5d7373cb83a14240d8586e34a9b2c34f7bb3ac"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 7462,
+      "sha256": "d1e13371ce03056fa3abee1d80b181d72fef1bbe650104a17ceea5500defb522"
+    },
+    "../../../../archive/entries/2026-12-10-daily-quantum-exercise.json": {
+      "bytes": 883,
+      "sha256": "8ab084ea574e6b43fe62a88edc71be5a77aa8b8fcc07a99e6778790996fd4377"
+    },
+    "../../../../publication/briefings/2026-12-10-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "fec87030bedf83a7f40b9ad061982466e6dc8ea1fff15f5e91240376033bac78"
+    },
+    "../../dist/2026-12-10-daily-quantum-exercise.pdf": {
+      "bytes": 632081,
+      "sha256": "b2a1bd1e43427f3611b203fbff18a661b4fb9531d008308070aa3f9e705b60cf"
+    },
+    "../../../../archive/files/2026-12-10-daily-quantum-exercise.pdf": {
+      "bytes": 632081,
+      "sha256": "b2a1bd1e43427f3611b203fbff18a661b4fb9531d008308070aa3f9e705b60cf"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "7c7ecb092350a5412520b7e14e235688c097d28406fd4ee2f4ad9772b3eac535"
+    },
+    "verify_exercise.py": {
+      "bytes": 7223,
+      "sha256": "198674dc124497f097eab5411cc4077d243c7387e20cf9dcd7099b95ef982b6d"
+    },
+    "calculations.json": {
+      "bytes": 6414,
+      "sha256": "4be7ee22397433c41e111ba07285b69a48983abe52f5a222a9c4c7deb31df793"
+    }
+  },
+  "frozen_model_sha256": "7c7ecb092350a5412520b7e14e235688c097d28406fd4ee2f4ad9772b3eac535",
+  "final_scientific_editorial_review_completed_at": "2026-12-15T13:41:21+00:00"
+}

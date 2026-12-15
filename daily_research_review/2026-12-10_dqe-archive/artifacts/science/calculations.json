@@ -1,0 +1,333 @@
+{
+  "issue_date": "2026-12-10",
+  "editorial_evidence_date": "2026-12-15",
+  "scope": "Synthetic costs, exact arithmetic and analytic probabilities. No solver, circuit, hardware or measured runtime.",
+  "cost_unit_KRW": 10000,
+  "route_costs": {
+    "AB": 11,
+    "CD": 9,
+    "AC": 8,
+    "BD": 11,
+    "AD": 12,
+    "BC": 10
+  },
+  "complete_dispatches": {
+    "AB+CD": 20,
+    "AC+BD": 19,
+    "AD+BC": 22
+  },
+  "certificates": {
+    "initial": {
+      "registered_routes": [
+        "AB",
+        "CD"
+      ],
+      "prices_ABCD": [
+        6,
+        5,
+        4,
+        5
+      ],
+      "reduced_costs": {
+        "AB": 0,
+        "CD": 0,
+        "AC": -2,
+        "BD": 1,
+        "AD": 1,
+        "BC": 1
+      },
+      "negative_unregistered": [
+        "AC"
+      ],
+      "AC_plus_BD_reduced_cost": -1,
+      "dual_lower_bound_on_registered_LP": 20,
+      "optimal_integer_dispatch": [
+        "AB",
+        "CD"
+      ],
+      "optimal_integer_cost": 20
+    },
+    "AC_added": {
+      "registered_routes": [
+        "AB",
+        "CD",
+        "AC"
+      ],
+      "prices_ABCD": [
+        5,
+        6,
+        3,
+        6
+      ],
+      "reduced_costs": {
+        "AB": 0,
+        "CD": 0,
+        "AC": 0,
+        "BD": -1,
+        "AD": 1,
+        "BC": 1
+      },
+      "negative_unregistered": [
+        "BD"
+      ],
+      "AC_plus_BD_reduced_cost": -1,
+      "dual_lower_bound_on_registered_LP": 20,
+      "optimal_integer_dispatch": [
+        "AB",
+        "CD"
+      ],
+      "optimal_integer_cost": 20
+    },
+    "AC_BD_added": {
+      "registered_routes": [
+        "AB",
+        "CD",
+        "AC",
+        "BD"
+      ],
+      "prices_ABCD": [
+        5,
+        5,
+        3,
+        6
+      ],
+      "reduced_costs": {
+        "AB": 1,
+        "CD": 0,
+        "AC": 0,
+        "BD": 0,
+        "AD": 1,
+        "BC": 2
+      },
+      "negative_unregistered": [],
+      "AC_plus_BD_reduced_cost": 0,
+      "dual_lower_bound_on_registered_LP": 19,
+      "optimal_integer_dispatch": [
+        "AC",
+        "BD"
+      ],
+      "optimal_integer_cost": 19
+    },
+    "all_routes": {
+      "registered_routes": [
+        "AB",
+        "CD",
+        "AC",
+        "BD",
+        "AD",
+        "BC"
+      ],
+      "prices_ABCD": [
+        5,
+        5,
+        3,
+        6
+      ],
+      "reduced_costs": {
+        "AB": 1,
+        "CD": 0,
+        "AC": 0,
+        "BD": 0,
+        "AD": 1,
+        "BC": 2
+      },
+      "negative_unregistered": [],
+      "AC_plus_BD_reduced_cost": 0,
+      "dual_lower_bound_on_registered_LP": 19,
+      "optimal_integer_dispatch": [
+        "AC",
+        "BD"
+      ],
+      "optimal_integer_cost": 19
+    }
+  },
+  "saving": 1,
+  "fraction_saved": 0.05,
+  "editorial_alternatives_at_initial_columns": {
+    "BD_first": {
+      "registered_routes": [
+        "AB",
+        "CD"
+      ],
+      "prices_ABCD": [
+        5,
+        6,
+        3,
+        6
+      ],
+      "reduced_costs": {
+        "AB": 0,
+        "CD": 0,
+        "AC": 0,
+        "BD": -1,
+        "AD": 1,
+        "BC": 1
+      },
+      "negative_unregistered": [
+        "BD"
+      ],
+      "AC_plus_BD_reduced_cost": -1,
+      "dual_lower_bound_on_registered_LP": 20,
+      "optimal_integer_dispatch": [
+        "AB",
+        "CD"
+      ],
+      "optimal_integer_cost": 20
+    },
+    "two_marks": {
+      "registered_routes": [
+        "AB",
+        "CD"
+      ],
+      "prices_ABCD": [
+        5,
+        6,
+        3.5,
+        5.5
+      ],
+      "reduced_costs": {
+        "AB": 0,
+        "CD": 0.0,
+        "AC": -0.5,
+        "BD": -0.5,
+        "AD": 1.5,
+        "BC": 0.5
+      },
+      "negative_unregistered": [
+        "AC",
+        "BD"
+      ],
+      "AC_plus_BD_reduced_cost": -1.0,
+      "dual_lower_bound_on_registered_LP": 20.0,
+      "optimal_integer_dispatch": [
+        "AB",
+        "CD"
+      ],
+      "optimal_integer_cost": 20
+    }
+  },
+  "first_round_route_order": [
+    "AC",
+    "BD",
+    "AD",
+    "BC"
+  ],
+  "index_qubits_excluding_workspace": 2,
+  "initial_amplitudes": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "one_ideal_iteration": {
+    "given_AC_first": {
+      "marked": [
+        "AC"
+      ],
+      "after_phase_flip": [
+        -0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "mean_after_phase_flip": 0.25,
+      "after_diffusion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probability_by_route": {
+        "AC": 1.0,
+        "BD": 0.0,
+        "AD": 0.0,
+        "BC": 0.0
+      },
+      "ideal_success": 1.0
+    },
+    "BD_first": {
+      "marked": [
+        "BD"
+      ],
+      "after_phase_flip": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "mean_after_phase_flip": 0.25,
+      "after_diffusion": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "probability_by_route": {
+        "AC": 0.0,
+        "BD": 1.0,
+        "AD": 0.0,
+        "BC": 0.0
+      },
+      "ideal_success": 1.0
+    },
+    "two_marks": {
+      "marked": [
+        "AC",
+        "BD"
+      ],
+      "after_phase_flip": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "mean_after_phase_flip": 0.0,
+      "after_diffusion": [
+        0.5,
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "probability_by_route": {
+        "AC": 0.25,
+        "BD": 0.25,
+        "AD": 0.25,
+        "BC": 0.25
+      },
+      "ideal_success": 0.5
+    }
+  },
+  "stipulated_independent_trials": {
+    "scope": "First pricing round only, with one mark. No second round, fallback or final optimization time is supplied.",
+    "verified_hit_per_independent_trial": 0.8,
+    "required_probability": 0.99,
+    "common_input_and_verification_s": 0.2,
+    "exact_scan_increment_s": 0.12,
+    "exact_full_scan_including_common_s": 0.32,
+    "one_time_quantum_setup_s": 0.5,
+    "per_trial_s": 0.1,
+    "attempt_budgets": [
+      {
+        "trials": 1,
+        "all_miss_probability": 0.2,
+        "at_least_one_verified_hit": 0.8,
+        "serial_budget_s": 0.8
+      },
+      {
+        "trials": 2,
+        "all_miss_probability": 0.04,
+        "at_least_one_verified_hit": 0.96,
+        "serial_budget_s": 0.9
+      },
+      {
+        "trials": 3,
+        "all_miss_probability": 0.008,
+        "at_least_one_verified_hit": 0.992,
+        "serial_budget_s": 1.0
+      }
+    ],
+    "minimum_trials": 3,
+    "deadline_s": 1.0,
+    "remaining_time_at_minimum_trial_budget_s": 0.0
+  }
+}
