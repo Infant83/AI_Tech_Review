@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="704" viewBox="0 0 800 704" lang="ko" role="img" aria-labelledby="title desc" font-family="Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<title id="title">보조 큐비트의 복구와 101의 검출 확률</title>
+<desc id="desc">세 회로 모두 확산 직전에 따로 측정하면 101의 확률은 1/8이다. 데이터를 한 번 확산하면 101을 표시하고 보조 큐비트를 복구했을 때 25/32, 복구를 생략했을 때 13/32, 111을 표시하고 복구했을 때 1/32이다. 복구를 생략하면 100과 101에서만 보조 큐비트가 1로 남는다.</desc>
+<rect x="0" y="0" width="800" height="704" rx="0" fill="#FBFAF6"/>
+<rect x="28" y="28" width="8" height="35" rx="0" fill="#086964"/>
+<text x="54" y="57" text-anchor="start" fill="#122D40" font-size="36" font-weight="700">보조 큐비트의 복구와 101의 검출 확률</text>
+<text x="28" y="111" text-anchor="start" fill="#445D68" font-size="25" font-weight="600">확산 전 · 세 회로 모두</text>
+<rect x="264" y="87" width="10.1" height="30" rx="1.2" fill="#445D68"/>
+<rect x="276" y="87" width="10.1" height="30" rx="1.2" fill="#445D68"/>
+<rect x="288" y="87" width="10.1" height="30" rx="1.2" fill="#445D68"/>
+<rect x="300" y="87" width="10.1" height="30" rx="1.2" fill="#445D68"/>
+<rect x="312" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="324" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="336" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="348" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="360" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="372" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="384" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="396" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="408" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="420" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="432" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="444" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="456" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="468" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="480" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="492" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="504" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="516" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="528" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="540" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="552" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="564" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="576" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="588" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="600" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="612" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="624" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="636" y="87" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<text x="769" y="113" text-anchor="end" fill="#445D68" font-size="32" font-weight="700">1/8</text>
+<path d="M29 143L771 143" fill="none" stroke="#C0CEC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="182" text-anchor="start" fill="#122D40" font-size="30" font-weight="700">데이터를 한 번 확산한 뒤</text>
+<text x="771" y="182" text-anchor="end" fill="#122D40" font-size="30" font-weight="700">P(101)</text>
+<text x="28" y="232" text-anchor="start" fill="#122D40" font-size="26" font-weight="600">101 표시 · 복구</text>
+<rect x="264" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="276" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="288" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="300" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="312" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="324" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="336" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="348" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="360" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="372" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="384" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="396" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="408" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="420" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="432" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="444" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="456" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="468" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="480" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="492" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="504" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="516" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="528" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="540" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="552" y="207" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="564" y="207" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="576" y="207" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="588" y="207" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="600" y="207" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="612" y="207" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="624" y="207" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="636" y="207" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<text x="769" y="233" text-anchor="end" fill="#122D40" font-size="33" font-weight="700">25/32</text>
+<rect x="16" y="253" width="768" height="54" rx="5" fill="#F8E5D5"/>
+<text x="28" y="290" text-anchor="start" fill="#95451E" font-size="26" font-weight="700">101 표시 · 복구 생략</text>
+<rect x="264" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="276" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="288" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="300" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="312" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="324" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="336" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="348" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="360" y="265" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="372" y="265" width="10.1" height="30" rx="1.2" fill="#95451E"/>
+<path d="M373 285l8 -10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="384" y="265" width="10.1" height="30" rx="1.2" fill="#95451E"/>
+<path d="M385 285l8 -10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="396" y="265" width="10.1" height="30" rx="1.2" fill="#95451E"/>
+<path d="M397 285l8 -10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="408" y="265" width="10.1" height="30" rx="1.2" fill="#95451E"/>
+<path d="M409 285l8 -10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="420" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="432" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="444" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="456" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="468" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="480" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="492" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="504" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="516" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="528" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="540" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="552" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="564" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="576" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="588" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="600" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="612" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="624" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="636" y="265" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<text x="769" y="291" text-anchor="end" fill="#95451E" font-size="33" font-weight="700">13/32</text>
+<text x="28" y="348" text-anchor="start" fill="#122D40" font-size="26" font-weight="600">111 표시 · 복구</text>
+<rect x="264" y="323" width="10.1" height="30" rx="1.2" fill="#086964"/>
+<rect x="276" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="288" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="300" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="312" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="324" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="336" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="348" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="360" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="372" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="384" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="396" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="408" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="420" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="432" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="444" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="456" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="468" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="480" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="492" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="504" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="516" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="528" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="540" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="552" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="564" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="576" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="588" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="600" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="612" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="624" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<rect x="636" y="323" width="10.1" height="30" rx="1.2" fill="#DAE2DF"/>
+<text x="769" y="349" text-anchor="end" fill="#122D40" font-size="33" font-weight="700">1/32</text>
+<path d="M29 376L771 376" fill="none" stroke="#C0CEC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="421" text-anchor="start" fill="#95451E" font-size="32" font-weight="700">복구를 생략했을 때의 진폭</text>
+<text x="28" y="461" text-anchor="start" fill="#445D68" font-size="26" font-weight="600">확산 직전 · 단위 1/√8</text>
+<rect x="439" y="477" width="58" height="146" rx="4" fill="#F8E5D5"/>
+<text x="148" y="508" text-anchor="middle" fill="#445D68" font-size="25" font-weight="700">000</text>
+<text x="212" y="508" text-anchor="middle" fill="#445D68" font-size="25" font-weight="700">001</text>
+<text x="276" y="508" text-anchor="middle" fill="#445D68" font-size="25" font-weight="700">010</text>
+<text x="340" y="508" text-anchor="middle" fill="#445D68" font-size="25" font-weight="700">011</text>
+<text x="404" y="508" text-anchor="middle" fill="#445D68" font-size="25" font-weight="700">100</text>
+<text x="468" y="508" text-anchor="middle" fill="#95451E" font-size="25" font-weight="700">101</text>
+<text x="532" y="508" text-anchor="middle" fill="#445D68" font-size="25" font-weight="700">110</text>
+<text x="596" y="508" text-anchor="middle" fill="#445D68" font-size="25" font-weight="700">111</text>
+<path d="M634 478L634 623" fill="none" stroke="#C0CEC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="708" y="471" text-anchor="middle" fill="#445D68" font-size="26" font-weight="600">확산 후</text>
+<text x="708" y="508" text-anchor="middle" fill="#122D40" font-size="27" font-weight="700">P(101, w)</text>
+<text x="28" y="556" text-anchor="start" fill="#086964" font-size="28" font-weight="700">w = 0</text>
+<rect x="123" y="526" width="50" height="40" rx="6" fill="#086964"/>
+<text x="148" y="556" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">+1</text>
+<rect x="187" y="526" width="50" height="40" rx="6" fill="#086964"/>
+<text x="212" y="556" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">+1</text>
+<rect x="251" y="526" width="50" height="40" rx="6" fill="#086964"/>
+<text x="276" y="556" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">+1</text>
+<rect x="315" y="526" width="50" height="40" rx="6" fill="#086964"/>
+<text x="340" y="556" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">+1</text>
+<text x="404" y="556" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<text x="468" y="556" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<rect x="507" y="526" width="50" height="40" rx="6" fill="#086964"/>
+<text x="532" y="556" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">+1</text>
+<rect x="571" y="526" width="50" height="40" rx="6" fill="#086964"/>
+<text x="596" y="556" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">+1</text>
+<text x="708" y="557" text-anchor="middle" fill="#086964" font-size="32" font-weight="700">9/32</text>
+<text x="28" y="608" text-anchor="start" fill="#95451E" font-size="28" font-weight="700">w = 1</text>
+<text x="148" y="608" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<text x="212" y="608" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<text x="276" y="608" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<text x="340" y="608" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<rect x="379" y="578" width="50" height="40" rx="6" fill="#95451E"/>
+<text x="404" y="608" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">+1</text>
+<rect x="443" y="578" width="50" height="40" rx="6" fill="#95451E"/>
+<text x="468" y="608" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">−1</text>
+<text x="532" y="608" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<text x="596" y="608" text-anchor="middle" fill="#445D68" font-size="28" font-weight="400">0</text>
+<text x="708" y="609" text-anchor="middle" fill="#95451E" font-size="32" font-weight="700">4/32</text>
+<path d="M29 636L771 636" fill="none" stroke="#C0CEC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="680" text-anchor="start" fill="#445D68" font-size="28" font-weight="600">두 확률의 합</text>
+<text x="770" y="681" text-anchor="end" fill="#122D40" font-size="34" font-weight="700">9/32 + 4/32 = 13/32</text>
+</svg>
