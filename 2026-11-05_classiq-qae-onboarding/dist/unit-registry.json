@@ -2,13 +2,13 @@
   "format": "ai-tech-review-course-registry",
   "version": 1,
   "series_id": "classiq-qae-onboarding",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "title": "Classiq QAE 온보딩 시리즈",
   "title_en": "Classiq QAE Onboarding Series",
-  "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 평균 비용 뒤에 가려진 위험을 따져보고, 금융 예제에서는 주식과 현금으로 만든 복제 가격을 표본 계산과 대조합니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.",
-  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. Look beyond average costs to assess risk, then compare a replication price with sampling estimates in a financial example. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.",
+  "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 금융 예제에서는 복제 가격과 표본 추정값을 비교하고, 지급액을 양자 회로에 넣을 때 생기는 오차와 계산 비용을 살핍니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.",
+  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. In the finance examples, compare a replication price with sampling estimates and examine the errors and costs of encoding payoffs in a quantum circuit. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.",
   "official_Classiq_course": false,
-  "latest_unit": "L031",
+  "latest_unit": "L032",
   "units": [
     {
       "id": "L001",
@@ -877,12 +877,40 @@
       "answer_pdf_page": 21,
       "glossary_pdf_page": 22,
       "reference_pdf_page": 24
+    },
+    {
+      "id": "L032",
+      "date": "2026-12-16",
+      "title": "기댓값을 진폭으로 옮기면 무엇이 달라지는가",
+      "title_en": "What Changes When We Encode an Expectation for Amplitude Estimation?",
+      "archive_id": "2026-12-16-classiq-qae-l032-notes-ko",
+      "summary": "네 가지 상태의 지급액을 옮기고 배율을 조정해 보조 큐비트가 1일 확률을 만듭니다. 모형에서 그 확률은 7/12이며, 원래 지급액의 기댓값 13/4를 복원할 수 있습니다. 분포 준비, 지급액 인코딩과 진폭 추정을 각각 살피고, 유한 위상 격자의 확률 오차를 금액 오차로 환산해 전체 실행 비용을 따집니다.",
+      "summary_en": "Shift and rescale payoffs in a four-state model to encode them in an ancilla’s probability of measuring one. That probability is 7/12, from which the original expected payoff of 13/4 can be recovered. Follow distribution preparation, payoff encoding and amplitude estimation, then translate finite-grid probability error into monetary error and account for the total cost of the calculation.",
+      "status": "available",
+      "language": "ko",
+      "pdf": "2026-12-16-classiq-qae-l032-notes-ko.pdf",
+      "public_pages": 22,
+      "original_pages": 21,
+      "sha256": "cebd720307d10e1eef3362726b266586b35d3f8baabe64217aeb32daf7868607",
+      "topics": [
+        "분포 준비와 지급액 인코딩",
+        "음수 지급액·이동·배율",
+        "진폭 증폭과 추정",
+        "유한 위상 격자의 출력",
+        "확률 오차와 금액 오차",
+        "질의 수와 전체 실행 비용"
+      ],
+      "exercises": 8,
+      "exercise_pdf_page": 17,
+      "answer_pdf_page": 18,
+      "glossary_pdf_page": 19,
+      "reference_pdf_page": 21
     }
   ],
   "planned_next": {
-    "id": "L032",
+    "id": "L033",
     "status": "planned-not-published",
-    "topic": "Quantum Monte Carlo Integration"
+    "topic": "유럽형 옵션 가격"
   },
   "source_zip_available": false,
   "original_validation_suite_independently_rerun": false

@@ -1,0 +1,111 @@
+{
+  "scope": "Independent arithmetic and deterministic scalar phase-grid calculations for a four-state synthetic model.",
+  "source_author_validation_suite_rerun": false,
+  "full_statevector_or_matrix_recomputed": false,
+  "random_samples_or_measurements_generated": 0,
+  "sdk_synthesis_iqae_qpu_or_market_services_run": false,
+  "input_probabilities": [
+    "1/8",
+    "1/4",
+    "3/8",
+    "1/4"
+  ],
+  "synthetic_payoffs_cu": [
+    -2,
+    1,
+    4,
+    7
+  ],
+  "normalized_expectation": "7/12",
+  "payoff_mean_cu": "13/4",
+  "discounted_mean_cu": "1300/441",
+  "payoff_and_flag_variances_cu_squared": [
+    "135/16",
+    "315/16"
+  ],
+  "post_selected_label_probabilities": [
+    "0",
+    "1/7",
+    "3/7",
+    "3/7"
+  ],
+  "grover_powers_and_probabilities": [
+    [
+      0,
+      0.5833333333333333
+    ],
+    [
+      1,
+      0.2592592592592592
+    ],
+    [
+      2,
+      0.8713991769547328
+    ],
+    [
+      4,
+      0.9989838947314942
+    ],
+    [
+      7,
+      0.20547955325099007
+    ]
+  ],
+  "phase_grid_results": [
+    {
+      "size": 16,
+      "phase_kernel_mass_sum": 1.0000000000000002,
+      "mean_restored_probability": 0.559717472078187,
+      "mean_absolute_probability_error": 0.13588675231722805,
+      "mass_with_error_at_most_0_05": 0,
+      "bhmt_bound": 0.23215640036505586,
+      "mass_within_bhmt_bound": 0.829988501674114,
+      "controlled_power_blocks": 4,
+      "primitive_reflection_iterate_calls": 15,
+      "state_preparation_calls": 16,
+      "inverse_state_preparation_calls": 15
+    },
+    {
+      "size": 32,
+      "phase_kernel_mass_sum": 1.0000000000000002,
+      "mean_restored_probability": 0.5945992590737875,
+      "mean_absolute_probability_error": 0.02471197417460893,
+      "mass_with_error_at_most_0_05": 0.9309887582612811,
+      "bhmt_bound": 0.1064399146345891,
+      "mass_within_bhmt_bound": 0.9589761597742953,
+      "controlled_power_blocks": 5,
+      "primitive_reflection_iterate_calls": 31,
+      "state_preparation_calls": 32,
+      "inverse_state_preparation_calls": 31
+    }
+  ],
+  "allowed_probability_error_for_point_one_cu": "49/4000",
+  "check_count": 25,
+  "checks": [
+    "input masses are positive and sum to one",
+    "signed payoffs map into the unit interval",
+    "Born success mass and affine reconstruction",
+    "discount is applied once after restoring the payoff shift",
+    "post-selected labels have the stated conditional distribution",
+    "the variance of each payoff representation is exact",
+    "total variance accounts for the extra Bernoulli noise",
+    "the stated Chebyshev sufficient sample counts follow from the variances",
+    "using input probabilities as amplitudes leads to another mean",
+    "using payoff fractions as amplitudes squares those fractions",
+    "single-step Grover probability from the triple-angle identity",
+    "the amplified probability table agrees with the two-dimensional rotation",
+    "a single amplified probability can have two different inputs",
+    "changing the representative sign changes the control interference probabilities",
+    "phase-grid probabilities normalize and mirror each other at M=16",
+    "the recomputed probability of the stated bound at M=16 exceeds 8/pi squared",
+    "phase-grid probabilities normalize and mirror each other at M=32",
+    "the recomputed probability of the stated bound at M=32 exceeds 8/pi squared",
+    "printed phase-table statistics agree at M=16",
+    "printed phase-table statistics agree at M=32",
+    "the two binary phase grids use 15 and 31 primitive Q calls",
+    "initial preparation adds one A call to the iterate ledger",
+    "the shift between extremal payoffs saturates the total-variation bound",
+    "function-grid rounding alters the intended mean independently of inference",
+    "the exact budget converts currency to probability and reserves input error"
+  ]
+}
