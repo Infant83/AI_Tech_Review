@@ -60,6 +60,8 @@ PY
 - 큰 JSON의 이력 분리는 [기록 구조 일감](issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json)에서 별도로 진행한다. 선택한 원 JSON Pointer·기준 판본·이력 경로를 보존하고 이전 키·값 전체의 복원 검증을 요구한다. 날짜가 붙은 키라는 이유만으로 현재 근거를 옮기지 않는다.
 - CI·FCC의 첫 완료분기는 기존 v1, FCC의 두 원판본 선택은 별도 v2로 [읽기 전용 조회와 재조립 계약](history/README.md)을 구분한다. v1 `lookup`은 현재 값에 current JSON만 열고, v2 `lookup_at`은 전체40hex로 선택한 원 source의 값/부재를 유지한다. 전체 `reconstruct`/`reconstruct_at`은 명시적으로 요청한 때만 수행한다. 같은 값이어도 각 원 issue·판본 문맥을 보존한다. 이번 두 cut을 일반 다중 계보·raw-object 호환이나 전체 JSON 분리 완료로 확대하지 않는다.
 
+고정한 두 완료 분기의 기간묶음은 별도 [v3 계약](decisions/DEC-4c3f81eb-bd0d-4915-966f-196b2468e26f.md)과 [조회 안내](history/README.md#고정-두-분기의-기간묶음-v3)를 따른다. P1 한 일감의 원 A 하나와 두 Pointer만 지원한다. 현재 값은 기존 v1 `lookup`, 과거는 새 v3 `lookup_at`, 전체 역변환은 `reconstruct_at`으로 명시하며 기존 v1/v2의 범위를 확대하지 않는다. 원 source/Pointer·모든 typed 값과 원 Git bytes를 보존하고 raw-object 호환이나 실제 RAM/토큰·속도 개선을 완료로 쓰지 않는다.
+
 ## 상태와 우선순위
 
 기본 흐름은 접수(`received`) → 계획(`planned`) → 진행(`in_progress`) → 검증(`validating`) → 관찰(`observing`) → 완료(`resolved`)다. 재현에 필요한 정보가 부족하면 자료 대기(`needs_evidence`), 현재 진행하지 않으면 보류(`deferred`), 기존 일감과 같으면 중복(`duplicate`), 정책·목적에 맞지 않으면 기각(`declined`)으로 남긴다. 상태를 바꿀 때 근거와 다음 행동을 갱신한다. 후보 생성·배포 여부는 별도의 `change` 항목에 사실대로 기록한다. 배포가 필요 없는 문서·조사 과제는 해당 없음의 이유를 적고 해결 조건 충족 후 완료할 수 있다.

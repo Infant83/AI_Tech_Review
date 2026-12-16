@@ -86,3 +86,32 @@ PY
 `lookup_at`은 선택한 H/A를 검증하며 B를 읽거나 전체 역변환을 실행하지 않는다. snapshot/transition 검증 여부는 false다. 전체 역변환은 `reconstruct_at(issue, target)`을 명시한 때만 수행하며, C의 세 snapshot seal과 고정 B를 검증해 전체 typed A와 비교한다. B2는 [b825117b의 FCC v81](https://github.com/Infant83/AI_Tech_Review/blob/b825117b1fa52d587cb28a768adcf8a66beae8c9/operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json)이다. A2의 기존 v1 참조를 지우거나 옛 legacy 값을 다시 채워 복원하지 않는다. 원 파일 bytes의 직접 복구는 고정 A의 Git blob을 사용한다.
 
 현재 값은 기존 v1 `lookup`으로 계속 조회할 수 있고 과거 Git/archive가 없어도 동작한다. 새 API는 선택하지 않은 H1/A1을 A2 조회·복원에 요구하지 않으며 자동 fetch·쓰기·원본 변경이 없다. 이번 A2→B2 current JSON 감소414B와 새 H2 1,809B는 저장량·RAM·토큰·속도 절감 측정이 아니다.
+
+## 고정 두 분기의 기간묶음 v3
+
+12/16에는 [별도 한정 계약](../decisions/DEC-4c3f81eb-bd0d-4915-966f-196b2468e26f.md)에 따라 P1 한 일감의 완료된 두 분기를 [한 H](2026-12/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db-v37-cohort-v3.json)에 보존했다. [실행·검증](../runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md)은 구현·합성 검사·실제 이관/독립 전체 typed 비교·정확 CI·소스 인수를 구분한다. 기존 v1/v2와 FCC의 두 원판본·archive/snapshot은 그대로다.
+
+| 고정한 근거 | 판본 |
+| --- | --- |
+| 원 A/P1 v37 | `5c79b49237ccac4603ddfb6642066485d3a930da`, raw99,815B/SHA37283c82…14db9 |
+| 이관 B/P1 v38 | `c509988f141ff90ce15931a90475f6af15eaf186`, raw98,138B. 두 제거·미봉인 CONTROL·version/시각만 바뀐다. |
+| 봉인 C/P1 v39 | `21cee1d3325c77bb025fcf34662931b707013432`, raw98,399B. B의 Git/raw/typed 세 seal을 함께 기록한다. 이후 현재 업무 값은 계속 갱신한다. |
+| H | `OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db-v37-cohort-v3.json`,3,583B/SHA5f4a361d…5d1146 |
+
+고정 Pointer는 `/verification/printer_lineage_delivery_20261205_midday`, `/verification/prepared_entry_source_budget_20261206` 두 개다. 한국시간12/5 낮~12/6 새벽의 이 두 완료 기술 검증만 선택했으며 날짜에 속한 모든 분기를 묶은 것은 아니다. 현재 P1/용량 경고·권한·다음 행동·열린 실패는 이동하지 않는다.
+
+```sh
+python3 -B - <<'PYCODE'
+from scripts.operations_history_v3 import lookup_at, reconstruct_at
+issue = "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json"
+original = "5c79b49237ccac4603ddfb6642066485d3a930da"
+result = lookup_at(issue, "/verification/prepared_entry_source_budget_20261206", original)
+print(result["origin"]["revision"], result["value"])
+# 전체 원판본이 필요한 경우에만 명시한다.
+# restored = reconstruct_at(issue, original)
+PYCODE
+```
+
+현재 값은 기존 `operations_history.lookup`으로 C만 읽는다. 옮긴 두 과거 Pointer를 자동 라우팅하거나 flat JSON과 같은 호환을 제공하지 않는다. 새 v3 `lookup_at`은 C의 봉인 문법과 H/A만 검증하고 B를 읽지 않아 snapshot/transition 검증 false다. `reconstruct_at`만 고정 B의 세 seal·한정 전이와 전체 typed A를 확인한다. A에 없던 값은 `pointer_missing`, 선언되지 않은 다른 목표는 `unknown_target`이며 C의 최신 값으로 채우지 않는다. 필요한 Git/archive 부재는 실패하며 자동 fetch하지 않는다.
+
+기존2MiB/파일·누적8MiB·30초·64depth/50,000nodes와 출력2MiB를 한 Reader에서 유지한다. 첫56검사·독립4군과 실제 원 A의1,564노드/모든 키·타입·값을 검증했다. B/C만 반영한 현재 JSON의 감소1,677B/1,416B와 H 추가3,583B는 별개다. C+H 논리합은 원 A보다2,167B 늘었고 후속 현재 관찰도 파일을 늘릴 수 있다. 전체 저장량·RAM/토큰·속도 절감 측정은 아니다. 다른 issue/Pointer·혼합 cut·FCC 세 번째 cut·일반 계보는 이번 지원 범위가 아니다.
