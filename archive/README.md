@@ -617,3 +617,7 @@ The existing Korean15-page and English18-page Noether PDFs were synchronized wit
 ## Daily Quantum Brief · 2026-12-15
 
 [수소 분자의 에너지 오차가 줄어든 두 가지 이유](../daily_research_review/2026-12-15_dqb-archive/README.md)는 회전각을 고정한 무잡음 대조로 학습 효과와 실행 편향을 나눠 살핀다. 원호 두 쪽의 과학 내용과 도표·링크를 보존하고 수신·검색 경위를 삭제했다. 네 쪽짜리 공개 편집판에 통계 기준, 근거와 서지를 덧붙였다. 한영 편집글과 목록 요약은 원호와 같은 날짜에 작성했다.
+
+## Daily Quantum Brief · 2026-12-16
+
+[14만 번 뽑아 수열 하나만 남긴다면](../daily_research_review/2026-12-16_dqb-archive/README.md)은 두 양자 장치가 만든 수열의 평균과 최저점을 분자 설계의 후보 선택에 연결한다. 원호의 그림과 출처 링크 여섯 곳을 보존하고 개인 수신·검색 경위를 삭제했다. 공개 편집판 네 쪽에 회로 대조 조건, 모사 범위와 서지를 담았다. 한영 편집글과 목록 요약의 작성일 및 추가 근거 기준일은 원호와 같은 날이다.

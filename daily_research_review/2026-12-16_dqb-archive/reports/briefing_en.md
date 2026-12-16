@@ -1,0 +1,19 @@
+Write down 67 signs, each +1 or −1. Slide a copy of the sequence one place to the right. Wherever the two overlap, add one for a match and subtract one for a mismatch. If the two occur about equally often, the sum is close to zero. Repeat for every shift from one to 66 places, square each sum and add the squares. A low score means the sequence has little correlation with its shifted copies.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+Machiraju and Sreekuttan L S built a quantum circuit that samples sequences with a particular symmetry. The two signs one place either side of the center are opposites. Two places out they match, three places out they are opposites again, and so on. The authors encoded the coefficients of 40 prominent terms in the scoring function. For the control they multiplied each of those coefficients by a random +1 or −1, keeping the two-qubit gate count the same.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+On IBM’s Kingston processor the team drew 140,000 samples per condition and scored each with the full expression. The circuit encoding the problem averaged 2,123.5, lower than the control’s 2,141.8. **Keep just one sequence and the choice changes.** The lowest scores were 553 for the encoded circuit and 465 for the control. On IBM’s Fez processor the averages favored the encoded circuit again, while the minima were 505 and 489, respectively.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+In [an earlier experiment selecting three molecules from 18](https://infant83.io/AI_Tech_Review/reviews/2026-08-27_dwave-molecular-inverse-design-benchmark/en/), we checked how close each molecule’s orbital energy gap came to a target of 6.0 eV using density functional theory (DFT). Searching all combinations for the best selection score yielded a batch with a mean absolute error of 0.620 eV. The three molecules picked by a D-Wave quantum processor averaged 0.761 eV, yet that batch contained the closest match, just 0.1192 eV off target.<span class="citation">[<a href="#ref-2">2</a>]</span>
+
+The observed minima tell us little about how often either circuit will deliver a useful sequence. If one good sequence suffices, set a maximum acceptable score for the application in advance. Draw fresh batches of 140,000 samples and compare **the fraction of batches with at least one qualifying sequence**. If a classical search then refines the candidates, give it the same time budget for each batch and measure how that fraction changes.
+
+## References
+
+<span id="ref-1">[1]</span> K. Machiraju and Sreekuttan L S, BloqSeed: a matched-control hardware test of a quantum seeding stage for low-autocorrelation binary sequences up to N = 67, [arXiv:2612.22202v1](https://arxiv.org/abs/2612.22202v1) (2026).
+
+<span id="ref-2">[2]</span> H.-J. Kim, A D-Wave molecular inverse-design experiment: Checking QPU-selected candidates with single-point DFT, [Agentic Tech Review Letters](https://infant83.io/AI_Tech_Review/reviews/2026-08-27_dwave-molecular-inverse-design-benchmark/en/) (2026).
+
+## Authorship and verification
+
+The source issue is dated December 16, 2026. The editorial team (AEDAUT) wrote this web edition and checked additional evidence that day. We compared both pages with Eq. (1) and Tables 2 and 4 of the BloqSeed preprint and with the caption of Fig. 6 and the calculations reported in our molecular design review. Independent scientific review covered the circuit conditions and numerical tables. The hardware test covered candidate generation only. Comparing batch success rates before and after refinement is our proposal. We did not reproduce the experiments or conduct a human reader study. The model used for the original issue is unknown. {{AI_MODEL_DISCLOSURE}} Hyun-Jung Kim is the responsible editor. [Methods and disclosure](https://infant83.io/AI_Tech_Review/methods/).
