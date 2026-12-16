@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "document_id": "2026-12-12-daily-quantum-exercise",
+  "issue_date": "2026-12-12",
+  "editorial_evidence_date": "2026-12-16",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles technical publication checks.",
+  "review_status": "PASS for science, references, bilingual manuscripts and compiled fragments, listing, public and archive PDFs, and recorded editorial settings.",
+  "source_exercise_scope": "Read all three original pages as extracted text and shared Poppler images. Checked the four questions, Fig. 1 axes, legend and both curves, solution, timing and experimental assumptions, references and 32 original link annotations (19 NIST, 13 publisher). The 15-minute exercise is on page 1 and solutions start on page 2.",
+  "scientific_numerical_erratum_required": true,
+  "correction_status": "Corrected in the public edition. The original page 2 heading gave a factor of two for the slope. The body correctly gave 0.50 and 0.90 per radian, a factor of 1.8. One-port parity is now explicit. Answers, thresholds and the choice of instrument are unchanged.",
+  "synthetic_inputs": "Stage, specifications, conversion factor, lock range, signal models, loss, rates, fixed times and limits. No device data are used as exercise inputs.",
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 8578,
+      "sha256": "d9e514b15bbc777de9e7d17fe79ec7fe79de9663da0cf3cb43afb83566e5c390"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 5460,
+      "sha256": "71f57599709bff426719fe7e7234995ddb1d443ce50543a8b27171b5fe35c4b1"
+    }
+  },
+  "references": [
+    {
+      "number": 1,
+      "citation": "J. A. Stone, Jr., Test and calibration of displacement measuring laser interferometers, in Proceedings of the 3rd International Conference on Mechanical Metrology (CIMMEC III), Gramado, Brazil (2014).",
+      "url": "https://www.nist.gov/publications/test-and-calibration-displacement-measuring-laser-interferometers",
+      "read_source": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=916311",
+      "author_count": 1,
+      "all_authors_listed": true,
+      "actual_read_scope": "NIST publication record and six-page conference paper, sections 1–7. Inspected the comparison geometry, measurement runs, length-dependent errors, zero drift and uncertainty sources, especially sections 2–4.",
+      "bibliographic_checks": "NIST credits Jack A. Stone Jr. and lists 15 October 2014 and CIMMEC III in Gramado. The paper is signed Jack Stone. The record gives no usable proceedings pagination.",
+      "directly_supported_claim": "Stone describes a displacement interferometer comparison against a reference instrument. Repeated runs distinguish length-dependent error from changes in the intercept over time.",
+      "scope_limit": "The proposed stage comparison, timing requirements and subnanometre precision target belong to the exercise."
+    },
+    {
+      "number": 2,
+      "citation": "S. Slussarenko, M. M. Weston, H. M. Chrzanowski, L. K. Shalm, V. B. Verma, S. W. Nam, and G. J. Pryde, Unconditional violation of the shot-noise limit in photonic quantum metrology, Nat. Photonics 11, 700 (2017).",
+      "url": "https://doi.org/10.1038/s41566-017-0011-5",
+      "doi": "10.1038/s41566-017-0011-5",
+      "read_source": "https://arxiv.org/pdf/1707.08977v2",
+      "version": "arXiv:1707.08977v2, 22 June 2018",
+      "author_count": 7,
+      "all_authors_listed": true,
+      "actual_read_scope": "Read the publisher preview and abstract, arXiv version record and five-page author manuscript, including the captions of Figs. 1–3 and Methods on detection and resource counting, Eqs. (1)–(3). Access to the full journal text was not established.",
+      "bibliographic_checks": "The publisher and Crossref give Nature Photonics 11, 700–703 (2017). The journal title hyphenates shot-noise. The arXiv record links the same DOI.",
+      "directly_supported_claim": "The authors report below-shot-noise uncertainty at selected birefringent phases using two photons in polarization modes. The ideal independent-photon comparison accounts for undetected and higher-order emissions.",
+      "scope_limit": "Two detectors without photon-number resolution gave three classes of registrations. A single click can include loss. The exercise instead assumes that even when photons bunch, both can be counted, and uses binary parity for accepted pairs. The experiment was not a timed thin-film inspection."
+    }
+  ],
+  "supplementary_source_check": {
+    "role": "Independent check of one-port photon parity and doubled fringe frequency.",
+    "doi": "10.1080/09500340802428298",
+    "published_record": "Y. Gao and H. Lee, Sub-shot-noise quantum optical interferometry: a comparison of entangled state performance within a unified measurement scheme, J. Mod. Opt. 55, 3319 (2008).",
+    "read_source": "https://arxiv.org/pdf/0803.0155v1",
+    "actual_read_scope": "Author manuscript arXiv:0803.0155v1, p. 2, Fig. 1 caption and text around Eqs. (5), (6) and (8). Checked publication details through Crossref. Beam splitter and phase bias conventions determine the sign and origin of the ideal sinusoid."
+  },
+  "figure_review": {
+    "source": "Fig. 1, page 1 of the exercise. Calculated conditional probabilities.",
+    "procedure": "With PyMuPDF, run python3 verify_exercise.py --pdf ../../dist/2026-12-12-daily-quantum-exercise.pdf from this directory. The default calculation needs only the Python standard library.",
+    "checked_versions": [
+      "original",
+      "public"
+    ],
+    "vertices_per_curve": 241,
+    "maximum_absolute_probability_error_below": 1e-06,
+    "assessment": "The solid C curve spans 0 to 1 over one period. The dashed Q curve spans 0.05 to 0.95 twice on the same interval from −π to π. Each crosses 0.5 at phase zero with positive slope."
+  },
+  "interpretive_supplements": [
+    "The positive derivative over |φ| < 0.10 rad gives an unambiguous local branch for |x| < 5 nm. At a general phase, the signal alone cannot identify a fringe or always select a branch within a period.",
+    "For the two-photon path superposition, the relative phase changes by twice the single-photon phase. One balanced splitter convention and a −π/4 single-photon bias give an even-parity probability of (1 + sin(2φ))/2. The code reduces the visibility to 0.90 by mixing in a phase-independent contribution. The product of the two output parities would be constant for exactly two photons.",
+    "At the origin p = 1/2 and the slope is kV/2. With M replaced by its expectation, the displacement standard deviation is 50/(kV√M) nm. The rejected class is phase independent. Computing Fisher information for the three outcomes +, − and rejected gives the same local variance estimate.",
+    "Per incident photon, phase information in this model is 0.8 rad⁻² for C and 1.0368 rad⁻² for Q. Multiplying by the incident photon rates gives 16,000 and 10,368 rad⁻² per acquisition second, respectively. The Q source delivers 5,000 pairs per second. Fixed times are added separately.",
+    "At 10,000 incident photons, C and Q yield 8,000 and 3,200 expected usable observations. Both meet the precision limit. C needs at least 8,681 photons at the specified precision and takes 0.58405 s. Q needs at least 3,349 pairs (6,698 photons) and takes 0.9698 s. With only 3,000 pairs by the deadline, Q gives approximately 0.634 nm.",
+    "With visibility, efficiency and overhead unchanged, 3,349/0.60 pairs per second suffices for the deadline. Beating C requires strictly more than 3,349/0.28405 pairs per second. For integer rates the thresholds are 5,582 and 11,791. The latter extends the original exercise.",
+    "These thresholds apply to first-order propagation at the origin with expected counts. Rounding either adjacent input to a displayed 0.60 nm obscures the decision. Actual counts fluctuate. A field comparison needs repeated calibrated displacements, bias and spread, elapsed time including failed locks and retries, and checks of visibility and efficiency at each source setting."
+  ],
+  "calculation_scope": "Classical arithmetic on hypothetical parameters. Exact rational comparisons for precision, budget and time at the integer thresholds and their neighbors. Separate complex-amplitude and vector-plot checks. No QPU, instrument runs or experimental replication.",
+  "related_reading": [
+    {
+      "ko_source": "../../../../2026-11-04_quantum-gates-phase-and-interaction/reports/review_ko.md",
+      "en_source": "../../../../2026-11-04_quantum-gates-phase-and-interaction/reports/review_en.md",
+      "selected_scope": "Both language versions around Fig. 1 and the corresponding published HTML captions. H–Rz–H changes a relative phase into the probability cos²(φ/2) of measuring zero.",
+      "connection": "This probability is even in φ and has zero slope at zero. Biasing an interferometer to the sine crossing makes the direction of a small displacement distinguishable in the signal."
+    },
+    {
+      "source": "../../../../archive/files/2026-11-27-photonic-fault-tolerant-computing-l001-notes-ko.pdf",
+      "selected_scope": "Korean photonics lecture, Level 1 v1.0, page 2, text and Eqs. (L1-5) and (L1-6).",
+      "connection": "Recombining the amplitudes gives (1 + cos φ)/2. The example motivates the choice of operating point in the exercise."
+    }
+  ],
+  "reviewed_at": "2026-12-16T13:42:45+00:00",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-16T13:42:45+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Each compiled guide has a single initially closed details element. The numerical answers, choice of instrument and two rate thresholds are inside. The visible 0.90 s is a problem constraint.",
+    "listing_metadata": {
+      "title": "두 광자 간섭계로 0.90초 안에 변위를 잴 수 있을까?",
+      "title_en": "Can a two-photon interferometer measure displacement in 0.90 seconds?",
+      "summary": "박막 검사 장비를 바꾸려는 팀에 간섭무늬 두 개가 주어졌다. 거울의 작은 움직임을 구별하는 데 광자가 몇 개 필요한지, 그만큼의 빛을 보내고 결과를 받기까지 얼마나 걸리는지 계산한다.",
+      "summary_en": "A thin-film inspection team is comparing two fringe patterns. Work out how many photons each instrument needs to resolve a small mirror displacement and how long the team must wait for a reading."
+    },
+    "listing_tags": [
+      "Quantum Metrology",
+      "Interferometry",
+      "Photon Loss"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "reader_flow": "The mirror has just stopped. The reader must distinguish a change in the probability of one output from the number of usable observations, then evaluate the acquisition time left after preparation and readout.",
+    "scope_note": "Reviewed listing text and tags against the registration, manuscript rendering against the compiled fragments, and both PDF copies. Deployment and live browser verification belong to the publication checks.",
+    "context_refinements": [
+      "Both guides identify the local slope units, the role of expected counts and the assumption of unchanged operating parameters at higher flux.",
+      "Both distinguish the three detection classes of the reported experiment from conditional binary readout in the exercise. They separate measured phase uncertainty from the proposed timed stage trial."
+    ],
+    "human_sentence_review": "No separate human review documented."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-12-daily-quantum-exercise.pdf",
+    "pages": 4,
+    "bytes": 880473,
+    "sha256": "7de9966c66093b338ad31fab6720bee6af38f3167ea312df504c12b7b0f9bfa2",
+    "reference_page": 4,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 34,
+    "unique_URI_targets": [
+      "https://doi.org/10.1038/s41566-017-0011-5",
+      "https://www.nature.com/articles/s41566-017-0011-5",
+      "https://www.nist.gov/publications/test-and-calibration-displacement-measuring-laser-interferometers"
+    ],
+    "visual_scope": "Read the three original and four public page renders and compared text across the shared pages. Verified the slope and parity edits on page 2, fixed numeric text extraction, removal of the issue history on page 3, source links, appendix, dates and model disclosure. The archive file matches the public PDF byte for byte."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 6486,
+      "sha256": "752bd88d4c9044f0ac4506d9832e8cd037208f04fc856a98e741e85e5ee18330"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 6919,
+      "sha256": "aec75235744ec0237c39962dee178429c030fc2956f59f07d10822d07aa40d44"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6113,
+      "sha256": "3a53c134beb6b36658028e2a0ade3a6962c576f7b70071c8c493c7fe9607d0eb"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 6554,
+      "sha256": "1dc719f4951b55a9ca380f02e138ade5148a0f608e0cb9382d985f57504d2ba5"
+    },
+    "../../../../archive/entries/2026-12-12-daily-quantum-exercise.json": {
+      "bytes": 991,
+      "sha256": "c81c7cd188a8a148293edacce9a891810e1bd9e7d1e8cdea53e68abb6a1db5f9"
+    },
+    "../../../../publication/briefings/2026-12-12-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "a9034ceaef61ecd94581bcab3467052fda78ed440db357f92e10797045789fb8"
+    },
+    "../../dist/2026-12-12-daily-quantum-exercise.pdf": {
+      "bytes": 880473,
+      "sha256": "7de9966c66093b338ad31fab6720bee6af38f3167ea312df504c12b7b0f9bfa2"
+    },
+    "../../../../archive/files/2026-12-12-daily-quantum-exercise.pdf": {
+      "bytes": 880473,
+      "sha256": "7de9966c66093b338ad31fab6720bee6af38f3167ea312df504c12b7b0f9bfa2"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "86ad5f321169b718b8dd088901a7a369e494f966cb13e3b640ae47157ef1f84e"
+    },
+    "verify_exercise.py": {
+      "bytes": 8578,
+      "sha256": "d9e514b15bbc777de9e7d17fe79ec7fe79de9663da0cf3cb43afb83566e5c390"
+    },
+    "calculations.json": {
+      "bytes": 5460,
+      "sha256": "71f57599709bff426719fe7e7234995ddb1d443ce50543a8b27171b5fe35c4b1"
+    }
+  },
+  "frozen_model_sha256": "86ad5f321169b718b8dd088901a7a369e494f966cb13e3b640ae47157ef1f84e",
+  "final_scientific_editorial_review_completed_at": "2026-12-16T13:42:45+00:00"
+}
