@@ -19,3 +19,7 @@ Stone의 NIST 논문에서는 기준 간섭계와 시험 장비의 측정치를 
 ## 게시 검증
 
 [검증 기록](artifacts/publication-qa.json)에서 운영팀(ADOPT)의 기술 검사와 편집부(AEDAUT)의 게시 판단을 확인할 수 있다. 같은 날짜의 DQB 주소와 문서 ID를 유지했다.
+
+[한국어 안내](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-12/) · [English](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-12/en/) · [문제와 해설 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-12-daily-quantum-exercise.pdf)
+
+[배포 기록](https://github.com/Infant83/AI_Tech_Review/actions/runs/49812906983)에서 빌드, 배포, 복구 사본, 독자용 목록 동기화가 모두 성공했다. 원호 날짜는 12월 12일이며 공개 시각은 `2026-12-16T14:06:39Z`이다. 배포 소스는 `a50b7ac038ba673c696cab5c59f3c695f4face72`이다. 실제 한영 주소의 본문과 PDF를 내려받아 검수한 사본과 SHA-256을 대조했다. 첫 호와 별도 기획호를 포함해 DQE 16건의 PDF가 모두 등록 해시와 일치했다. 독자별 알림 수신 여부는 확인 범위에 포함하지 않았다.
