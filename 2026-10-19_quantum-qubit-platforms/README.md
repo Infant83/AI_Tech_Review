@@ -26,3 +26,9 @@ Tomer Itelson의 중성원자 입문 글을 출발점으로 트랩트 이온, �
 각 플랫폼의 두 상태, 유효 해밀토니안과 근사, 단일·이중 큐비트 제어, 판독을 원형 논문에 근거해 보강했습니다. 새 회로 그림의 에너지는 명시한 매개변수의 설명용 수치 계산이며 장치 측정 자료가 아닙니다. Cat 기저, GKP 정규화, dual-rail 손실 검출, tetron 고정 패리티의 관례를 본문과 그림에서 통일했습니다.
 
 공개 경로는 [AI Tech Review 리뷰 페이지](https://infant83.github.io/AI_Tech_Review/reviews/2026-10-19_quantum-qubit-platforms/)입니다. 표지 일러스트, 직접 제작한 개념도, 같은 논문 안의 적합값을 재도식화한 그래프를 구분합니다.
+
+## 2026-12-17 개정
+
+[Agentic Tech Review Letters 개정판](https://infant83.io/AI_Tech_Review/reviews/2026-10-19_quantum-qubit-platforms/)은 2026-10-19의 원 발행일과 근거 기준일을 유지한다. 원자를 보충하는 일과 정보를 복구하는 일의 차이에서 출발해, 부호의 크기와 실행 시간에 따라 오류 억제의 효과를 비교하는 조건을 다듬었다. 탄화규소 논문의 출판일을 정정하고 이온의 논리 T 게이트에 관한 사전공개본과 이후 출판본의 추정값을 구분했다.
+
+초판의 [출처 주소 122개](notes/source_links.json)와 [당시 검수 기록](notes/content_check.json)은 보존했다. [개정판 출처 대응표](notes/references-20261217.json)는 원래 주소의 순번을 본문과 캡션에 처음 인용한 순서대로 매긴 106개 서지 항목에 연결한다. [모델 설정 기록](artifacts/ai-model-provenance-20261217.json)은 개정에 참여한 역할에 적용된다. 표지와 그림, 허브 소개는 유지했다.
