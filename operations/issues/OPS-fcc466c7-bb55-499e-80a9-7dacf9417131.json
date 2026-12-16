@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 93,
+  "record_version": 94,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-16T05:12:59.831263+00:00",
+  "updated_at": "2026-12-16T10:17:05.195675+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -273,7 +273,7 @@
     }
   },
   "verification": {
-    "status": "current583a_retention_refusal_separate_guarded_keep3_normalization_and_public_metadata_inherited",
+    "status": "current91e_public_and_keep3_metadata_inherited_no_new_manual_cleanup",
     "checks": [
       "기존 후보 정리 도구 dry-run 성공; 계획·실제 삭제 0",
       "초기조사: 출판 원본·공개 파일·정리 도구·CI 코드 변경 없음",
@@ -399,29 +399,44 @@
       "provider_connection": "19시 기존 인계 화면은 여전히 정상 공급자 로그인/암호 입력 필요. 앞선 CLI 거절 뒤 계정/R2 접근·사용량/청구 복원을 확인한 새 근거 없음. 재시도·새 권한·인증 변경 없이 인계 유지."
     },
     "latest_public_footprint": {
-      "source_revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
+      "source_revision": "91e87b061f2ef442b9a07f8e655e640cdc61b39b",
       "stable_bundle_validated": true,
-      "release_SHA256": "6a12687919ae02317c436083a8ae9cdc94cb8cd51bc46559125c6ea48a323a1d",
-      "artifact_logical_bytes": 1057007008,
-      "release_bytes": 1623662,
-      "all_public_logical_bytes": 1058630670,
-      "artifact_file_paths": 3167,
-      "all_public_files": 3168,
-      "PDF_paths": 416,
+      "release_SHA256": "6b0e618103162775de74a71a1aeab493d9c874314e71afd2781810feeb74d2aa",
+      "artifact_logical_bytes": 1057805244,
+      "release_bytes": 1625891,
+      "all_public_logical_bytes": 1059431135,
+      "artifact_file_paths": 3171,
+      "all_public_files": 3172,
+      "PDF_paths": 418,
       "edition_paths": 30,
-      "catalog_articles": 116,
-      "update_articles": 255,
-      "old_PDF_comparison_base": "198d source previous415PDF metadata, not every historical alias generation",
+      "catalog_articles": 117,
+      "update_articles": 256,
+      "old_PDF_comparison_base": "Previous583a416PDF metadata;415 unchanged,one rolling notes alias updated toL032.",
       "old_PDF_missing": 0,
-      "old_PDF_changed_alias_count": 0,
-      "new_PDF_actual_HTTPS_exact_bytes": 248229,
+      "old_PDF_changed_alias_count": 1,
+      "prior_alias_bytes_preserved_at": {
+        "lectures/classiq-qae-onboarding/notes.pdf": [
+          "archive/files/2026-12-15-classiq-qae-l031-notes-ko.pdf",
+          "lectures/classiq-qae-onboarding/2026-12-15-classiq-qae-l031-notes-ko.pdf"
+        ]
+      },
+      "new_PDF_paths": [
+        "archive/files/2026-12-16-classiq-qae-l032-notes-ko.pdf",
+        "lectures/classiq-qae-onboarding/2026-12-16-classiq-qae-l032-notes-ko.pdf"
+      ],
+      "publisher_PDF_HTTPS_Chrome_verification_reused": true,
       "keep3_count": 3,
       "all_unexpired": true,
       "current_source_in_keep3": true,
-      "keep3_metadata_size_sum": 2864607000,
-      "keep3_checked_at": "2026-12-16T04:36:04.876057Z",
-      "scope": "Stable HTTPS metadata; previous415PDF path/size/SHA exact and only newDQB PDF bytes fetched. Separate guarded retention maintenance postcheck; no all-PDF rendering, physical quota/billing or restore claim.",
-      "evidence_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md"
+      "keep3_expected_sources": [
+        "91e",
+        "583a",
+        "198d"
+      ],
+      "keep3_metadata_size_sum": 2865503438,
+      "keep3_checked_at": "2026-12-16T09:29:23.712300Z",
+      "scope": "Stable HTTPS metadata and source-boundCI. Publisher66PDF SHA/64noteURL/390pxChrome evidence reused; no repeated all-PDF fetching/rendering, physical quota/billing or restore claim.",
+      "evidence_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md"
     },
     "editorial_pdf_exclusion_boundary": {
       "run_reference": "operations/runs/20261114T020235Z-677211c3-6aa1-4b1b-89b5-e3429cb48e26.md",
@@ -1964,16 +1979,36 @@
       "metrics_scope": "Metadata logical sizes, not quota/cost/physical recovered bytes or restore proof."
     },
     "previous_latest_public_footprint_reference": {
-      "revision": "21cee1d3325c77bb025fcf34662931b707013432",
+      "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
-      "pointer": "/verification/latest_public_footprint",
-      "scope": "Prior53ac/12-15 evening evidence preserved in Git; not the current583a footprint."
+      "pointer": "/verification/latest_public_footprint"
+    },
+    "evening_20261216": {
+      "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+      "footprint_reference": "verification/latest_public_footprint",
+      "old416PDF_missing": 0,
+      "old416PDF_unchanged": 415,
+      "rolling_alias_changed": 1,
+      "prior_alias_bytes_currently_preserved": true,
+      "keep3_sources": [
+        "91e",
+        "583a",
+        "198d"
+      ],
+      "all_unexpired": true,
+      "metadata_size_sum": 2865503438,
+      "normal_CI_four_jobs_success": true,
+      "normalCI_actual_deleted_count": "not_read_from_logs; not_inferred",
+      "new_manual_DELETE_restore_local_public_PDF_deletion": 0,
+      "original49698_failure_and_separate_midday_normalization_preserved": true,
+      "provider_count_inconsistency_cause_unconfirmed": true,
+      "weekly_actual_completed_20261215_reused": true
     }
   },
   "observation": {
-    "status": "current583a_public_and_three_recovery_metadata_after_separate_normalization",
-    "period": "2026-12-16 13:30 round",
-    "result": "현재583a 공개3,168경로·논리1,058,630,670B·416PDF/30판본이다. 이전415PDFmetadata불변·새DQB PDF248,229B HTTPS정확SHA를확인했다. 원keep3후처리거절을유지하고기존CLI 별도수선에서old7524공개복구artifact1만정리한뒤현재포함3/3미만료/metadata합2,864,607,000B를독립확인했다. 원본/공개/PDF삭제·복원·R2/과금활성화0이며주간12/15완료재사용이다.",
+    "status": "current91e_public_and_three_recovery_metadata_inherited",
+    "period": "2026-12-16 18:30 round",
+    "result": "실제91e 공개3,172경로/1,059,431,135B·418PDF/30판본과이전416중415불변·notesalias한개갱신/이전bytesL031두URL보존을인수했다. 새정상CI네작업과현재91e/583a/198d3개미만료·metadata합2,865,503,438B를확인했다. 원49698실패·정오별도수선·공급자원인/DQB미확정을유지하고새수동삭제/복원/과금활성화0이다.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -2596,7 +2631,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
+    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -3108,7 +3143,7 @@
       "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md"
     },
     "previous_current_reference": {
-      "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
+      "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
       "pointer": "/observation"
     },
@@ -3154,17 +3189,17 @@
     },
     "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "18:30 새공개증가/복구후처리 재발의새근거만 대조하고 원CI거절·별도keep3수선영수증을재사용한다. 실제provider불일치원인/계정quota·청구/R2·PR결정은미확정이다. 주간12/18 13:30·월간1/1을기존회차로유지하고새입증정리후보없으면로컬/공개원본/PDF를삭제하지않는다.",
+  "next_action": "다음기존12/17 05:30에새공개증가/복구후처리재발의새증거만대조한다. 정오같은CLI수선과원CI실패는별도근거로재사용하며같은정리/전체PDF다운로드를반복하지않는다. 외부저장/청구·PR미결정은12/17 13:30정식계획,주간12/18 13:30·월간1/1을유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "weekly_read_review_completed_R2_billing_PR_pending",
-    "next_scheduled_step_at": "2026-12-16T18:30:00+09:00",
-    "next_review_at": "2026-12-16T18:30:00+09:00",
-    "scheduled_step": "18:30 새공개증가/복구후처리 재발의새근거만 대조하고 원CI거절·별도keep3수선영수증을재사용한다. 실제provider불일치원인/계정quota·청구/R2·PR결정은미확정이다. 주간12/18 13:30·월간1/1을기존회차로유지하고새입증정리후보없으면로컬/공개원본/PDF를삭제하지않는다.",
-    "replan_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
-    "replan_reason": "이번13:30 정식계획에서 완료두분기 기간묶음을 주요구현으로, 원복구거절의기존CLI 별도keep3수선을작은후속으로처리했다. 주간12/15실제완료를재사용하고12/11미수행목표·원CI실패를보존한다. 새증거는18:30, 외부저장/미결정의다음정식검토는12/17 13:30이며권한/과금/PR승인을확대하지않는다.",
-    "run_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
+    "next_scheduled_step_at": "2026-12-17T05:30:00+09:00",
+    "next_review_at": "2026-12-17T05:30:00+09:00",
+    "scheduled_step": "다음기존12/17 05:30에새공개증가/복구후처리재발의새증거만대조한다. 정오같은CLI수선과원CI실패는별도근거로재사용하며같은정리/전체PDF다운로드를반복하지않는다. 외부저장/청구·PR미결정은12/17 13:30정식계획,주간12/18 13:30·월간1/1을유지한다.",
+    "replan_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+    "replan_reason": "새정상91e의기존게시완료와keep3세개를인수했고새후처리거절/입증로컬정리후보가없어정리·복원·주간전수검사를반복하지않는다. 관리읽기전용후속슬롯과오전새신호/기존정식검토를연결한다.",
+    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -3179,7 +3214,7 @@
     "external_storage_next_review_at": "2026-12-17T13:30:00+09:00",
     "retention_guard_next_observation": "next_existing_normal_publication_or_new_failure",
     "retention_guard_first_actual_CI_observation_reference": "operations/runs/20261122T015838Z-3ba14e8e-9790-4e31-8554-905ccfcb168d.md",
-    "current_footprint_reference": "verification/latest_public_footprint; prior7313 at verification/previous_public_footprint_before_v5_delivery",
+    "current_footprint_reference": "verification/latest_public_footprint; previous583a at verification/previous_latest_public_footprint_reference",
     "monthly_public_restore_last_completed_at": "2026-12-01T05:05:27.108413+00:00",
     "next_monthly_review_existing_slot": "2027-01-01T13:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-17T13:30:00+09:00",
@@ -3200,7 +3235,7 @@
       "pointer": "/schedule/external_storage_next_review_at",
       "value": "2026-12-16T13:30:00+09:00"
     },
-    "external_storage_review_scope": "오늘13:30 정식계획은완료, 새중요신호만오늘18:30 기존회차에앞당긴다. R2/청구/PR결정·활성화는미완료다."
+    "external_storage_review_scope": "이번18:30 새공개/복구후처리 인수는완료했다. 다음중요신호는기존12/17 05:30에앞당겨확인하고외부저장/R2·청구/PR의다음정식계획은12/17 13:30이다. 결정/활성화는미완료다."
   },
   "history_refs": [
     {

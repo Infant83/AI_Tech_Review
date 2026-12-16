@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 18,
+  "record_version": 19,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-16T05:09:46.462247+00:00",
+  "updated_at": "2026-12-16T09:57:33.149592+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -511,38 +511,47 @@
       "candidate_CI_production_three_jobs_and_Pages_upload_skipped_expected": true,
       "source_change_scope": "Verified operator-only source/data integration; public deployment not required. Exact remote-main confirmation is recorded separately in the final private checkpoint.",
       "production_deployment_complete": false
+    },
+    "evening_20261216": {
+      "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+      "source_main_integration_revision": "86cce1b1c85a9a87b057272d4eab2f6c562413d9",
+      "current_main_descends_from_integration": true,
+      "new_publisher_source_delta": "20 ordinaryL032 files; no history reader/H/control change",
+      "new_history_API_or_original56_fixture_reruns": 0,
+      "new_feedback_or_history_use_failure_observed": 0,
+      "limits": "Limited changed-source/available-feedback observation; no proof of every external consumer or broad actual usage."
     }
   },
   "observation": {
-    "status": "fixed_cohort_v3_local_source_and_actual_cut_verified_before_CI",
-    "period": "2026-12-16 13:30 round",
-    "result": "한P1/한원A/두완료Pointer의v3를 구현·첫56검사·독립4군·실제전체typed역변환으로 확인했다. 원A raw와키/타입/값·현재권한/P·기존v1/v2는보존한다. B/C만반영한현재파일감소와H추가량은별개이며 전체저장·실RAM/토큰/속도절감이아니다.",
+    "status": "fixed_cohort_v3_exact_CI_and_source_integration_preserved_new_delta_observed",
+    "period": "2026-12-16 18:30 round",
+    "result": "정오v3의정확21cee CI·main86cce소스인수와원A/H/B/C·모든typed값보존근거를유지했다. 새렉처20파일은history reader/원H/제어를바꾸지않고접근가능새관련실패도없었다. 같은56검사/독립4군·원판본조회/역변환은반복하지않았다. 전체소비자호환/큰JSON/DEC전체분리·실RAM/토큰/속도효과는미완료다.",
     "previous_current_reference": {
-      "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
+      "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md"
+    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "18:30에는 한정v3 실제조회 새오류/인계만 관찰하고 관리inspector의기존후속을우선잇는다. 다음정식12/17 13:30에 큰JSON/DEC의 다음명시대상·일반계보필요성을 재평가한다. 기존v1/v2와이번고정2Pointer외의이관을자동실행하지않는다.",
+  "next_action": "다음정식12/17 13:30에큰JSON/DEC의다음명시대상·일반계보필요성을재평가한다. 새관련실패만기존05:30/P1확인에서앞당기며고정v3의같은이관/검사/CI를반복하지않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "fixed_two_pointer_v3_actual_cut_and_exact_source_CI_verified",
     "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-16T18:30:00+09:00",
-    "next_review_at": "2026-12-16T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-17T13:30:00+09:00",
+    "next_review_at": "2026-12-17T13:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-17T13:30:00+09:00",
-    "scheduled_step": "18:30에는 한정v3 실제조회 새오류/인계만 관찰하고 관리inspector의기존후속을우선잇는다. 다음정식12/17 13:30에 큰JSON/DEC의 다음명시대상·일반계보필요성을 재평가한다. 기존v1/v2와이번고정2Pointer외의이관을자동실행하지않는다.",
-    "run_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
-    "replan_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
-    "replan_reason": "이번13:30 정식계획에서 새P0/핵심P1차단이없어 반복순연한 완료2Pointer 기간묶음을 주요구현으로 확정했다. 관리후속18:30·새신호우선/내일13:30정식재평가를 기존회차 안에서 연결하며 검증/권한·편집부역할·예약3회를 유지한다.",
+    "scheduled_step": "다음정식12/17 13:30에큰JSON/DEC의다음명시대상·일반계보필요성을재평가한다. 새관련실패만기존05:30/P1확인에서앞당기며고정v3의같은이관/검사/CI를반복하지않는다.",
+    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+    "replan_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+    "replan_reason": "정오한정v3의정확CI/소스통합을인수했고새관련오류없어저녁재검사/이관을늘리지않았다. 기존관리후속뒤내일13:30다음명시범위를검토한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",

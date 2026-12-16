@@ -62,6 +62,8 @@ PY
 
 고정한 두 완료 분기의 기간묶음은 별도 [v3 계약](decisions/DEC-4c3f81eb-bd0d-4915-966f-196b2468e26f.md)과 [조회 안내](history/README.md#고정-두-분기의-기간묶음-v3)를 따른다. P1 한 일감의 원 A 하나와 두 Pointer만 지원한다. 현재 값은 기존 v1 `lookup`, 과거는 새 v3 `lookup_at`, 전체 역변환은 `reconstruct_at`으로 명시하며 기존 v1/v2의 범위를 확대하지 않는다. 원 source/Pointer·모든 typed 값과 원 Git bytes를 보존하고 raw-object 호환이나 실제 RAM/토큰·속도 개선을 완료로 쓰지 않는다.
 
+관리 요청의 원 이력 확인은 별도 [역사 관측 전용 계약](decisions/DEC-6bdf4839-6e99-437f-b941-c0f830d4f900.md)과 `scripts/admin_history_observation.py`를 따른다. 명시된 기존 C/P·원 V1·신뢰한 operator 문맥과 같은 outer budget만 받고 쓰기/복구/접수·fresh 준비·저장fit을 수행하지 않는다. 완료/충돌·관측 범위의 부재와 미확정을 구분하며 결과를 새 저장·발행 권한이나 전체 역사 연속성/운영 배정의 증명으로 사용하지 않는다.
+
 ## 상태와 우선순위
 
 기본 흐름은 접수(`received`) → 계획(`planned`) → 진행(`in_progress`) → 검증(`validating`) → 관찰(`observing`) → 완료(`resolved`)다. 재현에 필요한 정보가 부족하면 자료 대기(`needs_evidence`), 현재 진행하지 않으면 보류(`deferred`), 기존 일감과 같으면 중복(`duplicate`), 정책·목적에 맞지 않으면 기각(`declined`)으로 남긴다. 상태를 바꿀 때 근거와 다음 행동을 갱신한다. 후보 생성·배포 여부는 별도의 `change` 항목에 사실대로 기록한다. 배포가 필요 없는 문서·조사 과제는 해당 없음의 이유를 적고 해결 조건 충족 후 완료할 수 있다.

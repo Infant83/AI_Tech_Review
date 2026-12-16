@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 69,
+  "record_version": 70,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-16T05:00:20.606520+00:00",
+  "updated_at": "2026-12-16T10:29:54.812524+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -994,10 +994,33 @@
       "implementation_started": false,
       "actual_C_P_V1_history_fit_verified": false,
       "source_code_or_selectors_changed": false
+    },
+    "history_observation_delivery": {
+      "contract_reference": "operations/decisions/DEC-6bdf4839-6e99-437f-b941-c0f830d4f900.md",
+      "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+      "source_scope": [
+        "scripts/admin_history_observation.py",
+        "tests/test_admin_history_observation.py"
+      ],
+      "source_SHA256": "4cdea27f9d27b413bf2b1e33f0af87a9e3f4b495dad6b393ad5821ddf0c0ba71",
+      "tests_SHA256": "1cc7d4180912d495f39714a10dfa6e8a0d355722492ae8368acea8d02318cad7",
+      "implementation": "two_file_readonly_recorded_history_observation",
+      "local_validation": "first23 plus corrected_targeted2 unique methods; original failures retained",
+      "independent_validation": "two new-input groups and three API calls first-pass; actual configured binding and opaque V1 raw, no real operational-root/fit claim",
+      "candidate_CI_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49771607403",
+      "candidate_source": "7837a3bf2c57406e4910f42bdb81d7c73742d244",
+      "source_integration_status": "source_only_main_integration_in_this_change; exact remote confirmation separate",
+      "publication_deployment_required": false,
+      "operational_activation": false,
+      "fresh_capacity_and_new_storage_format_complete": false,
+      "code_revision": "7837a3bf2c57406e4910f42bdb81d7c73742d244",
+      "candidate_CI_status": "success_required14_and_expected_non_main_skips",
+      "candidate_CI_run_checked_at": "2026-12-16T10:25:40.727051Z",
+      "candidate_CI_validation_checked_at": "2026-12-16T10:26:00.123351Z"
     }
   },
   "verification": {
-    "status": "full_history_readonly_preflight_contract_reviewed_implementation_and_operational_bridge_pending",
+    "status": "recorded_request_history_observation_local_independent_exact_CI_verified_fresh_capacity_pending",
     "checks": [
       "기존 게시 절차와 개인 초안 코드의 재사용 범위 확인",
       "기존 strict reader로 리뷰58/archive143/외부1의 등록202행과 lecture-notes15개를 대조했다.",
@@ -2751,12 +2774,99 @@
       "root_namespace_loaded_code_fence_or_admission_enabled": false,
       "main_task_this_round": "Fixed completed operations-history cohort",
       "next_existing_slot": "2026-12-16T18:30:00+09:00"
+    },
+    "evening_20261216": {
+      "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+      "decision_reference": "operations/decisions/DEC-6bdf4839-6e99-437f-b941-c0f830d4f900.md",
+      "source_scope": [
+        "scripts/admin_history_observation.py",
+        "tests/test_admin_history_observation.py"
+      ],
+      "base_revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
+      "source_SHA256": "4cdea27f9d27b413bf2b1e33f0af87a9e3f4b495dad6b393ad5821ddf0c0ba71",
+      "tests_SHA256": "1cc7d4180912d495f39714a10dfa6e8a0d355722492ae8368acea8d02318cad7",
+      "format": "atrl-admin-history-observation-v1",
+      "scope": "recorded_request_history_only",
+      "pre_first_test_static_corrections": [
+        "V1_strict_close",
+        "borrowed_budget_registration_detach",
+        "locked_serialization_then_final_raw_verification",
+        "invalid_huge_deadline_fixed_refusal",
+        "original_role_caps_and_64KiB_streaming_hash",
+        "outer_deadline_after_registration_cleanup"
+      ],
+      "owner_first_suite": {
+        "unique_methods": 25,
+        "passed_unique": 23,
+        "failed_unique_methods": 2,
+        "failure_assertions": 1,
+        "subcase_errors": 2,
+        "seconds": 193.29,
+        "exit": 1,
+        "cause": "Test expectation namespace omitted the original operation field. Product API observations succeeded before the two expectation checks.",
+        "initial_test_SHA256": "1a9547cea5fbae9af2ea07a9260110b4db85d1afb951e5d01781e1a32f425699",
+        "original_receipt_and_log_preserved": true
+      },
+      "owner_targeted_correction": {
+        "test_only_change": "Add operation: requests.OPERATION to exactly two expectation namespace dictionaries; product source unchanged.",
+        "methods_passed": 2,
+        "seconds": 22.642,
+        "exit": 0,
+        "whole25_local_rerun": false
+      },
+      "cumulative_unique_methods_passed": 25,
+      "first_single25_green_claim": false,
+      "operational_C_P_V1_roots_or_full_capacity_validated": false,
+      "independent_new_inputs": {
+        "first_groups_passed": 2,
+        "first_API_calls": 3,
+        "seconds": 12.972253,
+        "reruns": 0,
+        "native_selected_binding_and_late_change_refusal": true,
+        "large_opaque_V1_raw_bytes": 1052694,
+        "opaque_read_payload_bytes": 12402654,
+        "opaque_owned_bytes": 2176009,
+        "opaque_owned_file_directory_entries": 194,
+        "cache_entries": 0,
+        "product_API_write_flags_syscalls_subprocesses": 0,
+        "one_intentional_fixture_binding_fault_write_separate": true,
+        "original_source_tests_root_WT_HEAD_status_refs_index_exact_unchanged": true,
+        "actual_operational_roots_or_max_capacity_fit": false
+      },
+      "exact_source_CI": {
+        "source": "7837a3bf2c57406e4910f42bdb81d7c73742d244",
+        "run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/49771607403",
+        "attempt": 1,
+        "dispatch_count": 1,
+        "status": "success_required14_and_expected_non_main_skips",
+        "run_checked_at": "2026-12-16T10:25:40.727051Z",
+        "jobs_checked_at": "2026-12-16T10:25:41.301500Z",
+        "validation_checked_at": "2026-12-16T10:26:00.123351Z",
+        "required14_build_steps_success": true,
+        "three_production_jobs_and_Pages_upload_skipped_expected": true,
+        "validation_ZIP_bytes": 6954,
+        "validation_ZIP_SHA256": "24ccf617124302112796ed3182ecb2533800e2c9bffda8e1c20118687afdc7a2",
+        "provider_source_size_digest_CRC_exact_members": true,
+        "payload_release_pass": true,
+        "active_v5_gzip_bytes": 97427,
+        "initial_max_gzip_bytes": 68253,
+        "artifact_logical_bytes": 1057805244,
+        "actual_public_source_separate": "91e87b061f2ef442b9a07f8e655e640cdc61b39b",
+        "new_production_deployment_or_notifications": false
+      },
+      "source_main_integration": "Exact tested7837 source is included by this source-only closing change; remote-main confirmation is recorded in the final private checkpoint.",
+      "fresh": "unsupported",
+      "capacity": "unsupported",
+      "operational_root_assignment": "unconfigured",
+      "global_rollback_detection": "unsupported",
+      "source_Git_store_API_operational_activation": false,
+      "code_revision": "7837a3bf2c57406e4910f42bdb81d7c73742d244"
     }
   },
   "observation": {
-    "status": "readonly_full_history_preflight_contract_preserved_evening_scope_review_pending",
-    "period": "2026-12-16 13:30 round",
-    "result": "이번정식재평가에서 원한도/형식별map·두None·같은outer·전체역사보존 계약을 유지했다. 주요기간묶음 뒤18:30에 inspector 구현범위/읽기·보존배치·합성종료군을 잇고 운영접수/저장/발행으로 승격하지 않는다.",
+    "status": "recorded_history_only_local_independent_and_exact_CI_verified",
+    "period": "2026-12-16 18:30 round",
+    "result": "7837의고정요청전체역사관측두파일을첫23+하네스교정표적2의25unique·독립새2군/3호출·정확CI필수14단계/소형검증으로확인했다. 원13map·한도/제어·원C/P/V1과제품쓰기0는한정범위에서보존하며비main배포/복구/알림은예상skip이었다. 새준비/저장fit·실제운영root/namespace/fence·접수/API/writer/발행은미지원·미활성이다.",
     "resumption_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "candidate_revision": "79cc54e3d7d8a8166d061e2ab0b604187c2b6ff8",
@@ -2810,7 +2920,7 @@
       "result": "실제전체tree 규모와 부분projection/linkedGit/환경변수의3설계가정을 대조했다. A의 동일 frozen readset·원본commit/tree와3SHA/공개raw결속·source실행/자동취득차단·선제상한/부분실패·명세output 외 원본 무쓰기 경계를11항목 독립감수해 채택했다. 원고복제/운영Git/DB/API/발행변경0이며 실제저장/CAS와B2b는후속이다.",
       "scope": "Historical contract adoption, not current implementation state."
     },
-    "run_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
+    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
     "V_evening_20261128": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "result": "같은 등록SHA 모순 반례의 수정전 수락/후거절, 전용22·보충4군/정확 한도와 최신 통합710·CLI5/old12 보존을 확인했다. 독립5군 인수 PASS 뒤 c7b643e8로 두파일을 한정 소스통합했다. 기존 writer/API·원본·서버/발행 활성화는0이다.",
@@ -2861,7 +2971,7 @@
       "run_reference": "operations/runs/20261204T092803Z-82f7b895-16e5-4b9c-a00b-ed3281c9cea2.md"
     },
     "previous_current_reference": {
-      "revision": "4902149573706eceb5f06233b1b0b1c4f69c5ef0",
+      "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
       "pointer": "/observation"
     },
@@ -2876,23 +2986,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "18:30 새신호/P1 확인 뒤 읽기전용 전체역사 inspector의 구현범위·실제경로별 보존/읽기 계획·합성 종료군을 재개한다. 기존4MiB단건/shared64MiB·2048·8key/4base·21/42·형식별map/두None과 loaded-code fence·접수/API/writer/발행 미활성은 유지한다.",
+  "next_action": "다음기존12/17 05:30에새P1·CI/메일을우선확인하고13:30에fresh요청/source/tracker의끝수명·원4MiB저장fit/72E읽기증폭의다음명시범위를검토한다. 검증한7837 역사조회소스를재검사/재배포하지않고실제root/namespace/fence·접수/API/writer/발행과원한도/역사map/두None을유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "readonly_full_history_preflight_contract_preserved_evening_followup",
-    "next_scheduled_step_at": "2026-12-16T18:30:00+09:00",
-    "next_review_at": "2026-12-16T18:30:00+09:00",
-    "scheduled_step": "18:30 새신호/P1 확인 뒤 읽기전용 전체역사 inspector의 구현범위·실제경로별 보존/읽기 계획·합성 종료군을 재개한다. 기존4MiB단건/shared64MiB·2048·8key/4base·21/42·형식별map/두None과 loaded-code fence·접수/API/writer/발행 미활성은 유지한다.",
+    "state": "recorded_history_observation_verified_source_only_fresh_capacity_pending",
+    "next_scheduled_step_at": "2026-12-17T05:30:00+09:00",
+    "next_review_at": "2026-12-17T05:30:00+09:00",
+    "scheduled_step": "다음기존12/17 05:30에새P1·CI/메일을우선확인하고13:30에fresh요청/source/tracker의끝수명·원4MiB저장fit/72E읽기증폭의다음명시범위를검토한다. 검증한7837 역사조회소스를재검사/재배포하지않고실제root/namespace/fence·접수/API/writer/발행과원한도/역사map/두None을유지한다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
-    "replan_reason": "이번13:30 정식계획에서 새P0/핵심P1차단이없어 반복순연한 완료2Pointer 기간묶음을 주요구현으로 확정했다. 관리후속18:30·새신호우선/내일13:30정식재평가를 기존회차 안에서 연결하며 검증/권한·편집부역할·예약3회를 유지한다.",
+    "replan_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+    "replan_reason": "새91e는P1검토선미도달·정상게시로준비된관리후속슬롯을유지했다. whole preflight를한번에활성화하지않고전체역사와고정요청의읽기전용후보부터닫으며fresh/capacity·운영선택을후속으로분리한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261216T042957Z-4e34de23-0224-493c-9cfe-2bc1110af80d.md",
+    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",

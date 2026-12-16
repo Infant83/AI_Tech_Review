@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | 0·1 운영 기반 | 정책·공용 일감·실행 기록을 준비했고 실제 작업의 기준선과 피드백을 연결한다. | 실제 사용의 누락·중복·부담과 재개 가능성을 계속 확인한다. |
 | 2 읽기 관리 | [로컬 읽기 전용 목록](.automation/admin-readonly/README.md)의 독립 감수와 소스 통합을 마쳤다. 기존 자료를 바꾸지 않고 JSON/로컬 목록을 생성한다. | 미리보기 관리 전체와 공개 관리자 배포·실사용은 후속이다. |
-| 3 편집·게시 연결 | 입력 사전검사, 독립 후보 보존, 무변경 접수·역사 조회, [전체 근거/단일 등록의 읽기 전용 분리](operations/decisions/DEC-caa07384-74a5-4e4f-881c-dc7f0e47c4e6.md)와 [운영자 전용 접수 조정기](operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json)와 공유 보호 경로의 한정 로컬 준비 소스를 인수했다. | 메모리 consumer는 source-only로 인수했으며 전체 역사 읽기/저장 가능성 inspector는 계약 감수 상태다. inspector 구현·전체base 저장 형식/한도·실제 root/namespace·협력 호출주체의 fence·완전 bridge는 남아 있다. 운영 접수·source writer·서버 인가/API·발행은 미활성이다. 소스 인수를 전체 단계 완료로 표시하지 않는다. |
+| 3 편집·게시 연결 | 입력 사전검사, 독립 후보 보존, 무변경 접수·역사 조회, [전체 근거/단일 등록의 읽기 전용 분리](operations/decisions/DEC-caa07384-74a5-4e4f-881c-dc7f0e47c4e6.md)와 [운영자 전용 접수 조정기](operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json)와 공유 보호 경로의 한정 로컬 준비 소스를 인수했다. | 메모리 consumer 뒤 별도 고정 요청의 전체 C/P·명시 V1 역사 관측을 구현해 로컬25 unique 검증 사슬·독립2새입력군을 확인했고 정확 CI도 통과했다. fresh 전체 준비/저장fit·전체base 저장 형식·실제 root/namespace·협력 호출주체의 fence·완전 bridge는 남아 있다. 운영 접수·source writer·서버 인가/API·발행은 미활성이다. 소스 인수를 전체 단계 완료로 표시하지 않는다. |
 | 4 PDF 읽기 | [연속 표시·확대·해상도, 링크·목차/점프 복귀·판본별 로컬 위치](operations/issues/OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f.json)의 기술 배포와 독립 공개 Chrome 검증을 마쳤다. | 실제 iPhone/iPad/Pencil·Safari·운영 계정 원격 동기화는 미검증이고 전체화면 위치 누적은 관찰 중이다. PDF 본문 검색은 미구현이다. |
 | 4 통계·개인 공간·알림 | [통계 최소 기능](operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json), [개인 공간의 첫 저장 상태 표시](operations/issues/OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682.json), 명시적 일괄 읽음의 기술 배포를 확인했다. | 실계정·실물 기기·전체 개인 공간/설정과 개인 DB 복구 등 과제별 미확인은 유지한다. |
 | 4 검색·유지보수 | 손실 없는 전송의 기술 배포·검증은 [검색 용량 일감](operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)에 연결한다. | 장기 용량·실사용 성능·실제 계정 비용은 별도 관찰·확인이 필요하다. |
@@ -102,3 +102,5 @@ Git 기반 충돌 검사와 기존 Pages의 직렬화는 현재 재사용할 기
 매주 게시 성공·재시도·재오픈·작업 시간·성능·용량·예약 실행 상태를 보고 다음 주 작업을 조정한다. 측정이 없으면 미측정으로 둔다. 반복 결함을 해결하는 작업을 우선하고, 운영자가 사용하지 않는 기능을 계획에 있다는 이유만으로 계속 만들지 않는다.
 
 요금 참고: [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/), [R2](https://developers.cloudflare.com/r2/pricing/).
+
+12/16 저녁은 [역사 관측 전용 계약](operations/decisions/DEC-6bdf4839-6e99-437f-b941-c0f830d4f900.md)에 따라 원 C/P 전 세대와 명시 원 V1의 raw/mode·이력을 같은 outer에서 확인하는 두 파일을 구현했다. 첫25중23통과 뒤 검사 기대 namespace의 operation 누락만 고쳐 표적2를 통과했으며, 독립 native binding/큰 opaque V1 두 새입력군도 최초 통과했다. 정확 source CI도 통과했으며 [이번 실행](operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md)에 실제 종료를 연결한다. 반환은 역사 관측뿐이고 fresh/저장fit·실운영 배정·접수/API/writer/발행은 미지원·미활성이다.
