@@ -58,7 +58,8 @@ class Resources(HTMLParser):
             self.briefing_script = len(self.briefing_data) - 1
         if "data-site-search" in attrs:
             self.has_search = True
-            self.search_formats.add(attrs.get("data-search-format", "1"))
+            declared = attrs.get("data-search-format", "1")
+            self.search_formats.add("bare" if declared is None else declared)
         if tag == "script" and attrs.get("src"):
             self.urls.append(attrs["src"])
         if tag == "link" and attrs.get("rel") in {"stylesheet", "preload", "modulepreload"} and attrs.get("href"):
@@ -393,6 +394,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
     if "5" in search_formats or any((site / "assets" / name).exists() for name in ("site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "search-records-v5.json")):
         formats.add("v5")
     search_by_format = {}
+    complete_formats = set()
     for name in sorted(formats):
         paths = [site / "assets" / leaf for leaf in sorted(SEARCH_CLOSURES[name])]
         if has_search:
@@ -400,6 +402,22 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
                 if not path.is_file() or path.is_symlink():
                     failures.append("Search widget requires missing/invalid lazy asset: " + path.name)
         search_by_format[name] = sum(compressed(path) for path in paths if path.is_file() and not path.is_symlink())
+        if all(path.is_file() and not path.is_symlink() for path in paths):
+            complete_formats.add(name)
+    # This describes HTML declarations and available files, not runtime validity
+    # or overall success. Keep generic compatibility costs and gates unchanged.
+    valid_selection = not (search_formats - {"1", "2", "3", "4", "5"})
+    active_by_format = {"v" + value: search_by_format["v" + value]
+                        for value in sorted(search_formats)
+                        if "v" + value in complete_formats} if valid_selection else {}
+    active_complete = has_search and bool(search_formats) and valid_selection and len(active_by_format) == len(search_formats)
+    active_bytes = max(active_by_format.values()) if active_complete else None
+    active_search = {"declared_formats": sorted(search_formats),
+                     "cost_status": "complete" if active_complete else "incomplete" if has_search else "not_present",
+                     "gzip_by_format": active_by_format, "gzip_bytes": active_bytes,
+                     "hard_headroom_bytes": 100_000 - active_bytes if active_bytes is not None else None,
+                     "review_headroom_bytes": 98_000 - active_bytes if active_bytes is not None else None,
+                     "scope": "HTML-declared required-resource closure costs only; complete does not establish semantic/runtime validity or overall budget success. Headrooms are informational."}
     search_bytes = max(search_by_format.values())
     if search_bytes > 100_000:
         failures.append("Lazy metadata search exceeds 100KB gzip")
@@ -417,6 +435,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
     return {"ok": not failures, "failures": failures, "warnings": warnings, "pages": pages,
             "lazy_search_gzip_bytes": search_bytes, "lazy_search_gzip_by_format": search_by_format,
             "lazy_search_files_by_format": {name: sorted(SEARCH_CLOSURES[name]) for name in sorted(formats)},
+            "active_search": active_search,
             "browser_icons_gzip_bytes": icon_bytes, "public_artifact_bytes": total_bytes,
             "limits": "Local HTML/JS/CSS gzip estimates, delayed calendar bytes/cold sums and separate listing-image byte models exclude external fonts, edge scripts and API traffic. Calendar warm body zero is conditional on a reusable matching cached response; headers and revalidation are not modeled. The versioned pre-split loader measurement reconstructs same-source inline cost, not a prior deployment. No claim of mobile speed or measured network transfer."}
 

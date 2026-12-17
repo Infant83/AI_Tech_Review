@@ -18,7 +18,13 @@ class PayloadBudgetTests(unittest.TestCase):
         (self.site / "assets/ui.js").write_text('document.title="Sample";')
 
     def test_small_ui_passes_without_eager_search_index(self):
-        self.assertTrue(check_budget(self.site)["ok"])
+        result = check_budget(self.site)
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["active_search"]["cost_status"], "not_present")
+        self.assertEqual(result["active_search"]["declared_formats"], [])
+        self.assertEqual(result["active_search"]["gzip_by_format"], {})
+        for key in ("gzip_bytes", "hard_headroom_bytes", "review_headroom_bytes"):
+            self.assertIsNone(result["active_search"][key])
 
     def test_eager_search_runtime_and_preload_are_rejected(self):
         (self.site / "assets/minisearch.js").write_text("runtime")
@@ -40,9 +46,15 @@ class PayloadBudgetTests(unittest.TestCase):
         report = check_budget(self.site)
         self.assertFalse(report["ok"])
         self.assertEqual(sum("requires missing" in failure for failure in report["failures"]), 3)
+        self.assertEqual(report["active_search"]["declared_formats"], ["1"])
+        self.assertEqual(report["active_search"]["cost_status"], "incomplete")
+        self.assertIsNone(report["active_search"]["gzip_bytes"])
         for name in ("minisearch.js", "site-search-core.js", "search-records.json"):
             (self.site / "assets" / name).write_text("{}")
-        self.assertTrue(check_budget(self.site)["ok"])
+        complete = check_budget(self.site)
+        self.assertTrue(complete["ok"])
+        self.assertEqual(complete["active_search"]["cost_status"], "complete")
+        self.assertEqual(complete["active_search"]["gzip_by_format"], {"v1": complete["lazy_search_gzip_by_format"]["v1"]})
 
     def test_deployed_payload_map_controls_initial_limit(self):
         report = check_budget(self.site, baseline_payload={"index.html": 0})
@@ -55,16 +67,54 @@ class PayloadBudgetTests(unittest.TestCase):
 
     def test_all_four_complete_search_paths_are_bounded_and_new_assets_stay_lazy(self):
         from scripts.site_payload_budget import SEARCH_CLOSURES, compressed
-        (self.site / "index.html").write_text('<form data-site-search data-search-format="2"></form>')
+        (self.site / "index.html").write_text('<form data-site-search data-search-format="5"></form>')
         for name in set().union(*SEARCH_CLOSURES.values()):
             (self.site / "assets" / name).write_text(name * 10)
+        import random
+        frozen = self.site / "assets/search-records-v4.json"
+        frozen.write_bytes(random.Random(40).randbytes(90_000))
         result = check_budget(self.site)
         self.assertTrue(result["ok"])
         for mode, names in SEARCH_CLOSURES.items():
             self.assertEqual(result["lazy_search_gzip_by_format"][mode], sum(compressed(self.site / "assets" / name) for name in names))
         self.assertEqual(result["lazy_search_gzip_bytes"], max(result["lazy_search_gzip_by_format"].values()))
+        self.assertEqual(result["lazy_search_gzip_bytes"], result["lazy_search_gzip_by_format"]["v4"])
+        active = result["active_search"]
+        self.assertEqual(active["declared_formats"], ["5"])
+        self.assertEqual(active["cost_status"], "complete")
+        self.assertEqual(active["gzip_by_format"], {"v5": result["lazy_search_gzip_by_format"]["v5"]})
+        self.assertLess(active["gzip_bytes"], result["lazy_search_gzip_bytes"])
+        self.assertEqual(active["hard_headroom_bytes"], 100_000 - active["gzip_bytes"])
+        self.assertEqual(active["review_headroom_bytes"], 98_000 - active["gzip_bytes"])
+        self.assertTrue(any("80KB" in warning for warning in result["warnings"]))
+        # Review headroom is signed information, not an additional failure gate.
+        current = self.site / "assets/search-records-v5.json"
+        original_current = current.read_bytes()
+        current.write_bytes(random.Random(50).randbytes(98_000))
+        review = check_budget(self.site)
+        self.assertTrue(review["ok"])
+        self.assertEqual(review["active_search"]["cost_status"], "complete")
+        self.assertLess(review["active_search"]["review_headroom_bytes"], 0)
+        self.assertGreater(review["active_search"]["hard_headroom_bytes"], 0)
+        current.write_bytes(original_current)
+        # Two declared paths use their maximum, excluding the larger frozen v4.
+        (self.site / "en").mkdir()
+        second = self.site / "en/index.html"
+        second.write_text('<form data-site-search data-search-format="3"></form>')
+        mixed = check_budget(self.site)
+        self.assertEqual(mixed["active_search"]["declared_formats"], ["3", "5"])
+        self.assertEqual(set(mixed["active_search"]["gzip_by_format"]), {"v3", "v5"})
+        self.assertEqual(mixed["active_search"]["gzip_bytes"], max(mixed["active_search"]["gzip_by_format"].values()))
+        self.assertEqual(mixed["lazy_search_gzip_by_format"], result["lazy_search_gzip_by_format"])
+        second.unlink()
+        # A complete active cost does not pardon an oversized inactive closure.
+        frozen.write_bytes(random.Random(40).randbytes(100_100))
+        oversized = check_budget(self.site)
+        self.assertFalse(oversized["ok"])
+        self.assertTrue(any("Lazy metadata" in failure for failure in oversized["failures"]))
+        self.assertEqual(oversized["active_search"], active)
+        frozen.write_bytes(random.Random(40).randbytes(90_000))
         # An added decoder is counted, not hidden behind the new data format.
-        import random
         (self.site / "assets/site-search-wire.js").write_bytes(random.Random(28).randbytes(100100))
         self.assertFalse(check_budget(self.site)["ok"])
         (self.site / "assets/site-search-wire.js").write_text("decoder")
@@ -88,8 +138,22 @@ class PayloadBudgetTests(unittest.TestCase):
             path.write_bytes(original)
             (self.site / "index.html").write_text('<form data-site-search data-search-format="3"></form><script src="assets/' + name + '"></script>')
             self.assertTrue(any("before interaction" in error for error in check_budget(self.site)["failures"]))
-        (self.site / "index.html").write_text('<form data-site-search data-search-format="6"></form>')
-        self.assertTrue(any("Unknown search" in error for error in check_budget(self.site)["failures"]))
+        # Invalid declarations cannot disappear into a valid second widget.
+        for declaration, marker in [('data-search-format="6"', "6"),
+                                    ('data-search-format', "bare"),
+                                    ('data-search-format=""', ""),
+                                    ('data-search-format="5" data-search-format="3"', "duplicate")]:
+            with self.subTest(declaration=declaration):
+                (self.site / "index.html").write_text('<form data-site-search ' + declaration + '></form><form data-site-search data-search-format="5"></form>')
+                invalid = check_budget(self.site)
+                self.assertFalse(invalid["ok"])
+                self.assertTrue(any("Unknown search" in error for error in invalid["failures"]))
+                self.assertIn(marker, invalid["active_search"]["declared_formats"])
+                self.assertIn("5", invalid["active_search"]["declared_formats"])
+                self.assertEqual(invalid["active_search"]["cost_status"], "incomplete")
+                self.assertEqual(invalid["active_search"]["gzip_by_format"], {})
+                for key in ("gzip_bytes", "hard_headroom_bytes", "review_headroom_bytes"):
+                    self.assertIsNone(invalid["active_search"][key])
 
     def test_v4_counts_both_decoders_worker_data_and_rejects_eager_or_missing_assets(self):
         from scripts.site_payload_budget import SEARCH_CLOSURES, compressed
@@ -144,7 +208,13 @@ class PayloadBudgetTests(unittest.TestCase):
             (self.site / "index.html").write_text(normal + '<link rel="preload" href="assets/' + name + '">')
             self.assertTrue(any("before interaction" in value for value in check_budget(self.site)["failures"]))
             (self.site / "index.html").write_text(normal); path.unlink()
-            self.assertTrue(any("requires missing" in value for value in check_budget(self.site)["failures"]))
+            incomplete = check_budget(self.site)
+            self.assertTrue(any("requires missing" in value for value in incomplete["failures"]))
+            self.assertEqual(incomplete["active_search"]["cost_status"], "incomplete")
+            self.assertEqual(incomplete["active_search"]["declared_formats"], ["5"])
+            self.assertEqual(incomplete["active_search"]["gzip_by_format"], {})
+            for key in ("gzip_bytes", "hard_headroom_bytes", "review_headroom_bytes"):
+                self.assertIsNone(incomplete["active_search"][key])
             path.write_bytes(original)
         path = self.site / "assets/site-search-v5.js"
         path.write_bytes(random.Random(6).randbytes(100100))
