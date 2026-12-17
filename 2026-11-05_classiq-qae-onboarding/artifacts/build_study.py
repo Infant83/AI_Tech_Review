@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
-SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 금융 예제에서는 복제 가격과 표본 추정값을 비교하고, 지급액을 양자 회로에 넣을 때 생기는 오차와 계산 비용을 살핍니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
-EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. In the finance examples, compare a replication price with sampling estimates and examine the errors and costs of encoding payoffs in a quantum circuit. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
-INDEX_UPDATED = '2026-12-16'
-PLANNED_NEXT = dict(id='L033', status='planned-not-published', topic='유럽형 옵션 가격')
+SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 금융 예제에서는 복제 가격과 표본 추정값을 비교하고, 옵션의 연속 분포를 양자 회로의 유한 입력으로 바꿀 때 생기는 오차와 비용을 살핍니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. In the finance examples, compare a replication price with sampling estimates and examine the errors and costs of turning a continuous option pricing model into a finite quantum input. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
+INDEX_UPDATED = '2026-12-17'
+PLANNED_NEXT = dict(id='L034', status='planned-not-published', topic='VaR·CVaR와 꼬리 위험')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -470,6 +470,31 @@ DETAILS = {
         exercise_count=8, exercise_page=17, answer_page=18, glossary_page=19, reference_page=21,
         intro='네 상태의 지급액을 이동하고 배율을 조정해 측정 확률로 인코딩한다. 유한 위상 격자에서 나오는 '
               '확률을 원래 금액으로 복원하고, 질의 수와 전체 실행 비용을 비교한다.'),
+    'L033': dict(
+        short='옵션 가격의 오차는 어디서 생기는가',
+        en='European Option Pricing',
+        summary='로그정규 주가 모형에서 콜옵션의 현재 가격을 구하고, 연속 분포를 잘라 유한한 확률표로 옮깁니다. '
+                '남긴 구간의 확률과 할인·금액 배율을 다시 곱해 진폭 추정의 확률을 절단 구간의 가격으로 복원합니다. '
+                '꼬리에서 잃은 금액과 이산화·준비·로딩·추정 오차를 같은 통화 단위로 비교하고, '
+                'Black–Scholes 식과 고전 적분을 기준으로 필요한 정밀도와 전체 계산 비용을 살핍니다.',
+        summary_en='Derive a call option’s present price in a lognormal stock-price model, then truncate the continuous '
+                   'distribution to make a finite probability table. Recover the price on the retained interval from an '
+                   'amplitude-estimation probability by restoring the retained probability mass, discount and monetary scale. '
+                   'Compare tail, discretization, preparation, loading and estimation errors in the same currency units, '
+                   'using the Black–Scholes formula and classical integration as benchmarks for precision and total cost.',
+        archive_summary='로그정규 모형의 콜옵션 가격을 유도하고, 분포 절단과 확률표 정규화가 계산 대상에 미치는 영향을 살핍니다. '
+                        '진폭 추정의 확률을 금액으로 복원하며 꼬리·이산화·준비·로딩·추정 오차를 같은 통화 단위로 비교합니다. '
+                        '문제 8개와 해설·용어색인을 포함한 21쪽 한국어 독립 학습 노트입니다.',
+        archive_summary_en='Derive the call price in a lognormal model and examine how truncation and probability-table '
+                           'normalization change the quantity being computed. Convert an amplitude-estimation probability '
+                           'back to a monetary value and compare tail, discretization, preparation, loading and estimation '
+                           'errors in currency units. A 21-page Korean study note with eight exercises, worked answers and a glossary.',
+        topics=['위험중립 로그정규 모형과 Black–Scholes 식', '분포 절단·조건부 평균·보존 질량',
+                'CDF 셀 질량과 중점 이산화', '지급액 인코딩과 가격 복원',
+                '꼬리·준비·로딩·추정 오차', '고전 기준선과 전체 계산 비용'],
+        exercise_count=8, exercise_page=16, answer_page=17, glossary_page=18, reference_page=20,
+        intro='로그정규 모형의 콜 가격을 유도하고, 분포를 잘라 만든 조건부 확률표에서 절단 가격을 복원한다. '
+              '꼬리·이산화·준비·로딩·추정 오차를 금액 단위로 환산하고 같은 가격·오차에서 고전 기준선과 전체 비용을 비교한다.'),
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -880,10 +905,11 @@ def course_page(units, english=False):
 <p>{'L030 connects scenario costs and delivery constraints to the client’s acceptance criteria. The supplementary code and results state the scope of the separate classical checks.' if english else 'L030은 시나리오별 비용과 납기 조건을 고객 수용 기준에 연결합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L031 uses a synthetic two-period market to compare replication, the exact option price and classical Monte Carlo. The accompanying code and results describe the separate checks.' if english else 'L031은 가상의 두 기간 시장에서 복제 비용으로 구한 옵션 가격을 고전 Monte Carlo 추정값과 대조합니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L032 uses a four-state payoff model to work through payoff encoding, amplitude estimation and conversion back to monetary units. The supplementary code and results describe the separate checks.' if english else 'L032는 네 상태의 지급액 모형에서 지급액 인코딩과 진폭 추정을 거쳐 원래 금액을 복원하는 과정을 다룹니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
+<p>{'L033 derives a European call price in a lognormal model and follows truncation, probability-table normalization and recovery of a monetary value from a success probability. The supplementary code and results describe the separate classical checks.' if english else 'L033은 로그정규 모형의 유럽형 콜 가격을 유도하고, 분포 절단·확률표 정규화·진폭 추정 확률의 금액 복원을 살핍니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · European option pricing (planned)."
+        future = f"{PLANNED_NEXT['id']} · VaR, CVaR and tail risk (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
@@ -905,6 +931,7 @@ def course_page(units, english=False):
 <p>{'L030 connects scenario costs and delivery constraints to the client’s acceptance criteria. The supplementary code and results state the scope of the separate classical checks.' if english else 'L030은 시나리오별 비용과 납기 조건을 고객 수용 기준에 연결합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L031 uses a synthetic two-period market to compare replication, the exact option price and classical Monte Carlo. The accompanying code and results describe the separate checks.' if english else 'L031은 가상의 두 기간 시장에서 복제 비용으로 구한 옵션 가격을 고전 Monte Carlo 추정값과 대조합니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L032 uses a four-state payoff model to work through payoff encoding, amplitude estimation and conversion back to monetary units. The supplementary code and results describe the separate checks.' if english else 'L032는 네 상태의 지급액 모형에서 지급액 인코딩과 진폭 추정을 거쳐 원래 금액을 복원하는 과정을 다룹니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
+<p>{'L033 derives a European call price in a lognormal model and follows truncation, probability-table normalization and recovery of a monetary value from a success probability. The supplementary code and results describe the separate classical checks.' if english else 'L033은 로그정규 모형의 유럽형 콜 가격을 유도하고, 분포 절단·확률표 정규화·진폭 추정 확률의 금액 복원을 살핍니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -940,6 +967,7 @@ def course_page(units, english=False):
 <section><h2>{'L030 independent classical checks' if english else 'L030 별도 고전 검산'}</h2><p>{'Compare mean and tail costs across the four scenarios and check the client’s acceptance criteria.' if english else '네 시나리오에서 평균비용과 꼬리비용을 비교하고 고객 수용 기준을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l030.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l030-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L031 independent classical checks' if english else 'L031 별도 고전 검산'}</h2><p>{'Check replication, the risk-neutral price and the control variate in a two-period model.' if english else '두 기간 모형의 복제, 위험중립 가격과 제어변량을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l031.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l031-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L032 independent classical checks' if english else 'L032 별도 고전 검산'}</h2><p>{'Check payoff normalization, recovery of the expectation and finite-grid outputs.' if english else '지급액 정규화, 기댓값 복원과 유한 위상 격자 출력을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l032.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l032-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L033 independent classical checks' if english else 'L033 별도 고전 검산'}</h2><p>{'Check the lognormal call price, retained probability mass, truncation and discretization errors and recovery of monetary values.' if english else '로그정규 콜 가격과 보존 확률, 절단·이산화 오차와 금액 복원을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l033.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l033-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -1005,6 +1033,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l031-independent-classical-checks.json', dist / 'labs/results/l031-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l032.py', dist / 'labs/recompute_l032.py')
     shutil.copyfile(ROOT / 'reports/l032-independent-classical-checks.json', dist / 'labs/results/l032-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l033.py', dist / 'labs/recompute_l033.py')
+    shutil.copyfile(ROOT / 'reports/l033-independent-classical-checks.json', dist / 'labs/results/l033-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')

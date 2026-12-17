@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "scope": "Independent standard-library scalar arithmetic, five finite CDF-mass grids and adaptive quadrature for a fixed educational no-dividend lognormal model.",
+  "source_author_validation_suite_rerun": false,
+  "arithmetic": "binary64; not exact real or certified interval arithmetic",
+  "midpoint_grid_sizes": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "total_midpoint_cells_constructed": 248,
+  "adaptive_quadrature_function_evaluations": 2369,
+  "quadrature_is_a_finite_crosscheck_not_a_rigorous_error_certificate": true,
+  "large_budget_grids_or_phase_grids_constructed": false,
+  "quantum_statevectors_or_matrices": 0,
+  "RNG_calls_or_samples_or_measurements": 0,
+  "SDK_synthesis_AE_IQAE_QPE_QPU_market_services_run": false,
+  "check_count": 25,
+  "checks": [
+    {
+      "name": "risk-neutral stock moment discounts to the initial stock",
+      "passed": true
+    },
+    {
+      "name": "Black-Scholes call, put and full put-call parity",
+      "passed": true
+    },
+    {
+      "name": "exercise threshold and distinct stock-weighted normal probability",
+      "passed": true
+    },
+    {
+      "name": "tilted-normal identity at three declared scalar points",
+      "passed": true
+    },
+    {
+      "name": "retained mass, exact-form truncated call and tail decomposition",
+      "passed": true
+    },
+    {
+      "name": "canonical upper-tail loss obeys stock envelope; lower tail is zero",
+      "passed": true
+    },
+    {
+      "name": "conditional renormalization changes the target until retained mass is restored",
+      "passed": true
+    },
+    {
+      "name": "five CDF-mass grids normalize and keep every local payoff in range",
+      "passed": true
+    },
+    {
+      "name": "all five unnormalized price sums equal DPB times success probability",
+      "passed": true
+    },
+    {
+      "name": "all twenty printed finite-grid entries agree with independent sums",
+      "passed": true
+    },
+    {
+      "name": "Lipschitz sufficient bounds halve without requiring monotone actual errors",
+      "passed": true
+    },
+    {
+      "name": "independent adaptive quadrature agrees with truncated closed form",
+      "passed": true
+    },
+    {
+      "name": "exercise cell probability differs from midpoint density times width",
+      "passed": true
+    },
+    {
+      "name": "lognormal density includes the coordinate Jacobian at three points",
+      "passed": true
+    },
+    {
+      "name": "extreme-cell probability transfer obeys the TV price bound",
+      "passed": true
+    },
+    {
+      "name": "one-over-256 payoff rounding changes the target within a weighted bound",
+      "passed": true
+    },
+    {
+      "name": "probability-as-amplitude and payoff-as-amplitude mistakes change the price",
+      "passed": true
+    },
+    {
+      "name": "the illustrative probability interval maps to the stated currency interval",
+      "passed": true
+    },
+    {
+      "name": "scalar error allocations give the stated sufficient integer sizes",
+      "passed": true
+    },
+    {
+      "name": "binary-label and standard QPE counts are scalar bookkeeping only",
+      "passed": true
+    },
+    {
+      "name": "zero-time, zero-volatility and zero-strike branches avoid division by zero",
+      "passed": true
+    },
+    {
+      "name": "truncated put-call parity uses truncated stock moment and retained mass",
+      "passed": true
+    },
+    {
+      "name": "changed strike can create a positive lower tail or zero retained payoff",
+      "passed": true
+    },
+    {
+      "name": "one-sided tail and deterministic input bounds give the stated CI mapping",
+      "passed": true
+    },
+    {
+      "name": "angle-to-success map is Lipschitz on the declared physical angle range",
+      "passed": true
+    }
+  ],
+  "tolerances": {
+    "identity": 1e-10,
+    "printed": 6e-10,
+    "quadrature": 1e-08
+  },
+  "maximum_absolute_residuals": {
+    "identity": 1.4210854715202004e-14,
+    "printed": 4.750215552937892e-11,
+    "quadrature": 7.105427357601002e-15
+  },
+  "reference": {
+    "full_call_CU": 10.45058357218555,
+    "full_put_CU": 5.573526022256964,
+    "retained_mass": 0.9999366575163338,
+    "truncated_call_CU": 10.446361429507263,
+    "conditional_call_CU": 10.447023169901763,
+    "upper_tail_CU": 0.004222142678294399,
+    "lower_tail_CU": 0.0,
+    "price_restoration_factor_CU": 123.01649143604257,
+    "payoff_cap_CU": 129.3318740264183,
+    "adaptive_quadrature_CU": 10.44636142950727
+  },
+  "grids": [
+    {
+      "N": 8,
+      "a": 0.09039135272749854,
+      "price_CU": 11.119627068694626,
+      "cell_mass_sum": 0.9999366575163338,
+      "conditional_mass_sum": 1.0,
+      "minimum_mass": 0.0013182267897969835,
+      "minimum_loading": 0.0,
+      "maximum_loading": 0.8312572718574531,
+      "absolute_midpoint_error_CU": 0.6732656391873633,
+      "sufficient_midpoint_bound_CU": 21.813340856268557
+    },
+    {
+      "N": 16,
+      "a": 0.08574385914714122,
+      "price_CU": 10.547908714467539,
+      "cell_mass_sum": 0.9999366575163338,
+      "conditional_mass_sum": 1.0,
+      "minimum_mass": 0.0002009578372024201,
+      "minimum_loading": 0.0,
+      "maximum_loading": 0.9135197911513019,
+      "absolute_midpoint_error_CU": 0.10154728496027587,
+      "sufficient_midpoint_bound_CU": 10.906670428134278
+    },
+    {
+      "N": 32,
+      "a": 0.08498145196419085,
+      "price_CU": 10.454120057775347,
+      "cell_mass_sum": 0.9999366575163338,
+      "conditional_mass_sum": 1.0,
+      "minimum_mass": 5.674604336769473e-05,
+      "minimum_loading": 0.0,
+      "maximum_loading": 0.9562194224196968,
+      "absolute_midpoint_error_CU": 0.0077586282680837115,
+      "sufficient_midpoint_bound_CU": 5.453335214067139
+    },
+    {
+      "N": 64,
+      "a": 0.08499258693228874,
+      "price_CU": 10.455489842483003,
+      "cell_mass_sum": 0.9999366575163338,
+      "conditional_mass_sum": 1.0,
+      "minimum_mass": 2.1641107917913516e-05,
+      "minimum_loading": 0.0,
+      "maximum_loading": 0.9779728986863186,
+      "absolute_midpoint_error_CU": 0.009128412975739408,
+      "sufficient_midpoint_bound_CU": 2.7266676070335696
+    },
+    {
+      "N": 128,
+      "a": 0.08492257391921464,
+      "price_CU": 10.446877087259761,
+      "cell_mass_sum": 0.9999366575163338,
+      "conditional_mass_sum": 1.0,
+      "minimum_mass": 9.496224138483278e-06,
+      "minimum_loading": 0.0,
+      "maximum_loading": 0.9889520321093921,
+      "absolute_midpoint_error_CU": 0.0005156577524978445,
+      "sufficient_midpoint_bound_CU": 1.3633338035167848
+    }
+  ],
+  "perturbations": {
+    "TV": 1.0000000000000006e-06,
+    "TV_price_change_CU": 0.00012030679471484425,
+    "rounding_price_change_CU": -0.006228344600827203,
+    "rounding_weighted_bound_CU": 0.06290793744266579,
+    "wrong_probability_amplitudes_price_CU": 7.637156986512031,
+    "wrong_payoff_amplitudes_price_CU": 2.6479671883640528
+  },
+  "budget": {
+    "sufficient_integer_N": 6981,
+    "binary_N": 8192,
+    "sufficient_integer_M": 25768,
+    "binary_M": 32768,
+    "AE_allowed_probability_error": 0.00012193487088516616,
+    "loading_allowed_probability_error": 4.0644956961722056e-05
+  }
+}
