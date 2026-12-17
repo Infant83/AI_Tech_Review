@@ -6,7 +6,7 @@
     "title": "104큐비트 프로토콜의 고전 모사: JUPITER로 시험한 매직상태 배양",
     "subtitle": "매직상태의 역할, 결맞는 오차와 누설, 45비트 부호화 레지스터와 512 TiB 메모리를 설명합니다",
     "date": "2026-10-20",
-    "updated": "2026-10-20",
+    "updated": "2026-12-18",
     "category": "Quantum Computing",
     "tags": [
       "JUPITER",
@@ -28,8 +28,8 @@
     "responsible_editor_en": "Hyun-Jung Kim",
     "ai_system": "OpenAI Codex",
     "ai_system_ko": "OpenAI Codex",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_model": "Original model identifier unavailable. Recorded setting for the 18 December 2026 revision was gpt-6.3-astra (reasoning effort ultra).",
+    "ai_model_ko": "초판 모델 식별자 미보존. 2026-12-18 개정 시 기록된 모델 설정은 gpt-6.3-astra (추론 강도 ultra)입니다.",
     "agents": [
       {
         "name": "root",
@@ -65,6 +65,26 @@
         "name": "cover_update_audit",
         "role": "independent scientific-correspondence, thumbnail, grayscale and reusable-guidance audit of the revised cover",
         "role_ko": "개편 표지의 과학적 대응·썸네일·흑백·재사용 지침 독립 검토"
+      },
+      {
+        "name": "root (2026-12-18)",
+        "role": "revision, sources, arithmetic and output checks",
+        "role_ko": "개정 집필, 원문·산술·출력 검증"
+      },
+      {
+        "name": "jupiter_science (2026-12-18)",
+        "role": "independent scientific and bibliographic review",
+        "role_ko": "독립 과학·서지 감수"
+      },
+      {
+        "name": "jupiter_editorial (2026-12-18)",
+        "role": "independent bilingual editorial review",
+        "role_ko": "한영 설명·문체 독립 감수"
+      },
+      {
+        "name": "jupiter_pipeline (2026-12-18)",
+        "role": "build and publication workflow review",
+        "role_ko": "빌더와 배포 경로 검토"
       }
     ],
     "agent_roles": [],
@@ -72,17 +92,19 @@
     "verification_scope": [
       "NVIDIA 2026-10-19 technical account and official release, JSC system documentation, original cultivation and flag papers, and the separate Willow experiment",
       "104 protocol locations versus a 45-bit encoded live register; qutrit mapping, complex128 storage and coherent/stochastic single-qubit teaching calculations; no independent JUPITER run or device experiment",
-      "Korean and complete English manuscripts, original diagrams, full PDF page rendering, public metadata, assets, archive checksums and desktop/mobile publication checks"
+      "Korean and complete English manuscripts, original diagrams, full PDF page rendering, public metadata, assets, archive checksums and desktop/mobile publication checks",
+      "Revised 18 December 2026. We clarified the 45-bit amplitude index and corrected the Willow fidelity to a lower bound. The evidence cutoff remains 20 October. We checked the NVIDIA post as updated on 26 October and added the final volume and page for the Willow paper first published online on 15 October."
     ],
     "verification_scope_ko": [
       "NVIDIA 2026-10-19 기술 글과 공식 발표·JSC 시스템 자료·원 배양 및 flag 논문·별도 Willow 장치 실험 대조",
       "104개 프로토콜 위치와 45비트 동시 저장 레지스터 구별·qutrit 매핑·complex128 메모리·결맞는 오차와 확률적 오차의 단일 큐비트 교육용 계산; JUPITER 실행·장치 실험 재현 없음",
-      "한국어 정본과 전체 영어판·원본 설명 그림·전체 PDF 페이지 렌더링·공개 메타데이터·자산·아카이브 체크섬·PC 및 모바일 게시 화면 검사"
+      "한국어 정본과 전체 영어판·원본 설명 그림·전체 PDF 페이지 렌더링·공개 메타데이터·자산·아카이브 체크섬·PC 및 모바일 게시 화면 검사",
+      "2026년 12월 18일 개정. 45비트가 진폭의 인덱스 폭임을 밝히고 Willow의 충실도를 하한으로 바로잡았다. 10월 20일의 근거 기준일을 유지했다. NVIDIA 기술 글은 10월 26일 갱신본과 대조했고, Willow 논문은 10월 15일 온라인 공개 후 확정된 권·쪽을 반영했다."
     ],
     "primary_sources_checked": true,
     "evidence_cutoff": "2026-10-20",
-    "human_review_level": "recent DQB archiving, separate review and application of cover principles requested; no line-by-line or individual new-cover human review",
-    "human_review_level_ko": "최근 DQB 아카이브·별도 리뷰·표지 원칙 적용 요청 확인; 문장 단위 또는 새 표지의 개별 사람 심사 없음",
+    "human_review_level": "recent DQB archiving, separate review and application of cover principles requested; no line-by-line or individual new-cover human review. No human reader study was conducted for this revision.",
+    "human_review_level_ko": "최근 DQB 아카이브·별도 리뷰·표지 원칙 적용 요청 확인; 문장 단위 또는 새 표지의 개별 사람 심사 없음. 개정판은 별도 사람 독자 평가를 거치지 않았습니다.",
     "disclosure_note_ko": "고전 GPU 모사와 실제 QPU 실험을 구별했습니다. 45비트는 부호화된 동시 저장 레지스터로, 임의의 104큐비트 상태를 압축했다는 뜻이 아닙니다. 약 10^-13 확률 일치는 소형 회로의 교차검증이며 전체 실행의 논리 오류율이 아닙니다. 90% 개선 주장·원 배양의 qubit-rounds·별도 flag 연구·Willow 후선택 실험은 각 출처와 조건에 귀속했습니다. 과학 표지 원칙 1.0을 적용한 새 표지는 시간층의 점유·빈자리·재점유로 측정 후 저장공간 재사용을 상징한 내장 imagegen 개념 그림입니다. 칸과 점의 개수는 물리량을 나타내지 않습니다. 설명 도표와 수치 예시는 직접 제작했습니다.",
     "disclosure_note_en": "Distinguished classical GPU simulation from physical QPU experiments. The 45-bit quantity is an encoded live register, not compression of an arbitrary 104-qubit state. Approximately 10^-13 probability agreement concerns small-circuit cross-checks, not the full run's logical error rate. Attributed the 90% claim, original cultivation qubit-rounds, separate flag study and postselected Willow experiment to their own sources and conditions. The revised built-in imagegen cover applies scientific cover principles 1.0: occupied, empty and reoccupied bays across time symbolize storage reuse after measurement. Bay and dot counts encode no physical quantity. Diagrams and numerical examples are original teaching material."
   },

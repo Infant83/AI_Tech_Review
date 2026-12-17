@@ -1,24 +1,24 @@
 # Classical Simulation of a 104-Qubit Protocol: Testing Magic-State Cultivation on JUPITER
 
-<p class="dek">Why building reliable quantum computation needs large classical calculations — magic states, coherent errors and leakage, and the meaning of a 45-bit state register</p>
+<p class="dek">A failed attempt costs time. A measured qubit can free up memory. Both matter when simulating the preparation of a magic state.</p>
 
 <p class="kicker">TECH REVIEW · 20 October 2026 · Quantum error correction and high-performance computing</p>
 
 <figure class="hero"><img src="hero-v2.webp" alt="Three aligned paper lattices show a vermilion fold, a bright empty bay, and a new fold in the same place across time, with a fine graphite record continuing beside them."><figcaption>Translucent paper layers represent successive times; the vermilion folds and intervening vacancy symbolize storage being released after measurement and reused later. Fine dotted traces stand for retained classical measurement records. AI-generated conceptual illustration, not an exact circuit, qubit count, or simulation data.</figcaption></figure>
 
-## 1. A classical supercomputer for designing quantum computers
+## 1. What survives a check
 
-Quantum error correction aims to build reliable logical qubits from imperfect physical qubits. Storing information for a long time, however, does not complete a useful computer. A machine must also perform logical gates, change its actions in response to measurements, and retry failed preparations. Testing this whole process under noise is part of its design.
+Suppose a quantum computer prepares a state for a gate, only to detect a fault at the last check. It discards the state and starts again. The time spent on that failed attempt still counts toward the cost of delivering one usable state.
 
-On 19 October 2026, NVIDIA announced a simulation of a magic-state cultivation protocol using **104 physical qubit locations** on JUPITER at the Jülich Supercomputing Centre. The computation used 8,192 GH200 GPUs. This was a classical GPU calculation of a quantum protocol, rather than a 104-qubit experiment on a quantum processor. [1,2]
+In a classical simulation of the same process, a check can free up space. Once the simulator measures an auxiliary qubit, later operations may need only the outcome. The simulator can keep that classical record and reuse the storage for another qubit.
 
-Two questions explain its significance. Why are magic states a bottleneck in fault-tolerant computation? And how could a circuit involving 104 locations be computed with a maximum encoded state register of 45 bits? The second answer involves reusing storage after measurement and packing three-level states together. It does not mean compressing an arbitrary 104-qubit state into a smaller state.
+These demands on time and memory meet in a classical simulation of magic-state cultivation announced on 19 October 2026. Researchers at NVIDIA and the Jülich Supercomputing Centre used 8,192 GH200 GPUs on JUPITER. The protocol spanned **104 physical qubit locations**. The index of a complex amplitude in the distributed state vector was **45 bits** wide. [1,2,3]
 
 ## 2. From logical memory to computation: the role of magic states
 
-A Clifford gate maps Pauli operators to Pauli operators. Many error-correction operations fit this framework. With stabilizer-state inputs, Clifford gates, Pauli measurements and suitable Pauli noise, an efficient stabilizer simulator can avoid storing a huge state vector. [3]
+Once a logical qubit can hold information reliably, the next task is to transform it. Conjugating a Pauli operator by a Clifford gate gives another member of the Pauli group, possibly with a change of sign. For stabilizer inputs, Clifford gates, Pauli measurements and stochastic Pauli noise, a classical simulator can efficiently track the operators that specify the state. [4]
 
-Universal quantum computation requires resources beyond that restricted framework. One example is the T gate. We use the standard convention
+One way to extend this set to universal quantum computation is to add the T gate. We follow the cultivation paper in defining the resource state by applying T to an equal superposition. [5]
 
 $$
 T=\operatorname{diag}(1,e^{i\pi/4}),\qquad
@@ -26,39 +26,39 @@ T=\operatorname{diag}(1,e^{i\pi/4}),\qquad
 \frac{|0\rangle+e^{i\pi/4}|1\rangle}{\sqrt{2}}.
 $$
 
-An appropriately prepared nonstabilizer resource can be combined with Clifford operations, measurement and feedforward to implement a logical T operation. A magic state is consumed in that process. Not every non-Clifford circuit is hard to simulate, but the simple stabilizer shortcut no longer covers general computation. [3]
+With a supply of these nonstabilizer states, a computer can implement a logical T gate using Clifford operations, a measurement and a correction chosen from the outcome. Each such gate consumes a resource called a magic state. The next T gate needs a fresh one. [4,5]
 
-Conventional distillation processes several imperfect resource states together. **Cultivation** instead prepares a state in a small code, repeatedly checks it and transfers it into a larger code. A failed check can cause the attempt to be discarded and restarted. Gidney, Shutty and Jones analyzed the resource savings of this approach under specified circuit-level noise assumptions. [4]
+Conventional distillation processes several imperfect states together to obtain a better one. In **cultivation**, Gidney, Shutty and Jones start with one state in a small error-correcting code, check it repeatedly and extend its protection. A failed check can end the attempt. [4,5,6]
 
-Output fidelity alone therefore cannot characterize a factory. For independent, identical attempts with acceptance probability \(A\) and fixed cost \(C_{\rm trial}\) per attempt, a simple average gives
+A magic-state factory prepares these states on demand. Fidelity measures how close an accepted state is to the target. The acceptance rate is the fraction of attempts that deliver a state. If attempts are independent, each with success probability \(A\) and fixed cost \(C_{\rm trial}\), the mean number of attempts and cost per accepted state are
 
 $$
 \mathbb{E}[N_{\rm attempts}]=\frac1A,\qquad
 C_{\rm accepted}=\frac{C_{\rm trial}}A.
 $$
 
-This is a teaching relation. Early termination, parallel preparation, resets and buffer waiting change a real cost model. Its lesson is that **low output error and adequate acceptance must be achieved together**.
+Halve the acceptance rate and the mean cost doubles in this model. In practice, stopping at the first check can cost much less than failing at the last. A factory that prepares states in parallel must also account for resets and time spent waiting in a buffer.
 
-## 3. The protocol being simulated
+## 3. Watching faults spread in a small code
 
-The technical account describes preparation in a distance-3 color code, additional flag measurements, growth into a distance-7 hybrid color/surface-code structure, and further error correction and readout. Flags are auxiliary measurements that expose particular error-propagation paths. The 104 locations include data and auxiliary physical positions used across the protocol sequence. [1]
+The circuit simulated on JUPITER starts in a distance-3 color code. A single fault can spread to several data qubits, making recovery difficult. Auxiliary measurements called flags warn of potentially harmful propagation. The circuit then grows into a distance-7 hybrid of a color code and a surface code, runs further rounds of error correction and ends with readout. The 104 locations include both data and auxiliary qubits used over that sequence. [1]
 
-<figure><img src="cultivation_flow_en.svg" alt="Stages from a distance-3 color code through flag checks to a distance-7 hybrid code, correction and readout"><figcaption>An original conceptual diagram based on the public technical account, rather than a gate-by-gate circuit reproduction. Postselection incurs discard and retry costs. Subsequent use of the resource in a logical T operation is general application context, not an application algorithm executed in this announcement. [1,4]</figcaption></figure>
+<figure><img src="cultivation_flow_en.svg" alt="Stages from a distance-3 color code through flag checks to a distance-7 hybrid code, correction and readout"><figcaption>An original conceptual diagram based on the public technical account, rather than a gate-by-gate circuit reproduction. Postselection incurs discard and retry costs. Subsequent use of the resource in a logical T operation is general application context, not an application algorithm executed in this announcement. [1,5]</figcaption></figure>
 
-Code distance is important for describing correctable or detectable error structure. Nevertheless, the effective suppression order of a complete noisy circuit does not automatically equal its static code distance. Error propagation, non-Clifford layers and measurements all matter. This motivates the additional flag research. [5]
+Code distance counts the fewest physical qubits on which a Pauli operator can act to change the logical state without detection. A circuit fault can affect several qubits. How many faults it takes to evade the checks therefore depends on gate order and on what the circuit measures. [7]
 
 ## 4. Why coherent phase errors and leakage differ
 
-Physical noise cannot always be replaced by independent Pauli errors. Small rotations repeated in the same direction can accumulate phase coherently. For stochastic Z errors, the statistics of even and odd error counts instead determine the outcome.
+Small phase rotations in the same direction add angle by angle. Two Z flips, in contrast, undo each other. For random Z flips, what matters at the end is whether the number of flips was odd.
 
-Consider a **single-qubit teaching example**: prepare \(|+\rangle\), apply \(R_z(\theta)=e^{-i\theta Z/2}\) a total of \(r\) times, then measure X. There is no intervening error correction. Match the one-step X-measurement error by choosing an independent stochastic Z error probability \(p=\sin^2(\theta/2)\). Then
+Prepare \(|+\rangle\), apply \(R_z(\theta)=e^{-i\theta Z/2}\) a total of \(r\) times, then measure X. In a second model, let a Z flip occur independently at each step. There is no intervening error correction. Set the flip probability to \(p=\sin^2(\theta/2)\) so that **the probability of measuring X = −1 after one step** is the same in both models. After several steps the two probabilities become
 
 $$
 P_{-}^{\rm coherent}=\sin^2\!\left(\frac{r\theta}{2}\right),\qquad
 P_{-}^{\rm stochastic}=\frac{1-(1-2p)^r}{2}.
 $$
 
-For \(\theta=0.01\) radians and \(r=20\), these are approximately **0.997% and 0.0500%**. Matching a one-step probability does not match repeated behavior. These values are independently calculated from the displayed formulas; they do not predict the JUPITER protocol's error rate.
+For \(\theta=0.01\) radians and \(r=20\) steps, the probabilities are **0.997%** for coherent rotations and **0.0500%** for stochastic flips. The same one-step statistic has grown into a roughly twentyfold difference in this single-qubit example.
 
 Leakage presents a different problem. If a physical element occupies a third level outside the two computational levels, an additional component is needed. As a pure-state illustration,
 
@@ -67,17 +67,17 @@ $$
 \qquad |a|^2+|b|^2+|c|^2=1.
 $$
 
-The probability of remaining in the computational subspace is \(1-|c|^2\). Unlike a Z error within that subspace, leakage can change how gates and measurements must be interpreted. The JUPITER technical account includes coherent phase errors and third-level leakage at selected physical locations, without publishing numerical noise strengths. [1]
+The probability of remaining in the computational subspace is \(1-|c|^2\). Amplitude in the third level can change how the system responds to the next gate or measurement. The team modeled leakage by allowing a third level at selected sites and also included coherent phase errors. The technical account gives no numerical strengths for these noise sources. [1]
 
 <figure><img src="noise_channels_en.svg" alt="Phase evolution within two computational levels contrasted with leakage into a third level"><figcaption>An educational schematic distinguishing phase error from leakage. The arrows and level coupling are generic examples, not the campaign's actual noise channel, rates or measured data.</figcaption></figure>
 
-## 5. From 104 locations to a 45-bit storage register
+## 5. A circuit with 104 locations and 45-bit addresses
 
-Direct storage of an arbitrary pure n-qubit state requires \(2^n\) complex amplitudes. An arbitrary entangled state with 104 simultaneously live qubits therefore cannot fit into a 45-bit state vector.
+A state vector for an arbitrary pure state of n qubits contains \(2^n\) complex amplitudes. With all 104 qubits represented this way at once, even the address of an amplitude would take 104 bits. An address here means an index in the state vector, rather than a byte address in GPU memory. [1,8]
 
-This calculation exploits the protocol's time structure. Once an auxiliary state is measured and no longer needs to remain quantum, its storage can be released and reused later. Classical dependencies and measurement probabilities must still be preserved. This is different from arbitrarily discarding entanglement that remains necessary. Reordering operations reduces the storage that must be simultaneously live. [1]
+Follow the circuit through time. An auxiliary qubit in the first check and another in the last check can occupy different physical sites yet use the same storage if their lifetimes do not overlap. The researchers reordered operations to reduce the state that had to be kept in memory at any one time, preserving dependencies and measurement statistics. [1]
 
-Qutrit packing provides another saving. Five three-level systems have \(3^5=243\) basis states. Assigning two binary bits separately to each qutrit would require ten bits. Packing the five together instead maps them exactly into 256 entries represented by eight bits:
+Sites that allow leakage call for another step. Five three-level systems, or qutrits, have \(3^5=243\) basis states. Allocating two bits to each qutrit takes ten bits. Read their five labels as the digits of a single base-three number and the whole group fits in eight bits. [1]
 
 $$
 j=\sum_{k=0}^{4}3^k\ell_k,\quad \ell_k\in\{0,1,2\},
@@ -85,55 +85,60 @@ j=\sum_{k=0}^{4}3^k\ell_k,\quad \ell_k\in\{0,1,2\},
 \lceil\log_2 243\rceil=8.
 $$
 
-The remaining thirteen entries are encoding padding, not new physical levels. This mapping does not truncate valid amplitudes. It also cannot, by itself, explain the full 104-to-45 reduction. The public account reports a maximum 45-bit encoded register but does not specify the exact peak breakdown of two- and three-level degrees of freedom. [1]
+Of the 256 addresses, 0 through 242 are used and 13 remain empty. Every valid amplitude has a place. The example explains the packing rule. The technical account does not give a breakdown of the 45 bits between two- and three-level systems. [1]
 
 <figure><img src="memory_register_en.svg" alt="104 physical locations connected through measurement and storage reuse to a 45-bit encoded register and 512 TiB memory"><figcaption>An original explanation of physical locations versus simultaneously stored register size. Memory values are calculated for a complex128 state vector; they are not measurements of total job memory or runtime. Five qutrits packed into eight bits is the published encoding example. [1]</figcaption></figure>
 
 ## 6. What 512 TiB tells us
 
-With complex128 storage at sixteen bytes per amplitude, state-vector memory is \(M(n)=16\times2^n\) bytes. The following values are independently calculated from that expression. TiB and PiB mean \(2^{40}\) and \(2^{50}\) bytes.
+Let n now denote the number of bits in an encoded address. With complex128 storage at sixteen bytes per amplitude, state-vector memory is \(M(n)=16\times2^n\) bytes. The following values are independently calculated from that expression. TiB and PiB mean \(2^{40}\) and \(2^{50}\) bytes.
 
 | Encoded register | State-vector memory only | Interpretation |
 |---|---:|---|
 | 40 bits | 16 TiB | 1/32 of the 45-bit case |
-| 45 bits | 512 TiB | Reported maximum register |
+| 45 bits | 512 TiB | Configuration reported for JUPITER |
 | 46 bits | 1 PiB | One additional bit doubles memory |
 | 50 bits | 16 PiB | 32 times the 45-bit case |
 
-At 45 bits there are \(2^{45}\), roughly 35.2 trillion amplitudes. Dividing 512 TiB evenly among 8,192 GPUs gives **64 GiB per GPU**. This is state storage alone, excluding communication buffers, workspaces and factorization analysis. Performance also depends on amplitude exchanges, operation placement and the network. Memory capacity alone cannot determine runtime or energy consumption.
+With 45 address bits the vector holds \(2^{45}\) amplitudes, about 35.2 trillion. Split 512 TiB evenly across 8,192 GPUs and each stores **64 GiB**. One more address bit would raise that to 128 GiB per GPU for the same GPU count. These figures cover the state vector alone. The job also needs communication buffers and workspace, and the placement of operations affects the time spent exchanging amplitudes between GPUs. [1]
 
-The technical account also describes cuBLASMp/cuSOLVERMp-based factorization analyses of selected state partitions to investigate compact approximate representations. **The reference simulation continued from the original state.** An analysis of possible factorization is not evidence that the full reference computation proceeded with a truncated tensor representation. [1,6]
+Could an approximate representation save more memory? The team used cuBLASMp and cuSOLVERMp to factor the state across selected partitions and study how much information a smaller representation could retain. **The reference simulation continued from the original state.** [1,9,10]
 
-## 7. Improvements require matched conditions
+## 7. What does another check buy?
 
-Different kinds of improvement numbers appear in the surrounding literature. The original cultivation study compares **qubit-rounds**, a space-time resource, under specified noise and target-fidelity assumptions. NVIDIA's “90% fewer qubits” is a company summary claim. The announcement does not provide a matched comparison of target error, throughput and retry accounting, so it does not establish a universal 90% reduction in physical qubits for fault-tolerant computing. [2,4]
+NVIDIA’s press release describes a 90% reduction in physical qubits. The original cultivation study measures cost in **qubit-rounds**, adding up the number of qubits used in each round. Keeping the same qubits busy for twice as many rounds doubles that cost. The release gives too little information to infer a qubit saving at a fixed target error rate and output rate with retries included. [2,5]
 
-In a separate preprint, Chan and colleagues analyze error propagation through non-Clifford cultivation circuits and introduce additional flags. For distance-5 cultivation before escape, at circuit-level depolarizing noise probability \(p=10^{-3}\), one reported example reduces logical error by a factor of 4.9 while increasing attempts per accepted state by a factor of 1.36. Stronger checks can improve output quality and increase acceptance cost simultaneously. **Those are not measurements from JUPITER's coherent-error and leakage simulation.** [5]
+Chan and colleagues isolated the trade-off in a separate simulation. They followed cultivation in a distance-5 code until just before escape, the transfer to a larger code. With circuit-level depolarizing noise at \(p=10^{-3}\), adding Z flags **reduced the logical error rate among accepted trials by a factor of 4.9 and raised the mean number of attempts per accepted output to 1.36 times the original value.** [7]
 
-There is also physical-hardware evidence. Google's Willow cultivation experiment reports a 40-fold error reduction relative to uncultivated states and fidelity 0.9999(1), together with postselection retaining 8% of attempts. That is a processor experiment; its metrics cannot be directly ranked against the classical JUPITER calculation. [7]
+Rosenfeld and colleagues prepared and measured states on Willow, a superconducting quantum processor. Cultivation reduced infidelity by about a factor of 40 relative to the freshly injected state. After filtering out detection events during preparation and verification, the team retained about 8% of attempts and reported **a fidelity of at least 0.9999(1)**. The verification step also removes data, so that 8% cannot be used directly as a factory acceptance rate. [11,12]
 
-## 8. Verification and the information still needed
+## 8. Where two simulations agreed
 
-The approximately \(10^{-13}\) agreement in probabilities described in the technical article concerns **small packed-circuit cross-checks between state-vector and tensor-network methods at NVAQC**. It is neither the full 104-location protocol's logical error rate nor a guarantee for every output. The inspected public sources do not report full-run runtime, GPU-hours, shot or trajectory count, acceptance yield, output logical error or uncertainty intervals. [1]
+The figure of about \(10^{-13}\) in the technical account measures agreement between **two predictions of measurement probabilities**. At the NVIDIA Accelerated Quantum Research Center (NVAQC), the team simulated small packed circuits with a state vector and independently with a tensor network. The predictions agreed to that level when the team tightened the tensor-network truncation threshold. This comparison leaves the logical error rate of the 104-location protocol undetermined. [1]
 
-We use 8,192 GPUs, consistent across the technical introduction and official release. One technical paragraph instead prints 8,912. This review checks the public explanation, formulas and memory arithmetic; it does not reproduce the JUPITER run. Existing cultivation research code and a reproducible package for this full campaign are also distinct resources.
+One paragraph in the technical account gives a GPU count of 8,912. We use 8,192, the count shared by the introduction, the memory calculation and the official release. [1,2]
 
-The most useful next evidence would be output error and acceptance versus noise strength, cost per attempt and per accepted state, and the circuits, decoder, sampling procedure and statistical intervals. These would show which design decisions the large calculation changes beyond the implementation checks available on smaller circuits.
+The public accounts give no wall time, GPU-hours, sample count, acceptance rate, logical error rate or uncertainty intervals in the full run. [1,2] I would especially like to see the same circuit run with and without flags at several noise strengths. Alongside the error rate of accepted states, I would record how far each rejected attempt got. That would reveal the cost of the extra checks.
 
-## 9. A route toward materials and chemistry applications
+## 9. When a chemistry calculation waits for its next T gate
 
-Resource estimates for fault-tolerant chemistry and materials simulation depend on non-Clifford resource demand and supply rate as well as logical-qubit count. A cheaper, reliable magic-state factory could change an algorithm's time and space budget. Establishing that connection requires matching the algorithm's T-resource demand and tolerated failure probability to the factory's acceptance, error and throughput.
+Imagine a quantum algorithm for a molecular energy that needs few T gates for a while and then many in quick succession. A factory might meet average demand yet run out of buffered states during the burst. The computation then waits for the next state to pass its checks. Relaxing the checks to speed up supply could push the computation over its failure budget.
 
-This result does not demonstrate a more accurate molecular energy or quantum advantage. Its practical connection is the **ability to test resource preparation under more realistic noise before committing to hardware design**. Such calculations can investigate which checks reveal coherent errors or leakage, where additional measurements help, and how fidelity gains affect retries. Large classical calculations supply a reference. Comparing that reference with a device's calibration, measurement and leakage-removal behavior is the route toward fault-tolerant engineering.
+For a chemistry or materials calculation, I would ask **when the T gates are needed** as well as how many there are. Set that schedule alongside the yield, output error and retry times from a cultivation simulation calibrated to the device’s phase errors and leakage. One could then decide where to add checks and how many factories to run in parallel. JUPITER shows how to begin testing the preparation circuit needed for that decision.
 
-The source DQB issue is available as the [20 October 2026 archived PDF](https://infant83.github.io/AI_Tech_Review/archive/files/2026-10-20-daily-quantum-brief.pdf); other issues remain in the [document archive](https://infant83.github.io/AI_Tech_Review/archive/).
+This review grew out of the [20 October 2026 Daily Quantum Brief](https://infant83.io/AI_Tech_Review/archive/files/2026-10-20-daily-quantum-brief.pdf). [Browse the archive](https://infant83.io/AI_Tech_Review/archive/en/).
 
 ## References
 
-1. Holmes, Kloss, Pancotti and Svore. [Advancing Fault-Tolerant Quantum Computing with GPU-Accelerated Simulation](https://nvidia.github.io/cuda-quantum/blogs/blog/2026/10/19/jupiter-magic-state-simulation/). NVIDIA Quantum, 19 October 2026. Principal technical account of the protocol, noise, storage and small-circuit cross-checks.
-2. NVIDIA. [NVIDIA Runs Record Simulation of Fault-Tolerant Quantum Computing at Jülich Supercomputing Centre](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Runs-Record-Simulation-of-Fault-Tolerant-Quantum-Computing-at-Jlich-Supercomputing-Centre/default.aspx), 19 October 2026. System context: JSC, [JUPITER](https://www.fz-juelich.de/en/jsc/systems/supercomputers/jupiter).
-3. Bravyi and Kitaev. [Universal Quantum Computation with ideal Clifford gates and noisy ancillas](https://arxiv.org/abs/quant-ph/0403025). Physical Review A 71, 022316 (2005).
-4. Gidney, Shutty and Jones. [Magic state cultivation: growing T states as cheap as CNOT gates](https://arxiv.org/abs/2409.17595), first released in 2024. [Original circuits, statistics and code](https://doi.org/10.5281/zenodo.13777072).
-5. Chan, Strikis, Sun and Cai. [Diagnosing and Restoring the Degraded Fault Distance of Magic State Cultivation](https://arxiv.org/abs/2609.17706), v3, 30 September 2026. Preprint; a separate study from the JUPITER campaign.
-6. NVIDIA. [cuStateVec](https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html), [cuBLASMp](https://docs.nvidia.com/cuda/cublasmp/index.html), [cuSOLVERMp](https://docs.nvidia.com/cuda/cusolvermp/). State-vector and distributed linear-algebra software documentation.
-7. Rosenfeld et al. [Magic state cultivation on a superconducting quantum processor](https://arxiv.org/abs/2512.13908). Physical-hardware experiment; checked against Google Quantum AI's [15 October 2026 explanation](https://blog.google/innovation-and-ai/models-and-research/quantum-computing/magic-state-cultivation-quantum-computing/).
+1. A. Holmes, B. Kloss, N. Pancotti, and K. Svore, [Advancing Fault-Tolerant Quantum Computing with GPU-Accelerated Simulation](https://nvidia.github.io/cuda-quantum/blogs/blog/2026/10/19/jupiter-magic-state-simulation/), NVIDIA Quantum (2026).
+2. NVIDIA, [NVIDIA Runs Record Simulation of Fault-Tolerant Quantum Computing at Jülich Supercomputing Centre](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Runs-Record-Simulation-of-Fault-Tolerant-Quantum-Computing-at-Jlich-Supercomputing-Centre/default.aspx) (2026).
+3. Jülich Supercomputing Centre, [JUPITER](https://www.fz-juelich.de/en/jsc/systems/supercomputers/jupiter) (accessed 18 December 2026).
+4. S. Bravyi and A. Kitaev, Universal quantum computation with ideal Clifford gates and noisy ancillas, [Phys. Rev. A **71**, 022316 (2005)](https://doi.org/10.1103/PhysRevA.71.022316).
+5. C. Gidney, N. Shutty, and C. Jones, Magic state cultivation: growing T states as cheap as CNOT gates, [arXiv:2409.17595v1](https://arxiv.org/abs/2409.17595v1) (2024).
+6. C. Gidney, C. Jones, and N. Shutty, Data for “Magic state cultivation: growing T states as cheap as CNOT gates”, [Zenodo, v1 (2024)](https://doi.org/10.5281/zenodo.13777072).
+7. T. Chan, A. Strikis, Z. Sun, and Z. Cai, Diagnosing and restoring the degraded fault distance of magic state cultivation, [arXiv:2609.17706v3](https://arxiv.org/abs/2609.17706v3) (2026).
+8. NVIDIA, [cuStateVec: A High-Performance Library for State Vector Quantum Simulators](https://docs.nvidia.com/cuda/cuquantum/latest/custatevec/index.html) (accessed 18 December 2026).
+9. NVIDIA, [cuBLASMp: A High-Performance CUDA Library for Distributed Dense Linear Algebra](https://docs.nvidia.com/cuda/cublasmp/index.html) (accessed 18 December 2026).
+10. NVIDIA, [cuSOLVERMp](https://docs.nvidia.com/cuda/cusolvermp/) (accessed 18 December 2026).
+11. E. Rosenfeld *et al.*, Magic state cultivation on a superconducting quantum processor, [Science **394**, 1007 (2026)](https://doi.org/10.1126/science.aee7961).
+12. E. Rosenfeld and C. Gidney, [Bringing the magic: Google breaks open a bottleneck in quantum computing](https://blog.google/innovation-and-ai/models-and-research/quantum-computing/magic-state-cultivation-quantum-computing/), Google (2026).

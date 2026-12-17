@@ -20,3 +20,7 @@ NVIDIA/Jülich의 고전 GPU 모사와 실제 QPU 실험을 구분한다. 104개
 `artifacts/build_review.mjs`는 marked·mathjax-full을 사용하며, 의존성 위치는 `REVIEW_NODE_MODULES` 또는 `CODEX_PRIMARY_RUNTIME_NODE_MODULES`로 지정한다. `artifacts/build_pdf.py`는 Playwright와 Chrome을 사용하고 런타임은 `--node`·`--modules`로 지정할 수 있다. 개인 환경 경로를 공개 출력에 넣지 않는다.
 
 `python artifacts/validate_calculations.py`로 메모리·qutrit 부호화·위상 오차 예시를 검산한다. 위상 예시는 닫힌 수식 외에 두 진폭의 반복 진화와 확률 재귀로도 대조한다. 생성 PDF는 모든 페이지를 렌더링해 확인하며 반응형 그림은 별도 모바일 도표를 사용한다.
+
+## 2026-12-18 한영 개정
+
+2026년 12월 18일 개정. 45비트가 진폭의 인덱스 폭임을 밝히고 Willow의 충실도를 하한으로 바로잡았다. 10월 20일의 근거 기준일을 유지했다. NVIDIA 기술 글은 10월 26일 갱신본과 대조했고, Willow 논문은 10월 15일 온라인 공개 후 확정된 권·쪽을 반영했다. 통과한 표본의 오류율과 다시 시도하는 비용을 구별하고, 작은 회로의 교차검증 조건을 보완했다. [개정판 역할별 모델 설정](artifacts/ai-model-provenance-20261218.json)은 초판과 구별한다. 원고의 수식과 도식, 교육 계산과 표지는 유지한다.
