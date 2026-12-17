@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 42,
+  "record_version": 43,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-16T20:33:43.093618Z",
+  "updated_at": "2026-12-17T05:14:01.343552Z",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -430,7 +430,7 @@
     }
   },
   "verification": {
-    "status": "current19d3_v5_growth_observing",
+    "status": "current602a_v5_review_threshold_crossed_private_feasibility",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -451,8 +451,8 @@
       "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md"
     ],
     "remaining_limits": [
-      "현재19d3 source-bound 소형 validation은 active v5 97,783B·98k 검토선 여유217B/하드100k 여유2,217B다. 현재 한도 통과와 장기 성장 해결·실기기/네트워크 체감 측정은 구분한다.",
-      "정오의고정두완료분기v3 원A/H/B/C·전체typed역변환/정확CI/소스통합근거는유지한다. 이번에는같은조회/역변환/로컬gzip/검색·전체빌드를재실행하지않았다.",
+      "현재602a source-bound validation은 active v5 98,416B·98k 검토선 초과416B/100k 하드 여유1,584B다. 경계 재평가를 시작했으나 실제 차단·장기 성장 해결·실기기 속도 측정은 아니다.",
+      "12/16 정오의고정두완료분기v3 원A/H/B/C·전체typed역변환/정확CI/소스통합근거는유지한다. 이번에는같은조회/역변환/로컬gzip/검색·전체빌드를재실행하지않았다.",
       "동결v4 generic99,958B와actual active v5를구분한다. 새98k도달/100k거절·오류·다른경계신호가오면기존회차에서우선재평가한다."
     ],
     "recurrence_review_20261128": {
@@ -1602,13 +1602,62 @@
       "revision": "273a0cd26746f55bdecf7b9c149c980e226d1e5b",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/verification/remaining_limits/0"
+    },
+    "midday_20261217": {
+      "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
+      "source_revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
+      "scope": "Exact public-input feasibility and routine delta only; production runtime/authority unchanged.",
+      "active_v5_gzip_bytes": 98416,
+      "review98000_excess_bytes": 416,
+      "hard100000_headroom_bytes": 1584,
+      "encoder_profile_costs": [
+        98416,
+        98416,
+        98420
+      ],
+      "encoder_profile_adoption": "rejected_no_gain",
+      "production_runtime_or_format_change": false,
+      "decision_reference": "operations/decisions/DEC-1ee0a90a-c277-41eb-bf3a-c273b9b9a1a8.md",
+      "compiler_feasibility": {
+        "modeled_gzip_bytes": 97919,
+        "saving_bytes": 497,
+        "review98000_headroom_bytes": 81,
+        "binding_or_runtime_verified": false,
+        "adoption": "rejected_insufficient_capacity_margin",
+        "source_or_public_mutations": false
+      },
+      "UTF16LE_feasibility": {
+        "raw_bytes": 288123,
+        "raw_sha256": "347231228a27c8661de3379eeb7bac1dad48c24c8965b8f53f515fe37197d76c",
+        "intermediate_bytes": 411398,
+        "compressed_bytes": 77788,
+        "modeled_seven_resource_lower_bound_bytes": 96694,
+        "modeled_saving_bytes": 1722,
+        "new_helper_loader_initial_cost_included": false,
+        "native_edge_checks": 12,
+        "independent_first_execution": "PASS",
+        "independent_completed_at": "2026-12-17T05:04:21.988Z",
+        "independent_actual_new_packed_inputs": 1,
+        "independent_full_rank_comparisons": 60,
+        "independent_inverse_vectors": 8,
+        "preallocated_raw_output_bytes": 288123,
+        "original_rows_fields_order_UTF16_preserved": true,
+        "format6_protocol_or_UI_implemented": false,
+        "production_adoption": false,
+        "prior_complete_input_domain_preservation": "not_established;2MiB intermediate may reject some former validraw inputs"
+      }
+    },
+    "previous_current_remaining_limit_before_20261217_midday": {
+      "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/verification/remaining_limits/0"
     }
   },
   "observation": {
-    "status": "current19d3_v5_growth_observing",
-    "period": "2026-12-17 05:28 lightweight dawn checkpoint",
+    "status": "current602a_v5_review_threshold_crossed_private_feasibility",
+    "period": "2026-12-17 13:30 formal round",
     "result_scope": "Regeneration lineage delivered; finite capacity and ordinary-use observation remain open.",
-    "result": "현재 공개19d3에 결속한 검증에서 active v5 97,783B다. 직전보다356B 증가했고 98,000B 검토선까지217B, 100,000B 하드 한도까지2,217B다. 새 거절/차단은 없으며 P1 관찰과 기존13:30 계획을 유지한다.",
+    "result": "현재602a active v5 98,416B로98k 검토선을416B 넘었다. 하드100k 여유1,584B이며 새 게시/열람 차단은 없다. 원 raw238행×13필드와 기존 runtime을 고정한 압축 프로필3개는98,416/98,416/98,420B로 이득이 없어 기각했다. 별도 실제 bytefork/Worker의2고유 입력과 입력당60개 검색/범위 결과는 보존됐다. 현재v5/한도/호환 경로는 바꾸지 않았다. 별도 UTF16LE 전체 raw 역변환은 하한 모형96,694B(−1,722B)와 native12/독립JS8경계·238×13/검색60조합 보존을 확인했다. 신규 runtime/초기 비용·전체 기존 입력 공간과 운영 프로토콜은 미검증이므로 미적용이다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1653,7 +1702,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261216T202836Z-448ab3cf-985c-49ac-9482-66014064c3c1.md",
+    "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1723,22 +1772,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음 기존12/17 13:30에 새 공개·CI와 active v5의 98k/100k 경계를 먼저 확인한다. 검토선 도달이나 새 거절이면 관리 fresh/저장fit 후속보다 먼저 P1을 재평가한다. 현재97,783B/검토선 여유217B를 실제 차단으로 단정하지 않으며 동일 전체 검사·빌드를 반복하지 않는다.",
+  "next_action": "다음 기존12/17 18:30에 새 source와 실제98k/100k 경계를 먼저 확인한다. 이득 없는 압축 프로필과 여유81B뿐인 변수 축소는 적용하지 않는다. UTF16LE의 하한96,694B를 신규 worker/helper/loader·초기 비용과 입력 공간/실패 계약을 포함한 전체 비용으로 검토하고 증가 추세에 비해 충분한지 판단한다. 원문·원13필드/랭킹·현재v5/호환 bytes/한도는 유지하며 부분 검증을 운영 도입으로 확대하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "current19d3_v5_growth_observation",
-    "current_scheduled_step_at": "2026-12-17T05:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-17T13:30:00+09:00",
-    "next_review_at": "2026-12-17T13:30:00+09:00",
+    "state": "review_threshold_crossed_P1_first_private_feasibility",
+    "current_scheduled_step_at": "2026-12-17T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-17T18:30:00+09:00",
+    "next_review_at": "2026-12-17T18:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "다음 기존12/17 13:30에 새 공개·CI와 active v5의 98k/100k 경계를 먼저 확인한다. 검토선 도달이나 새 거절이면 관리 fresh/저장fit 후속보다 먼저 P1을 재평가한다. 현재97,783B/검토선 여유217B를 실제 차단으로 단정하지 않으며 동일 전체 검사·빌드를 반복하지 않는다.",
-    "run_reference": "operations/runs/20261216T202836Z-448ab3cf-985c-49ac-9482-66014064c3c1.md",
-    "replan_reference": "operations/runs/20261216T202836Z-448ab3cf-985c-49ac-9482-66014064c3c1.md",
-    "replan_reason": "우선순위/제품 큐와 정식13:30 계획은 바꾸지 않았다.05:30 경량 증분 확인을 마쳐 다음 관찰 시각만 기존12/17 13:30으로 잇는다. 새 임계/거절이면 P1부터 재평가한다.",
-    "next_planning_reassessment_at": "2026-12-17T13:30:00+09:00",
+    "scheduled_step": "다음 기존12/17 18:30에 새 source와 실제98k/100k 경계를 먼저 확인한다. 이득 없는 압축 프로필과 여유81B뿐인 변수 축소는 적용하지 않는다. UTF16LE의 하한96,694B를 신규 worker/helper/loader·초기 비용과 입력 공간/실패 계약을 포함한 전체 비용으로 검토하고 증가 추세에 비해 충분한지 판단한다. 원문·원13필드/랭킹·현재v5/호환 bytes/한도는 유지하며 부분 검증을 운영 도입으로 확대하지 않는다.",
+    "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
+    "replan_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
+    "replan_reason": "새602a의98k 검토선 초과를 확인해 P1 용량 조사를 관리 fresh/fit보다 먼저 수행했다. 현재 실제 차단은 아니며 기존18:30 후속과 밀린 과제의 재개 목표를 함께 연결한다.",
+    "next_planning_reassessment_at": "2026-12-18T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "Early05:28 lightweight metadata/mail checkpoint completed; no heavy phase. Next existing13:30 begins with new P1 boundaries.",
+    "current_scheduled_step_scope": "Actual602a98k review crossing; bounded private feasibility, no production change.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -1746,9 +1795,14 @@
       "next_planning_reassessment_at": "2026-12-15T13:30:00+09:00",
       "scheduled_step": "기존12/15 13:30에 새 CI·게시·캐시와 active v5 성장을 관찰해 우선순위를 재평가한다. active98,000B 검토선/100,000B hard와 동결v4 max를 구분한다. 새 이상이 없으면 관리 입력 consumer·미수행 주간 구조 검토를 기존 순서로 잇는다. 실기기/다른 엔진·장기 성장/전체 저장 경고는 남기고 동일 빌드/게시를 반복하지 않는다."
     },
-    "planning_reassessment_at": "2026-12-16T13:30:00+09:00",
+    "planning_reassessment_at": "2026-12-17T04:48:44.434801Z",
     "previous_current_schedule_before_20261217_dawn": {
       "revision": "273a0cd26746f55bdecf7b9c149c980e226d1e5b",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/schedule"
+    },
+    "previous_current_schedule_before_20261217_midday": {
+      "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     }

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 70,
+  "record_version": 71,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-16T10:29:54.812524+00:00",
+  "updated_at": "2026-12-17T05:14:01.343552Z",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -2861,6 +2861,25 @@
       "global_rollback_detection": "unsupported",
       "source_Git_store_API_operational_activation": false,
       "code_revision": "7837a3bf2c57406e4910f42bdb81d7c73742d244"
+    },
+    "midday_20261217_priority_handoff": {
+      "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
+      "reason": "CurrentP1 actual98k review crossing; no new admin/record implementation or repeated tests.",
+      "preserved_tested_source": "7837a3bf2c57406e4910f42bdb81d7c73742d244",
+      "scope_or_test_state_unchanged": true,
+      "preparatory_reading": {
+        "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
+        "status": "candidate_scope_prepared_no_implementation",
+        "proposed_scope": "one-lifetime read-only fresh observation and storage compatibility diagnostic; not a permit",
+        "post_serialization_source_tracker_request_code_revalidation_required": true,
+        "cleanup_then_original_outer_budget_check_required": true,
+        "candidate32MiB_vs_frozen4MiB_kind_and_size_not_compatible_by_assumption": true,
+        "72E_analytical_example": "4MiB evidence implies288MiB logical read amplification in the stated72E model, above128MiB outer; not measured operational cost",
+        "continuous_FD_anchor_or_atomic_snapshot_proven": false,
+        "code_hashes_checked": 16,
+        "historical_code_paths_and_two_None_preserved": true,
+        "implementation_tests_operational_activation": false
+      }
     }
   },
   "observation": {
@@ -2986,23 +3005,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "다음기존12/17 05:30에새P1·CI/메일을우선확인하고13:30에fresh요청/source/tracker의끝수명·원4MiB저장fit/72E읽기증폭의다음명시범위를검토한다. 검증한7837 역사조회소스를재검사/재배포하지않고실제root/namespace/fence·접수/API/writer/발행과원한도/역사map/두None을유지한다.",
+  "next_action": "이번 P1 조사와 병렬인 읽기 여력에서 한 수명의 fresh 관측/저장 호환성 진단 후보 범위를 준비했다. 최종 직렬화 뒤 source/tracker/request/code·cleanup 뒤 원outer 재검사,32MiB 후보/4MiB frozen의 형식/한도와72E 모형의 전체예산을 구분한다. 원7837·기존 검증/지도·두None은 보존한다. 다음 기존12/18 13:30에 이 범위를 정식 검토/재개하고 오늘18:30에 P1 상태/슬롯을 먼저 재평가한다. 구현/시험/운영root/fence·접수/API/writer/발행은 미완료다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "recorded_history_observation_verified_source_only_fresh_capacity_pending",
-    "next_scheduled_step_at": "2026-12-17T05:30:00+09:00",
-    "next_review_at": "2026-12-17T05:30:00+09:00",
-    "scheduled_step": "다음기존12/17 05:30에새P1·CI/메일을우선확인하고13:30에fresh요청/source/tracker의끝수명·원4MiB저장fit/72E읽기증폭의다음명시범위를검토한다. 검증한7837 역사조회소스를재검사/재배포하지않고실제root/namespace/fence·접수/API/writer/발행과원한도/역사map/두None을유지한다.",
+    "next_scheduled_step_at": "2026-12-18T13:30:00+09:00",
+    "next_review_at": "2026-12-18T13:30:00+09:00",
+    "scheduled_step": "이번 P1 조사와 병렬인 읽기 여력에서 한 수명의 fresh 관측/저장 호환성 진단 후보 범위를 준비했다. 최종 직렬화 뒤 source/tracker/request/code·cleanup 뒤 원outer 재검사,32MiB 후보/4MiB frozen의 형식/한도와72E 모형의 전체예산을 구분한다. 원7837·기존 검증/지도·두None은 보존한다. 다음 기존12/18 13:30에 이 범위를 정식 검토/재개하고 오늘18:30에 P1 상태/슬롯을 먼저 재평가한다. 구현/시험/운영root/fence·접수/API/writer/발행은 미완료다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 1,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
-    "replan_reason": "새91e는P1검토선미도달·정상게시로준비된관리후속슬롯을유지했다. whole preflight를한번에활성화하지않고전체역사와고정요청의읽기전용후보부터닫으며fresh/capacity·운영선택을후속으로분리한다.",
+    "replan_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
+    "replan_reason": "새602a active98416B의98k 초과 근거로 P1을 먼저 배정했다. 진행 소스/검증/수정 범위와 소유를 보존하고 기존 회차 안에서 다음 범위 검토·후속 검증/통합 기회를 순연한다. 검증 생략이나 새 게시 승인자는 없다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
+    "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -3068,7 +3087,7 @@
     "b2b2_query_source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
     "diagnostic_CLI_first_candidate_target": "2026-12-01T05:30:00+09:00",
     "diagnostic_CLI_formal_review_target": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-17T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-18T13:30:00+09:00",
     "diagnostic_CLI_implementation_started_at": "2026-11-30T20:31:38.210038+00:00",
     "diagnostic_CLI_previous_first_candidate_target": "2026-11-30T18:30:00+09:00",
     "diagnostic_CLI_initial_candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
@@ -3106,6 +3125,16 @@
       "next_planning_reassessment_at": "2026-12-15T13:30:00+09:00",
       "scheduled_step": "이번에는 두 보존 실패의 후속 정상화 인수와 P1 용량 재평가를 우선했다. 기존 c00/evidence·실제568 proof와128/None·old형식을 보존하며 consumer/전체bridge 계획 검토는 다음12/15 13:30에 P1 상태를 먼저 확인한 뒤 재개한다. 실운영 root/namespace·loaded-code fence·접수/API·writer·발행은 미활성이다."
     },
-    "planning_reassessment_at": "2026-12-16T13:30:00+09:00"
+    "planning_reassessment_at": "2026-12-17T04:48:44.434801Z",
+    "previous_current_schedule_before_20261217_midday": {
+      "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
+      "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
+      "pointer": "/schedule"
+    },
+    "next_signal_review_at": "2026-12-17T18:30:00+09:00",
+    "next_step_provisional": true,
+    "next_scope_independent_review_target": "2026-12-18T18:30:00+09:00",
+    "next_source_integration_target": "2026-12-19T05:30:00+09:00",
+    "downstream_targets_condition": "Only after explicit fresh/fit scope and candidate gates pass and P1 permits; no implementation/deployment completion promise."
   }
 }
