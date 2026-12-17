@@ -625,3 +625,7 @@ The existing Korean15-page and English18-page Noether PDFs were synchronized wit
 ## Daily Quantum Brief · 2026-12-16
 
 [14만 번 뽑아 수열 하나만 남긴다면](../daily_research_review/2026-12-16_dqb-archive/README.md)은 두 양자 장치가 만든 수열의 평균과 최저점을 분자 설계의 후보 선택에 연결한다. 원호의 그림과 출처 링크 여섯 곳을 보존하고 개인 수신·검색 경위를 삭제했다. 공개 편집판 네 쪽에 회로 대조 조건, 모사 범위와 서지를 담았다. 한영 편집글과 목록 요약의 작성일 및 추가 근거 기준일은 원호와 같은 날이다.
+
+## Daily Quantum Brief · 2026-12-17
+
+[퀴논의 환원 에너지에서 가려진 오차](../daily_research_review/2026-12-17_dqb-archive/README.md)는 고전 모사에서 두 전하 상태의 오차가 상쇄되는 경우와 분자 모형에 따라 환원 에너지의 부호가 달라지는 경우를 살핀다. 원호의 과학 본문·그림과 출처 링크 여섯 곳을 유지하고 개인 수신·검색 경위를 삭제했다. 공개 편집판 네 쪽과 한영 편집글의 작성일 및 추가 근거 기준일은 12월 17일이다.
