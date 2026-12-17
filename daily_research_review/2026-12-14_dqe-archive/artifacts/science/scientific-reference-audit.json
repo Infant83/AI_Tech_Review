@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "document_id": "2026-12-14-daily-quantum-exercise",
+  "issue_date": "2026-12-14",
+  "editorial_evidence_date": "2026-12-17",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles technical publication checks.",
+  "review_status": "PASS for the scientific content, references, both manuscripts and compiled fragments, registered listings and matching public PDF copies.",
+  "source_exercise_scope": "Read the three original pages as extracted text and Poppler images. Checked the two vector plots, conditions, four problems, solutions and three sources. All 26 original link annotations resolve to one of the three source targets in the file. The 15-minute problem is on page 1 and solutions start on page 2.",
+  "scientific_numerical_erratum_required": false,
+  "correction_status": "The original numerical results are correct. The public text on page 3 now specifies finishing within six hours. Page 4 distinguishes equality at 19/55 h from finishing earlier and gives both exact time ceilings.",
+  "synthetic_inputs": "The LiₓM host, three competing compositions at 0 K, fixed endpoint energies, initial and refined estimates, absolute bounds, timing, verified-success probability and decision criteria are problem inputs. No actual electrode or processor was tested.",
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 10049,
+      "sha256": "009e5f21bf2fd337a9d5ca020b35120266b064feff527b803740dad5e6df753d"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 3612,
+      "sha256": "bf632b4570cf7e1b650dacf450bb5d8c6560d648575ea33ab805e9103980e3e0"
+    }
+  },
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md and APS Style Basics, References and subsidiary remarks. The APS guide at the linked URL displayed November 2026, with reference-list rules in II.S.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "First-citation order, original titles, all authors in order, journal abbreviations, volume and first page or article number, year, DOI links for published articles, and actual access date for the web document."
+  },
+  "references": [
+    {
+      "number": 1,
+      "citation": "Materials Project, Battery Explorer, Tutorial (accessed 17 December 2026).",
+      "url": "https://docs.materialsproject.org/apps/explorer-apps/battery-explorer/tutorial",
+      "actual_read_scope": "Official Materials Project documentation, Battery Explorer section. Read the Tutorial introduction and step descriptions, especially steps 8–11.",
+      "bibliographic_checks": "The institutional source is Materials Project. The page title is Tutorial within Battery Explorer. The date is the editorial access date.",
+      "directly_supported_claim": "A user can filter candidates by average voltage or by the stability of the discharged state, view a voltage curve and follow a link for each step.",
+      "scope_limit": "The documentation describes the interface. No database query or comparison with an actual sample was used to supply the exercise values."
+    },
+    {
+      "number": 2,
+      "citation": "E. Shahpouri and M. M. Kalantarian, Origin of electrochemical voltage range and voltage profile of insertion electrodes, Sci. Rep. 14, 14311 (2024).",
+      "url": "https://doi.org/10.1038/s41598-024-65230-x",
+      "doi": "10.1038/s41598-024-65230-x",
+      "read_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192894/",
+      "full_text_xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11192894.1/PMC11192894.1.xml",
+      "author_count": 2,
+      "all_authors_listed": true,
+      "actual_read_scope": "Published article in PubMed Central. Read the abstract, opening discussion, computational method, the caption and discussion of Fig. 3(a,b) and relevant conclusions in the open-access XML.",
+      "bibliographic_checks": "PMC11192894.1 identifies Scientific Reports volume 14, article 14311, published 21 June 2024. Checked both authors and DOI.",
+      "directly_supported_claim": "Shahpouri and Kalantarian used density functional theory to examine insertion electrode voltage profiles. In the discussion of Fig. 3(a), they relate a kink in the plateau of LiMn₂O₄ to a feature in the electronic density of states.",
+      "scope_limit": "Their model of the electronic structure provides research context. The exercise uses a separate construction from three hypothetical energies."
+    },
+    {
+      "number": 3,
+      "citation": "A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, and M. Head-Gordon, Simulated quantum computation of molecular energies, Science 309, 1704 (2005).",
+      "url": "https://doi.org/10.1126/science.1113479",
+      "doi": "10.1126/science.1113479",
+      "read_source": "https://arxiv.org/pdf/quant-ph/0604193",
+      "version": "arXiv:quant-ph/0604193v1, 26 April 2006",
+      "publication_record": "https://pubmed.ncbi.nlm.nih.gov/16151006/",
+      "author_count": 4,
+      "all_authors_listed": true,
+      "actual_read_scope": "PubMed record and arXiv record with the author manuscript, pp. 1–7 and opening of p. 8. Checked Eqs. (1)–(2), controlled powers, recursive readout, molecular examples and dependence on the prepared state.",
+      "bibliographic_checks": "Science 309, issue 5741, 1704–1707 (2005). The arXiv record associates the paper with the same DOI. The author manuscript was posted after journal publication.",
+      "directly_supported_claim": "The authors classically simulated recursive phase estimation of molecular ground-state energies for H₂O and LiH and compared them with diagonalization. They discuss the squared overlap with the initial state.",
+      "scope_limit": "The simulation provides no per-attempt success rate, elapsed time or evidence of quantum speedup for the hypothetical electrode."
+    }
+  ],
+  "supplementary_source_checks": [
+    {
+      "citation": "Materials Project, Phase Diagrams (PDs) (accessed 17 December 2026).",
+      "url": "https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/phase-diagrams-pds",
+      "actual_read_scope": "Sections on the convex hull approach, thermodynamic stability and limitations at nonzero temperature.",
+      "application": "Stable phases are on the lower convex hull. Here d is measured from the straight line joining the two endpoints. It can be negative. Energy above the actual hull cannot be negative. The normalization here is per host formula unit."
+    },
+    {
+      "citation": "M. Saber and A. Van der Ven, Redox mechanisms upon the lithiation of Wadsley–Roth phases, Inorg. Chem. 63, 11041 (2024).",
+      "url": "https://doi.org/10.1021/acs.inorgchem.4c00603",
+      "read_source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11186016.1/PMC11186016.1.xml",
+      "actual_read_scope": "PMC11186016.1 publication details and text accompanying Fig. 3(a–d).",
+      "application": "For LiₓNb₂O₅, the authors relate 0 K hull slopes to voltages against Li metal and identify adjacent stable phases for each plateau. They also discuss the limits of sampling possible configurations."
+    }
+  ],
+  "figure_review": {
+    "procedure": "From this directory, run python3 verify_exercise.py --pdf ../../dist/2026-12-14-daily-quantum-exercise.pdf with PyMuPDF. Running without --pdf needs only the Python standard library.",
+    "checked_versions": [
+      "original",
+      "public"
+    ],
+    "figure_1": "Checked the labels, three horizontal grid lines, three marker centers, bar and caps. The values are 0, −12 and 0 meV per host formula unit with limits −42 and +18 at the midpoint. The x = 0.5 marker is 1.5 PDF points right of geometric center, within its 3.6-point radius.",
+    "figure_2": "Checked the labels, equal widths and shared boundary of the plateaus. The 1.040 and 0.960 V labels calibrate the vertical scale. Each band extends 18 mV above and below its line.",
+    "vertical_tolerances": "Below 0.0001 meV for Fig. 1 and 0.0001 mV for Fig. 2.",
+    "tool": "PyMuPDF 1.26.4"
+  },
+  "interpretive_supplements": [
+    "Equal amounts of the two endpoint phases give −0.500 eV per host formula unit at x = 0.5. Initially d ranges from −42 to +18 meV, so the intermediate composition could be a single phase, coexist at equal energy or lose to the mixture. The fixed endpoint difference gives a 1.000 V mean over the full insertion interval.",
+    "The refined estimate replaces the initial DFT estimate. Adding the 6 and 3 meV absolute error bounds gives d between −29 and −11 meV. The intermediate phase therefore lies strictly below the endpoint mixture within the three-composition model.",
+    "The Li metal reference is already included in E. Transferring one electron per Li gives the numerical voltage −ΔE/Δx with E in eV per host. Each interval spans 0.5 Li per host. Shifting E(0.5) by δ meV changes the two voltages by −2δ and +2δ mV, leaving the mean unchanged.",
+    "With d in meV the left-minus-right drop is −4d in mV. Its nominal value is 80 mV. The common energy error allows the voltage pair (1058, 942) or (1022, 978) mV at the extremes. The drop therefore lies between 44 and 116 mV. These are deterministic bounds, separate from the probability of solver success.",
+    "A 20 mV limit on each interval allows at most 10 meV total midpoint uncertainty. With 6 meV reserved for model error, the solver can use up to 4 meV. The given 3 meV meets that requirement. Repeating the same calculation does not address the model error.",
+    "For exp(−iHt/ℏ), an eigenvalue E gives phase −Et/ℏ modulo 2π. Recovering energy requires the phase branch and reference energy. The 0.25 input includes obtaining and identifying a ground-state result within the solver bound. A phase measurement alone does not certify a ground state.",
+    "Independent trials with recognized failures give success probability 1 − 0.75ⁿ. Attempts 9, 10 and 11 require up to 9.4, 10.2 and 11.0 hours. Their cumulative success probabilities are 92.49%, 94.37% and 95.78%. The mean time to first success with unlimited attempts is 2.2 + 0.8/0.25 = 5.4 hours, because a geometric waiting time at p = 0.25 averages four attempts. Early stopping leaves the chance of success by the deadline unchanged.",
+    "At fixed success probability the per-attempt ceilings for 10 and 6 hours are 39/55 and 19/55 h. With the original timing the nine-attempt threshold is 1 − 0.05^(1/9). A verified success rate of 28.31% falls just short and 28.32% suffices if the other conditions stay fixed.",
+    "Under the problem's deterministic classical timing and stated refined result, six hours suffice to approve a synthesis trial. An actual study would compare identical Hamiltonians and energy offsets, check omitted configurations and active-space convergence, count preparation and retries in elapsed time, and test phase identity and low-rate voltages at controlled temperature."
+  ],
+  "calculation_scope": "Independent rational arithmetic on stated inputs, including all sign combinations of the two bounds, first-success probabilities, adjacent attempt counts and adjacent success rates. The voltage drop, remaining solver allowance and nine-attempt probability threshold extend the original questions. No electronic structure calculation, circuit simulation, device run or physical measurement.",
+  "related_reading": [
+    {
+      "ko_source": "../../../../2026-09-10_cash-qse-classical-quantum-chemistry/reports/final_review.md",
+      "en_source": "../../../../2026-09-10_cash-qse-classical-quantum-chemistry/reports/final_review_en.md",
+      "selected_scope": "Both language versions of section 1 on the choice of electrons and orbitals.",
+      "connection": "The selected active space controls which electron correlations are treated explicitly. More repetitions within that space cannot restore omitted orbitals."
+    },
+    {
+      "source": "../../../../archive/files/2026-11-27-classiq-qae-l018-notes-ko.pdf",
+      "selected_scope": "Classiq QAE independent study notes L018 v1.0, sections 7–9, PDF pages 9–11, printed pages 8–10.",
+      "connection": "Equation (7.3) uses ground-state weight times a conditional window probability in the case of identifiable success. Equation (8.2) gives the energy branch. Section 9 distinguishes the number of controlled powers from the cost of implementing them."
+    }
+  ],
+  "reviewed_at": "2026-12-17T13:39:12+00:00",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-17T13:39:12+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Each fragment has one initially closed details element. Numeric answers, the solver and synthesis decision, the 5.4-hour uncapped mean and the nine-attempt probability threshold remain inside it. The visible d = 0 identifies the reference line in Fig. 1.",
+    "listing_metadata": {
+      "title": "평균 전압만 보고 전극 시편을 고를 수 있을까?",
+      "title_en": "Can average voltage tell us which electrode to make?",
+      "summary": "리튬을 절반만 채운 전극을 따로 만들 가치가 있을까? 두 상의 혼합물과 에너지를 비교하고, 합성 결정에 필요한 전압 정확도와 계산 시간을 따져 본다.",
+      "summary_en": "Should a lab make a half-lithiated electrode? Compare its energy with a mixture of two phases and work out how accurately and how quickly a calculation must predict the voltage."
+    },
+    "listing_tags": [
+      "Battery",
+      "Phase Stability",
+      "QPE"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2,
+      3
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "reader_flow": "An electrode at half lithiation can contain a single intermediate phase or a mixture. Comparing their energies determines which slopes to use for the voltage profile. The deadline then tests the chance of getting a verified result in time.",
+    "context_refinements": [
+      "Both introductions specify equal amounts of the host. The solutions name the relative phase acquired under controlled time evolution and include equality at the 95% criterion.",
+      "The low-current and diffraction measurements are proposed follow-up checks. The molecular work is identified as classical simulation and the exercise times as hypothetical."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "Compared the submitted listing against its registration and the manuscript HTML against the frozen model record and Markdown. Browser, deployment and live URL checks belong to publication QA."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-14-daily-quantum-exercise.pdf",
+    "pages": 4,
+    "bytes": 448538,
+    "sha256": "e64b32f318d13001cb765af94b0ea01b0faa417c045771a9398733c69fa4deda",
+    "reference_page": 4,
+    "exact_three_bibliographic_strings_match": true,
+    "URI_actions": 29,
+    "unique_URI_targets": [
+      "https://arxiv.org/abs/quant-ph/0604193",
+      "https://docs.materialsproject.org/apps/explorer-apps/battery-explorer/tutorial",
+      "https://doi.org/10.1038/s41598-024-65230-x",
+      "https://doi.org/10.1126/science.1113479",
+      "https://www.nature.com/articles/s41598-024-65230-x"
+    ],
+    "visual_scope": "Read the three original and four public page renders. Verified repaired digit and journal-name text extraction, the clarified time criterion and removal of the issue history. Checked that the appendix gives both extreme drops, the closest voltage pair, the exact time bounds, all three references, dates and recorded model. The archive and distribution PDFs match byte for byte."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 6491,
+      "sha256": "0b0dbd8bbedc5f22297502d51ad9ed790c4c0a35d1535e03e094ec08fcc2e58a"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 6896,
+      "sha256": "8b0ef56af2044948f38018f79a6f019497638b0e7380f6dd576f688ec86d691d"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6119,
+      "sha256": "a25d6b444ace26911d1cf575db7873c5d3a0223b3ac917965e141ffda301bb9b"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 6532,
+      "sha256": "94bf130fceb8dc4d9989f8880cc46ad08c2efa83570b8a28d04d4b9c9427ceb2"
+    },
+    "../../../../archive/entries/2026-12-14-daily-quantum-exercise.json": {
+      "bytes": 885,
+      "sha256": "61cd40cece3505e2b8edf25c3f9899aeb232fd6f7578d9b74f3dcbaee4eab32e"
+    },
+    "../../../../publication/briefings/2026-12-14-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "bc40632f0a94922672e1a485f0284ce2b7f5de7a24ce51da0c7d930acd5a7c08"
+    },
+    "../../../../archive/files/2026-12-14-daily-quantum-exercise.pdf": {
+      "bytes": 448538,
+      "sha256": "e64b32f318d13001cb765af94b0ea01b0faa417c045771a9398733c69fa4deda"
+    },
+    "../../dist/2026-12-14-daily-quantum-exercise.pdf": {
+      "bytes": 448538,
+      "sha256": "e64b32f318d13001cb765af94b0ea01b0faa417c045771a9398733c69fa4deda"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "c5a2a9c994f93b2a4bf1c9e2ee41c209402834445ebf9826fe264f76bddc07de"
+    },
+    "verify_exercise.py": {
+      "bytes": 10049,
+      "sha256": "009e5f21bf2fd337a9d5ca020b35120266b064feff527b803740dad5e6df753d"
+    },
+    "calculations.json": {
+      "bytes": 3612,
+      "sha256": "bf632b4570cf7e1b650dacf450bb5d8c6560d648575ea33ab805e9103980e3e0"
+    }
+  },
+  "frozen_model_sha256": "c5a2a9c994f93b2a4bf1c9e2ee41c209402834445ebf9826fe264f76bddc07de",
+  "final_scientific_editorial_review_completed_at": "2026-12-17T13:39:12+00:00"
+}

@@ -1,0 +1,145 @@
+{
+  "issue_date": "2026-12-14",
+  "editorial_evidence_date": "2026-12-17",
+  "scope": "Synthetic three-composition model. Arithmetic only. No hardware or chemistry runs.",
+  "electrode": {
+    "temperature_K": 0,
+    "competing_compositions": [
+      0,
+      0.5,
+      1
+    ],
+    "fixed_endpoints_meV_per_host": [
+      0,
+      -1000
+    ],
+    "endpoint_mixture_at_midpoint_meV_per_host": -500.0,
+    "initial_DFT_d_meV_per_host": -12,
+    "initial_absolute_bound_meV_per_host": 30,
+    "initial_d_interval_meV_per_host": [
+      -42,
+      18
+    ],
+    "initial_stability_resolved": false,
+    "mean_mV": 1000,
+    "refined_absolute_bounds_meV_per_host": {
+      "model": 6,
+      "solver": 3
+    },
+    "nominal": {
+      "error_meV": 0,
+      "E_meV": -520,
+      "d_meV": -20.0,
+      "V_left_mV": 1040.0,
+      "V_right_mV": 960.0,
+      "drop_mV": 80.0
+    },
+    "joint_extrema": [
+      {
+        "error_meV": -9,
+        "E_meV": -529,
+        "d_meV": -29.0,
+        "V_left_mV": 1058.0,
+        "V_right_mV": 942.0,
+        "drop_mV": 116.0
+      },
+      {
+        "error_meV": 9,
+        "E_meV": -511,
+        "d_meV": -11.0,
+        "V_left_mV": 1022.0,
+        "V_right_mV": 978.0,
+        "drop_mV": 44.0
+      }
+    ],
+    "marginal_ranges": {
+      "error_meV": [
+        -9,
+        9
+      ],
+      "E_meV": [
+        -529,
+        -511
+      ],
+      "d_meV": [
+        -29.0,
+        -11.0
+      ],
+      "V_left_mV": [
+        1022.0,
+        1058.0
+      ],
+      "V_right_mV": [
+        942.0,
+        978.0
+      ],
+      "drop_mV": [
+        44.0,
+        116.0
+      ]
+    },
+    "midpoint_strictly_below_mixture": true,
+    "max_absolute_error_each_mV": 18.0,
+    "limit_each_mV": 20,
+    "both_voltages_within_limit": true,
+    "largest_total_bound_for_voltage_spec_meV_per_host": 10.0,
+    "largest_solver_bound_with_model_fixed_meV_per_host": 4.0,
+    "classical_hours": 6,
+    "decision": "Use classical diagonalization. Proceed with trial synthesis given the stipulated result."
+  },
+  "serial_QPE": {
+    "deadline_hours": 10,
+    "fixed_hours": 2.2,
+    "hours_per_attempt": 0.8,
+    "verified_success_per_attempt": 0.25,
+    "required_success": 0.95,
+    "attempts_by_deadline": 9,
+    "minimum_attempts_for_target": 11,
+    "cases": [
+      {
+        "attempts": 9,
+        "hours_if_all_used": 9.4,
+        "success": 0.9249153137207031,
+        "success_fraction": "242461/262144",
+        "within_deadline": true,
+        "at_least_target": false
+      },
+      {
+        "attempts": 10,
+        "hours_if_all_used": 10.2,
+        "success": 0.9436864852905273,
+        "success_fraction": "989527/1048576",
+        "within_deadline": false,
+        "at_least_target": false
+      },
+      {
+        "attempts": 11,
+        "hours_if_all_used": 11.0,
+        "success": 0.9577648639678955,
+        "success_fraction": "4017157/4194304",
+        "within_deadline": false,
+        "at_least_target": true
+      }
+    ],
+    "mean_hours_to_first_success_unlimited": 5.4,
+    "mean_hours_to_stop_by_cap_including_failures": 5.15972900390625,
+    "retest_fixed_probability": {
+      "max_hours_per_attempt_by_deadline": "39/55",
+      "max_hours_per_attempt_within_classical_time": "19/55"
+    },
+    "retest_fixed_times": {
+      "minimum_p_formula": "1 - (1 - target)^(1 / cap)",
+      "minimum_p_approx": 0.28312883556311,
+      "adjacent_grid_tests": [
+        {
+          "p": 0.2831,
+          "success_by_deadline": 0.9499818962011057
+        },
+        {
+          "p": 0.2832,
+          "success_by_deadline": 0.9500446541651132
+        }
+      ]
+    }
+  }
+}
