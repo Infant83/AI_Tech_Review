@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 21,
+  "record_version": 22,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-17T10:15:05.603871+00:00",
+  "updated_at": "2026-12-17T21:07:52.533319+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -533,6 +533,14 @@
       "original_source_controls_and_proof_preserved": true,
       "new_implementation_or_test": false,
       "formal_target_unchanged": true
+    },
+    "dawn_20261218_dependency_reassessment": {
+      "run_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
+      "current_search_hard_headroom": 1319,
+      "hosting_risk_P1": true,
+      "formal_target_unchanged": true,
+      "new_admin_or_history_implementation_tests": false,
+      "old_source_controls_maps_None_preserved": true
     }
   },
   "observation": {
@@ -551,7 +559,7 @@
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "저녁P1 원형검증/미채택을인수하고 원v3 A/H/B/C·1,564typed노드/정확CI·86cce를보존했다. 다음12/18 18:30에 관리13:30범위검토뒤 큰JSON/DEC의다음명시대상을재개하는잠정목표를유지한다. 새벽새신호/13:30선행변화로재평가하되같은이관·검사를반복하지않는다.",
+  "next_action": "다음12/18 18:30에관리13:30범위검토뒤기록구조의다음명시대상을재개하는잠정목표를유지한다. 같은날13:30호스팅/검색위험과선행변화로슬롯을다시판단한다. 원v3 A/H/B/C·1564typed노드·정확CI/86cce를보존하고같은이관/검사를반복하지않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
@@ -561,10 +569,10 @@
     "next_scheduled_step_at": "2026-12-18T18:30:00+09:00",
     "next_review_at": "2026-12-18T18:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-18T13:30:00+09:00",
-    "scheduled_step": "저녁P1 원형검증/미채택을인수하고 원v3 A/H/B/C·1,564typed노드/정확CI·86cce를보존했다. 다음12/18 18:30에 관리13:30범위검토뒤 큰JSON/DEC의다음명시대상을재개하는잠정목표를유지한다. 새벽새신호/13:30선행변화로재평가하되같은이관·검사를반복하지않는다.",
-    "run_reference": "operations/runs/20261217T092936Z-60ee5c6b-7fb3-4f9b-a63a-3d6ee36eeb3c.md",
-    "replan_reference": "operations/runs/20261217T092936Z-60ee5c6b-7fb3-4f9b-a63a-3d6ee36eeb3c.md",
-    "replan_reason": "저녁P1 원형검증/미채택 뒤 선행을 실제재평가했다. 공식13:30/18:30목표는유지하고 다음신호검토를12/18 05:30으로연결한다. 기존소스/검증/수정범위·권한을보존한다.",
+    "scheduled_step": "다음12/18 18:30에관리13:30범위검토뒤기록구조의다음명시대상을재개하는잠정목표를유지한다. 같은날13:30호스팅/검색위험과선행변화로슬롯을다시판단한다. 원v3 A/H/B/C·1564typed노드·정확CI/86cce를보존하고같은이관/검사를반복하지않는다.",
+    "run_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
+    "replan_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
+    "replan_reason": "새벽P1색인모형기각/보고개선과새호스팅위험P1을인수했다. 기존13:30/18:30조건부목표는유지하고같은슬롯의한정위험검토뒤재개한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
@@ -578,14 +586,21 @@
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-18T05:30:00+09:00",
+    "next_signal_review_at": "2026-12-18T13:30:00+09:00",
     "next_step_provisional": true,
-    "dependency_reassessment_reference": "operations/runs/20261217T092936Z-60ee5c6b-7fb3-4f9b-a63a-3d6ee36eeb3c.md",
-    "dependency_reassessment_at": "2026-12-17T10:15:05.603871+00:00",
+    "dependency_reassessment_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
+    "dependency_reassessment_at": "2026-12-17T21:07:52.533319+00:00",
     "previous_schedule_before_20261217_evening": {
       "revision": "6222e62a5806e769ee34d8fc27994e77f78517c7",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/schedule"
+    },
+    "previous_schedule_before_20261218_dawn": {
+      "revision": "34d9b4e14ea5a91c9ba7078d47f5463b9b187248",
+      "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+      "pointers": [
+        "/schedule"
+      ]
     }
   }
 }
