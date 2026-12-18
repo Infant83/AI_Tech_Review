@@ -270,6 +270,81 @@ class SourceCandidateTests(unittest.TestCase):
              patch.object(evidence, "attest_request", side_effect=AssertionError("reused attestation")):
             self.refused(reason="input_changed")
 
+    def test_after_serialization_raw_inputs_and_ledger_memberships_refuse(self):
+        targets = [self.request, *(self.baseline.parent / name for name in
+                   ("snapshot.json", "release.json", "reader-publications.json", "reader-updates.json")),
+                   self.registration, self.source / evidence.MODEL,
+                   self.source / synthetic.FOLDER / "dist/index.html"]
+        for target in targets:
+            original = target.read_bytes()
+            def mutate(stage):
+                if stage == "after_serialization":
+                    target.write_bytes(original + b" ")
+            with self.subTest(target=target.name), patch.object(candidate, "_checkpoint", mutate):
+                self.refused(reason="input_changed")
+            target.write_bytes(original)
+        for ledger in evidence.LEDGERS:
+            extra = self.source / ledger / "late-return.json"
+            def membership(stage):
+                if stage == "after_serialization":
+                    extra.write_bytes(b"{}\n")
+            with self.subTest(ledger=ledger), patch.object(candidate, "_checkpoint", membership):
+                self.refused(reason="input_changed")
+            extra.unlink()
+
+    def test_after_serialization_mode_and_same_raw_inode_changes_refuse(self):
+        raw = self.registration.read_bytes()
+        mode = self.registration.stat().st_mode & 0o777
+        for operation in ("mode", "inode"):
+            def mutate(stage):
+                if stage == "after_serialization":
+                    if operation == "mode":
+                        self.registration.chmod(mode ^ 0o100)
+                    else:
+                        replacement = self.registration.with_suffix(".replacement")
+                        replacement.write_bytes(raw)
+                        replacement.chmod(mode)
+                        os.replace(replacement, self.registration)
+            with self.subTest(operation=operation), patch.object(candidate, "_checkpoint", mutate):
+                self.refused(reason="input_changed")
+            self.registration.chmod(mode)
+
+    def test_after_serialization_HEAD_and_common_context_changes_refuse(self):
+        previous, advanced = self.data["expectedSourceRevision"], None
+        def advance(stage):
+            nonlocal advanced
+            if stage == "after_serialization":
+                tree = synthetic._git(self.source, "rev-parse", previous + "^{tree}").decode().strip()
+                advanced = synthetic._commit(self.source, tree, {"synthetic": "late return head"}, previous)
+                synthetic._git(self.source, "update-ref", "refs/heads/main", advanced, previous)
+        with patch.object(candidate, "_checkpoint", advance):
+            self.refused(reason="source_conflict")
+        synthetic._git(self.source, "update-ref", "refs/heads/main", previous, advanced)
+        def replace_common(stage):
+            if stage == "after_serialization":
+                backup = self.parent / "return-common-backup"
+                (self.source / ".git").rename(backup)
+                shutil.copytree(backup, self.source / ".git")
+        with patch.object(candidate, "_checkpoint", replace_common):
+            self.refused(reason="source_context_changed")
+
+    def test_after_serialization_tool_adapter_and_consumer_changes_refuse(self):
+        real = intake._tool_bytes
+        for name, reason in (("admin_requests.py", "tool_changed"),
+                             ("admin_source_evidence.py", "tool_changed"),
+                             ("admin_source_candidate.py", "consumer_changed")):
+            changed = False
+            def checkpoint(stage):
+                nonlocal changed
+                if stage == "after_serialization":
+                    changed = True
+            def code_bytes(path, budget=None):
+                raw = real(path, budget)
+                return raw + b"\n" if changed and Path(path).name == name else raw
+            with self.subTest(name=name), patch.object(candidate, "_checkpoint", checkpoint), \
+                 patch.object(intake, "_tool_bytes", code_bytes):
+                self.refused(reason=reason)
+
     def test_full_large_dist_and_over128_ledgers_do_not_expand_old_admission(self):
         payload = b"\x00\xffPRIVATE_BINARY\n" + b"x" * (4 * 1024 * 1024)
         pdf = self.source / synthetic.FOLDER / "dist/review_ko.pdf"

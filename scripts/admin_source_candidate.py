@@ -123,6 +123,8 @@ def _prepare(root, request, baseline, outer):
                   if key not in {"checkedAt", "observedReadBytes"}}
     if len(tracker.files) + len(tracker.directories) + len(code) + 3 > MAX_ENTRIES:
         raise CandidateError("candidate_entry_limit")
+    source_context = evidence._source_context(source)
+    input_identities = {path: evidence._identity(path) for path in tracker.files}
     original, raw, changed = _registration(source, tracker, descriptor, frozen.value())
     _checkpoint("after_candidate")
     # Exactly one live envelope, after candidate construction. No prior success
@@ -151,8 +153,26 @@ def _prepare(root, request, baseline, outer):
     if len(evidence._raw(result)) != expected:
         raise CandidateError("plan_size_limit")
     _checkpoint("after_serialization")
+    # Keep the original live readset through the wrapper's serialization. A
+    # consumer-file pin alone cannot detect a late source, request or baseline
+    # change. Revalidate the same context without parsing or attesting again;
+    # every additional read uses the already-consumed borrowed budget.
+    tracker.verify()
+    if source.verify(root, tracker) != (source.revision, "match"):
+        raise CandidateError("input_changed")
+    if evidence._source_context(source) != source_context:
+        raise CandidateError("source_context_changed")
+    if evidence._code(budget) != (code, adapter):
+        raise CandidateError("tool_changed")
+    # The raw/membership verifier does not establish mode or inode identity.
+    for path, identity in input_identities.items():
+        if evidence._identity(path) != identity:
+            raise CandidateError("input_changed")
     if _consumer_pin(budget) != consumer:
         raise CandidateError("consumer_changed")
+    source.guard()
+    if source.head() != source.revision:
+        raise CandidateError("source_conflict")
     budget.check()
     return result
 
