@@ -2,13 +2,13 @@
   "format": "ai-tech-review-course-registry",
   "version": 1,
   "series_id": "classiq-qae-onboarding",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "title": "Classiq QAE 온보딩 시리즈",
   "title_en": "Classiq QAE Onboarding Series",
   "summary": "고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 금융 예제에서는 복제 가격과 표본 추정값을 비교하고, 옵션의 연속 분포를 양자 회로의 유한 입력으로 바꿀 때 생기는 오차와 비용을 살핍니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.",
-  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. In the finance examples, compare a replication price with sampling estimates and examine the errors and costs of turning a continuous option pricing model into a finite quantum input. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.",
+  "summary_en": "Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. In the finance examples, compare a replication price with sampling estimates and examine the errors and costs of turning a continuous option pricing model into a finite quantum input. Follow the derivations, exercises and worked answers in the available PDF editions and annotate them as you study.",
   "official_Classiq_course": false,
-  "latest_unit": "L033",
+  "latest_unit": "L034",
   "units": [
     {
       "id": "L001",
@@ -933,12 +933,57 @@
       "answer_pdf_page": 17,
       "glossary_pdf_page": 18,
       "reference_pdf_page": 20
+    },
+    {
+      "id": "L034",
+      "date": "2026-12-18",
+      "title": "꼬리의 5%를 어떻게 평균낼 것인가",
+      "title_en": "How do we average the worst 5% of losses?",
+      "archive_id": "2026-12-18-classiq-qae-l034-notes-ko",
+      "summary": "손실이 50 통화 단위인 경우에 확률 4%가 몰려 있다면, 최악의 5%를 평균낼 때 그중 얼마를 넣어야 할까요. 네 손실 시나리오에서 VaR 50과 기대초과손실 70을 계산하고, 경계에 놓인 확률의 일부를 포함하는 이유를 분위수 적분과 볼록 최적화로 설명합니다. 확률 추정의 오차가 위험 금액의 오차로 바뀌는 조건과 전체 계산 비용도 살핍니다.",
+      "summary_en": "If four percent of the probability sits at a loss of 50 currency units, how much belongs in the worst five percent? Calculate a VaR of 50 and an Expected Shortfall of 70 in four loss scenarios. Quantile integration and convex optimization explain why only part of the probability at the cutoff enters the tail. Then examine how probability-estimation error becomes monetary error and account for the full computational cost.",
+      "status": "available",
+      "language": "ko",
+      "pdf": "2026-12-18-classiq-qae-l034-notes-ko.pdf",
+      "public_pages": 19,
+      "original_pages": 18,
+      "sha256": "c5c853f37a918bb40be6301fa2b401b44a3fd228d6dfcf7d993846ce47578001",
+      "topics": [
+        "손실의 부호·확률 법칙·분위수 규약",
+        "VaR·CVaR·기대초과손실",
+        "임계 원자와 꼬리 확률질량",
+        "Rockafellar–Uryasev 볼록 목적함수",
+        "CDF 역구간·진폭 추정·금액 오차",
+        "공동 손실분포·고전 기준선·전체비용"
+      ],
+      "exercises": 8,
+      "exercise_pdf_page": 14,
+      "answer_pdf_page": 15,
+      "glossary_pdf_page": 16,
+      "reference_pdf_page": 18,
+      "translations": [
+        {
+          "language": "en",
+          "archive_id": "2026-12-18-classiq-qae-l034-notes-en",
+          "pdf": "2026-12-18-classiq-qae-l034-notes-en.pdf",
+          "date": "2026-12-18",
+          "title": "How do we average the worst 5% of losses?",
+          "summary": "If four percent of the probability sits at a loss of 50 currency units, how much belongs in the worst five percent? Calculate a VaR of 50 and an Expected Shortfall of 70 in four loss scenarios. Quantile integration and convex optimization explain why only part of the probability at the cutoff enters the tail. Then examine how probability-estimation error becomes monetary error and account for the full computational cost.",
+          "public_pages": 21,
+          "original_pages": 20,
+          "sha256": "f701f6e6e85cb70eab969e0a76dc5fdfe36ac820d8be1774519be6b0e97287ae",
+          "exercise_pdf_page": 14,
+          "answer_pdf_page": 15,
+          "glossary_pdf_page": 16,
+          "reference_pdf_page": 19
+        }
+      ]
     }
   ],
   "planned_next": {
-    "id": "L034",
+    "id": "L035",
     "status": "planned-not-published",
-    "topic": "VaR·CVaR와 꼬리 위험"
+    "topic": "포트폴리오·KKT 연결"
   },
   "source_zip_available": false,
   "original_validation_suite_independently_rerun": false

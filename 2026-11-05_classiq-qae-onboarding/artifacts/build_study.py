@@ -11,9 +11,9 @@ BASE = 'https://infant83.io/AI_Tech_Review/'
 TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
 SUMMARY = '고객의 질문을 계산 문제로 옮기는 데 필요한 양자컴퓨팅의 원리와 수학을 공부합니다. 상태·측정·회로의 기초를 익히고 에너지 추정, 그래프 절단, 배정·재고·배송 일정에 적용합니다. 금융 예제에서는 복제 가격과 표본 추정값을 비교하고, 옵션의 연속 분포를 양자 회로의 유한 입력으로 바꿀 때 생기는 오차와 비용을 살핍니다. 회차별 PDF의 유도·문제·해설을 보고 직접 필기할 수 있습니다.'
-EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. In the finance examples, compare a replication price with sampling estimates and examine the errors and costs of turning a continuous option pricing model into a finite quantum input. Follow the derivations, exercises and worked answers in the Korean PDFs and annotate them as you study.'
-INDEX_UPDATED = '2026-12-17'
-PLANNED_NEXT = dict(id='L034', status='planned-not-published', topic='VaR·CVaR와 꼬리 위험')
+EN_SUMMARY = 'Study the quantum principles and mathematics needed to turn a customer’s question into a computational problem. Apply the basics of states, measurement and circuits to estimating energy, maximizing cuts in graphs and planning assignments, inventory and delivery schedules under constraints. In the finance examples, compare a replication price with sampling estimates and examine the errors and costs of turning a continuous option pricing model into a finite quantum input. Follow the derivations, exercises and worked answers in the available PDF editions and annotate them as you study.'
+INDEX_UPDATED = '2026-12-18'
+PLANNED_NEXT = dict(id='L035', status='planned-not-published', topic='포트폴리오·KKT 연결')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -495,6 +495,34 @@ DETAILS = {
         exercise_count=8, exercise_page=16, answer_page=17, glossary_page=18, reference_page=20,
         intro='로그정규 모형의 콜 가격을 유도하고, 분포를 잘라 만든 조건부 확률표에서 절단 가격을 복원한다. '
               '꼬리·이산화·준비·로딩·추정 오차를 금액 단위로 환산하고 같은 가격·오차에서 고전 기준선과 전체 비용을 비교한다.'),
+    'L034': dict(
+        short='꼬리의 5%를 어떻게 평균낼 것인가',
+        en='How do we average the worst 5% of losses?',
+        summary='손실이 50 통화 단위인 경우에 확률 4%가 몰려 있다면, 최악의 5%를 평균낼 때 그중 얼마를 넣어야 할까요. '
+                '네 손실 시나리오에서 VaR 50과 기대초과손실 70을 계산하고, 경계에 놓인 확률의 일부를 포함하는 이유를 '
+                '분위수 적분과 볼록 최적화로 설명합니다. 확률 추정의 오차가 위험 금액의 오차로 바뀌는 조건과 전체 계산 비용도 살핍니다.',
+        summary_en='If four percent of the probability sits at a loss of 50 currency units, how much belongs in the worst five percent? '
+                   'Calculate a VaR of 50 and an Expected Shortfall of 70 in four loss scenarios. Quantile integration and convex '
+                   'optimization explain why only part of the probability at the cutoff enters the tail. Then examine how '
+                   'probability-estimation error becomes monetary error and account for the full computational cost.',
+        archive_summary='네 손실 시나리오에서 95% VaR 50과 기대초과손실 70을 구하고, 경계에 몰린 확률의 일부만 꼬리 평균에 넣는 '
+                        '이유를 유도합니다. 분위수·볼록 최적화와 확률 오차의 금액 환산을 다룹니다. 문제 8개와 해설·용어색인을 '
+                        '포함한 19쪽 한국어 독립 학습 노트입니다.',
+        archive_summary_en='Calculate a 95th-percentile VaR of 50 and an Expected Shortfall of 70 in four loss scenarios, and derive why only part '
+                           'of the probability at the cutoff enters the tail average. Study quantiles, convex optimization and '
+                           'conversion of probability error to monetary error. A 19-page Korean study note with eight exercises, '
+                           'worked answers and a glossary.',
+        english_archive_summary='Calculate a 95th-percentile VaR of 50 and an Expected Shortfall of 70 in four loss scenarios, and derive why only part '
+                                'of the probability at the cutoff enters the tail average. Study quantiles, convex optimization and '
+                                'conversion of probability error to monetary error. A 21-page English study note with eight exercises, '
+                                'worked answers and a bilingual glossary.',
+        topics=['손실의 부호·확률 법칙·분위수 규약', 'VaR·CVaR·기대초과손실',
+                '임계 원자와 꼬리 확률질량', 'Rockafellar–Uryasev 볼록 목적함수',
+                'CDF 역구간·진폭 추정·금액 오차', '공동 손실분포·고전 기준선·전체비용'],
+        exercise_count=8, exercise_page=14, answer_page=15, glossary_page=16, reference_page=18,
+        exercise_page_en=14, answer_page_en=15, glossary_page_en=16, reference_page_en=19,
+        intro='네 시나리오에서 손실 분위수와 최악의 일정 확률질량의 평균을 구한다. 임계 원자의 일부를 포함하는 '
+              '꼬리 평균을 볼록 목적함수와 연결하고, CDF·진폭 추정의 오차를 위험 금액의 오차로 환산한다.'),
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -842,7 +870,42 @@ def l029_review_scope(english=False):
             f"{l029_model_scope(english)}</p>")
 
 
+def translated_unit_card(unit, english=False):
+    prefix = '../' if english else ''
+    editions = {'ko': unit, **{row['language']: row for row in unit['translations']}}
+    selected = editions['en' if english else 'ko']
+    rows = []
+    for code in (('en', 'ko') if english else ('ko', 'en')):
+        edition = editions[code]
+        reader = ('../../reader/' if english else '../reader/') + '?id=' + edition['archive_id']
+        if code == 'en':
+            reader += '&lang=en'
+        pdf = escape(prefix + edition['pdf'])
+        label = 'English' if code == 'en' else '한국어'
+        read = 'Read in English' if code == 'en' else '한국어로 읽기'
+        pages = f"{edition['public_pages']} pages" if english else f"{edition['public_pages']}쪽"
+        rows.append(f'''<div class="actions" role="group" aria-label="{label} PDF">
+    <a class="primary" href="{escape(reader)}" lang="{code}">{read}</a>
+    <a href="{pdf}" lang="{code}" aria-label="{label} PDF">PDF ↗</a>
+    <a href="{pdf}" download aria-label="{label} {'Download' if english else '다운로드'}">{'Download' if english else '다운로드'} ↓</a>
+    <span class="meta">{pages}</span></div>''')
+    pdf = escape(prefix + selected['pdf'])
+    sections = ''.join(f'<a href="{pdf}#page={selected[key]}">{label}</a>' for label, key in (
+        (f"{unit['exercises']} exercises" if english else f"문제 {unit['exercises']}개", 'exercise_pdf_page'),
+        ('Worked answers' if english else '해설', 'answer_pdf_page'),
+        ('Glossary' if english else '용어색인', 'glossary_pdf_page')))
+    return f'''<article id="unit-{unit['id'].lower()}">
+  <p class="eyebrow">{unit['id']} · <time datetime="{unit['date']}">{unit['date']}</time> · 한국어 / English</p>
+  <h3>{escape(unit['title_en'] if english else unit['title'])}</h3>
+  <p class="unit-summary">{escape(unit['summary_en' if english else 'summary'])}</p>
+  {''.join(rows)}
+  <div class="pdf-sections">{sections}</div>
+</article>'''
+
+
 def unit_card(unit, english=False):
+    if unit.get('translations'):
+        return translated_unit_card(unit, english)
     prefix = '../' if english else ''
     reader = '../../reader/' if english else '../reader/'
     reader += '?id=' + unit['archive_id'] + ('&amp;lang=en' if english else '')
@@ -886,9 +949,9 @@ def course_page(units, english=False):
                 f'<meta property="og:description" content="{summary}"><meta property="og:url" content="{canonical}">') if english else ''
     if english:
         guide = (f'Read L001 through {latest} in order. Each PDF contains the full derivations, exercises, worked answers and glossary. '
-                 'This independently written Korean course uses QAE to mean Quantum Application Engineer. It is separate from official Classiq training and the '
+                 'This independently written course uses QAE to mean Quantum Application Engineer; L034 offers Korean and English PDFs. It is separate from official Classiq training and the '
                  '<a href="../../classiq-talk-series/">Classiq webinar replay notes</a>.')
-        scope = f'''<p>The public editions preserve {original_pages} original educational pages and add one disclosure page per unit, giving {total_pages} pages. Personalized context and file-launch actions were removed. Previously published PDF bytes and original page numbers are preserved.</p>
+        scope = f'''<p>The Korean editions preserve {original_pages} original educational pages and add one disclosure page per unit, giving {total_pages} pages. Personalized context and file-launch actions were removed. Previously published PDF bytes and original page numbers are preserved.</p>
 <p>The original source ZIPs for L001–L003 were not retrieved. L004–L022 have local authoring records, which are not republished in this bundle. The original validation suites, including L004's 50, L005's 57, L006's 46, L007's 48, L008's 27, L009's 25, L010's 29, L011's 31, L012's 32, L013's 29, L014's 30, L015's 25, L016's 25, L017's 26, L018's 27, L019's 26, L020's 27, L021's 28 and L022's 26 checks and the generation of L015's 12,288 and L017's 3,072 synthetic samples, were not independently rerun for these archive updates. The supplementary script checks 20 finite-matrix conditions from L001–L003 using the Python standard library, with a Frobenius-norm Trotter comparison. No Classiq SDK, synthesis, QPU or molecular/DFT experiment was run.</p>
 <p>Responsible editor: Hyun-Jung Kim. AI assistance: OpenAI Codex. Agent public_pdf_qa/auth_audit prepared L001–L003 and their partial recalculation. Agents qae_l004_public, qae_l005_public, qae_l006_public, qae_l007_public, qae_l008_public, qae_l009_public, qae_l010_public, qae_l011_public, qae_l012_public, qae_l013_public, qae_l014_public, qae_l015_public, l016_pdf, l017_pdf and l018_pdf checked the respective public editions for privacy, preservation, links and full-page rendering. Agent qae_l005_science separately reviewed L005’s central statistical derivations and selected numerical values. Agent qae_l006_science reviewed L006’s variational, optimization and selection-bias arguments and selected classical calculations. Agent qae_l007_science reviewed L007’s oracle, Grover and total-cost arguments and selected classical calculations. Agent qae_l008_science reviewed L008’s Bell-state and output-check arguments, selected classical calculations and current official SDK documentation. Agent qae_l009_science reviewed L009’s data types, number representations and error budgets, selected exact classical calculations and current official documentation. Agent qae_l010_science reviewed L010’s reversible arithmetic, uncomputation, comparison and precision arguments, selected classical calculations and current official documentation. Agent qae_l011_science reviewed L011’s coherent control, phase, inverse order and workspace-cleanup arguments, selected classical calculations and current official documentation. Agent qae_l012_science reviewed L012’s state preparation, amplitudes, mixed states and error-budget arguments, selected classical calculations and current official documentation. For L013, the same agent reviewed function composition, input/output contracts, selected classical calculations and versioned official application examples. Agent qae_l014_science reviewed L014’s synthesis, constraints and logical-resource arguments, selected classical calculations and current official documentation; root integrated publication. Agent qae_l015_science reviewed L015’s ideal-state, noise, finite-shot and reproducibility arguments, selected independent classical calculations and current official documentation. The L015 v1.1 reading-map correction is preserved. L016 covers oracles, amplification, iteration counts and costs; L017 covers amplitude estimation (AE/IQAE), confidence intervals and total cost. L018 covers the quantum Fourier transform, phase estimation and energy recovery. L019 covers Hamiltonian time evolution, product-formula error and energy expectation. L020 covers block encoding, LCU and qubitization. L021 covers VQE optimization, gradients and validation. L022 covers HHL solution states and Poisson linear systems. Agent l016_science reviewed L016’s mathematical arguments and selected independent classical calculations and official sources; l016_pdf checked the public PDF, and root integrated publication. Agent l017_science reviewed all L017 educational pages, problems and references, checked33 independently written standard-library conditions and selected primary papers, current official IQAE documentation and SDK1.37.0 source declarations. These checks distinguish coverage, target width, adaptive IQAE guarantees and the static SDK contract; no original-suite or SDK execution is claimed. Agent l017_pdf checked the public PDF, and root integrated publication. Agent l018_science reviewed all L018 educational pages, eight problems and six reference groups, and checked38 independently written standard-library conditions with matrices up to8 by8, a joint vector of16 amplitudes and a streaming512-point probability calculation. Selected primary-paper sections and current official QFT/QPE documentation and declarations were compared. Agent l018_pdf checked privacy, preservation, links and every public page, and root integrated publication. The original27-check suite, SDK, backend, QPU and physical experiments were not run for this update. The qae_course_index agent simplified this index on 6 November 2026. Exact original model and agent identifiers for L001–L018 were not retained. Human manuscript review or Classiq approval is not claimed.</p>
 <p>For L019, qae_l019_science reviewed all 20 educational pages, eight exercises and answers, 45 glossary entries and six references. It independently wrote and ran 40 Python standard-library checks with matrices no larger than 4 by 4; the maximum absolute matrix-element residual of the checked identities was 2.53e-14 against a 1e-12 tolerance. The original 26-check suite, its cross-environment comparison and quaternion checks were not rerun. qae_l019_pdf checked privacy, preserved educational content, prerequisite links and all 21 public pages. qae_1128_archive_audit independently checked the Korean and English introductions, unit identities, PDF hashes and annotation links; root integrated publication. No SDK import, model creation, synthesis, backend or provider-simulator execution, QPU, new random shots, DFT/physical-property calculation or human manuscript review was performed. Preserved original-thread records separately confirm L019 authoring as gpt-6.1-sol with ultra reasoning; this is a retrospective verification. The stored L019 archive record identifies editing, independent-review, pdf-production, publication-audit, scientific-review and source-review as gpt-6.1-sol with ultra reasoning, distinct from the original authoring role.</p>
@@ -906,15 +969,16 @@ def course_page(units, english=False):
 <p>{'L031 uses a synthetic two-period market to compare replication, the exact option price and classical Monte Carlo. The accompanying code and results describe the separate checks.' if english else 'L031은 가상의 두 기간 시장에서 복제 비용으로 구한 옵션 가격을 고전 Monte Carlo 추정값과 대조합니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L032 uses a four-state payoff model to work through payoff encoding, amplitude estimation and conversion back to monetary units. The supplementary code and results describe the separate checks.' if english else 'L032는 네 상태의 지급액 모형에서 지급액 인코딩과 진폭 추정을 거쳐 원래 금액을 복원하는 과정을 다룹니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L033 derives a European call price in a lognormal model and follows truncation, probability-table normalization and recovery of a monetary value from a success probability. The supplementary code and results describe the separate classical checks.' if english else 'L033은 로그정규 모형의 유럽형 콜 가격을 유도하고, 분포 절단·확률표 정규화·진폭 추정 확률의 금액 복원을 살핍니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
+<p>{'L034 is available in Korean and English. It uses four synthetic loss scenarios to explain the VaR cutoff, partial probability mass in Expected Shortfall and monetary error budgets. The supplementary code and results describe the separate classical checks.' if english else 'L034는 한국어·영어 PDF를 제공합니다. 네 가지 교육용 손실 시나리오로 VaR의 경계와 기대초과손실에 포함되는 확률질량, 금액 오차 예산을 설명합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · VaR, CVaR and tail risk (planned)."
+        future = f"{PLANNED_NEXT['id']} · Portfolio optimization and KKT conditions (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
-                 'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 한국어 독립 학습 과정입니다. '
+                 'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 독립 학습 과정입니다. L034는 한국어·영어 PDF를 선택할 수 있습니다. '
                  '<a href="../classiq-talk-series/">Classiq 웨비나 다시보기 노트</a>는 별도 시리즈입니다.')
-        scope = f'''<p>원판 교육 내용 {original_pages}쪽에 회차별 공개판 안내를 한 쪽씩 더해 총{total_pages}쪽입니다. 개인화 표현·메타데이터·파일 실행 링크를 정리했으며, 기존 공개 회차 PDF의 바이트와 원래 쪽번호를 유지합니다.</p>
+        scope = f'''<p>한국어판은 원판 교육 내용 {original_pages}쪽에 회차별 공개판 안내를 한 쪽씩 더해 총{total_pages}쪽입니다. 개인화 표현·메타데이터·파일 실행 링크를 정리했으며, 기존 공개 회차 PDF의 바이트와 원래 쪽번호를 유지합니다.</p>
 <p>L001–L003 원판 ZIP은 수집하지 못했습니다. L004–L022 회차는 로컬 집필·검수 기록을 대조했으며 이 공개 묶음에 원고·ZIP을 추가하지 않았습니다. L004의 원판50개·L005의 원판57개·L006의 원판46개·L007의 원판48개·L008의 원판27개·L009의 원판25개·L010의 원판29개·L011의 원판31개·L012의 원판32개·L013의 원판29개·L014의 원판30개·L015의 원판25개·L016의 원판25개·L017의 원판26개·L018의 원판27개·L019의 원판26개·L020의 원판27개·L021의 원판28개·L022의 원판26개 검사와 L015의 합성 표본12,288개·L017의 합성 표본3,072개를 포함한 원판 전체 검증을 이번 아카이빙에서 독립 재실행한 것은 아닙니다. 보충 코드는 L001–L003 예제의 작은 행렬20개 조건을 별도로 재계산하며 Trotter 비교에는 Frobenius 노름을 씁니다. Classiq 합성·SDK·QPU나 실제 분자·DFT 실험을 수행한 자료로 표시하지 않습니다.</p>
 <p>책임 편집자 김현중 · AI 보조 OpenAI Codex. public_pdf_qa/auth_audit가 L001–L003의 공개판 정제·부분검산을, qae_l004_public·qae_l005_public·qae_l006_public·qae_l007_public·qae_l008_public·qae_l009_public·qae_l010_public·qae_l011_public·qae_l012_public·qae_l013_public·qae_l014_public·qae_l015_public·l016_pdf·l017_pdf·l018_pdf가 해당 회차의 공개판 보존·개인정보·링크·전체 조판 검수를 맡았습니다. qae_l005_science는 L005의 핵심 통계 유도와 일부 수치를, qae_l006_science는 L006의 변분·최적화·선택 편향 논증과 일부 고전 계산을, qae_l007_science는 L007의 오라클·Grover·전체 비용 논증과 일부 고전 계산을, qae_l008_science는 L008의 Bell 상태·출력 검증 논증과 일부 고전 계산·현행 공식 SDK 문서를, qae_l009_science는 L009의 자료형·수 표현·오차 예산과 일부 정확 고전 계산·현행 공식 문서를, qae_l010_science는 L010의 가역 산술·역계산·비교·정밀도 논증과 일부 고전 계산·현행 공식 문서를, qae_l011_science는 L011의 중첩 제어·위상·역연산·작업공간 정리 논증과 일부 고전 계산·현행 공식 문서를, qae_l012_science는 L012의 상태 준비·진폭·혼합상태·오차 예산 논증과 일부 고전 계산·현행 공식 문서를 별도 검토했습니다. 같은 에이전트가 L013의 함수 조합·입출력 조건과 일부 고전 계산·판본을 고정한 공식 응용 예제를 검토했습니다. qae_l014_science는 L014의 합성·제약·논리 자원 논증과 일부 고전 계산·현행 공식 문서를 검토했습니다. qae_l015_science는 L015의 이상 상태·잡음·유한 샷·재현성 논증과 별도 고전 계산·현행 공식 문서를 검토했고 root가 통합·게시를 담당했습니다. L015 v1.1의 읽기 지도 정정을 보존합니다. L016은 오라클·진폭 증폭·반복 수와 비용을, L017은 진폭 추정 AE·IQAE·신뢰구간과 전체 비용을 다룹니다. L018은 양자 Fourier 변환·위상 추정과 에너지 복원을 다룹니다. L019는 Hamiltonian 시간발전·곱 분해 오차·에너지 기댓값을 다룹니다. L020은 block encoding·LCU·qubitization을, L021은 변분·하이브리드 알고리즘과 독립 검증을 다룹니다. L022는 HHL 해 상태와 Poisson 선형계를 다룹니다. l016_science는 L016의 수학적 논증과 별도 고전 계산·공식 출처를, l016_pdf는 공개판을 검수했고 root가 통합·게시를 담당했습니다. l017_science는 L017 전체 교육 페이지·문제·문헌과 별도로 작성한 표준 라이브러리33조건, 선택한 원논문·공식 IQAE 문서·SDK1.37.0 선언을 대조했습니다. 포함률·목표 폭·적응형 IQAE 보장·정적 SDK 계약을 구분했으며 원판 검사 묶음이나 SDK를 실행하지 않았습니다. l017_pdf는 공개판을 검수하고 root가 통합·게시합니다. l018_science는 L018 전체 교육 페이지·문제8개·참고문헌6개를 검토하고 표준 라이브러리로 별도 작성한38조건을 검산했습니다. 최대8×8행렬·16개 진폭의 결합 벡터와512점 확률의 순차 계산으로 확인했으며, 선택한 원논문 부분·공식 QFT/QPE 문서와 선언을 대조했습니다. l018_pdf는 공개판 보존·링크·전체 페이지를 검수하고 root가 통합·게시합니다. 원판27개 검사 묶음·SDK·backend·QPU·실물 실험을 이번에 실행한 것으로 표시하지 않습니다. 2026-11-06 회차 선택 화면 개편은 qae_course_index가 수행했습니다. L001–L018 원 작성 세션의 정확한 모델·에이전트 식별자는 미보존이며, 사람의 원고 감수나 Classiq 승인을 받았다고 주장하지 않습니다.</p>
 <p>L019는 qae_l019_science가 교육20쪽 전체·문제8개와 해설·용어45개·문헌6개를 검토했습니다. Python 표준 라이브러리로40조건을 별도 작성·실행했고, 최대4×4행렬에서 항등식의 행렬 원소 최대 절대 잔차2.53e-14가 허용오차1e-12보다 작음을 확인했습니다. 원판26개 검사 묶음과 서로 다른 실행 환경의 결과 대조·quaternion 검산을 재실행한 것은 아닙니다. qae_l019_pdf는 개인정보·교육 내용 보존·선수 링크와 공개판21쪽 전체를 검수했습니다. qae_1128_archive_audit는 한영 소개·회차 식별자·PDF 해시·필기 연결을 독립 대조하고 root가 등록·출판을 통합합니다. SDK import·모델 생성·합성·backend·provider simulator·QPU·새 난수 샷·실물·DFT/물성 계산이나 사람의 원고 감수는 수행하지 않았습니다. 보존된 원 작성 대화 기록을 소급 대조해 L019 원 작성 모델gpt-6.1-sol·추론 강도ultra를 별도로 확인했습니다. 저장된 공개용 기록에서 이번 편집·독립 감수·PDF 제작·발행 검수·과학 감수·원문 대조의 여섯 역할도 각각gpt-6.1-sol·ultra로 확인했으며 원 작성 역할과 구별합니다.</p>
@@ -932,6 +996,7 @@ def course_page(units, english=False):
 <p>{'L031 uses a synthetic two-period market to compare replication, the exact option price and classical Monte Carlo. The accompanying code and results describe the separate checks.' if english else 'L031은 가상의 두 기간 시장에서 복제 비용으로 구한 옵션 가격을 고전 Monte Carlo 추정값과 대조합니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L032 uses a four-state payoff model to work through payoff encoding, amplitude estimation and conversion back to monetary units. The supplementary code and results describe the separate checks.' if english else 'L032는 네 상태의 지급액 모형에서 지급액 인코딩과 진폭 추정을 거쳐 원래 금액을 복원하는 과정을 다룹니다. 별도 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L033 derives a European call price in a lognormal model and follows truncation, probability-table normalization and recovery of a monetary value from a success probability. The supplementary code and results describe the separate classical checks.' if english else 'L033은 로그정규 모형의 유럽형 콜 가격을 유도하고, 분포 절단·확률표 정규화·진폭 추정 확률의 금액 복원을 살핍니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
+<p>{'L034 is available in Korean and English. It uses four synthetic loss scenarios to explain the VaR cutoff, partial probability mass in Expected Shortfall and monetary error budgets. The supplementary code and results describe the separate classical checks.' if english else 'L034는 한국어·영어 PDF를 제공합니다. 네 가지 교육용 손실 시나리오로 VaR의 경계와 기대초과손실에 포함되는 확률질량, 금액 오차 예산을 설명합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -947,9 +1012,9 @@ def course_page(units, english=False):
 <link rel="stylesheet" href="{prefix}notes.css?v=20261121-l012">
 </head><body>
 <header><nav><a href="{home}">{'Lecture notes' if english else '렉처 노트'}</a><a href="{alternate}" lang="{'ko' if english else 'en'}">{'한국어' if english else 'English'}</a></nav>
-<p class="eyebrow">{'INDEPENDENT STUDY · KOREAN PDFs' if english else '독립 학습 과정 · 한국어 PDF'}</p>
+<p class="eyebrow">{'INDEPENDENT STUDY · KOREAN PDFs + L034 IN ENGLISH' if english else '독립 학습 과정 · 한국어 PDF + L034 영어판'}</p>
 <h1>{title}</h1><p>{summary}</p>
-<p class="meta">L001–{latest} · {f'{len(units)} units · {total_pages} PDF pages' if english else f'{len(units)}회차 · PDF {total_pages}쪽'}</p></header>
+<p class="meta">L001–{latest} · {f'{len(units)} units · Korean PDFs {total_pages} pages' if english else f'{len(units)}회차 · 한국어 PDF {total_pages}쪽'}</p></header>
 <main>
 <section id="study-guide"><h2>{'Reading order' if english else '학습 순서'}</h2><p>{guide}</p></section>
 <section id="units"><h2>{'Choose a unit' if english else '회차 선택'}</h2>{''.join(unit_card(u, english) for u in units)}</section>
@@ -968,6 +1033,7 @@ def course_page(units, english=False):
 <section><h2>{'L031 independent classical checks' if english else 'L031 별도 고전 검산'}</h2><p>{'Check replication, the risk-neutral price and the control variate in a two-period model.' if english else '두 기간 모형의 복제, 위험중립 가격과 제어변량을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l031.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l031-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L032 independent classical checks' if english else 'L032 별도 고전 검산'}</h2><p>{'Check payoff normalization, recovery of the expectation and finite-grid outputs.' if english else '지급액 정규화, 기댓값 복원과 유한 위상 격자 출력을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l032.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l032-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L033 independent classical checks' if english else 'L033 별도 고전 검산'}</h2><p>{'Check the lognormal call price, retained probability mass, truncation and discretization errors and recovery of monetary values.' if english else '로그정규 콜 가격과 보존 확률, 절단·이산화 오차와 금액 복원을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l033.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l033-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L034 independent classical checks' if english else 'L034 별도 고전 검산'}</h2><p>{'Check the VaR cutoff, partial-atom Expected Shortfall, the convex objective and monetary error conversion.' if english else 'VaR 경계와 원자 일부를 포함하는 기대초과손실, 볼록 목적함수와 금액 오차 환산을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l034.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l034-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -993,6 +1059,22 @@ def main():
             original_pages=record['source_pages'], sha256=record['public_sha256'], topics=detail['topics'],
             exercises=detail['exercise_count'], exercise_pdf_page=detail['exercise_page'], answer_pdf_page=detail['answer_page'],
             glossary_pdf_page=detail['glossary_page'], reference_pdf_page=detail['reference_page']))
+        translations = []
+        for translated in record.get('translations', []):
+            if translated.get('language') != 'en' or translations:
+                raise ValueError('A course unit supports one explicit English PDF translation')
+            filename = translated['file']
+            if hashlib.sha256((dist / filename).read_bytes()).hexdigest() != translated['public_sha256']:
+                raise ValueError('Translated PDF differs from approved edition: ' + filename)
+            translations.append(dict(
+                language='en', archive_id=Path(filename).stem, pdf=filename, date=translated['date'],
+                title=translated['title'], summary=detail['summary_en'],
+                public_pages=translated['public_pages'], original_pages=translated['source_pages'],
+                sha256=translated['public_sha256'],
+                **{role + '_pdf_page': detail[role + '_page_en']
+                   for role in ('exercise', 'answer', 'glossary', 'reference')}))
+        if translations:
+            units[-1]['translations'] = translations
     registry = dict(
         format='ai-tech-review-course-registry', version=1, series_id='classiq-qae-onboarding', updated=INDEX_UPDATED,
         title=TITLE, title_en=EN_TITLE, summary=SUMMARY, summary_en=EN_SUMMARY,
@@ -1035,6 +1117,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l032-independent-classical-checks.json', dist / 'labs/results/l032-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l033.py', dist / 'labs/recompute_l033.py')
     shutil.copyfile(ROOT / 'reports/l033-independent-classical-checks.json', dist / 'labs/results/l033-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l034.py', dist / 'labs/recompute_l034.py')
+    shutil.copyfile(ROOT / 'reports/l034-independent-classical-checks.json', dist / 'labs/results/l034-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')
@@ -1050,6 +1134,14 @@ def main():
             public_reviewed=True, title_en='Classiq QAE ' + unit['id'] + ': ' + unit['title_en'],
             summary_en=detail.get('archive_summary_en', f'Independent Korean study notes on {unit["title_en"].lower()}, with {unit["exercises"]} exercises, worked answers and a glossary. Public edition: {unit["public_pages"]} pages.'),
             source_title='Classiq QAE 독립 학습 과정 · ' + unit['id'] + ' v' + detail.get('source_version', '1.0')))
+        for translated in unit.get('translations', []):
+            entries.append(dict(
+                id=translated['archive_id'], date=translated['date'], series='lecture-notes',
+                title='Classiq QAE ' + unit['id'] + ': ' + translated['title'],
+                summary=detail['english_archive_summary'], language='en', file='files/' + translated['pdf'],
+                tags=['Quantum Computing', 'Classiq', 'QAE', 'VaR', 'Expected Shortfall', 'Lecture Notes'],
+                public_reviewed=True, translation_of=unit['archive_id'],
+                source_title='Classiq QAE Independent Study Course · ' + unit['id'] + ' v' + detail.get('source_version', '1.0')))
     (ROOT / 'reports/archive-entries.json').write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Built compact PDF series index and registry for', len(units), 'units')
 

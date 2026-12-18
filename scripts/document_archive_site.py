@@ -77,7 +77,7 @@ LECTURE_BUNDLES = {
         "start_anchor": "study-guide",
         "navigation": (("study-guide", "학습 안내"), ("units", "회차별 학습"), ("practice", "별도 재계산"), ("references", "출처")),
         "publication_note": (
-            "2026-12-17 · 책임 편집자 김현중 · AI 보조 OpenAI Codex. "
+            "2026-12-18 · 책임 편집자 김현중 · AI 보조 OpenAI Codex. "
             "L001–L003의 공개판 정제·20조건 부분검산은 public_pdf_qa/auth_audit의 기존 작업이다. "
             "L004의 공개판 보존·개인정보·링크·전체 조판 검수는 qae_l004_public이, 등록·발행 통합은 root가 담당했다. "
             "L005의 같은 공개판 검수는 qae_l005_public이, 핵심 통계 유도·일부 수치의 별도 검토는 qae_l005_science가 맡았다. "
@@ -111,8 +111,9 @@ LECTURE_BUNDLES = {
             "L031은 두 기간 이항모형의 복제로 위험중립 확률과 옵션 가격을 구하고, 고전 Monte Carlo와 제어변량의 표본 오차를 비교한다. "
             "L032는 네 상태의 지급액을 측정 확률로 인코딩하고, 유한 위상 격자에서 얻는 추정값을 원래 금액으로 복원한다. "
             "L033은 로그정규 모형의 콜 가격을 유도하고, 분포 절단·확률표 정규화·진폭 추정 확률의 금액 복원과 오차 예산을 살핀다. "
+            "L034는 손실 분위수와 임계 원자 일부를 포함하는 기대초과손실, 볼록 목적함수와 금액 오차 예산을 다루며 한국어·영어 PDF를 제공한다. "
             "Classiq 공식 강의가 아닌 자체 집필 과정이며 원판 검증 전체를 이번 아카이빙에서 새로 재실행하지 않았다. "
-            "영문 입구는 한국어 PDF의 안내다."
+            "L001–L033은 한국어 PDF이며 L034는 한국어·영어 PDF를 선택할 수 있다."
         ),
         "files": (
             "index.html", "en/index.html", "notes.css", "notes.pdf", "unit-registry.json",
@@ -149,6 +150,8 @@ LECTURE_BUNDLES = {
             "2026-12-15-classiq-qae-l031-notes-ko.pdf",
             "2026-12-16-classiq-qae-l032-notes-ko.pdf",
             "2026-12-17-classiq-qae-l033-notes-ko.pdf",
+            "2026-12-18-classiq-qae-l034-notes-ko.pdf",
+            "2026-12-18-classiq-qae-l034-notes-en.pdf",
             "labs/reference_checks.py", "labs/results/reference-checks.json",
             "labs/recompute_l020.py", "labs/results/l020-independent-classical-checks.json",
             "labs/recompute_l021.py", "labs/results/l021-independent-classical-checks.json",
@@ -165,6 +168,7 @@ LECTURE_BUNDLES = {
             "labs/recompute_l031.py", "labs/results/l031-independent-classical-checks.json",
             "labs/recompute_l032.py", "labs/results/l032-independent-classical-checks.json",
             "labs/recompute_l033.py", "labs/results/l033-independent-classical-checks.json",
+            "labs/recompute_l034.py", "labs/results/l034-independent-classical-checks.json",
         ),
     },
     "2026-11-04-quantum-computing-applications-lecture-notes-ko": {
@@ -361,6 +365,27 @@ def lecture_series_metadata(registry: dict, documents: list[dict], primary_id: s
                       "summary": unit.get("summary") or document["summary"],
                       "summary_en": unit.get("summary_en") or document.get("summary_en") or document["summary"],
                       "pages": unit["public_pages"], "href": document["href"]})
+        translations = unit.get("translations", [])
+        if not isinstance(translations, list) or len(translations) > 1:
+            raise ValueError("Invalid lecture unit translations")
+        for translated in translations:
+            if not isinstance(translated, dict):
+                raise ValueError("Invalid lecture unit translation")
+            translated_id = translated.get("archive_id")
+            edition = indexed.get(translated_id)
+            if (not edition or translated_id in seen or translated.get("language") != "en"
+                    or document.get("language") != "ko" or edition.get("language") != "en"
+                    or edition.get("translation_of") != identifier
+                    or translated.get("sha256") != edition["sha256"]
+                    or translated.get("pdf") != Path(edition["href"]).name
+                    or type(translated.get("public_pages")) is not int or translated["public_pages"] < 1
+                    or not isinstance(translated.get("title"), str) or not translated["title"].strip()):
+                raise ValueError("Lecture unit translation differs from its registered PDF")
+            seen.add(translated_id)
+            units[-1].setdefault("translations", []).append({
+                "language": "en", "document_id": translated_id, "title": translated["title"],
+                "date": edition["date"], "summary": translated.get("summary") or edition["summary"],
+                "pages": translated["public_pages"], "href": edition["href"]})
     compilation = None
     if "compilation_archive_id" in registry:
         primary = indexed.get(primary_id)
@@ -389,14 +414,20 @@ def series_latest_pdf(root: Path, registry: dict) -> Path:
     """Check every explicit unit copy and select the latest immutable PDF."""
     latest = None
     for unit in registry.get("units", []):
-        name = unit.get("pdf", "")
-        if not re.fullmatch(r"[a-z0-9-]+\.pdf", name) or name != unit.get("archive_id", "") + ".pdf":
-            raise ValueError("Invalid lecture unit PDF path")
-        path = root / name
-        if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != unit.get("sha256"):
-            raise ValueError("Lecture unit PDF differs from its registry hash")
-        if unit.get("id") == registry.get("latest_unit"):
-            latest = path
+        translations = unit.get("translations", [])
+        if not isinstance(translations, list) or len(translations) > 1:
+            raise ValueError("Invalid lecture unit translations")
+        for edition in [unit, *translations]:
+            if not isinstance(edition, dict):
+                raise ValueError("Invalid lecture unit translation")
+            name = edition.get("pdf", "")
+            if not re.fullmatch(r"[a-z0-9-]+\.pdf", name) or name != edition.get("archive_id", "") + ".pdf":
+                raise ValueError("Invalid lecture unit PDF path")
+            path = root / name
+            if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != edition.get("sha256"):
+                raise ValueError("Lecture unit PDF differs from its registry hash")
+            if edition is unit and unit.get("id") == registry.get("latest_unit"):
+                latest = path
     if latest is None:
         raise ValueError("Missing latest lecture unit PDF")
     return latest
@@ -463,10 +494,16 @@ def lecture_listing_date(document: dict) -> str:
 def grouped_lectures(documents: list[dict]) -> list[dict]:
     lectures = [doc for doc in documents if doc["series"] == "lecture-notes"]
     members = {unit["document_id"] for doc in lectures for unit in doc.get("study_series", {}).get("units", [])}
+    course_translations = {(unit["document_id"], translated["document_id"])
+                           for doc in lectures for unit in doc.get("study_series", {}).get("units", [])
+                           for translated in unit.get("translations", [])}
+    members.update(translated for _original, translated in course_translations)
     members.update(supplement["document_id"] for doc in lectures for supplement in doc.get("study_supplements", []))
     translations = {doc["translation_of"]: doc for doc in lectures if doc.get("translation_of")}
     bundled = members | {doc["id"] for doc in lectures if doc.get("study_href")}
-    if bundled.intersection(translations) or any(doc["id"] in bundled for doc in translations.values()):
+    if any((original in bundled or translated["id"] in bundled)
+           and (original, translated["id"]) not in course_translations
+           for original, translated in translations.items()):
         raise ValueError("Translation pairs must be standalone PDF lecture notes")
     grouped = []
     for doc in lectures:
@@ -644,19 +681,42 @@ def render_lecture_series(doc: dict, prefix: str, language: str) -> str:
         reader = escape(lecture_reader_href(unit["document_id"], prefix=prefix, language=language))
         pdf = escape(prefix + unit["href"])
         pages_label = f"{unit['pages']} pages" if en else f"{unit['pages']}쪽"
+        actions = f'''<div class="lecture-actions"><a class="lecture-primary" href="{reader}" aria-label="{number} {'Read and annotate' if en else '필기하며 읽기'}">{'Annotate' if en else '필기'} →</a>
+          <a class="lecture-secondary" href="{pdf}" target="_blank" rel="noopener" aria-label="{number} {'Open PDF' if en else 'PDF 열기'}">PDF ↗</a>
+          <a class="lecture-secondary" href="{pdf}" download aria-label="{number} {'Download PDF' if en else 'PDF 다운로드'}">{'Download' if en else '다운로드'} ↓</a></div>'''
+        if unit.get("translations"):
+            editions = {"ko": unit, **{row["language"]: row for row in unit["translations"]}}
+            selected = editions[language]
+            pages_label = f"{selected['pages']} pages" if en else f"{selected['pages']}쪽"
+            rows = []
+            for code in (("en", "ko") if en else ("ko", "en")):
+                edition = editions[code]
+                label = "English" if code == "en" else "한국어"
+                read = "Read in English" if code == "en" else "한국어로 읽기"
+                reader = escape(lecture_reader_href(edition["document_id"], prefix=prefix, language=code))
+                pdf = escape(prefix + edition["href"])
+                pages = f"{edition['pages']} pages" if en else f"{edition['pages']}쪽"
+                rows.append(f'''<div class="lecture-actions" role="group" aria-label="{number} {label} PDF">
+          <a class="lecture-primary" href="{reader}" lang="{code}">{read} →</a>
+          <a class="lecture-secondary" href="{pdf}" lang="{code}" target="_blank" rel="noopener" aria-label="{number} {label} PDF">PDF ↗</a>
+          <a class="lecture-secondary" href="{pdf}" download aria-label="{number} {label} {'Download PDF' if en else 'PDF 다운로드'}">{'Download' if en else '다운로드'} ↓</a>
+          <span class="lecture-unit-meta">{pages}</span></div>''')
+            actions = "\n".join(rows)
         units.append(f'''<li data-lecture-unit="{number}">
           <h3><span>{number}</span> {escape(unit['title_en' if en else 'title'])}</h3>
           <p class="lecture-unit-meta"><time datetime="{escape(unit['date'])}">{escape(unit['date'])}</time> · PDF {pages_label}</p>
           <p class="lecture-unit-summary">{escape(unit['summary_en' if en else 'summary'])}</p>
-          <div class="lecture-actions"><a class="lecture-primary" href="{reader}" aria-label="{number} {'Read and annotate' if en else '필기하며 읽기'}">{'Annotate' if en else '필기'} →</a>
-          <a class="lecture-secondary" href="{pdf}" target="_blank" rel="noopener" aria-label="{number} {'Open PDF' if en else 'PDF 열기'}">PDF ↗</a>
-          <a class="lecture-secondary" href="{pdf}" download aria-label="{number} {'Download PDF' if en else 'PDF 다운로드'}">{'Download' if en else '다운로드'} ↓</a></div>
+          {actions}
         </li>''')
     page_count = sum(u['pages'] for u in series['units'])
     facts = f"{len(units)} units · PDF {page_count} pages" if en else f"{len(units)}회차 · PDF {page_count}쪽"
+    native = 'Korean' if en else '한국어'
+    if any(unit.get("translations") for unit in series["units"]):
+        facts = f"{len(units)} units · Korean PDFs {page_count} pages" if en else f"{len(units)}회차 · 한국어 PDF {page_count}쪽"
+        native = 'Korean + selected English editions' if en else '한국어 · 일부 영어판'
     return f'''<article class="lecture-card lecture-featured lecture-series" data-lecture-series="{escape(series['series_id'])}">
       <details class="lecture-series-disclosure"><summary>
-      <div class="lecture-meta"><span class="lecture-format">{'PDF lecture series' if en else 'PDF 강의 시리즈'}</span><span>{'Korean' if en else '한국어'}</span><time datetime="{escape(series['latest_date'])}">{escape(series['latest_date'])}</time></div>
+      <div class="lecture-meta"><span class="lecture-format">{'PDF lecture series' if en else 'PDF 강의 시리즈'}</span><span>{native}</span><time datetime="{escape(series['latest_date'])}">{escape(series['latest_date'])}</time></div>
       <h2>{escape(title)}</h2>
       <p class="lecture-summary">{escape(summary)}</p>
       <div class="lecture-series-summary"><span class="lecture-facts">{facts}</span><span class="lecture-series-toggle"><span class="series-show">{'View units' if en else '회차 보기'}</span><span class="series-hide">{'Hide units' if en else '회차 접기'}</span><span class="series-chevron" aria-hidden="true"></span></span></div>

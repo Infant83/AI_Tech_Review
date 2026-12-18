@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "scope": "One independent exact Fraction computation of finite loss laws, atom-corrected ES, RU slopes/envelope vertices, CDF brackets, perturbations and a uniform analytic example; shared by both language editions.",
+  "source_author_validation_suite_rerun": false,
+  "producer_workbook_executed": false,
+  "arithmetic": "int/Fraction; no binary-floating-point model arithmetic",
+  "check_count": 26,
+  "checks": [
+    {
+      "name": "canonical masses sum to one and the expected loss is 22/5 CU",
+      "passed": true
+    },
+    {
+      "name": "right-continuous CDF, lower VaR and strict comparator conventions",
+      "passed": true
+    },
+    {
+      "name": "the canonical ES uses three quarters of the 50 CU atom",
+      "passed": true
+    },
+    {
+      "name": "quantile-integral overlap, tail fill and minimized hinge formulas agree",
+      "passed": true
+    },
+    {
+      "name": "inclusive and strict conditional means differ from the atom-corrected ES",
+      "passed": true
+    },
+    {
+      "name": "all four RU amounts, hinge means and one-sided slopes match the tables",
+      "passed": true
+    },
+    {
+      "name": "RU piecewise-linear slopes select the unique 95-percent minimizer",
+      "passed": true
+    },
+    {
+      "name": "94-percent lower VaR is 10 but all thresholds from 10 through 50 minimize RU",
+      "passed": true
+    },
+    {
+      "name": "the EN workbook's 96- and 99-percent examples have the stated ES",
+      "passed": true
+    },
+    {
+      "name": "cash translation and nonnegative scaling respect the loss convention",
+      "passed": true
+    },
+    {
+      "name": "coupled monotonicity and the uniform loss-perturbation envelope hold in selected examples",
+      "passed": true
+    },
+    {
+      "name": "finite risk-envelope vertex enumeration attains the same ES",
+      "passed": true
+    },
+    {
+      "name": "four independent joint scenarios give the sum law and violate VaR subadditivity",
+      "passed": true
+    },
+    {
+      "name": "same-law ES subadditivity and three portfolio convexity examples hold",
+      "passed": true
+    },
+    {
+      "name": "identical marginals permit different aggregate ES under three dependence laws",
+      "passed": true
+    },
+    {
+      "name": "uniform analytic VaR, ES, eight midpoint cells and RU square identity agree",
+      "passed": true
+    },
+    {
+      "name": "simultaneous CDF bands use the known support cap and yield the three stated brackets",
+      "passed": true
+    },
+    {
+      "name": "wider CDF bands have explicit laws attaining distinct quantile endpoints",
+      "passed": true
+    },
+    {
+      "name": "a sparse CDF without a known support cap cannot certify a finite upper quantile",
+      "passed": true
+    },
+    {
+      "name": "a one-millionth CDF perturbation can move lower VaR across a 100 CU gap",
+      "passed": true
+    },
+    {
+      "name": "normalized hinge probability maps to the RU interval with the threshold offset",
+      "passed": true
+    },
+    {
+      "name": "probability transfer changes hinge, fixed RU and optimized ES within the TV envelope",
+      "passed": true
+    },
+    {
+      "name": "combined preparation, function and estimate errors obey the fixed-threshold contract",
+      "passed": true
+    },
+    {
+      "name": "the monetary budget leaves an AE probability tolerance of 3/50000",
+      "passed": true
+    },
+    {
+      "name": "asset-to-loss CDF reversal needs a strict complement at atoms",
+      "passed": true
+    },
+    {
+      "name": "duplicate support, order changes and zero-mass labels preserve both risk values",
+      "passed": true
+    }
+  ],
+  "tolerance": 0,
+  "maximum_matching_identity_residual": 0,
+  "canonical_loss_atoms": 4,
+  "independent_Bernoulli_joint_scenarios": 4,
+  "uniform_quantile_integration_cells": 8,
+  "risk_envelope_feasible_vertices_evaluated": 10,
+  "SDK_QPU_RNG_or_measurements_run": false,
+  "execution_scope": {
+    "SDK_imports": 0,
+    "AE_IQAE_QPE_algorithm_runs": 0,
+    "quantum_statevectors_or_matrices": 0,
+    "RNG_calls": 0,
+    "synthetic_draws": 0,
+    "physical_shots": 0,
+    "provider_backend_runs": 0,
+    "QPU_runs": 0,
+    "market_data_requests": 0,
+    "external_solver_runs": 0
+  },
+  "canonical": {
+    "mean_loss_CU": "22/5",
+    "VaR_CU": 50,
+    "ES_CU": 70,
+    "boundary_atom_fraction_used": "3/4",
+    "conditional_ge_CU": "200/3",
+    "conditional_gt_CU": 100
+  },
+  "joint_law": {
+    "sum_distribution": [
+      [
+        0,
+        "576/625"
+      ],
+      [
+        100,
+        "48/625"
+      ],
+      [
+        200,
+        "1/625"
+      ]
+    ],
+    "individual_ES_CU": 80,
+    "sum_ES_CU": "516/5",
+    "portfolio_rows": [
+      {
+        "weight_A": "1/4",
+        "ES_CU": "329/5"
+      },
+      {
+        "weight_A": "1/2",
+        "ES_CU": "258/5"
+      },
+      {
+        "weight_A": "3/4",
+        "ES_CU": "329/5"
+      }
+    ]
+  },
+  "cdf_bands": [
+    [
+      "1/200",
+      [
+        50,
+        50
+      ]
+    ],
+    [
+      "1/50",
+      [
+        10,
+        50
+      ]
+    ],
+    [
+      "1/25",
+      [
+        10,
+        100
+      ]
+    ]
+  ],
+  "uniform": {
+    "VaR_CU": 95,
+    "ES_CU": "195/2"
+  },
+  "perturbation": {
+    "ES_after_transfer_CU": "701/10",
+    "TV_price_envelope_CU": "1/5",
+    "combined_error_CU": "11799/10000",
+    "combined_bound_CU": "6/5"
+  },
+  "illustrative_fixed_threshold_RU_interval_CU": [
+    "699/10",
+    "701/10"
+  ]
+}
