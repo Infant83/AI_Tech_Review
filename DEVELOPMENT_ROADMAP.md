@@ -104,3 +104,5 @@ Git 기반 충돌 검사와 기존 Pages의 직렬화는 현재 재사용할 기
 요금 참고: [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/), [R2](https://developers.cloudflare.com/r2/pricing/).
 
 12/16 저녁은 [역사 관측 전용 계약](operations/decisions/DEC-6bdf4839-6e99-437f-b941-c0f830d4f900.md)에 따라 원 C/P 전 세대와 명시 원 V1의 raw/mode·이력을 같은 outer에서 확인하는 두 파일을 구현했다. 첫25중23통과 뒤 검사 기대 namespace의 operation 누락만 고쳐 표적2를 통과했으며, 독립 native binding/큰 opaque V1 두 새입력군도 최초 통과했다. 정확 source CI도 통과했으며 [이번 실행](operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md)에 실제 종료를 연결한다. 반환은 역사 관측뿐이고 fresh/저장fit·실운영 배정·접수/API/writer/발행은 미지원·미활성이다.
+
+12/18 정오는 기존 메모리 후보의 최종 직렬화 뒤 원본·요청·baseline·mode/inode·문맥과 도구/HEAD 변경 거절을 보완했다. 전용17·독립2시점·현재 source의 무제출 원 raw proof를 통과한 후보이며, 정확 source CI는04:54:46Z 확인에 빌드 중이라 main 소스 통합은 하지 않았다. 기존 API/format·한 parse/envelope·같은 예산·원 지도/한도·두 None은 유지했다. 다음18:30에 고정 후보의 최종CI/소형검증·통합을 판단한다. 전체 C/P/V1 fresh·4MiB 저장fit·72E 해소와 운영 활성화는 후속이다. [검증과 재개 지점](operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md)을 따른다.

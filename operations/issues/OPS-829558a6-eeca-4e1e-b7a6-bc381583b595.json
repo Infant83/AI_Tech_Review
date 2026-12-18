@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-829558a6-eeca-4e1e-b7a6-bc381583b595",
   "uuid": "829558a6-eeca-4e1e-b7a6-bc381583b595",
-  "record_version": 12,
+  "record_version": 13,
   "title": "받은 새 글 알림을 이 기기에서 모두 읽음으로 표시",
   "type": "reader_notification_usability",
   "created_at": "2026-11-28T12:31:04.531751+00:00",
-  "updated_at": "2026-12-17T05:14:01.343552Z",
+  "updated_at": "2026-12-18T04:45:02.797542+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -262,34 +262,56 @@
       "new_direct_completion_evidence": false,
       "next_planning_at": "2026-12-06T13:30:00+09:00",
       "next_signal_review_at": "2026-12-05T18:30:00+09:00"
+    },
+    "previous_current_reference_before_20261218_midday": {
+      "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "path": "operations/issues/OPS-829558a6-eeca-4e1e-b7a6-bc381583b595.json",
+      "pointers": [
+        "/verification",
+        "/schedule",
+        "/next_action",
+        "/observation"
+      ]
+    },
+    "formal_planning_review_20261218_midday": {
+      "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+      "reviewed_at": "2026-12-18T04:45:02.797542+00:00",
+      "public_source": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "scope": "Current issue and accessible shared-record delta; new17 DQB publication paths and saved editorial/PDF QA, narrow mail/provider metadata. No claim to all chats/accounts or a new device/Google Console/security-context audit.",
+      "result": "새 정상 게시50207591340의 success metadata와 실제 공개6f source를 확인한 범위만 인수한다. 운영팀 CI 담당의 별도 jobs/필수단계 확인과 실제 OS 배너·전체 읽음 뒤 배지/목록 유지·오래된 항목 닫기·사람 열람을 구분한다. 새 테스트 푸시·구독/DB/서버 상태 변경은 하지 않았다.",
+      "new_direct_completion_evidence": false,
+      "status_priority_owner_authority_and_unfinished_scope_preserved": true,
+      "next_formal_review_at": "2026-12-19T13:30:00+09:00",
+      "next_important_signal_check_at": "2026-12-18T18:30:00+09:00",
+      "original_20261205_missed_goal_preserved": true
     }
   },
   "observation": {
-    "status": "12/3 실제 저녁 한정 재평가: 배포된 기술 동작은 유지되지만 새 휴대폰 OS의 전체 읽음→배지/목록 유지 동선 증거는 없다.",
-    "period": "2026-12-03 actual evening review",
-    "result": "The requested explicit control is available on the public site. Isolated24-to0 and actual public empty-state UI were verified; old iPhone banner/delivery observations are not closed by this feature.",
-    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md"
+    "status": "12/18 정식 재평가: 원래 미완료 범위의 새 직접 완료 근거 없음",
+    "period": "2026-12-18 13:30 KST formal planning reassessment",
+    "result": "새 정상 게시50207591340의 success metadata와 실제 공개6f source를 확인한 범위만 인수한다. 운영팀 CI 담당의 별도 jobs/필수단계 확인과 실제 OS 배너·전체 읽음 뒤 배지/목록 유지·오래된 항목 닫기·사람 열람을 구분한다. 새 테스트 푸시·구독/DB/서버 상태 변경은 하지 않았다.",
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md"
   },
   "recovery": {
     "plan_reference": "PUBLICATION_WORKFLOW.md",
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46146976043",
     "result": "Normal recovery-copy completed successfully. No actual rollback/restore or private DB restore."
   },
-  "next_action": "12/17 정식 계획에서 운영팀 CI 조사 담당이 대조한 정상 게시의 notify-readers 성공은 기존 등록 경로의 기술 증거다. 남은 범위: 새 휴대폰 OS에서 전체 읽음→배지/목록 유지·오래된 항목 닫기·실제 수신을 입증하지 않는다. 테스트 푸시나 구독/DB/서버 상태 변경은 하지 않는다. 상태·우선순위·담당·권한은 유지한다. 다음 정식 검토는 기존12/18 13:30, 새 중요 신호는 오늘18:30에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 바꾸거나 같은 검사/배포·테스트 푸시를 반복하지 않는다.",
+  "next_action": "12/18 정식 계획 재평가: 새 정상 게시50207591340의 success metadata와 실제 공개6f source를 확인한 범위만 인수한다. 운영팀 CI 담당의 별도 jobs/필수단계 확인과 실제 OS 배너·전체 읽음 뒤 배지/목록 유지·오래된 항목 닫기·사람 열람을 구분한다. 새 테스트 푸시·구독/DB/서버 상태 변경은 하지 않았다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_actual_device_observing",
     "operating_order": null,
-    "next_scheduled_step_at": "2026-12-18T13:30:00+09:00",
-    "next_review_at": "2026-12-18T13:30:00+09:00",
-    "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
-    "replan_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
-    "replan_reason": "반복 순연/장기 지연의 기존13:30 계획 재평가다. 새 게시 기술 근거와 원래 미확인을 구분해 상태/P/권한을 유지하고 다음 정식 검토와 새 중요 신호 시각을 연결했다.",
-    "scheduled_step": "12/17 정식 계획에서 운영팀 CI 조사 담당이 대조한 정상 게시의 notify-readers 성공은 기존 등록 경로의 기술 증거다. 남은 범위: 새 휴대폰 OS에서 전체 읽음→배지/목록 유지·오래된 항목 닫기·실제 수신을 입증하지 않는다. 테스트 푸시나 구독/DB/서버 상태 변경은 하지 않는다. 상태·우선순위·담당·권한은 유지한다. 다음 정식 검토는 기존12/18 13:30, 새 중요 신호는 오늘18:30에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 바꾸거나 같은 검사/배포·테스트 푸시를 반복하지 않는다.",
-    "next_planning_reassessment_at": "2026-12-18T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-17T18:30:00+09:00",
-    "planning_reassessment_at": "2026-12-17T04:38:26.994240Z",
+    "next_scheduled_step_at": "2026-12-19T13:30:00+09:00",
+    "next_review_at": "2026-12-19T13:30:00+09:00",
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reason": "기존13:30 정식 장기 지연 재평가다. 새 한정 게시/메일/provider 근거를 기존 미완료 조건과 구분해 상태/P/담당/권한은 유지하고 다음 정식 검토와 더 이른 중요 신호 검토만 재배정했다.",
+    "scheduled_step": "12/18 정식 계획 재평가: 새 정상 게시50207591340의 success metadata와 실제 공개6f source를 확인한 범위만 인수한다. 운영팀 CI 담당의 별도 jobs/필수단계 확인과 실제 OS 배너·전체 읽음 뒤 배지/목록 유지·오래된 항목 닫기·사람 열람을 구분한다. 새 테스트 푸시·구독/DB/서버 상태 변경은 하지 않았다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
+    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-18T18:30:00+09:00",
+    "planning_reassessment_at": "2026-12-18T04:45:02.797542+00:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-829558a6-eeca-4e1e-b7a6-bc381583b595.json",
@@ -297,6 +319,11 @@
     },
     "previous_planning_reference_before_20261217_midday": {
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
+      "path": "operations/issues/OPS-829558a6-eeca-4e1e-b7a6-bc381583b595.json",
+      "pointer": "/schedule"
+    },
+    "previous_planning_reference_before_20261218_midday": {
+      "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
       "path": "operations/issues/OPS-829558a6-eeca-4e1e-b7a6-bc381583b595.json",
       "pointer": "/schedule"
     }

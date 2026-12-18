@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c",
   "uuid": "badae455-ceb5-4a3b-8bc0-a70a17d4ca0c",
-  "record_version": 24,
+  "record_version": 25,
   "title": "렉처 알림이 원본 PDF 뷰어로 열려 ATRL 복귀 경로가 없는 문제",
   "type": "notification_navigation",
   "created_at": "2026-11-11T14:40:55Z",
-  "updated_at": "2026-12-17T05:14:01.343552Z",
+  "updated_at": "2026-12-18T04:45:02.797542+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -188,12 +188,34 @@
       "new_direct_completion_evidence": false,
       "next_planning_at": "2026-12-06T13:30:00+09:00",
       "next_signal_review_at": "2026-12-05T18:30:00+09:00"
+    },
+    "previous_current_reference_before_20261218_midday": {
+      "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
+      "pointers": [
+        "/verification",
+        "/schedule",
+        "/next_action",
+        "/observation"
+      ]
+    },
+    "formal_planning_review_20261218_midday": {
+      "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+      "reviewed_at": "2026-12-18T04:45:02.797542+00:00",
+      "public_source": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "scope": "Current issue and accessible shared-record delta; new17 DQB publication paths and saved editorial/PDF QA, narrow mail/provider metadata. No claim to all chats/accounts or a new device/Google Console/security-context audit.",
+      "result": "새 DQB는 렉처 알림/PWA 복귀 경로의 직접 검증이 아니다. 실제 iPhone 렉처 알림→공유 reader→목록/홈 동선과 실제 수신은 미확인으로 유지한다.",
+      "new_direct_completion_evidence": false,
+      "status_priority_owner_authority_and_unfinished_scope_preserved": true,
+      "next_formal_review_at": "2026-12-19T13:30:00+09:00",
+      "next_important_signal_check_at": "2026-12-18T18:30:00+09:00",
+      "original_20261205_missed_goal_preserved": true
     }
   },
   "observation": {
-    "status": "12/3 실제 저녁 한정 재평가: L024의 정상 등록/기존 공개 리더 QA는 인수했으나 실제 iPhone PWA의 렉처 알림→공유 리더→목록/홈 복귀 증거는 없다.",
-    "period": "2026-12-03 actual evening review",
-    "result": "기존 공유 리더/서버·Chrome 복귀 검증을 유지하고 f81의 네 CI 작업·실제 HTTPS/기존ID 보존을 인수했다. 실제 iPhone 렉처 알림→리더→목록/홈의 새 직접 동선 근거와 실제 수신은 확인하지 않았다.",
+    "status": "12/18 정식 재평가: 원래 미완료 범위의 새 직접 완료 근거 없음",
+    "period": "2026-12-18 13:30 KST formal planning reassessment",
+    "result": "새 DQB는 렉처 알림/PWA 복귀 경로의 직접 검증이 아니다. 실제 iPhone 렉처 알림→공유 reader→목록/홈 동선과 실제 수신은 미확인으로 유지한다.",
     "shared_evidence_review_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "checked_at": "2026-11-16T10:03:36.184882Z",
@@ -229,7 +251,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261203T093150Z-7a97da46-8144-4944-81f2-345ddadbbc86.md",
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "공유 리더/서버·Chrome의 기존 복귀 검증을 유지한다. 실제 iPhone 렉처 알림→리더→목록/홈의 새 직접 근거는 없다.",
@@ -261,21 +283,21 @@
     "execution_reference": null,
     "result": "Pages 복구 사본 생성 성공; 실제 롤백·개인 DB 복원은 미실행"
   },
-  "next_action": "12/17 정식 계획에서 L033의 한영 목록·필기 URL·공개 Chrome 책갈피 검수 기록을 재사용할 수 있다. 남은 범위: 실제 iPhone PWA의 렉처 알림→공유 reader→목록/홈 복귀와 실제 알림 수신은 새 직접 근거가 없다. 새 알림을 보내지 않는다. 상태·우선순위·담당·권한은 유지한다. 다음 정식 검토는 기존12/18 13:30, 새 중요 신호는 오늘18:30에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 바꾸거나 같은 검사/배포·테스트 푸시를 반복하지 않는다.",
+  "next_action": "12/18 정식 계획 재평가: 새 DQB는 렉처 알림/PWA 복귀 경로의 직접 검증이 아니다. 실제 iPhone 렉처 알림→공유 reader→목록/홈 동선과 실제 수신은 미확인으로 유지한다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "awaiting_new_physical_device_evidence",
-    "next_scheduled_step_at": "2026-12-18T13:30:00+09:00",
-    "next_review_at": "2026-12-18T13:30:00+09:00",
-    "scheduled_step": "12/17 정식 계획에서 L033의 한영 목록·필기 URL·공개 Chrome 책갈피 검수 기록을 재사용할 수 있다. 남은 범위: 실제 iPhone PWA의 렉처 알림→공유 reader→목록/홈 복귀와 실제 알림 수신은 새 직접 근거가 없다. 새 알림을 보내지 않는다. 상태·우선순위·담당·권한은 유지한다. 다음 정식 검토는 기존12/18 13:30, 새 중요 신호는 오늘18:30에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 바꾸거나 같은 검사/배포·테스트 푸시를 반복하지 않는다.",
-    "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
-    "replan_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
-    "replan_reason": "반복 순연/장기 지연의 기존13:30 계획 재평가다. 새 게시 기술 근거와 원래 미확인을 구분해 상태/P/권한을 유지하고 다음 정식 검토와 새 중요 신호 시각을 연결했다.",
-    "next_review_if_no_new_evidence": "2026-12-18T13:30:00+09:00",
-    "planning_reassessment_at": "2026-12-17T04:38:26.994240Z",
-    "next_planning_reassessment_at": "2026-12-18T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-17T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-19T13:30:00+09:00",
+    "next_review_at": "2026-12-19T13:30:00+09:00",
+    "scheduled_step": "12/18 정식 계획 재평가: 새 DQB는 렉처 알림/PWA 복귀 경로의 직접 검증이 아니다. 실제 iPhone 렉처 알림→공유 reader→목록/홈 동선과 실제 수신은 미확인으로 유지한다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reason": "기존13:30 정식 장기 지연 재평가다. 새 한정 게시/메일/provider 근거를 기존 미완료 조건과 구분해 상태/P/담당/권한은 유지하고 다음 정식 검토와 더 이른 중요 신호 검토만 재배정했다.",
+    "next_review_if_no_new_evidence": "2026-12-19T13:30:00+09:00",
+    "planning_reassessment_at": "2026-12-18T04:45:02.797542+00:00",
+    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-18T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
@@ -283,6 +305,11 @@
     },
     "previous_planning_reference_before_20261217_midday": {
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
+      "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
+      "pointer": "/schedule"
+    },
+    "previous_planning_reference_before_20261218_midday": {
+      "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
       "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
       "pointer": "/schedule"
     }

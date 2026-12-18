@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-09c72a06-388c-4a7a-b46f-22f5bbae3247",
   "uuid": "09c72a06-388c-4a7a-b46f-22f5bbae3247",
-  "record_version": 24,
+  "record_version": 25,
   "title": "당겨서 새로고침할 때 진행 상태를 알아보기 쉽게 표시",
   "type": "사용성 개선 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-17T05:14:01.343552Z",
+  "updated_at": "2026-12-18T04:45:02.797542+00:00",
   "status": "needs_evidence",
   "priority": "P3",
   "source": {
@@ -147,12 +147,34 @@
       "new_direct_completion_evidence": false,
       "next_planning_at": "2026-12-06T13:30:00+09:00",
       "next_signal_review_at": "2026-12-05T18:30:00+09:00"
+    },
+    "previous_current_reference_before_20261218_midday": {
+      "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "path": "operations/issues/OPS-09c72a06-388c-4a7a-b46f-22f5bbae3247.json",
+      "pointers": [
+        "/verification",
+        "/schedule",
+        "/next_action",
+        "/observation"
+      ]
+    },
+    "formal_planning_review_20261218_midday": {
+      "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+      "reviewed_at": "2026-12-18T04:45:02.797542+00:00",
+      "public_source": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "scope": "Current issue and accessible shared-record delta; new17 DQB publication paths and saved editorial/PDF QA, narrow mail/provider metadata. No claim to all chats/accounts or a new device/Google Console/security-context audit.",
+      "result": "새 DQB 과학/조판 QA는 원 당김 제스처·설치앱 조건을 재현하지 않았다. 페이지·PWA/설치모드·실제 문구/연결·iOS·원 제보와 다른 알림 환경의 동일성 근거 없이 needs_evidence/P3를 유지한다.",
+      "new_direct_completion_evidence": false,
+      "status_priority_owner_authority_and_unfinished_scope_preserved": true,
+      "next_formal_review_at": "2026-12-19T13:30:00+09:00",
+      "next_important_signal_check_at": "2026-12-18T18:30:00+09:00",
+      "original_20261205_missed_goal_preserved": true
     }
   },
   "observation": {
-    "status": "12/5 13:30 접근 가능한 새 피드백에 원래 당김의 페이지/설치 모드·문구/연결/iOS 직접 재현 근거가 없었다. 다른 알림 제보의 환경과 같은 조건으로 확정하거나 추측 수정하지 않는다.",
-    "period": "2026-12-05T05:04:16.645244+00:00",
-    "result": "12/5 13:30 접근 가능한 새 피드백에 원래 당김의 페이지/설치 모드·문구/연결/iOS 직접 재현 근거가 없었다. 다른 알림 제보의 환경과 같은 조건으로 확정하거나 추측 수정하지 않는다.",
+    "status": "12/18 정식 재평가: 원래 미완료 범위의 새 직접 완료 근거 없음",
+    "period": "2026-12-18 13:30 KST formal planning reassessment",
+    "result": "새 DQB 과학/조판 QA는 원 당김 제스처·설치앱 조건을 재현하지 않았다. 페이지·PWA/설치모드·실제 문구/연결·iOS·원 제보와 다른 알림 환경의 동일성 근거 없이 needs_evidence/P3를 유지한다.",
     "shared_delta_20261119": {
       "run_reference": "operations/runs/20261119T044245Z-752199ef-dab8-4ae3-bfa8-0e65ac417fc8.md",
       "new_exact_source_or_physical_evidence": false,
@@ -180,7 +202,7 @@
       "result": "공용 변경/지원 인계의 새 직접 근거가 없어 기존 차단 조건과 우선순위를 유지한다. 다음25일11시 재평가하며 새 중요 근거는 받은 기본 회차에서 먼저 판단한다.",
       "next_review_at": "2026-11-25T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261205T043159Z-4f92a1d4-5e77-4c2e-ae83-58ee362dca39.md",
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
     "midday_20261126": {
       "run_reference": "operations/runs/20261126T043248Z-3eb6a539-c950-4c3f-b962-31071b1bab5d.md",
       "result": "새원격/공용기록·접근가능피드백경로에서원래당김동작의페이지/설치모드·문구/연결/iOS재현을확정할새직접근거는없다. 다른알림환경과동일하다고추정하거나구현을착수하지않고needs_evidence/P3를유지한다.",
@@ -213,20 +235,20 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "12/17 정식 계획에서 새 공개 게시/Chrome 검수는 원 제보의 당김 제스처/설치앱 조건을 재현하지 않았다. 남은 범위: 페이지·설치/PWA 모드·실제 문구/연결·iOS 및 원 제보와 다른 알림 환경의 동일성 근거가 없다. 추측 수정·완료 판정 없이 needs_evidence/P3를 유지한다. 상태·우선순위·담당·권한은 유지한다. 다음 정식 검토는 기존12/18 13:30, 새 중요 신호는 오늘18:30에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 바꾸거나 같은 검사/배포·테스트 푸시를 반복하지 않는다.",
+  "next_action": "12/18 정식 계획 재평가: 새 DQB 과학/조판 QA는 원 당김 제스처·설치앱 조건을 재현하지 않았다. 페이지·PWA/설치모드·실제 문구/연결·iOS·원 제보와 다른 알림 환경의 동일성 근거 없이 needs_evidence/P3를 유지한다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "needs_reproduction_evidence",
-    "next_scheduled_step_at": "2026-12-18T13:30:00+09:00",
-    "next_review_at": "2026-12-18T13:30:00+09:00",
-    "scheduled_step": "12/17 정식 계획에서 새 공개 게시/Chrome 검수는 원 제보의 당김 제스처/설치앱 조건을 재현하지 않았다. 남은 범위: 페이지·설치/PWA 모드·실제 문구/연결·iOS 및 원 제보와 다른 알림 환경의 동일성 근거가 없다. 추측 수정·완료 판정 없이 needs_evidence/P3를 유지한다. 상태·우선순위·담당·권한은 유지한다. 다음 정식 검토는 기존12/18 13:30, 새 중요 신호는 오늘18:30에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 바꾸거나 같은 검사/배포·테스트 푸시를 반복하지 않는다.",
-    "run_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
-    "replan_reference": "operations/runs/20261217T043431Z-3b4e249c-ba94-40cd-8d7c-9597f0f6bbc3.md",
-    "replan_reason": "반복 순연/장기 지연의 기존13:30 계획 재평가다. 새 게시 기술 근거와 원래 미확인을 구분해 상태/P/권한을 유지하고 다음 정식 검토와 새 중요 신호 시각을 연결했다.",
-    "planning_reassessment_at": "2026-12-17T04:38:26.994240Z",
-    "next_planning_reassessment_at": "2026-12-18T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-17T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-19T13:30:00+09:00",
+    "next_review_at": "2026-12-19T13:30:00+09:00",
+    "scheduled_step": "12/18 정식 계획 재평가: 새 DQB 과학/조판 QA는 원 당김 제스처·설치앱 조건을 재현하지 않았다. 페이지·PWA/설치모드·실제 문구/연결·iOS·원 제보와 다른 알림 환경의 동일성 근거 없이 needs_evidence/P3를 유지한다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reason": "기존13:30 정식 장기 지연 재평가다. 새 한정 게시/메일/provider 근거를 기존 미완료 조건과 구분해 상태/P/담당/권한은 유지하고 다음 정식 검토와 더 이른 중요 신호 검토만 재배정했다.",
+    "planning_reassessment_at": "2026-12-18T04:45:02.797542+00:00",
+    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-18T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-09c72a06-388c-4a7a-b46f-22f5bbae3247.json",
@@ -234,6 +256,11 @@
     },
     "previous_planning_reference_before_20261217_midday": {
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
+      "path": "operations/issues/OPS-09c72a06-388c-4a7a-b46f-22f5bbae3247.json",
+      "pointer": "/schedule"
+    },
+    "previous_planning_reference_before_20261218_midday": {
+      "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
       "path": "operations/issues/OPS-09c72a06-388c-4a7a-b46f-22f5bbae3247.json",
       "pointer": "/schedule"
     }

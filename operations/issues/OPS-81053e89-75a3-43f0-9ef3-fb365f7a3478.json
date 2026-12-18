@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 22,
+  "record_version": 23,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-17T21:07:52.533319+00:00",
+  "updated_at": "2026-12-18T05:00:53.732106+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -541,25 +541,46 @@
       "formal_target_unchanged": true,
       "new_admin_or_history_implementation_tests": false,
       "old_source_controls_maps_None_preserved": true
+    },
+    "previous_current_reference_before_20261218_midday": {
+      "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+      "pointers": [
+        "/verification/status",
+        "/verification/remaining_limits",
+        "/observation",
+        "/schedule",
+        "/next_action"
+      ]
+    },
+    "midday_20261218_dependency_reassessment": {
+      "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+      "admin_return_boundary_candidate_source": "1898267195c1b22720180dd384f08eb1e7118662",
+      "admin_candidate_source_integrated": false,
+      "bounded_risk_review_complete": true,
+      "no_confirmed_public_blocker": true,
+      "public_6f_reader_H_code_control_bytes_unchanged": true,
+      "prior_v3_A_H_B_C_1564_typed_and_exact_CI_reused": true,
+      "new_history_implementation_or_reconstruction_test": false
     }
   },
   "observation": {
     "status": "fixed_cohort_v3_exact_CI_and_source_integration_preserved_new_delta_observed",
-    "period": "2026-12-16 18:30 round",
-    "result": "정오v3의정확21cee CI·main86cce소스인수와원A/H/B/C·모든typed값보존근거를유지했다. 새렉처20파일은history reader/원H/제어를바꾸지않고접근가능새관련실패도없었다. 같은56검사/독립4군·원판본조회/역변환은반복하지않았다. 전체소비자호환/큰JSON/DEC전체분리·실RAM/토큰/속도효과는미완료다.",
+    "period": "2026-12-18 midday",
+    "result": "새6f 게시의 기존 reader/H·관리 제어 bytes 보존과 관리 반환 경계 후보의 로컬/독립 검증·정확CI 대기를 인계했다. 원v3 A/H/B/C·1,564typed/86cce 및 권한을 보존했고 같은 이관/검사를 반복하지 않았다. 기록18:30은 새 P1 신호와 준비 관리 후보의 최종 대조/인수 뒤 조건부 목표다.",
     "previous_current_reference": {
       "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md"
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "다음12/18 18:30에관리13:30범위검토뒤기록구조의다음명시대상을재개하는잠정목표를유지한다. 같은날13:30호스팅/검색위험과선행변화로슬롯을다시판단한다. 원v3 A/H/B/C·1564typed노드·정확CI/86cce를보존하고같은이관/검사를반복하지않는다.",
+  "next_action": "기존18:30에 새 호스팅/검색 P1 신호와 관리 후보의 최종CI/소형검증·통합 판단을 먼저 확인한 뒤 기록 구조의 다음 명시 대상을 선정·재개한다. 모든 장기 fresh/fit 후속·외부 결정의 종료를 자동 대기로 삼지는 않는다. 원v3 A/H/B/C·1564typed·정확CI/86cce를 보존하고 같은 이관/검사를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
@@ -568,11 +589,11 @@
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
     "next_scheduled_step_at": "2026-12-18T18:30:00+09:00",
     "next_review_at": "2026-12-18T18:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-18T13:30:00+09:00",
-    "scheduled_step": "다음12/18 18:30에관리13:30범위검토뒤기록구조의다음명시대상을재개하는잠정목표를유지한다. 같은날13:30호스팅/검색위험과선행변화로슬롯을다시판단한다. 원v3 A/H/B/C·1564typed노드·정확CI/86cce를보존하고같은이관/검사를반복하지않는다.",
-    "run_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
-    "replan_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
-    "replan_reason": "새벽P1색인모형기각/보고개선과새호스팅위험P1을인수했다. 기존13:30/18:30조건부목표는유지하고같은슬롯의한정위험검토뒤재개한다.",
+    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
+    "scheduled_step": "기존18:30에 새 호스팅/검색 P1 신호와 관리 후보의 최종CI/소형검증·통합 판단을 먼저 확인한 뒤 기록 구조의 다음 명시 대상을 선정·재개한다. 모든 장기 fresh/fit 후속·외부 결정의 종료를 자동 대기로 삼지는 않는다. 원v3 A/H/B/C·1564typed·정확CI/86cce를 보존하고 같은 이관/검사를 반복하지 않는다.",
+    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "replan_reason": "13:30 위험·장기 관찰/주간 재평가와 관리 반환 경계 후보의 검증·정확CI 대기를 반영했다. 기록18:30 조건부 목표는 유지하며 준비 후보의 최종 대조와 다음 범위·검증/통합을 실제 상태에 맞춰 배정한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
@@ -580,7 +601,7 @@
       "next_planning_reassessment_at": "2026-12-15T18:30:00+09:00",
       "scheduled_step": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다."
     },
-    "planning_reassessment_at": "2026-12-17T04:48:44.434801Z",
+    "planning_reassessment_at": "2026-12-18T05:00:53.732106+00:00",
     "previous_current_schedule_before_20261217_midday": {
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
