@@ -6,7 +6,7 @@
     "title": "준리만가설과 AI 수학: 소수 분포의 경계와 증명의 검증",
     "subtitle": "제타함수의 영점과 소수 개수의 오차를 잇는 원리부터 7/8·11/12 원고, 메타플렉틱 형식, Lean 검증과 알고리즘 응용의 범위까지",
     "date": "2026-10-20",
-    "updated": "2026-10-20",
+    "updated": "2026-12-19",
     "category": "AI for Science",
     "tags": [
       "AI Mathematics",
@@ -29,8 +29,8 @@
     "responsible_editor_en": "Hyun-Jung Kim",
     "ai_system": "OpenAI Codex",
     "ai_system_ko": "OpenAI Codex",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_model": "Original model identifier unavailable. Recorded setting for the 19 December 2026 revision was gpt-6.3-astra (reasoning effort ultra).",
+    "ai_model_ko": "초판 모델 식별자 미보존. 2026-12-19 개정 시 기록된 모델 설정은 gpt-6.3-astra (추론 강도 ultra)입니다.",
     "agents": [
       {
         "name": "root",
@@ -56,6 +56,21 @@
         "name": "publish_audit",
         "role": "publication metadata, link, asset and disclosure audit",
         "role_ko": "공개 메타데이터·링크·자산·작성 공개 정보 감사"
+      },
+      {
+        "name": "root (2026-12-19)",
+        "role": "revision, sources, arithmetic and output checks",
+        "role_ko": "개정 집필, 원문·산술·출력 검증"
+      },
+      {
+        "name": "qr_science19 (2026-12-19)",
+        "role": "independent scientific and bibliographic review",
+        "role_ko": "독립 과학·서지 감수"
+      },
+      {
+        "name": "qr_edit19 (2026-12-19)",
+        "role": "independent bilingual editorial review",
+        "role_ko": "한영 설명·문체 독립 감수"
       }
     ],
     "agent_roles": [],
@@ -63,17 +78,19 @@
     "verification_scope": [
       "Quanta 2026-10-19 reporting; the 7/8 and 11/12 manuscripts, family 003 scope, declarations and configurations at openai/math commit 1581d4cbdd69a0faf34b2089614fe2a814316a6a",
       "Euler-product convergence, explicit-formula conditions, exponent extraction, Fiori-Jaskari application bounds, and Mathlib definitions at commit d13f23b723b8a846827a245b89c10fc7d3f11612; no independent full-proof verification or Lean rebuild",
-      "Independent teaching power-factor and normalized-bound calculations; bilingual figures, formulas, PDF metadata, desktop/mobile layout and deployed page/PDF links"
+      "Independent teaching power-factor and normalized-bound calculations; bilingual figures, formulas, PDF metadata, desktop/mobile layout and deployed page/PDF links",
+      "Revised 19 December 2026. We clarified the role of 11/12 in each manuscript, the definition of the Möbius function, the choice of prime elements, the scope of the error bound for arithmetic progressions and the assumption in Miller’s analysis. We inspected code and settings without rebuilding the Lean project or running Comparator. Publication date and evidence cutoff remain 20 October 2026."
     ],
     "verification_scope_ko": [
       "Quanta 2026-10-19 보도·7/8 및 11/12 원고·openai/math 커밋 1581d4cbdd69a0faf34b2089614fe2a814316a6a의 family 003 범위·진술·검증 설정 대조",
       "오일러 곱 수렴 영역·명시적 공식 조건·지수 추출·Fiori–Jaskari 응용 상계·Mathlib 커밋 d13f23b723b8a846827a245b89c10fc7d3f11612의 정의 확인; 원증명 전체의 독립 검증·Lean 재빌드 없음",
-      "교육용 거듭제곱 인자·정규화 상계의 독립 계산·한영 도표와 수식·PDF 메타데이터·데스크톱 및 모바일·공개 본문과 PDF 링크 검사"
+      "교육용 거듭제곱 인자·정규화 상계의 독립 계산·한영 도표와 수식·PDF 메타데이터·데스크톱 및 모바일·공개 본문과 PDF 링크 검사",
+      "2026년 12월 19일 개정. 긴 원고와 단축 원고에서 11/12가 맡는 역할, 뫼비우스 함수의 정의와 소원소의 조건, 산술진행 오차의 적용 범위와 밀러 판정법에 쓰인 가정을 명확히 했다. 공개 코드와 설정을 대조했고 Lean 프로젝트 재빌드와 Comparator 재실행은 하지 않았다. 원 발행일과 근거 기준일은 2026년 10월 20일이다."
     ],
     "primary_sources_checked": true,
     "evidence_cutoff": "2026-10-20",
-    "human_review_level": "topic, writing and public posting explicitly requested; no line-by-line human approval",
-    "human_review_level_ko": "주제·작성·공개 게시 요청 확인; 문장 단위 사람 승인 없음",
+    "human_review_level": "topic, writing and public posting explicitly requested; no line-by-line human approval. No human reader study was conducted for this revision.",
+    "human_review_level_ko": "주제·작성·공개 게시 요청 확인; 문장 단위 사람 승인 없음. 개정판은 별도 사람 독자 평가를 거치지 않았습니다.",
     "disclosure_note_ko": "7/8과 11/12는 서로 다른 원고의 경계이며, 리만가설의 1/2 경계는 해결하지 않습니다. 전문가의 원고 이해·공개 형식화·이 리뷰의 정적 코드 검토와 독립 재실행을 구분합니다. Lean challenge의 자리표시자는 별도 solution의 증명과 다르며, 함수의 극점 관례도 정의까지 대조했습니다. 도표와 수치 예시는 직접 제작한 설명 자료로 실제 영점 측정·완전한 소수 오차의 관측·원증명 재현이 아닙니다. 표지는 내장 imagegen 개념 그림입니다. 실용적 인수분해나 암호 해독 성능을 검증하지 않았습니다.",
     "disclosure_note_en": "The 7/8 and 11/12 boundaries belong to separate manuscripts and do not settle RH's 1/2 boundary. Distinguished expert understanding, published formalization, static code inspection in this review, and independent execution. A placeholder in a Lean challenge is distinct from its separate solution; pole conventions were checked against definitions. Original diagrams and numerical examples are teaching material, not observed zeros, measured complete prime-counting errors or reproductions of the proof. The built-in imagegen cover is conceptual. No practical factoring or cryptanalytic performance was validated."
   },

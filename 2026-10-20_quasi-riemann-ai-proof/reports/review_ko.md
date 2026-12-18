@@ -8,13 +8,13 @@
 
 ## 1. 소수의 위치를 얼마나 정확하게 설명할 수 있을까
 
-2, 3, 5, 7, 11처럼 소수는 간단히 정의되지만, 어디에 얼마나 자주 나타나는지를 정밀하게 설명하는 일은 어렵다. 큰 수로 갈수록 소수가 드물어진다는 평균적 경향은 알려져 있다. 그러나 평균에서 얼마나 벗어날 수 있는지, 특정 나머지를 갖는 소수는 얼마나 고르게 나타나는지를 묻는 순간 문제가 깊어진다.
+소수는 100까지 세면 25개, 1,000까지 세면 168개다. 더 큰 수까지 갈수록 소수가 드물어진다는 사실은 이런 집계에서도 보인다. 그런데 소수를 일일이 세지 않고 그 개수를 어림했다면, 실제 개수와 얼마나 어긋날 수 있을까?
 
-이 질문을 복소함수의 영점 문제로 바꾸는 것이 리만 제타함수다. 영점이 복소평면의 어디에 놓일 수 있는지를 제한하면 소수 분포의 오차도 제한할 수 있다. 리만가설은 모든 비자명 영점이 실수부 1/2인 직선 위에 있다고 주장한다. 준리만가설은 더 약하지만 여전히 강력한 목표다. 영점이 실수부 1에 접근하지 못하도록, 높이와 무관한 고정된 간격을 확보한다. [2,5,6]
+2026년 10월 19일 *Quanta Magazine*의 콘스탄틴 카카에스는 이 질문에 새 답을 제시한 두 원고를 수학자들이 어떻게 읽고 있는지 전했다. 흥미로운 대목은 더 약한 결론을 내놓은 짧은 원고에 관심이 쏠렸다는 점이다. [1]
 
-2026년 10월 19일 Quanta Magazine의 Konstantin Kakaes는 OpenAI가 공개한 준리만가설 원고와 이를 읽는 수학자들의 반응을 보도했다. 이 글이 공유 링크의 원문이다. 공개 자료에는 실수부 7/8의 경계를 주장하는 긴 원고, 사람의 편집을 거친 11/12 대안 원고, 그리고 관련 Lean 형식화가 있다. 전문가들은 주로 짧은 대안 논증을 해석하고 있으며, 긍정적 평가와 상세 검토의 필요성이 함께 제기되고 있다. [1–4]
+OpenAI가 공개한 9월 30일 자 원고는 199쪽이다. 1부에서 리만 제타함수의 비자명 영점이 실수부 11/12보다 오른쪽에 없다는 결론을 얻고, 2부에서 그 경계를 7/8까지 왼쪽으로 옮긴다. [2] 사람이 가독성을 다듬은 10월 5일 자 원고는 49쪽에 걸쳐 11/12까지 가는 별도의 논증을 제시한다. [3,4]
 
-**핵심 성과의 범위는 고정된 영점 배제 영역이다. 리만가설 자체의 1/2 경계는 여전히 남는다.** 이 차이를 이해해야 수론적 파급력과 AI의 역할을 제대로 평가할 수 있다. 아래에서는 원고가 주장하는 수학, 공개 코드로 확인할 수 있는 것, 실제 응용에 추가로 필요한 조건을 나누어 설명한다.
+**소수 개수의 오차를 더 작게 묶으려면 7/8이 유리하다. 논증이 어디서 힘을 얻는지 보려면 11/12부터 읽을 만하다.** 두 수의 공통점은 복소평면에서 아무리 높이 올라가도 경계가 실수부 1 쪽으로 밀리지 않는다는 것이다. 이 고정된 간격이 소수를 셀 때 어떤 차이를 만드는지부터 살펴보자. [2,3,5,6]
 
 ## 2. 제타함수가 소수와 만나는 자리
 
@@ -26,7 +26,7 @@ $$
 \qquad \operatorname{Re}s>1.
 $$
 
-오일러 곱을 전개하면 각 소수의 거듭제곱을 선택하는 조합에서 모든 양의 정수가 나타난다. 정수의 소인수분해가 유일하다는 성질이 이 등식의 배경이다. 따라서 제타함수에는 소수들의 정보가 한꺼번에 담긴다. 다만 위 급수·곱의 통상적인 수렴 등식에는 반드시 \(\operatorname{Re}s>1\)이라는 조건이 붙는다. 나머지 영역은 해석적 연속으로 다루며, \(s=1\)에는 단순극점이 있다. 원 기사의 직관적 설명을 이 조건 없이 옮기면 부정확하다. [5,6]
+오일러 곱의 각 인자를 기하급수로 풀면 12를 만드는 방법은 2의 제곱과 3을 한 번씩 고르고 나머지 인자에서 1을 고르는 것뿐이다. 모든 양의 정수가 이렇게 한 번씩 나타나는 까닭은 소인수분해가 유일하기 때문이다. 위 급수와 곱이 모두 절대수렴하는 범위는 \(\operatorname{Re}s>1\)이다. 이 영역을 넘어 해석적으로 연속한 제타함수는 \(s=1\)에 단순극점을 갖는다. [5,6]
 
 음의 짝수 −2, −4, …에 있는 영점은 자명한 영점이다. 관심의 중심인 비자명 영점은 \(0<\operatorname{Re}s<1\)인 임계띠에 놓인다. 리만가설은 그 위치를 띠의 중심선 하나로 좁힌다. 준리만가설은 어떤 고정된 \(\theta<1\)를 찾아 오른쪽 반평면에서 영점을 배제한다.
 
@@ -44,21 +44,21 @@ $$
 | 7/8 원고 | [1/8, 7/8] | 더 강한 원고의 주장·공개 형식화 대상 |
 | 리만가설 | 정확히 1/2 | 이번 결과가 해결하지 않은 가설 |
 
-7/8은 11/12보다 작다. 오른쪽 경계를 더 왼쪽으로 옮기므로 7/8 결과가 더 강하다. 영점이 없다는 주장은 경계보다 엄격히 오른쪽인 열린 반평면에 관한 것이다. 경계선 자체의 영점까지 배제했다고 읽어서는 안 된다.
+가령 실수부가 0.9인 비자명 영점이 있다고 가정하자. 0.9는 11/12보다 작고 7/8보다 크다. 따라서 이 가상의 영점은 짧은 원고의 경계 안에 들지만 긴 원고의 경계 밖에 놓인다. 실수부가 정확히 7/8이라면 긴 원고의 부등식도 그 영점을 배제하지 않는다.
 
-<figure><img src="zero_regions_ko.svg" alt="11/12 및 7/8 원고의 영점 후보 영역과 리만가설의 실수부 1/2 직선을 비교하는 도식"><figcaption>제타함수의 비자명 영점이 남을 수 있는 영역을 비교한 설명 도표. 실제 영점을 측정하거나 수치 탐색해 찍은 그림이 아니다. 대칭을 적용한 띠의 경계는 포함하며, RH 선은 아직 가설이다. [2,3,5]</figcaption></figure>
+<figure><img src="zero_regions_ko.svg" alt="11/12 및 7/8 원고의 영점 후보 영역과 리만가설의 실수부 1/2 직선을 비교하는 도식"><figcaption>제타함수의 비자명 영점이 남을 수 있는 영역을 비교한 설명 도표. 실제 영점을 측정하거나 수치 탐색해 찍은 그림이 아니다. 대칭을 적용한 띠의 경계는 포함하며, 모든 비자명 영점이 중심선에 놓인다는 것이 리만가설이다. [2,3,5]</figcaption></figure>
 
 ## 3. 복소평면의 경계가 소수 개수의 오차가 되는 이유
 
 \(x\) 이하 소수의 개수를 \(\pi(x)\)라 하자. 소수정리는 \(\pi(x)\)가 \(x/\log x\)와 점근적으로 같다고 말한다. 더 정밀한 평균 근사에는 \(\operatorname{Li}_2(x)=\int_2^x dt/\log t\)를 쓴다. 여기서 로그는 자연로그다.
 
-관계를 보기 편하게 만드는 함수가 Chebyshev의 \(\psi(x)\)다. 소수뿐 아니라 소수의 거듭제곱에도 가중치를 준다.
+제타함수의 영점이 이 어림값과 어떻게 연결되는지는 체비쇼프 함수 \(\psi(x)\)에서 가장 잘 드러난다. 이 함수는 소수와 그 거듭제곱에 가중치를 붙여 더한다. 예를 들어 10까지 셀 때 2, 4, 8은 각각 2의 자연로그를 한 번씩 보탠다. 3과 9도 같은 방식으로 3의 자연로그를 두 번 보탠다.
 
 $$
 \psi(x)=\sum_{p^k\le x}\log p.
 $$
 
-제타함수의 명시적 공식은 이 합을 주항 \(x\)와 영점들이 만드는 진동 항으로 연결한다. 예를 들어 \(x>1\)에서 점프의 양쪽 값을 평균한 \(\psi_0(x)\)를 사용하면 다음 구조를 얻는다. 영점 합은 비자명 영점을 중복도와 함께 세며 허수부의 높이를 대칭적으로 늘리는 극한으로 해석한다. [5,6]
+이 합에서 매끄럽게 증가하는 주항 \(x\)를 빼면 영점들이 만드는 진동과 두 보정항이 남는다. 아래 명시적 공식에서 \(x>1\)이 소수의 거듭제곱과 일치할 때는 점프 직전과 직후의 평균을 쓴다. 그 밖에서는 원래 합과 같은 이 함수를 \(\psi_0(x)\)라 쓴다. 비자명 영점은 중복도만큼 세고, 합의 위아래 높이를 대칭으로 늘려 극한을 취한다. [5,6]
 
 $$
 \psi_0(x)=x-\sum_{\rho}\frac{x^{\rho}}{\rho}
@@ -67,41 +67,41 @@ $$
 
 영점 하나를 \(\rho=\beta+i\gamma\)라 쓰면 \(x^\rho=x^\beta e^{i\gamma\log x}\)다. 실수부 \(\beta\)가 진동의 크기 증가율을 정한다. 주항 \(x\)로 나누었을 때 이 항의 크기는 \(x^{\beta-1}/|\rho|\)다. \(\beta\)를 1에서 고정된 거리만큼 떼어 놓으면, 그 증가율을 주항보다 작게 제한할 수 있다.
 
-전체 오차를 얻으려면 모든 영점의 합과 절단 오차 등을 제어해야 한다. 따라서 이 한 항의 관찰을 곧바로 완전한 소수정리 오차식으로 쓰지는 않는다. 고정된 \(1/2\le\theta<1\)에 대해 모든 비자명 영점이 \(\operatorname{Re}\rho\le\theta\)를 만족하면, 임의의 \(\varepsilon>0\)에 대해 다음이 성립한다. [6]
+영점 하나의 기여가 작아져도 더할 항은 무한히 많다. 높이에 따라 영점의 수가 얼마나 늘어나는지 추정하고, 합을 유한한 높이에서 끊을 때 생기는 오차까지 다스려야 한다. 이 표준 추정을 쓰면 고정된 \(1/2\le\theta<1\)에 대해 모든 비자명 영점이 \(\operatorname{Re}\rho\le\theta\)를 만족할 때 임의의 \(\varepsilon>0\)에 대해 소수 개수 자체에 다음 결과를 얻는다. [6]
 
 $$
 \pi(x)=\operatorname{Li}_2(x)
 +O_{\theta,\varepsilon}\!\left(x^{\theta+\varepsilon}\right).
 $$
 
-\(O_{\theta,\varepsilon}\)는 상계에 들어가는 상수가 고정한 \(\theta\)와 \(\varepsilon\)에 의존할 수 있다는 뜻이다. \(\varepsilon=0\)을 그대로 넣는 표기가 아니다. RH가 주는 더 강한 고전적 오차 \(O(\sqrt{x}\log x)\)와도 구분해야 한다. 고정된 작은 양의 \(\varepsilon<1-\theta\)를 택하면 오차의 거듭제곱이 1보다 작아진다는 점이 준리만 결과의 큰 변화다.
+\(O_{\theta,\varepsilon}\)는 상계에 들어가는 상수가 고정한 \(\theta\)와 \(\varepsilon\)에 의존할 수 있다는 뜻이다. \(\varepsilon=0\)을 그대로 넣는 표기가 아니다. RH가 주는 더 강한 고전적 오차 \(O(\sqrt{x}\log x)\)와도 구분해야 한다. 고정된 작은 양의 \(\varepsilon<1-\theta\)를 택하면 오차 상계에서 x의 지수 θ + ε가 1보다 작아진다.
 
 <figure><img src="prime_error_ko.svg" alt="실수부 지수 11/12, 7/8, 1/2에 대응하는 x의 거듭제곱 성장인자를 로그 눈금으로 비교한 그래프"><figcaption>리뷰가 직접 계산한 순수 거듭제곱 인자 \(x^{\beta-1}\)의 비교. 영점 높이에 따른 인자, 상수·로그·\(\varepsilon\)와 여러 영점의 합을 포함하지 않으므로 실제 \(\pi\) 또는 \(\psi\)의 오차상계나 측정값이 아니다.</figcaption></figure>
 
-## 4. 제타함수 하나를 더 큰 가족 속에 넣다
+## 4. 4로 나눈 나머지가 1인 소수만 세려면
 
-새 원고의 명제는 제타함수 하나보다 넓다. 7/8 원고는 모든 Dirichlet \(L\)-함수와 \(K=\mathbb Q(\sqrt{-3})\) 위의 유한 차수 Hecke \(L\)-함수에 같은 경계를 주장한다. 주특성에 대응하는 \(s=1\)의 극점은 허용한다. 11/12 원고도 같은 계열에서 더 약한 경계를 제시한다. 모든 수체나 모든 자동형 \(L\)-함수에 대한 일반화 리만가설을 증명한 것은 아니다. [2,3]
+새 원고의 명제는 제타함수 하나보다 넓다. 7/8 원고는 모든 디리클레 \(L\)-함수와 \(K=\mathbb Q(\sqrt{-3})\) 위의 유한 차수 헤케 \(L\)-함수에 같은 경계를 주장한다. 주특성에 대응하는 \(s=1\)의 극점은 허용한다. 11/12 원고도 같은 계열에서 더 약한 경계를 제시한다. 모든 수체나 모든 자동형 \(L\)-함수에 대한 일반화 리만가설을 증명한 것은 아니다. [2,3]
 
-Dirichlet 특성 \(\chi\)는 나머지류의 곱셈 구조를 복소수 값으로 표현하는 주기적 함수다. 그 가중치를 넣으면, 처음에는 수렴 영역에서 다음을 얻는다.
+디리클레 특성 \(\chi\)는 나머지류의 곱셈 구조를 복소수 값으로 표현하는 주기적 함수다. 그 가중치를 넣으면, 처음에는 수렴 영역에서 다음을 얻는다.
 
 $$
 L(s,\chi)=\sum_{n=1}^{\infty}\frac{\chi(n)}{n^s},
 \qquad \operatorname{Re}s>1.
 $$
 
-이런 가중치를 조합하면 \(q\)로 나눈 나머지가 \(a\)인 소수를 골라낼 수 있다. 예를 들어 1, 5, 9, …처럼 나머지가 정해진 수열에서 소수가 얼마나 나타나는지를 다룬다. 단, 소수 분포를 논하는 표준적인 나머지류 조건은 \(\gcd(a,q)=1\)이다. 나머지류를 분리하는 함수와 그 \(L\)-함수의 영점이 연결되므로, 함수족 전체의 균일한 경계는 응용 범위를 넓힌다.
+홀수인 소수를 4로 나누면 나머지는 1 또는 3이다. 한 특성은 두 부류 모두에 1을 주고, 다른 특성은 각각 1과 −1을 준다. 두 특성 모두 짝수에는 0을 준다. 두 가중치의 평균을 내면 첫 부류에만 1이 남는다. 5, 13, 17은 남고 3, 7, 11은 빠진다. 일반적으로 \(q\)로 나눈 나머지가 \(a\)이고 \(\gcd(a,q)=1\)인 소수를 고를 때도 특성을 조합한다. 나머지별 소수 개수의 오차에는 이 특성들에 대응하는 여러 \(L\)-함수의 영점이 함께 관여한다. [3,6]
 
-여기서 \(\mathbb Q(\sqrt{-3})\)는 유리수에 \(\sqrt{-3}\)을 더한 수체다. 그 안의 Eisenstein 정수와 3차·6차 잉여 특성이 증명에서 중요한 무대를 이룬다. Hecke \(L\)-함수는 이런 수체의 산술을 담는 더 일반적인 틀이다. 독자가 모든 정의를 먼저 익힐 필요는 없지만, **함수 하나의 영점을 직접 추적하는 대신 연관된 가족과 평균을 활용한다**는 접근은 기억할 만하다.
+증명에서는 유리수에 \(\sqrt{-3}\)을 첨가한 수체 \(\mathbb Q(\sqrt{-3})\)로 무대를 옮긴다. 이 수체의 정수인 아이젠슈타인 정수에는 3차와 6차 잉여 특성을 쓸 수 있다. 헤케 \(L\)-함수는 이런 수체에서도 특성으로 가중한 산술 정보를 담는다. 짧은 원고에서 특히 눈여겨볼 것은 **6차 특성이 여섯제곱에서 어떻게 단순해지는가**다. [3]
 
-## 5. 기존 도구를 어떻게 연결했는가
+## 5. 여섯제곱을 골라 11/12를 얻는 과정
 
-이 절은 사람이 편집한 11/12 원고 §2의 논증 구조를 설명한다. 전체 증명을 재현하는 것은 아니다. 핵심은 Möbius 계수가 들어간 합에서 충분한 상쇄를 얻고, 이를 \(L\)-함수의 영점 배제로 옮기는 것이다. Möbius 함수 \(\mu(n)\)는 제곱인수를 가진 정수에서는 0, 서로 다른 소인수가 \(r\)개인 정수에서는 \((-1)^r\)이다. 제타함수 역수의 Dirichlet 급수에 나타나므로 영점 문제와 연결된다. [3,6]
+영점을 찾는 문제를 뒤집어 보자. \(L\)-함수에 영점이 있으면 그 역수에는 극점이 생긴다. 제타함수의 경우 역수를 디리클레 급수로 펼쳤을 때의 계수가 뫼비우스 함수 \(\mu(n)\)다. 양의 정수 n이 어떤 소수의 제곱으로 나누어떨어지면 그 값은 0이다. 그렇지 않고 서로 다른 소인수가 \(r\)개면 \((-1)^r\)이다. 11/12 원고의 2절은 이런 계수들이 합 안에서 얼마나 상쇄되는지를 이용해 역수에 극점이 생길 수 있는 범위를 좁힌다. [3,6]
 
-먼저 Eisenstein 정수에서 6차 특성으로 꼬인 Möbius 합의 가족을 만든다. ‘꼬임’은 항마다 산술적 위상 가중치를 넣는다는 뜻이다. 개별 합의 절댓값을 따로 더하는 대신, 가족 전체의 평균제곱에서 상쇄를 찾는다. Poisson 합산과 Gauss–Jacobi 관계가 이를 3차 Gauss 합과 연결한다. [3]
+아이젠슈타인 정수에서 6차 특성으로 각 항의 위상을 바꿔 여러 뫼비우스 합을 만든다. 각 합 안에서 상쇄가 얼마나 일어났는지 보려고 원소 u를 바꿔 가며 합의 절댓값을 제곱해 더한다. 이 평균제곱을 추정하는 과정에서 푸아송 합산과 가우스–야코비 관계를 거치면 3차 가우스 합이 나타난다. [3]
 
-그 계수는 Kubota의 3차 메타플렉틱 세타 함수의 Fourier 계수로 해석된다. 메타플렉틱 형식은 여기서 서로 다른 합산 표현을 연결하는 변환 법칙을 제공한다. 세타의 Voronoi형 변환을 거치면 6차 특성의 세제곱인 2차 특성이 나타나고, 여러 2차 특성에 대한 합을 함께 제한하는 quadratic large sieve를 쓸 수 있다. 변환에 필요했던 세제곱 인자는 Möbius 반전으로 제거하며, 나머지 항은 추가 Poisson 변환과 재귀로 제어한다. 이 재귀와 나머지 추정이 논증의 어려운 부분이다. [3,7]
+이 3차 가우스 합은 Kubota의 3차 메타플렉틱 세타 함수의 푸리에 계수로 해석된다. 메타플렉틱 형식은 여기서 서로 다른 합산 표현을 연결하는 변환 법칙을 제공한다. 세타의 Voronoi형 변환을 거치면 6차 특성의 세제곱인 2차 특성이 나타나고, 여러 2차 특성에 대한 합을 함께 제한하는 이차 대형 체 부등식(quadratic large sieve)을 쓸 수 있다. 변환에 필요했던 세제곱 인자는 뫼비우스 반전으로 제거하며, 나머지 항은 추가 푸아송 변환과 재귀로 제어한다. 이 재귀와 나머지 추정이 논증의 어려운 부분이다. [3,7]
 
-지수 11/12가 나오는 마지막 계산은 비교적 짧게 볼 수 있다. 여기서는 정수의 Möbius 함수를 소아이디얼 분해에 따라 확장한 \(\mu_K\)를 사용한다. 고정한 유한 차수 Hecke 특성 \(\nu\), 매끄럽고 지지가 콤팩트한 가중함수 \(W\), \(u\in\mathcal O_K\)에 대해 다음 합을 생각한다. [3]
+지수 11/12가 나오는 마지막 계산은 비교적 짧게 볼 수 있다. 여기서는 정수의 뫼비우스 함수를 소아이디얼 분해에 따라 확장한 \(\mu_K\)를 사용한다. 고정한 유한 차수 헤케 특성 \(\nu\), 양의 실수축에 콤팩트한 지지를 갖는 매끄러운 가중함수 \(W\), \(u\in\mathcal O_K\)에 대해 다음 합을 생각한다. [3]
 
 $$
 A_u(D)=\sum_{\mathfrak n}
@@ -109,7 +109,7 @@ A_u(D)=\sum_{\mathfrak n}
 W\!\left(\frac{N\mathfrak n}{D}\right).
 $$
 
-합은 2, 3 및 \(\nu\)의 도체와 서로소인 0이 아닌 정수 아이디얼에 걸치며, \(\chi_{\mathfrak n}(u)\)는 6차 잉여 특성이다. \(N\)은 대수적 노름이고 \(H\)는 가족의 크기 제한이다. \(D\ge2\), \(0<\vartheta\le1/10\), \(\varepsilon>0\)에서 원고의 평균제곱 상계는 다음과 같다. \(\ll\)의 숨은 상수는 \(\nu,W,\vartheta,\varepsilon\)에 의존할 수 있다.
+합은 2, 3 및 \(\nu\)의 도체와 서로소인 0이 아닌 정수 아이디얼에 걸치며, \(\chi_{\mathfrak n}(u)\)는 6차 잉여 특성이다. \(N\)은 대수적 노름이고 \(H\)는 합에 넣을 원소의 노름 상한이다. \(D\ge2\), \(0<\vartheta\le1/10\), \(\varepsilon>0\)에서 원고의 평균제곱 상계는 다음과 같다. \(\ll\)의 숨은 상수는 \(\nu,W,\vartheta,\varepsilon\)에 의존할 수 있다.
 
 $$
 \sum_{0<N(u)\le H}|A_u(D)|^2
@@ -117,20 +117,20 @@ $$
 \qquad H=D^{1+\vartheta}.
 $$
 
-\(u=p^6\)인 행에서는 6차 특성이 대부분 1이 되어 \(A_1(D)\)와 비교할 수 있다. 노름이 \(H^{1/6}\) 규모인 소수 \(p\)들을 이용하면 다음 상계가 나온다.
+이제 \(u=p^6\)인 항을 고른다. 소아이디얼의 생성원인 아이젠슈타인 소원소 \(p\)는 3으로 나눈 나머지가 1이 되게 택한다. 이 소원소가 합의 아이디얼을 나누지 않으면 6차 특성값은 1이고, 나누면 0이다. 따라서 빠지는 항만 따져 보면 \(A_1(D)\)와 비교할 수 있다. Y를 \(H^{1/6}\)로 놓고 노름이 Y/2보다 크고 Y 이하인 소원소들에 대해 비교하면 다음 식을 얻는다. [3]
 
 $$
 |A_1(D)|^2
 \ll D^{1+\varepsilon}H^{5/6}+D^2H^{-1/3}.
 $$
 
-\(\vartheta>0\)를 작게 택하면 첫 항의 지수는 11/6에 임의로 작은 양을 더한 값이고, 제곱근을 취해 \(D^{11/12+\varepsilon}\) 형태를 얻는다. 여기서 \(\varepsilon\)은 작은 손실을 흡수하도록 다시 잡을 수 있다. 이 계산이 짧다고 해서 평균제곱 추정 자체가 쉬운 것은 아니다. 7/8 원고는 더 긴 모멘트·보상 인자 논증을 사용하므로, 위 두 줄을 조금 조정하면 7/8까지 나온다고 해석해서도 안 된다.
+\(\vartheta>0\)를 작게 택하고 손실도 작게 잡으면 첫 항에서 D의 지수는 1에 5/6을 더한 11/6에 가까워진다. 둘째 항의 지수는 5/3보다 작다. 제곱근을 취하면 \(D^{11/12+\varepsilon}\) 꼴의 상계를 얻는다. 여기서 \(\varepsilon\)은 작은 손실을 흡수하도록 다시 잡았다. 이 상계 덕분에 합의 멜린 변환은 실수부 11/12보다 오른쪽에서 정칙이다. 그곳에 영점이 있다면 역수의 극점이 사라지지 않도록 가중함수를 고를 수 있으므로 모순이 생긴다. 긴 원고는 7/8로 더 나아가기 위해 모멘트와 보상 인자를 다루는 별도의 논증을 전개한다. [2,3]
 
-선행연구의 역할도 정확히 구분해야 한다. Dunn–Radziwiłł의 *Bias in cubic Gauss sums: Patterson’s conjecture*는 2021년 프리프린트, 2024년 Annals 논문이다. 2022년은 Quanta가 관련 연구를 보도한 해다. 그 연구의 소수에 대한 점근식은 GRH 조건부이지만, 이번 원고가 가져오는 세타의 전개·합산 공식은 무조건부 도구다. 조건부 최종 결론을 전제로 준리만가설을 증명하는 순환논증이라고 설명하면 원고의 논리와 다르다. [2,7]
+이 대목에서 선행연구의 어떤 부분을 빌렸는지도 중요하다. Dunn과 Radziwiłł의 2024년 논문에서 소수에 대한 점근식은 일반화 리만가설(GRH)을 가정한다. 준리만 원고가 쓰는 세타 함수의 전개와 합산 공식은 그 가정 없이 성립한다. 같은 논문의 두 결과에 서로 다른 조건이 붙어 있다. [2,7]
 
 ## 6. 소수 분포 연구에는 무엇이 달라질까
 
-실용적인 첫 변화는 정량적인 오차식이다. Fiori–Jaskari의 후속 연구는 비자명 영점의 실수부가 7/8 이하라는 조건을 결합해 다음의 명시적 상계를 제시한다. 여기서 \(\psi\)는 앞서 정의한 가중 소수 합이며, 로그는 자연로그다. [8]
+지수의 차이가 실제 계산에서 얼마나 클까. 피오리와 야스카리의 10월 8일 개정 원고는 제타함수의 모든 비자명 영점이 실수부 7/8 이하에 있다는 가정 아래, 앞서 본 가중 소수 합 \(\psi\)의 오차에 다음 상계를 준다. 로그는 자연로그다. [8]
 
 $$
 |\psi(x)-x|
@@ -138,87 +138,87 @@ $$
 +0.02636425\,x^{7/8},\qquad x\ge21.
 $$
 
-이 식은 ‘어떤 상수가 있다’에서 더 나아가 계산에 넣을 계수와 적용 범위를 준다. 리뷰에서 우변을 \(x\)로 나누어 계산하면 \(x=10^{12}\)에서 약 0.03850, \(x=10^{24}\)에서 약 0.0001770이다. 이는 각각 약 3.85%, 0.0177%의 상대오차 상계이며 실제 오차를 측정한 값이 아니다. 후속 논문은 7/8 결과를 가정한 귀결로 제시하며, 원증명 전체의 독립 검증을 뜻하지는 않는다. 또한 \(\psi(x)\)의 상계와 \(\pi(x)\)의 상계를 같은 식으로 취급할 수 없다.
+우변을 \(x\)로 나누어 계산해 보니 \(x=10^{12}\)에서는 약 0.03850, \(x=10^{24}\)에서는 약 0.0001770이었다. 백분율로는 약 <strong>3.85%와 0.0177%</strong>다. 두 값은 각각 \(\psi(x)\)가 주항에서 벗어날 수 있는 상대적 크기의 상한을 반올림한 수치다. 실제로 소수를 세어 오차를 측정하지 않았고, 소수 개수 \(\pi(x)\)에는 이 식을 그대로 쓸 수 없다.
 
-두 번째 변화는 산술진행의 소수다. 11/12 원고 Corollary 1.2는 \(\pi(x;q,a)\)와 \(\operatorname{Li}_2(x)/\varphi(q)\)의 차이에 \(x^{11/12}\log x\) 규모의 균일한 절대오차 상계를 주장한다. \(\varphi(q)\)는 \(q\)와 서로소인 나머지류의 수다. 주항에 \(1/\varphi(q)\)가 있으므로 \(q\)가 커지면 주항이 작아질 수 있다. 따라서 모든 \(q\le x\)에서 상대오차까지 작다는 뜻은 아니다. [3]
+4로 나눈 나머지가 1인 소수의 예로 돌아가자. 11/12 원고의 따름정리 1.2는 일반적인 산술진행에서 소수 개수 \(\pi(x;q,a)\)와 주항 \(\operatorname{Li}_2(x)/\varphi(q)\)의 차이의 절댓값을 \(x^{11/12}\log x\)의 상수배로 제한한다. x가 2 이상이고 1 ≤ q ≤ x이며 a와 q가 서로소일 때 같은 상수를 쓸 수 있고, 그 상수는 원리상 계산할 수 있다. \(\varphi(q)\)는 \(q\)와 서로소인 나머지류의 수로, 4의 경우 2다. 주항에는 \(1/\varphi(q)\)가 곱해져 있어 \(q\)가 커지면 주항이 작아질 수 있다. 이 때문에 모든 \(q\le x\)에서 절대오차를 같은 식으로 제한해도 상대오차까지 고르게 작다고 보장할 수는 없다. [3]
 
-세 번째는 Landau–Siegel 예외적 영점 문제다. 실수 Dirichlet 특성의 \(L\)-함수에 실수부 1에 지나치게 가까운 실수 영점이 있을 가능성은 여러 수론적 추정의 효과성을 어렵게 했다. 공개 형식화 범위에는 원시 비주특성인 실수 Dirichlet 특성 \(\chi\)의 도체 \(q\ge3\)와 그 \(L\)-함수의 실수 영점 \(0<\beta<1\)에 대해, 하나의 상수 \(c>0\)로 \(1-\beta\ge c/\log q\)를 얻는 진술도 포함된다. 이는 모든 실수 영점을 없앤다는 뜻이 아니며, 해당 문서에는 \(c\)의 명시적 값도 없다. [9]
+같은 경계는 란다우–지겔 예외적 영점 문제에도 영향을 준다. 실수 디리클레 특성의 \(L\)-함수에 실수부 1에 지나치게 가까운 실수 영점이 있을 가능성은 여러 수론적 추정의 효과성을 어렵게 했다. 공개 형식화 범위에는 원시 비주특성인 실수 디리클레 특성 \(\chi\)의 도체 \(q\ge3\)와 그 \(L\)-함수의 실수 영점 \(0<\beta<1\)에 대해, 하나의 상수 \(c>0\)로 \(1-\beta\ge c/\log q\)를 얻는 진술도 포함된다. 이는 모든 실수 영점을 없앤다는 뜻이 아니며, 해당 문서에는 \(c\)의 명시적 값도 없다. [9]
 
-따라서 응용 논문을 읽을 때는 어떤 함수족의 어떤 경계를 사용하는지, 상수가 명시적·유효한지, 변수 범위가 어디까지인지 확인해야 한다. 짧은 소수 구간에 대한 귀결이 나온다는 사실만으로 기존 최고 기록보다 짧은 구간을 얻었다고 할 수도 없다. 다른 방법이 이미 더 강한 특정 구간 결과를 줄 수 있기 때문이다.
+절대오차와 상대오차의 차이는 소수를 아주 짧은 구간에서 셀 때도 드러난다. 구간 양 끝에서 각각 소수 개수를 어림한 다음 두 값을 빼면 주항은 작아지지만, 양 끝의 오차가 그만큼 줄어든다는 보장은 없다. 영점의 경계를 좁히는 일과 가장 짧은 구간에서 소수를 찾는 일 사이에는 이처럼 간극이 남는다.
 
-## 7. Lean이 확인하는 것과 사람이 확인할 것
+## 7. Lean의 정리에서 1을 찾아보면
 
-형식 증명에서는 정리의 진술과 논리적 추론을 코드로 표현하고, 작은 검증 핵심인 커널이 증명 항의 타당성을 검사한다. 모델이 자연어로 ‘증명했다’고 말하는 것보다 강한 검증 수단이지만, 어떤 명제를 어떤 정의 아래에서 검사했는지를 함께 봐야 한다. [10,15]
+공개된 Lean 코드에서 제타함수의 7/8 경계를 찾아보면 눈에 띄는 점이 있다. 극점인 1을 빼라는 조건이 보이지 않는다. Lean의 커널은 코드로 적은 명제와 증명 항이 맞는지 검사한다. 그래서 종이에 적은 정리와 대조할 때는 먼저 코드가 제타함수를 어떻게 정의하는지 읽어야 한다. [9,10]
 
-가족 003의 공개 범위 문서는 제타함수·모든 Dirichlet 특성·지정한 Hecke 함수족의 7/8 경계와 예외적 실수 영점 간격을 구분한다. 원고의 뒤쪽 응용 전체를 형식화했다고 하지는 않는다. 저장소의 Comparator 설정은 공개된 문제 진술과 별도 solution 모듈의 정리를 비교하고, 허용된 공리 등의 조건을 검사하도록 구성된다. [9,15]
+저장소의 003번 묶음은 제타함수, 디리클레 함수족, 앞서 본 헤케 함수족의 7/8 경계와 예외적 실수 영점의 간격을 형식화 대상으로 밝힌다. 짧은 원고의 별도 논증과 긴 원고 후반의 응용은 이 목록에 없다. Comparator는 비교 기준으로 주어진 명제와 풀이 모듈의 정리를 대조하고 어떤 공리를 썼는지 검사한다. [9,11]
 
-여기서는 두 파일의 역할을 혼동하기 쉽다. `QuasiRiemannHypothesis.lean`이라는 challenge 파일에는 `sorry`가 있다. 이것은 비교할 문제 진술의 자리표시자이며 실제 증명은 별도 solution 모듈에 연결되어 있다. 이 파일 하나만 보고 증명이 비어 있다고 결론 내릴 수 없다. 반대로 별도 모듈이 있다는 것만으로 독립 재검증이 끝났다고 할 수도 없다.
+비교 기준인 `QuasiRiemannHypothesis.lean`의 `sorry`는 풀이가 들어갈 자리를 표시한다. 실제로 어느 증명을 대조할지는 설정 파일이 알려 준다. 이 경우 풀이 모듈로 `OAI.NumberTheory.DirichletL.Nonvanishing`을 지정했다. [9,11]
 
-확인한 Comparator 설정은 `propext`, `Quot.sound`, `Classical.choice`를 허용공리로 열거하며, 해당 설정의 `enable_nanoda`는 false다. 마지막 값은 추가 커널 옵션의 설정값이지, 기본 Lean 검사가 없다는 뜻이 아니다. 저장소의 `review.status: unchecked` 역시 검토 메타데이터이며 그것만으로 커널 검사가 실패했다고 해석할 수 없다. 이 리뷰는 공개 진술·정의·연결 경로를 읽어 확인했으며, 전체 라이브러리를 깨끗한 환경에서 다시 빌드하거나 Comparator를 독립 실행하지는 않았다. [9,10,15]
+확인한 Comparator 설정은 `propext`, `Quot.sound`, `Classical.choice`를 허용공리로 열거하며, 해당 설정의 `enable_nanoda`는 false다. 마지막 값은 추가 커널 옵션의 설정값이지, 기본 Lean 검사가 없다는 뜻이 아니다. 저장소의 `review.status: unchecked` 역시 검토 메타데이터이며 그것만으로 커널 검사가 실패했다고 해석할 수 없다. 이 리뷰는 공개 진술·정의·연결 경로를 읽어 확인했으며, 전체 라이브러리를 깨끗한 환경에서 다시 빌드하거나 Comparator를 독립 실행하지는 않았다. [9,10,11]
 
-<figure><img src="proof_path_ko.svg" alt="자연어 정리에서 형식 진술과 정의를 검토하고 별도 증명을 커널로 검사한 뒤 수학적 이해와 응용을 확인하는 과정"><figcaption>공개 저장소의 구성과 형식 검증의 역할을 재구성한 도식. 이 리뷰에서 전체 Lean 재빌드를 실행했다는 기록이나 증명 발견 과정의 실행 로그가 아니다. [9,10,15]</figcaption></figure>
+<figure><img src="proof_path_ko.svg" alt="자연어 정리에서 형식 진술과 정의를 검토하고 별도 증명을 커널로 검사한 뒤 수학적 이해와 응용을 확인하는 과정"><figcaption>공개 저장소의 구성과 형식 검증의 역할을 재구성한 도식. 이 리뷰에서 전체 Lean 재빌드를 실행했다는 기록이나 증명 발견 과정의 실행 로그가 아니다. [9,10,11]</figcaption></figure>
 
 ### 극점인 1에도 함수 값이 있는 이유
 
-구체적인 예를 보자. 수학의 제타함수는 \(s=1\)에서 극점을 가지지만, Mathlib의 `riemannZeta : ℂ → ℂ`는 모든 복소수에 값을 주는 총함수다. 사용한 라이브러리 버전은 그 점에 다음의 특별한 값을 부여한다. \(\gamma\)는 Euler–Mascheroni 상수다. [11]
+구체적인 예를 보자. 수학의 제타함수는 \(s=1\)에서 극점을 가지지만, Mathlib의 `riemannZeta : ℂ → ℂ`는 모든 복소수에 값을 주는 총함수다. 사용한 라이브러리 버전은 그 점에 다음의 특별한 값을 부여한다. \(\gamma\)는 Euler–Mascheroni 상수다. [12]
 
 $$
 \texttt{riemannZeta}(1)
 =\frac{\gamma-\log(4\pi)}{2}\ne0.
 $$
 
-이는 해석적 제타함수의 발산을 없앴다는 뜻이 아니다. 코드의 함수를 전체 입력에 정의하기 위한 관례다. 실제 solution 경로는 \(s=1\)을 별도 분기로 처리하고, 나머지 경우에는 Dirichlet \(L\)-함수의 비영점 정리를 적용한다. 따라서 challenge에 \(s\ne1\) 조건이 없다는 이유만으로 잘못된 정리라고 판단하면 안 된다. [11]
+이는 해석적 제타함수의 발산을 없앴다는 뜻이 아니다. 코드의 함수를 전체 입력에 정의하기 위한 관례다. 실제 solution 경로는 \(s=1\)을 별도 분기로 처리하고, 나머지 경우에는 디리클레 \(L\)-함수의 비영점 정리를 적용한다. 따라서 challenge에 \(s\ne1\) 조건이 없다는 이유만으로 잘못된 정리라고 판단하면 안 된다. [12]
 
-이 사례는 의미 검토가 왜 필요한지 보여 준다. 커널은 코드 안의 명제와 증명 사이의 관계를 검사한다. 사람이 의도한 수학적 대상·가정·예외가 그 코드와 맞는지는 정의까지 읽어 확인해야 한다. 같은 함수 이름이나 정리 이름만 비교해서는 충분하지 않다.
+종이 위의 정리에서는 1을 제외했고, 코드에서는 1에 값을 정하고 그 경우를 따로 처리했다. 두 진술을 나란히 놓고 조건을 하나씩 지워 보는 것만으로는 찾기 어려운 대응이다.
 
 ## 8. AI가 한 일은 공개 기록으로 어디까지 알 수 있을까
 
-이번 발표는 미공개 내부 모델을 사용한 연구 평가에서 나온 것이다. 저장소는 약 4,000개 문제를 모델에 제시했다고 설명하며, 일반적인 고정 절차의 평균 계산량을 해당 모델의 ChatGPT Pro thinking 약 3시간에 해당하는 양으로 표현한다. 그러나 **제타함수 영점 배제 연구는 그 절차의 예외로 명시되어 있다.** 준리만 결과를 ‘일반 사용자가 3시간 만에 재현할 수 있는 증명’으로 소개할 근거는 없다. 공개 자료만으로 이 결과의 모델 버전·총 계산량·전체 탐색 과정을 확정할 수도 없다. [4]
+OpenAI는 미공개 내부 모델에 약 4,000개의 문제를 제시했다고 밝혔다. 저장소 설명에는 결과 한 건에 든 평균 계산량을 해당 모델의 ChatGPT Pro thinking 약 3시간으로 환산한 수치가 나온다. 같은 문단에 딸린 예외가 여기서 중요하다. **제타함수의 영점 배제 영역을 찾는 연구는 통상적인 고정 절차를 따르지 않았다.** 공개 자료로는 이 증명을 찾는 데 든 총 계산량이나 정확한 모델 버전, 탐색 경로를 알 수 없다. [4]
 
-발표 수치도 단위를 구분해야 한다. Quanta는 10월 6일 발표를 377개 결과와 722편 원고로 소개했다. 이 리뷰가 고정한 10월 12일 커밋의 저장소 목록은 372개 family와 719편 manuscript다. 보도의 ‘결과’와 저장소의 ‘family’가 동일한 집계 단위라고 단정해서는 안 된다. family 하나에는 주결과, 대안 증명과 귀결 원고 등이 함께 들어갈 수 있다. 수정 이력에는 Hodge 관련 3편 철회와 다른 원고들의 변경이 기록돼 있다. 따라서 최초 보도 숫자를 현재의 ‘검증 완료 정리 수’로 바꾸어 쓰면 안 된다. [1,4]
+두 원고는 발표 수치를 읽을 때도 좋은 예다. 같은 문제에 대한 논증이 두 편이면 원고는 두 편이지만, 무엇을 결과 한 건으로 셀지는 따로 정해야 한다. *Quanta*는 10월 6일 발표를 결과 377건과 원고 722편으로 보도했다. 10월 12일(UTC) 저장소에는 원고 719편이 관련 주제 372묶음으로 정리돼 있다. 이력에는 호지 추측 관련 원고 세 편의 철회와 다른 원고의 수정도 나온다. 이 수치들만으로 검증을 마친 정리가 몇 개인지는 알 수 없다. [1,4]
 
-AI 수학의 다른 사례도 작업의 종류를 구분하는 데 도움이 된다. 2024년 공개된 AlphaProof의 IMO 시연은 사람이 형식화한 문제를 입력으로 받아 형식 언어 안에서 탐색·검증하는 과정을 설명한다. 그 조건과 미공개 모델의 연구문제 탐색은 서로 다르다. 어느 한쪽의 성공률이나 소요시간을 다른 쪽의 재현 성능으로 옮길 수 없다. [14]
+AI 수학의 다른 사례도 작업의 종류를 구분하는 데 도움이 된다. 2024년 공개된 AlphaProof의 IMO 시연은 사람이 형식화한 문제를 입력으로 받아 형식 언어 안에서 탐색·검증하는 과정을 설명한다. 그 조건과 미공개 모델의 연구문제 탐색은 서로 다르다. 어느 한쪽의 성공률이나 소요시간을 다른 쪽의 재현 성능으로 옮길 수 없다. [13]
 
-이번 결과에서 흥미로운 것은 기존 수학을 연결할 후보를 넓게 찾는 능력이다. 그 연결이 다른 연구자가 다시 사용할 수 있는 지식이 되려면 가정과 선행연구를 명료하게 쓰고, 핵심 보조정리를 분리하며, 사람이 읽을 수 있는 설명을 만들어야 한다. 발견한 결과의 수와 그 결과를 이해·검증·확장하는 데 드는 비용을 함께 평가해야 한다.
+이 사례에서 특히 값진 작업은 두 원고의 논증이 어디까지 함께 가는지 밝히는 일이라고 본다. 11/12까지만 필요하다면 짧은 원고의 평균제곱 추정에 집중할 수 있다. 7/8에 의존하는 오차식을 쓰려는 연구자에게는 긴 원고의 2부가 결정적이다. [2,3,8]
 
 ## 9. 소수 판정과 암호 응용은 어떤 조건을 더 요구할까
 
 소수 분포, 소수 판정, 인수분해는 서로 다른 문제다. \(x\) 부근에 소수가 얼마나 있는지는 분포의 질문이다. 주어진 정수가 소수인지 결정하는 것은 판정의 질문이다. 주어진 합성수의 소인수를 출력하는 것은 인수분해다. 분포를 더 잘 통제하는 정리만으로 마지막 문제를 푸는 알고리즘이 주어지는 것은 아니다.
 
-리만형 가정과 알고리즘의 연결은 오래전부터 있었다. Miller의 1976년 연구는 확장된 리만가설 아래의 소수 판정을 다룬다. 하지만 준리만 결과와 그 알고리즘이 요구하는 ERH를 같은 가정으로 취급하면 안 된다. 그리고 무조건적인 결정적 다항시간 소수 판정은 이미 AKS의 *PRIMES is in P*로 알려져 있다. 이번 결과가 처음으로 빠른 소수 판정을 가능하게 했다고 설명할 수는 없다. [12,13]
+밀러는 1976년 소수 판정의 실행시간을 분석할 때 확장 리만가설(ERH)을 가정했다. [14] 10월 5일 원고는 이보다 약한 11/12 경계로도 밀러 판정법의 결정적 다항시간 구현이 가능하다고 서론에 적었다. [3] 한편 아그라왈, 카얄, 삭세나는 이미 2004년 논문에서 이런 가정 없이도 소수를 결정적 다항시간에 판정할 수 있음을 보였다. [15]
 
-암호에 대한 실질적인 주장을 하려면 어떤 문제의 입력·출력인지, 실행시간이 어떻게 개선되는지, 어떤 크기의 정수에서 무엇을 측정했는지까지 필요하다. 이번에 확인한 자료에서는 준리만 결과로 실제 RSA 인수분해나 암호 해독 성능을 입증한 근거가 없다. 즉각적인 보안 성능 수치보다, 조건부 알고리즘 분석 중 어느 부분이 해당 함수족의 영점 경계만 요구하는지 다시 검토하는 연구가 자연스럽다.
+이런 실행시간 분석은 주어진 수가 소수인지 판정하는 문제를 다룬다. 검토한 자료에는 RSA에 쓰이는 크기의 합성수를 실제로 인수분해해 성능을 비교한 실험이 없다.
 
-## 10. AI 수학 연구를 판단하는 실질적인 순서
+## 10. 다른 연구자가 논증을 이어 쓰려면
 
 | 먼저 확인할 대상 | 확인할 질문 | 이번 사례에서의 예 |
 |---|---|---|
-| 정리의 정확한 범위 | 어떤 함수·변수·경계·예외를 다루는가? | 7/8과 11/12, 주특성의 극점, 지정한 Hecke 함수족 |
-| 원고의 논리 | 어느 보조정리가 새롭고 어떤 선행 결과를 쓰는가? | Möbius 평균제곱, 세타 변환, 조건부 결과와 무조건부 도구의 구분 |
+| 정리의 정확한 범위 | 어떤 함수·변수·경계·예외를 다루는가? | 7/8과 11/12, 주특성의 극점, 지정한 헤케 함수족 |
+| 원고의 논리 | 어느 보조정리가 새롭고 어떤 선행 결과를 쓰는가? | 뫼비우스 평균제곱, 세타 변환, 조건부 결과와 무조건부 도구의 구분 |
 | 형식 진술과 정의 | 논문이 말하는 대상과 코드가 같은가? | `riemannZeta`의 총함수 관례와 1에서의 분기 |
-| 실제 검증 실행 | 어떤 버전·공리·의존성으로 무엇을 다시 검사했는가? | Comparator 대상 정리와 별도 solution 모듈 |
+| 검증 실행 기록 | 어떤 판본에서 어디까지 직접 확인했는가? | 공개 진술·정의와 Comparator 설정 대조. Lean 재빌드와 Comparator 독립 실행은 하지 않음 |
 | 응용으로의 이전 | 상수·효과성·변수 범위·알고리즘 비용이 확보됐는가? | 명시적 \(\psi\) 상계와 산술진행의 절대오차 |
 
-이 순서는 리뷰의 연구·개발 적용 제안이다. 논문 PDF, 고정한 저장소 커밋, 대상 정리와 라이브러리 버전, 검증 명령과 실제 결과를 묶어 보관하면 후속 검토가 쉬워진다. 일부 정리만 형식화했으면 그 범위를 밝히고, 수치 예시는 무한한 경우에 대한 증명과 구분해야 한다.
+논문과 코드를 보관할 때도 이 차이가 남아야 한다. 예컨대 대상 정리와 라이브러리 판본, 검증 명령을 기록해 두면 다음 연구자는 어디서 시작할지 안다. 실제로 실행했다면 그 결과까지 남겨야 다음 사람이 같은 검사를 재현할 수 있다.
 
-준리만 결과의 파급력은 소수가 조금 더 규칙적으로 보인다는 인상보다 구체적이다. 영점의 위치에 고정된 제한을 두고, 이를 소수 분포의 정량적 오차와 관련 \(L\)-함수의 문제로 옮기는 것이다. AI 연구의 관점에서는 넓은 탐색에서 찾아낸 논증을 **다른 사람이 검증하고 재사용할 수 있는 수학**으로 만드는 과정까지가 중요한 과제다. 2026년 10월 20일 현재 이 두 과정을 함께 살펴보는 것이 이 결과를 평가하는 적절한 출발점이다.
+처음에 물었던 소수 개수의 오차로 돌아가면, 두 원고가 주는 답에서 가장 중요한 말은 **어느 높이에서나**다. 제타함수의 영점이 실수부 1에서 일정한 거리만큼 떨어져 있으면 소수 개수의 오차를 제한하는 x의 지수를 1 아래로 고정할 수 있다. 나머지별로 셀 때는 관련 \(L\)-함수들에 같은 조건이 필요하다. 2026년 10월 20일 현재, 이 주장을 다른 계산에 가져다 쓸 때 어느 경계가 필요한지, 그 경계를 뒷받침하는 논증은 어디까지 확인했는지를 함께 밝히는 것이 AI가 제시한 증명을 읽는 출발점이라고 본다.
 
 ## 참고문헌과 원문
 
-1. Kakaes, K. *AI Proved the Quasi-Riemann Hypothesis. What Happens Now?* Quanta Magazine, 2026-10-19. [기사](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/). 전문가의 반응과 사람의 이해·검토 현황에 관한 보도이며 원증명 전체의 독립 검증을 대신하지 않는다.
-2. OpenAI. *The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s)>7/8*. 2026-09-30 원고, 199쪽. [고정 버전 PDF](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf). Theorem 1.1 및 서론의 함수족·선행 결과 조건.
-3. OpenAI. *The Quasi-Riemann Hypothesis*, alternate 11/12 proof, 2026-10-05, 49쪽. [고정 버전 PDF](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf) · [원고 안내](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/README.md). Theorem 1.1·Corollary 1.2, §2 및 식 (2.2)–(2.5). 사람의 편집을 거친 별도 논증.
-4. OpenAI. *Sharing AI progress in mathematics*, 2026-10-06 발표, 10-15 갱신. [공식 발표](https://openai.com/index/sharing-ai-progress-in-mathematics/) · [저장소 README](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/README.md) · [수정 이력](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/history.md). 저장소 근거는 커밋 `1581d4c`에 고정했다.
-5. Bombieri, E. *The Riemann Hypothesis*. Clay Mathematics Institute 문제 해설. [공식 PDF](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf). 제타함수·영점·RH·소수 분포의 기초.
-6. Sutherland, A. V. MIT 18.785, *Number Theory I*, Fall 2019. [Problem Set 8](https://math.mit.edu/classes/18.785/2019fa/ProblemSet8.pdf), Problem 1의 명시적 공식과 (f)의 영점 경계에 따른 오차. [Lecture 17](https://math.mit.edu/classes/18.785/2019fa/LectureNotes17.pdf)은 함수방정식·임계띠 배경.
-7. Dunn, A.; Radziwiłł, M. *Bias in cubic Gauss sums: Patterson’s conjecture*. Annals of Mathematics **200**(3), 967–1057 (2024). [출판 원문](https://annals.math.princeton.edu/2024/200-3/p03) · [DOI](https://doi.org/10.4007/annals.2024.200.3.3) · [arXiv:2109.07463](https://arxiv.org/abs/2109.07463). 2021년 프리프린트와 2024년 출판을 구분한다.
-8. Fiori, A.; Jaskari, M. *Explicit bounds for the prime number theorem*. [arXiv:2609.23222v2, 2026-10-08](https://arxiv.org/html/2609.23222v2). Theorem 1.4와 7/8 가정을 대입한 명시적 \(\psi\) 상계.
-9. OpenAI. Family 003 formalization scope and configurations. [범위 문서](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/003.md) · [challenge 진술](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/ComparatorChallenges/QuasiRiemannHypothesis.lean) · [Comparator 설정](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/ComparatorChallenges/QuasiRiemannHypothesis.json) · [형식화 목록](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/formalization.yaml). 이 리뷰의 확인은 코드·진술의 정적 검토다.
-10. Lean. *Theorem Proving in Lean 4*, Axioms and Computation. [공식 문서](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). 공리·증명·계산과 검증의 배경.
-11. Mathlib. *NumberTheory/Harmonic/ZetaAsymp.lean*, `riemannZeta_one` 및 `riemannZeta_one_ne_zero`. [라이브러리 고정 버전](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean#L419). [OpenAI의 실제 1 분기](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/OAI/NumberTheory/DirichletL/Hecke/Dirichlet.lean#L171).
-12. Agrawal, M.; Kayal, N.; Saxena, N. *PRIMES is in P*. Annals of Mathematics **160**, 781–793 (2004). [출판 원문](https://annals.math.princeton.edu/2004/160-2/p12) · [DOI](https://doi.org/10.4007/annals.2004.160.781). 무조건 결정적 다항시간 소수 판정.
-13. Miller, G. L. *Riemann’s Hypothesis and Tests for Primality*. Journal of Computer and System Sciences **13**(3), 300–317 (1976). [저자 공개 PDF](https://www.cs.cmu.edu/~glmiller/Publications/Papers/Mi76.pdf). ERH 조건과 소수 판정의 연결.
-14. Google DeepMind. *AI achieves silver-medal standard solving International Mathematical Olympiad problems*, 2024-07-25. [공식 설명](https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/). AlphaProof·AlphaGeometry 2 시연의 문제 형식화와 계산 조건.
-15. Leanprover. *Comparator*. [공식 저장소](https://github.com/leanprover/comparator) · [OpenAI의 실행 안내](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/ComparatorChallenges/README.md). challenge·solution 비교와 허용공리 검사 구성을 읽었으며, 이 리뷰에서 해당 전체 검증을 재실행하지 않았다.
+1. K. Kakaes, [AI proved the quasi-Riemann hypothesis. What happens now?](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/), Quanta Magazine (19 October 2026).
+2. OpenAI, [The quasi-Riemann hypothesis: A zero-free half-plane Re(s) > 7/8](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf), OpenAI Math Release preprint, 30 September 2026, Theorems 1.1 and 3.1, commit 1581d4c.
+3. OpenAI, [The quasi-Riemann hypothesis](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf), OpenAI Math Release preprint, 5 October 2026, Theorem 1.1, Corollary 1.2 and Secs. 2–3, [commit 1581d4c](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/README.md).
+4. OpenAI, [Sharing AI progress in mathematics](https://openai.com/index/sharing-ai-progress-in-mathematics/) (6 October 2026, updated 15 October 2026). OpenAI, [openai/math](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/README.md) and [revision history](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/history.md), commit 1581d4c.
+5. E. Bombieri, [Problems of the Millennium: The Riemann hypothesis](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf), Clay Mathematics Institute, pp. 1–4, 8.
+6. A. V. Sutherland, Number Theory I, MIT 18.785 (Fall 2019), [Problem Set 8, Problems 0(b) and 1(e)–(f)](https://math.mit.edu/classes/18.785/2019fa/ProblemSet8.pdf), [Lecture 17](https://math.mit.edu/classes/18.785/2019fa/LectureNotes17.pdf) and [Lecture 18](https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf).
+7. A. Dunn and M. Radziwiłł, Bias in cubic Gauss sums: Patterson’s conjecture, [Ann. Math. **200**, 967 (2024)](https://doi.org/10.4007/annals.2024.200.3.3).
+8. A. Fiori and M. Jaskari, Explicit bounds for the prime number theorem, [arXiv:2609.23222v2](https://arxiv.org/html/2609.23222v2) (8 October 2026), Theorem 1.4 and p. 5.
+9. OpenAI, [The quasi-Riemann hypothesis](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/003.md), family 003, [challenge](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/ComparatorChallenges/QuasiRiemannHypothesis.lean), [configuration](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/ComparatorChallenges/QuasiRiemannHypothesis.json) and [formalization catalogue](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/formalization.yaml), openai/math, commit 1581d4c.
+10. J. Avigad, L. de Moura, S. Kong, and S. Ullrich, Theorem Proving in Lean 4, [Axioms and Computation](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/).
+11. Lean FRO, [Comparator](https://github.com/leanprover/comparator). OpenAI, [ComparatorChallenges](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/ComparatorChallenges/README.md), openai/math, commit 1581d4c.
+12. The Mathlib Community, [ZetaAsymp.lean](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean#L419), mathlib4, commit d13f23b. OpenAI, [Dirichlet.lean](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/OAI/NumberTheory/DirichletL/Hecke/Dirichlet.lean#L171), openai/math, commit 1581d4c.
+13. AlphaProof and AlphaGeometry teams, [AI achieves silver-medal standard solving International Mathematical Olympiad problems](https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/), Google DeepMind (25 July 2024).
+14. G. L. Miller, [Riemann’s hypothesis and tests for primality](https://www.cs.cmu.edu/~glmiller/Publications/Papers/Mi76.pdf), [J. Comput. Syst. Sci. **13**, 300 (1976)](https://doi.org/10.1016/S0022-0000%2876%2980043-8).
+15. M. Agrawal, N. Kayal, and N. Saxena, [PRIMES is in P](https://annals.math.princeton.edu/2004/160-2/p12), [Ann. Math. **160**, 781 (2004)](https://doi.org/10.4007/annals.2004.160.781).
 
 <p class="downloads"><a href="review_ko.pdf">한국어 PDF</a> · <a href="en/index.html">English review</a> · <a href="en/review_en.pdf">English PDF</a></p>

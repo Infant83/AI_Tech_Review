@@ -48,3 +48,7 @@ These builders do not register the review or PDFs, upload files, commit or deplo
 Responsible editor: 김현중 / Hyun-Jung Kim. AI assistance: OpenAI Codex; the exact authoring-model identifier was not retained. Recorded roles are `root` for synthesis, Korean writing, conceptual cover, scientific editing and publication integration; `academic_sources` for mathematical source and claim review; `applications_sources` for AI research workflows, English translation, original figures and independent teaching calculations; `review_format` for equations, typesetting, responsive figures and publication QA; and `publish_audit` for publication metadata, link, asset and disclosure audit.
 
 Writing and public posting were requested; no line-by-line human approval is claimed. The production follows AI Tech Review Editorial Harness 2026.08 and records the limits of source checking and formal-proof verification in both editions.
+
+## 2026-12-19 한영 개정
+
+2026년 12월 19일 개정. 긴 원고와 단축 원고에서 11/12가 맡는 역할, 뫼비우스 함수의 정의와 소원소의 조건, 산술진행 오차의 적용 범위와 밀러 판정법에 쓰인 가정을 명확히 했다. 공개 코드와 설정을 대조했고 Lean 프로젝트 재빌드와 Comparator 재실행은 하지 않았다. 원 발행일과 근거 기준일은 2026년 10월 20일이다. [개정판 역할별 모델 설정](artifacts/ai-model-provenance-20261219.json)은 초판과 구별한다. 수식과 도식, 교육 계산 및 표지는 유지했다. 인용은 본문에서 처음 언급한 순서로 다시 배열하고 출처로 이동하는 링크를 붙였다. PDF 인쇄 시 같은 표지를 원래 해상도의 JPEG로 압축하며 웹은 기존 WebP를 사용한다.

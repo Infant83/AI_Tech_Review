@@ -10,3 +10,16 @@
 figure img.figure-mobile{display:none}
 @media screen and (max-width:650px){figure img.figure-desktop{display:none}figure img.figure-mobile{display:block}}
 @media print{figure img.figure-mobile{display:none!important}figure img.figure-desktop{display:block!important}}
+
+.paper code{overflow-wrap:anywhere}
+.citation{white-space:nowrap;font-size:.86em}
+.references li:target{background:#edf5ed}
+.references li{scroll-margin-top:1.5em}
+@media print{
+ .references li,.math-block,.table-scroll{break-inside:avoid}
+ .references li{margin-bottom:6pt}
+ .references li:target{background:transparent}
+ .authoring-disclosure{break-inside:auto}
+ .authoring-disclosure dl>div{break-inside:avoid}
+ .authoring-disclosure h2{break-after:avoid}
+}
