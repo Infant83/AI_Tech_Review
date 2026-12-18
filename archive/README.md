@@ -633,3 +633,7 @@ The existing Korean15-page and English18-page Noether PDFs were synchronized wit
 ## Daily Quantum Brief · 2026-12-17
 
 [퀴논의 환원 에너지에서 가려진 오차](../daily_research_review/2026-12-17_dqb-archive/README.md)는 고전 모사에서 두 전하 상태의 오차가 상쇄되는 경우와 분자 모형에 따라 환원 에너지의 부호가 달라지는 경우를 살핀다. 원호의 과학 본문·그림과 출처 링크 여섯 곳을 유지하고 개인 수신·검색 경위를 삭제했다. 공개 편집판 네 쪽과 한영 편집글의 작성일 및 추가 근거 기준일은 12월 17일이다.
+
+## Daily Quantum Brief · 2026-12-18
+
+[물 분자의 에너지 계산에 쓸 6,000번의 측정을 어떻게 나눌까?](../daily_research_review/2026-12-18_dqb-archive/README.md)는 같은 횟수로 측정해도 회로의 깊이에 따라 살아남는 표본 수와 새로 찾는 전자 배치가 어떻게 달라질 수 있는지 살핀다. 2쪽의 BeH₂ 아래첨자를 복구하고 비공개 문단을 삭제했다. 원호의 그림과 링크 11곳을 보존하고 3쪽에 계산 근거와 서지를 덧붙였다. 한영 편집글의 작성일과 추가 근거 기준일은 원호와 같은 12월 18일이다.

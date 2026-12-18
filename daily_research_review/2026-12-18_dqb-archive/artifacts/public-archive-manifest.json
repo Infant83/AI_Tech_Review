@@ -1,0 +1,100 @@
+{
+  "issue_date": "2026-12-18",
+  "editorial_date": "2026-12-18",
+  "source_pages": 2,
+  "original_uri_count": 11,
+  "source_audit_complete": true,
+  "redaction_regions": {
+    "1": [
+      [
+        342,
+        179,
+        351,
+        188
+      ],
+      [
+        41,
+        544,
+        554,
+        572
+      ]
+    ]
+  },
+  "addition_regions": {
+    "1": [
+      [
+        341,
+        178,
+        352,
+        193
+      ]
+    ]
+  },
+  "text_replacements": [
+    {
+      "page": 1,
+      "origin": [
+        342,
+        190.0
+      ],
+      "replacement": "2",
+      "font_size": 7.8,
+      "color": [
+        0.125,
+        0.216,
+        0.278
+      ]
+    }
+  ],
+  "omitted_original_uris": [],
+  "ai_provenance": "artifacts/ai-model-provenance.json",
+  "editorial_credit": "원호 Daily Quantum Brief · 2026년 12월 18일 / 공개판 편집·추가 근거 확인 2026년 12월 18일 · 편집부(AEDAUT)",
+  "edition_notes": [
+    "그림 1의 파란 선(QSCI)은 마지막 회로, 초록 선(ASQCI)은 지금까지 만든 회로 모두에서 얻은 결과다. 두 선이 교차하는 60단계 무렵과 초록 선이 화학적 정확도 기준인 1.6 mHa 아래로 내려가는 시점은 다르다. 세로축은 같은 기저에서 모든 전자 배치를 고려한 계산(FCI)과의 에너지 차이다. [1]",
+    "60단계에서 6,000번을 측정하면 표본이 몇 개 남을까? 식 (61)의 모형에서는 무작위 혼합 항을 빼고 표본을 버린다. 마지막 회로에 집중하면 6,000 × 0.99⁶⁰으로 약 3,283개가 남는다. 단계마다 100번씩 측정하면 100 × (0.99 + 0.99² + … + 0.99⁶⁰)으로 약 4,483개가 남는다. 두 값은 기댓값이다. 같은 배치가 거듭 나올 수 있으므로 차이인 약 1,200개가 모두 새 배치인 것은 아니다. [1, 5]",
+    "회로를 설계하는 연구 [2]에서 그룹은 회로에 넣은 연산자의 묶음이다. 2쪽의 수치는 2026년 5월 27일 공개 원고 그림 4와 4.3절에서 확인했다. 물의 O–H 거리는 1.00 Å, 수소화 베릴륨의 Be–H 거리는 1.30 Å이다. 1쪽의 측정 횟수와는 단위가 다르다.",
+    "1층 QAOA에서 찾는 각도는 측정으로 얻는 후보 해의 평균 목적함숫값을 최소화한다. 원래 문제의 해를 얻을 확률은 별도로 확인해야 한다. [3] 스핀 아이스 실험은 Helios의 96개 큐비트로 96개 격자 자리를 표현했다. 자속으로 추적한 것은 모형 안의 결함이다. [4]",
+    "공개판 편집 기록 · 2쪽의 깨진 화학식 아래첨자를 BeH₂로 복구하고 비공개 자료 선별 문단을 삭제했다. 과학 본문, 그림과 원문 링크를 유지했다. 3쪽의 표본 수 계산과 설명은 편집부가 보탰다."
+  ],
+  "references": [
+    {
+      "number": 1,
+      "citation": "J. Rowland, M. Ramôa, J. W. Mullinax, S. Leichenauer, G. M. Rotskoff, N. M. Tubman, S. E. Economou, B. Rubenstein, and R. LaRose, ASQCI: Accumulated sample quantum configuration interaction, arXiv:2612.27010v1 (2026).",
+      "locator": "arXiv:2612.27010v1",
+      "url": "https://arxiv.org/abs/2612.27010v1"
+    },
+    {
+      "number": 2,
+      "citation": "J. Chen, Z. Sheng, C. Gong, and W. Li, Automated unitary coupled cluster circuit design via differentiable quantum architecture search, J. Chem. Phys. 165, 234104 (2026); arXiv:2605.28049v1 (2026).",
+      "locator": "J. Chem. Phys. 165, 234104 (2026)",
+      "url": "https://doi.org/10.1063/5.0354598",
+      "additional_links": [
+        {
+          "locator": "arXiv:2605.28049v1",
+          "url": "https://arxiv.org/html/2605.28049v1#S4.F4"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "citation": "V. Yatsulevich, I. Fomin, V. Lobachev, S. Urosova, and Y. Kholodov, Investigation of the energy landscape of QAOA, arXiv:2612.26958v1 (2026).",
+      "locator": "arXiv:2612.26958v1",
+      "url": "https://arxiv.org/abs/2612.26958v1"
+    },
+    {
+      "number": 4,
+      "citation": "J. Boesl, R. Flores-Calderón, E. Chertkov, D. Hayes, H. Dreyer, A. C. Potter, M. Knap, F. Pollmann, and M. Foss-Feig, Quantum simulation of monopole dynamics in three-dimensional spin ice, arXiv:2612.27222v1 (2026).",
+      "locator": "arXiv:2612.27222v1",
+      "url": "https://arxiv.org/abs/2612.27222v1"
+    },
+    {
+      "number": 5,
+      "citation": "J. Rowland and R. LaRose, ASQCI GitHub, asqci-noise.ipynb, commit 955cf77ffd5b (2026).",
+      "locator": "asqci-noise.ipynb",
+      "url": "https://github.com/rmlarose/asqci/blob/955cf77ffd5b2c97d76a7310bd26295bc835a43a/asqci-noise.ipynb"
+    }
+  ],
+  "production_disclosure": "원호의 제작 모델은 확인되지 않았다. 공개판은 원문·저자 코드·서지를 대조하고 편집부에서 표본 수의 기댓값을 계산했다. 연구 재현이나 사람 독자 평가는 수행하지 않았다. {{AI_MODEL_DISCLOSURE}} 책임 편집자 김현중.",
+  "rights_note": "그림 1은 J. Rowland 등 [1]의 그림 4를 여백만 조정해 실은 원호의 그림이다. CC BY 4.0으로 제공된다. 1쪽 캡션에 원문과 이용허락 링크가 있다. 공개판에서 그림은 바꾸지 않았다.",
+  "pdf_subject": "Water molecule sampling in a classical simulation. Reviewed Korean archive edition, Agentic Tech Review Letters."
+}
