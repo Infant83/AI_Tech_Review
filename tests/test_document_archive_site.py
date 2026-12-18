@@ -561,16 +561,25 @@ class DocumentArchiveSiteTests(unittest.TestCase):
         expected_latest_date = max(unit["date"] for unit in fixture_registry["units"])
         latest_pdf_id = next(u["archive_id"] for u in fixture_registry["units"] if u["id"] == fixture_registry["latest_unit"])
         latest_bytes = PDF_BYTES + b"% latest lecture, distinct from the stable series anchor\n"
+        translated_payloads = {}
         for unit in fixture_registry["units"]:
             payload = latest_bytes if unit["archive_id"] == latest_pdf_id else PDF_BYTES
             (source / unit["pdf"]).write_bytes(payload)
             unit["sha256"] = hashlib.sha256(payload).hexdigest()
+            for translated in unit.get("translations", []):
+                payload = PDF_BYTES + ("% English translation: " + translated["archive_id"] + "\n").encode("ascii")
+                translated_payloads[translated["archive_id"]] = payload
+                (source / translated["pdf"]).write_bytes(payload)
+                translated["sha256"] = hashlib.sha256(payload).hexdigest()
         (source / "notes.pdf").write_bytes(latest_bytes)
         registry_path.write_text(json.dumps(fixture_registry), encoding="utf-8")
         (source / "private-intake.json").write_text("PRIVATE_MAIL_METADATA")
         spec["source"] = str(source)
         self.registry(documents)
         (self.archive / next(d["file"] for d in documents if d["id"] == latest_pdf_id)).write_bytes(latest_bytes)
+        for document in documents:
+            if document["id"] in translated_payloads:
+                (self.archive / document["file"]).write_bytes(translated_payloads[document["id"]])
         with patch.dict(archive_site.LECTURE_BUNDLES, {latest_id: spec}, clear=True):
             published = self.publish()
             self.assertEqual(validate_archive(self.site), [])
@@ -584,6 +593,19 @@ class DocumentArchiveSiteTests(unittest.TestCase):
             self.assertIn("../reader/?id=" + document["id"], page)
             self.assertIn("../../reader/?id=" + document["id"], english)
             self.assertTrue((destination / Path(document["file"]).name).is_file())
+            if document["id"] in translated_payloads:
+                self.assertEqual((destination / Path(document["file"]).name).read_bytes(), translated_payloads[document["id"]])
+                translated = next(d for d in published if d["id"] == document["id"])
+                self.assertEqual(translated["sha256"], hashlib.sha256(translated_payloads[document["id"]]).hexdigest())
+                for html, reader_path in ((page, "../reader/"), (english, "../../reader/")):
+                    links = NavigationParser()
+                    links.feed(html)
+                    readers = [urlsplit(a["href"]) for a in links.anchors
+                               if parse_qs(urlsplit(a["href"]).query).get("id") == [document["id"]]]
+                    self.assertTrue(readers)
+                    for url in readers:
+                        self.assertEqual(url.path, reader_path)
+                        self.assertEqual(parse_qs(url.query).get("lang"), ["en"])
         self.assertEqual(sum(bool(d.get("study_href")) for d in published), 1)
         registry = json.loads((destination / "unit-registry.json").read_text(encoding="utf-8"))
         self.assertEqual([u["id"] for u in registry["units"]], expected_units)
@@ -603,7 +625,7 @@ class DocumentArchiveSiteTests(unittest.TestCase):
             self.assertEqual(catalog.count('class="lecture-card'), 1)
             self.assertEqual(catalog.count('data-lecture-unit='), expected_count)
             self.assertIn('data-lecture-series="classiq-qae-onboarding"', catalog)
-            self.assertIn(f"1 resources · {expected_count} PDFs" if lang == "en" else f"1개 자료 · PDF {expected_count}편", catalog)
+            self.assertIn(f"1 resources · {len(documents)} PDFs" if lang == "en" else f"1개 자료 · PDF {len(documents)}편", catalog)
             self.assertNotIn("Online notes" if lang == "en" else "온라인 노트", catalog)
             for previous, following in zip(expected_units, expected_units[1:]):
                 self.assertLess(catalog.index(f'data-lecture-unit="{previous}"'), catalog.index(f'data-lecture-unit="{following}"'))
@@ -621,6 +643,13 @@ class DocumentArchiveSiteTests(unittest.TestCase):
         broken_registry["units"][-1]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "registry hash"):
             archive_site.series_latest_pdf(source, broken_registry)
+        for unit in fixture_registry["units"]:
+            for index, translated in enumerate(unit.get("translations", [])):
+                broken_registry = json.loads(json.dumps(fixture_registry))
+                broken_unit = next(row for row in broken_registry["units"] if row["id"] == unit["id"])
+                broken_unit["translations"][index]["sha256"] = "0" * 64
+                with self.assertRaisesRegex(ValueError, "registry hash"):
+                    archive_site.series_latest_pdf(source, broken_registry)
 
     def test_pdf_focused_catalog_retains_reader_and_source_without_duplicate_online_action(self) -> None:
         document = archive_document("2026-11-04-quantum-computing-applications-lecture-notes-ko")
