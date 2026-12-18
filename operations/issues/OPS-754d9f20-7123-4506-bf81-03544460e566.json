@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "OPS-754d9f20-7123-4506-bf81-03544460e566",
+  "uuid": "754d9f20-7123-4506-bf81-03544460e566",
+  "record_version": 1,
+  "title": "브리핑 원호의 한영 PDF 연결과 기존 주소·필기·알림 보존",
+  "type": "bilingual_archive_pairing",
+  "created_at": "2026-12-18T20:37:39.472614+00:00",
+  "updated_at": "2026-12-18T20:37:39.472614+00:00",
+  "status": "planned",
+  "priority": "P2",
+  "source": {
+    "kind": "user_request",
+    "reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    "summary": "2026-12-18 사용자는 기존·신규 자료를 원호별 한영 완역·연결하도록 확대했다. 하루2건 목표·최대3건이며 ADOPT는 기술 연결, AEDAUT는 번역·감수·개별 발행을 맡는다. 기존 주기·긴급 대응·권한과 단일 게시 경로는 유지한다."
+  },
+  "affected": {
+    "publication_ids": [
+      "2026-12-17-daily-research-brief",
+      "2026-12-18-daily-quantum-brief"
+    ],
+    "public_urls": [],
+    "source_paths": [
+      "scripts/archive_documents.py",
+      "scripts/document_archive_site.py",
+      "scripts/briefing_editorials.py",
+      "scripts/briefing_routes.py",
+      "scripts/site_search.py",
+      "scripts/reader_engagement_publish.py",
+      "scripts/briefing_site.py",
+      "scripts/assets/briefings.js"
+    ]
+  },
+  "observed": {
+    "baseline_revision": "54e5f47ca95ea372faa66cc68e45d5bd72e09a47",
+    "environment": {
+      "device": null,
+      "operating_system": null,
+      "browser": null,
+      "display_mode": null
+    },
+    "steps": [
+      "최신 원격54e5와 실제 HTTPS release21bf의 원문 SHA/크기를 확인하고 기존 게시 완료 근거를 재사용했다.",
+      "편집부의 두 비공개 검수 쌍과 메타데이터 거절 인계를 접수하고 현재 등록·검색·업데이트·달력 계약을 읽었다. 새 PDF 렌더나 원 검수 시험은 반복하지 않았다."
+    ],
+    "expected": "한 원호·발행일·기존 웹 주소와 국문 PDF/필기를 보존하고 실제 제공되는 언어별 PDF를 열기·다운로드한다. 번역 추가는 검색·달력·목록·신규 알림에서 새 원호가 아니다.",
+    "actual": "현재 translation_of는 독립 렉처만 허용한다. 이를 단순 완화하면 site_search가 모든 translation_of를 렉처 경로/번역일로 처리하고 업데이트가 별도 archive:ID가 될 수 있다. 웹 양언어 PDF 경로와 고정 달력 자료/JS 소비 계약도 함께 바꿔야 한다."
+  },
+  "evidence": [
+    "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    ".automation/writing-reviews/legacy-refresh/2026-12-19-quasi-riemann/publication-completion.json",
+    "scripts/archive_documents.py",
+    "scripts/site_search.py",
+    "scripts/reader_engagement_publish.py"
+  ],
+  "limitations": [
+    "두 쌍의 ready_private는 편집부의 저장된 검수 상태이며 공개 영문 등록/배포·ADOPT의 새 본문/수식 검수가 아니다.",
+    "영문 PDF 두 파일 합1,321,805B는 전체 후보 증분·검색 gzip 증분·호스팅 잔여량이 아니다.",
+    "실제 provider 사용량/실효 제한·R2 구독/과금·월 예산·원격 봉인/복구는 미확인 또는 기존 결정 대기다.",
+    "독립 렉처/QAE의 이미 검증된 연결 기능은 유지한다. DRB/DQB/DQE·묶음 회차 지원을 일괄 완료로 표시하지 않는다."
+  ],
+  "policy_decision": {
+    "state": "채택",
+    "rationale": "최신 사용자 지시의 기술 부분을 별도 단일 일감으로 접수했다. 기존 P1 검색/저장·재발 확인 뒤 이 P2를 기존 B1 기록 계약보다 앞에 배정한다.",
+    "related_issues": [
+      "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
+      "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
+      "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478"
+    ],
+    "duplicate_of": null,
+    "revisit_when": "새 공개 용량/장애·코드/회차 구조·편집 검수 판본이 바뀔 때 같은 일감에서 재평가한다."
+  },
+  "authority": {
+    "basis": "2026-12-18 사용자 한영 PDF 연결 명시 지시와 기존 ADOPT 지속 운영 승인.",
+    "current_scope": "원호·언어별 자산의 등록/생성·목록·검색·달력·필기/업데이트·보존 정합성 및 작은 격리 시험. 번역·과학 감수·게재 판단은 AEDAUT. 새 예약/유료 활성화/이전·삭제/권한 확대/검사 완화·일반 게시 추가 승인 없음.",
+    "additional_decision": "기존 R2 신규 구독/사용량 과금·월 예산 등은 기존 저장 일감의 결정 대기다. 기술 설계·격리 후보의 선행 권한을 다시 요구하지 않는다."
+  },
+  "owner_role": "운영팀(ADOPT) 개발·출판 기술 정합성·독립 검증; 편집부(AEDAUT) 번역·과학 감수·게재 판단",
+  "acceptance_criteria": [
+    "원호의 ID/발행일/기존 웹 URL·국문 파일/해시/필기와 완료·구독 이력을 보존한다. 번역/정정 시각은 원발행일과 구분한다.",
+    "언어별 별도 PDF ID/경로/해시와 명시적 원판 관계를 검증하고 다른 시리즈/호/별권을 날짜만으로 결합하지 않는다.",
+    "한영 웹·목록·달력·검색의 최초 및 지연 경로에서 실제 제공 언어의 열기/다운로드를 보인다. 영문 없으면 Korean PDF를 명시하고 기존 렉처 지원을 보존한다.",
+    "등록·원호 투영·웹/JS 자료 계약·검색/호수·업데이트 자산 소유를 함께 다룬다. 번역 추가/재실행은 원호/알림을 중복 생성하지 않는다.",
+    "국문만/동시 도착/지연 영어/영문 선도착/정정/별권/재실행/잘못된 연결·기존 필기/이전 검색/백업 복구를 작은 독립 사례로 확인한다. DQE 해설/정정과 QAE 부속 자료는 언어별 검증한다.",
+    "DRB 한 호의 독립 전체 후보로 기존 검색/초기/보존 상한·정확 전후 해시·전체 순증분·실효 용량/복구를 확인한다. 검사 완화·유료 활성화·중복/불필요 파일 복사 없이 시리즈별 인계한다."
+  ],
+  "change": {
+    "commits": [],
+    "candidate_reference": null,
+    "deployment_reference": null
+  },
+  "verification": {
+    "status": "intake_linked_pipeline_blockers_confirmed_no_candidate",
+    "checks": [
+      "원격/실제 공개본과 편집부 인계를 대조했다.",
+      "등록만 완화할 때 검색 경로/날짜·별도 업데이트 및 고정 달력 자료 계약이 함께 깨질 수 있음을 코드 읽기로 확인했다.",
+      "독립 용량·역할 검토는 P1 선행과 원호/자산 분리·기존 렉처 지원 보존을 확인했다."
+    ],
+    "evidence": [
+      "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md"
+    ],
+    "remaining_limits": [
+      "구현·실제 독립 후보·자동/브라우저·CI·실효 용량 판정·새 영문 공개는 아직 수행하지 않았다.",
+      "현재21bf active v5 보고99,374B/하드여유626B와 provider 사용량 미확인을 보존한다."
+    ]
+  },
+  "observation": {
+    "status": "technical_intake_complete_implementation_pending",
+    "period": "2026-12-19 dawn",
+    "result": "편집부 두 검수 쌍은 비공개 대기다. 이번에는 기술 차단/연결 계약·용량과 안전한 기존 슬롯을 정했으며 코드나 공개 영문판을 추가하지 않았다."
+  },
+  "recovery": {
+    "plan_reference": "PUBLICATION_WORKFLOW.md",
+    "execution_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    "result": "아직 새 배포가 없어 롤백/실제 복구는 미실시다. 후보는 기존 단일 경로·최신 공개본/원 bytes·복구 사본을 결속하며 개인 DB 복원과 구분한다."
+  },
+  "next_action": "다음12/19 13:30에 P1/보존 재발 근거를 먼저 확인하고 DRB 한 호의 등록·원호 투영·웹/달력 자료/검색·업데이트 자산 소유 계약과 작은 격리 후보를 함께 만든다. 준비되면18:30 독립 검토·12/20 05:30 소스 인수/시리즈별 인계를 조건부로 잇는다. 공개 영문 게재 약속이나 전체 시리즈 완료가 아니다.",
+  "schedule": {
+    "reference": "operations/SCHEDULE.md",
+    "timezone": "Asia/Seoul",
+    "state": "first_DRB_linked_contract_and_private_candidate_planned",
+    "operating_order": 1,
+    "next_scheduled_step_at": "2026-12-19T13:30:00+09:00",
+    "next_review_at": "2026-12-19T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
+    "next_scope_independent_review_target": "2026-12-19T18:30:00+09:00",
+    "next_source_integration_target": "2026-12-20T05:30:00+09:00",
+    "next_step_provisional": true,
+    "scheduled_step": "다음12/19 13:30에 P1/보존 재발 근거를 먼저 확인하고 DRB 한 호의 등록·원호 투영·웹/달력 자료/검색·업데이트 자산 소유 계약과 작은 격리 후보를 함께 만든다. 준비되면18:30 독립 검토·12/20 05:30 소스 인수/시리즈별 인계를 조건부로 잇는다. 공개 영문 게재 약속이나 전체 시리즈 완료가 아니다.",
+    "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    "replan_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    "replan_reason": "사용자 최신 한영 연결 요청을 P1 뒤 P2 첫 순서로 배정했다. 기존 B1/관리 후속의 원문/검증은 보존하고 다음 재검토를 함께 옮겼다."
+  }
+}

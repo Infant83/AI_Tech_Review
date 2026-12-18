@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 24,
+  "record_version": 25,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-18T09:43:38.521854+00:00",
+  "updated_at": "2026-12-18T20:37:39.472614+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -601,38 +601,58 @@
       "proposed_history_path": "operations/history/DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1-B1-through-2026-11-22.md",
       "next_contract_at": "2026-12-19T05:30:00+09:00",
       "acceptance_scope": "Re-pin latest A; preserve every outside-span byte/currentcontract and eight originalheading anchors/order; same-depth two runlinks and exactraw payload; independent one-span inverse equals originalA before any cut. No JSON/v3 extension, deletion or RAM/token/latency claim."
+    },
+    "previous_current_reference_before_20261219_dawn": {
+      "revision": "54e5f47ca95ea372faa66cc68e45d5bd72e09a47",
+      "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+      "pointers": [
+        "/verification/status",
+        "/verification/remaining_limits",
+        "/observation",
+        "/schedule",
+        "/next_action"
+      ]
+    },
+    "dawn_20261219_bilingual_intake": {
+      "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+      "related_issue": "OPS-754d9f20-7123-4506-bf81-03544460e566",
+      "main_source": "54e5f47ca95ea372faa66cc68e45d5bd72e09a47",
+      "actual_public_source": "21bf9f424637d66caa385abe1bb9b8aa45cbfa06",
+      "new_bilingual_candidate_created": false,
+      "source_code_changed": false,
+      "old_B1_span_and_admin_component_preserved": true
     }
   },
   "observation": {
     "status": "fixed_v3_evidence_preserved_one_closed_DEC_B1_span_selected_contract_pending",
-    "period": "2026-12-18 evening",
-    "result": "관리 반환 경계 구성요소의 소스 인수 뒤 기존 DEC5e30의 완료 B1 한 구간15,676B만 다음 한정 대상으로 선정했다. 현재 계약/후속B2와 원8앵커·2상대링크/원raw 역변환 조건을 고정하며 실제 이관/코드/재구성검사는 하지 않았다. 원v3 A/H/B/C/1564typed 근거와 JSON제어/null을 보존한다.",
+    "period": "2026-12-19 dawn",
+    "result": "최신 사용자 한영 요청과 P1 재발 확인을 앞에 배정했다. 기존 관리189 구성요소·원 지도/한도·두None과 원v3/선정B1span·앵커/역변환 조건은 보존했고 코드/분리·검사 반복은0이다.",
     "previous_current_reference": {
       "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261218T093343Z-d63fb9f1-23d5-4fa7-b75e-e7f21fa384b3.md"
+    "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md"
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "다음05:30 야간CI/공개/P1 점검 뒤 DEC5e30의 완료 B1 [17403,33079) 한 구간·8원제목/앵커·2상대링크·정확raw 역변환 계약을 한정 검토한다. 최신 committed A에 다시 고정하고 밖의 bytes/현재계약·권한/후속B2와 JSON/v3를 그대로 둔다. 실제 cut 전 독립 원문·링크·역변환 검증을 연결하며 일반 다중계보·전체JSON분리/속도 개선으로 확대하지 않는다.",
+  "next_action": "12/20 13:30에 최신 P1/한영DRB 준비 상태를 먼저 검토하고 보존한 DEC5e30 B1 [17403,33079) 한 구간 계약을 재개한다. 원158239B·span15676B/SHA·8앵커/2링크와 원v3를 보존하며 실제cut 전 최신 A 재고정/독립 역변환을 연결한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "one_closed_DEC_B1_span_design_selected_no_migration",
-    "operating_order": 1,
+    "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-19T05:30:00+09:00",
-    "next_review_at": "2026-12-19T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-20T13:30:00+09:00",
+    "next_review_at": "2026-12-20T13:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
-    "scheduled_step": "다음05:30 야간CI/공개/P1 점검 뒤 DEC5e30의 완료 B1 [17403,33079) 한 구간·8원제목/앵커·2상대링크·정확raw 역변환 계약을 한정 검토한다. 최신 committed A에 다시 고정하고 밖의 bytes/현재계약·권한/후속B2와 JSON/v3를 그대로 둔다. 실제 cut 전 독립 원문·링크·역변환 검증을 연결하며 일반 다중계보·전체JSON분리/속도 개선으로 확대하지 않는다.",
-    "run_reference": "operations/runs/20261218T093343Z-d63fb9f1-23d5-4fa7-b75e-e7f21fa384b3.md",
-    "replan_reference": "operations/runs/20261218T093343Z-d63fb9f1-23d5-4fa7-b75e-e7f21fa384b3.md",
-    "replan_reason": "준비 관리 후보를 검증/인수한 뒤 기존 기록 과제의 다음 대상을 대형DEC의 이미 완료된 B1 한 구간으로 좁혔다. 이번에는 선정만 했고05:30 한정계약·13:30 독립/18:30 인수는 준비 상태에 따른 조건부 목표다.",
+    "scheduled_step": "12/20 13:30에 최신 P1/한영DRB 준비 상태를 먼저 검토하고 보존한 DEC5e30 B1 [17403,33079) 한 구간 계약을 재개한다. 원158239B·span15676B/SHA·8앵커/2링크와 원v3를 보존하며 실제cut 전 최신 A 재고정/독립 역변환을 연결한다.",
+    "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    "replan_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    "replan_reason": "사용자의 최신 한영 연결 요청을 P2 첫 순서로 앞당겼다. 기존 B1/관리 후보·근거/재개점을 버리지 않고 다음12/20 13:30 검토와 조건부 후속 슬롯을 함께 옮겼다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
@@ -640,13 +660,13 @@
       "next_planning_reassessment_at": "2026-12-15T18:30:00+09:00",
       "scheduled_step": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다."
     },
-    "planning_reassessment_at": "2026-12-18T09:43:38.521854+00:00",
+    "planning_reassessment_at": "2026-12-18T20:37:39.472614+00:00",
     "previous_current_schedule_before_20261217_midday": {
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-19T05:30:00+09:00",
+    "next_signal_review_at": "2026-12-19T13:30:00+09:00",
     "next_step_provisional": true,
     "dependency_reassessment_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
     "dependency_reassessment_at": "2026-12-17T21:07:52.533319+00:00",
@@ -663,8 +683,8 @@
       ]
     },
     "next_target_scope_reference": "operations/runs/20261218T093343Z-d63fb9f1-23d5-4fa7-b75e-e7f21fa384b3.md",
-    "next_scope_independent_review_target": "2026-12-19T13:30:00+09:00",
-    "next_source_integration_target": "2026-12-19T18:30:00+09:00",
-    "downstream_targets_condition": "Only a closedB1 exactraw/anchor/inverse contract is selected. Subsequent cut/review/source integration conditional on concrete candidate and unchanged provenance; no new scheduler, generic lineage or fullDEC/JSON completion."
+    "next_scope_independent_review_target": "2026-12-20T18:30:00+09:00",
+    "next_source_integration_target": "2026-12-21T05:30:00+09:00",
+    "downstream_targets_condition": "Conditional on latestpriority/preparedcandidate; not a new scheduler or completion promise, and not blocked on all future R2/freshfit ideas."
   }
 }
