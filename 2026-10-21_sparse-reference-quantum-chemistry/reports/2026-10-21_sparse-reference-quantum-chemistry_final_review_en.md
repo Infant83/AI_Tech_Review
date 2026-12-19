@@ -6,29 +6,31 @@
 
 <figure class="hero"><img src="hero.webp" alt="A printmaking-inspired conceptual scene with a sparse reference plate and a finely textured residual plate placed against one larger target impression."><figcaption>A sparse reference plate and a separate residual plate are compared with one target impression, symbolizing energy estimation from the target state's overlaps with reference and residual states. This AI-generated conceptual illustration depicts no molecule, measurement apparatus or quantitative data; it does not imply that two shots suffice.</figcaption></figure>
 
-## We prepared a good state, so why is the calculation not finished?
+## Can we measure the energy just once at each geometry?
 
-Suppose we want to know which of two molecular geometries is more stable. A quantum processor has successfully prepared their two electronic states. Can we simply read each energy once and subtract?
+When a photoexcited ruthenium complex changes shape, its electronic charge can redistribute. Which geometry has the lower energy? Suppose a quantum processor can prepare precisely the electronic state we want at each geometry.
 
-An energy eigenstate has a definite energy. Why, then, might an experiment to determine that energy require thousands, or even millions, of repetitions? **The energy uncertainty of a state and the statistical cost of our chosen measurement procedure are different things.** Once we understand that distinction, the idea behind this study comes into view.
+An energy eigenstate has a definite energy. Why would it take thousands of measurements to determine it? Consider what the processor actually returns. If we ask whether every bit is zero at the end of a circuit, one run gives a yes or a no. What enters the energy estimate is the **probability** of a yes.
 
-Lenihan and colleagues study how to read energies by combining a sparse classical reference state with a quantum-prepared target state, using a model of a photoactive Ru molecule. The key move is to replace measurements of many Hamiltonian terms with overlap measurements involving the reference and its residual. The study includes execution on the Quantinuum Helios device, but ideal shot estimates, statistical precision on hardware, and remaining bias must be distinguished. The paper is **preprint v1**, released on October 19, 2026. [1]
+Lenihan and colleagues chose a sparse reference state that a classical computer could handle and calculated its energy up front. To estimate the correction they measured the all-zero probability in each of two circuits. The team applied this correction at each geometry and subtracted the two energies. How accurately did Quantinuum Helios recover the difference? We use the first version of the preprint, submitted on 19 October 2026. [1]
 
-Deriving the estimator from the relation between the reference and its residual reveals when two probabilities can recover an energy, and where that argument fails. The two-level model, calculations, and exercises below are educational material developed for this review, distinct from the paper's experimental data.
+We built the two-level model and exercises below to vary the assumptions of this method one at a time.
 
 ## 1. Chemistry asks for small differences between large energies
 
-The paper's H₂DBB–Ru system is a molecular model extracted from a Ru-functionalized Hf metal–organic framework. A triplet state with metal-to-ligand charge-transfer character, MLCT, competes with metal-centered, MC, character. As the nuclear coordinates change, so do the important electronic configurations. The difficulty is **multireference character**: a single Slater determinant cannot readily describe the electrons. [1, §2.2]
+The authors extracted a molecular model, H₂DBB–Ru, from a Ru-functionalized hafnium metal–organic framework. Let R<sub>0</sub> denote the relaxed triplet geometry and R<sub>x</sub> the geometry associated with singlet oxygen activation. The quantity of interest is **the energy at R<sub>x</sub> minus the energy at R<sub>0</sub>**. It makes a large contribution to the activation energy. [1, §2.2]
+
+The balance between metal-to-ligand charge transfer (MLCT) and metal-centered (MC) character shifts between the two geometries. Several electronic configurations matter. This **multireference character** makes the electronic state difficult to describe with a single Slater determinant.
 
 An active space \((n_e,n_o)\) means that \(n_e\) electrons are correlated within \(n_o\) selected spatial orbitals. Thus \((10,10)\) means ten electrons in ten orbitals. In the representation used here, with two spin orbitals per spatial orbital, this corresponds to 20 data qubits. The paper's 50-qubit circuit does not result from enlarging that active space to 50 orbitals.
 
 CASCI is a reference calculation that diagonalizes the Hamiltonian using all allowed electronic configurations within specified orbitals and an active space. It provides a rigorous comparison within that space, but is not the exact energy of the real molecule including correlation outside the active space, basis-set effects, the environment, and nuclear motion. This study uses \((6,6),(8,8),(10,10)\) active spaces to evaluate the method. [1]
 
-Indeed, the paper's CASCI energy difference between the two geometries changes to approximately −6.3, −6.3, and +0.1 mHa as the active space is enlarged. Its sign changes between the last two spaces. Agreement between a device and CASCI within one active space is a separate question from convergence of the chemical energy difference with active-space size. [1, Table S6]
+In these successively larger spaces, CASCI gives energy differences of about −6.3, −6.3 and +0.1 mHa. The last step reverses the ordering. Even a device that reproduced CASCI exactly in one space would leave open whether the ordering persists in a larger one. [1, Table S6]
 
-Let us also establish the energy scale. One mHa is \(10^{-3}E_h\), or approximately 27.2114 meV. The paper's target of 1.6 mHa is approximately 43.54 meV. As an educational example, consider a simple Arrhenius relation \(k\propto e^{-E_a/(k_BT)}\) with identical prefactors. At 300 K, changing the barrier by 1.6 mHa changes the rate by a factor of approximately 5.39. This is a **sensitivity example** calculated using NIST constants, not an actual reaction-rate model or therapeutic-efficacy calculation for the Ru system. [3]
+One mHa is \(10^{-3}E_h\), or approximately 27.2114 meV. The paper's target of 1.6 mHa is approximately 43.54 meV. As an educational example, consider a simple Arrhenius relation \(k\propto e^{-E_a/(k_BT)}\) with identical prefactors. At 300 K, changing the barrier by 1.6 mHa changes the rate by a factor of approximately 5.39. This is a **sensitivity example** calculated using NIST constants, not an actual reaction-rate model or therapeutic-efficacy calculation for the Ru system. [2]
 
-> **First question.** If one absolute energy has an error of 5 mHa, must the energy difference between two geometries also be wrong by 5 mHa? We first need to know whether the two errors move together. We will return to this question when reading the hardware results.
+> If we overestimate both energies by 5 mHa, subtraction cancels the error. What if one estimate is further off than the other?
 
 ## 2. Why repeatedly measure a state with a definite energy?
 
@@ -120,19 +122,19 @@ $$
 E-E_\Phi=r_\Phi h/s\le0.
 $$
 
-Under this condition, the measured probabilities
+With the sign fixed, the two probabilities measured by the circuits,
 
 $$
 p=|h|^2=p_\Lambda,\qquad q=|s|^2=p_\Phi
 $$
 
-suffice to select the negative branch.
+give the magnitude of the correction.
 
 $$
 \boxed{E_{\rm ME}=E_\Phi-r_\Phi\sqrt{p/q},\qquad q>0.}
 $$
 
-The point is not that complex phases always disappear. Exactness of the eigenstate makes the ratio real; being the lowest state in the relevant subspace determines its sign as well. For an arbitrary approximate state the ratio can be complex, and for an arbitrary excited eigenstate a positive correction may be required.
+An exact eigenstate makes the ratio real. Being lowest in the symmetry sector makes the correction nonpositive. An excited eigenstate may require a positive correction, and an approximate state can even give a complex ratio.
 
 The paper's treatment of a chemically excited triplet does not contradict this condition. The calculations target the **lowest triplet state** within the selected active space. This is a symmetry-sector problem, distinct from the molecule's overall singlet ground state. Choosing electron numbers \((N_\alpha,N_\beta)=(4,2),(5,3),(6,4)\) fixes \(M_S=1\), but fixing \(M_S\) alone does not guarantee total spin \(S=1\). State construction, spin checks, and symmetry conditions must be considered together. The negative branch cannot simply be applied to any higher MLCT or MC root. [1, §2.2]
 
@@ -212,11 +214,11 @@ E_{\rm ME}-E_0
 {\langle\Psi|\Phi\rangle}.
 $$
 
-The cross terms containing the exact eigenvector vanish. If both the reference and target are good and the denominator is sufficiently large, the error depends on the product of the two state errors. This explains why a good classical reference can ease the demands on target preparation. If either state is poor or the denominator is small, however, there is no guarantee of a benefit. This identity was expanded directly for the review as an explanation; it is not a theorem guaranteeing improved performance for every molecule.
+The cross terms containing the exact eigenvector vanish. With sufficient overlap in the denominator, the product of the two state errors controls the discrepancy. A good reference can thus soften the effect of imperfect target preparation. This derivation uses the full residual and retains the sign and phase of the ratio. Truncating the residual or losing phase information in measurement requires a separate error analysis.
 
-## 6. Statistics of the two probabilities: where should we spend more shots?
+## 6. Which circuit deserves more shots?
 
-Suppose independent Bernoulli measurements estimate the residual probability \(p\) with \(N_p\) shots and the reference probability \(q\) with \(N_q\) shots. Treat \(E_\Phi,r_\Phi\) as exactly known constants. Differentiating \(f(p,q)=E_\Phi-r_\Phi\sqrt{p/q}\) gives
+We estimate the residual probability \(p\) from \(N_p\) trials and the reference probability \(q\) from \(N_q\) trials. Each trial is an independent Bernoulli measurement. Treat \(E_\Phi,r_\Phi\) as known constants. Differentiating \(f(p,q)=E_\Phi-r_\Phi\sqrt{p/q}\) gives
 
 $$
 \frac{\partial f}{\partial p}=-\frac{r_\Phi}{2\sqrt{pq}},\qquad
@@ -233,7 +235,7 @@ $$
 
 Here \(A=r_\Phi^2(1-p)/(4q)\) and \(B=r_\Phi^2p(1-q)/(4q^2)\) have units of energy squared. We derived this expression directly using the same assumptions as the CU variance in S4 of the original paper. A small \(q\) destabilizes the denominator statistics. If the denominator event is never observed in any shot, this approximation cannot even be evaluated. Boundary probabilities and small samples require attention to the bias of the nonlinear ratio, bootstrap methods or confidence intervals, and the treatment of zero counts. [1, S4.4; S4.8–S4.9]
 
-With a fixed total of accepted shots \(N=N_p+N_q\) and equal cost for the two types, the Cauchy–Schwarz inequality or Lagrange multipliers give
+For a fixed number of accepted shots \(N=N_p+N_q\) with equal costs per shot, the Cauchy–Schwarz inequality gives the optimal allocation.
 
 $$
 N_p:N_q=\sqrt A:\sqrt B,\qquad
@@ -242,7 +244,7 @@ $$
 
 Simply splitting the budget equally between the two circuits is not generally optimal.
 
-In the baseline two-level example, \(A=468.75\) and \(B=52.083333\) mHa². Allocating 10,000 accepted shots as 7,500 residual shots and 2,500 reference shots predicts a standard error of **0.288675 mHa**, compared with **0.322749 mHa** for an equal split. These are independent educational calculations, not a reoptimization of the paper's 2,000:8,000 allocation.
+In our two-level model, \(A=468.75\) and \(B=52.083333\) mHa². Splitting 10,000 accepted shots into **2,500 reference and 7,500 residual shots** gives a predicted standard error of 0.288675 mHa, down from 0.322749 mHa for an even split. We keep this order, reference first, when comparing shots submitted and retained on hardware.
 
 Different time costs change the answer. If the average costs per accepted shot are \(c_p,c_q\), the allocation minimizing time at a fixed precision satisfies
 
@@ -252,13 +254,13 @@ $$
 
 In a simple model with a fixed cost per attempt, acceptance rate \(\alpha_j\), and time \(\tau_j\) per submitted shot, \(c_j\simeq\tau_j/\alpha_j\). In practice, preparation, inverse circuits, measurement, and reset take different times; early termination, calibration, and waiting can add further costs. **Minimizing shots and minimizing time are different optimization problems.**
 
-## 7. Reading the experiment: 400 and 10,000 are different comparisons
+## 7. An estimate of 400 shots and a hardware budget of 10,000
 
-The approximately 400 CU shots in Fig. 6(d) are an **estimate from ideal variances** for reaching 1.6 mHa at a specific \((6,6)\) geometry and sparse-reference setting. The same figure gives approximately 40,000 shots for a single-determinant, classical-shadow method and 694,194 shots for grouped Pauli measurements. Because both the reference state and measurement protocol change, this is not a single-factor ablation showing “a hundredfold improvement from changing only the sparse reference.” The CASCI variances used for the Pauli baseline must also be distinguished from the selected approximate-target conditions for CU. [1, §2.4; Fig. 6; Table S7]
+For R<sub>x</sub> in the \((6,6)\) active space, Fig. 6(d) estimates how many shots would give a standard error of 1.6 mHa **for one energy**, using ideal variances and optimal allocation. With classical shadows, increasing the reference from one determinant to eight takes the estimate from about 40,000 shots to 5,000. Keeping all eight and switching to CU brings it down to about 400. Both steps contribute to the hundredfold reduction. CU uses an approximate target state here. The grouped Pauli estimate of 694,194 shots uses variances from the CASCI state. [1, Fig. 6(d), Table S7]
 
-The actual \((10,10)\) Helios experiment used 2,000 reference-circuit shots plus 8,000 residual-circuit shots per geometry: **10,000 submitted shots in total**. It reported standard errors of 1.66–1.73 mHa for individual energies. The conditions differ in active-space size, device noise, postselection, and preparation circuits. Consequently, the statement “performance became 25 times worse, going from 400 to 10,000” is also unsupported. [1, Table 1; Fig. 8]
+On Helios-1 the \((10,10)\) calculation used a single reference determinant. For each geometry the team **submitted** 2,000 shots to the reference circuit and 8,000 to the residual circuit. After postselection, the standard error of an individual energy was 1.66–1.73 mHa. [1, Table 1, Table S8]
 
-Constructing the energy difference between two geometries requires this budget twice, for 20,000 submitted shots in total. The precision target for each individual energy must also be distinguished from the precision target for the difference itself.
+At a given check setting the two geometries together cost 20,000 submitted shots. The uncertainty left after subtraction also depends on how the estimates vary together.
 
 <figure><img src="evidence_conditions_en.svg" alt="Panels distinguish an ideal 400-shot estimate for the 6,6 active space from a physical experiment with 10,000 submitted shots in the 10,10 active space, separating standard error from central-value deviation."><figcaption>Conditions reconstructed separately from Fig. 6, Table 1, and Fig. 8 of the original paper. The numbers 400 and 10,000 do not form a speed ratio for the same workload. Standard error describes finite-sample precision; deviation from CASCI describes central-value agreement. These are not results from an independent rerun of the original experiment. [1]</figcaption></figure>
 
@@ -266,7 +268,7 @@ Another large number is 50 qubits. The \((10,10)\) data register contains 20 qub
 
 ## 8. Postselection changes numerator and denominator together
 
-Consider part of the Helios-1 \(R_x\), \((10,10)\) results in Table 1 of the paper. The probabilities below are all-zero probabilities conditioned on shots passing the checks. The \(s\) circuit measures the reference overlap; the \(h\) circuit measures the residual overlap.
+Consider geometry \(R_x\) in the \((10,10)\) calculation on Helios-1. For the reference circuit \(s\) and the residual circuit \(h\), q and p are the fractions of accepted shots that returned all zeros. The last column gives the magnitude of the correction in units of the residual norm. [1, Table 1]
 
 | Checks | Total qubits | Reference/residual acceptance | \(q=p_\Phi\) | \(p=p_\Lambda\) | \(\sqrt{p/q}\) |
 |---|---:|---|---:|---:|---:|
@@ -274,51 +276,53 @@ Consider part of the Helios-1 \(R_x\), \((10,10)\) results in Table 1 of the pap
 | Leakage + CPC | 22 | 86.5% / 78.8% | 0.8242 ± 0.0092 | 0.0782 ± 0.0034 | 0.3080 ± 0.0069 |
 | Leakage + MBPC | 50 | 85.2% / 78.8% | 0.8256 ± 0.0092 | 0.0773 ± 0.0034 | 0.3059 ± 0.0069 |
 
-The uncertainties are one standard error as reported in the paper. For example, the leakage-only accepted counts are approximately \(2000\times0.924=1848\) and \(8000\times0.857=6856\). Because the published rates are rounded, these are approximations calculated from reported acceptance rates, not newly obtained raw integer counts. When calculating standard errors for conditional probabilities, 2,000 and 8,000 must not simply be used as the accepted denominators.
+Each ± denotes one standard error. Multiplying by the leakage-only acceptance rates gives \(2000\times0.924=1848\) and \(8000\times0.857=6856\). Rounding the percentages shifts these counts by a few shots. Table S8 lists discarded shots in reverse order, 1,148 residual and 153 reference. Subtracting from the respective budgets gives the actual denominators of **1,847 reference shots and 6,852 residual shots**. [1, Table S8]
 
-Suppose noise changes the two probabilities to \(p(1+\epsilon_p),q(1+\epsilon_q)\). A first-order expansion in small relative errors gives
+If noise shifts the probabilities to \(p(1+\epsilon_p),q(1+\epsilon_q)\), we can expand to first order in small relative errors.
 
 $$
 \sqrt{\frac{p(1+\epsilon_p)}{q(1+\epsilon_q)}}
 \simeq\sqrt{p/q}\left[1+\frac{\epsilon_p-\epsilon_q}{2}\right]
 $$
 
-Common relative errors can partly cancel in the ratio, but a check that improves only one probability more strongly can move the ratio farther from its ideal value. Improving quantum measurement probabilities and improving the final energy constructed from those probabilities are distinct claims.
+Similar relative errors partly cancel in the ratio. The first-order term vanishes when they are equal. A noiseless statevector calculation for the same approximate state gives q = 0.8974, p = 0.0957 and √(p/q) = 0.3266. Compare the first and last rows. Adding MBPC brings both probabilities closer to their noiseless values, yet the ratio stays at 0.3059 to four decimal places. [1, Table 1]
 
-The same distinction applies to the difference between two geometries, \(\Delta E=E_x-E_0\). If the central-value biases are \(b_x,b_0\), the bias of the difference is \(b_x-b_0\). The sampling variance, by contrast, is
+Which errors cancel when we subtract the energies? For \(\Delta E=E_x-E_0\), individual biases \(b_x,b_0\) give a bias of \(b_x-b_0\). The sampling variance depends on the covariance.
 
 $$
 \operatorname{Var}(\widehat{\Delta E})
 =\sigma_x^2+\sigma_0^2-2\operatorname{Cov}(\widehat E_x,\widehat E_0)
 $$
 
-Even if the statistical covariance is zero for independent shot experiments, common device errors can partly cancel in the central-value biases. These two kinds of “cancellation” must not be confused.
+Independent samples at the two geometries give zero sampling covariance. The device may still tend to overestimate both energies, in which case some of the bias cancels in the difference.
 
-The original paper reports deviations from CASCI of approximately 0.5–13 mHa for individual emulator and hardware energies, and approximately 0.2–9 mHa for energy differences. These ranges collect results across several conditions; they are not error bars for one specific setting. Parity checks on Helios-1 did not consistently improve the final energy difference. **Obtaining a standard error of approximately 1.7 mHa does not guarantee that the value lies within 1.7 mHa of CASCI.** [1, Fig. 8]
+Across settings on the noisy emulator Helios-1E and the Helios-1 processor, absolute deviations from CASCI span about 0.5–13 mHa for individual energies and 0.2–9 mHa for energy differences. A standard error describes sampling uncertainty within a setting. [1, Fig. 8]
 
-Let us calculate one actual pair of values. Subtracting the Helios-1 leakage-only central estimates in Table S8 gives \(\Delta E=-3.676\,{\rm mHa}\); propagating independent standard errors gives approximately 2.392 mHa. The corresponding CASCI difference in Table S6 is approximately +0.119 mHa, so the central-value discrepancy is −3.795 mHa. This is **an arithmetic comparison made for the review** using rounded values from the published tables, not a new hardware measurement. This discrepancy alone also cannot establish a particular physical noise mechanism or support a claim of statistical significance. [1, Tables S6; S8]
+Take the hardware run with leakage detection alone. The energies at R<sub>x</sub> and R<sub>0</sub> lay 6.464 and 10.259 mHa above CASCI in the same active space. Subtraction removes the common part and leaves 6.464 − 10.259 = **−3.795 mHa**. That discrepancy explains why the hardware estimate \(\Delta E=-3.676\,{\rm mHa}\) and the CASCI value of +0.119 mHa have opposite signs. Propagating the two independent sampling errors gives a standard error of 2.392 mHa. We calculated these numbers from the published tables. One observed discrepancy cannot establish the device bias. [1, Tables S6, S8]
 
-## 9. After reducing readout cost: the different question asked by SVD-THC
+## 9. From two geometries to thousands
 
-So far, we have read the energy of a prepared state at one geometry. Reaction paths and conformational landscapes require Hamiltonians for thousands of geometries. The SVD-THC method of Cortes and colleagues finds a common low-rank representation of geometry-dependent electronic integrals and packages the ensemble into a single multiplexed block encoding. This is **input and resource design** for future fault-tolerant quantum circuits. It addresses a different execution stage from measurement reduction in the present Helios experiment. [2]
+Reading out two prepared states already takes considerable effort. To map the energy landscape as a molecule rotates about its bonds, another problem arises before readout. How can a circuit represent the Hamiltonian at each geometry? Cortes and colleagues found a shared low-rank representation of the electronic integrals and designed a single block encoding that selects among geometries. Their SVD-THC study estimates resources for fault-tolerant quantum circuits. [3]
 
-| Comparison for 5,184 alanine geometries | Circuit qubits | Toffoli reduction relative to sliced-THC |
+Sampling two dihedral angles of alanine dipeptide at 72 values each gives 5,184 geometries. Consider the resources for a circuit that tests the energy against a threshold.
+
+| 5,184 alanine dipeptide geometries | Circuit qubits | Toffoli reduction relative to sliced-THC |
 |---|---:|---:|
 | sliced-THC baseline | 1,191 | 1× |
 | SVD-THC, Toffoli-optimal | 8,498 | Approximately 201× |
 | SVD-THC, qubit-comparable | 1,330 | 108× |
 
-The 8,498-qubit setting gives an active-volume improvement of 22.1×. Toffoli counts alone do not capture Clifford operations, data movement, and other costs. This is a proof of concept in the minimal STO-3G basis. The reported accuracy below 0.6 mHa is a compression and truncation error measured against the CCSD correlation energy of the uncompressed Hamiltonian. It does not guarantee the true molecular energy or physical-device performance. [2, Tables VI–VII]
+The setting that minimizes Toffoli count uses 8,498 qubits. Accounting for Clifford operations and data movement through active volume reduces the advantage to 22.1× at the same setting. The authors used the minimal STO-3G basis. On this grid, compression and truncation changed the CCSD correlation energy by at most 0.569 mHa relative to the uncompressed Hamiltonian. The 0.6 mHa tolerance applies to that comparison. [3, Tables 3, 7, §VI]
 
-This comparison does not justify multiplying the two papers' reduction factors. It establishes that **the cost of supplying geometries, the cost of preparing states, and the cost of reading the desired quantity all remain**. For small ensembles, fixed compression costs may erase the benefit. Total costs must be recalculated at the same chemical accuracy and under the same execution model.
+Cheaper access to geometries still leaves state preparation and readout to pay for. Even substantial shot savings could be outweighed by the fixed cost of compression on a small ensemble. Evaluating both ideas together would require timing each stage for the same chemical problem and error target.
 
-<figure><img src="cost_chain_en.svg" alt="A workflow connects electronic structure and reference construction, circuit synthesis, quantum preparation and overlap measurement, postselection, and energy-difference calculation to assess total cost."><figcaption>A workflow constructed for this review by connecting the two papers. Time, memory, and acceptance rates must be measured separately at each stage. This is not a pipeline that has validated OLED or catalyst performance, or a speedup from combining the two methods. [1,2]</figcaption></figure>
+<figure><img src="cost_chain_en.svg" alt="A workflow connects electronic structure and reference construction, circuit synthesis, quantum preparation and overlap measurement, postselection, and energy-difference calculation to assess total cost."><figcaption>A workflow constructed for this review by connecting the two papers. Time, memory, and acceptance rates must be measured separately at each stage. This is not a pipeline that has validated OLED or catalyst performance, or a speedup from combining the two methods. [1,3]</figcaption></figure>
 
 ## 10. What should the next study show?
 
-The achievement is that jointly designing a sparse reference and direct overlap measurements can reduce measurement variance, and that the authors tested the approach on a physical trapped-ion device. The study does not establish converged molecular reaction rates, improved OLED emitter performance, or a total-time advantage over strong classical methods.
+Lenihan and colleagues showed how designing a sparse reference and overlap measurements together can reduce measurement variance. They tested the approach on a trapped-ion processor. How much of that saving survives across the full calculation?
 
-Follow-up experiments should jointly report reference size, target-preparation depth, submitted and accepted shots, circuit time, classical preprocessing, and bias at the same geometry, basis, active space, and target error. Classical comparisons, such as CASSCF/NEVPT2 and selected CI, should also address the same physical problem at matched accuracy. The paper's AI-assisted steps are classical optimization components that select sparse support and circuits; their costs remain part of the calculation.
+Consider increasing the determinant count at fixed geometry and active space. Shot savings may come at the expense of more classical work and longer inverse circuits. Recording the time spent on AI-assisted selection of determinants and circuits, preparation depth, submitted and accepted shots, circuit time and residual discrepancies would reveal where the savings disappear. Comparisons with CASSCF/NEVPT2 or selected CI also need a common physical problem and error target.
 
 Application to OLEDs and photoactive transition-metal molecules is **a follow-up proposal from this review**. Initial tests could ask whether the reference maintains good overlap along a torsional path, whether the same sign and symmetry assumptions hold as electronic-state character changes, and whether the comparison survives inclusion of dynamic correlation and environmental effects. The paper should not be described as validating OLED devices or therapeutic efficacy.
 
@@ -358,19 +362,20 @@ Submit 2,000 reference shots and 8,000 residual shots, accepting 90% and 80%, re
 
 Correct a sentence that describes the 201-fold SVD-THC improvement as a physical runtime improvement. Include the setting with a comparable number of qubits and another cost metric.
 
-**Solution.** “For the specified energy-thresholding circuit on 5,184 alanine geometries, Toffoli-optimal SVD-THC requires approximately 201 times fewer Toffoli gates than sliced-THC, but increases the circuit-qubit count from 1,191 to 8,498. The 1,330-qubit setting reduces Toffoli count by 108×, while the 8,498-qubit setting improves active volume by 22.1×. This is not a measurement of total physical runtime including error correction, factories, and waiting.” A combined speedup for the two papers cannot be calculated from these figures either.
+**Solution.** “For the specified energy-thresholding circuit on 5,184 alanine dipeptide geometries, Toffoli-optimal SVD-THC requires about 1/201 as many Toffoli gates as sliced-THC, but increases the circuit-qubit count from 1,191 to 8,498. The 1,330-qubit setting reduces Toffoli count by 108×, while the 8,498-qubit setting improves active volume by 22.1×. This is not a measurement of total physical runtime including error correction, factories, and waiting.” A combined speedup for the two papers cannot be calculated from these figures either.
 
-## 12. Return to the opening question
+## 12. Can we rank the two geometries?
 
-Even an exact energy eigenstate leaves a statistical cost when we use a readily implementable measurement procedure. By separating the part already known through a sparse reference, we can read an energy correction from the target's relationships with the reference and residual. We must still check the eigenstate, symmetry, sign, and nonzero-denominator assumptions, the costs of actual preparation circuits and shots, and device bias.
+Return to the two geometries. The standard error was about 1.7 mHa for each energy. After subtraction, the standard error of 2.392 mHa dwarfs the 0.119 mHa separation that CASCI gives in the same space. More shots can shrink the sampling error. They cannot settle the change in ordering as the active space grows.
 
-**A good quantum-chemical energy estimator needs an algebraically correct formula, an executable measurement, and a trustworthy account of uncertainty together.** This study offers a concrete case in which all three can be examined within the same experiment.
+A sparse reference lets us **focus measurements on a correction** to an energy we already know. To judge what that correction tells us about the chemistry, compare the uncertainty and the discrepancy left after subtraction with the energy gap we are trying to resolve.
 
-## References and further reading
+## References
 
-1. Lenihan et al. [Measurement-efficient energy estimator for quantum chemistry of photodynamic materials](https://arxiv.org/abs/2610.26689v1), arXiv:2610.26689v1, October 19, 2026. [Full HTML and supplementary information](https://arxiv.org/html/2610.26689v1). Key locations: §2.1, equations (1)–(4); §2.2, symmetry and active spaces; §2.4, Fig. 6; §2.5, Table 1 and Fig. 8; Methods §4.5–4.6; S4, variance, allocation, and time; S5, hardware results. These are author-reported results; the original experiments were not independently reproduced.
-2. Cortes et al. [Efficient Block Encodings for Ensembles of Molecular Hamiltonians](https://arxiv.org/abs/2610.25968v1), arXiv:2610.25968v1, October 19, 2026. [Full HTML](https://arxiv.org/html/2610.25968v1). §V–VI, Tables VI–VII, and Appendix C. These are logical-circuit resource estimates, separate from the Helios experiments.
-3. NIST/CODATA. [2022 recommended fundamental constants](https://physics.nist.gov/cuu/pdf/all.pdf). The thermal-sensitivity example in the text was calculated directly for this review using the Hartree–eV conversion and Boltzmann constant.
-4. [Public archive of the October 21 DQB](https://infant83.github.io/AI_Tech_Review/archive/files/2026-10-21-daily-quantum-brief.pdf). This was the starting point for identifying this review's topic. For further foundational study, see the [independent study notes on quantum machine learning](https://infant83.github.io/AI_Tech_Review/lectures/quantum-machine-learning/).
+1. C. Lenihan, K. Panchagnula, L. Erhart, J. Guhit, C. A. Gaggioli, G. Greene-Diniz, G. Laude, M. C. Rowe, F. Finger, P. Kalidindi, E. Rinaldi, M. Muuronen, C. Mulakala, T. M. Soini, E. Shishenina, D. Muñoz Ramo, and D. Z. Manrique, [Measurement-efficient energy estimator for quantum chemistry of photodynamic materials](https://arxiv.org/html/2610.26689v1), [arXiv:2610.26689v1](https://arxiv.org/abs/2610.26689v1) (2026).
+2. National Institute of Standards and Technology, [2022 CODATA recommended values of the fundamental physical constants](https://physics.nist.gov/cuu/pdf/all.pdf) (accessed 20 December 2026).
+3. C. L. Cortes, A. J. Jenkins, W. Pol, D. Rocca, M. Steudtner, G.-L. R. Anselmetti, M. Degroote, N. Moll, R. Santagati, M. Streif, and M. R. Hermann, [Efficient block encodings for ensembles of molecular Hamiltonians](https://arxiv.org/html/2610.25968v1), [arXiv:2610.25968v1](https://arxiv.org/abs/2610.25968v1) (2026).
+
+This review grew out of the [21 October Daily Quantum Brief](https://infant83.io/AI_Tech_Review/archive/files/2026-10-21-daily-quantum-brief.pdf). For background on measurement bases and probabilities, see the [independent study notes on quantum machine learning](https://infant83.io/AI_Tech_Review/lectures/quantum-machine-learning/).
 
 The equations, two-level examples, and numerical calculations of optimal shot allocation were checked with code developed for this review. These checks verify the educational mathematics; they do not constitute independent reruns of the Ru molecule's electronic structure, the paper's optimization and device circuits, or its QPU shots. The generated cover is a conceptual illustration. The exact structures and numerical values in the explanatory figures and exercises were produced deterministically.
