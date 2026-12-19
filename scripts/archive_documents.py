@@ -7,6 +7,7 @@ no dependency on the site publisher, so the publisher can safely import it.
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from datetime import date
 import hashlib
 import json
@@ -32,7 +33,8 @@ LANGUAGES = frozenset({"ko", "en"})
 REQUIRED_FIELDS = frozenset(
     {"id", "date", "series", "title", "summary", "language", "file", "tags", "public_reviewed"}
 )
-OPTIONAL_FIELDS = frozenset({"title_en", "summary_en", "source_title", "translation_of"})
+OPTIONAL_FIELDS = frozenset({"title_en", "summary_en", "source_title", "translation_of", "translation_date"})
+TRANSLATION_SERIES = frozenset({"lecture-notes", "daily-research"})
 ID_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 EMAIL_PATTERN = re.compile(r"[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
@@ -138,9 +140,20 @@ def _validate_metadata(document: Any) -> None:
         _fail("language must be ko or en")
     if "translation_of" in document:
         parent = document["translation_of"]
-        if (document["series"] != "lecture-notes" or not isinstance(parent, str)
+        if (document["series"] not in TRANSLATION_SERIES or not isinstance(parent, str)
                 or len(parent) > 120 or not ID_PATTERN.fullmatch(parent) or parent == document_id):
-            _fail("translation_of must identify another lecture note")
+            _fail("translation_of must identify another lecture note or Daily Research Brief")
+    if "translation_date" in document:
+        translated = document["translation_date"]
+        if (document["series"] != "daily-research" or "translation_of" not in document
+                or not isinstance(translated, str) or not DATE_PATTERN.fullmatch(translated)):
+            _fail("translation_date requires a translated Daily Research Brief and YYYY-MM-DD")
+        try:
+            translated_date = date.fromisoformat(translated)
+        except ValueError:
+            _fail("translation_date must be a valid calendar date")
+        if translated_date < date.fromisoformat(issue_date):
+            _fail("translation_date must not precede the original issue date")
     if document["file"] != f"files/{document_id}.pdf":
         _fail("file must be exactly files/<id>.pdf")
     for field, limit in (("title", 240), ("summary", 1600), ("title_en", 240), ("summary_en", 1600), ("source_title", 240)):
@@ -171,11 +184,118 @@ def _validate_translation_pairs(documents: list[dict[str, Any]]) -> None:
         parent_id = document.get("translation_of")
         if parent_id is None:
             continue
+        if not isinstance(parent_id, str):
+            _fail("translation_of must be an explicit document identity")
         parent = by_id.get(parent_id)
-        if (not parent or parent["series"] != "lecture-notes" or "translation_of" in parent
+        if (not parent or document["series"] not in TRANSLATION_SERIES
+                or parent["series"] != document["series"] or "translation_of" in parent
+                or parent["language"] not in LANGUAGES or document["language"] not in LANGUAGES
                 or parent["language"] == document["language"] or parent_id in translated):
-            _fail(f"Invalid lecture translation pair: {document['id']}")
+            _fail(f"Invalid translation pair: {document['id']}")
+        if document["series"] == "daily-research":
+            if (document["date"] != parent["date"]
+                    or document["id"] != parent_id + "-" + document["language"]):
+                _fail(f"Daily Research Brief translation must retain its exact original issue: {document['id']}")
         translated.add(parent_id)
+
+
+def _briefing_pdf_variant(document: dict[str, Any]) -> dict[str, Any]:
+    """Normalize one explicit physical PDF without reading or changing its bytes."""
+    identity, language = document.get("id"), document.get("language")
+    if (not isinstance(identity, str) or len(identity) > 120 or not ID_PATTERN.fullmatch(identity)
+            or not isinstance(language, str) or language not in LANGUAGES):
+        _fail("Invalid briefing PDF identity or language")
+    expected_file = f"files/{identity}.pdf"
+    expected_href = "archive/" + expected_file
+    if ("file" in document and document["file"] != expected_file
+            or "href" in document and document["href"] != expected_href
+            or "file" not in document and "href" not in document):
+        _fail("Briefing PDF must retain its exact registered file and public href")
+    issue_date = document.get("date")
+    if not isinstance(issue_date, str) or not DATE_PATTERN.fullmatch(issue_date):
+        _fail("Invalid briefing PDF issue date")
+    try:
+        date.fromisoformat(issue_date)
+    except ValueError:
+        _fail("Invalid briefing PDF issue date")
+    if not identity.startswith(issue_date + "-"):
+        _fail("Briefing PDF identity must retain its issue date")
+    result = {"id": identity, "language": language, "href": expected_href, "date": issue_date}
+    if "translation_date" in document:
+        translated = document["translation_date"]
+        if not isinstance(translated, str) or not DATE_PATTERN.fullmatch(translated):
+            _fail("Invalid briefing PDF translation date")
+        try:
+            if date.fromisoformat(translated) < date.fromisoformat(issue_date):
+                _fail("Briefing PDF translation date precedes its issue date")
+        except ValueError:
+            _fail("Invalid briefing PDF translation date")
+        result["translation_date"] = translated
+    if "sha256" in document:
+        if not isinstance(document["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", document["sha256"]):
+            _fail("Invalid briefing PDF checksum")
+        result["sha256"] = document["sha256"]
+    if "size_bytes" in document:
+        if type(document["size_bytes"]) is not int or document["size_bytes"] < 1:
+            _fail("Invalid briefing PDF byte size")
+        result["size_bytes"] = document["size_bytes"]
+    return result
+
+
+def briefing_pdf_variants(document: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return actual native PDFs from one logical briefing, with singleton fallback.
+
+    Page-relative prefixes and page-language ordering belong to the renderer.
+    An English original remains the canonical issue when Korean arrives later.
+    """
+    if "pdf_variants" not in document:
+        return [_briefing_pdf_variant(document)]
+    variants = document["pdf_variants"]
+    if document.get("series") != "daily-research" or not isinstance(variants, list) or len(variants) != 2:
+        _fail("Only a paired Daily Research Brief may have two PDF variants")
+    allowed = {"id", "language", "href", "date", "translation_date", "sha256", "size_bytes"}
+    if any(not isinstance(row, dict) or set(row) - allowed for row in variants):
+        _fail("Invalid briefing PDF variant fields")
+    normalized = [_briefing_pdf_variant(row) for row in variants]
+    native = _briefing_pdf_variant(document)
+    if (any(normalized[0].get(key) != value for key, value in native.items())
+            or {row["language"] for row in normalized} != LANGUAGES
+            or normalized[1]["id"] != document["id"] + "-" + normalized[1]["language"]
+            or normalized[1]["date"] != document["date"]):
+        _fail("Briefing PDF variants must preserve one exact native issue")
+    return normalized
+
+
+def project_briefing_documents(documents: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Derive logical DRB issues from physical raw or published document rows.
+
+    Physical registrations, PDF staging, editions and archive-manifest stay flat.
+    A previously projected canonical view is accepted after the same variant
+    validation, so nested renderers need not reconstruct the physical list.
+    Derived fields never grant publication eligibility or change lectures.
+    """
+    if not isinstance(documents, list) or any(not isinstance(row, dict) for row in documents):
+        _fail("Briefing projection requires physical document rows")
+    identities = [row.get("id") for row in documents]
+    if any(not isinstance(identity, str) for identity in identities) or len(set(identities)) != len(identities):
+        _fail("Briefing projection requires unique document identities")
+    _validate_translation_pairs(documents)
+    translations = {row["translation_of"]: row for row in documents
+                    if row.get("series") == "daily-research" and row.get("translation_of")}
+    projected = []
+    for document in documents:
+        if document.get("series") == "daily-research" and document.get("translation_of"):
+            continue
+        logical = deepcopy(document)
+        translation = translations.get(document["id"])
+        if "pdf_variants" in document:
+            if translation is not None:
+                _fail("Briefing projection mixes a logical pair and a physical child")
+            logical["pdf_variants"] = briefing_pdf_variants(document)
+        if translation is not None:
+            logical["pdf_variants"] = [_briefing_pdf_variant(document), _briefing_pdf_variant(translation)]
+        projected.append(logical)
+    return projected
 
 
 def load_documents(archive_dir: Path) -> list[dict[str, Any]]:
@@ -402,7 +522,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--title-en")
     parser.add_argument("--summary-en")
     parser.add_argument("--source-title", help="Public series or publication title, without email metadata")
-    parser.add_argument("--translation-of", help="ID of the original lecture note for a translated PDF")
+    parser.add_argument("--translation-of", help="ID of the original lecture note or Daily Research Brief PDF")
+    parser.add_argument("--translation-date", help="Explicit DRB translation date, YYYY-MM-DD; original issue date is unchanged")
     parser.add_argument("--public-reviewed", action="store_true", required=True, help="Confirm the entire PDF and display metadata have been reviewed for public release")
     parser.add_argument("--replace", action="store_true", help="Replace an existing registered document with the same id")
     parser.add_argument("--expected-sha256", help="Optional additional check against the previous PDF SHA-256")

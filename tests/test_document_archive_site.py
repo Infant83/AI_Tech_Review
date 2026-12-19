@@ -121,6 +121,106 @@ class DocumentArchiveSiteTests(unittest.TestCase):
     def publish(self) -> list[dict]:
         return publish_archive(self.archive, self.site, BASE_URL, lambda text, prefix: text)
 
+    def drb_pair(self, native_language: str = "ko") -> tuple[dict, dict]:
+        original = archive_document("2026-12-17-daily-research-brief")
+        original.update(series="daily-research", language=native_language)
+        language = "en" if native_language == "ko" else "ko"
+        translated = archive_document(original["id"] + "-" + language)
+        translated.update(series="daily-research", language=language, translation_of=original["id"],
+                          translation_date="2026-12-19")
+        return original, translated
+
+    def test_drb_pair_stages_two_native_pdfs_but_lists_one_issue_and_real_language_actions(self) -> None:
+        original, translated = self.drb_pair()
+        other = archive_document("2026-12-17-daily-quantum-brief")
+        self.registry([original, translated, other])
+        translated_bytes = PDF_BYTES + b"\n% Separate reviewed English edition\n"
+        (self.archive / translated["file"]).write_bytes(translated_bytes)
+        published = self.publish()
+        self.assertEqual(len(published), 3)
+        self.assertTrue(all("pdf_variants" not in row for row in published))
+        self.assertEqual((self.site / "archive" / original["file"]).read_bytes(), PDF_BYTES)
+        self.assertEqual((self.site / "archive" / translated["file"]).read_bytes(), translated_bytes)
+        native = next(row for row in published if row["id"] == original["id"])
+        self.assertEqual(native["sha256"], hashlib.sha256(PDF_BYTES).hexdigest())
+        self.assertEqual(native["date"], "2026-12-17")
+        manifest = json.loads((self.site / "archive-manifest.json").read_text())
+        self.assertEqual(len(manifest["documents"]), 3)
+        self.assertTrue(all("pdf_variants" not in row for row in manifest["documents"]))
+        for language, relative in (("ko", "index.html"), ("en", "en/index.html")):
+            with self.subTest(language=language):
+                page = (self.site / "archive" / relative).read_text()
+                self.assertEqual(page.count('class="document-card"'), 2)
+                self.assertEqual(page.count('data-document-id="' + original["id"] + '"'), 1)
+                self.assertNotIn('data-document-id="' + translated["id"] + '"', page)
+                parser = NavigationParser(); parser.feed(page)
+                pair_links = [row for row in parser.anchors if row.get("hreflang") in {"ko", "en"}
+                              and "/files/" in row.get("href", "")]
+                self.assertEqual([row["hreflang"] for row in pair_links], [language, language,
+                                 "en" if language == "ko" else "ko", "en" if language == "ko" else "ko"])
+                self.assertTrue(all(row.get("href", "").endswith(".pdf") for row in pair_links))
+                self.assertEqual(sum("download" in row for row in pair_links), 2)
+                briefings = (self.site / "briefings" / relative).read_text()
+                self.assertEqual(briefings.count('class="briefing-row"'), 2)
+                self.assertNotIn('data-id="' + translated["id"] + '"', briefings)
+                self.assertIn("3 PDF", page)
+        old_calendar = json.loads((self.site / "assets/briefing-calendar-v1.json").read_text())
+        new_calendar = json.loads((self.site / "assets/briefing-calendar-v2.json").read_text())
+        self.assertEqual(len(old_calendar["document_columns"]), 12)
+        self.assertEqual(new_calendar["document_columns"], old_calendar["document_columns"])
+        self.assertNotIn(translated["id"], old_calendar["document_columns"]["id"])
+        self.assertEqual(new_calendar["pdf_pairs"], [{"id": original["id"],
+                         "ko": "archive/" + original["file"], "en": "archive/" + translated["file"]}])
+        self.assertEqual(validate_archive(self.site), [])
+
+    def test_english_native_drb_keeps_original_identity_when_korean_arrives(self) -> None:
+        original, translated = self.drb_pair("en")
+        self.registry([original, translated])
+        published = self.publish()
+        self.assertEqual({row["id"] for row in published}, {original["id"], translated["id"]})
+        for language, relative in (("ko", "index.html"), ("en", "en/index.html")):
+            page = (self.site / "archive" / relative).read_text()
+            self.assertEqual(page.count('class="document-card"'), 1)
+            parser = NavigationParser(); parser.feed(page)
+            links = [row for row in parser.anchors if row.get("hreflang") in {"ko", "en"}
+                     and "/files/" in row.get("href", "")]
+            self.assertEqual(links[0]["hreflang"], language)
+            first_id = original["id"] if language == "en" else translated["id"]
+            self.assertTrue(links[0]["href"].endswith("/" + first_id + ".pdf"))
+            self.assertIn('data-document-id="' + original["id"] + '"', page)
+        self.assertEqual(validate_archive(self.site), [])
+
+    def test_pair_collapse_uses_logical_pagination_but_physical_pdf_allowlist(self) -> None:
+        from scripts.listing_pagination import generated_paths
+        original, translated = self.drb_pair()
+        others = [archive_document(f"2026-12-{day:02d}-daily-quantum-brief") for day in range(1, 12)]
+        self.registry([original, translated, *others])
+        self.publish()
+        self.assertEqual(len(list((self.site / "archive/files").glob("*.pdf"))), 13)
+        for language in ("", "en/"):
+            archive = (self.site / "archive" / language / "index.html").read_text()
+            briefings = (self.site / "briefings" / language / "index.html").read_text()
+            self.assertEqual(archive.count('class="document-card"'), 12)
+            self.assertEqual(briefings.count('class="briefing-row"'), 12)
+            self.assertFalse((self.site / "archive" / language / "page/2/index.html").exists())
+            self.assertFalse((self.site / "briefings" / language / "page/2/index.html").exists())
+        self.assertFalse(any("page/2" in path for path in generated_paths(self.site)))
+        self.assertEqual(validate_archive(self.site), [])
+
+    def test_pair_validator_requires_both_language_links_and_both_physical_hashes(self) -> None:
+        original, translated = self.drb_pair()
+        self.registry([original, translated])
+        self.publish()
+        page_path = self.site / "archive/en/index.html"
+        before = page_path.read_text()
+        page_path.write_text(before.replace("archive/" + translated["file"], "archive/" + original["file"]))
+        errors = validate_archive(self.site)
+        self.assertTrue(any("archive PDF language absent" in error and translated["id"] in error for error in errors))
+        page_path.write_text(before)
+        (self.site / "archive" / translated["file"]).write_bytes(PDF_BYTES.replace(b"Catalog", b"Xatalog"))
+        self.assertTrue(any("archive PDF checksum mismatch" in error and translated["id"] in error
+                            for error in validate_archive(self.site)))
+
     def test_publication_copies_only_registered_files_and_escapes_display_text(self) -> None:
         document = archive_document()
         self.registry([document])

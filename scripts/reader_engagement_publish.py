@@ -214,7 +214,13 @@ def build_updates(site_dir: Path, previous: dict | None = None, *, now: str | No
     reviews = json.loads((site_dir / "manifest.json").read_text(encoding="utf-8"))
     archive_file = site_dir / "archive-manifest.json"
     documents = json.loads(archive_file.read_text(encoding="utf-8")).get("documents", []) if archive_file.exists() else []
+    try:
+        from .archive_documents import project_briefing_documents
+    except ImportError:
+        from archive_documents import project_briefing_documents
+    documents = project_briefing_documents(documents)
     records, pdf_owners, path_owners = [], {}, {}
+    paired_owners = set()
 
     def add(identifier: str, title: str, published: str, hrefs: list[str], assets: list[str], updated: str | None = None) -> dict:
         paths = sorted(set(public_path(href) for href in hrefs))
@@ -262,11 +268,25 @@ def build_updates(site_dir: Path, previous: dict | None = None, *, now: str | No
         checksum = content_digest(site_dir / href)
         owner = path_owners.get(pdf_path) or pdf_owners.get(checksum)
         if owner:
+            if document.get("pdf_variants") or owner["id"] in paired_owners:
+                raise ValueError("Paired briefing PDF already belongs to another publication")
             owner["paths"] = sorted(set([*owner["paths"], pdf_path]))
             path_owners[pdf_path] = owner
             continue
         study = document.get("study_href")
         hrefs, assets = [href], [href]
+        # A translated briefing PDF is another asset of the same issue. Keep
+        # the original update/read-state identity and its publication date.
+        for variant in document.get("pdf_variants", []):
+            variant_path = public_path(variant["href"])
+            variant_checksum = content_digest(site_dir / variant["href"])
+            if variant.get("sha256") is not None and variant_checksum != variant["sha256"]:
+                raise ValueError("Briefing PDF differs from its registered hash")
+            other_owner = path_owners.get(variant_path) or pdf_owners.get(variant_checksum)
+            if other_owner is not None:
+                raise ValueError("Briefing PDF already belongs to another update")
+            hrefs.append(variant["href"])
+            assets.append(variant["href"])
         if study:
             public_path(study)
             main = study.rstrip("/") + "/index.html"
@@ -285,6 +305,8 @@ def build_updates(site_dir: Path, previous: dict | None = None, *, now: str | No
                 assets.append(editorial)
         identifier = ("lecture:" if document.get("series") == "lecture-notes" else "archive:") + document["id"]
         add(identifier, document["title"], document["date"], hrefs, assets, document.get("editorial_updated"))
+        if document.get("pdf_variants"):
+            paired_owners.add(identifier)
     # A checked chrome migration may preserve an editorial/read-state identity
     # only for its exact complete output assets. Raw page and release digests
     # above remain unchanged. Match after all archive PDF aliases are attached.

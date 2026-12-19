@@ -39,10 +39,11 @@ class Node {
   scrollIntoView() { this.scrolled=true;changed(); }
 }
 function harness(options={}) {
-  const rows=records(), columns=payload(rows), raw=options.raw||Buffer.from(JSON.stringify(options.payload||columns)+'\n');
+  const rows=options.rows||records(), columns=payload(rows), raw=options.raw||Buffer.from(JSON.stringify(options.payload||columns)+'\n');
   const path=options.path||'/AI_Tech_Review/briefings/', prefix='../'.repeat(path.split('/briefings/')[1].split('/').filter(Boolean).length+1);
   const sha=crypto.createHash('sha256').update(raw).digest('hex');
-  const descriptor={format:'briefing-calendar-v1',src:`${prefix}assets/briefing-calendar-v1.json?sha=${sha}`,sha256:sha,bytes:raw.length,prefix,months:columns.months,latest_month:columns.latest_month,...options.descriptor};
+  const version=options.v2?'2':'1';
+  const descriptor={format:'briefing-calendar-v'+version,src:`${prefix}assets/briefing-calendar-v${version}.json?sha=${sha}`,sha256:sha,bytes:raw.length,prefix,months:columns.months,latest_month:columns.latest_month,...options.descriptor};
   const ids={}, root=new Node(), tools=new Node();tools.className='briefing-tools';root.append(tools);
   const doc={documentElement:{lang:options.en?'en':'ko'},activeElement:null,createElement:tag=>node(tag),createTextNode:text=>node('#text',text),getElementById:id=>ids[id]||null,querySelector:selector=>selector==='[data-list-pagination]'?pagination:selector==='[data-site-search]'?(options.shared===false?null:tools):selector==='.briefing-calendar-legend'?legend:root.querySelector(selector)};
   function node(tag='div',text='') { const out=new Node(tag,text);out.doc=doc;return out; }
@@ -192,4 +193,74 @@ test('completion observes native SHA resolution after more than the former 100-t
     assert.equal(h.ids['briefing-month'].value,'2024-02');assert.equal(h.requests.length,1);
     assert.equal(crypto.createHash('sha256').update(calls[0].bytes).digest('hex'),h.descriptor.sha256);
   } finally { releaseDigest();await observed; }
+});
+
+
+function pairedFixture(native='ko') {
+  const rows=records();
+  for(const index of [1,22]) {
+    const row=rows[index];
+    Object.assign(row,{id:row.date+'-daily-research-brief-'+index,series:'daily-research',language:native,editorial_href:null,editorial_en_href:null});
+    row.href=`archive/files/${row.id}.pdf`;
+  }
+  const data=payload(rows), other=native==='ko'?'en':'ko';
+  data.pdf_pairs=[1,22].map(index=>({id:rows[index].id,[native]:rows[index].href,[other]:`archive/files/${rows[index].id}-${other}.pdf`}));
+  return {rows,data};
+}
+test('v2 retains one issue with both native PDF actions in current-language order across calendar, detail, filter and More',async()=>{
+  for(const en of [false,true]) for(const native of ['ko','en']) {
+    const {rows,data}=pairedFixture(native), h=harness({rows,payload:data,v2:true,en,path:en?'/AI_Tech_Review/briefings/en/page/2/':'/AI_Tech_Review/briefings/',query:'?month=2024-02',shared:false});
+    await settle(()=>h.ids['briefing-count'].textContent!=='SSR count');
+    assert.equal(h.requests.length,1);assert.match(h.requests[0].url,/briefing-calendar-v2\.json\?sha=/);
+    assert.equal(h.ids['briefing-list'].children.length,12);
+    const pair=data.pdf_pairs[0], row=h.ids['briefing-list'].children.find(item=>item.dataset.id===pair.id), language=en?'en':'ko', other=en?'ko':'en';
+    const actions=row.children[2].querySelectorAll('a');
+    assert.deepEqual(actions.map(link=>link.href),[pair[language],pair[language],pair[other],pair[other]].map(href=>h.descriptor.prefix+href));
+    assert.match(actions[0].textContent,en?/Read English PDF/:/한국어 PDF 읽기/);
+    assert.equal(actions[0].target,'_blank');assert.equal(actions[0].rel,'noopener');assert.equal(actions[1].attrs.download,'');
+    assert.equal(row.querySelector('a').href,h.descriptor.prefix+pair[language]);
+    const topicLinks=h.ids['briefing-calendar'].querySelectorAll('a');assert(topicLinks.some(link=>link.href===h.descriptor.prefix+pair[language]));
+    const detailLinks=h.ids['briefing-day-content'].querySelectorAll('a').filter(link=>link.parentNode.tagName!=='h4'&&(link.href===h.descriptor.prefix+pair.ko||link.href===h.descriptor.prefix+pair.en));
+    assert.deepEqual(detailLinks.map(link=>link.href),[pair[language],pair[language],pair[other],pair[other]].map(href=>h.descriptor.prefix+href));
+    h.click('more');
+    assert.equal(h.ids['briefing-list'].children.length,24);
+    const older=data.pdf_pairs[1], later=h.ids['briefing-list'].children.find(item=>item.dataset.id===older.id);
+    assert(later);assert(later.querySelectorAll('a').some(link=>link.href===h.descriptor.prefix+older.en));
+    const input=h.ids['briefing-search'];input.value='English 22';input.dispatch('input');
+    // Search also matches the two original issues dated February 22. Those
+    // separate issues remain visible alongside the single paired parent.
+    const filtered=h.ids['briefing-list'].children;
+    assert.deepEqual(filtered.map(item=>item.dataset.id),['brief-16','brief-15',older.id]);
+    assert.equal(filtered.filter(item=>item.dataset.id===older.id).length,1);
+    assert.equal(filtered.find(item=>item.dataset.id===older.id),later,'Filtering keeps both links on the cached parent row');
+    assert.equal(h.requests.length,1);
+    assert.equal(h.ids['briefing-list'].children.some(item=>item.dataset.id===older.id+'-'+other),false);
+  }
+});
+test('v2 rejects invalid sparse pairs without replacing SSR, including v1 downgrade and format/path mismatch',async()=>{
+  const {rows,data}=pairedFixture(), variants=[];
+  const changed=mutate=>{const copy=structuredClone(data);mutate(copy);variants.push({rows,payload:copy,v2:true});};
+  changed(p=>p.pdf_pairs=[]);
+  changed(p=>p.pdf_pairs.push(p.pdf_pairs[0]));
+  changed(p=>p.pdf_pairs[0].id='missing');
+  changed(p=>p.pdf_pairs[0].extra='private');
+  changed(p=>p.pdf_pairs[0].en=p.pdf_pairs[0].ko);
+  changed(p=>p.pdf_pairs[0].en='archive/files/unregistered-en.pdf');
+  changed(p=>p.pdf_pairs[0].en='archive/%2e%2e/private.pdf');
+  changed(p=>p.document_columns.series[1]='daily-quantum');
+  changed(p=>p.document_columns.href[1]='archive/files/another.pdf');
+  changed(p=>p.document_columns.private=Array(rows.length).fill('private'));
+  variants.push({rows,payload:data}, {rows,payload:data,v2:true,descriptor:{format:'briefing-calendar-v1'}}, {rows,payload:payload(rows),descriptor:{format:'briefing-calendar-v2'}});
+  for(const options of variants) {
+    const h=harness(options);h.changeMonth('2024-02');await settle(()=>Boolean(h.status().querySelector('a')));
+    assert.equal(h.ids['briefing-list'].children[0],h.ssrRow);assert.equal(h.ids['briefing-day-content'].textContent,'SSR detail');
+    assert.equal(h.requests.length,options.descriptor?0:1);
+  }
+});
+test('English deferred singleton names the actual Korean PDF in list and detail',async()=>{
+  const h=harness({en:true,query:'?month=2024-02&date=2024-02-29'});
+  await settle(()=>h.ids['briefing-count'].textContent!=='SSR count');
+  assert.match(h.ids['briefing-list'].textContent,/Read Korean PDF/);assert.match(h.ids['briefing-list'].textContent,/Download Korean PDF/);
+  assert.match(h.ids['briefing-day-content'].textContent,/Read Korean PDF/);assert.match(h.ids['briefing-day-content'].textContent,/Download Korean PDF/);
+  assert.doesNotMatch(h.ids['briefing-day-content'].textContent,/Read English PDF/);
 });

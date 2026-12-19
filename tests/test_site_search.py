@@ -45,6 +45,38 @@ class SiteSearchTests(unittest.TestCase):
         raw = (self.root / "assets/search-records-v5.json").read_bytes()
         return decode_wire_v3(json.loads(decode_lzma_transport(raw)))
 
+    def test_drb_translation_keeps_every_original_search_field_and_route(self):
+        identity = "2026-12-17-daily-research-brief"
+        parent = {"id": identity, "series": "daily-research", "date": "2026-12-17",
+                  "title": "원래 연구", "title_en": "Original research", "summary": "원래 요약",
+                  "summary_en": "Original summary", "language": "ko", "tags": ["DRB"],
+                  "href": f"archive/files/{identity}.pdf",
+                  "editorial_href": "briefings/research/2026-12-17/index.html",
+                  "editorial_en_href": "briefings/research/2026-12-17/en/index.html"}
+        for path in (parent["href"], parent["editorial_href"], parent["editorial_en_href"]):
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b"public fixture")
+        self.documents.append(parent)
+        self.write_catalogs()
+        before = build_records(self.root)
+        child = {**parent, "id": identity + "-en", "language": "en",
+                 "href": f"archive/files/{identity}-en.pdf", "translation_of": identity,
+                 "translation_date": "2026-12-19", "title": "Translated asset title",
+                 "summary": "Translated asset text", "tags": ["different-asset-tag"]}
+        (self.root / child["href"]).write_bytes(b"English PDF fixture")
+        self.documents.append(child)
+        self.write_catalogs()
+        self.assertEqual(build_records(self.root), before)
+        record = next(row for row in before if row["id"] == identity)
+        self.assertEqual(len(record), 13)
+        self.assertEqual((record["scope"], record["date"], record["url"], record["url_en"]),
+                         ("briefings", "2026-12-17", parent["editorial_href"], parent["editorial_en_href"]))
+        child["series"] = "daily-quantum"
+        self.write_catalogs()
+        with self.assertRaises(ValueError):
+            build_records(self.root)
+
     def test_bilingual_variants_are_one_record_and_only_public_study_headings_are_indexed(self):
         records = build_records(self.root)
         self.assertEqual(len(records), 2)

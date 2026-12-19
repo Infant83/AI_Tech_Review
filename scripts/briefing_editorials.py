@@ -19,9 +19,11 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 try:
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link
     from .briefing_routes import BRIEFING_SERIES, editorial_paths
+    from .archive_documents import project_briefing_documents, briefing_pdf_variants
 except ImportError:
     from site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link
     from briefing_routes import BRIEFING_SERIES, editorial_paths
+    from archive_documents import project_briefing_documents, briefing_pdf_variants
 
 
 REGISTRY_KEYS = {"version", "id", "updated", "evidence_cutoff", "ko", "en"}
@@ -204,6 +206,14 @@ def _render(document: dict, spec: dict, fragment: str, base_url: str, language: 
     canonical = base_url.rstrip("/") + "/" + relative.removesuffix("index.html")
     links = [("ko", document["editorial_href"]), ("en", document["editorial_en_href"])]
     alternates = "".join(f'<link rel="alternate" hreflang="{lang}" href="{escape(base_url.rstrip("/") + "/" + path.removesuffix("index.html"))}">' for lang, path in links)
+    variants = sorted(briefing_pdf_variants(document), key=lambda item: item["language"] != language)
+    pdf_links = []
+    for variant in variants:
+        label = ({"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"})[variant["language"]]
+        read = f"Read {label}" if en else f"{label} 읽기" if len(variants) > 1 else "보관 PDF 읽기"
+        download = f"Download {label}" if en else f"{label} 다운로드" if len(variants) > 1 else "PDF 다운로드"
+        href = escape(prefix + variant["href"])
+        pdf_links.append(f'<a href="{href}" target="_blank" rel="noopener">{read} ↗</a><a href="{href}" download>{download} ↓</a>')
     return f'''<!doctype html><html lang="{language}"><head>
       <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
       <title>{escape(title)} | {SITE_NAME}</title><meta name="description" content="{escape(summary)}">
@@ -219,7 +229,7 @@ def _render(document: dict, spec: dict, fragment: str, base_url: str, language: 
       <p class="briefing-editorial-byline">{'Responsible editor: Hyun-Jung Kim · AI assistance: OpenAI Codex' if en else '책임 편집자 김현중 · AI 보조 OpenAI Codex'}</p>
       <p class="briefing-editorial-summary">{escape(summary)}</p>
       <div class="briefing-editorial-body">{body}</div>
-      <nav class="briefing-editorial-links" aria-label="{'Related reading' if en else '관련 자료'}"><a href="{prefix}briefings/{'en/' if en else ''}">{'Briefing list' if en else '브리핑 목록'}</a><a href="{prefix}{escape(document['href'])}" target="_blank" rel="noopener">{'Read archived PDF' if en else '보관 PDF 읽기'} ↗</a><a href="{prefix}{escape(document['href'])}" download>{'Download PDF' if en else 'PDF 다운로드'} ↓</a></nav>
+      <nav class="briefing-editorial-links" aria-label="{'Related reading' if en else '관련 자료'}"><a href="{prefix}briefings/{'en/' if en else ''}">{'Briefing list' if en else '브리핑 목록'}</a>{''.join(pdf_links)}</nav>
       </article></main></body></html>'''
 
 
@@ -241,6 +251,10 @@ def stage_editorials(repo: Path, staging_root: Path, documents: list[dict], base
     by_id = {document["id"]: document for document in documents}
     if len(by_id) != len(documents):
         raise ValueError("duplicate briefing document id")
+    # Render canonical logical parents, but enrich only the original physical
+    # parent's established editorial fields. PDF variants are a view, never
+    # nested archive-manifest metadata.
+    projected_by_id = {document["id"]: document for document in project_briefing_documents(documents)}
     prepared = []
     targets: set[str] = set()
     for registration in sorted(registry.glob("*.json")):
@@ -254,7 +268,7 @@ def stage_editorials(repo: Path, staging_root: Path, documents: list[dict], base
         if spec["ko"] == spec["en"]:
             raise ValueError("bilingual editorials require two source manuscripts")
         identity = spec["id"]
-        if not isinstance(identity, str) or identity != registration.stem or identity not in by_id:
+        if not isinstance(identity, str) or identity != registration.stem or identity not in projected_by_id:
             raise ValueError("editorial must name an existing registered document")
         document = by_id[identity]
         issue_date = _iso_date(document.get("date"), "issue date")
@@ -271,7 +285,7 @@ def stage_editorials(repo: Path, staging_root: Path, documents: list[dict], base
         href = document.get("href", "")
         if not isinstance(href, str) or not href.startswith("archive/files/") or not href.endswith(".pdf") or _href(href, "") != href:
             raise ValueError("editorial must retain a registered public PDF")
-        enriched = dict(document)
+        enriched = dict(projected_by_id[identity])
         enriched["editorial_href"], enriched["editorial_en_href"] = editorial_paths(issue_date.isoformat(), document["series"], identity)
         enriched["editorial_updated"] = spec["updated"]
         pages = {}

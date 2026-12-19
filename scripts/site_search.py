@@ -258,9 +258,14 @@ def build_records(site_dir: Path) -> list[dict]:
             text += " " + english.get("subtitle", "") + " " + english.get("summary", "")
             review_titles.add(re.sub(r"\s+", " ", english["title"]).strip().casefold())
         records.append({"id": item["folder"], "scope": "reviews", "title": item["title"], "title_en": english["title"] if available else "", "url": item["href"], "url_en": english.get("english_href", "") if available else "", "date": item["date"], "titles": titles, "topics": " ".join([item.get("category", ""), *item.get("tags", [])]), "summary": item.get("summary", ""), "summary_en": english.get("summary", "") if available else "", "text": text, "headings": ""})
-    documents = archive.get("documents", [])
+    try:
+        from .archive_documents import project_briefing_documents
+    except ImportError:
+        from archive_documents import project_briefing_documents
+    documents = project_briefing_documents(archive.get("documents", []))
     grouped_units = {unit["document_id"]: item["id"] for item in documents for unit in item.get("study_series", {}).get("units", []) if unit["document_id"] != item["id"]}
-    translations = {item["translation_of"]: item for item in documents if item.get("translation_of")}
+    translations = {item["translation_of"]: item for item in documents
+                    if item.get("translation_of") and item["series"] == "lecture-notes"}
     for item in documents + archive.get("external_resources", []):
         series = item["series"]
         if item["id"] in grouped_units or item.get("translation_of"):

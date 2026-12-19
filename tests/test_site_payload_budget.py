@@ -250,6 +250,183 @@ class PayloadBudgetTests(unittest.TestCase):
         write(descriptor)
         return relative, payload, raw, descriptor, write
 
+    def paired_calendar_fixture(self, *, relative="briefings/page/2/index.html"):
+        name, payload, _, descriptor, write = self.calendar_fixture(relative=relative)
+        identity = "2026-12-14-daily-research-brief"
+        columns = payload["document_columns"]
+        columns["id"] = [identity]
+        columns["series"] = ["daily-research"]
+        columns["href"] = [f"archive/files/{identity}.pdf"]
+        columns["editorial_en_href"] = [None]
+        legacy_raw = (json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+        (self.site / "assets/briefing-calendar-v1.json").write_bytes(legacy_raw)
+        payload["pdf_pairs"] = [{"id": identity, "ko": columns["href"][0],
+                                 "en": f"archive/files/{identity}-en.pdf"}]
+        raw = (json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+        (self.site / "assets/briefing-calendar-v2.json").write_bytes(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        descriptor.update(format="briefing-calendar-v2", sha256=digest, bytes=len(raw),
+                          src=descriptor["prefix"] + "assets/briefing-calendar-v2.json?sha=" + digest)
+        write(descriptor)
+        return name, payload, raw, descriptor, write
+
+    def test_paired_calendar_charges_active_transfer_and_retains_exact_v1_reference(self):
+        name, _, raw, descriptor, write = self.paired_calendar_fixture()
+        active = page_payload(self.site, name)
+        calendar = active["briefing_calendar"]
+        legacy_raw = (self.site / "assets/briefing-calendar-v1.json").read_bytes()
+        legacy_digest = hashlib.sha256(legacy_raw).hexdigest()
+        write({**descriptor, "format": "briefing-calendar-v1", "sha256": legacy_digest,
+               "bytes": len(legacy_raw), "src": descriptor["prefix"] + "assets/briefing-calendar-v1.json?sha=" + legacy_digest})
+        old_projection = page_payload(self.site, name)["briefing_calendar"]
+        write(descriptor)
+        self.assertEqual(calendar["file"], "assets/briefing-calendar-v2.json")
+        self.assertEqual(calendar["deferred_gzip_bytes"], len(gzip.compress(raw, mtime=0)))
+        self.assertEqual(calendar["cold_initial_plus_calendar_gzip_bytes"], active["gzip_bytes"] + len(gzip.compress(raw, mtime=0)))
+        self.assertEqual(calendar["same_source_inline_initial_gzip_bytes"], old_projection["same_source_inline_initial_gzip_bytes"])
+        self.assertEqual(calendar["max_cold_initial_plus_calendar_gzip_bytes"], old_projection["max_cold_initial_plus_calendar_gzip_bytes"])
+        self.assertIn("does not establish old-loader pairing parity", calendar["inline_reference_scope"])
+        self.assertEqual(calendar["retained_v1"]["raw_bytes"], len(legacy_raw))
+        self.assertEqual(calendar["retained_v1"]["sha256"], legacy_digest)
+        self.assertEqual(calendar["warm_additional_body_gzip_bytes"], 0)
+        self.assertNotIn(calendar["file"], active["local_files"])
+        self.assertNotIn("assets/briefing-calendar-v1.json", active["local_files"])
+        report = check_budget(self.site)
+        self.assertTrue(report["ok"], report["failures"])
+        self.assertEqual(report["public_artifact_bytes"], sum(p.stat().st_size for p in self.site.rglob("*") if p.is_file()))
+        self.assertGreater(report["public_artifact_bytes"], len(raw) + len(legacy_raw))
+
+    def test_paired_calendar_never_hides_wrong_format_path_hash_or_retained_projection(self):
+        name, _, raw, descriptor, write = self.paired_calendar_fixture()
+        for changes in ({"format": "briefing-calendar-v1"}, {"format": "briefing-calendar-v3"},
+                        {"src": descriptor["prefix"] + "assets/briefing-calendar-v1.json?sha=" + descriptor["sha256"]},
+                        {"src": "https://example.test/briefing-calendar-v2.json"},
+                        {"sha256": "0" * 64}, {"bytes": True}, {"bytes": len(raw) + 1},
+                        {"prefix": "../"}, {"extra": "must not be accepted"}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                write({**descriptor, **changes})
+                page_payload(self.site, name)
+        write(descriptor)
+        active = self.site / "assets/briefing-calendar-v2.json"
+        active.write_bytes(raw[:-1] + b" ")
+        with self.assertRaisesRegex(ValueError, "bytes differ"):
+            page_payload(self.site, name)
+        active.write_bytes(raw)
+        legacy = self.site / "assets/briefing-calendar-v1.json"
+        legacy.write_bytes(b"{}\n")
+        with self.assertRaisesRegex(ValueError, "Retained"):
+            page_payload(self.site, name)
+        legacy.unlink()
+        with self.assertRaises(ValueError):
+            page_payload(self.site, name)
+
+    def test_paired_calendar_rejects_relations_and_extra_columns_before_cost_accounting(self):
+        import copy
+        name, payload, _, descriptor, write = self.paired_calendar_fixture()
+        pair = payload["pdf_pairs"][0]
+        malformed = [[], [pair, pair], [{**pair, "id": "2026-12-14-another"}],
+                     [{**pair, "extra": "not allowed"}], [{**pair, "en": pair["ko"]}],
+                     [{**pair, "en": "archive/files/2026-12-14-other-en.pdf"}],
+                     [{**pair, "en": "archive/files/../private.pdf"}]]
+        cases = [{**payload, "pdf_pairs": pairs} for pairs in malformed]
+        extra_column = copy.deepcopy(payload); extra_column["document_columns"]["pdf_variants"] = [[]]
+        cases.append(extra_column)
+        wrong_series = copy.deepcopy(payload); wrong_series["document_columns"]["series"] = ["daily-quantum"]
+        cases.append(wrong_series)
+        for current in cases:
+            raw = (json.dumps(current, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+            digest = hashlib.sha256(raw).hexdigest()
+            (self.site / "assets/briefing-calendar-v2.json").write_bytes(raw)
+            write({**descriptor, "sha256": digest, "bytes": len(raw),
+                   "src": descriptor["prefix"] + "assets/briefing-calendar-v2.json?sha=" + digest})
+            with self.subTest(current=current.get("pdf_pairs")), self.assertRaises(ValueError):
+                page_payload(self.site, name)
+
+    def test_paired_calendar_keeps_scalar_month_and_raw_bounds(self):
+        import copy
+        name, payload, _, descriptor, write = self.paired_calendar_fixture()
+        cases = []
+        for field, value in (("title_en", "x" * 100_001), ("tags", ["😀" * 1_001]),
+                             ("date", "2026-02-30"), ("language", "fr")):
+            current = copy.deepcopy(payload); current["document_columns"][field] = [value]; cases.append(current)
+        month_hole = copy.deepcopy(payload); month_hole["months"] = ["2026-12", "2026-10"]
+        cases.append(month_hole)
+        for current in cases:
+            raw = (json.dumps(current, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+            digest = hashlib.sha256(raw).hexdigest()
+            (self.site / "assets/briefing-calendar-v2.json").write_bytes(raw)
+            write({**descriptor, "sha256": digest, "bytes": len(raw), "months": current["months"],
+                   "src": descriptor["prefix"] + "assets/briefing-calendar-v2.json?sha=" + digest})
+            with self.subTest(field=current.get("months")), self.assertRaises(ValueError):
+                page_payload(self.site, name)
+        write({**descriptor, "bytes": 8_000_001})
+        with self.assertRaises(ValueError):
+            page_payload(self.site, name)
+
+    def test_paired_calendar_caps_include_current_loader_and_block_either_eager_asset(self):
+        import base64
+        import random
+        name, payload, _, descriptor, write = self.paired_calendar_fixture()
+        (self.site / "assets/briefings.js").write_bytes(random.Random(71).randbytes(11_000))
+        self.assertTrue(any("same-source inline baseline +5KB" in failure for failure in check_budget(self.site)["failures"]))
+        (self.site / "assets/briefings.js").write_text("/* bounded current loader */")
+        original_page = (self.site / name).read_text()
+        for asset in ("briefing-calendar-v1.json", "briefing-calendar-v2.json"):
+            (self.site / name).write_text(original_page + '<link rel="preload" href="' + descriptor["prefix"] + 'assets/' + asset + '">')
+            self.assertTrue(any("calendar data loaded before interaction" in failure for failure in check_budget(self.site)["failures"]))
+        (self.site / name).write_text(original_page)
+        for field, seed in (("summary", 72), ("summary_en", 73)):
+            payload["document_columns"][field] = [base64.b64encode(random.Random(seed).randbytes(72_000)).decode()]
+        legacy = {key: value for key, value in payload.items() if key != "pdf_pairs"}
+        (self.site / "assets/briefing-calendar-v1.json").write_text(json.dumps(legacy, ensure_ascii=False, separators=(",", ":")) + "\n")
+        raw = (json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+        (self.site / "assets/briefing-calendar-v2.json").write_bytes(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        write({**descriptor, "sha256": digest, "bytes": len(raw),
+               "src": descriptor["prefix"] + "assets/briefing-calendar-v2.json?sha=" + digest})
+        self.assertTrue(any("Deferred briefing calendar exceeds 100KB" in failure for failure in check_budget(self.site)["failures"]))
+
+    def test_release_seal_binds_both_calendar_assets_without_requiring_v2_globally(self):
+        from scripts.publication_release import GENERATED, seal_release
+        name, payload, raw, descriptor, write = self.paired_calendar_fixture(relative="briefings/index.html")
+        pair = payload["pdf_pairs"][0]
+        documents = []
+        for language in ("ko", "en"):
+            identity = pair["id"] + ("-en" if language == "en" else "")
+            pdf = self.site / pair[language]; pdf.parent.mkdir(parents=True, exist_ok=True)
+            body = ("%PDF-1.4 " + language).encode(); pdf.write_bytes(body)
+            row = {"id": identity, "series": "daily-research", "date": "2026-12-14", "language": language,
+                   "href": pair[language], "sha256": hashlib.sha256(body).hexdigest()}
+            if language == "en": row["translation_of"] = pair["id"]
+            documents.append(row)
+        (self.site / "manifest.json").write_text("[]")
+        (self.site / "archive-manifest.json").write_text(json.dumps({"documents": documents}))
+        revision = "a" * 40
+        (self.site / "reader-publications.json").write_text(json.dumps({"revision": revision, "articles": []}))
+        report = check_budget(self.site)
+        self.assertTrue(report["ok"], report["failures"])
+        with tempfile.TemporaryDirectory() as temporary:
+            report_path = Path(temporary) / "payload.json"; report_path.write_text(json.dumps(report))
+            seal_release(self.site, revision, report_path)
+        seal = json.loads((self.site / "publication-release.json").read_text())
+        self.assertIn("assets/briefing-calendar-v2.json", GENERATED)
+        for asset in ("assets/briefing-calendar-v1.json", "assets/briefing-calendar-v2.json"):
+            body = (self.site / asset).read_bytes()
+            self.assertEqual(seal["artifact_files"][asset], {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)})
+        self.assertEqual(seal["artifact_files"]["assets/briefing-calendar-v2.json"]["bytes"], len(raw))
+        # A later isolated original-only fixture still seals with v1 alone.
+        (self.site / "archive-manifest.json").write_text(json.dumps({"documents": documents[:1]}))
+        (self.site / pair["en"]).unlink()
+        (self.site / "assets/briefing-calendar-v2.json").unlink()
+        legacy_raw = (self.site / "assets/briefing-calendar-v1.json").read_bytes()
+        legacy_digest = hashlib.sha256(legacy_raw).hexdigest()
+        write({**descriptor, "format": "briefing-calendar-v1", "sha256": legacy_digest,
+               "bytes": len(legacy_raw), "src": descriptor["prefix"] + "assets/briefing-calendar-v1.json?sha=" + legacy_digest})
+        with tempfile.TemporaryDirectory() as temporary:
+            report_path = Path(temporary) / "payload.json"; report_path.write_text(json.dumps(check_budget(self.site)))
+            seal_release(self.site, revision, report_path)
+        self.assertNotIn("assets/briefing-calendar-v2.json", json.loads((self.site / "publication-release.json").read_text())["artifact_files"])
+
     def test_calendar_data_is_separate_from_initial_and_cold_reference_keeps_bilingual_projection(self):
         from scripts.site_payload_budget import CALENDAR_INLINE_REFERENCE, compressed
         name, payload, raw, _, _ = self.calendar_fixture()

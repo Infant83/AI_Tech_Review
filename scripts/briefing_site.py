@@ -14,13 +14,16 @@ try:
     from .listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link
     from .briefing_routes import BRIEFING_SERIES, editorial_paths
+    from .archive_documents import project_briefing_documents, briefing_pdf_variants
 except ImportError:
     from site_search import search_head, search_form, search_results, search_script
     from listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
     from site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link
     from briefing_routes import BRIEFING_SERIES, editorial_paths
+    from archive_documents import project_briefing_documents, briefing_pdf_variants
 
 CALENDAR_DATA_HREF = "assets/briefing-calendar-v1.json"
+CALENDAR_DATA_V2_HREF = "assets/briefing-calendar-v2.json"
 CALENDAR_MAX_BYTES = 8_000_000
 
 PUBLIC_FIELDS = ("id", "date", "series", "title", "title_en", "summary", "summary_en", "tags", "language", "href", "editorial_href", "editorial_en_href")
@@ -33,13 +36,18 @@ def escape(value: object) -> str:
 def briefing_documents(documents: list[dict], prefix: str = "") -> list[dict]:
     """Do not serialize intake metadata or fields added by another document type."""
     result = []
-    for source in documents:
+    for source in project_briefing_documents(documents):
         if source["series"] not in BRIEFING_SERIES:
             continue
         doc = {key: source[key] for key in PUBLIC_FIELDS if key in source}
         for key in ("href", "editorial_href", "editorial_en_href"):
             if key in doc:
                 doc[key] = prefix + doc[key]
+        variants = briefing_pdf_variants(source) if "pdf_variants" in source else []
+        if len(variants) > 1:
+            doc["pdf_variants"] = [{key: prefix + item[key] if key == "href" else item[key]
+                                    for key in ("id", "language", "href", "date")}
+                                   for item in variants]
         result.append(doc)
     return sorted(result, key=lambda doc: (doc["date"], doc["id"]), reverse=True)
 
@@ -54,13 +62,24 @@ def calendar_months(documents: list[dict]) -> list[str]:
     return [f"{number // 12:04d}-{number % 12 + 1:02d}" for number in range(end, start - 1, -1)]
 
 
-def calendar_payload(issues: list[dict], months: list[str]) -> dict:
+def calendar_payload(issues: list[dict], months: list[str], *, include_pairs: bool = True) -> dict:
     """Group identical fields for compression without dropping either language."""
-    return {"document_columns": {key: [doc.get(key) for doc in issues] for key in PUBLIC_FIELDS},
-            "months": months, "latest_month": months[0] if months else ""}
+    payload = {"document_columns": {key: [doc.get(key) for doc in issues] for key in PUBLIC_FIELDS},
+               "months": months, "latest_month": months[0] if months else ""}
+    pairs = []
+    if include_pairs:
+        for doc in issues:
+            variants = doc.get("pdf_variants", [])
+            if variants:
+                if doc["series"] != "daily-research" or len(variants) != 2 or {item["language"] for item in variants} != {"ko", "en"}:
+                    raise ValueError("Invalid briefing calendar PDF pair")
+                pairs.append({"id": doc["id"], **{item["language"]: item["href"] for item in variants}})
+    if pairs:
+        payload["pdf_pairs"] = pairs
+    return payload
 
 
-def calendar_data_bytes(documents: list[dict]) -> bytes:
+def _calendar_data_bytes(documents: list[dict], *, include_pairs: bool) -> bytes:
     """One exact public payload; no page-relative links or build-time metadata."""
     issues = briefing_documents(documents)
     if len(issues) > 10_000:
@@ -81,6 +100,16 @@ def calendar_data_bytes(documents: list[dict]) -> bytes:
             raise ValueError("Invalid briefing calendar public date") from error
         identities.add(item["id"])
         for key, value in item.items():
+            if key == "pdf_variants":
+                # The archive projection already validates identity/date/hash;
+                # only two public paths enter the sparse calendar extension.
+                for variant in value:
+                    href = variant["href"]
+                    if (not isinstance(href, str) or not href or units(href) > 2_000
+                            or re.search(r"[\\%?#\x00-\x20:]", href)
+                            or any(part in {"", ".", ".."} for part in href.split("/"))):
+                        raise ValueError("Invalid briefing calendar PDF path")
+                continue
             if key == "tags":
                 if not isinstance(value, list) or len(value) > 100 or any(not isinstance(tag, str) or units(tag) > 2_000 for tag in value):
                     raise ValueError("Invalid bounded briefing calendar tags")
@@ -93,16 +122,71 @@ def calendar_data_bytes(documents: list[dict]) -> bytes:
     months = calendar_months(issues)
     if len(months) > 1_200:
         raise ValueError("Briefing calendar exceeds the bounded record/month limit")
-    raw = (json.dumps(calendar_payload(issues, months), ensure_ascii=False,
+    raw = (json.dumps(calendar_payload(issues, months, include_pairs=include_pairs), ensure_ascii=False,
                       separators=(",", ":")) + "\n").encode("utf-8")
     if len(raw) > CALENDAR_MAX_BYTES:
         raise ValueError("Briefing calendar exceeds the bounded raw data limit")
     return raw
 
 
+def calendar_data_bytes(documents: list[dict]) -> bytes:
+    """Active exact payload: v2 only when a reviewed DRB PDF pair is present."""
+    return _calendar_data_bytes(documents, include_pairs=True)
+
+
+def calendar_assets(documents: list[dict]) -> dict[str, bytes]:
+    """Keep the canonical v1 representation available to existing loaders."""
+    legacy = _calendar_data_bytes(documents, include_pairs=False)
+    active = calendar_data_bytes(documents)
+    result = {CALENDAR_DATA_HREF: legacy}
+    if active != legacy:
+        result[CALENDAR_DATA_V2_HREF] = active
+    return result
+
+
 def calendar_descriptor(raw: bytes, prefix: str, months: list[str]) -> dict:
+    payload = json.loads(raw)
+    if not isinstance(payload, dict) or set(payload) not in (
+            {"document_columns", "months", "latest_month"},
+            {"document_columns", "months", "latest_month", "pdf_pairs"}):
+        raise ValueError("Invalid briefing calendar payload")
+    paired = "pdf_pairs" in payload
+    columns = payload["document_columns"]
+    if (len(raw) > CALENDAR_MAX_BYTES or not isinstance(columns, dict) or set(columns) != set(PUBLIC_FIELDS)
+            or not isinstance(columns["id"], list) or len(columns["id"]) > 10_000
+            or any(not isinstance(values, list) or len(values) != len(columns["id"]) for values in columns.values())
+            or payload["months"] != months or len(months) > 1_200
+            or payload["latest_month"] != (months[0] if months else "")):
+        raise ValueError("Invalid briefing calendar columns or months")
+    if paired:
+        pairs = payload["pdf_pairs"]
+        if not isinstance(pairs, list) or not pairs or len(pairs) > len(columns["id"]):
+            raise ValueError("Invalid briefing calendar PDF pairs")
+        rows = {identity: index for index, identity in enumerate(columns["id"])}
+        seen = set()
+        for pair in pairs:
+            if (not isinstance(pair, dict) or set(pair) != {"id", "ko", "en"}
+                    or not isinstance(pair["id"], str) or len(pair["id"]) > 120
+                    or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*", pair["id"])
+                    or pair["id"] not in rows or pair["id"] in seen):
+                raise ValueError("Invalid briefing calendar PDF pair identity")
+            index = rows[pair["id"]]
+            native = columns["language"][index]
+            if (columns["series"][index] != "daily-research" or native not in {"ko", "en"}
+                    or not isinstance(columns["date"][index], str) or not pair["id"].startswith(columns["date"][index] + "-")
+                    or any(not isinstance(pair[lang], str) or len(pair[lang]) > 2_000
+                           or not pair[lang].startswith("archive/files/") or not pair[lang].endswith(".pdf")
+                           or re.search(r"[\\%?#\x00-\x20:]", pair[lang])
+                           or any(part in {"", ".", ".."} for part in pair[lang].split("/")) for lang in ("ko", "en"))
+                    or pair[native] != columns["href"][index] or pair["ko"] == pair["en"]
+                    or pair[native] != f"archive/files/{pair['id']}.pdf"
+                    or pair["en" if native == "ko" else "ko"] != f"archive/files/{pair['id']}-{'en' if native == 'ko' else 'ko'}.pdf"):
+                raise ValueError("Invalid briefing calendar PDF pair paths")
+            seen.add(pair["id"])
+    version = "2" if paired else "1"
+    asset = CALENDAR_DATA_V2_HREF if paired else CALENDAR_DATA_HREF
     digest = hashlib.sha256(raw).hexdigest()
-    return {"format": "briefing-calendar-v1", "src": prefix + CALENDAR_DATA_HREF + "?sha=" + digest,
+    return {"format": "briefing-calendar-v" + version, "src": prefix + asset + "?sha=" + digest,
             "sha256": digest, "bytes": len(raw), "prefix": prefix,
             "months": months, "latest_month": months[0] if months else ""}
 
@@ -121,7 +205,7 @@ def briefing_title_language(document: dict, language: str = "ko") -> str:
 
 
 def briefing_reading_href(document: dict, language: str = "ko") -> str:
-    return document.get("editorial_en_href" if language == "en" else "editorial_href") or document["href"]
+    return document.get("editorial_en_href" if language == "en" else "editorial_href") or _pdf_variants(document, language)[0]["href"]
 
 
 def briefing_has_editorial(document: dict, language: str = "ko") -> bool:
@@ -132,12 +216,32 @@ def briefing_reading_target(document: dict, language: str = "ko") -> str:
     return "" if briefing_has_editorial(document, language) else ' target="_blank" rel="noopener"'
 
 
-def render_calendar(documents: list[dict], month: str, language: str = "ko") -> str:
+def _pdf_variants(document: dict, language: str) -> list[dict]:
+    variants = document.get("pdf_variants") or [{"language": document["language"], "href": document["href"]}]
+    return sorted(variants, key=lambda item: item["language"] != language)
+
+
+def _pdf_actions(document: dict, language: str, *, detail: bool = False) -> str:
+    en = language == "en"
+    paired = bool(document.get("pdf_variants"))
+    parts = []
+    for variant in _pdf_variants(document, language):
+        label = ({"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"})[variant["language"]]
+        # Keep the original Korean singleton wording, while identifying a
+        # Korean-only file explicitly on English pages.
+        read = f"Read {label}" if en else f"{label} 읽기" if paired else "PDF 읽기"
+        download = f"Download {label}" if en else f"{label} 다운로드" if paired else "PDF 다운로드" if detail else "다운로드"
+        css = ' class="briefing-read"' if detail else ""
+        parts.append(f'<a{css} href="{escape(variant["href"])}" target="_blank" rel="noopener">{read} ↗</a> <a href="{escape(variant["href"])}" download>{download} ↓</a>')
+    return " ".join(parts)
+
+
+def render_calendar(documents: list[dict], month: str, language: str = "ko", *, prefix: str = "") -> str:
     """A Monday-first native table, also readable with scripting disabled."""
     en = language == "en"
     year, number = map(int, month.split("-"))
     days = {}
-    for doc in briefing_documents(documents):
+    for doc in briefing_documents(documents, prefix):
         days.setdefault(doc["date"], []).append(doc)
     rows = []
     for week in calendar.Calendar(firstweekday=0).monthdayscalendar(year, number):
@@ -158,6 +262,10 @@ def render_calendar(documents: list[dict], month: str, language: str = "ko") -> 
 
 
 def render_detail(documents: list[dict], language: str = "ko") -> str:
+    return _render_detail(briefing_documents(documents), language)
+
+
+def _render_detail(documents: list[dict], language: str = "ko") -> str:
     en = language == "en"
     if not documents:
         return '<p class="briefing-detail-empty">' + ("No registered briefing for this selection." if en else "선택한 조건에 등록된 브리핑이 없습니다.") + '</p>'
@@ -168,10 +276,11 @@ def render_detail(documents: list[dict], language: str = "ko") -> str:
         tags = "".join(f'<span>{escape(tag)}</span>' for tag in doc["tags"])
         editorial = briefing_has_editorial(doc, language)
         reading = briefing_reading_href(doc, language)
-        pdf_actions = (f'<a class="briefing-read" href="{escape(doc["href"])}" target="_blank" rel="noopener">{"Read PDF" if en else "PDF 읽기"} ↗</a> <a href="{escape(doc["href"])}" download>{"Download PDF" if en else "PDF 다운로드"} ↓</a>' if editorial else "")
+        pdf_actions = _pdf_actions(doc, language, detail=True)
         read_label = ("Read briefing" if editorial else "Read PDF") if en else "브리핑 읽기"
         target = briefing_reading_target(doc, language)
-        cards.append(f'<article class="briefing-detail-issue"><h4 lang="{escape(briefing_title_language(doc, language))}"><a href="{escape(reading)}"{target}>{escape(briefing_title(doc, language))}</a></h4><p lang="{summary_language}">{escape(summary)}</p><div class="briefing-tags">{tags}</div><a class="briefing-read" href="{escape(reading)}"{target}>{read_label} ↗</a> {pdf_actions}</article>')
+        main_action = f'<a class="briefing-read" href="{escape(reading)}"{target}>{read_label} ↗</a> ' if editorial else ""
+        cards.append(f'<article class="briefing-detail-issue"><h4 lang="{escape(briefing_title_language(doc, language))}"><a href="{escape(reading)}"{target}>{escape(briefing_title(doc, language))}</a></h4><p lang="{summary_language}">{escape(summary)}</p><div class="briefing-tags">{tags}</div>{main_action}{pdf_actions}</article>')
     return "".join(cards)
 
 
@@ -203,11 +312,14 @@ def render_briefings(documents: list[dict], base_url: str, language: str = "ko",
         pdf_language = ({"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"})[doc["language"]]
         reading = briefing_reading_href(doc, language)
         editorial_action = (f'<a href="{escape(reading)}">{"Read briefing" if en else "브리핑 읽기"} →</a>' if briefing_has_editorial(doc, language) else "")
+        pdf_actions = _pdf_actions(doc, language)
         rows.append(f'''<article class="briefing-row" data-id="{escape(doc['id'])}" data-date="{escape(doc['date'])}">
           <div class="briefing-date"><time datetime="{doc['date']}">{doc['date']}</time><span>{series}</span></div>
           <div class="briefing-row-body"><h3 lang="{escape(briefing_title_language(doc, language))}"><a href="{escape(reading)}"{briefing_reading_target(doc, language)}>{escape(briefing_title(doc, language))}</a></h3><p lang="{summary_language}">{escape(summary)}</p><div class="briefing-tags">{tags}</div></div>
-          <div class="briefing-row-actions"><span>{pdf_language}</span>{editorial_action}<a href="{escape(doc['href'])}" target="_blank" rel="noopener">{'Read PDF' if en else ('PDF 읽기' if editorial_action else '읽기')} ↗</a><a href="{escape(doc['href'])}" download>{'Download' if en else '다운로드'} ↓</a></div>
+          <div class="briefing-row-actions"><span>{pdf_language}</span>{editorial_action}{pdf_actions}</div>
         </article>''')
+    if calendar_data is None and any(doc.get("pdf_variants") for doc in issues):
+        calendar_data = calendar_data_bytes(documents)
     payload = json.dumps(calendar_payload(issues, months) if calendar_data is None else calendar_descriptor(calendar_data, prefix, months), ensure_ascii=False, separators=(",", ":"))
     # Raw text script elements do not honor HTML entities. Escape their delimiters.
     payload = payload.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
@@ -215,10 +327,10 @@ def render_briefings(documents: list[dict], base_url: str, language: str = "ko",
     calendar_section = f'''<section class="briefing-calendar-wrap" aria-labelledby="briefing-calendar-title">
         <div class="briefing-calendar-heading"><button id="briefing-prev" type="button" aria-label="{'Previous month' if en else '이전 달'}"{' disabled' if len(months) < 2 else ''}>←</button><h2 id="briefing-calendar-title">{month_label(latest_month, language)}</h2><button id="briefing-next" type="button" aria-label="{'Next month' if en else '다음 달'}" disabled>→</button></div>
         <p class="briefing-calendar-help">{'Select a date to see its topics below. Topic links open the briefing; PDF links remain available.' if en else '날짜를 선택하면 주제가 표시됩니다. 제목을 누르면 브리핑을 읽을 수 있고 PDF도 따로 열 수 있습니다.'}</p>
-        <table class="briefing-calendar" aria-labelledby="briefing-calendar-title"><thead><tr>{headers}</tr></thead><tbody id="briefing-calendar">{render_calendar(issues, latest_month, language)}</tbody></table>
+        <table class="briefing-calendar" aria-labelledby="briefing-calendar-title"><thead><tr>{headers}</tr></thead><tbody id="briefing-calendar">{render_calendar(documents, latest_month, language, prefix=prefix)}</tbody></table>
         <p class="briefing-calendar-legend"><span aria-hidden="true">●</span> {'Published briefing · blank dates have no registered issue' if en else '브리핑 발행일 · 빈 날짜는 등록된 문서가 없습니다'}</p>
       </section>''' if months else f'<p class="briefing-detail-empty">{empty_message}</p>'
-    detail = render_detail([doc for doc in issues if doc["date"] == latest_date], language)
+    detail = _render_detail([doc for doc in issues if doc["date"] == latest_date], language)
     return f'''<!doctype html><html lang="{language}"><head>
       <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
       <title>{title} | {SITE_NAME}</title><meta name="description" content="{description}">
@@ -257,7 +369,7 @@ def validate_briefings(site_dir: Path, documents: list[dict]) -> list[str]:
     pages = page_count(total, "briefings") if paginated else 1
     expected_files = {page_path("briefings", lang, number).removeprefix("briefings/") for lang in ("ko", "en") for number in range(1, pages + 1)}
     editorial_files = {}
-    for doc in documents:
+    for doc in project_briefing_documents(documents):
         if doc.get("series") not in BRIEFING_SERIES:
             continue
         try:
@@ -298,11 +410,12 @@ def validate_briefings(site_dir: Path, documents: list[dict]) -> list[str]:
                 payload = None
             prefix = page_prefix("briefings", lang, number)
             expected = briefing_documents(documents, prefix)
-            if isinstance(payload, dict) and payload.get("format") == "briefing-calendar-v1":
+            if isinstance(payload, dict) and payload.get("format") in {"briefing-calendar-v1", "briefing-calendar-v2"}:
                 raw = calendar_data_bytes(documents)
-                data_path = site_dir / CALENDAR_DATA_HREF
-                if not data_path.is_file() or data_path.is_symlink() or data_path.read_bytes() != raw:
-                    errors.append(f"briefing calendar asset missing or changed: {relative}")
+                for asset, content in calendar_assets(documents).items():
+                    data_path = site_dir / asset
+                    if not data_path.is_file() or data_path.is_symlink() or data_path.read_bytes() != content:
+                        errors.append(f"briefing calendar asset missing or changed: {relative}: {asset}")
                 expected_payload = calendar_descriptor(raw, prefix, calendar_months(expected))
             else:
                 expected_payload = calendar_payload(expected, calendar_months(expected))
@@ -312,8 +425,9 @@ def validate_briefings(site_dir: Path, documents: list[dict]) -> list[str]:
             if paginated and re.findall(r'class="briefing-row" data-id="([^"]+)"', text) != [row["id"] for row in cards]:
                 errors.append(f"briefing page cards differ from registered slice: {relative}")
             for doc in cards:
-                if f'href="{escape(doc["href"])}"' not in text:
-                    errors.append(f"briefing PDF absent from {relative}: {doc['id']}")
+                for variant in _pdf_variants(doc, lang):
+                    if f'href="{escape(variant["href"])}"' not in text:
+                        errors.append(f"briefing PDF absent from {relative}: {doc['id']}: {variant['language']}")
                 if f'href="{escape(briefing_reading_href(doc, lang))}"' not in text:
                     errors.append(f"briefing reading link absent from {relative}: {doc['id']}")
     for name in ("briefings.css", "briefings.js"):

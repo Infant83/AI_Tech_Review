@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 from html.parser import HTMLParser
+import copy
+from pathlib import Path
+import re
+import tempfile
 import json
 import unittest
 
@@ -30,6 +34,16 @@ def document(day: str, suffix: str = "daily", series: str = "daily-quantum") -> 
         "size_bytes": 1234,
         "sha256": "private-for-client-data",
     }
+
+
+def paired_documents(day: str = "2024-02-29", native: str = "ko") -> list[dict]:
+    parent = document(day, "daily-research-brief", "daily-research")
+    parent.update(language=native, sha256="a" * 64)
+    other = "en" if native == "ko" else "ko"
+    child = {**parent, "id": parent["id"] + "-" + other, "language": other,
+             "translation_of": parent["id"], "translation_date": "2027-01-01", "sha256": "b" * 64}
+    child.update(href=f"archive/files/{child['id']}.pdf", file=f"files/{child['id']}.pdf")
+    return [parent, child]
 
 
 class CalendarParser(HTMLParser):
@@ -234,6 +248,93 @@ class BriefingSiteTests(unittest.TestCase):
         self.assertEqual(columns["editorial_href"], ["../briefings/2026-10-20/index.html", None])
         self.assertEqual(columns["editorial_en_href"], ["../briefings/2026-10-20/en/index.html", None])
         self.assertTrue(all(len(values) == 2 for values in columns.values()))
+
+
+    def test_pair_calendar_keeps_one_original_issue_and_exact_v1_columns(self):
+        parent, child = paired_documents()
+        originals = copy.deepcopy([parent, child])
+        assets = briefing_site.calendar_assets([parent, child])
+        self.assertEqual(set(assets), {briefing_site.CALENDAR_DATA_HREF, briefing_site.CALENDAR_DATA_V2_HREF})
+        self.assertEqual(assets[briefing_site.CALENDAR_DATA_HREF], briefing_site.calendar_data_bytes([parent]))
+        active = assets[briefing_site.CALENDAR_DATA_V2_HREF]
+        self.assertEqual(active, briefing_site.calendar_data_bytes([parent, child]))
+        data = json.loads(active)
+        self.assertEqual(set(data), {"document_columns", "months", "latest_month", "pdf_pairs"})
+        self.assertEqual(tuple(data["document_columns"]), briefing_site.PUBLIC_FIELDS)
+        self.assertEqual(data["document_columns"]["id"], [parent["id"]])
+        self.assertEqual(data["document_columns"]["date"], [parent["date"]])
+        self.assertEqual(data["months"], ["2024-02"])
+        self.assertEqual(data["pdf_pairs"], [{"id": parent["id"], "ko": parent["href"], "en": child["href"]}])
+        self.assertNotIn(b"PRIVATE", active)
+        self.assertNotIn(b"translation_date", active)
+        self.assertNotIn(b"sha256", active)
+        self.assertEqual([parent, child], originals)
+        single = briefing_site.calendar_data_bytes([parent])
+        self.assertEqual(briefing_site.calendar_assets([parent]), {briefing_site.CALENDAR_DATA_HREF: single})
+        self.assertNotIn("pdf_pairs", json.loads(single))
+
+    def test_pair_ssr_has_both_actual_pdfs_in_page_language_order_at_every_depth(self):
+        for native in ("ko", "en"):
+            parent, child = paired_documents(native=native)
+            variants = {row["language"]: row["href"] for row in (parent, child)}
+            extra = document(parent["date"], "quantum", "daily-quantum")
+            for language in ("ko", "en"):
+                for number in (1, 2):
+                    items = [parent, child, extra] + ([document("2024-01-02", str(i)) for i in range(11)] if number == 2 else [])
+                    page = briefing_site.render_briefings(items, BASE_URL, language, page_number=number)
+                    parser = EmbeddedDataParser(); parser.feed(page)
+                    descriptor = json.loads(parser.payload)
+                    self.assertEqual(set(descriptor), {"format", "src", "sha256", "bytes", "prefix", "months", "latest_month"})
+                    self.assertEqual(descriptor["format"], "briefing-calendar-v2")
+                    self.assertIn("assets/briefing-calendar-v2.json?sha=", descriptor["src"])
+                    self.assertNotIn(f'data-id="{child["id"]}"', page)
+                    total = 13 if number == 2 else 2
+                    self.assertIn(f"{total} published briefings" if language == "en" else f"{total}건의 브리핑", page)
+                    detail = re.search(r'<div id="briefing-day-content">(.*?)</div></section>', page, re.S).group(1)
+                    preferred = variants[language]
+                    other = variants["en" if language == "ko" else "ko"]
+                    self.assertLess(detail.index(preferred), detail.index(other))
+                    for href in variants.values():
+                        self.assertIn(f'href="{descriptor["prefix"]}{href}" target="_blank" rel="noopener"', detail)
+                        self.assertIn(f'href="{descriptor["prefix"]}{href}" download', detail)
+                    calendar = briefing_site.render_calendar([parent, child], "2024-02", language)
+                    self.assertIn(f'href="{preferred}"', calendar)
+            self.assertIn("Read Korean PDF", briefing_site.render_briefings([extra], BASE_URL, "en"))
+            self.assertIn("Download Korean PDF", briefing_site.render_detail([extra], "en"))
+
+    def test_pair_descriptor_refuses_sparse_shape_or_binding_changes(self):
+        parent, child = paired_documents()
+        data = json.loads(briefing_site.calendar_data_bytes([parent, child]))
+        cases = []
+        for pair in ([], [{"id": "unknown", "ko": parent["href"], "en": child["href"]}],
+                     [data["pdf_pairs"][0], data["pdf_pairs"][0]],
+                     [{**data["pdf_pairs"][0], "en": "archive/files/wrong.pdf"}],
+                     [{**data["pdf_pairs"][0], "private": "forbidden"}],
+                     [{**data["pdf_pairs"][0], "ko": "archive/%2e%2e/hidden.pdf"}]):
+            cases.append({**data, "pdf_pairs": pair})
+        changed = copy.deepcopy(data); changed["document_columns"]["series"][0] = "daily-quantum"; cases.append(changed)
+        changed = copy.deepcopy(data); changed["document_columns"]["private"] = ["hidden"]; cases.append(changed)
+        for candidate in cases:
+            with self.subTest(candidate=candidate.get("pdf_pairs")), self.assertRaises(ValueError):
+                briefing_site.calendar_descriptor((json.dumps(candidate) + "\n").encode(), "../", ["2024-02"])
+
+    def test_pair_output_validation_requires_both_exact_assets(self):
+        items = paired_documents()
+        with tempfile.TemporaryDirectory() as temporary:
+            site = Path(temporary)
+            for language in ("ko", "en"):
+                path = site / briefing_site.page_path("briefings", language, 1)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(briefing_site.render_briefings(items, BASE_URL, language), encoding="utf-8")
+            for relative, raw in briefing_site.calendar_assets(items).items():
+                path = site / relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(raw)
+            for name in ("briefings.js", "briefings.css"):
+                (site / "assets" / name).write_bytes((Path(briefing_site.__file__).parent / "assets" / name).read_bytes())
+            self.assertEqual(briefing_site.validate_briefings(site, items), [])
+            for relative, raw in briefing_site.calendar_assets(items).items():
+                path = site / relative; path.write_bytes(raw + b" ")
+                self.assertTrue(any("calendar asset missing or changed" in error for error in briefing_site.validate_briefings(site, items)))
+                path.write_bytes(raw)
 
 
 if __name__ == "__main__":

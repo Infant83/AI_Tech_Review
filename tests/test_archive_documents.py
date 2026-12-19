@@ -12,7 +12,8 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from scripts.archive_documents import ArchiveValidationError, document_version, import_document, load_documents
+from scripts.archive_documents import (ArchiveValidationError, briefing_pdf_variants, document_version,
+                                       import_document, load_documents, project_briefing_documents)
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "archive_documents.py"
@@ -48,6 +49,122 @@ class ArchiveDocumentsTests(unittest.TestCase):
             path.write_bytes(PDF_BYTES)
         manifest = {"version": 1, "documents": documents, **top_fields}
         (self.archive / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    def drb_pair(self, native_language: str = "ko") -> tuple[dict, dict]:
+        native = document("2026-12-17-daily-research-brief")
+        native.update(series="daily-research", language=native_language)
+        language = "en" if native_language == "ko" else "ko"
+        translated = document(native["id"] + "-" + language)
+        translated.update(series="daily-research", language=language, translation_of=native["id"],
+                          translation_date="2026-12-19")
+        return native, translated
+
+    def test_drb_translation_keeps_physical_identities_and_english_native_original(self) -> None:
+        for native_language in ("ko", "en"):
+            with self.subTest(native_language=native_language):
+                original, translated = self.drb_pair(native_language)
+                self.write_registry([original, translated])
+                physical = load_documents(self.archive)
+                self.assertEqual({row["id"] for row in physical}, {original["id"], translated["id"]})
+                projected = project_briefing_documents(physical)
+                self.assertEqual(len(projected), 1)
+                self.assertEqual(projected[0]["id"], original["id"])
+                self.assertEqual(projected[0]["date"], original["date"])
+                self.assertEqual(projected[0]["language"], native_language)
+                self.assertEqual([row["language"] for row in briefing_pdf_variants(projected[0])],
+                                 [native_language, translated["language"]])
+                self.assertEqual(projected[0]["pdf_variants"][1]["translation_date"], "2026-12-19")
+
+    def test_drb_translation_relation_rejects_wrong_issue_or_unsupported_series(self) -> None:
+        original, translated = self.drb_pair()
+        cases = []
+        for changes in ({"translation_of": "2026-12-17-missing"},
+                        {"translation_of": translated["id"]}, {"language": "ko"},
+                        {"series": "daily-quantum"},
+                        {"id": "2026-12-17-different-issue-en", "file": "files/2026-12-17-different-issue-en.pdf"}):
+            child = {**translated, **changes}; cases.append([original, child])
+        different_day = {**original, "date": "2026-12-16", "id": "2026-12-16-daily-research-brief",
+                         "file": "files/2026-12-16-daily-research-brief.pdf"}
+        cases.append([different_day, {**translated, "translation_of": different_day["id"]}])
+        other = {**original, "id": "2026-12-17-different-issue", "file": "files/2026-12-17-different-issue.pdf"}
+        cases.append([original, other, {**translated, "translation_of": other["id"]}])
+        duplicate = {**translated, "id": translated["id"] + "-copy", "file": "files/" + translated["id"] + "-copy.pdf"}
+        cases.append([original, translated, duplicate])
+        chained = {**original, "id": translated["id"] + "-ko", "file": "files/" + translated["id"] + "-ko.pdf",
+                   "translation_of": translated["id"]}
+        cases.append([original, translated, chained])
+        for number, rows in enumerate(cases):
+            with self.subTest(case=number):
+                self.write_registry(rows)
+                with self.assertRaises(ArchiveValidationError):
+                    load_documents(self.archive)
+
+    def test_translation_date_is_optional_explicit_bounded_and_not_an_issue_date(self) -> None:
+        original, translated = self.drb_pair()
+        without_date = {key: value for key, value in translated.items() if key != "translation_date"}
+        self.write_registry([original, without_date])
+        self.assertNotIn("translation_date", project_briefing_documents(load_documents(self.archive))[0]["pdf_variants"][1])
+        for value in (None, True, 20261219, "2026-2-19", "2026-02-30", "2026-12-16", "2026-12-19T00:00:00Z"):
+            with self.subTest(value=value):
+                self.write_registry([original, {**translated, "translation_date": value}])
+                with self.assertRaises(ArchiveValidationError):
+                    load_documents(self.archive)
+        for item in ({**original, "translation_date": "2026-12-19"},
+                     {**translated, "series": "lecture-notes"}):
+            self.write_registry([item])
+            with self.assertRaises(ArchiveValidationError):
+                load_documents(self.archive)
+
+    def test_drb_projection_is_pure_idempotent_and_normalizes_only_registered_paths(self) -> None:
+        original, translated = self.drb_pair()
+        other = document("2026-12-17-daily-quantum-brief")
+        raw = [translated, original, other]
+        before = deepcopy(raw)
+        logical = project_briefing_documents(raw)
+        self.assertEqual(raw, before)
+        self.assertEqual([row["id"] for row in logical], [original["id"], other["id"]])
+        self.assertEqual(logical[1], other)
+        self.assertEqual(project_briefing_documents(logical), logical)
+        self.assertEqual(logical[0]["pdf_variants"][0]["href"], "archive/" + original["file"])
+        logical[0]["tags"].append("changed derived copy")
+        self.assertEqual(raw, before)
+        published = [{**{key: value for key, value in row.items() if key not in {"file", "public_reviewed"}},
+                      "href": "archive/" + row["file"], "sha256": hashlib.sha256(PDF_BYTES).hexdigest(),
+                      "size_bytes": len(PDF_BYTES)} for row in raw]
+        published_pair = project_briefing_documents(published)[0]
+        self.assertEqual(published_pair["pdf_variants"][1]["sha256"], published[0]["sha256"])
+        self.assertEqual(published_pair["pdf_variants"][1]["size_bytes"], len(PDF_BYTES))
+        self.assertNotIn("public_reviewed", published_pair["pdf_variants"][1])
+        singleton = {"id": original["id"], "date": original["date"], "language": "ko",
+                     "href": "archive/" + original["file"]}
+        self.assertEqual(briefing_pdf_variants(singleton), [{**singleton}])
+
+    def test_drb_projection_refuses_forged_paths_variants_and_mixed_views(self) -> None:
+        original, translated = self.drb_pair()
+        for changes in ({"href": "archive/files/another.pdf"}, {"file": "../private.pdf"},
+                        {"href": "https://example.com/a.pdf"}, {"sha256": "x" * 64},
+                        {"size_bytes": True}):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ArchiveValidationError):
+                    project_briefing_documents([original, {**translated, **changes}])
+        pair = project_briefing_documents([original, translated])[0]
+        with self.assertRaises(ArchiveValidationError):
+            project_briefing_documents([pair, translated])
+        for key, value in (("id", "2026-12-17-other-en"), ("language", "ko"),
+                           ("date", "2026-12-18"), ("private", "not a public field")):
+            forged = deepcopy(pair); forged["pdf_variants"][1][key] = value
+            with self.subTest(key=key), self.assertRaises(ArchiveValidationError):
+                briefing_pdf_variants(forged)
+
+    def test_existing_lecture_translation_dates_and_unpaired_series_are_unchanged(self) -> None:
+        original = document("2026-12-17-lecture")
+        original["series"] = "lecture-notes"
+        translated = document("2026-12-19-lecture-english")
+        translated.update(series="lecture-notes", language="en", translation_of=original["id"])
+        self.write_registry([original, translated])
+        physical = load_documents(self.archive)
+        self.assertEqual(project_briefing_documents(physical), physical)
+        self.assertTrue(all("pdf_variants" not in row for row in physical))
 
     def test_only_registered_files_are_loaded_and_values_are_preserved(self) -> None:
         older = document("2026-10-09-weekly-review")
@@ -229,6 +346,34 @@ class ArchiveDocumentsTests(unittest.TestCase):
         self.assertEqual((self.archive / loaded[0]["file"]).read_bytes(), source.read_bytes())
         self.assertFalse(list(self.archive.glob(".manifest-*")))
         self.assertFalse(list((self.archive / "files").glob(".*.pdf")))
+
+    def test_cli_imports_drb_pair_with_explicit_translation_date_and_preserves_original(self) -> None:
+        original, translated = self.drb_pair()
+        source = self.root / "reviewed.pdf"
+        source.write_bytes(PDF_BYTES)
+        common = ("--date", original["date"], "--series", "daily-research")
+        first = self.cli(source, *common, "--id", original["id"])
+        self.assertEqual(first.returncode, 0, first.stderr)
+        original_bytes = (self.archive / original["file"]).read_bytes()
+        original_registry = (self.archive / "manifest.json").read_bytes()
+        child_arguments = (*common, "--id", translated["id"], "--language", "en",
+                           "--translation-of", original["id"])
+        invalid = self.cli(source, *child_arguments, "--translation-date", "2026-12-16")
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("translation_date", invalid.stderr)
+        self.assertEqual((self.archive / "manifest.json").read_bytes(), original_registry)
+        self.assertFalse((self.archive / translated["file"]).exists())
+        english = PDF_BYTES + b"\n% Distinct English PDF\n"
+        source.write_bytes(english)
+        second = self.cli(source, *child_arguments, "--translation-date", "2026-12-19")
+        self.assertEqual(second.returncode, 0, second.stderr)
+        physical = load_documents(self.archive)
+        child = next(row for row in physical if row["id"] == translated["id"])
+        self.assertEqual(child["translation_date"], "2026-12-19")
+        self.assertEqual(child["date"], original["date"])
+        self.assertEqual((self.archive / original["file"]).read_bytes(), original_bytes)
+        self.assertEqual((self.archive / translated["file"]).read_bytes(), english)
+        self.assertEqual(len(project_briefing_documents(physical)), 1)
 
     def test_cli_requires_review_flag_and_rejects_invalid_pdf(self) -> None:
         source = self.root / "user.pdf"

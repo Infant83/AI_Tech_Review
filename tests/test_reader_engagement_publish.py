@@ -347,6 +347,73 @@ class ReaderEnrichmentTests(unittest.TestCase):
             self.assertEqual(config["articleVersion"], records["example"]["revision"])
             self.assertEqual(config["updatesUrl"], reader.SITE_ROOT + reader.UPDATES_NAME)
 
+    def test_drb_language_append_and_correction_keep_one_update_and_push_catalog(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            site, _ = self.fixture(Path(temporary))
+            path = site / "archive-manifest.json"
+            archive = json.loads(path.read_text())
+            identity = "2026-12-17-daily-research-brief"
+            ko = b"%PDF-1.4 original Korean DRB"
+            en = b"%PDF-1.4 English DRB"
+            parent = {"id": identity, "series": "daily-research", "date": "2026-12-17",
+                      "language": "ko", "title": "DRB", "summary": "Research", "tags": [],
+                      "href": f"archive/files/{identity}.pdf", "sha256": hashlib.sha256(ko).hexdigest()}
+            (site / parent["href"]).write_bytes(ko)
+            archive["documents"].append(parent)
+            path.write_text(json.dumps(archive))
+            before = reader.build_updates(site, now="2026-12-17T12:00:00Z")
+            catalog_before = reader.load_publications(site)
+            child = {**parent, "id": identity + "-en", "language": "en",
+                     "translation_of": identity, "translation_date": "2026-12-19",
+                     "href": f"archive/files/{identity}-en.pdf", "sha256": hashlib.sha256(en).hexdigest()}
+            (site / child["href"]).write_bytes(en)
+            archive["documents"].append(child)
+            path.write_text(json.dumps(archive))
+            after = reader.build_updates(site, before, now="2026-12-19T12:00:00Z")
+            self.assertEqual({r["id"] for r in after["articles"]}, {r["id"] for r in before["articles"]})
+            issue = next(r for r in after["articles"] if r["id"] == "archive:" + identity)
+            self.assertEqual(issue["publishedAt"], "2026-12-17")
+            self.assertEqual(issue["change"], "updated")
+            self.assertEqual(set(issue["paths"]), {reader.SCOPE + parent["href"], reader.SCOPE + child["href"]})
+            self.assertEqual(reader.build_updates(site, after, now="2026-12-20T12:00:00Z"), after)
+            self.assertEqual(reader.load_publications(site), catalog_before)
+            corrected = en + b" corrected"
+            (site / child["href"]).write_bytes(corrected)
+            with self.assertRaisesRegex(ValueError, "registered hash"):
+                reader.build_updates(site, after)
+            child["sha256"] = hashlib.sha256(corrected).hexdigest()
+            path.write_text(json.dumps(archive))
+            final = reader.build_updates(site, after, now="2026-12-20T12:00:00Z")
+            final_issue = next(r for r in final["articles"] if r["id"] == issue["id"])
+            self.assertNotEqual(final_issue["revision"], issue["revision"])
+            self.assertEqual(final_issue["publishedAt"], issue["publishedAt"])
+            self.assertEqual(final_issue["updatedAt"], "2026-12-20T12:00:00Z")
+            self.assertEqual((site / parent["href"]).read_bytes(), ko)
+            self.assertEqual(reader.load_publications(site), catalog_before)
+
+    def test_drb_pair_refuses_cross_publication_pdf_aliases_in_both_orders(self):
+        for which in ("native", "translation"):
+            for paired_first in (False, True):
+                with self.subTest(which=which, paired_first=paired_first), tempfile.TemporaryDirectory() as temporary:
+                    site, _ = self.fixture(Path(temporary))
+                    manifest = site / "archive-manifest.json"
+                    archive = json.loads(manifest.read_text())
+                    identity = "2026-12-17-daily-research-brief"
+                    ko, en = b"%PDF-1.4 Korean native", b"%PDF-1.4 English translation"
+                    parent = {"id": identity, "series": "daily-research", "date": "2026-12-17",
+                              "language": "ko", "title": "DRB", "href": f"archive/files/{identity}.pdf",
+                              "sha256": hashlib.sha256(ko).hexdigest()}
+                    child = {**parent, "id": identity + "-en", "language": "en", "translation_of": identity,
+                             "href": f"archive/files/{identity}-en.pdf", "sha256": hashlib.sha256(en).hexdigest()}
+                    alias = {"id": "alias", "series": "article", "date": "2026-11-01", "title": "Existing alias",
+                             "href": "archive/files/alias.pdf"}
+                    for row, data in ((parent, ko), (child, en), (alias, ko if which == "native" else en)):
+                        (site / row["href"]).write_bytes(data)
+                    archive["documents"] += [parent, child, alias] if paired_first else [alias, parent, child]
+                    manifest.write_text(json.dumps(archive))
+                    with self.assertRaisesRegex(ValueError, "already belongs"):
+                        reader.build_updates(site)
+
     def test_updates_are_stable_across_enrichment_and_reader_ui_changes(self):
         with tempfile.TemporaryDirectory() as temporary:
             site, frontend = self.fixture(Path(temporary))

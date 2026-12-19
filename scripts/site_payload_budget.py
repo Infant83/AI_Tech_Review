@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import gzip
 import hashlib
 from html.parser import HTMLParser
@@ -21,6 +22,8 @@ SEARCH_CLOSURES = {
 }
 LAZY_SEARCH = set().union(*SEARCH_CLOSURES.values())
 CALENDAR_ASSET = "assets/briefing-calendar-v1.json"
+CALENDAR_V2_ASSET = "assets/briefing-calendar-v2.json"
+CALENDAR_ASSETS = {"briefing-calendar-v1": CALENDAR_ASSET, "briefing-calendar-v2": CALENDAR_V2_ASSET}
 CALENDAR_MAX_BYTES = 8_000_000
 # The pre-split loader at source 37419af3775f16efb7aa02b3496726089ab5b5e3.
 # This measurement reference is not shipped as a second browser runtime. It
@@ -107,6 +110,44 @@ def resource_file(site: Path, page: Path, url: str) -> Path:
     return target
 
 
+def _validate_v2_calendar_values(columns: dict, months: list[str]) -> None:
+    """Keep the new paired path within the browser's existing scalar bounds."""
+    units = lambda value: len(value.encode("utf-16-le", errors="surrogatepass")) // 2
+    identities, dates = set(), []
+    for index, identity in enumerate(columns["id"]):
+        for key, values in columns.items():
+            value = values[index]
+            if key == "tags":
+                if (not isinstance(value, list) or len(value) > 100
+                        or any(not isinstance(tag, str) or units(tag) > 2_000 for tag in value)):
+                    raise ValueError("Invalid deferred briefing calendar tags")
+            elif value is not None and (not isinstance(value, str) or units(value) > 100_000):
+                raise ValueError("Invalid deferred briefing calendar value")
+            if key in {"href", "editorial_href", "editorial_en_href"} and value is not None:
+                if (not value or units(value) > 2_000 or re.search(r"[\\%?#\x00-\x20:]", value)
+                        or any(part in {"", ".", ".."} for part in value.split("/"))):
+                    raise ValueError("Invalid deferred briefing calendar path")
+        if (not isinstance(identity, str) or not identity or identity in identities
+                or columns["language"][index] not in {"ko", "en"}
+                or columns["series"][index] not in {"weekly-review", "daily-research", "daily-quantum", "daily-quantum-exercise"}
+                or not isinstance(columns["date"][index], str)
+                or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", columns["date"][index])
+                or not columns["href"][index]
+                or any(not isinstance(columns[key][index], str) for key in ("title", "summary"))):
+            raise ValueError("Invalid deferred briefing calendar record")
+        try:
+            dates.append(date.fromisoformat(columns["date"][index]))
+        except ValueError as error:
+            raise ValueError("Invalid deferred briefing calendar date") from error
+        identities.add(identity)
+    if dates:
+        first, last = min(dates), max(dates)
+        start, end = first.year * 12 + first.month - 1, last.year * 12 + last.month - 1
+        expected = [f"{number // 12:04d}-{number % 12 + 1:02d}" for number in range(end, start - 1, -1)]
+        if expected != months:
+            raise ValueError("Deferred briefing calendar month range differs from records")
+
+
 def page_payload(site: Path, relative: str) -> dict:
     root, page = site.resolve(), site / relative
     parser = Resources()
@@ -140,10 +181,11 @@ def page_payload(site: Path, relative: str) -> dict:
             required = {"format", "src", "sha256", "bytes", "prefix", "months", "latest_month"}
             prefix = "../" * (len(Path(relative).parts) - 1)
             digest = descriptor.get("sha256")
-            if (set(descriptor) != required or descriptor.get("format") != "briefing-calendar-v1"
+            asset = CALENDAR_ASSETS.get(descriptor.get("format")) if isinstance(descriptor.get("format"), str) else None
+            if (set(descriptor) != required or asset is None
                     or not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)
                     or descriptor.get("prefix") != prefix
-                    or descriptor.get("src") != prefix + CALENDAR_ASSET + "?sha=" + digest
+                    or descriptor.get("src") != prefix + asset + "?sha=" + digest
                     or type(descriptor.get("bytes")) is not int
                     or not 1 <= descriptor["bytes"] <= CALENDAR_MAX_BYTES
                     or not isinstance(descriptor.get("months"), list)
@@ -153,7 +195,7 @@ def page_payload(site: Path, relative: str) -> dict:
                     or descriptor.get("latest_month") != (descriptor["months"][0] if descriptor["months"] else "")):
                 raise ValueError("Invalid briefing calendar data descriptor")
             target = resource_file(site, page, descriptor["src"])
-            if target != (site / CALENDAR_ASSET).resolve() or target.stat().st_size != descriptor["bytes"]:
+            if target != (site / asset).resolve() or target.stat().st_size != descriptor["bytes"]:
                 raise ValueError("Briefing calendar length/path differs from descriptor")
             # Check length before reading, and stop if an in-flight replacement
             # grows. The generated public JSON is bounded independently of gzip.
@@ -169,21 +211,47 @@ def page_payload(site: Path, relative: str) -> dict:
                     or payload.get("latest_month") != descriptor["latest_month"]):
                 raise ValueError("Briefing calendar bootstrap differs from data")
             try:
-                from .briefing_site import PUBLIC_FIELDS
+                from .briefing_site import PUBLIC_FIELDS, calendar_descriptor
             except ImportError:
-                from briefing_site import PUBLIC_FIELDS
+                from briefing_site import PUBLIC_FIELDS, calendar_descriptor
             columns = payload.get("document_columns")
-            if (set(payload) != {"document_columns", "months", "latest_month"}
+            paired = descriptor["format"] == "briefing-calendar-v2"
+            payload_keys = {"document_columns", "months", "latest_month"} | ({"pdf_pairs"} if paired else set())
+            if (set(payload) != payload_keys
                     or not isinstance(columns, dict) or tuple(columns) != PUBLIC_FIELDS
                     or not isinstance(columns.get("id"), list) or len(columns["id"]) > 10_000
                     or any(not isinstance(values, list) or len(values) != len(columns["id"])
                            for values in columns.values())):
                 raise ValueError("Invalid deferred briefing calendar columns")
+            retained = None
+            if paired:
+                _validate_v2_calendar_values(columns, descriptor["months"])
+                # One matched producer/runtime contract validates sparse pair
+                # identities, native/opposite-language paths and exact keys.
+                if calendar_descriptor(raw, prefix, descriptor["months"]) != descriptor:
+                    raise ValueError("Invalid paired briefing calendar descriptor")
+                legacy_payload = {key: value for key, value in payload.items() if key != "pdf_pairs"}
+                legacy_raw = (json.dumps(legacy_payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+                legacy = resource_file(site, page, prefix + CALENDAR_ASSET)
+                if legacy.stat().st_size != len(legacy_raw):
+                    raise ValueError("Retained briefing calendar v1 differs from paired projection")
+                with legacy.open("rb") as stream:
+                    retained_raw = stream.read(len(legacy_raw) + 1)
+                if retained_raw != legacy_raw:
+                    raise ValueError("Retained briefing calendar v1 differs from paired projection")
+                retained = {"file": CALENDAR_ASSET, "raw_bytes": len(retained_raw),
+                            "sha256": hashlib.sha256(retained_raw).hexdigest(),
+                            "gzip_bytes": len(gzip.compress(retained_raw, mtime=0)),
+                            "scope": "Retained artifact bytes, not an additional calendar request."}
+            # Keep the exact former 12-column reference. It intentionally omits
+            # v2 pair metadata and does not claim old-loader pairing support.
+            reference_payload = {key: value for key, value in payload.items() if key != "pdf_pairs"}
+            reference_payload["document_columns"] = dict(columns)
             for key in ("href", "editorial_href", "editorial_en_href"):
                 if any(value is not None and not isinstance(value, str) for value in columns[key]):
                     raise ValueError("Invalid deferred briefing calendar URL column")
-                columns[key] = [prefix + value if value is not None else None for value in columns[key]]
-            inline = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+                reference_payload["document_columns"][key] = [prefix + value if value is not None else None for value in columns[key]]
+            inline = json.dumps(reference_payload, ensure_ascii=False, separators=(",", ":"))
             inline = inline.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
             pattern = r'(<script\b(?=[^>]*\bid=[\"\x27]briefing-data[\"\x27])[^>]*>).*?(</script\s*>)'
             old_markup, replaced = re.subn(pattern, lambda match: match[1] + inline + match[2],
@@ -224,7 +292,7 @@ def page_payload(site: Path, relative: str) -> dict:
                            + CALENDAR_INLINE_REFERENCE["loader_gzip_bytes"])
             delayed = len(gzip.compress(raw, mtime=0))
             report["briefing_calendar"] = {
-                "format": descriptor["format"], "file": CALENDAR_ASSET,
+                "format": descriptor["format"], "file": asset,
                 "raw_bytes": len(raw), "sha256": digest,
                 "deferred_gzip_bytes": delayed, "max_deferred_gzip_bytes": 100_000,
                 "cold_initial_plus_calendar_gzip_bytes": report["gzip_bytes"] + delayed,
@@ -235,6 +303,12 @@ def page_payload(site: Path, relative: str) -> dict:
                 "max_cold_initial_plus_calendar_gzip_bytes": old_initial + 5_000,
                 "inline_reference": dict(CALENDAR_INLINE_REFERENCE),
             }
+            if paired:
+                report["briefing_calendar"]["retained_v1"] = retained
+                report["briefing_calendar"]["inline_reference_scope"] = (
+                    "Unchanged 12-column v1 source projection and recorded old loader cost; "
+                    "excludes v2 pair metadata and does not establish old-loader pairing parity. "
+                    "All active v2 bytes and current loader bytes are charged to the actual cold path.")
     return report
 
 
@@ -356,7 +430,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         search_formats.update(report["search_formats"])
         if any(Path(path).name in LAZY_SEARCH for path in report["local_files"]):
             failures.append("Search engine/index loaded before interaction: " + name)
-        if CALENDAR_ASSET in report["local_files"]:
+        if set(CALENDAR_ASSETS.values()) & set(report["local_files"]):
             failures.append("Briefing calendar data loaded before interaction: " + name)
         calendar = report.get("briefing_calendar")
         if calendar:

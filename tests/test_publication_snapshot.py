@@ -57,6 +57,29 @@ class PublicationSnapshotTests(unittest.TestCase):
         self.assertEqual(original, {path.relative_to(self.site).as_posix(): path.read_bytes()
                                    for path in self.site.rglob("*") if path.is_file()})
 
+    def test_drb_translation_addition_preserves_parent_and_binds_child_relation(self):
+        identity = "2026-12-17-daily-research-brief"
+        parent = {"id": identity, "series": "daily-research", "date": "2026-12-17",
+                  "language": "ko", "href": f"archive/files/{identity}.pdf",
+                  "sha256": hashlib.sha256(b"Korean PDF").hexdigest()}
+        (self.site / parent["href"]).write_bytes(b"Korean PDF")
+        self.write_registries(documents=[parent])
+        before = self.baseline()
+        child = {**parent, "id": identity + "-en", "language": "en", "translation_of": identity,
+                 "translation_date": "2026-12-19", "href": f"archive/files/{identity}-en.pdf",
+                 "sha256": hashlib.sha256(b"English PDF").hexdigest()}
+        (self.site / child["href"]).write_bytes(b"English PDF")
+        self.write_registries(documents=[parent, child])
+        current = self.baseline()
+        self.assertEqual(current["archive"][identity], before["archive"][identity])
+        self.assertTrue(snapshots.compare_snapshots(before, current)["structural_ok"])
+        self.assertEqual(current["archive"][child["id"]]["briefing_translation"],
+                         {"parent_id": identity, "language": "en", "translation_date": "2026-12-19"})
+        child["translation_of"] = "2026-12-17-other-research"
+        self.write_registries(documents=[parent, child])
+        with self.assertRaises(snapshots.SnapshotError):
+            self.baseline()
+
     def test_coherent_catalog_drop_is_still_detected(self):
         baseline = self.baseline()
         self.write_registries(reviews=[], articles=[])

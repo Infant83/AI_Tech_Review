@@ -215,7 +215,22 @@ def capture_site(site: Path) -> dict:
     archive = read_json(archive_path) if archive_path.exists() else {}
     if not isinstance(archive, dict):
         raise SnapshotError("Invalid archive registry")
-    for document in rows(archive.get("documents", []), "archive"):
+    archive_documents = rows(archive.get("documents", []), "archive")
+    research_ids = {document.get("id") for document in archive_documents
+                    if document.get("series") == "daily-research"}
+    if any(document.get("translation_of") and (document.get("series") == "daily-research"
+           or document.get("translation_of") in research_ids) for document in archive_documents):
+        try:
+            from .archive_documents import project_briefing_documents
+        except ImportError:
+            from archive_documents import project_briefing_documents
+        # Validate the relation while retaining a separate physical snapshot
+        # record and exact PDF hash for every language asset.
+        try:
+            project_briefing_documents(archive_documents)
+        except ValueError as error:
+            raise SnapshotError("Invalid briefing translation relationship") from error
+    for document in archive_documents:
         href = relative_path(document.get("href"))
         if href in archive_paths:
             raise SnapshotError("Duplicate archived document path: " + href)
@@ -241,6 +256,11 @@ def capture_site(site: Path) -> dict:
                   "references": sorted(owned)}
         if editorials:
             record["editorial_references"] = editorials
+        if document.get("series") == "daily-research" and document.get("translation_of"):
+            record["briefing_translation"] = {
+                "parent_id": document["translation_of"], "language": document["language"]}
+            if "translation_date" in document:
+                record["briefing_translation"]["translation_date"] = document["translation_date"]
         add_record(result["archive"], document.get("id"), record)
     for resource in rows(archive.get("external_resources", []), "external"):
         url = resource.get("book_url")

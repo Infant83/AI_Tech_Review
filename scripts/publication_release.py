@@ -38,7 +38,10 @@ GENERATED = frozenset({
     "index.html", "en/index.html", "archive/index.html", "archive/en/index.html",
     "lectures/index.html", "lectures/en/index.html", "briefings/index.html", "briefings/en/index.html",
     "assets/site.css", "assets/site.js", "assets/archive.css", "assets/archive.js",
-    "assets/briefing-calendar-v1.json", "assets/briefings.css", "assets/briefings.js", "assets/hub-preferences.js",
+    # v1 remains retained. v2 is a conditional paired-DRB generated asset; both
+    # are already bound by the complete snapshot/artifact hashes at sealing.
+    "assets/briefing-calendar-v1.json", "assets/briefing-calendar-v2.json",
+    "assets/briefings.css", "assets/briefings.js", "assets/hub-preferences.js",
     "assets/ai-tech-review-icon.svg", "assets/favicon-16x16.png", "assets/favicon-32x32.png",
     "assets/favicon-64x64.png", "assets/apple-touch-icon.png", "favicon.ico",
     "assets/site-search.js", "assets/site-search-core.js", "assets/site-search.css",

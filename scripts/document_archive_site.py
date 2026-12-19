@@ -12,13 +12,15 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 try:
-    from .briefing_site import render_briefings, validate_briefings, calendar_data_bytes, CALENDAR_DATA_HREF
+    from .briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
+    from .archive_documents import project_briefing_documents, briefing_pdf_variants
     from .briefing_routes import BRIEFING_SERIES
     from .site_search import search_head, search_form, search_results, search_script
     from .listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link, current_source_title
 except ImportError:
-    from briefing_site import render_briefings, validate_briefings, calendar_data_bytes, CALENDAR_DATA_HREF
+    from briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
+    from archive_documents import project_briefing_documents, briefing_pdf_variants
     from briefing_routes import BRIEFING_SERIES
     from site_search import search_head, search_form, search_results, search_script
     from listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
@@ -520,7 +522,7 @@ def grouped_lectures(documents: list[dict]) -> list[dict]:
 def render_library_navigation(documents: list[dict], area: str, language: str = "ko", prefix: str = "") -> str:
     en = language == "en"
     count = len(grouped_lectures(documents))
-    briefing_count = sum(doc["series"] in BRIEFING_SERIES for doc in documents)
+    briefing_count = sum(doc["series"] in BRIEFING_SERIES for doc in project_briefing_documents(documents))
     current = lambda key: ' aria-current="page"' if area == key else ""
     return (f'<nav class="hub-nav" aria-label="{"Site sections" if en else "콘텐츠 메뉴"}">'
             '<div class="hub-primary">'
@@ -551,7 +553,8 @@ def render_learning_teaser(documents: list[dict]) -> str:
 
 def render_archive(documents: list[dict], base_url: str, language: str = "ko", external_resources: list[dict] | None = None, page_number: int = 1) -> str:
     en = language == "en"
-    catalog = sorted(documents + (external_resources or []), key=lambda doc: (doc["date"], doc["id"]), reverse=True)
+    catalog = sorted(project_briefing_documents(documents) + (external_resources or []),
+                     key=lambda doc: (doc["date"], doc["id"]), reverse=True)
     prefix = page_prefix("archive", language, page_number)
     pdf_prefix = prefix + "archive/files/"
     current_url = base_url + page_directory("archive", language, page_number)
@@ -593,19 +596,36 @@ def render_archive(documents: list[dict], base_url: str, language: str = "ko", e
             </article>''')
             continue
         pdf = f'{pdf_prefix}{escape(doc["id"])}.pdf'
+        variants = (sorted(briefing_pdf_variants(doc), key=lambda item: item["language"] != language)
+                    if doc.get("pdf_variants") else [])
+        if variants:
+            pdf = prefix + escape(variants[0]["href"])
         study = f'{prefix}{escape(doc["study_href"])}' if doc.get("study_href") else ""
         title_link = f'<a href="{study}">{escape(doc_title)}</a>' if study else f'<a href="{pdf}" target="_blank" rel="noopener">{escape(doc_title)}</a>'
         study_link = f'<a href="{study}">{"Korean study notes" if en else "강의 노트 읽기"} →</a>' if study else ""
         annotate_link = (f'<a href="{escape(lecture_reader_href(doc["id"], prefix=prefix, language=language))}">'
                          f'{"Read &amp; annotate" if en else "필기하며 읽기"} →</a>') if doc["series"] == "lecture-notes" else ""
         native_language = ({"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"})[doc["language"]]
+        pdf_actions = (f'<a href="{pdf}" target="_blank" rel="noopener">'
+                       f'{"Open PDF" if en else "PDF 열기"} ↗</a><a href="{pdf}" download>'
+                       f'{"Download" if en else "다운로드"} ↓</a>')
+        pdf_size = doc["size_bytes"]
+        if variants:
+            labels = {"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"}
+            native_language = " · ".join(labels[item["language"]] for item in variants)
+            pdf_size = variants[0].get("size_bytes", pdf_size)
+            pdf_actions = "".join(
+                f'<a href="{prefix}{escape(item["href"])}" hreflang="{item["language"]}" target="_blank" rel="noopener">'
+                f'{labels[item["language"]]} ↗</a><a href="{prefix}{escape(item["href"])}" hreflang="{item["language"]}" download>'
+                f'{("Download " + labels[item["language"]]) if en else (labels[item["language"]] + " 다운로드")} ↓</a>'
+                for item in variants)
         cards.append(f'''<article class="document-card" data-document-id="{escape(doc['id'])}" data-series="{escape(doc['series'])}" data-date="{escape(doc['date'])}" data-search="{escape(searchable)}">
           <div class="document-meta"><span>{SERIES[doc['series']][int(en)]}</span><time datetime="{escape(doc['date'])}">{escape(doc['date'])}</time></div>
           <h2 lang="{text_language}">{title_link}</h2>
           <p class="document-summary" lang="{summary_language}">{escape(doc_summary)}</p>
           <div class="tags">{tags}</div>
-          <div class="document-footer"><span>{native_language} · {doc['size_bytes'] / 1024:.0f} KB</span>
-          <div>{annotate_link}{study_link}<a href="{pdf}" target="_blank" rel="noopener">{'Open PDF' if en else 'PDF 열기'} ↗</a><a href="{pdf}" download>{'Download' if en else '다운로드'} ↓</a></div></div>
+          <div class="document-footer"><span>{native_language} · {pdf_size / 1024:.0f} KB</span>
+          <div>{annotate_link}{study_link}{pdf_actions}</div></div>
         </article>''')
     latest = catalog[0]["date"] if catalog else "—"
     return f'''<!doctype html>
@@ -1033,11 +1053,13 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
         if len(supplement_members) != len(set(supplement_members)):
             raise ValueError("Lecture supplement belongs to more than one parent")
         calendar_data = calendar_data_bytes(documents)
+        public_calendar_assets = calendar_assets(documents)
+        logical_documents = project_briefing_documents(documents)
         for lang, prefix in (("ko", "../"), ("en", "../../")):
             page = temporary_root / "lectures" / ("en/index.html" if lang == "en" else "index.html")
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(decorate(render_lectures(documents, base_url, lang), prefix), encoding="utf-8")
-            count = sum(document["series"] in BRIEFING_SERIES for document in documents)
+            count = sum(document["series"] in BRIEFING_SERIES for document in logical_documents)
             for number in range(1, page_count(count, "briefings") + 1):
                 page = temporary_root / page_path("briefings", lang, number)
                 page.parent.mkdir(parents=True, exist_ok=True)
@@ -1057,7 +1079,7 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
         for source in source_documents:
             shutil.copyfile(archive_dir / source["file"], staging / "files" / f'{source["id"]}.pdf')
         for lang in ("ko", "en"):
-            for number in range(1, page_count(len(documents) + len(external_resources), "archive") + 1):
+            for number in range(1, page_count(len(logical_documents) + len(external_resources), "archive") + 1):
                 relative = page_path("archive", lang, number).removeprefix("archive/")
                 target = staging / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -1081,7 +1103,8 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
         shutil.move(str(temporary_root / "briefings"), str(target))
     (site_dir / "archive-manifest.json").write_text(json.dumps({"version": 1, "documents": documents, "external_resources": external_resources}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     assets = site_dir / "assets"
-    (site_dir / CALENDAR_DATA_HREF).write_bytes(calendar_data)
+    for relative, payload in public_calendar_assets.items():
+        (site_dir / relative).write_bytes(payload)
     (assets / "archive.css").write_text(ARCHIVE_CSS.strip() + "\n", encoding="utf-8")
     (assets / "archive.js").write_text(ARCHIVE_JS.strip() + "\n", encoding="utf-8")
     for name, text in briefing_assets.items():
@@ -1173,7 +1196,12 @@ def validate_archive(site_dir: Path) -> list[str]:
             errors.append(f"missing lecture catalog: {relative}")
     first_archive = site_dir / "archive/index.html"
     paginated = first_archive.is_file() and 'data-list-pagination' in first_archive.read_text(encoding="utf-8")
-    count = len(manifest["documents"]) + len(external_resources)
+    try:
+        logical_documents = project_briefing_documents(manifest["documents"])
+    except (ValueError, TypeError, KeyError) as exc:
+        errors.append(f"invalid public briefing pairs: {exc}")
+        return errors
+    count = len(logical_documents) + len(external_resources)
     expected_files = {page_path("archive", lang, number).removeprefix("archive/")
                       for lang in ("ko", "en") for number in range(1, (page_count(count, "archive") if paginated else 1) + 1)}
     for doc in manifest["documents"]:
@@ -1196,7 +1224,7 @@ def validate_archive(site_dir: Path) -> list[str]:
     actual_files = {path.relative_to(site_dir / "archive").as_posix() for path in (site_dir / "archive").rglob("*") if path.is_file()}
     if actual_files != expected_files:
         errors.append(f"archive output differs from allowlist: {sorted(actual_files ^ expected_files)}")
-    catalog = sorted(manifest["documents"] + external_resources, key=lambda row: (row["date"], row["id"]), reverse=True)
+    catalog = sorted(logical_documents + external_resources, key=lambda row: (row["date"], row["id"]), reverse=True)
     for lang in ("ko", "en"):
         for number in range(1, (page_count(count, "archive") if paginated else 1) + 1):
             relative = page_path("archive", lang, number).removeprefix("archive/")
@@ -1213,6 +1241,10 @@ def validate_archive(site_dir: Path) -> list[str]:
                 if doc["series"] != "external-book":
                     if f"files/{doc['id']}.pdf" not in page:
                         errors.append(f"archive PDF absent from {relative}: {doc['id']}")
+                    for variant in doc.get("pdf_variants", []):
+                        expected = page_prefix("archive", lang, number) + variant["href"]
+                        if f'href="{escape(expected)}"' not in page:
+                            errors.append(f"archive PDF language absent from {relative}: {variant['id']}")
                 else:
                     for expected in (f'id="{escape(doc["id"])}"', f'href="{escape(doc["author_url"])}"', f'href="{escape(doc["book_url"])}"'):
                         if expected not in page:

@@ -492,5 +492,58 @@ class BriefingEditorialTests(unittest.TestCase):
         self.assertNotEqual(build_updates(self.staging, updates_after)["articles"][0]["revision"], after["revision"])
 
 
+    def test_research_pair_renders_actual_language_pdfs_without_nesting_physical_metadata(self):
+        parent = document()
+        parent.update(id="2026-11-12-daily-research-brief", series="daily-research",
+                      href="archive/files/2026-11-12-daily-research-brief.pdf", sha256="a" * 64, size_bytes=7)
+        child = {**parent, "id": parent["id"] + "-en", "language": "en", "translation_of": parent["id"],
+                 "translation_date": "2026-12-19", "href": "archive/files/2026-11-12-daily-research-brief-en.pdf", "sha256": "b" * 64}
+        original_parent, original_child = copy.deepcopy(parent), copy.deepcopy(child)
+        self.register()
+        old = self.repo / "publication/briefings" / f"{IDENTITY}.json"
+        old.unlink()
+        spec = {**self.spec, "id": parent["id"]}
+        (old.parent / f"{parent['id']}.json").write_text(json.dumps(spec))
+        assets = briefing_editorials.stage_editorials(self.repo, self.staging, [parent, child], BASE_URL, lambda text, prefix: text)
+        self.assertEqual(len(assets), 2)
+        self.assertEqual(child, original_child)
+        self.assertEqual({key: value for key, value in parent.items() if key in original_parent}, original_parent)
+        self.assertEqual(set(parent) - set(original_parent), {"editorial_href", "editorial_en_href", "editorial_updated", "editorial_assets"})
+        self.assertNotIn("pdf_variants", parent)
+        self.assertEqual(parent["date"], "2026-11-12")
+        for language in ("ko", "en"):
+            page = (self.staging / parent["editorial_en_href" if language == "en" else "editorial_href"]).read_text()
+            nav = page.split('<nav class="briefing-editorial-links"', 1)[1]
+            preferred, other = (child, parent) if language == "en" else (parent, child)
+            self.assertLess(nav.index(preferred["href"]), nav.index(other["href"]))
+            for row in (parent, child):
+                self.assertEqual(nav.count(row["href"]), 2, "Both open and download retain the native PDF")
+            self.assertIn("Read English PDF" if language == "en" else "한국어 PDF 읽기", nav)
+            self.assertNotIn("2026-12-19", page, "The original issue date stays independent of translation readiness")
+
+    def test_translation_child_cannot_claim_the_parent_editorial_route(self):
+        parent = document()
+        parent.update(id="2026-11-12-daily-research-brief", series="daily-research", href="archive/files/2026-11-12-daily-research-brief.pdf")
+        child = {**parent, "id": parent["id"] + "-en", "language": "en", "translation_of": parent["id"],
+                 "href": "archive/files/2026-11-12-daily-research-brief-en.pdf"}
+        self.register()
+        registry = self.repo / "publication/briefings"
+        (registry / f"{IDENTITY}.json").unlink()
+        (registry / f"{child['id']}.json").write_text(json.dumps({**self.spec, "id": child["id"]}))
+        before = copy.deepcopy([parent, child])
+        with self.assertRaises(ValueError):
+            briefing_editorials.stage_editorials(self.repo, self.staging, [parent, child], BASE_URL, lambda text, prefix: text)
+        self.assertEqual([parent, child], before)
+        self.assertFalse(self.staging.exists())
+
+    def test_english_editorial_names_the_actual_korean_singleton_pdf(self):
+        self.register()
+        self.stage()
+        page = (self.staging / self.document["editorial_en_href"]).read_text()
+        self.assertIn("Read Korean PDF", page)
+        self.assertIn("Download Korean PDF", page)
+        self.assertNotIn("Read English PDF", page)
+
+
 if __name__ == "__main__":
     unittest.main()

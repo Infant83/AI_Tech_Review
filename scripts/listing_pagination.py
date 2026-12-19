@@ -19,7 +19,11 @@ def generated_paths(site: Path) -> set[str]:
     """Exact possible list HTML paths derived from the public registrations."""
     reviews = json.loads((site / "manifest.json").read_text()) if (site / "manifest.json").exists() else []
     archive = json.loads((site / "archive-manifest.json").read_text()) if (site / "archive-manifest.json").exists() else {}
-    docs = archive.get("documents", [])
+    try:
+        from .archive_documents import project_briefing_documents
+    except ImportError:
+        from archive_documents import project_briefing_documents
+    docs = project_briefing_documents(archive.get("documents", []))
     totals = {"reviews": len(reviews), "archive": len(docs) + len(archive.get("external_resources", [])),
               "briefings": sum(row.get("series") in BRIEFING_SERIES for row in docs)}
     return {page_path(area, language, number) for area, total in totals.items()
