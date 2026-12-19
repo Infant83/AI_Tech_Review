@@ -34,7 +34,8 @@ REQUIRED_FIELDS = frozenset(
     {"id", "date", "series", "title", "summary", "language", "file", "tags", "public_reviewed"}
 )
 OPTIONAL_FIELDS = frozenset({"title_en", "summary_en", "source_title", "translation_of", "translation_date"})
-TRANSLATION_SERIES = frozenset({"lecture-notes", "daily-research"})
+PAIRED_BRIEFING_SERIES = frozenset({"daily-research", "daily-quantum"})
+TRANSLATION_SERIES = PAIRED_BRIEFING_SERIES | frozenset({"lecture-notes"})
 ID_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 EMAIL_PATTERN = re.compile(r"[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
@@ -142,12 +143,12 @@ def _validate_metadata(document: Any) -> None:
         parent = document["translation_of"]
         if (document["series"] not in TRANSLATION_SERIES or not isinstance(parent, str)
                 or len(parent) > 120 or not ID_PATTERN.fullmatch(parent) or parent == document_id):
-            _fail("translation_of must identify another lecture note or Daily Research Brief")
+            _fail("translation_of must identify another lecture note, Daily Research Brief or Daily Quantum Brief")
     if "translation_date" in document:
         translated = document["translation_date"]
-        if (document["series"] != "daily-research" or "translation_of" not in document
+        if (document["series"] not in PAIRED_BRIEFING_SERIES or "translation_of" not in document
                 or not isinstance(translated, str) or not DATE_PATTERN.fullmatch(translated)):
-            _fail("translation_date requires a translated Daily Research Brief and YYYY-MM-DD")
+            _fail("translation_date requires a translated Daily Research Brief or Daily Quantum Brief and YYYY-MM-DD")
         try:
             translated_date = date.fromisoformat(translated)
         except ValueError:
@@ -192,10 +193,10 @@ def _validate_translation_pairs(documents: list[dict[str, Any]]) -> None:
                 or parent["language"] not in LANGUAGES or document["language"] not in LANGUAGES
                 or parent["language"] == document["language"] or parent_id in translated):
             _fail(f"Invalid translation pair: {document['id']}")
-        if document["series"] == "daily-research":
+        if document["series"] in PAIRED_BRIEFING_SERIES:
             if (document["date"] != parent["date"]
                     or document["id"] != parent_id + "-" + document["language"]):
-                _fail(f"Daily Research Brief translation must retain its exact original issue: {document['id']}")
+                _fail(f"Briefing translation must retain its exact original issue: {document['id']}")
         translated.add(parent_id)
 
 
@@ -251,8 +252,8 @@ def briefing_pdf_variants(document: dict[str, Any]) -> list[dict[str, Any]]:
     if "pdf_variants" not in document:
         return [_briefing_pdf_variant(document)]
     variants = document["pdf_variants"]
-    if document.get("series") != "daily-research" or not isinstance(variants, list) or len(variants) != 2:
-        _fail("Only a paired Daily Research Brief may have two PDF variants")
+    if document.get("series") not in PAIRED_BRIEFING_SERIES or not isinstance(variants, list) or len(variants) != 2:
+        _fail("Only a paired Daily Research Brief or Daily Quantum Brief may have two PDF variants")
     allowed = {"id", "language", "href", "date", "translation_date", "sha256", "size_bytes"}
     if any(not isinstance(row, dict) or set(row) - allowed for row in variants):
         _fail("Invalid briefing PDF variant fields")
@@ -267,7 +268,7 @@ def briefing_pdf_variants(document: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def project_briefing_documents(documents: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Derive logical DRB issues from physical raw or published document rows.
+    """Derive logical DRB/DQB issues from physical raw or published document rows.
 
     Physical registrations, PDF staging, editions and archive-manifest stay flat.
     A previously projected canonical view is accepted after the same variant
@@ -281,10 +282,10 @@ def project_briefing_documents(documents: list[dict[str, Any]]) -> list[dict[str
         _fail("Briefing projection requires unique document identities")
     _validate_translation_pairs(documents)
     translations = {row["translation_of"]: row for row in documents
-                    if row.get("series") == "daily-research" and row.get("translation_of")}
+                    if row.get("series") in PAIRED_BRIEFING_SERIES and row.get("translation_of")}
     projected = []
     for document in documents:
-        if document.get("series") == "daily-research" and document.get("translation_of"):
+        if document.get("series") in PAIRED_BRIEFING_SERIES and document.get("translation_of"):
             continue
         logical = deepcopy(document)
         translation = translations.get(document["id"])
@@ -522,8 +523,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--title-en")
     parser.add_argument("--summary-en")
     parser.add_argument("--source-title", help="Public series or publication title, without email metadata")
-    parser.add_argument("--translation-of", help="ID of the original lecture note or Daily Research Brief PDF")
-    parser.add_argument("--translation-date", help="Explicit DRB translation date, YYYY-MM-DD; original issue date is unchanged")
+    parser.add_argument("--translation-of", help="ID of the original lecture note, Daily Research Brief or Daily Quantum Brief PDF")
+    parser.add_argument("--translation-date", help="Explicit DRB/DQB translation date, YYYY-MM-DD; original issue date is unchanged")
     parser.add_argument("--public-reviewed", action="store_true", required=True, help="Confirm the entire PDF and display metadata have been reviewed for public release")
     parser.add_argument("--replace", action="store_true", help="Replace an existing registered document with the same id")
     parser.add_argument("--expected-sha256", help="Optional additional check against the previous PDF SHA-256")

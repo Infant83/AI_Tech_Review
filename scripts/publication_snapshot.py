@@ -17,9 +17,11 @@ from urllib.parse import unquote, urlsplit
 try:
     from .reader_engagement_publish import content_digest
     from .briefing_routes import BRIEFING_SERIES, editorial_paths
+    from .archive_documents import PAIRED_BRIEFING_SERIES
 except ImportError:
     from reader_engagement_publish import content_digest
     from briefing_routes import BRIEFING_SERIES, editorial_paths
+    from archive_documents import PAIRED_BRIEFING_SERIES
 
 SCOPE = "/AI_Tech_Review/"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9:_-]{0,179}\Z")
@@ -216,10 +218,10 @@ def capture_site(site: Path) -> dict:
     if not isinstance(archive, dict):
         raise SnapshotError("Invalid archive registry")
     archive_documents = rows(archive.get("documents", []), "archive")
-    research_ids = {document.get("id") for document in archive_documents
-                    if document.get("series") == "daily-research"}
-    if any(document.get("translation_of") and (document.get("series") == "daily-research"
-           or document.get("translation_of") in research_ids) for document in archive_documents):
+    paired_briefing_ids = {document.get("id") for document in archive_documents
+                           if document.get("series") in PAIRED_BRIEFING_SERIES}
+    if any(document.get("translation_of") and (document.get("series") in PAIRED_BRIEFING_SERIES
+           or document.get("translation_of") in paired_briefing_ids) for document in archive_documents):
         try:
             from .archive_documents import project_briefing_documents
         except ImportError:
@@ -256,7 +258,7 @@ def capture_site(site: Path) -> dict:
                   "references": sorted(owned)}
         if editorials:
             record["editorial_references"] = editorials
-        if document.get("series") == "daily-research" and document.get("translation_of"):
+        if document.get("series") in PAIRED_BRIEFING_SERIES and document.get("translation_of"):
             record["briefing_translation"] = {
                 "parent_id": document["translation_of"], "language": document["language"]}
             if "translation_date" in document:

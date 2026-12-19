@@ -391,6 +391,65 @@ class ReaderEnrichmentTests(unittest.TestCase):
             self.assertEqual((site / parent["href"]).read_bytes(), ko)
             self.assertEqual(reader.load_publications(site), catalog_before)
 
+    def test_dqb_late_translation_correction_and_replay_keep_drb_and_catalog_unchanged(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            site, _ = self.fixture(Path(temporary))
+            path = site / "archive-manifest.json"
+            archive = json.loads(path.read_text())
+            day = "2024-05-17"
+            parents = []
+            for series in ("daily-quantum", "daily-research"):
+                identity = day + "-" + series + "-brief"
+                native = ("%PDF-1.4 current canonical " + series).encode()
+                parent = {"id": identity, "series": series, "date": day, "language": "ko",
+                          "title": "Native " + series, "summary": "Original", "tags": [],
+                          "href": f"archive/files/{identity}.pdf",
+                          "sha256": hashlib.sha256(native).hexdigest()}
+                (site / parent["href"]).write_bytes(native)
+                parents.append(parent)
+            drb_child = {**parents[1], "id": parents[1]["id"] + "-en", "language": "en",
+                         "translation_of": parents[1]["id"],
+                         "href": parents[1]["href"].replace(".pdf", "-en.pdf")}
+            drb_en = b"%PDF-1.4 saved DRB English fixture"
+            drb_child["sha256"] = hashlib.sha256(drb_en).hexdigest()
+            (site / drb_child["href"]).write_bytes(drb_en)
+            archive["documents"].extend([*parents, drb_child])
+            path.write_text(json.dumps(archive))
+            before = reader.build_updates(site, now="2024-05-17T02:00:00Z")
+            catalog = reader.load_publications(site)
+            native_bytes = (site / parents[0]["href"]).read_bytes()
+            translated = b"%PDF-1.4 newly translated DQB English fixture"
+            child = {**parents[0], "id": parents[0]["id"] + "-en", "language": "en",
+                     "translation_of": parents[0]["id"], "translation_date": "2024-05-19",
+                     "href": parents[0]["href"].replace(".pdf", "-en.pdf"),
+                     "sha256": hashlib.sha256(translated).hexdigest()}
+            (site / child["href"]).write_bytes(translated)
+            archive["documents"].insert(0, child)
+            path.write_text(json.dumps(archive))
+            after = reader.build_updates(site, before, now="2024-05-19T02:00:00Z")
+            old = {row["id"]: row for row in before["articles"]}
+            new = {row["id"]: row for row in after["articles"]}
+            identity = "archive:" + parents[0]["id"]
+            self.assertEqual(set(old), set(new))
+            self.assertEqual([key for key in old if old[key] != new[key]], [identity])
+            self.assertEqual((new[identity]["publishedAt"], new[identity]["change"]), (day, "updated"))
+            self.assertEqual(set(new[identity]["paths"]),
+                             {reader.SCOPE + parents[0]["href"], reader.SCOPE + child["href"]})
+            self.assertEqual(reader.build_updates(site, after, now="2024-05-20T02:00:00Z"), after)
+            corrected = translated + b" corrected translation"
+            (site / child["href"]).write_bytes(corrected)
+            with self.assertRaisesRegex(ValueError, "registered hash"):
+                reader.build_updates(site, after)
+            child["sha256"] = hashlib.sha256(corrected).hexdigest()
+            path.write_text(json.dumps(archive))
+            final = {row["id"]: row for row in reader.build_updates(site, after, now="2024-05-20T02:00:00Z")["articles"]}
+            self.assertNotEqual(final[identity]["revision"], new[identity]["revision"])
+            self.assertEqual(final[identity]["publishedAt"], day)
+            self.assertEqual({key: value for key, value in final.items() if key != identity},
+                             {key: value for key, value in new.items() if key != identity})
+            self.assertEqual((site / parents[0]["href"]).read_bytes(), native_bytes)
+            self.assertEqual(reader.load_publications(site), catalog)
+
     def test_drb_pair_refuses_cross_publication_pdf_aliases_in_both_orders(self):
         for which in ("native", "translation"):
             for paired_first in (False, True):

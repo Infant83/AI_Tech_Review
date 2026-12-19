@@ -14,13 +14,13 @@ try:
     from .listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link
     from .briefing_routes import BRIEFING_SERIES, editorial_paths
-    from .archive_documents import project_briefing_documents, briefing_pdf_variants
+    from .archive_documents import PAIRED_BRIEFING_SERIES, project_briefing_documents, briefing_pdf_variants
 except ImportError:
     from site_search import search_head, search_form, search_results, search_script
     from listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
     from site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link
     from briefing_routes import BRIEFING_SERIES, editorial_paths
-    from archive_documents import project_briefing_documents, briefing_pdf_variants
+    from archive_documents import PAIRED_BRIEFING_SERIES, project_briefing_documents, briefing_pdf_variants
 
 CALENDAR_DATA_HREF = "assets/briefing-calendar-v1.json"
 CALENDAR_DATA_V2_HREF = "assets/briefing-calendar-v2.json"
@@ -71,7 +71,7 @@ def calendar_payload(issues: list[dict], months: list[str], *, include_pairs: bo
         for doc in issues:
             variants = doc.get("pdf_variants", [])
             if variants:
-                if doc["series"] != "daily-research" or len(variants) != 2 or {item["language"] for item in variants} != {"ko", "en"}:
+                if doc["series"] not in PAIRED_BRIEFING_SERIES or len(variants) != 2 or {item["language"] for item in variants} != {"ko", "en"}:
                     raise ValueError("Invalid briefing calendar PDF pair")
                 pairs.append({"id": doc["id"], **{item["language"]: item["href"] for item in variants}})
     if pairs:
@@ -130,7 +130,7 @@ def _calendar_data_bytes(documents: list[dict], *, include_pairs: bool) -> bytes
 
 
 def calendar_data_bytes(documents: list[dict]) -> bytes:
-    """Active exact payload: v2 only when a reviewed DRB PDF pair is present."""
+    """Active exact payload: v2 only for an explicitly supported PDF pair."""
     return _calendar_data_bytes(documents, include_pairs=True)
 
 
@@ -172,7 +172,7 @@ def calendar_descriptor(raw: bytes, prefix: str, months: list[str]) -> dict:
                 raise ValueError("Invalid briefing calendar PDF pair identity")
             index = rows[pair["id"]]
             native = columns["language"][index]
-            if (columns["series"][index] != "daily-research" or native not in {"ko", "en"}
+            if (columns["series"][index] not in PAIRED_BRIEFING_SERIES or native not in {"ko", "en"}
                     or not isinstance(columns["date"][index], str) or not pair["id"].startswith(columns["date"][index] + "-")
                     or any(not isinstance(pair[lang], str) or len(pair[lang]) > 2_000
                            or not pair[lang].startswith("archive/files/") or not pair[lang].endswith(".pdf")

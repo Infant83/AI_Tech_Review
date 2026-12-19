@@ -59,6 +59,101 @@ class ArchiveDocumentsTests(unittest.TestCase):
                           translation_date="2026-12-19")
         return native, translated
 
+    def dqb_pair(self, native_language: str = "ko") -> tuple[dict, dict]:
+        native = document("2026-12-18-daily-quantum-brief")
+        native["language"] = native_language
+        language = "en" if native_language == "ko" else "ko"
+        translated = document(native["id"] + "-" + language)
+        translated.update(language=language, translation_of=native["id"], translation_date="2026-12-19")
+        return native, translated
+
+    def test_dqb_pairs_preserve_native_identity_and_do_not_merge_other_same_day_series(self) -> None:
+        for native_language in ("ko", "en"):
+            with self.subTest(native_language=native_language):
+                original, translated = self.dqb_pair(native_language)
+                research = document("2026-12-18-daily-research-brief")
+                research["series"] = "daily-research"
+                research_child = {**research, "id": research["id"] + "-en", "language": "en",
+                                  "file": "files/" + research["id"] + "-en.pdf", "translation_of": research["id"]}
+                exercise = document("2026-12-18-daily-quantum-exercise-supplement")
+                exercise["series"] = "daily-quantum-exercise"
+                weekly = document("2026-12-18-weekly-review")
+                weekly["series"] = "weekly-review"
+                physical = [translated, research_child, exercise, original, research, weekly]
+                before = deepcopy(physical)
+                logical = project_briefing_documents(physical)
+                self.assertEqual(physical, before)
+                self.assertEqual([row["id"] for row in logical],
+                                 [exercise["id"], original["id"], research["id"], weekly["id"]])
+                self.assertEqual(project_briefing_documents(logical), logical)
+                native = logical[1]
+                self.assertEqual({key: value for key, value in native.items() if key != "pdf_variants"}, original)
+                self.assertEqual([row["id"] for row in native["pdf_variants"]],
+                                 [original["id"], translated["id"]])
+                self.assertEqual([row["language"] for row in native["pdf_variants"]],
+                                 [native_language, translated["language"]])
+                published = [{**{key: value for key, value in row.items() if key not in {"file", "public_reviewed"}},
+                              "href": "archive/" + row["file"], "sha256": hashlib.sha256(PDF_BYTES).hexdigest(),
+                              "size_bytes": len(PDF_BYTES)} for row in physical]
+                normalized = project_briefing_documents(published)[1]
+                self.assertEqual(normalized["pdf_variants"][1]["href"], "archive/" + translated["file"])
+                self.assertEqual(normalized["pdf_variants"][1]["sha256"], published[0]["sha256"])
+                self.assertEqual(normalized["date"], "2026-12-18")
+
+    def test_dqb_pairing_rejects_wrong_issue_cross_series_chains_and_extra_languages(self) -> None:
+        original, translated = self.dqb_pair()
+        earlier = document("2026-12-17-daily-quantum-brief")
+        different = document("2026-12-18-another-quantum-brief")
+        research = {**original, "series": "daily-research"}
+        cases = [
+            [original, {**translated, "translation_of": "2026-12-18-missing"}],
+            [original, {**translated, "translation_of": translated["id"]}],
+            [original, {**translated, "language": "ko"}],
+            [research, translated],
+            [original, {**translated, "series": "daily-research"}],
+            [original, {**translated, "series": "daily-quantum-exercise"}],
+            [earlier, {**translated, "translation_of": earlier["id"]}],
+            [original, different, {**translated, "translation_of": different["id"]}],
+            [original, translated, {**translated, "id": translated["id"] + "-copy",
+                                   "file": "files/" + translated["id"] + "-copy.pdf"}],
+            [original, translated, {**original, "id": translated["id"] + "-ko",
+                                   "file": "files/" + translated["id"] + "-ko.pdf",
+                                   "translation_of": translated["id"]}],
+        ]
+        for number, rows in enumerate(cases):
+            with self.subTest(case=number):
+                self.write_registry(rows)
+                with self.assertRaises(ArchiveValidationError):
+                    load_documents(self.archive)
+                with self.assertRaises(ArchiveValidationError):
+                    project_briefing_documents(rows)
+
+    def test_dqb_translation_date_and_derived_variants_keep_strict_original_bounds(self) -> None:
+        original, translated = self.dqb_pair()
+        for value in (None, True, "2026-12-17", "2026-02-30", "2026-12-19T00:00:00Z"):
+            with self.subTest(value=value):
+                self.write_registry([original, {**translated, "translation_date": value}])
+                with self.assertRaises(ArchiveValidationError):
+                    load_documents(self.archive)
+        for value in (None, original["date"], "2026-12-19"):
+            child = {key: value for key, value in translated.items() if key != "translation_date"}
+            if value is not None:
+                child["translation_date"] = value
+            self.write_registry([original, child])
+            self.assertEqual(project_briefing_documents(load_documents(self.archive))[0]["date"], original["date"])
+        pair = project_briefing_documents([original, translated])[0]
+        for changes in ({"href": "archive/files/other-en.pdf"}, {"sha256": "x" * 64},
+                        {"size_bytes": True}, {"date": "2026-12-19"}, {"language": "ko"}):
+            forged = deepcopy(pair)
+            forged["pdf_variants"][1].update(changes)
+            with self.subTest(changes=changes), self.assertRaises(ArchiveValidationError):
+                briefing_pdf_variants(forged)
+        with self.assertRaises(ArchiveValidationError):
+            project_briefing_documents([pair, translated])
+        for series in ("daily-quantum-exercise", "weekly-review", "article", "lecture-notes"):
+            with self.subTest(series=series), self.assertRaises(ArchiveValidationError):
+                briefing_pdf_variants({**pair, "series": series})
+
     def test_drb_translation_keeps_physical_identities_and_english_native_original(self) -> None:
         for native_language in ("ko", "en"):
             with self.subTest(native_language=native_language):
@@ -374,6 +469,35 @@ class ArchiveDocumentsTests(unittest.TestCase):
         self.assertEqual((self.archive / original["file"]).read_bytes(), original_bytes)
         self.assertEqual((self.archive / translated["file"]).read_bytes(), english)
         self.assertEqual(len(project_briefing_documents(physical)), 1)
+
+    def test_cli_dqb_late_translation_and_english_correction_preserve_native_registration(self) -> None:
+        original, translated = self.dqb_pair()
+        source = self.root / "reviewed.pdf"
+        source.write_bytes(PDF_BYTES)
+        common = ("--date", original["date"], "--series", "daily-quantum")
+        first = self.cli(source, *common, "--id", original["id"])
+        self.assertEqual(first.returncode, 0, first.stderr)
+        before = load_documents(self.archive)
+        native_bytes = (self.archive / original["file"]).read_bytes()
+        child_arguments = (*common, "--id", translated["id"], "--language", "en",
+                           "--translation-of", original["id"], "--translation-date", "2026-12-19")
+        source.write_bytes(PDF_BYTES + b"\n% Reviewed full corrected English edition\n")
+        added = self.cli(source, *child_arguments)
+        self.assertEqual(added.returncode, 0, added.stderr)
+        physical = load_documents(self.archive)
+        self.assertEqual(next(row for row in physical if row["id"] == original["id"]), before[0])
+        source.write_bytes(PDF_BYTES + b"\n% Revised English edition, same original issue\n")
+        revised = self.cli(source, *child_arguments, "--replace")
+        self.assertEqual(revised.returncode, 0, revised.stderr)
+        physical = load_documents(self.archive)
+        self.assertEqual(len(physical), 2)
+        self.assertEqual(next(row for row in physical if row["id"] == original["id"]), before[0])
+        self.assertEqual((self.archive / original["file"]).read_bytes(), native_bytes)
+        self.assertEqual((self.archive / translated["file"]).read_bytes(), source.read_bytes())
+        logical = project_briefing_documents(physical)
+        self.assertEqual(len(logical), 1)
+        self.assertEqual(logical[0]["id"], original["id"])
+        self.assertEqual(logical[0]["date"], original["date"])
 
     def test_cli_requires_review_flag_and_rejects_invalid_pdf(self) -> None:
         source = self.root / "user.pdf"

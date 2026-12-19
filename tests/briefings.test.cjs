@@ -247,7 +247,7 @@ test('v2 rejects invalid sparse pairs without replacing SSR, including v1 downgr
   changed(p=>p.pdf_pairs[0].en=p.pdf_pairs[0].ko);
   changed(p=>p.pdf_pairs[0].en='archive/files/unregistered-en.pdf');
   changed(p=>p.pdf_pairs[0].en='archive/%2e%2e/private.pdf');
-  changed(p=>p.document_columns.series[1]='daily-quantum');
+  changed(p=>p.document_columns.series[1]='daily-quantum-exercise');
   changed(p=>p.document_columns.href[1]='archive/files/another.pdf');
   changed(p=>p.document_columns.private=Array(rows.length).fill('private'));
   variants.push({rows,payload:data}, {rows,payload:data,v2:true,descriptor:{format:'briefing-calendar-v1'}}, {rows,payload:payload(rows),descriptor:{format:'briefing-calendar-v2'}});
@@ -263,4 +263,94 @@ test('English deferred singleton names the actual Korean PDF in list and detail'
   assert.match(h.ids['briefing-list'].textContent,/Read Korean PDF/);assert.match(h.ids['briefing-list'].textContent,/Download Korean PDF/);
   assert.match(h.ids['briefing-day-content'].textContent,/Read Korean PDF/);assert.match(h.ids['briefing-day-content'].textContent,/Download Korean PDF/);
   assert.doesNotMatch(h.ids['briefing-day-content'].textContent,/Read English PDF/);
+});
+
+function dqbFixture(native='ko') {
+  const rows=records(), other=native==='ko'?'en':'ko';
+  for(const index of [1,22]) {
+    const row=rows[index];
+    Object.assign(row,{id:row.date+'-daily-quantum-brief-'+index,series:'daily-quantum',language:native,
+      editorial_href:index===1?`briefings/${row.date}/index.html`:null,
+      editorial_en_href:index===1?`briefings/${row.date}/en/index.html`:null});
+    row.href=`archive/files/${row.id}.pdf`;
+  }
+  const data=payload(rows);
+  data.pdf_pairs=[1,22].map(index=>({id:rows[index].id,[native]:rows[index].href,[other]:`archive/files/${rows[index].id}-${other}.pdf`}));
+  return {rows,data};
+}
+function mixedBriefingFixture() {
+  const {rows,data:research}=pairedFixture(), quantum=rows[2];
+  Object.assign(quantum,{id:quantum.date+'-daily-quantum-brief',series:'daily-quantum',language:'en',
+    editorial_href:`briefings/${quantum.date}/index.html`,editorial_en_href:`briefings/${quantum.date}/en/index.html`});
+  quantum.href=`archive/files/${quantum.id}.pdf`;
+  rows[3].date=quantum.date;
+  const data=payload(rows);
+  data.pdf_pairs=[...research.pdf_pairs,{id:quantum.id,en:quantum.href,ko:`archive/files/${quantum.id}-ko.pdf`}];
+  return {rows,data,researchId:rows[1].id,quantumId:quantum.id,singletonId:rows[3].id};
+}
+test('DQB v2 preserves native KO or EN PDFs, original editorials and same-date issues across More and back',async()=>{
+  for(const en of [false,true]) for(const native of ['ko','en']) {
+    const {rows,data}=dqbFixture(native), language=en?'en':'ko', other=en?'ko':'en';
+    const h=harness({rows,payload:data,v2:true,en,path:en?'/AI_Tech_Review/briefings/en/':'/AI_Tech_Review/briefings/',query:'?month=2024-02'});
+    await settle(()=>h.ids['briefing-count'].textContent!=='SSR count');
+    assert.equal(h.requests.length,1);assert.equal(h.ids['briefing-list'].children.length,12);
+    const pair=data.pdf_pairs[0], row=h.ids['briefing-list'].children.find(item=>item.dataset.id===pair.id);
+    assert(row);assert(h.ids['briefing-list'].children.some(item=>item.dataset.id==='brief-2'),'Same-date original issue stays separate');
+    const links=row.children[2].querySelectorAll('a').filter(link=>/\.pdf$/.test(link.href));
+    assert.deepEqual(links.map(link=>link.href),[pair[language],pair[language],pair[other],pair[other]].map(href=>h.descriptor.prefix+href));
+    assert.match(links[0].textContent,en?/Read English PDF/:/한국어 PDF 읽기/);
+    assert.equal(links[1].attrs.download,'');assert.equal(links[0].target,'_blank');
+    assert.equal(row.querySelector('a').href,h.descriptor.prefix+rows[1][en?'editorial_en_href':'editorial_href'],'Paired PDFs do not replace the original editorial route');
+    h.click('more');
+    assert.equal(h.ids['briefing-list'].children.length,24);
+    const older=data.pdf_pairs[1], olderRow=h.ids['briefing-list'].children.find(item=>item.dataset.id===older.id);
+    assert(olderRow);assert.equal(olderRow.querySelector('a').href,h.descriptor.prefix+older[language],'PDF-only older issue opens the available current-language PDF');
+    h.location.search='?month=2024-02&date=2024-02-29';h.events.popstate();
+    assert.deepEqual(new Set(h.ids['briefing-list'].children.map(item=>item.dataset.id)),new Set([pair.id,'brief-2']));
+    assert.equal(h.ids['briefing-list'].children.find(item=>item.dataset.id===pair.id),row);
+    h.location.search='?month=2024-02';h.events.popstate();
+    assert.equal(h.ids['briefing-list'].children.filter(item=>item.dataset.id===pair.id).length,1);
+    assert.equal(h.requests.length,1);
+  }
+});
+test('mixed DRB and English-native DQB PDF pairs remain two issues beside an independent same-date singleton',async()=>{
+  for(const en of [false,true]) {
+    const {rows,data,researchId,quantumId,singletonId}=mixedBriefingFixture();
+    const h=harness({rows,payload:data,v2:true,en,query:'?month=2024-02&date=2024-02-29'});
+    await settle(()=>h.ids['briefing-count'].textContent!=='SSR count');
+    const visible=h.ids['briefing-list'].children;
+    assert.equal(visible.length,3);
+    assert.deepEqual(new Set(visible.map(item=>item.dataset.id)),new Set([researchId,quantumId,singletonId]));
+    const language=en?'en':'ko', other=en?'ko':'en';
+    for(const id of [researchId,quantumId]) {
+      const pair=data.pdf_pairs.find(item=>item.id===id), row=visible.find(item=>item.dataset.id===id);
+      const links=row.children[2].querySelectorAll('a').filter(link=>/\.pdf$/.test(link.href));
+      assert.deepEqual(links.map(link=>link.href),[pair[language],pair[language],pair[other],pair[other]].map(href=>h.descriptor.prefix+href));
+      const details=h.ids['briefing-day-content'].querySelectorAll('a').filter(link=>link.parentNode.tagName!=='h4'&&(link.href===h.descriptor.prefix+pair.ko||link.href===h.descriptor.prefix+pair.en));
+      assert.deepEqual(details.map(link=>link.href),links.map(link=>link.href));
+      assert.equal(visible.filter(item=>item.dataset.id===id).length,1);
+      assert.equal(visible.some(item=>item.dataset.id===id+'-'+other),false);
+    }
+    const day=h.ids['briefing-calendar'].querySelector('button[data-date="2024-02-29"]');
+    assert.equal(day.children.find(node=>node.className==='day-count').textContent,'3');
+    assert.equal(h.requests.length,1);
+  }
+});
+test('DQB sparse validation rejects DQE or weekly pairs, date changes and PDF links bound to the other same-date series',async()=>{
+  const {rows,data,quantumId,researchId}=mixedBriefingFixture(), variants=[];
+  const index=rows.findIndex(row=>row.id===quantumId), pairIndex=data.pdf_pairs.findIndex(pair=>pair.id===quantumId), research=data.pdf_pairs.find(pair=>pair.id===researchId);
+  const changed=mutate=>{const copy=structuredClone(data);mutate(copy);variants.push(copy);};
+  changed(p=>p.document_columns.series[index]='daily-quantum-exercise');
+  changed(p=>p.document_columns.series[index]='weekly-review');
+  changed(p=>p.document_columns.date[index]='2024-03-01');
+  changed(p=>p.pdf_pairs[pairIndex].en=research.en);
+  changed(p=>p.pdf_pairs[pairIndex].ko=research.ko);
+  changed(p=>p.pdf_pairs[pairIndex].sha256='a'.repeat(64));
+  for(const candidate of variants) {
+    const h=harness({rows,payload:candidate,v2:true});h.changeMonth('2024-02');
+    await settle(()=>Boolean(h.status().querySelector('a')));
+    assert.equal(h.ids['briefing-list'].children[0],h.ssrRow);
+    assert.equal(h.ids['briefing-day-content'].textContent,'SSR detail');
+    assert.equal(h.requests.length,1);
+  }
 });

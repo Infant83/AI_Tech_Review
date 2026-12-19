@@ -152,7 +152,7 @@
             || !/^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pair.id)
             || !positions.has(pair.id) || pairs.has(pair.id)) throw Error('pair-id');
         const index = positions.get(pair.id), native = columns.language[index], other = native === 'ko' ? 'en' : 'ko';
-        if (columns.series[index] !== 'daily-research' || !pair.id.startsWith(columns.date[index] + '-')
+        if (!['daily-research', 'daily-quantum'].includes(columns.series[index]) || !pair.id.startsWith(columns.date[index] + '-')
             || !['ko', 'en'].every(lang => safePath(pair[lang])) || pair[native] !== columns.href[index] || pair.ko === pair.en
             || pair[native] !== `archive/files/${pair.id}.pdf` || pair[other] !== `archive/files/${pair.id}-${other}.pdf`) throw Error('pair-path');
         pairs.set(pair.id, pair);

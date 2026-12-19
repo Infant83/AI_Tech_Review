@@ -77,6 +77,51 @@ class SiteSearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_records(self.root)
 
+    def test_dqb_translation_preserves_all_search_fields_beside_same_day_drb(self):
+        day = "2024-05-17"
+        parents = []
+        for series, language, route in (("daily-quantum", "en", "briefings"),
+                                         ("daily-research", "ko", "briefings/research")):
+            identity = day + "-" + series + "-brief"
+            parent = {"id": identity, "series": series, "date": day, "language": language,
+                      "title": "Native " + series, "title_en": "Original English " + series,
+                      "summary": "Original summary", "summary_en": "Original English summary",
+                      "tags": [series], "href": f"archive/files/{identity}.pdf",
+                      "editorial_href": f"{route}/{day}/index.html",
+                      "editorial_en_href": f"{route}/{day}/en/index.html"}
+            for path in (parent["href"], parent["editorial_href"], parent["editorial_en_href"]):
+                target = self.root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(("public fixture " + path).encode())
+            parents.append(parent)
+        drb_child = {**parents[1], "id": parents[1]["id"] + "-en", "language": "en",
+                     "translation_of": parents[1]["id"],
+                     "href": parents[1]["href"].replace(".pdf", "-en.pdf")}
+        (self.root / drb_child["href"]).write_bytes(b"DRB translated fixture")
+        self.documents.extend([*parents, drb_child])
+        self.write_catalogs()
+        before = build_records(self.root)
+        child = {**parents[0], "id": parents[0]["id"] + "-ko", "language": "ko",
+                 "translation_of": parents[0]["id"], "translation_date": "2024-05-19",
+                 "href": parents[0]["href"].replace(".pdf", "-ko.pdf"),
+                 "title": "Different translated asset title", "summary": "Different asset text",
+                 "tags": ["translation-only-tag"]}
+        (self.root / child["href"]).write_bytes(b"DQB Korean translated fixture")
+        self.documents.insert(0, child)
+        self.write_catalogs()
+        self.assertEqual(build_records(self.root), before)
+        same_day = [row for row in before if row["date"] == day]
+        self.assertEqual({row["id"] for row in same_day}, {parent["id"] for parent in parents})
+        for row, parent in zip(sorted(same_day, key=lambda r: r["id"]),
+                               sorted(parents, key=lambda r: r["id"])):
+            self.assertEqual(len(row), 13)
+            self.assertEqual((row["scope"], row["url"], row["url_en"]),
+                             ("briefings", parent["editorial_href"], parent["editorial_en_href"]))
+        child["series"] = "daily-quantum-exercise"
+        self.write_catalogs()
+        with self.assertRaises(ValueError):
+            build_records(self.root)
+
     def test_bilingual_variants_are_one_record_and_only_public_study_headings_are_indexed(self):
         records = build_records(self.root)
         self.assertEqual(len(records), 2)

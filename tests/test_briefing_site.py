@@ -36,8 +36,8 @@ def document(day: str, suffix: str = "daily", series: str = "daily-quantum") -> 
     }
 
 
-def paired_documents(day: str = "2024-02-29", native: str = "ko") -> list[dict]:
-    parent = document(day, "daily-research-brief", "daily-research")
+def paired_documents(day: str = "2024-02-29", native: str = "ko", *, series: str = "daily-research") -> list[dict]:
+    parent = document(day, series + "-brief", series)
     parent.update(language=native, sha256="a" * 64)
     other = "en" if native == "ko" else "ko"
     child = {**parent, "id": parent["id"] + "-" + other, "language": other,
@@ -312,7 +312,7 @@ class BriefingSiteTests(unittest.TestCase):
                      [{**data["pdf_pairs"][0], "private": "forbidden"}],
                      [{**data["pdf_pairs"][0], "ko": "archive/%2e%2e/hidden.pdf"}]):
             cases.append({**data, "pdf_pairs": pair})
-        changed = copy.deepcopy(data); changed["document_columns"]["series"][0] = "daily-quantum"; cases.append(changed)
+        changed = copy.deepcopy(data); changed["document_columns"]["series"][0] = "daily-quantum-exercise"; cases.append(changed)
         changed = copy.deepcopy(data); changed["document_columns"]["private"] = ["hidden"]; cases.append(changed)
         for candidate in cases:
             with self.subTest(candidate=candidate.get("pdf_pairs")), self.assertRaises(ValueError):
@@ -335,6 +335,96 @@ class BriefingSiteTests(unittest.TestCase):
                 path = site / relative; path.write_bytes(raw + b" ")
                 self.assertTrue(any("calendar asset missing or changed" in error for error in briefing_site.validate_briefings(site, items)))
                 path.write_bytes(raw)
+
+
+    def test_dqb_pair_retains_native_issue_v1_bytes_and_page_language_pdf_order(self):
+        for native in ("ko", "en"):
+            parent, child = paired_documents(native=native, series="daily-quantum")
+            assets = briefing_site.calendar_assets([parent, child])
+            self.assertEqual(assets[briefing_site.CALENDAR_DATA_HREF], briefing_site.calendar_data_bytes([parent]))
+            active = assets[briefing_site.CALENDAR_DATA_V2_HREF]
+            data = json.loads(active)
+            variants = {row["language"]: row["href"] for row in (parent, child)}
+            self.assertEqual(data["document_columns"]["id"], [parent["id"]])
+            self.assertEqual(data["document_columns"]["date"], ["2024-02-29"])
+            self.assertEqual(data["document_columns"]["series"], ["daily-quantum"])
+            self.assertEqual(tuple(data["document_columns"]), briefing_site.PUBLIC_FIELDS)
+            self.assertEqual(data["pdf_pairs"], [{"id": parent["id"], **variants}])
+            self.assertEqual(data["months"], ["2024-02"], "Translation readiness must not move an original issue")
+            descriptor = briefing_site.calendar_descriptor(active, "../", ["2024-02"])
+            self.assertEqual(descriptor["format"], "briefing-calendar-v2")
+            self.assertEqual(len(descriptor), 7)
+            for language in ("ko", "en"):
+                page = briefing_site.render_briefings([parent, child], BASE_URL, language)
+                parser = EmbeddedDataParser(); parser.feed(page)
+                public = json.loads(parser.payload)
+                self.assertEqual(public["format"], "briefing-calendar-v2")
+                self.assertEqual(re.findall(r'class="briefing-row" data-id="([^"]+)"', page), [parent["id"]])
+                card = re.search(r'<article class="briefing-row".*?</article>', page, re.S).group(0)
+                actions = card.split('<div class="briefing-row-actions">', 1)[1]
+                first, second = variants[language], variants["en" if language == "ko" else "ko"]
+                self.assertLess(actions.index(first), actions.index(second))
+                for href in variants.values():
+                    self.assertEqual(actions.count(href), 2)
+                    self.assertIn(f'href="{public["prefix"]}{href}" download', actions)
+                    self.assertIn(f'href="{public["prefix"]}{href}" target="_blank" rel="noopener"', actions)
+                self.assertIn("1 published briefings" if language == "en" else "1건의 브리핑", page)
+
+    def test_same_day_dqb_and_drb_pairs_keep_distinct_parents_and_sparse_links(self):
+        research = paired_documents()
+        quantum = paired_documents(native="en", series="daily-quantum")
+        exercise = document("2024-02-29", "daily-quantum-exercise", "daily-quantum-exercise")
+        physical = [*research, *quantum, exercise]
+        original = copy.deepcopy(physical)
+        assets = briefing_site.calendar_assets(physical)
+        parents = [research[0], quantum[0], exercise]
+        self.assertEqual(assets[briefing_site.CALENDAR_DATA_HREF], briefing_site.calendar_data_bytes(parents))
+        data = json.loads(assets[briefing_site.CALENDAR_DATA_V2_HREF])
+        self.assertEqual(set(data["document_columns"]["id"]), {row["id"] for row in parents})
+        self.assertEqual(len(data["document_columns"]["id"]), 3)
+        self.assertEqual(len(data["pdf_pairs"]), 2)
+        self.assertEqual({pair["id"]: {key: pair[key] for key in ("ko", "en")} for pair in data["pdf_pairs"]},
+                         {pair[0]["id"]: {row["language"]: row["href"] for row in pair} for pair in (research, quantum)})
+        for language in ("ko", "en"):
+            page = briefing_site.render_briefings(physical, BASE_URL, language)
+            self.assertEqual(set(re.findall(r'class="briefing-row" data-id="([^"]+)"', page)), {row["id"] for row in parents})
+            self.assertIn("3 published briefings" if language == "en" else "3건의 브리핑", page)
+            calendar = CalendarParser(); calendar.feed(briefing_site.render_calendar(physical, "2024-02", language))
+            cell = next(cell for row in calendar.rows for cell in row if any(button.get("data-date") == "2024-02-29" for button in cell["buttons"]))
+            expected = {next(row["href"] for row in pair if row["language"] == language) for pair in (research, quantum)} | {exercise["href"]}
+            self.assertEqual({link["href"] for link in cell["links"]}, expected)
+            self.assertEqual(len(cell["links"]), 3)
+        self.assertEqual(physical, original)
+
+    def test_dqb_sparse_contract_refuses_other_series_date_and_cross_bound_pdf_paths(self):
+        research = paired_documents()
+        quantum = paired_documents(series="daily-quantum")
+        data = json.loads(briefing_site.calendar_data_bytes([*research, *quantum]))
+        index = data["document_columns"]["id"].index(quantum[0]["id"])
+        pair_index = next(i for i, pair in enumerate(data["pdf_pairs"]) if pair["id"] == quantum[0]["id"])
+        invalid = []
+        for unsupported in ("daily-quantum-exercise", "weekly-review"):
+            case = copy.deepcopy(data); case["document_columns"]["series"][index] = unsupported; invalid.append(case)
+        case = copy.deepcopy(data); case["document_columns"]["date"][index] = "2024-03-01"; invalid.append(case)
+        case = copy.deepcopy(data); case["pdf_pairs"][pair_index]["en"] = research[1]["href"]; invalid.append(case)
+        case = copy.deepcopy(data); case["pdf_pairs"][pair_index]["ko"] = research[0]["href"]; invalid.append(case)
+        case = copy.deepcopy(data); case["pdf_pairs"][pair_index]["sha256"] = "a" * 64; invalid.append(case)
+        for case in invalid:
+            with self.subTest(pairs=case["pdf_pairs"]), self.assertRaises(ValueError):
+                briefing_site.calendar_descriptor((json.dumps(case) + "\n").encode(), "../", ["2024-02"])
+
+    def test_frontend_projection_refuses_cross_series_and_unsupported_translation_children(self):
+        cases = []
+        for parent_series, child_series in (("daily-quantum", "daily-research"), ("daily-research", "daily-quantum"),
+                                             ("daily-quantum-exercise", "daily-quantum-exercise"), ("weekly-review", "weekly-review")):
+            parent, child = paired_documents(series=parent_series)
+            child["series"] = child_series
+            cases.append([parent, child])
+        for physical in cases:
+            original = copy.deepcopy(physical)
+            with self.subTest(series=[row["series"] for row in physical]), self.assertRaises(ValueError):
+                briefing_site.calendar_data_bytes(physical)
+            self.assertEqual(physical, original)
 
 
 if __name__ == "__main__":

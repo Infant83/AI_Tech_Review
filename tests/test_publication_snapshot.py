@@ -80,6 +80,67 @@ class PublicationSnapshotTests(unittest.TestCase):
         with self.assertRaises(snapshots.SnapshotError):
             self.baseline()
 
+    def test_dqb_translation_retains_corrected_native_and_old_editions_with_one_parent_relation(self):
+        identity = "2026-12-18-daily-quantum-brief"
+        native, historic, english = b"Corrected Korean edition", b"Earlier Korean edition", b"Full corrected English edition"
+        old_sha = hashlib.sha256(historic).hexdigest()
+        old_href = f"archive/editions/{identity}/{old_sha}.pdf"
+        old_path = self.site / old_href
+        old_path.parent.mkdir(parents=True)
+        old_path.write_bytes(historic)
+        parent = {"id": identity, "series": "daily-quantum", "date": "2026-12-18", "language": "ko",
+                  "href": f"archive/files/{identity}.pdf", "sha256": hashlib.sha256(native).hexdigest(),
+                  "editions": [{"sha256": old_sha, "href": old_href}]}
+        (self.site / parent["href"]).write_bytes(native)
+        self.write_registries(documents=[parent])
+        before = self.baseline()
+        child = {"id": identity + "-en", "series": "daily-quantum", "date": parent["date"],
+                 "language": "en", "translation_of": identity, "translation_date": "2026-12-19",
+                 "href": f"archive/files/{identity}-en.pdf", "sha256": hashlib.sha256(english).hexdigest()}
+        (self.site / child["href"]).write_bytes(english)
+        self.write_registries(documents=[parent, child])
+        after = self.baseline()
+        self.assertEqual(after["archive"][identity], before["archive"][identity])
+        self.assertEqual(after["archive"][child["id"]]["briefing_translation"],
+                         {"parent_id": identity, "language": "en", "translation_date": "2026-12-19"})
+        for href in (parent["href"], old_href):
+            self.assertEqual(after["files"][href], before["files"][href])
+        self.assertIn(old_href, after["archive"][identity]["references"])
+        compared = snapshots.compare_snapshots(before, after)
+        self.assertTrue(compared["structural_ok"], compared)
+        self.assertEqual(compared["additions"], [{"group": "archive", "id": child["id"]}])
+        self.write_registries(documents=[parent])
+        removed = snapshots.compare_snapshots(after, self.baseline())
+        self.assertIn({"kind": "record_removed", "group": "archive", "id": child["id"]}, removed["blockers"])
+        child["translation_date"] = "2026-12-20"
+        self.write_registries(documents=[parent, child])
+        changed = snapshots.compare_snapshots(after, self.baseline())
+        self.assertIn({"kind": "identity_or_references_changed", "group": "archive", "id": child["id"]}, changed["blockers"])
+
+    def test_dqb_snapshot_rejects_cross_series_relations_and_keeps_child_hash_binding(self):
+        identity = "2026-12-18-daily-quantum-brief"
+        parent = {"id": identity, "series": "daily-quantum", "date": "2026-12-18", "language": "en",
+                  "href": f"archive/files/{identity}.pdf", "sha256": hashlib.sha256(b"Native English").hexdigest()}
+        child = {"id": identity + "-ko", "series": "daily-quantum", "date": parent["date"],
+                 "language": "ko", "translation_of": identity, "href": f"archive/files/{identity}-ko.pdf",
+                 "sha256": hashlib.sha256(b"Translated Korean").hexdigest()}
+        for row, raw in ((parent, b"Native English"), (child, b"Translated Korean")):
+            (self.site / row["href"]).write_bytes(raw)
+        for changed in ({**child, "series": "daily-research"},
+                        {**child, "series": "daily-quantum-exercise"},
+                        {**child, "translation_of": "2026-12-18-missing"}):
+            self.write_registries(documents=[parent, changed])
+            with self.subTest(changed=changed), self.assertRaises(snapshots.SnapshotError):
+                self.baseline()
+        self.write_registries(documents=[parent, child])
+        baseline = self.baseline()
+        self.assertEqual(baseline["archive"][child["id"]]["briefing_translation"],
+                         {"parent_id": identity, "language": "ko"})
+        (self.site / child["href"]).write_bytes(b"Wrong translated edition")
+        after = self.baseline()
+        self.assertIn(child["href"], after["declared_hash_mismatches"])
+        self.assertFalse(snapshots.compare_snapshots(baseline, after)["structural_ok"])
+
     def test_coherent_catalog_drop_is_still_detected(self):
         baseline = self.baseline()
         self.write_registries(reviews=[], articles=[])
