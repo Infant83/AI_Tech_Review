@@ -5,7 +5,10 @@
   if (!source) return;
   let data;
   try { data = JSON.parse(source.textContent); } catch (_) { return; }
-  const deferred = data.format === 'briefing-calendar-v1';
+  const pairedCalendar = data.format === 'briefing-calendar-v2';
+  const deferred = data.format === 'briefing-calendar-v1' || pairedCalendar;
+  const calendarAsset = pairedCalendar ? 'assets/briefing-calendar-v2.json' : 'assets/briefing-calendar-v1.json';
+  if (data.format && !deferred || !deferred && Object.hasOwn(data, 'pdf_pairs')) return;
   if (data.document_columns) {
     const columns = data.document_columns;
     const keys = Object.keys(columns);
@@ -119,7 +122,7 @@
     && !/[\\%?#\x00-\x20]/.test(value) && !value.startsWith('/') && !value.includes(':')
     && value.split('/').every(part => part && part !== '.' && part !== '..');
   const validate = payload => {
-    if (!ownKeys(payload, ['document_columns', 'months', 'latest_month']) || !ownKeys(payload.document_columns, fields)) throw Error('shape');
+    if (!ownKeys(payload, pairedCalendar ? ['document_columns', 'months', 'latest_month', 'pdf_pairs'] : ['document_columns', 'months', 'latest_month']) || !ownKeys(payload.document_columns, fields)) throw Error('shape');
     const columns = payload.document_columns, total = columns.id?.length;
     if (!Number.isInteger(total) || total > 10000 || fields.some(key => !Array.isArray(columns[key]) || columns[key].length !== total)) throw Error('columns');
     if (JSON.stringify(payload.months) !== JSON.stringify(months) || payload.latest_month !== latestMonth) throw Error('months');
@@ -140,8 +143,27 @@
     }
     const actualMonths = [...new Set(columns.date.map(day => day.slice(0, 7)))].sort();
     if (!actualMonths.length || actualMonths[0] !== firstMonth || actualMonths[actualMonths.length - 1] !== latestMonth) throw Error('range');
-    return { documents: columns.id.map((_, i) => Object.fromEntries(fields.filter(key => columns[key][i] !== null)
-      .map(key => [key, urls.includes(key) ? data.prefix + columns[key][i] : columns[key][i]]))) };
+    const pairs = new Map();
+    if (pairedCalendar) {
+      if (!Array.isArray(payload.pdf_pairs) || !payload.pdf_pairs.length || payload.pdf_pairs.length > total) throw Error('pairs');
+      const positions = new Map(columns.id.map((id, index) => [id, index]));
+      for (const pair of payload.pdf_pairs) {
+        if (!ownKeys(pair, ['id', 'ko', 'en']) || typeof pair.id !== 'string' || pair.id.length > 120
+            || !/^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pair.id)
+            || !positions.has(pair.id) || pairs.has(pair.id)) throw Error('pair-id');
+        const index = positions.get(pair.id), native = columns.language[index], other = native === 'ko' ? 'en' : 'ko';
+        if (columns.series[index] !== 'daily-research' || !pair.id.startsWith(columns.date[index] + '-')
+            || !['ko', 'en'].every(lang => safePath(pair[lang])) || pair[native] !== columns.href[index] || pair.ko === pair.en
+            || pair[native] !== `archive/files/${pair.id}.pdf` || pair[other] !== `archive/files/${pair.id}-${other}.pdf`) throw Error('pair-path');
+        pairs.set(pair.id, pair);
+      }
+    }
+    return { documents: columns.id.map((id, i) => {
+      const item = Object.fromEntries(fields.filter(key => columns[key][i] !== null)
+        .map(key => [key, urls.includes(key) ? data.prefix + columns[key][i] : columns[key][i]]));
+      if (pairs.has(id)) item.pdf_variants = ['ko', 'en'].map(language => ({ language, href: data.prefix + pairs.get(id)[language] }));
+      return item;
+    }) };
   };
   const status = deferred ? element('p', 'briefing-data-status') : null;
   if (status) { status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); ui.month.closest('.briefing-tools').after(status); }
@@ -161,12 +183,12 @@
   const load = async retry => {
     if (!ownKeys(data, ['format', 'src', 'sha256', 'bytes', 'prefix', 'months', 'latest_month'])
         || !/^[a-f0-9]{64}$/.test(data.sha256) || !Number.isSafeInteger(data.bytes) || data.bytes < 1 || data.bytes > 8000000
-        || !/^(?:\.\.\/){1,5}$/.test(data.prefix) || data.src !== `${data.prefix}assets/briefing-calendar-v1.json?sha=${data.sha256}`
+        || !/^(?:\.\.\/){1,5}$/.test(data.prefix) || data.src !== `${data.prefix}${calendarAsset}?sha=${data.sha256}`
         || data.latest_month !== latestMonth || calendarMonths.slice().reverse().some((month, i) => month !== months[i]) || calendarMonths.length !== months.length) throw Error('descriptor');
     const url = new URL(data.src, location.href), pageRoot = new URL(data.prefix, location.href);
     const route = location.pathname.match(/\/briefings\/(?:en\/)?(?:page\/[1-9][0-9]*\/)?(?:index\.html)?$/);
     if (!route || url.origin !== location.origin || pageRoot.pathname !== location.pathname.slice(0, route.index + 1)
-        || url.pathname !== pageRoot.pathname + 'assets/briefing-calendar-v1.json' || url.hash) throw Error('url');
+        || url.pathname !== pageRoot.pathname + calendarAsset || url.hash) throw Error('url');
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch(url.href, { credentials: 'same-origin', mode: 'same-origin', redirect: 'error',
@@ -216,10 +238,25 @@
   };
   const topicTitle = item => (en ? item.title_en || item.title : item.title || item.title_en) || item.date;
   const editorialHref = item => en ? item.editorial_en_href : item.editorial_href;
+  const pdfVariants = item => (item.pdf_variants || [{ language: item.language, href: item.href }]).slice()
+    .sort((a, b) => Number(a.language !== (en ? 'en' : 'ko')) - Number(b.language !== (en ? 'en' : 'ko')));
+  const appendPDF = (container, item, detail = false) => {
+    const variants = pdfVariants(item);
+    variants.forEach(variant => {
+      const label = (en ? { ko: 'Korean PDF', en: 'English PDF' } : { ko: '한국어 PDF', en: '영어 PDF' })[variant.language],
+        read = element('a', detail ? 'briefing-read' : '', en ? `Read ${label} ↗` : variants.length > 1 ? `${label} 읽기 ↗` : 'PDF 읽기 ↗'),
+        download = element('a', '', en ? `Download ${label} ↓` : variants.length > 1 ? `${label} 다운로드 ↓` : detail ? 'PDF 다운로드 ↓' : '다운로드 ↓');
+      read.href = download.href = variant.href;
+      read.target = '_blank';
+      read.rel = 'noopener';
+      download.setAttribute('download', '');
+      container.append(read, document.createTextNode(' '), download, document.createTextNode(' '));
+    });
+  };
   const topicLink = (item, className, pdf = false) => {
     const link = element('a', className, topicTitle(item));
     const editorial = !pdf && editorialHref(item);
-    link.href = editorial || item.href;
+    link.href = editorial || pdfVariants(item)[0].href;
     if (!editorial) {
       link.target = '_blank';
       link.rel = 'noopener';
@@ -237,15 +274,14 @@
     const body = element('div', 'briefing-row-body'), heading = element('h3'); heading.lang = en && item.title_en ? 'en' : item.language || 'ko'; heading.append(topicLink(item));
     const summary = element('p', '', en ? item.summary_en || item.summary : item.summary); summary.lang = en && item.summary_en ? 'en' : item.language || 'ko';
     const tags = element('div', 'briefing-tags'); (item.tags || []).forEach(tag => tags.append(element('span', '', tag))); body.append(heading, summary, tags);
-    const actions = element('div', 'briefing-row-actions'), read = topicLink(item, '', true), download = topicLink(item, '', true);
-    read.textContent = en ? 'Read PDF ↗' : (editorialHref(item) ? 'PDF 읽기 ↗' : '읽기 ↗'); download.textContent = en ? 'Download ↓' : '다운로드 ↓'; download.setAttribute('download', '');
+    const actions = element('div', 'briefing-row-actions');
     actions.append(element('span', '', item.language === 'en' ? (en ? 'English PDF' : '영어 PDF') : (en ? 'Korean PDF' : '한국어 PDF')));
     if (editorialHref(item)) {
       const editorial = topicLink(item);
       editorial.textContent = en ? 'Read briefing →' : '브리핑 읽기 →';
       actions.append(editorial);
     }
-    actions.append(read, download);
+    appendPDF(actions, item);
     row.append(date, body, actions); rows.set(item.id, row); return row;
   };
   const matches = item => {
@@ -305,17 +341,13 @@
         item.tags.slice(0, 5).forEach(tag => tags.append(element('span', '', tag)));
         article.append(tags);
       }
-      const action = topicLink(item, 'briefing-read');
-      action.textContent = en ? (editorialHref(item) ? 'Read briefing ↗' : 'Read PDF ↗') : '브리핑 읽기 ↗';
-      action.removeAttribute('lang');
-      article.append(action);
       if (editorialHref(item)) {
-        const pdf = topicLink(item, 'briefing-read', true), download = topicLink(item, '', true);
-        pdf.textContent = en ? 'Read PDF ↗' : 'PDF 읽기 ↗';
-        download.textContent = en ? 'Download PDF ↓' : 'PDF 다운로드 ↓';
-        download.setAttribute('download', '');
-        article.append(document.createTextNode(' '), pdf, document.createTextNode(' '), download);
+        const action = topicLink(item, 'briefing-read');
+        action.textContent = en ? 'Read briefing ↗' : '브리핑 읽기 ↗';
+        action.removeAttribute('lang');
+        article.append(action, document.createTextNode(' '));
       }
+      appendPDF(article, item, true);
       ui.content.append(article);
     });
     appendCalendarLink();
