@@ -1,0 +1,250 @@
+{
+  "status": "PASS",
+  "check_count": 33,
+  "checks": [
+    {
+      "name": "exact five-coordinate equality KKT solve and original feasibility",
+      "passed": true
+    },
+    {
+      "name": "one-dimensional completed square and positive feasible curvature",
+      "passed": true
+    },
+    {
+      "name": "long-only active-constraint certificate has all required signs and complementarity",
+      "passed": true
+    },
+    {
+      "name": "clipping and normalizing solves a different return contract",
+      "passed": true
+    },
+    {
+      "name": "exact tenth-grid feasible allocations and objective values",
+      "passed": true
+    },
+    {
+      "name": "both sufficient penalty conventions select feasible global minima in the 4096-point domain",
+      "passed": true
+    },
+    {
+      "name": "a 0.6 equality target differs from the inactive lower-bound target",
+      "passed": true
+    },
+    {
+      "name": "singular covariance can retain positive curvature on the constraint nullspace",
+      "passed": true
+    },
+    {
+      "name": "nonuniform covariance regularization changes holdings while uniform scaling does not",
+      "passed": true
+    },
+    {
+      "name": "exact constraint-row transformation at epsilon=1",
+      "passed": true
+    },
+    {
+      "name": "exact constraint-row transformation at epsilon=1/100",
+      "passed": true
+    },
+    {
+      "name": "exact constraint-row transformation at epsilon=1/10000",
+      "passed": true
+    },
+    {
+      "name": "constraint scaling changes conditioning and encoded holdings mass",
+      "passed": true
+    },
+    {
+      "name": "zero row-scaling loses the return condition and leaves a singular multiplier system",
+      "passed": true
+    },
+    {
+      "name": "analytic five-mode spectrum, eigenvectors and orthonormality satisfy the original KKT matrix",
+      "passed": true
+    },
+    {
+      "name": "signed spectral inversion returns the exact solve and absolute reciprocals do not",
+      "passed": true
+    },
+    {
+      "name": "ideal success probability uses the full solution and normalized right-hand side",
+      "passed": true
+    },
+    {
+      "name": "identity padding preserves all original coordinates without adding zero eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "solving a shifted matrix without undoing its shift changes the original portfolio",
+      "passed": true
+    },
+    {
+      "name": "signed nearest-bin phase labels obey the conditional reciprocal bound and safe rotation cap",
+      "passed": true
+    },
+    {
+      "name": "a budget anchor recovers signed scale and cancels a common complex phase",
+      "passed": true
+    },
+    {
+      "name": "holdings measurement probabilities erase signs and fail the original return target",
+      "passed": true
+    },
+    {
+      "name": "projection-mixture scalar identity recovers signed holding 0",
+      "passed": true
+    },
+    {
+      "name": "projection-mixture scalar identity recovers signed holding 1",
+      "passed": true
+    },
+    {
+      "name": "projection-mixture scalar identity recovers signed holding 2",
+      "passed": true
+    },
+    {
+      "name": "the denominator and A interference term have their stated values",
+      "passed": true
+    },
+    {
+      "name": "Hoeffding union-bound design count for 1 numerators plus one denominator",
+      "passed": true
+    },
+    {
+      "name": "Hoeffding union-bound design count for 3 numerators plus one denominator",
+      "passed": true
+    },
+    {
+      "name": "ratio-error bound contains all four simultaneous-error box corners",
+      "passed": true
+    },
+    {
+      "name": "the budget-division stability bound holds for a declared amplitude perturbation",
+      "passed": true
+    },
+    {
+      "name": "multiplier-first block layout restores the aligned targets and exposes shifted zeros",
+      "passed": true
+    },
+    {
+      "name": "the two RHS layouts have nonzeros at the stated original slot indices",
+      "passed": true
+    },
+    {
+      "name": "the unexecuted two-dimensional reading example has the stated signed success branch",
+      "passed": true
+    }
+  ],
+  "scope": "Separate standard-library classical exact linear solves and finite arithmetic, analytic spectral/vector formulas, conditional phase rounding and hypothetical readout budgets for L035's synthetic portfolio models.",
+  "source_author_validation_suite_rerun": false,
+  "producer_scripts_executed": false,
+  "largest_matrix_dimension": 8,
+  "longest_slot_vector": 16,
+  "integer_count_assignments_in_one_penalty_domain": 4096,
+  "penalty_conventions_checked": 2,
+  "canonical": {
+    "weights": [
+      "-1/15",
+      "1/3",
+      "11/15"
+    ],
+    "multipliers": [
+      "1/15",
+      "-2/5"
+    ],
+    "half_variance": "49/150",
+    "ideal_postselection_probability": 0.056855433102447714,
+    "spectrum": [
+      -2.222549845304651,
+      -0.5429392790721905,
+      1.0,
+      1.5429392790721905,
+      3.222549845304651
+    ],
+    "condition_2": 5.935377987040376
+  },
+  "constraint_scaling": [
+    {
+      "epsilon": 1,
+      "condition_2": 16.38107160638618,
+      "holdings_block_probability": "147/232"
+    },
+    {
+      "epsilon": "1/100",
+      "condition_2": 30426.74143841725,
+      "holdings_block_probability": "147/721348"
+    },
+    {
+      "epsilon": "1/10000",
+      "condition_2": 300042006.7122966,
+      "holdings_block_probability": "147/7200120148"
+    }
+  ],
+  "phase_nearest_bin_rows": [
+    {
+      "eigenvalue": -2.222549845304651,
+      "nearest_label": 46,
+      "decoded": -2.25
+    },
+    {
+      "eigenvalue": -0.5429392790721905,
+      "nearest_label": 60,
+      "decoded": -0.5
+    },
+    {
+      "eigenvalue": 1.0,
+      "nearest_label": 8,
+      "decoded": 1.0
+    },
+    {
+      "eigenvalue": 1.5429392790721905,
+      "nearest_label": 12,
+      "decoded": 1.5
+    },
+    {
+      "eigenvalue": 3.222549845304651,
+      "nearest_label": 26,
+      "decoded": 3.25
+    }
+  ],
+  "readout": {
+    "D": 0.4076086956521739,
+    "numerators": [
+      -0.04706659803176298,
+      0.23533299015881481,
+      0.5177325783493925
+    ],
+    "ratio_error_bound": 0.016197254811038522,
+    "shot_design_counts": [
+      {
+        "numerators": 1,
+        "accepted_samples_per_mean": 87641,
+        "total_accepted_samples": 175282
+      },
+      {
+        "numerators": 3,
+        "accepted_samples_per_mean": 101504,
+        "total_accepted_samples": 406016
+      }
+    ]
+  },
+  "tolerance": 1e-10,
+  "maximum_float_identity_residual": 4.440892098500626e-16,
+  "exact_Fraction_solve_residual": 0,
+  "SDK_QPU_RNG_or_measurements_run": false,
+  "execution_scope": {
+    "SDK_imports": 0,
+    "HHL_QPE_AE_IQAE_QAOA_algorithm_runs": 0,
+    "quantum_circuit_simulations": 0,
+    "RNG_calls": 0,
+    "physical_shots": 0,
+    "tomography_or_amplitude_access_experiments": 0,
+    "QPU_runs": 0,
+    "provider_backend_runs": 0,
+    "market_requests": 0,
+    "external_solver_runs": 0
+  },
+  "quantum_state_preparation_not_executed": true,
+  "normalized_vectors_are_classical_algebra_not_circuit_simulation": true,
+  "source_author_float_roundoff_tables_not_reproduced_by_exact_solves": true
+}
