@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-754d9f20-7123-4506-bf81-03544460e566",
   "uuid": "754d9f20-7123-4506-bf81-03544460e566",
-  "record_version": 2,
+  "record_version": 3,
   "title": "브리핑 원호의 한영 PDF 연결과 기존 주소·필기·알림 보존",
   "type": "bilingual_archive_pairing",
   "created_at": "2026-12-18T20:37:39.472614+00:00",
-  "updated_at": "2026-12-19T05:53:48.473699+00:00",
+  "updated_at": "2026-12-19T09:59:30.601075+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -91,19 +91,26 @@
     "commits": [
       "c0dd7a796f10ef0721b9a377c90cdc1ed01979de",
       "233ae298d81dfe03065b67510cfb7c99345732a3",
-      "0f1358a2aefac007303a33cf6276054e8e811190"
+      "0f1358a2aefac007303a33cf6276054e8e811190",
+      "7dc9b921ac5d527fd0489ce73e4f25434155e1b0"
     ],
-    "candidate_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md#최종-교정-후보",
+    "candidate_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
     "deployment_reference": null,
     "source_integration": {
       "commit": "0f1358a2aefac007303a33cf6276054e8e811190",
       "checked_at": "2026-12-19T05:51:24.017686+00:00",
       "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
       "kind": "source_only_skip_ci_not_site_deployment"
+    },
+    "DQB_source_candidate": {
+      "commit": "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
+      "branch": "codex/bilingual-dqb-20261219",
+      "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
+      "kind": "feature_source_only_CI_pending_not_main_or_site_deployed"
     }
   },
   "verification": {
-    "status": "first_DRB_source_integrated_final_private_candidate_verified_publication_capacity_pending",
+    "status": "DRB_source_integrated_DQB_local_candidate_verified_exact_CI_and_main_integration_pending",
     "checks": [
       "원격/실제 공개본과 편집부 인계를 대조했다.",
       "등록만 완화할 때 검색 경로/날짜·별도 업데이트 및 고정 달력 자료 계약이 함께 깨질 수 있음을 코드 읽기로 확인했다.",
@@ -129,42 +136,57 @@
     },
     "current_candidate": {
       "status": "PASS_hard_budgets_and_preservation_provider_capacity_unconfirmed",
-      "source_commit": "0f1358a2aefac007303a33cf6276054e8e811190",
+      "checked_at": "2026-12-19T09:50:22.051404+00:00",
+      "source_commit": "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
       "baseline_public_source": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
       "active_search_gzip_bytes": 99565,
       "hard_headroom_bytes": 435,
-      "initial_max_gzip_bytes": 69689,
-      "deferred_calendar_gzip_bytes": 38074,
-      "cold_initial_plus_calendar_max_gzip_bytes": 107763,
-      "full_candidate_preseal_bytes": 1069300594,
-      "seal_bytes": 1649753,
-      "full_candidate_bytes_including_seal": 1070950347,
+      "initial_max_gzip_bytes": 69729,
+      "deferred_calendar_gzip_bytes": 38093,
+      "cold_initial_plus_calendar_max_gzip_bytes": 107822,
+      "full_candidate_preseal_bytes": 1069818046,
+      "seal_bytes": 1650455,
+      "full_candidate_bytes_including_seal": 1071468501,
       "baseline_public_bytes_including_seal": 1069999754,
-      "full_candidate_increment_bytes": 950593,
-      "English_file_bytes": 815187,
-      "seal_SHA256": "670f779cc309b76dcfe85bc65e42f6a9a9da50bfd0eabb044ba492916f112a1d",
-      "artifact_files_without_seal": 3216,
+      "full_candidate_increment_bytes": 1468747,
+      "English_raw_bytes": 1321805,
+      "seal_SHA256": "1220f1892d289aac745db253c35028521de84194d1166ce77e4b6c6a1c8a913f",
+      "generated_client_SHA256": "86ade02ce7b2346ba5ec22d42a889cac857591e71c63d53fdb4fb96e6b3e31f0",
+      "calendar_v2_SHA256": "bd3c5845cf1854f73b93959194a75cf9217c03791f6b23bb16d1bdb40b0b8d0a",
+      "calendar_v2_bytes": 125539,
+      "retained_v1_raw_bytes": 125212,
+      "retained_v1_SHA256": "5aeb792f6d96c9eeeb91a9b36210ebb46a66544226062af49ccd0837acc37a2a",
+      "artifact_files_without_seal": 3217,
       "provider_effective_quota_and_actual_usage": "unconfirmed",
       "private_pair_remote_recovery": "not_uploaded_or_tested",
       "public_English_activation": false,
-      "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
-      "prior_PDF_raw_hashes_exact": 437,
       "prior_archive_records_exact": 272,
-      "logical_update_issues": 267,
-      "unchanged_issues": 266,
-      "new_issues": 0,
-      "push_catalog_articles_exact": 121,
+      "prior_PDF_raw_hashes_exact": 437,
       "search_assets_exact": 6,
-      "browser_status": "PASS15_C3_actual390_KO_EN_path_refusal;C2_1440_hash_reused_strict_AST",
-      "CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50449244458",
-      "CI_status": "success_exact14_and_source_bound_smallZIP",
-      "source_integrated": true,
+      "logical_issues": 267,
+      "unchanged_issues": 265,
+      "updated_same_parents": [
+        "archive:2026-12-17-daily-research-brief",
+        "archive:2026-12-18-daily-quantum-brief"
+      ],
+      "new_issue_records": 0,
+      "push_catalog_exact": 121,
+      "private_HTML_controls_exactly_bound": 4,
+      "physical_archive_entries": 274,
+      "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
+      "source_integrated": false,
       "public_deployed": false,
-      "CI_scope": "Exact nonmain source CI uses the normal272 registrations without the private English input. The linked-pair native/browser/payload proof is a separate actual local candidate. Source main integration is complete; site/English deployment and provider effective capacity are separate.",
-      "source_integrated_at": "2026-12-19T05:51:24.017686+00:00",
-      "independent_metadata_checks_passed": 20,
-      "validation_ZIP_bytes": 8189,
-      "validation_ZIP_SHA256": "59be0e588dabbea53bfc5de16539380c1b57040c243363e6f4c2e2e30db62c1c"
+      "CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50472013914",
+      "CI_status": "in_progress_at_2026-12-19T09:57:26Z_required14_smallZIP_unverified",
+      "CI_scope": "Exact nonmain source normal272 registrations; local274 cumulative private pair artifact is a separate proof.",
+      "browser_checks": 18,
+      "independent_methods": 4,
+      "independent_synthetic_scenarios": 14,
+      "focused_Python_unique_methods": 254,
+      "initial_import_errors_then_only_two_targeted_successes": 2,
+      "JavaScript_cases": 24,
+      "metadata_gate_checks": 26,
+      "limits": "ExactCI completion/14/ZIP and main integration pending; provider quota/usage, unpublished pair remote recovery and other-series contracts open. No new science/real account notes/device/privateDB restore."
     },
     "original_failed_feature_CI": {
       "source": "233ae298d81dfe03065b67510cfb7c99345732a3",
@@ -199,37 +221,80 @@
       "CI_code_only_cold_max_gzip_bytes": 107728,
       "CI_code_only_preseal_logical_bytes": 1068357145,
       "scope": "Exact nonmain source CI uses the normal272 registrations without the private English input. The linked-pair native/browser/payload proof is a separate actual local candidate. Source main integration is complete; site/English deployment and provider effective capacity are separate."
-    }
+    },
+    "previous_current_reference_before_20261219_evening": {
+      "revision": "94180697ec97ff90b6a355e7fa29b397adc03241",
+      "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
+      "record_version": 2,
+      "scope": "Previous current headers/candidates/schedules preserved at exact integrated record revision; dated history retained."
+    },
+    "previous_current_candidate_before_DQB_reference": {
+      "revision": "94180697ec97ff90b6a355e7fa29b397adc03241",
+      "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
+      "pointer": "/verification/current_candidate"
+    },
+    "current_candidate_scope": "NewDQB contract/cumulative private candidate verified locally; same exact CI remains in progress and is not a PASS. Existing0f DRB source remains integrated; new7dc source is feature only. Site/English publication and effective capacity remain separate.",
+    "evening_20261219_DQB": {
+      "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
+      "source": "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
+      "local_implementation_and_validation": "complete",
+      "exact_CI_status": "in_progress",
+      "source_main_integration": "not_performed",
+      "public_source": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
+      "public_English_additions": 0,
+      "new_scientific_content": 0,
+      "new_services_permissions_or_schedules": 0
+    },
+    "current_remaining_limits": [
+      "Exact source CI still in progress at09:57:26Z; required14/smallZIP and main integration unverified.",
+      "Actual public source3edd has not consumed source0f/7dc in a new ordinary publication; English remains private.",
+      "Effective provider quota/usage and unpublished pair remote recovery unconfirmed; DQE/course contracts and real-device/account/DB/science validation not completed."
+    ]
   },
   "observation": {
-    "status": "first_DRB_source_integrated_private_pair_verified_publication_and_remaining_series_open",
-    "period": "2026-12-19 midday",
-    "result": "첫 DRB 연결 구현·집중/독립 시험·정확 생성 원본/출력·실제 최종 후보/용량/보존·브라우저·교정 CI를 확인한 뒤 소스를 main에 인수했다. 영어 PDF는 비공개 검수본이며 공개·실효 공급자 용량/원격 복구와 DQB/DQE/묶음 지원은 남긴다."
+    "status": "public3edd_unchanged_DQB_local_candidate_verified_exact_CI_and_integration_pending",
+    "period": "2026-12-19 evening",
+    "result": "새 DQB 연결 계약과 누적 DRB·DQB 후보의 기존437PDF/272등록/검색6·원267호(265동일/2같은호개정)/catalog121을 보존하고 실제 브라우저18·독립 메타데이터26을 확인했다. 정확7dc CI는09:57:26Z에도 진행 중이므로 필수14/소형ZIP·main 인수는 다음 기존05:30으로 인계한다. 09:57:22Z 확인 main9418/공개3edd·영문 게재0과 미확인 quota/원격 복구를 구분한다.",
+    "evening_20261219_delta": {
+      "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
+      "full_API_completed_at": "2026-12-19T09:28:51.609144Z",
+      "mail_coverage_end_at": "2026-12-19T09:28:49Z",
+      "mail_reconciliation_completed_at": "2026-12-19T09:29:21Z",
+      "new_existing_window_runs": 0,
+      "new_feedback": 0,
+      "new_security_metadata": 0,
+      "keep3_unexpired": true,
+      "old_DQB_same_input_recovery": "unconfirmed",
+      "old_retention_same_input_recovery": "unconfirmed",
+      "new_exact_source_CI": "in_progress",
+      "no_repeated_whole_history": true
+    }
   },
   "recovery": {
     "plan_reference": "PUBLICATION_WORKFLOW.md",
     "execution_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
     "result": "아직 새 배포가 없어 롤백/실제 복구는 미실시다. 후보는 기존 단일 경로·최신 공개본/원 bytes·복구 사본을 결속하며 개인 DB 복원과 구분한다."
   },
-  "next_action": "오늘12/19 18:30에 최신 P1/보존·새 일반 게시에서0f 코드의 실제 소비와 DRB 준비 상태를 확인한다. 완료한 DRB 구현/전체 후보·시험을 반복하지 않고 독립 가능한 DQB 다음 연결 계약을 같은 일감에서 한정 검토한다. 다음 시리즈의 소스 인수12/20 05:30은 준비 시 조건부이며 B1/관리12/20 재검토와 편집부(AEDAUT)의 개별 게재·미확인 실효 용량/복구 경계를 보존한다.",
+  "next_action": "다음 기존12/20 05:30에 P1·최신 main/공개본과 같은7dc CI50472013914의 완료/필수14·소형ZIP을 확인한다. 통과 시 같은 후보/시험을 재사용해 기존 단일 경로로 소스 인수하고 정상 게시의7dc/0f 소비·용량/복구를 이어 확인한다. CI 미완료/실패면 원인을 남기며 반복 poll·무조건 재실행·새 예약을 만들지 않는다. DQE는 이 선행 뒤 독립 가능한 계약 읽기만 검토하며 B1/관리12/20 13:30·독립18:30/조건부 소스12/21 05:30과 편집부(AEDAUT)의 개별 게재 권한을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "first_DRB_source_integrated_final_private_candidate_verified_next_series_and_public_observation",
+    "state": "DRB_integrated_DQB_local_candidate_verified_exact_CI_integration_pending",
     "operating_order": 1,
-    "next_scheduled_step_at": "2026-12-19T18:30:00+09:00",
-    "next_review_at": "2026-12-19T18:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-19T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-20T05:30:00+09:00",
+    "next_review_at": "2026-12-20T05:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-20T05:30:00+09:00",
     "next_scope_independent_review_target": "2026-12-19T18:30:00+09:00",
     "next_source_integration_target": "2026-12-20T05:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "오늘12/19 18:30에 최신 P1/보존·새 일반 게시에서0f 코드의 실제 소비와 DRB 준비 상태를 확인한다. 완료한 DRB 구현/전체 후보·시험을 반복하지 않고 독립 가능한 DQB 다음 연결 계약을 같은 일감에서 한정 검토한다. 다음 시리즈의 소스 인수12/20 05:30은 준비 시 조건부이며 B1/관리12/20 재검토와 편집부(AEDAUT)의 개별 게재·미확인 실효 용량/복구 경계를 보존한다.",
-    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
-    "replan_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
-    "replan_reason": "이번13:30구간 안에 최종 검증을 마쳐 기존 조건부12/20 목표보다 먼저 첫 DRB 소스를 인수했다. 다음18:30은 P1/실제 코드 소비/용량 및 다음 DQB 계약으로 잇고 B1/관리 순서와 권한은 유지한다.",
-    "current_scheduled_step_at": "2026-12-19T13:30:00+09:00",
+    "scheduled_step": "다음 기존12/20 05:30에 P1·최신 main/공개본과 같은7dc CI50472013914의 완료/필수14·소형ZIP을 확인한다. 통과 시 같은 후보/시험을 재사용해 기존 단일 경로로 소스 인수하고 정상 게시의7dc/0f 소비·용량/복구를 이어 확인한다. CI 미완료/실패면 원인을 남기며 반복 poll·무조건 재실행·새 예약을 만들지 않는다. DQE는 이 선행 뒤 독립 가능한 계약 읽기만 검토하며 B1/관리12/20 13:30·독립18:30/조건부 소스12/21 05:30과 편집부(AEDAUT)의 개별 게재 권한을 유지한다.",
+    "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
+    "replan_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
+    "replan_reason": "새 DQB 구현·누적 후보/브라우저·독립 검증을18:30 구간에 마쳤으나 정확 CI가 진행 중이다. 원 조건부12/20 05:30 인수 목표에 같은 소스/실행의 나머지 게이트를 잇고 검증을 반복하거나 조기 인수하지 않는다. B1/관리 후속 슬롯·권한은 유지한다.",
+    "current_scheduled_step_at": "2026-12-19T18:30:00+09:00",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
     "scope_independent_review_completed_at": "2026-12-19T05:42:03.222378Z",
-    "next_source_integration_scope": "Conditional next-series source only; do not repeat completed first DRB integration."
+    "next_source_integration_scope": "Same7dc DQB source only after exact existing CI14/smallZIP completes; DRB integration already complete.",
+    "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00"
   }
 }
