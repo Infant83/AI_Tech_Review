@@ -413,3 +413,5 @@ L035 「포트폴리오 HHL과 제약 최적화의 구분」은 예산을 모두
 한국어 공개판은 원 교육 20쪽과 공개 범위 안내 1쪽으로 구성했다. 문제와 해설 각 8개, 용어 22개, 참고문헌 5개를 보존했다. 원 작성자는 합성 입력으로 NumPy 검사 25개를 수행했다. 이번 감수는 별도의 [Python 코드](artifacts/recompute_l035.py)로 정확 유리수 선형계, 이산 비중과 벌점, 위상 반올림과 측정 설계에 관한 [33개 조건](reports/l035-independent-classical-checks.json)을 확인했다. [모델 기록](artifacts/ai-model-provenance-L035-archive.json)에 발행 검수와 계산 검토 설정을 남겼다.
 
 원판은 L036 「금융 고객 캡스톤」을 다음 계획 회차로 예고한다.
+
+2026-12-19 배포 확인. 출판 커밋 `3edd0d2364d699a25ef21fc188e66e2ce3022605`의 [GitHub Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/50419406799)에서 빌드, 배포, 복구 사본, 독자 카탈로그 동기화가 완료됐다. 실제 HTTPS에서 PDF 주소 74개의 SHA-256과 한영 필기 주소 70개를 확인했다. 폭 390px의 Chrome에서 L035 한국어판의 마지막 쪽과 새로고침 뒤 책갈피 복원을 확인했다. 검증 프로필은 통계에서 제외했다.
