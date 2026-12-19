@@ -18,3 +18,16 @@ figure img.figure-mobile{display:none}
 @media print{.helios-count-note{break-inside:avoid}}
 /* Keep the opening puzzle and study introduction intact across the cover page. */
 @media print{article>.toc+h2+p+p,article>.toc+h2+p+p+p{break-inside:avoid}}
+
+.paper code{overflow-wrap:anywhere}
+.citation{white-space:nowrap;font-size:.86em}
+.references li:target{background:#edf5ed}
+.references li{scroll-margin-top:1.5em}
+@media print{
+ .references li,.math-block,.table-scroll{break-inside:avoid}
+ .references li{margin-bottom:6pt}
+ .references li:target{background:transparent}
+ .authoring-disclosure{break-inside:auto}
+ .authoring-disclosure dl>div{break-inside:avoid}
+ .authoring-disclosure h2{break-after:avoid}
+}

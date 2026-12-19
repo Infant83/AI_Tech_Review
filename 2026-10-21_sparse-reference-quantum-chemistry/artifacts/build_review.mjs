@@ -28,7 +28,7 @@ const cutoff='2026-10-21';
 const heroFilename='hero.webp';
 const onlyLanguage=process.argv.find(a=>a.startsWith('--language='))?.split('=')[1];
 if(onlyLanguage&&!['ko','en'].includes(onlyLanguage))throw Error('--language must be ko or en.');
-const publicBase=(process.argv.find(a=>a.startsWith('--public-base='))?.split('=').slice(1).join('=')||'https://infant83.github.io/AI_Tech_Review/reviews/2026-10-21_sparse-reference-quantum-chemistry/').replace(/\/?$/,'/');
+const publicBase=(process.argv.find(a=>a.startsWith('--public-base='))?.split('=').slice(1).join('=')||'https://infant83.io/AI_Tech_Review/reviews/2026-10-21_sparse-reference-quantum-chemistry/').replace(/\/?$/,'/');
 const descriptors={ko:'희소 기준상태와 잔차로 양자화학 에너지를 읽는 원리와 성립 조건을 유도하고, 두 준위 예제와 Helios 측정 결과를 통해 정밀도·정확도·전체 비용을 살펴본다.',en:'How sparse references and residuals enable mixed energy estimation in quantum chemistry: derivations, two-level examples and a critical reading of Helios measurements, precision, accuracy and total cost.'};
 const titles={ko:'양자화학의 에너지 차이를 읽는 법: 희소 기준상태와 혼합 추정량',en:'Reading Energy Differences in Quantum Chemistry: Sparse References and Mixed Estimators'};
 const outputFiles=[];
@@ -42,20 +42,26 @@ for(const weight of ['regular','bold']){
 stylesheet='/* '+fs.readFileSync(path.join(artifacts,'font-license.txt'),'utf8').replaceAll('*/','')+' */\n'+stylesheet;
 
 function disclosure(ko){
+ const metadata=JSON.parse(fs.readFileSync(path.join(artifacts,'ai-model-provenance-20261220.json'),'utf8'));
+ const models=[...new Set(metadata.roles.map(role=>role.model_id+' ('+role.reasoning_effort+')'))].map(esc).join(', ');
  const rows=ko?[
-  ['책임 편집자','김현중'],['AI 보조','OpenAI Codex · 정확한 작성 모델 식별자: 미보존'],
+  ['개정 이력','2026년 12월 20일 개정. 보충표 S8의 폐기 수로 실제 수락 횟수를 계산하고, 두 구조의 에너지 편차가 차이에 미치는 영향을 밝혔다. 알라닌 다이펩타이드의 명칭과 표 인용을 바로잡았다. 원 발행일과 근거 기준일은 2026년 10월 21일이다.'],
+  ['개정 참여','OpenAI Codex · '+models+' · root 한영 편집, sparse_science20 독립 과학 감수, sparse_prose20 독립 문체 감수. 별도 사람 독자 평가는 없었다.'],
+  ['책임 편집자','김현중'],['AI 보조','OpenAI Codex · 초판 모델 식별자 미보존'],
   ['에이전트와 역할','root: 1차 자료 종합·한영 심층 리뷰 집필 및 주제 중심 도입 편집·과학 편집·게시 통합; seminar_science: 원 논문·부록·수치·모형·주장 범위 대조 및 독립 원고 감수; seminar_production: 한영 설명 그림·독립 2준위 계산·인터랙티브 실습·수식·글꼴·HTML/PDF 제작과 출력 검증; seminar_cover: 과학 표지 기획·생성·시각 검수; seminar_translation: 한국어 정본의 전체 영어 번역과 언어 간 수식·수치·조건 보존; implicit_structure_review: 주제 중심 구성·독자용 표현의 독립 편집 감수; revision_production: 개정 한영 HTML/PDF 재생성과 출력 검수.'],
   ['입력과 산출물','공개 논문·부록·공식 자료 → 한영 심층 기술 리뷰, 개념 표지, 원본 교육 도표·수식·합성 실습과 PDF.'],
   ['제작 요청 요약','양자화학 에너지 측정의 문제에서 시작해 유도·예제·반례·실험 해석으로 이어지는 심층 리뷰를 작성하고 공개 리뷰 허브에 게재.'],
-  ['하네스','<a href="https://infant83.github.io/AI_Tech_Review/methods/">AI Tech Review Editorial Harness 2026.08</a>'],
+  ['하네스','<a href="https://infant83.io/AI_Tech_Review/methods/">AI Tech Review Editorial Harness 2026.08</a>'],
   ['검증 범위','원 논문·부록의 식·활성공간·측정 조건·오차와 주장 범위 및 별도 SVD-THC 논리 자원 추정을 대조하고, 독립적인 합성 2준위 항등식·분산·최적 측정 배분, 한영 수식·도표·HTML/PDF 출력을 확인했다. 원 논문의 분자 계산이나 QPU 실험을 재실행하지 않았다.'],
   ['사람 검토 수준','주제 중심의 도입·표현에 대한 편집 피드백 반영; 전체 원고의 문장 단위 사람 검토 없음.'],['근거 기준일',cutoff]
  ]:[
-  ['Responsible editor','Hyun-Jung Kim'],['AI assistance','OpenAI Codex; exact authoring-model identifier not retained.'],
+  ['Revision','Revised 20 December 2026. We used the discarded counts in Table S8 to recover the accepted shot counts, traced the energy discrepancy at each geometry through subtraction and corrected the name of alanine dipeptide and its table references. Publication date and evidence cutoff remain 21 October 2026.'],
+  ['Revision team','OpenAI Codex · '+models+' · root edited both languages. sparse_science20 and sparse_prose20 independently reviewed the science and prose. No human reader study was conducted.'],
+  ['Responsible editor','Hyun-Jung Kim'],['AI assistance','OpenAI Codex; original model identifier not retained.'],
   ['Agents and roles','root: primary-source synthesis, bilingual in-depth review writing and topic-led revision, scientific editing and publication integration; seminar_science: original-paper and supplement research, numerical/model/claim-scope checking and independent manuscript audit; seminar_production: bilingual original diagrams, independent two-level calculation, interactive lab, equation/font typesetting and HTML/PDF production and validation; seminar_cover: scientific cover planning, generation and visual review; seminar_translation: full English translation of the Korean canonical text, preserving formulas, numerical values and conditions; implicit_structure_review: independent editorial audit of topic-led framing and reader-facing wording; revision_production: revised bilingual HTML/PDF regeneration and output checks.'],
   ['Inputs and outputs','Public paper, supplement and official material → bilingual in-depth technical review, conceptual cover, original teaching figures/equations, synthetic lab and PDFs.'],
   ['Production request','Develop an in-depth review of quantum-chemical energy measurement through derivations, examples, counterexamples and experimental interpretation, then publish it in the review hub.'],
-  ['Harness','<a href="https://infant83.github.io/AI_Tech_Review/methods/">AI Tech Review Editorial Harness 2026.08</a>'],
+  ['Harness','<a href="https://infant83.io/AI_Tech_Review/methods/">AI Tech Review Editorial Harness 2026.08</a>'],
   ['Verification scope','Original-paper and supplement formulas, active spaces, measurement conditions, errors, claim boundaries and the separate SVD-THC logical-resource estimates; independent synthetic two-level identity, variance and optimal allocation; bilingual equations/figures and HTML/PDF output. The original molecular calculations and QPU experiments were not independently rerun.'],
   ['Human review','Editorial feedback on topic-led framing and wording incorporated; no line-by-line human review of the full manuscript.'],['Evidence cutoff',cutoff]
  ];
@@ -105,7 +111,7 @@ function mathImage(tex,display){
 
 for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
  const ko=lang==='ko';
- const source=fs.readFileSync(path.join(root,'reports',`2026-10-21_sparse-reference-quantum-chemistry_final_review${ko?'':'_en'}.md`),'utf8').replace(/[\u2010-\u2015]/g,'-');
+ const source=fs.readFileSync(path.join(root,'reports',`2026-10-21_sparse-reference-quantum-chemistry_final_review${ko?'':'_en'}.md`),'utf8');
  const title=source.match(/^#\s+(.+)$/m)?.[1]?.trim()||titles[lang];
  const description=(source.match(/<p class=["']dek["']>([\s\S]*?)<\/p>/)?.[1]||descriptors[lang]).replace(/<[^>]*>/g,'').trim();
  const math=[];
@@ -125,10 +131,19 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
   const mobile=filename.replace(/_(ko|en)\.svg$/,'_mobile_$1.svg');
   return tag.replace('<img ','<img class="figure-desktop" ')+tag.replace(filename,mobile).replace('<img ','<img class="figure-mobile" ');
  });
+ // A single ordered bibliography supplies targets for body and caption citations.
+ const firstUse=new Set();
+ body=body.replace(/\[(\d+(?:,\d+)*)(, [^\]<]+)?\]/g,(_,numbers,where="")=>{
+  const anchors=numbers.split(',').map(n=>{
+   firstUse.add(n);
+   return '<a href="#ref-'+n+'">'+n+'</a>';
+  });
+  return '<span class="citation">['+anchors.join(', ')+where+']</span>';
+ });
  let count=0;const toc=[];
  body=body.replace(/<h2(?:\s[^>]*)?>(.*?)<\/h2>/g,(_,text)=>{const id=`section-${++count}`;toc.push(`<li><a href="#${id}">${text}</a></li>`);return `<h2 id="${id}">${text}</h2>`});
  body=body.replaceAll('<table>',`<div class="table-scroll" role="region" tabindex="0" aria-label="${ko?'비교와 응용 표':'Comparison and applications table'}"><table>`).replaceAll('</table>','</table></div>');
- const countNotePrefix=ko?'표의 오차는 원문 보고의 1 standard error다.':'The uncertainties are one standard error as reported in the paper.';
+ const countNotePrefix=ko?'표의 ±는 표준오차 한 단위다.':'Each ± denotes one standard error.';
  if(!body.includes('<p>'+countNotePrefix))throw Error('Missing Helios accepted-count note for the targeted print keep-together rule.');
  body=body.replace('<p>'+countNotePrefix,'<p class="helios-count-note">'+countNotePrefix);
  const editor=`<p class="byline-disclosure">${ko?'책임 편집: 김현중 · AI 보조 작성: Codex · 근거 기준일: 2026년 10월 21일':'Responsible editor: Hyun-Jung Kim · AI assistance: Codex · Evidence cutoff: 21 October 2026'} · <a href="#authoring-disclosure">${ko?'작성·검증 범위':'Production and verification'}</a></p>`;
@@ -139,6 +154,11 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
   body=body.slice(0,heroStart)+editor+body.slice(heroStart,heroEnd+9)+tocHTML+body.slice(heroEnd+9);
  }else{body=body.replace(/<\/h1>/,'</h1>'+editor+tocHTML)}
  body=body.replace(/(<h2[^>]*>(?:참고문헌[^<]*|References[^<]*)<\/h2>)([\s\S]*?)(?=<h2|$)/,(_,heading,content)=>heading+`<div class="references">${content}</div>`);
+ let refCount=0;
+ body=body.replace(/<div class="references">[\s\S]*?<\/div>/,part=>
+  part.replace(/<li>/g,()=>'<li id="ref-'+(++refCount)+'">'));
+ if(!refCount||firstUse.size!==refCount||[...firstUse].some((n,i)=>Number(n)!==i+1))
+  throw Error('Citation order does not match the bibliography in '+lang);
  const dir=path.join(root,'dist',ko?'':'en');fs.mkdirSync(dir,{recursive:true});
  const other=publicBase?publicBase+(ko?'en/':''):(ko?'en/index.html':'../index.html');
  const url=publicBase?publicBase+(ko?'':'en/'):'';
@@ -146,8 +166,8 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
  const localBadge=publicBase?'':`<span class="local-status">${ko?'로컬 검토본':'Local review copy'}</span>`;
  const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="${ko?'김현중':'Hyun-Jung Kim'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">${metadata}<link rel="stylesheet" href="review.css"></head><body>
-<header><a class="brand" href="https://infant83.github.io/AI_Tech_Review/">AI TECH REVIEW LETTERS</a><div class="topline-actions">${localBadge}<nav class="language-switcher" aria-label="${ko?'언어 선택':'Language'}"><span class="language-current" aria-current="page" lang="${lang}">${ko?'한국어':'English'}</span><a href="${other}" lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}">${ko?'English':'한국어'}</a></nav><a class="download" href="${ko?'review.pdf':'review-en.pdf'}">PDF ↓</a></div></header>
-<main class="paper"><div class="issue-meta"><span>TECH REVIEW</span><span>2026.10.21</span><span>${ko?'양자화학 · 양자 측정':'QUANTUM CHEMISTRY · QUANTUM MEASUREMENT'}</span></div><article>${body}${disclosure(ko)}</article><div class="downloads"><a href="${ko?'review.pdf':'review-en.pdf'}">${ko?'한국어 PDF 내려받기':'Download English PDF'}</a><a href="${other}">${ko?'English version':'한국어판'}</a></div><footer class="footer">AI Tech Review Letters · ${cutoff}<br>${ko?'희소 기준상태와 혼합 추정량으로 읽는 양자화학의 에너지 차이.':'Reading quantum-chemistry energy differences with sparse references and mixed estimators.'}</footer></main>${hasLab?'<script src="two_level_explorer.js" defer></script>':''}</body></html>\n`;
+<header><a class="brand" href="https://infant83.io/AI_Tech_Review/">AGENTIC TECH REVIEW LETTERS</a><div class="topline-actions">${localBadge}<nav class="language-switcher" aria-label="${ko?'언어 선택':'Language'}"><span class="language-current" aria-current="page" lang="${lang}">${ko?'한국어':'English'}</span><a href="${other}" lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}">${ko?'English':'한국어'}</a></nav><a class="download" href="${ko?'review.pdf':'review-en.pdf'}">PDF ↓</a></div></header>
+<main class="paper"><div class="issue-meta"><span>TECH REVIEW</span><span>2026.10.21</span><span>${ko?'양자화학 · 양자 측정':'QUANTUM CHEMISTRY · QUANTUM MEASUREMENT'}</span></div><article>${body}${disclosure(ko)}</article><div class="downloads"><a href="${ko?'review.pdf':'review-en.pdf'}">${ko?'한국어 PDF 내려받기':'Download English PDF'}</a><a href="${other}">${ko?'English version':'한국어판'}</a></div><footer class="footer">Agentic Tech Review Letters · ${cutoff}<br>${ko?'희소 기준상태와 혼합 추정량으로 읽는 양자화학의 에너지 차이.':'Reading quantum-chemistry energy differences with sparse references and mixed estimators.'}</footer></main>${hasLab?'<script src="two_level_explorer.js" defer></script>':''}</body></html>\n`;
  fs.writeFileSync(path.join(dir,'index.html'),html.split('\n').map(line=>line.trimEnd()).join('\n'));
  fs.writeFileSync(path.join(dir,'review.css'),stylesheet);
  const allowedFigures=new Set([heroFilename,'two_level_explorer.js',...['projection_residual','evidence_conditions','cost_chain','two_level_model'].flatMap(name=>[`${name}_${lang}.svg`,`${name}_mobile_${lang}.svg`])]);
