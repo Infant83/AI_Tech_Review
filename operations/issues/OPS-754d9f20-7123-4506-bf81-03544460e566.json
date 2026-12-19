@@ -2,12 +2,12 @@
   "schema_version": 1,
   "id": "OPS-754d9f20-7123-4506-bf81-03544460e566",
   "uuid": "754d9f20-7123-4506-bf81-03544460e566",
-  "record_version": 1,
+  "record_version": 2,
   "title": "브리핑 원호의 한영 PDF 연결과 기존 주소·필기·알림 보존",
   "type": "bilingual_archive_pairing",
   "created_at": "2026-12-18T20:37:39.472614+00:00",
-  "updated_at": "2026-12-18T20:37:39.472614+00:00",
-  "status": "planned",
+  "updated_at": "2026-12-19T05:53:48.473699+00:00",
+  "status": "in_progress",
   "priority": "P2",
   "source": {
     "kind": "user_request",
@@ -51,7 +51,10 @@
     ".automation/writing-reviews/legacy-refresh/2026-12-19-quasi-riemann/publication-completion.json",
     "scripts/archive_documents.py",
     "scripts/site_search.py",
-    "scripts/reader_engagement_publish.py"
+    "scripts/reader_engagement_publish.py",
+    "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+    "https://github.com/Infant83/AI_Tech_Review/actions/runs/50447258666",
+    "https://github.com/Infant83/AI_Tech_Review/actions/runs/50449244458"
   ],
   "limitations": [
     "두 쌍의 ready_private는 편집부의 저장된 검수 상태이며 공개 영문 등록/배포·ADOPT의 새 본문/수식 검수가 아니다.",
@@ -85,50 +88,148 @@
     "DRB 한 호의 독립 전체 후보로 기존 검색/초기/보존 상한·정확 전후 해시·전체 순증분·실효 용량/복구를 확인한다. 검사 완화·유료 활성화·중복/불필요 파일 복사 없이 시리즈별 인계한다."
   ],
   "change": {
-    "commits": [],
-    "candidate_reference": null,
-    "deployment_reference": null
+    "commits": [
+      "c0dd7a796f10ef0721b9a377c90cdc1ed01979de",
+      "233ae298d81dfe03065b67510cfb7c99345732a3",
+      "0f1358a2aefac007303a33cf6276054e8e811190"
+    ],
+    "candidate_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md#최종-교정-후보",
+    "deployment_reference": null,
+    "source_integration": {
+      "commit": "0f1358a2aefac007303a33cf6276054e8e811190",
+      "checked_at": "2026-12-19T05:51:24.017686+00:00",
+      "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+      "kind": "source_only_skip_ci_not_site_deployment"
+    }
   },
   "verification": {
-    "status": "intake_linked_pipeline_blockers_confirmed_no_candidate",
+    "status": "first_DRB_source_integrated_final_private_candidate_verified_publication_capacity_pending",
     "checks": [
       "원격/실제 공개본과 편집부 인계를 대조했다.",
       "등록만 완화할 때 검색 경로/날짜·별도 업데이트 및 고정 달력 자료 계약이 함께 깨질 수 있음을 코드 읽기로 확인했다.",
-      "독립 용량·역할 검토는 P1 선행과 원호/자산 분리·기존 렉처 지원 보존을 확인했다."
+      "독립 용량·역할 검토는 P1 선행과 원호/자산 분리·기존 렉처 지원 보존을 확인했다.",
+      "DRB 등록·원호 투영·SSR/달력 v2·검색·업데이트 자산 소유와 보존을 구현하고 Python272·JS21 고유 회귀 및 독립5방법/14하위 사례를 확인했다. 환경/개인 fixture 오류와 교정 후 한정 재검증을 별도 기록했다.",
+      "같은 원고/등록의 이전·현재 renderer를172페이지 대조해86호의 영문 PDF 제어 문구만 바뀜을 확인했다. 정확 현재 공개 개정/일자와 전체 after 해시를 결속해 기존267글의 읽음·개정 기록을 보존했다.",
+      "실제233ae298 비공개 한영 후보는 기존437PDF SHA·272등록·검색6자산을 보존했다. 원267호/알림 catalog121항목은 같고 원 DRB만 같은 ID/날짜/주소의 개정이다.",
+      "실제 전체 증가950,584B·총1,070,950,338B 및 active99,565B/하드여유435B·초기69,686B·달력38,074B/cold107,760B로 현행 guard/예산·로컬 봉인을 통과했다.",
+      "정확233ae298 CI50447258666은1051시험 중 생성 JS/유지보수 원본 계보1건에서 실패했다. 원본과 고정 프린터/AST 증명 보완 뒤 새 정확 소스 후보로 검증한다."
     ],
     "evidence": [
       "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md"
     ],
     "remaining_limits": [
-      "구현·실제 독립 후보·자동/브라우저·CI·실효 용량 판정·새 영문 공개는 아직 수행하지 않았다.",
-      "현재21bf active v5 보고99,374B/하드여유626B와 provider 사용량 미확인을 보존한다."
-    ]
+      "0f 소스 인수와 실제 한영 후보/CI·브라우저는 완료했다. 실제 공개본은3edd로 유지되며 첫 일반 게시의 코드 소비/공개 렌더와 새 영문 게재는 별도다.",
+      "실제 공급자 사용량/실효 한도와 비공개 한영 쌍의 원격 복구는 미확인이다. 기존 정상 keep3는 새 비공개 쌍의 원격 백업이 아니다.",
+      "새 영문 공개·실물 기기/계정 필기·개인 DB 복원·새 본문/수식 감수·DQB/DQE/과정 묶음 전체 지원은 완료하지 않았다."
+    ],
+    "previous_record_reference": {
+      "revision": "d0f1b340157bffc9d9499f178f497d038f975fe4",
+      "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
+      "record_version": 1
+    },
+    "current_candidate": {
+      "status": "PASS_hard_budgets_and_preservation_provider_capacity_unconfirmed",
+      "source_commit": "0f1358a2aefac007303a33cf6276054e8e811190",
+      "baseline_public_source": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
+      "active_search_gzip_bytes": 99565,
+      "hard_headroom_bytes": 435,
+      "initial_max_gzip_bytes": 69689,
+      "deferred_calendar_gzip_bytes": 38074,
+      "cold_initial_plus_calendar_max_gzip_bytes": 107763,
+      "full_candidate_preseal_bytes": 1069300594,
+      "seal_bytes": 1649753,
+      "full_candidate_bytes_including_seal": 1070950347,
+      "baseline_public_bytes_including_seal": 1069999754,
+      "full_candidate_increment_bytes": 950593,
+      "English_file_bytes": 815187,
+      "seal_SHA256": "670f779cc309b76dcfe85bc65e42f6a9a9da50bfd0eabb044ba492916f112a1d",
+      "artifact_files_without_seal": 3216,
+      "provider_effective_quota_and_actual_usage": "unconfirmed",
+      "private_pair_remote_recovery": "not_uploaded_or_tested",
+      "public_English_activation": false,
+      "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+      "prior_PDF_raw_hashes_exact": 437,
+      "prior_archive_records_exact": 272,
+      "logical_update_issues": 267,
+      "unchanged_issues": 266,
+      "new_issues": 0,
+      "push_catalog_articles_exact": 121,
+      "search_assets_exact": 6,
+      "browser_status": "PASS15_C3_actual390_KO_EN_path_refusal;C2_1440_hash_reused_strict_AST",
+      "CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50449244458",
+      "CI_status": "success_exact14_and_source_bound_smallZIP",
+      "source_integrated": true,
+      "public_deployed": false,
+      "CI_scope": "Exact nonmain source CI uses the normal272 registrations without the private English input. The linked-pair native/browser/payload proof is a separate actual local candidate. Source main integration is complete; site/English deployment and provider effective capacity are separate.",
+      "source_integrated_at": "2026-12-19T05:51:24.017686+00:00",
+      "independent_metadata_checks_passed": 20,
+      "validation_ZIP_bytes": 8189,
+      "validation_ZIP_SHA256": "59be0e588dabbea53bfc5de16539380c1b57040c243363e6f4c2e2e30db62c1c"
+    },
+    "original_failed_feature_CI": {
+      "source": "233ae298d81dfe03065b67510cfb7c99345732a3",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50447258666",
+      "cause": "Generated briefing JS lacked synchronized readable source and actual pinned print/AST proof.",
+      "direct_corrected_source": "0f1358a2aefac007303a33cf6276054e8e811190",
+      "correction": "Existing pinned Terser5.44.1/Acorn8.19.0 printed15pairs/other14exact, strict AST to intended C2 output, failed method+21JS PASS; fresh final candidate re-costed/resealed."
+    },
+    "corrected_source_CI": {
+      "source": "0f1358a2aefac007303a33cf6276054e8e811190",
+      "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50449244458",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs_checked_at": "2026-12-19T05:49:52.616053Z",
+      "validation_checked_at": "2026-12-19T05:50:15.937458Z",
+      "terminal_verified": true,
+      "required14_and_smallZIP_verified": true,
+      "small_ZIP_bytes": 8189,
+      "small_ZIP_SHA256": "59be0e588dabbea53bfc5de16539380c1b57040c243363e6f4c2e2e30db62c1c",
+      "nonmain_production3_expected_skip": true,
+      "Pages_upload_expected_skip": true,
+      "source_main_integrated": true,
+      "source_integrated_at": "2026-12-19T05:51:24.017686+00:00",
+      "public_English_registration_or_deployment": false,
+      "source_printed_AST_pairs": 15,
+      "other_printed_pairs_unchanged": 14,
+      "targeted_print_manifest_test": "PASS",
+      "corrected_runtime_JS_tests_passed": 21,
+      "CI_code_only_initial_max_gzip_bytes": 69690,
+      "CI_code_only_deferred_calendar_gzip_bytes": 38038,
+      "CI_code_only_cold_max_gzip_bytes": 107728,
+      "CI_code_only_preseal_logical_bytes": 1068357145,
+      "scope": "Exact nonmain source CI uses the normal272 registrations without the private English input. The linked-pair native/browser/payload proof is a separate actual local candidate. Source main integration is complete; site/English deployment and provider effective capacity are separate."
+    }
   },
   "observation": {
-    "status": "technical_intake_complete_implementation_pending",
-    "period": "2026-12-19 dawn",
-    "result": "편집부 두 검수 쌍은 비공개 대기다. 이번에는 기술 차단/연결 계약·용량과 안전한 기존 슬롯을 정했으며 코드나 공개 영문판을 추가하지 않았다."
+    "status": "first_DRB_source_integrated_private_pair_verified_publication_and_remaining_series_open",
+    "period": "2026-12-19 midday",
+    "result": "첫 DRB 연결 구현·집중/독립 시험·정확 생성 원본/출력·실제 최종 후보/용량/보존·브라우저·교정 CI를 확인한 뒤 소스를 main에 인수했다. 영어 PDF는 비공개 검수본이며 공개·실효 공급자 용량/원격 복구와 DQB/DQE/묶음 지원은 남긴다."
   },
   "recovery": {
     "plan_reference": "PUBLICATION_WORKFLOW.md",
     "execution_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
     "result": "아직 새 배포가 없어 롤백/실제 복구는 미실시다. 후보는 기존 단일 경로·최신 공개본/원 bytes·복구 사본을 결속하며 개인 DB 복원과 구분한다."
   },
-  "next_action": "다음12/19 13:30에 P1/보존 재발 근거를 먼저 확인하고 DRB 한 호의 등록·원호 투영·웹/달력 자료/검색·업데이트 자산 소유 계약과 작은 격리 후보를 함께 만든다. 준비되면18:30 독립 검토·12/20 05:30 소스 인수/시리즈별 인계를 조건부로 잇는다. 공개 영문 게재 약속이나 전체 시리즈 완료가 아니다.",
+  "next_action": "오늘12/19 18:30에 최신 P1/보존·새 일반 게시에서0f 코드의 실제 소비와 DRB 준비 상태를 확인한다. 완료한 DRB 구현/전체 후보·시험을 반복하지 않고 독립 가능한 DQB 다음 연결 계약을 같은 일감에서 한정 검토한다. 다음 시리즈의 소스 인수12/20 05:30은 준비 시 조건부이며 B1/관리12/20 재검토와 편집부(AEDAUT)의 개별 게재·미확인 실효 용량/복구 경계를 보존한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "first_DRB_linked_contract_and_private_candidate_planned",
+    "state": "first_DRB_source_integrated_final_private_candidate_verified_next_series_and_public_observation",
     "operating_order": 1,
-    "next_scheduled_step_at": "2026-12-19T13:30:00+09:00",
-    "next_review_at": "2026-12-19T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-19T18:30:00+09:00",
+    "next_review_at": "2026-12-19T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-19T18:30:00+09:00",
     "next_scope_independent_review_target": "2026-12-19T18:30:00+09:00",
     "next_source_integration_target": "2026-12-20T05:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "다음12/19 13:30에 P1/보존 재발 근거를 먼저 확인하고 DRB 한 호의 등록·원호 투영·웹/달력 자료/검색·업데이트 자산 소유 계약과 작은 격리 후보를 함께 만든다. 준비되면18:30 독립 검토·12/20 05:30 소스 인수/시리즈별 인계를 조건부로 잇는다. 공개 영문 게재 약속이나 전체 시리즈 완료가 아니다.",
-    "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
-    "replan_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
-    "replan_reason": "사용자 최신 한영 연결 요청을 P1 뒤 P2 첫 순서로 배정했다. 기존 B1/관리 후속의 원문/검증은 보존하고 다음 재검토를 함께 옮겼다."
+    "scheduled_step": "오늘12/19 18:30에 최신 P1/보존·새 일반 게시에서0f 코드의 실제 소비와 DRB 준비 상태를 확인한다. 완료한 DRB 구현/전체 후보·시험을 반복하지 않고 독립 가능한 DQB 다음 연결 계약을 같은 일감에서 한정 검토한다. 다음 시리즈의 소스 인수12/20 05:30은 준비 시 조건부이며 B1/관리12/20 재검토와 편집부(AEDAUT)의 개별 게재·미확인 실효 용량/복구 경계를 보존한다.",
+    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+    "replan_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+    "replan_reason": "이번13:30구간 안에 최종 검증을 마쳐 기존 조건부12/20 목표보다 먼저 첫 DRB 소스를 인수했다. 다음18:30은 P1/실제 코드 소비/용량 및 다음 DQB 계약으로 잇고 B1/관리 순서와 권한은 유지한다.",
+    "current_scheduled_step_at": "2026-12-19T13:30:00+09:00",
+    "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
+    "scope_independent_review_completed_at": "2026-12-19T05:42:03.222378Z",
+    "next_source_integration_scope": "Conditional next-series source only; do not repeat completed first DRB integration."
   }
 }

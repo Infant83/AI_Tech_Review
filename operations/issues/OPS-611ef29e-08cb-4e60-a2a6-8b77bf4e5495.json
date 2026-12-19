@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 43,
+  "record_version": 44,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-12-18T04:45:02.797542+00:00",
+  "updated_at": "2026-12-19T05:06:33.291180+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -697,12 +697,34 @@
       "next_formal_review_at": "2026-12-19T13:30:00+09:00",
       "next_important_signal_check_at": "2026-12-18T18:30:00+09:00",
       "original_20261205_missed_goal_preserved": true
+    },
+    "previous_current_reference_before_20261219_midday": {
+      "revision": "d0f1b340157bffc9d9499f178f497d038f975fe4",
+      "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
+      "pointers": [
+        "/verification",
+        "/observation",
+        "/schedule",
+        "/next_action"
+      ]
+    },
+    "formal_planning_review_20261219_midday": {
+      "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+      "reviewed_at": "2026-12-19T05:01:36.633962+00:00",
+      "public_source": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
+      "scope": "Bounded current-field reassessment using saved L035 normal source/job/small-validation and publisher proof, known mail and provider metadata. No new device/Google Console/security-context/original PDF/historical policy-input proof.",
+      "result": "L035 정상 게시와 DRB 소비자 메타데이터 회귀는 통계 API/외부 독자 분류·누적치·관리 프로필·청구의 새 측정이 아니다. 기존12/4 측정 범위와 미확인을 유지한다.",
+      "new_direct_completion_evidence": false,
+      "status_priority_owner_authority_and_unfinished_scope_preserved": true,
+      "next_formal_review_at": "2026-12-20T13:30:00+09:00",
+      "next_important_signal_check_at": "2026-12-19T18:30:00+09:00",
+      "original_20261205_missed_goal_preserved": true
     }
   },
   "observation": {
-    "status": "12/18 정식 재평가: 원래 미완료 범위의 새 직접 완료 근거 없음",
-    "period": "2026-12-18 13:30 KST formal planning reassessment",
-    "result": "새 정상 게시와 목록 추가는 통계 API/독자 분류의 새 측정이 아니다.12/4 세GET·presence180/limited:false와 미추출 누적치·외부 사람/관리 프로필/계정 청구 미확인을 유지한다.",
+    "status": "12/19 정식 재평가: 원 미완료 범위의 새 직접 완료 근거 없음",
+    "period": "2026-12-19 13:30 KST formal planning reassessment",
+    "result": "L035 정상 게시와 DRB 소비자 메타데이터 회귀는 통계 API/외부 독자 분류·누적치·관리 프로필·청구의 새 측정이 아니다. 기존12/4 측정 범위와 미확인을 유지한다.",
     "handoff_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "result": "15시 최소 기능 근거 검토 뒤 공개 전체/갱신/알림 카탈로그 raw bytes와 공유 피드백의 새 delta가 없다. 기존 정상 API/한영 근거를 재사용해 API/브라우저 검사를 반복하지 않았고 실사용/실기기 관찰을 유지한다."
@@ -756,7 +778,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "통계 최소 배포·기존 실제 CI 근거는 유지한다. 새 독자 이용/분류·실기기 근거는 없으며 같은 catalog의 목록 수를 이용/수신 증거로 만들지 않는다.",
@@ -831,31 +853,31 @@
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "12/18 정식 계획 재평가: 새 정상 게시와 목록 추가는 통계 API/독자 분류의 새 측정이 아니다.12/4 세GET·presence180/limited:false와 미추출 누적치·외부 사람/관리 프로필/계정 청구 미확인을 유지한다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
+  "next_action": "12/19 정식 계획 재평가: L035 정상 게시와 DRB 소비자 메타데이터 회귀는 통계 API/외부 독자 분류·누적치·관리 프로필·청구의 새 측정이 아니다. 기존12/4 측정 범위와 미확인을 유지한다. 원 상태·P·담당·권한과 미완료 범위를 유지한다. 다음 정식 검토는12/20 13:30, 중요한 새 신호는오늘18:30 기존 회차에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_usage_observation",
-    "next_scheduled_step_at": "2026-12-19T13:30:00+09:00",
-    "next_review_at": "2026-12-19T13:30:00+09:00",
-    "scheduled_step": "12/18 정식 계획 재평가: 새 정상 게시와 목록 추가는 통계 API/독자 분류의 새 측정이 아니다.12/4 세GET·presence180/limited:false와 미추출 누적치·외부 사람/관리 프로필/계정 청구 미확인을 유지한다. 상태·우선순위·담당·권한과 기존 미완료 범위를 유지한다. 다음 정식 검토는 기존12/19 13:30이며, 새 중요 신호는 오늘18:30에 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
+    "next_scheduled_step_at": "2026-12-20T13:30:00+09:00",
+    "next_review_at": "2026-12-20T13:30:00+09:00",
+    "scheduled_step": "12/19 정식 계획 재평가: L035 정상 게시와 DRB 소비자 메타데이터 회귀는 통계 API/외부 독자 분류·누적치·관리 프로필·청구의 새 측정이 아니다. 기존12/4 측정 범위와 미확인을 유지한다. 원 상태·P·담당·권한과 미완료 범위를 유지한다. 다음 정식 검토는12/20 13:30, 중요한 새 신호는오늘18:30 기존 회차에서 먼저 확인한다. 원12/5 미수행 목표를 완료로 소급하거나 같은 검사·배포·테스트 푸시를 반복하지 않는다.",
     "implementation_start_target": "2026-11-15T11:00:00+09:00",
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
     ],
-    "replan_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
-    "replan_reason": "기존13:30 정식 장기 지연 재평가다. 새 한정 게시/메일/provider 근거를 기존 미완료 조건과 구분해 상태/P/담당/권한은 유지하고 다음 정식 검토와 더 이른 중요 신호 검토만 재배정했다.",
+    "replan_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+    "replan_reason": "기존 정식 장기 지연 검토에서 새 L035 정상 게시·메일/provider 범위를 원 미완료 조건과 구분하고 상태/P/담당/권한은 유지하며 다음 정식 검토와 더 이른 중요 신호 시각만 재배정했다.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20261218T042705Z-785f75ea-2821-4d7b-b7a3-22c2402111ab.md",
+    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
     "technical_delivery_complete": true,
-    "next_review_if_no_new_evidence": "2026-12-19T13:30:00+09:00",
-    "planning_reassessment_at": "2026-12-18T04:45:02.797542+00:00",
+    "next_review_if_no_new_evidence": "2026-12-20T13:30:00+09:00",
+    "planning_reassessment_at": "2026-12-19T05:01:36.633962+00:00",
     "historical_minimum_delivery_complete": true,
-    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-18T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-20T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-19T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
@@ -868,6 +890,11 @@
     },
     "previous_planning_reference_before_20261218_midday": {
       "revision": "6f165dc03ccdb608216246e89dd4695106dce7a1",
+      "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
+      "pointer": "/schedule"
+    },
+    "previous_planning_reference_before_20261219_midday": {
+      "revision": "d0f1b340157bffc9d9499f178f497d038f975fe4",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
       "pointer": "/schedule"
     }

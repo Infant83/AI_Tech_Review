@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 48,
+  "record_version": 49,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-18T20:37:39.472614+00:00",
+  "updated_at": "2026-12-19T05:53:48.473699+00:00",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -67,7 +67,8 @@
     "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
     "operations/runs/20261205T203326Z-824a8166-976a-4194-b9b4-3f34f75eba09.md",
     "operations/runs/20261206T043314Z-ff1eaa80-9218-4fcb-80a6-395e3a77aeb5.md",
-    "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md"
+    "operations/runs/20261214T203930Z-82d2de08-13f4-404c-979d-b29b330ace3a.md",
+    "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md"
   ],
   "limitations": [
     "This was a precommit local admission failure; no CI or live outage occurred.",
@@ -430,7 +431,7 @@
     }
   },
   "verification": {
-    "status": "current21bf_active99374_head626_bilingual_candidate_cost_pending",
+    "status": "current_public3edd_verified_DRB_source0f_integrated_private_candidate_verified_publication_capacity_pending",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -451,9 +452,9 @@
       "operations/runs/20261208T092822Z-d1538143-5de7-45e1-a80f-9403f8f9265a.md"
     ],
     "remaining_limits": [
-      "현재21bf active v5 99,374B·100,000B 상한 여유626B, 98,000B 재평가 기준 초과1,374B다. 기존 일반v4max99,958B는 별도 값이다.",
-      "새 한영 DRB 연결 후보의 실제 검색 gzip·초기/달력·전체 증분·동등성은 아직 검증하지 않았다.",
-      "실제 기기 지연/런타임·장기 성장과 전체 provider quota/청구는 이번 읽기 근거가 아니다."
+      "현재 정상 공개3edd active v5 99,565B·100,000B 상한 여유435B이며 98,000B 재평가 기준 초과1,565B다. 동결 일반v4 max99,958B와 구분한다.",
+      "첫 DRB 한영 소스233ae298의 로컬 검사/독립 근거와 선택 CI50447258666의05:13 진행 중 상태를 구분한다. 별도 비공개 한영 후보의 실제 v2 달력·전체 순증분/보존·브라우저는 이 체크포인트에서 미완료다.",
+      "실제 기기 지연·장기 성장과 provider 실제 사용량/실효 quota·청구는 미확인이다. 기존 검색/초기·지연 한도를 완화하거나 자료를 누락하지 않는다."
     ],
     "recurrence_review_20261128": {
       "run_reference": "operations/runs/20261128T043554Z-7f61fe77-1c30-43a3-82a7-dc4e0eedc902.md",
@@ -1783,13 +1784,130 @@
       "active_v5_gzip_bytes": 99374,
       "hard_headroom_bytes": 626,
       "publisher_evidence": ".automation/writing-reviews/legacy-refresh/2026-12-19-quasi-riemann/publication-completion.json"
+    },
+    "previous_current_reference_before_20261219_midday": {
+      "revision": "d0f1b340157bffc9d9499f178f497d038f975fe4",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointers": [
+        "/verification/status",
+        "/observation/status",
+        "/observation/period",
+        "/observation/result",
+        "/observation/run_reference",
+        "/next_action",
+        "/verification/remaining_limits",
+        "/schedule"
+      ]
+    },
+    "midday_20261219_DRB_candidate": {
+      "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+      "source_base": "d0f1b340157bffc9d9499f178f497d038f975fe4",
+      "current_normal": {
+        "source": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
+        "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50419406799",
+        "attempt": 1,
+        "jobs_checked_at": "2026-12-19T04:31:19.276363Z",
+        "validation_checked_at": "2026-12-19T04:31:21.093321Z",
+        "four_jobs_success": true,
+        "required14_steps_success": true,
+        "one_source_bound_validation_ZIP_verified": true,
+        "validation_ZIP_bytes": 8167,
+        "scope": "Exact normal L035 CI/job/small-validation proof and saved publisher completion reused. No new local PDF/body/browser or physical-device test."
+      },
+      "active_v5_gzip_bytes": 99565,
+      "hard100000_headroom_bytes": 435,
+      "frozen_v4_max_gzip_bytes": 99958,
+      "initial_max_gzip_bytes": 69143,
+      "calendar_deferred_gzip_bytes": 38038,
+      "cold_initial_plus_calendar_gzip_bytes": 107181,
+      "first_DRB_feature": {
+        "source": "233ae298d81dfe03065b67510cfb7c99345732a3",
+        "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50447258666",
+        "attempt": 1,
+        "status": "completed",
+        "checked_at": "2026-12-19T05:19:45Z",
+        "conclusion": "failure",
+        "local_Python_tests_passed": 272,
+        "local_JS_tests_passed": 21,
+        "independent_methods_passed": 5,
+        "independent_subcases_passed": 14,
+        "exact_CI_terminal_verified": true,
+        "exact_CI_jobs_or_artifact_checked": true,
+        "source_main_integrated": false,
+        "public_English_registration_or_deployment": false,
+        "private_pair_payload_browser": "C2 technical candidate and22 browser checks passed; path-refusal harness gap retained, then fresh corrected C3 candidate generated.",
+        "scope": "Local implementation/checked display-only data and finite tests are not exact-CI terminal/ZIP, private-pair budget/browser or production readiness.",
+        "failure": "Generated briefings.js changed without matching readable source and pinned semantic-AST printer proof.",
+        "corrected_source": "0f1358a2aefac007303a33cf6276054e8e811190",
+        "validation_ZIP_checked": false,
+        "failure_resolution": "Direct corrected source0f passed exact14/ZIP, final pair/browser and source-only main integration; original233 attempt remains failure."
+      },
+      "limits_unchanged": true,
+      "corrected_DRB_feature": {
+        "source": "0f1358a2aefac007303a33cf6276054e8e811190",
+        "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50449244458",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "jobs_checked_at": "2026-12-19T05:49:52.616053Z",
+        "validation_checked_at": "2026-12-19T05:50:15.937458Z",
+        "terminal_verified": true,
+        "required14_and_smallZIP_verified": true,
+        "small_ZIP_bytes": 8189,
+        "small_ZIP_SHA256": "59be0e588dabbea53bfc5de16539380c1b57040c243363e6f4c2e2e30db62c1c",
+        "nonmain_production3_expected_skip": true,
+        "Pages_upload_expected_skip": true,
+        "source_main_integrated": true,
+        "source_integrated_at": "2026-12-19T05:51:24.017686+00:00",
+        "public_English_registration_or_deployment": false,
+        "source_printed_AST_pairs": 15,
+        "other_printed_pairs_unchanged": 14,
+        "targeted_print_manifest_test": "PASS",
+        "corrected_runtime_JS_tests_passed": 21,
+        "CI_code_only_initial_max_gzip_bytes": 69690,
+        "CI_code_only_deferred_calendar_gzip_bytes": 38038,
+        "CI_code_only_cold_max_gzip_bytes": 107728,
+        "CI_code_only_preseal_logical_bytes": 1068357145,
+        "scope": "Exact nonmain source CI uses the normal272 registrations without the private English input. The linked-pair native/browser/payload proof is a separate actual local candidate. Source main integration is complete; site/English deployment and provider effective capacity are separate."
+      },
+      "final_private_DRB_candidate": {
+        "status": "PASS_hard_budgets_and_preservation_provider_capacity_unconfirmed",
+        "source_commit": "0f1358a2aefac007303a33cf6276054e8e811190",
+        "baseline_public_source": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
+        "active_search_gzip_bytes": 99565,
+        "hard_headroom_bytes": 435,
+        "initial_max_gzip_bytes": 69689,
+        "deferred_calendar_gzip_bytes": 38074,
+        "cold_initial_plus_calendar_max_gzip_bytes": 107763,
+        "full_candidate_preseal_bytes": 1069300594,
+        "seal_bytes": 1649753,
+        "full_candidate_bytes_including_seal": 1070950347,
+        "baseline_public_bytes_including_seal": 1069999754,
+        "full_candidate_increment_bytes": 950593,
+        "English_file_bytes": 815187,
+        "seal_SHA256": "670f779cc309b76dcfe85bc65e42f6a9a9da50bfd0eabb044ba492916f112a1d",
+        "artifact_files_without_seal": 3216,
+        "provider_effective_quota_and_actual_usage": "unconfirmed",
+        "private_pair_remote_recovery": "not_uploaded_or_tested",
+        "public_English_activation": false,
+        "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+        "prior_PDF_raw_hashes_exact": 437,
+        "prior_archive_records_exact": 272,
+        "logical_update_issues": 267,
+        "unchanged_issues": 266,
+        "new_issues": 0,
+        "push_catalog_articles_exact": 121,
+        "search_assets_exact": 6,
+        "browser_status": "PASS15_C3_actual390_KO_EN_and_preboot_path_refusal;C2_1440_and_hash_refusal_reused_with_strict_AST_equivalence",
+        "source_main_integrated": true
+      }
     }
   },
   "observation": {
-    "status": "current21bf_active99374_head626_bilingual_candidate_cost_pending",
-    "period": "2026-12-19 dawn",
-    "result_scope": "Exact normal-publication active-cost report and preserved metadata; no new runtime/device/performance claim.",
-    "result": "실제 HTTPS21bf source를 확인해 게시 담당의99,374B 활성 v5/하드여유626B·동결v4 max99,958B 근거를 인수했다. 이전6f보다465B 늘었으나 상한 초과/새 검색 장애는 관찰하지 않았다. 한영 두 PDF 합은 검색/전체 후보 증분이나 provider 여유가 아니다.",
+    "status": "current3edd_active99565_head435_first_DRB_local_candidate_exact_CI_pending",
+    "period": "2026-12-19 midday",
+    "result_scope": "Normal-source evidence is separate from the pending feature checkpoint; no provider quota, phone/network speed or new English publication claim.",
+    "result": "정상 공개3edd와 C2 생성 계보 실패·교정0f의 정확14/소형ZIP 성공을 구분했다. 최종 실제 한영 후보·예산·보존·15브라우저 및20독립 메타데이터 검증 뒤0f 소스만 main에 인수했다. 공개 사이트/영문은 배포하지 않았고 실제 quota/새 쌍의 원격 복구는 미확인이다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -1834,7 +1952,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
+    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -1904,22 +2022,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "13:30 새 P1/CI 재발 근거 뒤 한영 DRB 전체 후보의 활성 검색·초기/지연 경로·원호/순증분을 기존 상한으로 검증한다. 같은 실패한 원형 실험·상한 완화·자료 누락으로 통과시키지 않는다.",
+  "next_action": "오늘12/19 18:30에 최신 P1/보존·새 일반 게시에서0f 코드의 실제 소비와 DRB 준비 상태를 확인한다. 완료한 DRB 구현/전체 후보·시험을 반복하지 않고 독립 가능한 DQB 다음 연결 계약을 같은 일감에서 한정 검토한다. 다음 시리즈의 소스 인수12/20 05:30은 준비 시 조건부이며 B1/관리12/20 재검토와 편집부(AEDAUT)의 개별 게재·미확인 실효 용량/복구 경계를 보존한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "capacity_P1_before_first_bilingual_DRB_candidate",
-    "current_scheduled_step_at": "2026-12-19T05:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-19T13:30:00+09:00",
-    "next_review_at": "2026-12-19T13:30:00+09:00",
+    "state": "first_DRB_source_integrated_final_private_pair_verified_next_normal_observation_and_next_series",
+    "current_scheduled_step_at": "2026-12-19T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-19T18:30:00+09:00",
+    "next_review_at": "2026-12-19T18:30:00+09:00",
     "next_step_provisional": false,
-    "scheduled_step": "13:30 새 P1/CI 재발 근거 뒤 한영 DRB 전체 후보의 활성 검색·초기/지연 경로·원호/순증분을 기존 상한으로 검증한다. 같은 실패한 원형 실험·상한 완화·자료 누락으로 통과시키지 않는다.",
-    "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
-    "replan_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
-    "replan_reason": " 새한영 요청과 새 공개/보존 재발을 연결해 P1을 유지하고13:30 후보 선행 점검으로 조정했다.",
-    "next_planning_reassessment_at": "2026-12-19T13:30:00+09:00",
+    "scheduled_step": "오늘12/19 18:30에 최신 P1/보존·새 일반 게시에서0f 코드의 실제 소비와 DRB 준비 상태를 확인한다. 완료한 DRB 구현/전체 후보·시험을 반복하지 않고 독립 가능한 DQB 다음 연결 계약을 같은 일감에서 한정 검토한다. 다음 시리즈의 소스 인수12/20 05:30은 준비 시 조건부이며 B1/관리12/20 재검토와 편집부(AEDAUT)의 개별 게재·미확인 실효 용량/복구 경계를 보존한다.",
+    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+    "replan_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+    "replan_reason": "정확 교정 소스CI·최종 후보/독립 검증이 이번13:30구간에 완료되어 기존 조건부 목표보다 먼저 DRB 소스를 인수했다. 다음 기존18:30은 실제 소비/용량·다음 시리즈로 잇고 같은 DRB 구현은 반복하지 않는다.",
+    "next_planning_reassessment_at": "2026-12-19T18:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "Current21bf publisher cost/source receipt reused; no search codec or runtime test.",
+    "current_scheduled_step_scope": "Completed first DRB source0f integration; public3edd unchanged, final private pair is verified separately.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -1927,7 +2045,7 @@
       "next_planning_reassessment_at": "2026-12-15T13:30:00+09:00",
       "scheduled_step": "기존12/15 13:30에 새 CI·게시·캐시와 active v5 성장을 관찰해 우선순위를 재평가한다. active98,000B 검토선/100,000B hard와 동결v4 max를 구분한다. 새 이상이 없으면 관리 입력 consumer·미수행 주간 구조 검토를 기존 순서로 잇는다. 실기기/다른 엔진·장기 성장/전체 저장 경고는 남기고 동일 빌드/게시를 반복하지 않는다."
     },
-    "planning_reassessment_at": "2026-12-18T20:37:39.472614+00:00",
+    "planning_reassessment_at": "2026-12-19T05:18:09.141798+00:00",
     "previous_current_schedule_before_20261217_dawn": {
       "revision": "273a0cd26746f55bdecf7b9c149c980e226d1e5b",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
@@ -1937,7 +2055,11 @@
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
-    }
+    },
+    "next_source_integration_target": "2026-12-20T05:30:00+09:00",
+    "downstream_targets_condition": "Conditional on exact source CI and remaining finite private-candidate checks; not an English publication or whole-series completion promise.",
+    "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
+    "next_source_integration_scope": "Conditional next-series source only; first DRB source is already integrated."
   },
   "historical_tuple_v2_acceptance_criteria": [
     "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",
