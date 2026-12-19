@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 111,
+  "record_version": 112,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-12-19T09:59:55.955760+00:00",
+  "updated_at": "2026-12-19T20:48:03.734456+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -98,7 +98,8 @@
   ],
   "change": {
     "commits": [
-      "7dc9b921ac5d527fd0489ce73e4f25434155e1b0"
+      "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
+      "5c7569932f1e0b30731cb542f2edff34d679210b"
     ],
     "candidate_reference": null,
     "deployment_reference": null,
@@ -107,10 +108,17 @@
       "branch": "codex/bilingual-dqb-20261219",
       "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
       "kind": "feature_source_only_CI_pending_not_main_or_site_deployed"
+    },
+    "DQB_source_integration": {
+      "commit": "5c7569932f1e0b30731cb542f2edff34d679210b",
+      "verified_feature_source": "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
+      "checked_at": "2026-12-19T20:38:36.341140+00:00",
+      "run_reference": "operations/runs/20261219T203005Z-28efd817-b12c-4c46-bad7-1af66ddaa6f1.md",
+      "kind": "source_only_independent_merge_exact12code_60publisher_paths_no_site_deployment"
     }
   },
   "verification": {
-    "status": "DRB_source_integrated_DQB_local_candidate_verified_exact_CI_and_main_integration_pending",
+    "status": "DQB_source_integrated_current_public_bfe_P1_search_headroom25_unresolved",
     "checks": [
       "최초 점검: 최근 메일 4통 재검색 결과 동일·다음 페이지 없음",
       "최초 점검: 독립 Actions 조사: 실패 attempt 4건과 메일 4건 일치, 관련 내용의 후속 성공·현재 공개 계보 확인",
@@ -2148,58 +2156,66 @@
       }
     },
     "current_candidate": {
-      "status": "PASS_hard_budgets_and_preservation_provider_capacity_unconfirmed",
-      "checked_at": "2026-12-19T09:50:22.051404+00:00",
-      "source_commit": "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
-      "baseline_public_source": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
-      "active_search_gzip_bytes": 99565,
-      "hard_headroom_bytes": 435,
-      "initial_max_gzip_bytes": 69729,
-      "deferred_calendar_gzip_bytes": 38093,
-      "cold_initial_plus_calendar_max_gzip_bytes": 107822,
-      "full_candidate_preseal_bytes": 1069818046,
-      "seal_bytes": 1650455,
-      "full_candidate_bytes_including_seal": 1071468501,
-      "baseline_public_bytes_including_seal": 1069999754,
-      "full_candidate_increment_bytes": 1468747,
-      "English_raw_bytes": 1321805,
-      "seal_SHA256": "1220f1892d289aac745db253c35028521de84194d1166ce77e4b6c6a1c8a913f",
-      "generated_client_SHA256": "86ade02ce7b2346ba5ec22d42a889cac857591e71c63d53fdb4fb96e6b3e31f0",
-      "calendar_v2_SHA256": "bd3c5845cf1854f73b93959194a75cf9217c03791f6b23bb16d1bdb40b0b8d0a",
-      "calendar_v2_bytes": 125539,
-      "retained_v1_raw_bytes": 125212,
-      "retained_v1_SHA256": "5aeb792f6d96c9eeeb91a9b36210ebb46a66544226062af49ccd0837acc37a2a",
-      "artifact_files_without_seal": 3217,
-      "provider_effective_quota_and_actual_usage": "unconfirmed",
-      "private_pair_remote_recovery": "not_uploaded_or_tested",
-      "public_English_activation": false,
-      "prior_archive_records_exact": 272,
-      "prior_PDF_raw_hashes_exact": 437,
-      "search_assets_exact": 6,
-      "logical_issues": 267,
-      "unchanged_issues": 265,
-      "updated_same_parents": [
-        "archive:2026-12-17-daily-research-brief",
-        "archive:2026-12-18-daily-quantum-brief"
+      "status": "DQB_source_integrated_current_public_P1_search_capacity_open",
+      "verified_feature_source": "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
+      "integrated_source_merge": "5c7569932f1e0b30731cb542f2edff34d679210b",
+      "exact_feature_CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50472013914",
+      "feature_CI_required14_and_smallZIP": "PASS",
+      "feature_CI_smallZIP_bytes": 8182,
+      "exact_merge_head_CI_claim": false,
+      "source_only_integration": true,
+      "source_integrated_at": "2026-12-19T20:38:36.341140+00:00",
+      "validated_code_test_files_exact": 12,
+      "latest_publisher_paths_exact": 60,
+      "README_documentary_additions_preserved": true,
+      "current_public_source": "bfe6f297bfb1467d3aa72ef3fc45f341b94c1d39",
+      "current_normal_CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50512486302",
+      "current_normal4_and_required14_smallZIP": "PASS",
+      "current_active_search_gzip_bytes": 99975,
+      "current_hard_headroom_bytes": 25,
+      "current_review_excess_bytes": 1975,
+      "current_public_preseal_bytes": 1067342383,
+      "current_seal_bytes": 1653157,
+      "current_public_total_bytes_including_seal": 1068995540,
+      "current_archive_records": 274,
+      "current_logical_update_records": 269,
+      "current_catalog_articles": 121,
+      "current_pdf_asset_metadata_count": 441,
+      "current_initial_max_gzip_bytes": 69673,
+      "current_deferred_calendar_gzip_bytes": 38500,
+      "current_cold_max_gzip_bytes": 108173,
+      "DRB0f_normal_consumption": "source ancestry and public sealedruntime binding verified; independent directclient body403, publisher proof reused",
+      "DQB_current_public_runtime_consumption": "not_yet_observed",
+      "saved_private_pair_proofs": "Reused completed7dc/3edd-baseline274physical/267logical/2paired proof; not current bfe artifact or quota.",
+      "current_new_finite_P1_probes": [
+        {
+          "method": "ASCII JSON spelling",
+          "current_public_source": "bfe6f297bfb1467d3aa72ef3fc45f341b94c1d39",
+          "complete_closure_gzip": 103428,
+          "baseline_closure_gzip": 99975,
+          "increase_bytes": 3453,
+          "typed13_UTF16_record_order_exact": true,
+          "records": 244,
+          "new_runtime_or_source_edits": 0,
+          "adopted": false
+        },
+        {
+          "method": "All-literal existing v3 cells under fixedLZMA6",
+          "current_public_source": "bfe6f297bfb1467d3aa72ef3fc45f341b94c1d39",
+          "complete_closure_gzip": 103823,
+          "baseline_closure_gzip": 99975,
+          "increase_bytes": 3848,
+          "typed13_UTF16_record_order_exact": true,
+          "records": 244,
+          "new_runtime_or_source_edits": 0,
+          "adopted": false
+        }
       ],
-      "new_issue_records": 0,
-      "push_catalog_exact": 121,
-      "private_HTML_controls_exactly_bound": 4,
-      "physical_archive_entries": 274,
-      "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
-      "source_integrated": false,
-      "public_deployed": false,
-      "CI": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50472013914",
-      "CI_status": "in_progress_at_2026-12-19T09:57:26Z_required14_smallZIP_unverified",
-      "CI_scope": "Exact nonmain source normal272 registrations; local274 cumulative private pair artifact is a separate proof.",
-      "browser_checks": 18,
-      "independent_methods": 4,
-      "independent_synthetic_scenarios": 14,
-      "focused_Python_unique_methods": 254,
-      "initial_import_errors_then_only_two_targeted_successes": 2,
-      "JavaScript_cases": 24,
-      "metadata_gate_checks": 26,
-      "limits": "ExactCI completion/14/ZIP and main integration pending; provider quota/usage, unpublished pair remote recovery and other-series contracts open. No new science/real account notes/device/privateDB restore."
+      "public_English_activation": false,
+      "provider_effective_quota_and_usage": "unconfirmed",
+      "private_pair_remote_recovery": "not_uploaded_or_tested",
+      "new_site_deployment": false,
+      "run_reference": "operations/runs/20261219T203005Z-28efd817-b12c-4c46-bad7-1af66ddaa6f1.md"
     },
     "own_history_observation_candidate_20261216": {
       "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
@@ -2485,7 +2501,7 @@
         "/next_action"
       ]
     },
-    "current_candidate_scope": "NewDQB contract/cumulative private candidate verified locally; same exact CI remains in progress and is not a PASS. Existing0f DRB source remains integrated; new7dc source is feature only. Site/English publication and effective capacity remain separate.",
+    "current_candidate_scope": "Exact7dc code CI and saved private3edd pair proofs were reused; merged code12 remain exact and60 latestpublisher paths preserved. Currentbfe normal delivery/cost is independently verified. SourceM-only integration is not exactM CI/artifact/deployment or English publication.",
     "dawn_20261219": {
       "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
       "full_API_at": "2026-12-18T20:29:56.213853Z",
@@ -2727,10 +2743,31 @@
       "new_services_permissions_or_schedules": 0
     },
     "current_remaining_limits": [
-      "Exact source CI still in progress at09:57:26Z; required14/smallZIP and main integration unverified.",
-      "Actual public source3edd has not consumed source0f/7dc in a new ordinary publication; English remains private.",
-      "Effective provider quota/usage and unpublished pair remote recovery unconfirmed; DQE/course contracts and real-device/account/DB/science validation not completed."
-    ]
+      "Current active search has25B hard headroom; no P1 efficiency candidate adopted and future growth remains urgent.",
+      "Actual publicbfe has consumedDRB0f, not yet the integratedDQB runtime. M exact-headCI/deployment not claimed.",
+      "Prepared English, actual provider quota/usage and private-pair remote recovery remain unconfirmed/unpublished.",
+      "DQE problem/answer/deep-link contract and Aug22 PDF-only DQB input need their own bounded checks; no invented summary or blanket body/link replacement."
+    ],
+    "previous_current_reference_before_20261220_dawn": {
+      "revision": "5c7569932f1e0b30731cb542f2edff34d679210b",
+      "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
+      "record_version": 111,
+      "scope": "Previous current candidates/status/schedule and original source-CI failure history retained at exact pre-record source tree."
+    },
+    "previous_current_candidate_before_DQB_main_integration_reference": {
+      "revision": "5c7569932f1e0b30731cb542f2edff34d679210b",
+      "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
+      "pointer": "/verification/current_candidate"
+    },
+    "dawn_20261220": {
+      "run_reference": "operations/runs/20261219T203005Z-28efd817-b12c-4c46-bad7-1af66ddaa6f1.md",
+      "same_prior_CI": "completed_success_attempt1_required14_and_ZIP_verified",
+      "main_source_integration": "5c7569932f1e0b30731cb542f2edff34d679210b",
+      "current_P1_search": "99975B/head25B_hardpass_not_outage",
+      "two_finite_new_current_probes": "rejected_no_source_adoption",
+      "no_completed_pair_rebuild_or_retest": true,
+      "new_DQE_and_old_DQB_handoff": "new private inputs only; no synthetic summary/body/science/publication adopted"
+    }
   },
   "monitoring_baseline": {
     "last_successful_mail_check_at": "2026-12-19T05:45:49Z",
@@ -3319,9 +3356,9 @@
     "current_public_source_revision": "3edd0d2364d699a25ef21fc188e66e2ce3022605"
   },
   "observation": {
-    "status": "public3edd_unchanged_DQB_local_candidate_verified_exact_CI_and_integration_pending",
-    "period": "2026-12-19 evening",
-    "result": "새 DQB 연결 계약과 누적 DRB·DQB 후보의 기존437PDF/272등록/검색6·원267호(265동일/2같은호개정)/catalog121을 보존하고 실제 브라우저18·독립 메타데이터26을 확인했다. 정확7dc CI는09:57:26Z에도 진행 중이므로 필수14/소형ZIP·main 인수는 다음 기존05:30으로 인계한다. 09:57:22Z 확인 main9418/공개3edd·영문 게재0과 미확인 quota/원격 복구를 구분한다.",
+    "status": "DQB_source_integrated_bfe_public_verified_P1_25B_current_risk",
+    "period": "2026-12-20 dawn",
+    "result": "같은7dc CI 성공/필수14·소형ZIP과 최신caf1 병합의 독립 보존을 확인해M5c 소스만 main에 인수했다. 새 정상3건/공개bfe와99,975B·여유25B는 별도로 확인했고, 두 새 표현 실험은 더 커져 기각했다. 사이트·영문 게재0, 실제quota·비공개 쌍 원격 복구 미확인과 P1후속 재배정을 구분한다.",
     "concurrent_drb_publication": {
       "checked_at": "2026-11-13T02:44:33.722384Z",
       "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43353879664",
@@ -3540,9 +3577,9 @@
       "replay": "not_printed"
     },
     "last_successful_checks": {
-      "mail_full_search_and_safe_metadata_reconciliation": "2026-12-19T09:29:21Z",
-      "mail_fresh_searches_completed": "2026-12-19T09:28:49Z",
-      "full_actions_created_window": "2026-12-19T09:28:51.609144Z",
+      "mail_full_search_and_safe_metadata_reconciliation": "2026-12-19T20:31:34.129Z",
+      "mail_fresh_searches_completed": "2026-12-19T20:30:05.000Z",
+      "full_actions_created_window": "2026-12-19T20:30:27.671983Z",
       "new_L024_jobs": "2026-12-03T09:31:59.683258Z",
       "new_DQB_jobs": "2026-12-03T09:32:00.365772Z",
       "new_translation_grouping_jobs": "2026-12-03T09:32:01.323397Z",
@@ -3581,7 +3618,7 @@
       "own_printer_source_selected_CI": "2026-12-05T05:14:16.473354Z",
       "own_printer_source_small_validation": "2026-12-05T05:14:18.268181Z",
       "own_printer_source_filtered_recovery": "2026-12-05T05:14:18.635645Z",
-      "mail_completion_time_scope": "Search through09:28:49Z/end, reconciliation09:29:21Z,3known/body0/new0/mutations0. Newfeature targetedstatus does not advance completeActions window or jobs/ZIP proof.",
+      "mail_completion_time_scope": "48h overlap fromlast09:28:49 through20:30:05Z/end;3known metadata/body0/new0/mutations0. Targetednewsource/normaljobsZIP clocks do not advance fullAPI or mail.",
       "new_normal_jobs": "2026-12-19T04:31:19.276363Z",
       "current_search_asset_bytes": "2026-12-19T04:31:21.093321Z",
       "selected_current_public_content": "2026-12-17T04:38:54.089460Z",
@@ -3593,7 +3630,7 @@
       "mail_GSC_queries": "2026-12-18T04:36:53.590Z",
       "own_readonly_evidence_CI": "2026-12-08T05:28:01Z",
       "current_search_validation_ZIP_scope": "Direct ADOPT normal3edd ZIP8167B/source/CRC verified04:31:21Z. This is not a terminal check or ZIP for feature233; all earlier selected validation clocks remain historical.",
-      "full_Actions": "2026-12-19T09:28:51.609144Z",
+      "full_Actions": "2026-12-19T20:30:27.671983Z",
       "new_attempt_jobs": "2026-12-18T20:30:48.212500Z",
       "active": "2026-12-18T20:29:55.884902Z",
       "remote_main_API": "2026-12-19T04:27:47.452492Z",
@@ -3613,7 +3650,7 @@
       "stable_release_raw_readback": "2026-12-18T20:31:49.356940+00:00",
       "own_active_report_CI": "2026-12-17T21:04:44Z",
       "own_active_report_validation": "2026-12-17T21:05:45.108945Z",
-      "remote_main_git_source_integration": "2026-12-19T05:51:24.017686+00:00",
+      "remote_main_git_source_integration": "2026-12-19T20:38:36.341140+00:00",
       "new_DQB_jobs_20261218": "2026-12-18T04:31:34.285169Z",
       "own_admin_return_boundary_CI_status_check": "2026-12-18T09:34:50.434961Z",
       "remote_main_git_source_integration_scope": "Historical ADOPT189 source/ed714 record integrations09:38/09:39 retained; currentmain54e REST20:29:56 check is separate. No new ADOPTintegration thisdawn.",
@@ -3627,7 +3664,11 @@
       "own_DRB_candidate_status": "2026-12-19T05:49:05.594596Z",
       "own_DRB_candidate_jobs": "2026-12-19T05:49:52.616053Z",
       "own_DRB_candidate_validation": "2026-12-19T05:50:15.937458Z",
-      "own_DQB_candidate_status_only": "2026-12-19T09:57:26.098456Z"
+      "own_DQB_candidate_status_only": "2026-12-19T09:57:26.098456Z",
+      "own_DQB_candidate_jobs": "2026-12-19T20:31:01.919122Z",
+      "own_DQB_candidate_validation": "2026-12-19T20:31:29.662537Z",
+      "latest_normal_bfe_jobs": "2026-12-19T20:32:12.465768Z",
+      "latest_normal_bfe_validation": "2026-12-19T20:32:14.167100Z"
     },
     "checkpoint_20261117_15": {
       "run_reference": "operations/runs/20261117T060508Z-a6fd37f5-bcd3-4950-a792-62e8dc7268eb.md",
@@ -5255,6 +5296,32 @@
       "old_retention_same_input_recovery": "unconfirmed",
       "new_exact_source_CI": "in_progress",
       "no_repeated_whole_history": true
+    },
+    "dawn_20261220_delta": {
+      "run_reference": "operations/runs/20261219T203005Z-28efd817-b12c-4c46-bad7-1af66ddaa6f1.md",
+      "full_API_completed_at": "2026-12-19T20:30:27.671983Z",
+      "API_rows": 17,
+      "prior_exact_rows_reused": 13,
+      "new_rows": 4,
+      "new_normal_publications": 3,
+      "previous_pending_feature_now_success": 1,
+      "new_failure_or_active": 0,
+      "mail_coverage_end_at": "2026-12-19T20:30:05.000Z",
+      "mail_reconciliation_at": "2026-12-19T20:31:34.129Z",
+      "mail_known_notices": 3,
+      "mail_new_notices": 0,
+      "mail_body_reads": 0,
+      "new_feedback_or_security_changes": 0,
+      "keep3_sources": [
+        "bfe6f297bfb1467d3aa72ef3fc45f341b94c1d39",
+        "82ed1b8d4bb6b847311c99aa93b808e2e420e9a4",
+        "856f4759e43b59c69dd456bc7be594b030eef121"
+      ],
+      "keep3_unexpired": true,
+      "keep3_metadata_bytes": 2893237570,
+      "old_DQB_same_input_recovery": "unconfirmed",
+      "old_DRB_retention_same_input_recovery": "unconfirmed",
+      "routine_weekly_monthly_or_formal13_repeat": false
     }
   },
   "recovery": {
@@ -5262,7 +5329,7 @@
     "execution_reference": null,
     "result": "사이트·DB·글·PDF·CI 코드 변경이나 실제 롤백 없음"
   },
-  "next_action": "다음 기존12/20 05:30에 P1·최신 main/공개본과 같은7dc CI50472013914의 완료/필수14·소형ZIP을 확인한다. 통과 시 같은 후보/시험을 재사용해 기존 단일 경로로 소스 인수하고 정상 게시의7dc/0f 소비·용량/복구를 이어 확인한다. CI 미완료/실패면 원인을 남기며 반복 poll·무조건 재실행·새 예약을 만들지 않는다. DQE는 이 선행 뒤 독립 가능한 계약 읽기만 검토하며 B1/관리12/20 13:30·독립18:30/조건부 소스12/21 05:30과 편집부(AEDAUT)의 개별 게재 권한을 유지한다.",
+  "next_action": "기존12/20 13:30은 새 P1 검색 여유25B의 손실 없는 개선 계약·구현/독립 검증을 우선 재개하고, 준비 시 같은 구간 또는 기존18:30에 정확 소스CI·현행 전체 후보·단일 배포를 잇는다. 100k/기존 입력·호환·13필드/순위·한도를 유지한다. 기각된ASCII/전체문자열·과거preset/새형식/전역색인 탐색을 같은 결과로 반복하지 않는다. B1은 P1안전 통합 뒤 여유 시20 18:30 검토→21 05:30 독립→21 13:30 조건부 소스, 관리는 B1뒤21 13:30 검토→21 18:30 독립→22 05:30 조건부 소스로 잇고20 13:30/18:30에 실제 의존·대기 공정성을 재평가한다. 새DQE 연결/구판DQB는 독립 가능한 계약 읽기만 병렬로 하며 내용·게재는 편집부(AEDAUT)에 유지한다.",
   "history_refs": [
     {
       "archive_path": "operations/history/2026-12/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867-v81.json",
