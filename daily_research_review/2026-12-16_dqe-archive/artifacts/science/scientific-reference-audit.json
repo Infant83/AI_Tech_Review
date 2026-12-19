@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "document_id": "2026-12-16-daily-quantum-exercise",
+  "issue_date": "2026-12-16",
+  "editorial_evidence_date": "2026-12-19",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles technical publication checks.",
+  "source_exercise_scope": "Read all three pages of the original exercise in text and at 144 dpi. Page 1 contains a 15-minute problem with four questions. Solutions start on page 2. Checked both figures, exponents, equations, timings and answers. The 35 original URI annotations have two targets on page 3, with 24 links to IBM Research and 11 to D-Wave.",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "The design team, graph, repair times, 100 regions with common topology and varying weights, computation costs and success rates are hypothetical. Patterns cannot be split. Each same-mask edge requires a separate repair and repairs create no new conflicts. The batch runs serially. The deadline covers assignments only.",
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md and APS Style Basics, References and subsidiary remarks. The APS guide served at the listed URL is dated November 2026. Reference list rules appear in section II.S.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "Consecutive citation numbers, original authors and title, journal abbreviation, volume, first page, publication year, DOI for the journal article and editorial access date for the official web document."
+  },
+  "references": [
+    {
+      "number": 1,
+      "citation": "C.-H. Hsu, Y.-W. Chang, and S. R. Nassif, Simultaneous layout migration and decomposition for double patterning technology, IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst. 30, 284 (2011).",
+      "url": "https://doi.org/10.1109/TCAD.2010.2079990",
+      "doi": "10.1109/TCAD.2010.2079990",
+      "publication_record": "https://research.ibm.com/publications/simultaneous-layout-migration-and-decomposition-for-double-patterning-technology",
+      "metadata": "https://api.crossref.org/works/10.1109/TCAD.2010.2079990",
+      "read_source": "https://www.academia.edu/24300741/Simultaneous_Layout_Migration_and_Decomposition_for_Double_Patterning_Technology",
+      "author_count": 3,
+      "all_authors_listed": true,
+      "actual_read_scope": "IBM Research publication record and abstract, IEEE metadata in Crossref, and public text of the journal article including the byline on p. 284 and selected passages on pp. 286–287, especially Sec. III.A–B and the discussion of Fig. 5.",
+      "bibliographic_checks": "The journal byline and IBM list Chin-Hsiung Hsu, Yao-Wen Chang and Sani Richard Nassif. The article and Crossref agree on volume 30, issue 2, February 2011. Crossref gives pages 284–294, the abbreviation and the DOI. The authors also published a 2009 conference paper with this title. The exercise links to the 2011 article.",
+      "directly_supported_claim": "The authors used potential conflict and constraint graphs with integer linear programming to decide how to move layout features and assign them to masks. The discussion of Fig. 5(a,b) explains why tiles 1a and 2 can be connected even if their initial separation exceeds the threshold. Moving a tile can reduce the gap.",
+      "scope_limit": "The paper considers geometry, spacing rules, splitting and stitches. The exercise fixes the graph, keeps each pattern intact and assigns each edge a cost in minutes."
+    },
+    {
+      "number": 2,
+      "citation": "D-Wave, Operation and Timing (accessed 19 December 2026).",
+      "url": "https://docs.dwavequantum.com/en/latest/quantum_research/operation_timing.html",
+      "actual_read_scope": "Official D-Wave documentation. Read QMI Timing, Service Time, Postprocessing Time, QPU Access Time, Programming Cycle and Anneal-Read Cycle, including the discussion of Figs. 124, 126 and 127.",
+      "bibliographic_checks": "The source title is Operation and Timing. The web reference gives the date of the editorial check. Page 3 of the original issue dates its own check to 16 December.",
+      "directly_supported_claim": "Client latency includes network delays and service time. Service time includes queues. Programming is distinct from repeated sampling, which includes annealing, readout and delay for thermalization. Some postprocessing can overlap sampling.",
+      "scope_limit": "The document defines timing components. The serial budget, fixed cost per batch and hit rate are inputs to this exercise. A measured service-time guarantee cannot be inferred from them."
+    }
+  ],
+  "supplementary_source_checks": [
+    {
+      "citation": "D-Wave, QUBOs and Ising Models (accessed 19 December 2026).",
+      "url": "https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html",
+      "actual_read_scope": "Definitions of both models and the Ising-QUBO Transformations section, including the worked QUBO to Ising example.",
+      "application": "An upper triangular matrix counts each pair once. Substituting s = 2x − 1 gives the same-mask term (1 + sᵢsⱼ)/2."
+    },
+    {
+      "citation": "D-Wave, Minor Embedding (accessed 19 December 2026).",
+      "url": "https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html",
+      "actual_read_scope": "Mapping a binary quadratic model to the hardware graph, the five-variable example and the role of chain strength.",
+      "application": "A logical variable can require a chain of physical qubits. A consistent chain returns one value. The example in the documentation does not establish the physical qubit count for this graph."
+    }
+  ],
+  "figure_review": {
+    "procedure": "Run python3 verify_exercise.py --pdf ../../dist/2026-12-16-daily-quantum-exercise.pdf from this directory with PyMuPDF. The default run without --pdf uses only the Python standard library.",
+    "tool": "PyMuPDF 1.26.4",
+    "figure_1": "Assigned the four node letters by the bounding boxes of their circles. Every line joins two circle centers. Matching the label centers to edge midpoints within 22 PDF points recovers AB 7, AC 2, BC 4, AD 3 and BD 6 minutes. No edge joins C and D.",
+    "figure_2": "The bars start at the same horizontal coordinate. Their lengths of 273 and 195 PDF points correspond to 7 and 5 minutes at 39 points per minute. Checked the two A/B relations and the adjacent labels naming AB or AC and AD.",
+    "checked_versions": [
+      "original",
+      "public"
+    ]
+  },
+  "interpretive_supplements": [
+    "With A and B on the same mask, the least cost is 7 minutes for repairing AB alone. With A and B apart, C and D each match one endpoint and their cheapest repairs are AC and AD. Since C and D are unconstrained relative to each other, both lower bounds are attained together. The time is 5 minutes. Holding the other weights fixed, the two cases tie when AB costs 5 minutes.",
+    "All 16 assignments agree under direct scoring, the QUBO and the Ising form. Complementing all bits leaves eight representatives. The minimum count occurs at 0011 or 1100 in ABCD order. The minimum time occurs at 0100 or 1011. The maximum weighted cut is 22 − 5 = 17 minutes of avoided repairs.",
+    "The constant 22 in the binary polynomial and 11 in the spin expression preserve the time scale. Actual returned assignments should be scored with the original weights. The model leaves two same-mask conflicts at its optimum. The exercise requires physical spacing edits followed by zero violations on a design rule check of all regions.",
+    "Independent reads with hit rate 1/2 give a regional failure probability of 2⁻ⁿ. A union bound of 100 × 2⁻ⁿ suffices at n = 14. The bound at 13 alone cannot exclude that choice. Independence across regions gives exact batch success (1 − 2⁻ⁿ)¹⁰⁰. The values for 13 and 14 reads are 98.79% and 99.39%, so 14 is minimal for the stipulated equal allocation.",
+    "At 14 reads per region the serial budget uses 3.0 seconds of setup, 2.0 seconds for handling the 100 regions and 4.2 seconds for 1,400 reads. The total of 9.2 seconds exceeds the 8.5-second limit. The exact classical solver takes 8.0 seconds for the batch. A fixed cost of 2.3 seconds meets the deadline exactly. A fixed cost of 1.8 seconds ties the classical time. A strictly smaller cost beats that time under the remaining assumptions.",
+    "With the original times, 11 reads each take 8.3 seconds and 12 take 8.6 seconds for the batch. At 11 the probability of success in every region is 95.23%. Holding those times and independence fixed, the per-read probability needed for 99% batch success lies above 56.69% and at or below 56.70%.",
+    "A field test could check whether moving A fixes AC and AD together or creates a new conflict. Record edits and measured times for each geometry. On held-out batches compare each output with an independently known optimum under the same original weights. Measure correlations between reads and total time including any queues. These are proposed checks."
+  ],
+  "calculation_scope": "Exact classical enumeration and rational arithmetic. Batch probabilities were checked independently by inclusion-exclusion. The uniform read cap, adjacent hit rates and sensitivity to the AB weight extend the original exercise. No QPU run, device simulation, lithography test or design rule check was performed.",
+  "related_reading": [
+    {
+      "ko_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_ko.md",
+      "en_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_en.md",
+      "selected_scope": "The four-cycle MaxCut example and Fig. 3 caption in both languages.",
+      "connection": "On a ring of four vertices, 0101 and 1010 separate every adjacent pair. Either triangle in the exercise precludes an alternating two-color assignment of all its edges."
+    },
+    {
+      "ko_source": "../../../2026-11-28_dqe-archive/reports/briefing_ko.md",
+      "en_source": "../../../2026-11-28_dqe-archive/reports/briefing_en.md",
+      "selected_scope": "The shared edge and operational test in the wireless channel exercise, both languages.",
+      "connection": "The same topology there has shared edge BC. Assigning its endpoints to one channel gives a minimum interference score of 5 versus 6 when apart. The throughput test is separate. Here the two endpoints of AB are best separated when minimizing time."
+    }
+  ],
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 9553,
+      "sha256": "5b2c20feec66827e92f67be1eae31411a93c60d94c8bab6fa5e4c8d71781106a"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 4116,
+      "sha256": "07c44c94df1d45f881f2798c032818c684778d2d81ceac907b14c80bca971702"
+    }
+  },
+  "reviewed_at": "2026-12-19T13:47:25+00:00",
+  "review_status": "PASS for both manuscripts, both compiled fragments, the listing, the two public PDF copies and their scientific content and references.",
+  "correction_status": "The original numerical results agree with exact arithmetic. Digits that rendered correctly but extracted as private-use characters in the original have been repaired in the public text. The public appendix adds the deadline cap and the corresponding batch probability.",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-19T13:47:25+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Both fragments have one initially closed details element. The weighted optimum, comparison with the shared-edge assignment, QUBO, batch probabilities, deadline test and solver choice are inside.",
+    "listing_metadata": {
+      "title": "마스크에 남은 충돌이 적으면 수정도 빨라질까?",
+      "title_en": "Do fewer mask conflicts mean faster repairs?",
+      "summary": "반도체 이중 패터닝에서 회로 패턴을 두 마스크에 나눈다. 간격을 고치는 데 드는 시간을 따져 보고, 100개 구역의 배정을 기한 안에 마칠 계산법을 고른다.",
+      "summary_en": "Split circuit features between two masks. Estimate the time needed to fix tight spacings, then choose a solver that can meet a deadline across 100 regions."
+    },
+    "listing_tags": [
+      "Double Patterning",
+      "MaxCut",
+      "Quantum Annealing"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "reader_flow": "Count same-color edges and total their repair times. An adjacent pair on separate masks saves its weight in minutes. This explains the weighted cut and why the number of repairs can favor a different assignment. A separate batch clock then tests whether the solver can find all required optima in time.",
+    "context_refinements": [
+      "The original graph and time inputs are hypothetical. Testing a joint edit of the two spacings involving A is a proposed field check.",
+      "The prior four-cycle allows every edge to cross. The wireless example has the same topology as the exercise and a different cost on the shared edge."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "Compared registered listing and compiled fragments against the reviewed source files. Browser, deployment and live URL tests belong to publication QA."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-16-daily-quantum-exercise.pdf",
+    "pages": 4,
+    "bytes": 474593,
+    "sha256": "f43e052395d4dfd2e74a7382889c3e6a8270196f8afba6b45f2695ce99c4dbd1",
+    "reference_page": 4,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 37,
+    "unique_URI_targets": [
+      "https://docs.dwavequantum.com/en/latest/quantum_research/operation_timing.html",
+      "https://doi.org/10.1109/TCAD.2010.2079990",
+      "https://research.ibm.com/publications/simultaneous-layout-migration-and-decomposition-for-double-patterning-technology"
+    ],
+    "visual_scope": "Read all three original and four public page images. Checked both figures, equations and exponents, the new deadline example, citations, edition dates and model disclosure. The archive and distribution PDFs match byte for byte."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 6372,
+      "sha256": "2931e53291c0493dfd87fdc6c2ee80b1f9b0972caa7e584194b616f96b5c5a6a"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 6766,
+      "sha256": "a3c9e23052c1ddbb52f7a7e09e27fa413f591219d5736e651860ae17d652e14c"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6014,
+      "sha256": "fcd84868a36b3b82f83d5892a69959c24f391bc873288a0afa53a4f2fb0a1291"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 6416,
+      "sha256": "b92e7448593e391a75fa7a8a1b90475619f20ada8e7e5ff27636a56beb44f9ca"
+    },
+    "../../../../archive/entries/2026-12-16-daily-quantum-exercise.json": {
+      "bytes": 875,
+      "sha256": "8c96d604ca57e5b20d3cbc33e300e73932b4547caf04e6d803a8cfb82cd2ae77"
+    },
+    "../../../../publication/briefings/2026-12-16-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "d193b095c43a4e1f59796de62689bf88dcaed772eb8000e8c848259448d56ba6"
+    },
+    "../../../../archive/files/2026-12-16-daily-quantum-exercise.pdf": {
+      "bytes": 474593,
+      "sha256": "f43e052395d4dfd2e74a7382889c3e6a8270196f8afba6b45f2695ce99c4dbd1"
+    },
+    "../../dist/2026-12-16-daily-quantum-exercise.pdf": {
+      "bytes": 474593,
+      "sha256": "f43e052395d4dfd2e74a7382889c3e6a8270196f8afba6b45f2695ce99c4dbd1"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "e8e21f230506f77301304f456d0b0f00998ecabd5bec227b05a61fe4bdfdef00"
+    },
+    "verify_exercise.py": {
+      "bytes": 9553,
+      "sha256": "5b2c20feec66827e92f67be1eae31411a93c60d94c8bab6fa5e4c8d71781106a"
+    },
+    "calculations.json": {
+      "bytes": 4116,
+      "sha256": "07c44c94df1d45f881f2798c032818c684778d2d81ceac907b14c80bca971702"
+    }
+  },
+  "frozen_model_sha256": "e8e21f230506f77301304f456d0b0f00998ecabd5bec227b05a61fe4bdfdef00",
+  "final_scientific_editorial_review_completed_at": "2026-12-19T13:47:25+00:00"
+}
