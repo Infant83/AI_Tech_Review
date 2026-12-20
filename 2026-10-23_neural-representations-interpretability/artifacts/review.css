@@ -17,3 +17,12 @@ figure>a.figure-zoom{display:block;cursor:zoom-in}
 figure>a.figure-zoom:focus-visible{outline-offset:4px}
 article>h2#authoring-disclosure{margin-top:48px}
 @media print{article>h2#authoring-disclosure{break-before:auto}h2+table{break-before:avoid}article>p:last-child{margin-bottom:0}figure img[src^="figures/"]{max-height:170mm;object-fit:contain}.table-scroll{break-inside:avoid;page-break-inside:avoid}}
+.citation{font-size:.88em}
+.references li{scroll-margin-top:1.5em;overflow-wrap:anywhere}
+.references li:target{background:#e0f2eb}
+@media print{
+ .references li,.authoring-disclosure li{break-inside:avoid}
+ .references li{margin-bottom:6pt}
+ .authoring-disclosure{break-inside:auto}
+ .authoring-disclosure h2{break-after:avoid}
+}

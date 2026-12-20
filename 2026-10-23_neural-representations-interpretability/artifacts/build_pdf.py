@@ -31,10 +31,29 @@ try {
   if(metadata.title!==metadata.h1||metadata.og!==metadata.h1||metadata.lang!==language)throw Error(`Metadata mismatch: ${JSON.stringify(metadata)}`);
   // Keep local SVG inspection links on screen without leaking host file URIs to PDF annotations.
   await page.evaluate(()=>{for(const a of document.querySelectorAll('a.figure-zoom')){a.dataset.figureHref=a.getAttribute('href');a.removeAttribute('href')}});
-  const footer='<div style="width:100%;margin:0 18mm;color:#66716f;font:8px Arial,sans-serif;border-top:1px solid #d9e1dc;padding-top:9px;display:flex;justify-content:space-between"><span>AI Tech Review Letters · 2026-10-23</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>';
+  // Chromium otherwise expands the same WebP to a large lossless RGB stream
+  // in both PDFs. Use full-resolution JPEG only while printing the cover.
+  const cover=page.locator('figure.hero img');
+  const source=await cover.getAttribute('src');
+  if(source!=='hero.webp')throw Error('Unexpected cover source');
+  const webp=fs.readFileSync(path.join(dir,source)).toString('base64');
+  await cover.evaluate(async(img,bytes)=>{
+    const bitmap=new Image();
+    bitmap.src='data:image/webp;base64,'+bytes;
+    await bitmap.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=bitmap.naturalWidth;
+    canvas.height=bitmap.naturalHeight;
+    canvas.getContext('2d').drawImage(bitmap,0,0);
+    img.src=canvas.toDataURL('image/jpeg',0.93);
+    await img.decode();
+  },webp);
+  const footer='<div style="width:100%;margin:0 18mm;color:#66716f;font:8px Arial,sans-serif;border-top:1px solid #d9e1dc;padding-top:9px;display:flex;justify-content:space-between"><span>Agentic Tech Review Letters · 2026-10-23 · Rev. 2026-12-21</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>';
   await page.pdf({path:path.join(dir,language==='ko'?'review.pdf':'review-en.pdf'),format:'A4',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:footer,margin:{top:'18mm',bottom:'20mm',left:'18mm',right:'18mm'},tagged:true,outline:true});
   await page.evaluate(()=>{for(const a of document.querySelectorAll('a.figure-zoom'))a.setAttribute('href',a.dataset.figureHref)});
+  await cover.evaluate(async(img,src)=>{img.src=src;await img.decode();},source);
   await page.emulateMedia({media:'screen'});
+
   await page.screenshot({path:path.join(cfg.qa,`${language}-desktop.png`),fullPage:false});
   for(const [index,figure] of (await page.locator('figure').all()).entries())await figure.screenshot({path:path.join(cfg.qa,`${language}-desktop-figure-${index+1}.png`)});
   await page.setViewportSize({width:390,height:844});

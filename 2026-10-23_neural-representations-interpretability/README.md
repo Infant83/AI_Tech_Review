@@ -42,3 +42,7 @@
 [한국어 공개 페이지](https://infant83.github.io/AI_Tech_Review/reviews/2026-10-23_neural-representations-interpretability/)와 [English](https://infant83.github.io/AI_Tech_Review/reviews/2026-10-23_neural-representations-interpretability/en/)를 GitHub Pages에 게시했다. 테크리뷰 허브와 PDF 아카이브에도 반영했다. 배포 commit은 `97d0fa739d05670a6d332e911404ddc51ea04794`이며 게시 workflow와 Pages deployment가 성공했다.
 
 두 언어의 canonical 디렉터리 주소가 HTTP 200을 반환하고 로컬 HTML과 일치했다. 한영 본문·표지·도식·PDF와 아카이브 사본, 허브·등록부 등 공개 파일 21개가 검수한 로컬 파일과 바이트 단위로 일치함을 확인했다. 브라우저 시각 검수는 동일한 최종 자산의 기존 PC·모바일 검사와 구분한다. 내부 조사 자료와 별도 비디오 시제품 작업은 이번 게시에 포함하지 않았다.
+
+## 2026-12-21 한영 개정
+
+2026년 12월 21일 개정. 댈러스 문장 완성 실험과 국소 대체모델의 조건, 문법 과제에서 노드를 세는 단위와 비교 기준, 감사 도구별 성공률의 의미를 명확히 했다. 원 발행일과 근거 기준일은 2026년 10월 23일이다. 두 학회 논문집의 정식 서지를 연결했다. [개정판 역할별 모델 기록](artifacts/ai-model-provenance-20261221.json)은 최초 작성 이력과 구분한다. 표지와 세 도식의 과학 내용은 유지했다.
