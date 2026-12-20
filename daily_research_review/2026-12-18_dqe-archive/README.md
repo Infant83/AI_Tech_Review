@@ -19,3 +19,7 @@
 ## 게시 검증
 
 [검증 기록](artifacts/publication-qa.json)에 운영팀(ADOPT)의 기술 검사와 편집부(AEDAUT)의 공개 검수를 기록한다. 같은 날짜 DQB·DRB 및 한영 강의 자료의 기존 등록과 주소를 유지한다.
+
+[한국어 안내](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-18/) · [English](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-18/en/) · [문제와 해설 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-18-daily-quantum-exercise.pdf)
+
+[배포 기록](https://github.com/Infant83/AI_Tech_Review/actions/runs/50633490710)에서 빌드, 배포, 복구 사본, 독자용 목록 동기화가 모두 성공했다. 원호 날짜는 `2026-12-18`이며 공개 시각은 `2026-12-20T14:02:32Z`이다. 배포 소스는 `aec78914465e255b0ae7572ef7cbec6ca32ea598`이다. 실제 한영 주소의 본문과 PDF를 내려받아 검수한 사본과 SHA-256을 대조했다. 첫 호와 별도 기획호를 포함해 DQE 19건의 PDF가 모두 등록 해시와 일치했다. 독자별 알림 수신 여부는 확인 범위에 포함하지 않았다.

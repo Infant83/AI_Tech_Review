@@ -1,12 +1,12 @@
 {
   "version": 1,
   "document_id": "2026-12-18-daily-quantum-exercise",
-  "publication_status": "candidate_verified",
+  "publication_status": "published_and_live_verified",
   "date_scope": {
     "original_issue": "2026-12-18",
     "web_editorial": "2026-12-20",
     "additional_evidence": "2026-12-20",
-    "pages_deployed_at": null
+    "pages_deployed_at": "2026-12-20T14:02:32Z"
   },
   "reviewed_candidate_html": {
     "ko": {
@@ -103,7 +103,15 @@
       "Lazy metadata search exceeds the 80KB growth warning",
       "Public artifact exceeds 800MB; finish media migration before Pages capacity is exhausted"
     ],
-    "capacity_note": "The active v6 search bundle is close to the 100,000-byte limit. The unchanged legacy v5 bundle remains frozen. Check candidate and CI output on subsequent releases."
+    "capacity_note": "The active v6 search bundle is close to the 100,000-byte limit. The unchanged legacy v5 bundle remains frozen. Check candidate and CI output on subsequent releases.",
+    "ci_search_bytes_by_format": {
+      "v1": 99157,
+      "v2": 98442,
+      "v3": 99231,
+      "v4": 99958,
+      "v5": 99975,
+      "v6": 99348
+    }
   },
   "public_pdf_sha256": "9869c9f7765bc3cbd3db13d666f0a2b40e6424164a3ff1d7f3447c094890134c",
   "public_pdf_bytes": 481210,
@@ -144,7 +152,99 @@
     "pagination": "166 unique daily entries per language, each present once on 14 pages. Verified archive pages 23 and 24 and August 22 PDF.",
     "limitation": "Local Chrome viewports only. At 390 CSS pixels the Korean calendar download arrow wraps and the English search scope label clips. Both controls worked. No physical handset was tested."
   },
-  "remaining_issue_actions": [
-    "Publish and verify deployment, recovery copy, reader catalog and live HTTPS."
-  ]
+  "remaining_issue_actions": [],
+  "all_four_role_model_settings_match_frozen_inputs_after_verification": true,
+  "source_revision_review": "The source was checked immediately before submission and again just after deployment. No correction or separate English PDF was found.",
+  "publication_source_revision": "aec78914465e255b0ae7572ef7cbec6ca32ea598",
+  "public_urls": {
+    "ko": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-18/",
+    "en": "https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-18/en/",
+    "pdf": "https://infant83.io/AI_Tech_Review/archive/files/2026-12-18-daily-quantum-exercise.pdf"
+  },
+  "workflow": {
+    "run_id": 50633490710,
+    "url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50633490710",
+    "jobs": {
+      "build": "success",
+      "deploy": "success",
+      "notify-readers": "success",
+      "recovery-copy": "success"
+    },
+    "created_at": "2026-12-20T13:49:51Z",
+    "completed_at": "2026-12-20T14:03:59Z"
+  },
+  "ci_tests": {
+    "run": 1759,
+    "passed": 1750,
+    "skipped": 9,
+    "failed": 0
+  },
+  "ci_test_suites": {
+    "python": {
+      "run": 1072,
+      "passed": 1071,
+      "skipped": 1,
+      "failed": 0
+    },
+    "search_navigation": {
+      "run": 75,
+      "passed": 75,
+      "skipped": 0,
+      "failed": 0
+    },
+    "reader_controls": {
+      "run": 252,
+      "passed": 244,
+      "skipped": 8,
+      "failed": 0
+    },
+    "lecture_reader": {
+      "run": 246,
+      "passed": 246,
+      "skipped": 0,
+      "failed": 0
+    },
+    "backend": {
+      "run": 100,
+      "passed": 100,
+      "skipped": 0,
+      "failed": 0
+    },
+    "portable_media": {
+      "run": 14,
+      "passed": 14,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "recovery_copy": {
+    "ok": true,
+    "revision": "aec78914465e255b0ae7572ef7cbec6ca32ea598",
+    "files": 3235,
+    "bytes": 1070489293,
+    "archive_sha256": "ffb2bbfecf300ae4c8701d6e5d10beff47283642252807a18b659f47de724362"
+  },
+  "recovery_artifact_zip_sha256": "2f5ddac7e8640a3a4b2c86ead2f30b8f031ae805d747257983ff7ddd7e957efc",
+  "reader_catalog_sync": {
+    "synced": 122,
+    "revision": "aec78914465e255b0ae7572ef7cbec6ca32ea598",
+    "ok": true,
+    "newArticles": 0,
+    "queuedEvents": 0
+  },
+  "root_https_verification": {
+    "at": "2026-12-20T14:09:07.244097+00:00",
+    "GETs": 32,
+    "checks": 49,
+    "all_passed": true,
+    "exact_dqe_pdf_count": 19,
+    "scope": "Clean Korean and English URLs matched both reviewed HTML digests. Each DQE PDF matched its stored digest. The release revision, declared assets and archive inventory were checked."
+  },
+  "independent_https_verification": {
+    "at": "2026-12-20T14:07:52.331787+00:00",
+    "GETs": 102,
+    "checks": 165,
+    "passed": true
+  },
+  "latest_recovery_artifact_verified": true
 }
