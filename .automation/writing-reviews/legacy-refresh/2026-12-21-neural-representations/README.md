@@ -17,4 +17,11 @@
 - 한영 원고에서 같은 순서로 문헌 13편을 인용한다. PDF에는 각 47개 인용 링크가 있다. 이 중 5개는 작성 이력에 있다. 공개 웹에서는 공통 작성 이력으로 교체되므로 본문과 그림에 남는 42개를 원고와 대조한다.
 - 표지는 PDF에 넣을 때만 원 해상도 JPEG로 압축했다. 양쪽 도식 세 개씩은 내장 글꼴 이외의 바이트가 이전 판본과 같다. 한글 글꼴 누락과 PDF 내부 목적지, 외부 HTTPS 링크, 실행 동작·첨부 여부를 검사하고 국문 12쪽, 영문 13쪽 전체를 렌더링해 검토했다. 기존 두 PDF는 각 해시로 보존한다.
 - 배포용 HTML은 주제 폴더의 `artifacts/build_review.mjs --public-links`로 재생성한다. 첫 로컬 후보에서 발견한 언어 전환 주소를 바로잡았다. [기존 변경 기록](declaration-transition-review.json)은 두 HTML의 앞선 변경 내역을 보존한다.
-- 공개 확인 전에는 진행 중으로 유지한다.
+
+## 공개 확인
+
+[국문 개정판](https://infant83.io/AI_Tech_Review/reviews/2026-10-23_neural-representations-interpretability/)과 [영문 개정판](https://infant83.io/AI_Tech_Review/reviews/2026-10-23_neural-representations-interpretability/en/)을 커밋 `b00eddf9b2cb6928bba99a95b2c65f7d17137927`으로 배포했다. [배포 작업](https://github.com/Infant83/AI_Tech_Review/actions/runs/50650251600)과 [검증 기록](publication-completion.json)을 대조했다. 실서비스의 판본을 확인 전후에 대조하고 공개 경로 32개에서 한영 본문, 두 PDF와 보관본, 이전 두 판본, 목록·검색·문서 정보를 확인했다. Chrome의 두 화면 너비에서 두 언어의 본문과 인용 링크를 확인했다. 독자 반응이나 메일 수신 여부는 검사하지 않았다.
+
+운영팀(ADOPT) 참고 사항으로 배포 기록 파일을 붙이기 전 용량은 1,066,414,816바이트였다. 검색 자료의 gzip 전송량은 v6가 99,496바이트, v5가 99,975바이트다. [기존 검색 용량 기록](../../../../operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)의 기준을 유지했다.
+
+초기 49편 중 44편을 마쳤다. 다음 글은 「AI 시대의 보안 전환: PHP 사태에서 새 기반의 설계까지」이다.
