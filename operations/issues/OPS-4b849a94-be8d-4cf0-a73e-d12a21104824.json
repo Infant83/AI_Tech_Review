@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824",
   "uuid": "4b849a94-be8d-4cf0-a73e-d12a21104824",
-  "record_version": 78,
+  "record_version": 79,
   "title": "웹 관리 화면과 에이전트 게시 API의 단계별 구축",
   "type": "개발 과제 제안",
   "created_at": "2026-11-08T00:11:15Z",
-  "updated_at": "2026-12-20T10:03:07.451215+00:00",
+  "updated_at": "2026-12-20T21:09:47.439572+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -3057,6 +3057,26 @@
       "new_bilingual_candidate_created": false,
       "source_code_changed": false,
       "old_B1_span_and_admin_component_preserved": true
+    },
+    "previous_current_reference_before_20261221_dawn": {
+      "revision": "bc91164e14ccdd90fc0a9f3d8d70181b7da480aa",
+      "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
+      "pointers": [
+        "/verification",
+        "/observation",
+        "/next_action",
+        "/schedule"
+      ]
+    },
+    "dawn_20261221": {
+      "run_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
+      "actual_public_source": "b00eddf9b2cb6928bba99a95b2c65f7d17137927",
+      "scope": "Dependency/FIFO replanning only; no second product in this run.",
+      "B1_source_integrated": "5892f7788acd2edd2905d9704144e00e378b8253",
+      "returned_boundary189_reused": true,
+      "old7837_is_historical_not_rerun": true,
+      "two_None_preserved": true,
+      "new_Admin_product_implementation": 0
     }
   },
   "observation": {
@@ -3182,23 +3202,23 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "P1 한정 완화와FIFO B1 소스 인수 뒤 가장 이른 기존12/21 18:30 잔여구간에서 관리 후속을 읽기 검토한다. 독립12/22 05:30·소스13:30은 별도 준비 시 조건부다.12/21 05:30/13:30에 장기대기·선행/소유를 재평가하고 준비 시 앞당기며 미준비면 재개점을 보존한다.189 인수·7837 역사조회·원지도/두None과전체C/P/V1fresh·4MiBfit후속/root·fence·API·writer미활성을 유지한다.",
+  "next_action": "이번 B1 한 구간의 정확 CI·소스 인수를 마쳐 관리 후속의 가장 이른 기존12/21 13:30 읽기 검토로 앞당긴다. 첫 범위는 기존 DEC426의 한 공동 소유·외부 예산 안에서 전체 이력 뒤 fresh를 확인하는 수명 계약이며, 단순한 두 성공 dict의 순차 결합으로 완료하지 않는다. 독립18:30·소스12/22 05:30은 준비된 후보와 P1/동시 소유 확인에 따른 조건부 목표다. 반환 경계189·원7837 역사조회·지도/한도·두None을 보존한다. 전체 C/P/V1 fresh·4MiB fit·72E·root/fence/API/writer는 후속·미활성이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "return_boundary_source_integration_complete_full_fresh_fit_design_followup",
-    "next_scheduled_step_at": "2026-12-21T18:30:00+09:00",
-    "next_review_at": "2026-12-21T18:30:00+09:00",
-    "scheduled_step": "P1 한정 완화와FIFO B1 소스 인수 뒤 가장 이른 기존12/21 18:30 잔여구간에서 관리 후속을 읽기 검토한다. 독립12/22 05:30·소스13:30은 별도 준비 시 조건부다.12/21 05:30/13:30에 장기대기·선행/소유를 재평가하고 준비 시 앞당기며 미준비면 재개점을 보존한다.189 인수·7837 역사조회·원지도/두None과전체C/P/V1fresh·4MiBfit후속/root·fence·API·writer미활성을 유지한다.",
+    "next_scheduled_step_at": "2026-12-21T13:30:00+09:00",
+    "next_review_at": "2026-12-21T13:30:00+09:00",
+    "scheduled_step": "이번 B1 한 구간의 정확 CI·소스 인수를 마쳐 관리 후속의 가장 이른 기존12/21 13:30 읽기 검토로 앞당긴다. 첫 범위는 기존 DEC426의 한 공동 소유·외부 예산 안에서 전체 이력 뒤 fresh를 확인하는 수명 계약이며, 단순한 두 성공 dict의 순차 결합으로 완료하지 않는다. 독립18:30·소스12/22 05:30은 준비된 후보와 P1/동시 소유 확인에 따른 조건부 목표다. 반환 경계189·원7837 역사조회·지도/한도·두None을 보존한다. 전체 C/P/V1 fresh·4MiB fit·72E·root/fence/API/writer는 후속·미활성이다.",
     "implementation_start_target": "2026-11-17T11:00:00+09:00",
     "operating_order": 3,
     "dependencies": [
       "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495"
     ],
-    "replan_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
-    "replan_reason": "실제12/20 저녁에는 P1 format6 구현과10:00:23Z 한정 후보검증을 진행했고 정확CI50610329905/공개QA·실제전달은 해당 체크포인트에 미완료다.13:30 완료나 배포로 소급하지 않으며 이번P1 안전한 통합/잔여자원 뒤 FIFO B1→관리의 가장 이른 기존 다음 구간으로 재배정한다. 한정 완화가 전달되고 즉시 위험이 안정되면 장기P1 전체종료를 기다리지 않고 재개한다.",
+    "replan_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
+    "replan_reason": "실제 새벽에 B1 한 구간의 독립 원문/역변환·정확 CI와 소스 인수를 완료해 기존 후속 목표를 앞당긴다. P1 head504 성장과 동시 소유·준비 조건, 편집부 권한·미확인 복구를 유지한다.",
     "dependency_completion_condition": "앞 통계 최소 후보의 기술 구현·필요 검증 종료 또는 명시적 재배정. 통계 관련 모든 아이디어·미래 API의 해결을 기다리는 조건은 아니다.",
-    "run_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
+    "run_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-17T02:03:50.554882+00:00",
     "implementation_reference": "operations/runs/20261117T020350Z-e4eb3d03-72db-4273-9262-6f8d237260a0.md",
@@ -3264,7 +3284,7 @@
     "b2b2_query_source_integration_revision": "d7814a4f8d1f0a710b8c937f6dcdeb1ddc9fdf5d",
     "diagnostic_CLI_first_candidate_target": "2026-12-01T05:30:00+09:00",
     "diagnostic_CLI_formal_review_target": "2026-12-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-21T05:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-21T13:30:00+09:00",
     "diagnostic_CLI_implementation_started_at": "2026-11-30T20:31:38.210038+00:00",
     "diagnostic_CLI_previous_first_candidate_target": "2026-11-30T18:30:00+09:00",
     "diagnostic_CLI_initial_candidate_revision": "7d7395621e73bf36ca25478b9334fc9b2355a9f6",
@@ -3302,7 +3322,7 @@
       "next_planning_reassessment_at": "2026-12-15T13:30:00+09:00",
       "scheduled_step": "이번에는 두 보존 실패의 후속 정상화 인수와 P1 용량 재평가를 우선했다. 기존 c00/evidence·실제568 proof와128/None·old형식을 보존하며 consumer/전체bridge 계획 검토는 다음12/15 13:30에 P1 상태를 먼저 확인한 뒤 재개한다. 실운영 root/namespace·loaded-code fence·접수/API·writer·발행은 미활성이다."
     },
-    "planning_reassessment_at": "2026-12-20T10:03:07.451215+00:00",
+    "planning_reassessment_at": "2026-12-20T21:09:47.439572+00:00",
     "previous_current_schedule_before_20261217_midday": {
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
       "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
@@ -3310,8 +3330,8 @@
     },
     "next_signal_review_at": "2026-12-21T05:30:00+09:00",
     "next_step_provisional": true,
-    "next_scope_independent_review_target": "2026-12-22T05:30:00+09:00",
-    "next_source_integration_target": "2026-12-22T13:30:00+09:00",
+    "next_scope_independent_review_target": "2026-12-21T18:30:00+09:00",
+    "next_source_integration_target": "2026-12-22T05:30:00+09:00",
     "downstream_targets_condition": "Conditional on this finite P1 mitigation actual safe delivery/resource readiness and FIFO B1 before Admin; not waiting for all long-term P1 ideas; earlier safe existing slot allowed, no parallel second product.",
     "dependency_reassessment_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
     "dependency_reassessment_at": "2026-12-17T21:07:52.533319+00:00",
@@ -3368,6 +3388,26 @@
       },
       "reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
       "condition": "Actual eveningP1 candidate+CI/publicQA incomplete at10:00:23Z; no deployment/backfill claim, earliest-safe option and finite mitigation scope preserved."
+    },
+    "previous_current_schedule_before_20261221_dawn": {
+      "revision": "bc91164e14ccdd90fc0a9f3d8d70181b7da480aa",
+      "path": "operations/issues/OPS-4b849a94-be8d-4cf0-a73e-d12a21104824.json",
+      "pointer": "/schedule"
+    },
+    "current_scheduled_step_at": "2026-12-21T05:30:00+09:00",
+    "replan_before_after_20261221_dawn": {
+      "before": {
+        "next_scheduled_step_at": "2026-12-21T18:30:00+09:00",
+        "next_scope_independent_review_target": "2026-12-22T05:30:00+09:00",
+        "next_source_integration_target": "2026-12-22T13:30:00+09:00"
+      },
+      "after": {
+        "next_scheduled_step_at": "2026-12-21T13:30:00+09:00",
+        "next_scope_independent_review_target": "2026-12-21T18:30:00+09:00",
+        "next_source_integration_target": "2026-12-22T05:30:00+09:00"
+      },
+      "reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
+      "condition": "B1 source delivered; current P1/safe ownership and prepared candidate required. Earlier safe existing slot allowed; no second product now."
     }
   }
 }
