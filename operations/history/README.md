@@ -115,3 +115,19 @@ PYCODE
 현재 값은 기존 `operations_history.lookup`으로 C만 읽는다. 옮긴 두 과거 Pointer를 자동 라우팅하거나 flat JSON과 같은 호환을 제공하지 않는다. 새 v3 `lookup_at`은 C의 봉인 문법과 H/A만 검증하고 B를 읽지 않아 snapshot/transition 검증 false다. `reconstruct_at`만 고정 B의 세 seal·한정 전이와 전체 typed A를 확인한다. A에 없던 값은 `pointer_missing`, 선언되지 않은 다른 목표는 `unknown_target`이며 C의 최신 값으로 채우지 않는다. 필요한 Git/archive 부재는 실패하며 자동 fetch하지 않는다.
 
 기존2MiB/파일·누적8MiB·30초·64depth/50,000nodes와 출력2MiB를 한 Reader에서 유지한다. 첫56검사·독립4군과 실제 원 A의1,564노드/모든 키·타입·값을 검증했다. B/C만 반영한 현재 JSON의 감소1,677B/1,416B와 H 추가3,583B는 별개다. C+H 논리합은 원 A보다2,167B 늘었고 후속 현재 관찰도 파일을 늘릴 수 있다. 전체 저장량·RAM/토큰·속도 절감 측정은 아니다. 다른 issue/Pointer·혼합 cut·FCC 세 번째 cut·일반 계보는 이번 지원 범위가 아니다.
+
+## DEC5e30의 완료 B1 한 구간 · 별도 원문 계약
+
+이 계약은 기존 [DEC5e30](../decisions/DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1.md)의 완료된 B1 이력 한 구간만 다룬다. 기존 JSON v1/v2/v3의 API·형식·기본 조회·원 typed 값과 이력·seal을 바꾸거나 일반 Markdown/계보 도구로 확대하지 않는다. 실제 cut·검증·소스 인수 여부는 [기록 구조 일감](../issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json)과 연결된 실행을 따른다.
+
+- 원 A는 `bc91164e14ccdd90fc0a9f3d8d70181b7da480aa`의 같은 DEC 경로다. 전체158,239B/SHA256 `80d7c1dd243cef97b3a512748ae7087e253167e1763485372c84521cfe2d18d1`, Git blob `1d5e2e2f8dff6408f38d16ef1b7310aa427d2d93`를 고정했다.
+- 선택 구간은 UTF8 bytes `[17403,33079)`·15,676B/SHA256 `1fb2cc641b509276ded181b8ec06bd1c3848f160cf45db10a8127ed3bb507a54`다. [H 원문](DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1-B1-through-2026-11-22.md)은 이 bytes 자체이며 새 머리말·공백/개행 정규화·본문 요약이 없다. 두 `../runs/` 링크도 그대로다. 이력과 결정 파일은 같은 깊이에 있어 원 링크의 상대 의미가 유지된다.
+- B는 이 구간만 여덟 원 제목/앵커·순서를 유지한 원문 링크 stub으로 바꾼다. 원문 앞17,403B와 뒤125,160B·현재 계약/권한은 실제 cut 시 원 A와 정확히 같아야 한다. [별도 명세](DEC-5e30f3a0-1003-4432-bda1-688bdb73ceb1-B1-through-2026-11-22.json)는 A·범위·H·고정 B와 stub의 경로/크기/해시를 결속하며 자신의 해시나 미래 B 커밋을 담지 않는다.
+
+`scripts/operations_markdown_history.py`는 고정 한 구간의 **순수 bytes 함수**다. `plan_cut(A_raw, source_revision)`은 B/H/명세 bytes를 만들고, `reconstruct(B_raw, H_raw, manifest_raw)`는 명시적으로 요청한 고정 B만 역변환한다. 함수는 파일·Git·링크·네트워크를 읽거나 쓰지 않고 기본 조회에서 전체 이력을 펼치지 않는다. 명세 JSON의 중복/알 수 없는 필드·잘못된 타입/범위·해시·stub 변경과 다른 source/profile을 거절한다.
+
+순수 함수에 전달한 revision은 기록된 pin이며 Git의 해당 커밋에 실제 bytes가 속한다는 증명이 아니다. 실제 cut 전 운영자와 독립 검증자는 최신 Git A의 경로/blob/raw SHA·크기와 변경 소유·CAS를 별도로 대조한다. H의 원문 bytes·stub·구간 밖 bytes·모든 원 제목/링크와 전체 byte 역변환을 독립 비교한 뒤 한 번의 실제 splice를 적용한다. Git 원판본이 없으면 자동 fetch하거나 추정 복원하지 않는다.
+
+이후 현재 C의 구간 밖 계약은 정상적으로 갱신할 수 있다. 저장소 검사는 H/명세·원 Git A와 계획된 고정 B의 역변환, 현재 stub 보존만 확인하며 미래 C의 모든 bytes를 B에 동결하지 않는다. 바뀐 C를 역변환에 넣으면 실패한다. 옛 A 전체가 필요한 운영자는 실제 cut 뒤 기록한 **명시적 고정 B Git 판본**의 bytes를 별도로 읽어 전달해야 하며 최신 C와 H를 섞어 옛 A인 것처럼 반환하지 않는다. 이 도구는 그 B를 자동 탐색하거나 새 계보·그래프를 만들지 않는다.
+
+이번 분리는 원 증거 보존과 현재 탐색의 구분이다. 실제 cut과 파일 크기 변화는 실행에서 별도로 기록하며 전체 저장량·RAM·모델 토큰·속도 개선이나 운영 writer/API·발행·복구 활성화로 표현하지 않는다.
