@@ -424,3 +424,5 @@ L036 「금융 고객 캡스톤」은 세 자산 주문에서 목표수익률과
 한국어 공개판은 원 교육 20쪽과 공개 범위 안내 1쪽으로 구성했다. 문제와 해설 각 8개, 용어 22개, 참고문헌과 Classiq의 예제 링크를 보존했다. 원 작성자의 기록에는 고전 검사 28개와 이상적 12큐비트 단층 회로의 Python 상태 벡터 모사가 있다. 이번 감수는 별도의 [Python 코드](artifacts/recompute_l036.py)로 정수 주문, 꼬리 위험, 가격과 추정 오차의 [33개 조건](reports/l036-independent-classical-checks.json)을 확인했다. [모델 기록](artifacts/ai-model-provenance-L036-archive.json)에 발행 검수와 계산 검토 설정을 남겼다.
 
 원판은 L037 「전자구조 계산과 양자 솔버」를 다음 계획 회차로 예고한다.
+
+2026-12-20 배포 확인. 출판 커밋 `bf14592eccc6dffdc99903c98bce92ff7becf75f`의 [GitHub Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/50624365335)에서 빌드, 배포, 복구 사본, 독자 카탈로그 동기화가 완료됐다. 실제 HTTPS에서 PDF 주소 76개의 SHA-256과 한영 필기 주소 72개를 확인했다. 폭 390px의 Chrome에서 L036 한국어판의 마지막 쪽과 새로고침 뒤 책갈피 복원을 확인했다. 검증 프로필은 통계에서 제외했다.
