@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining Two Triangles in Quantum Error Correction</title><meta name="description" content="How can a quantum computer protect information while it moves? A comparison of surface codes and color codes reveals how to read a pipe diagram and turn its lines into a sequence of measurements."><meta property="og:title" content="Joining Two Triangles in Quantum Error Correction"><meta property="og:description" content="How can a quantum computer protect information while it moves? A comparison of surface codes and color codes reveals how to read a pipe diagram and turn its lines into a sequence of measurements."><meta property="og:type" content="article"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/en/"><meta property="og:image" content="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/hero.webp">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/en/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/en/"><link rel="alternate" hreflang="x-default" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/">
+<link rel="stylesheet" href="../review.css"></head>
+<body><header id="top"><a class="brand" href="https://infant83.io/AI_Tech_Review/en/">AGENTIC TECH REVIEW LETTERS</a><nav><a href="https://infant83.io/AI_Tech_Review/lectures/en/">Lecture notes</a><a href="../" lang="ko">한국어</a><a href="notes.pdf">PDF ↓</a><a href="#part-12">Talk guide</a></nav></header><main><article><section class="chapter" id="part-01" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      01     /     16"><div class="marker">LECTURE NOTES  /  QUANTUM INFORMATION</div><h1>Joining Two Triangles in Quantum Error Correction</h1>
+
+<p class="dek">How can a quantum computer protect information while it moves? A comparison of surface codes and color codes reveals how to read a pipe diagram and turn its lines into a sequence of measurements.</p>
+
+<p class="byline">Responsible editor Hyun-Jung Kim · Published 21 December 2026 · <a href="#authoring-disclosure">Methods</a></p>
+
+<figure class="hero"><img src="../hero.webp" alt="A vermilion sheet bridges two triangular stacks of paper halfway up."><figcaption>The layers suggest time passing as the computer checks for errors. The shared sheet marks the interval when it checks both regions together. The sheet count is symbolic. AI-generated illustration.</figcaption></figure>
+
+<p>A quantum computer holds a state in region A of a chip. The next operation needs it in region B, just to the right. With ordinary bits, we could read A and write the result into B. Reading a qubit that way can erase information the next operation needs.</p>
+<p>The trick is to <strong>measure a relationship between A and B first</strong>. Then we can read A and use the two measurement results to recover the original state in B. How do we manage even this short move when dozens of imperfect qubits have to work together?</p>
+<p><a href="https://doi.org/10.1103/5ct9-m7fn">Herzog and colleagues</a><a class="cite" href="#ref-1">[1]</a> developed rules for designing this move and other operations on triangular color code patches. They showed which local checks to combine for a given connection in a diagram. For selected examples, they also built the circuits that perform those checks.</p><div class="guide"><p><strong>Before you start</strong> You only need to compare two bits and tell odd from even. We introduce the notation for qubit states as we go.</p><strong>Learning objectives</strong><ol><li>Predict which checks change under the same error in a surface code and a color code.</li><li>Follow a pipe diagram and use two measurement results to correct the receiving patch.</li><li>Compare layouts with the same port constraints and explain why volume alone cannot predict runtime.</li></ol></div><nav class="contents" aria-label="Study guide"><strong>Study guide</strong><ol><li><a href="#part-01"><small>01</small>A one-step move</a></li><li><a href="#part-02"><small>02</small>Syndromes</a></li><li><a href="#part-03"><small>03</small>Two codes</a></li><li><a href="#part-04"><small>04</small>Distance and decoding</a></li><li><a href="#part-05"><small>05</small>Lattice surgery</a></li><li><a href="#part-06"><small>06</small>Reading pipes</a></li><li><a href="#part-07"><small>07</small>Correlation surfaces</a></li><li><a href="#part-08"><small>08</small>CNOT layouts</a></li><li><a href="#part-09"><small>09</small>Failure rates</a></li><li><a href="#part-10"><small>10</small>Another simplification</a></li><li><a href="#part-11"><small>11</small>Scope of the paper</a></li><li><a href="#part-12"><small>12</small>Authors and talk</a></li><li><a href="#part-13"><small>13</small>Practice</a></li><li><a href="#part-15"><small>14</small>References</a></li></ol></nav></section>
+<section class="chapter" id="part-02" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      02     /     16"><div class="marker">02  /  Syndromes</div><h2>Finding an error without asking for the stored bit</h2>
+<p>The longer a calculation runs, the more opportunities noise has to spoil it. <strong>Quantum error correction (QEC)</strong> looks for evidence of errors and repairs them without reading out the stored information. Suppose three bits hold 000 or 111. A flip in the middle gives 010 or 101. In both cases, <strong>the first pair disagrees and the last pair disagrees</strong>. If only one bit flipped, the two answers pinpoint it.</p>
+<table>
+<thead>
+<tr>
+<th>Bit flipped</th>
+<th>First and second</th>
+<th>Second and third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>Same</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>First</td>
+<td>Different</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>Different</td>
+<td>Different</td>
+</tr>
+<tr>
+<td>Third</td>
+<td>Same</td>
+<td>Different</td>
+</tr>
+</tbody>
+</table>
+<p>The symbols |0⟩ and |1⟩ name the two states that give a definite 0 or 1 when read in the usual basis. A qubit can be in a superposition, α|0⟩ + β|1⟩. The amplitudes α and β govern how the two components interfere. Their squared magnitudes give the probabilities of the two outcomes, so |α|² + |β|² = 1.</p>
+<p>We cannot make perfect copies of an unknown qubit. Instead we encode it as <strong>α|000⟩ + β|111⟩</strong>, sharing the information across three sites. The rule for storing it is called a <strong>code</strong>.</p>
+<p>A middle flip gives <strong>α|010⟩ + β|101⟩</strong>. Both components still give the same two answers. Auxiliary qubits can record those answers without revealing which component is present. This pattern of results is the <strong>syndrome</strong>. Flipping the middle qubit back restores the state without knowing α or β. <a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes">IBM on repetition codes</a><a class="cite" href="#ref-2">[2]</a></p>
+<h3>A sign can change the answer</h3>
+<p><strong>X</strong> swaps |0⟩ and |1⟩. <strong>Z</strong> reverses the sign of the |1⟩ component. That change in relative phase escapes both checks above. A different measurement, in the X basis, distinguishes equal superpositions with a plus or minus sign. Reading the phase of the stored qubit directly would disturb it. We need checks that protect both kinds of information and can coexist.</p></section>
+<section class="chapter" id="part-03" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      03     /     16"><div class="marker">03  /  Two codes</div><h2>What happens if we put Z on the same three dots?</h2>
+<p>A chip contains physical qubits. A group of them can protect one unit of information, a <strong>logical qubit</strong>. The region they occupy is a <strong>patch</strong>. Look at the faces around the center dot of each patch.</p>
+<figure class="codes"><img src="../figures/codes-en.svg" alt="Nine data qubits in a square and seven in a triangle. A thick line joins the three bottom dots in each patch."><figcaption>Figure 1. Dots are data qubits. Letters mark joint checks on the dots around each face. This reconstruction uses the <a href="https://errorcorrectionzoo.org/c/surface-17">distance-three surface code</a><a class="cite" href="#ref-3">[3]</a> and the <a href="https://errorcorrectionzoo.org/c/steane">seven-qubit code</a><a class="cite" href="#ref-4">[4]</a> in place of the distance-seven patches in the paper’s Figure 2. Auxiliary qubits are omitted. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>In the <strong>rotated surface code</strong>, each square checks four dots and each semicircle checks two, using either X or Z. In the <strong>triangular color code</strong>, each face has separate X and Z checks. Three colors distinguish neighboring faces. In larger patches, three hexagons meet at each interior vertex, hence the name 6.6.6 lattice.</p>
+<p>A <strong>stabilizer</strong> gives +1 for every valid encoded state. Measuring it ideally leaves that state intact. An X error flips every Z check touching its dot. A Z error flips the corresponding X checks. Two flips cancel. Here, X and Z checks share an even number of dots, so measuring one preserves the other’s result. <a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes">IBM on stabilizer codes</a><a class="cite" href="#ref-5">[5]</a></p>
+<p>X on the three bottom dots acts as logical X on both patches. The encoded 0 and 1 swap, yet every check passes. <strong>Switch to Z on those same dots.</strong> Only the right semicircle’s X check flips on the square. On the triangle, all checks pass and logical Z acts. This difference matters when we join patches.</p>
+<p class="screen-only"><strong>Try it</strong> Select the bottom three dots, then switch from X to Z. Predict which checks will change before comparing the results.</p><section id="lab" class="qec-lab" lang="en" aria-label="Which checks will change?" hidden>
+<style>
+.qec-lab[hidden]{display:none!important}
+.qec-lab,.qec-lab *{box-sizing:border-box}
+.qec-lab{container-type:inline-size;margin:1.4rem auto;border:1px solid #cbd8d7;border-radius:16px;padding:clamp(10px,2.25%,20px);background:#fcfaf5;color:#15334b;font:16px/1.5 Arial,Pretendard,'Apple SD Gothic Neo',sans-serif;letter-spacing:normal;text-align:left;word-break:keep-all;overflow-wrap:normal}
+.qec-lab .ql-title{font-size:1.24em;line-height:1.35;font-weight:750}
+.qec-lab .ql-hint{margin-top:5px;color:#365467;font-size:.94em}
+.qec-lab .ql-toolbar,.qec-lab .ql-controls,.qec-lab .ql-key,.qec-lab .ql-key span{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.qec-lab .ql-toolbar{gap:10px 24px;margin:16px 0}
+.qec-lab .ql-controls{font-size:.91em;font-weight:650}
+.qec-lab .ql-controls button,.qec-lab .ql-dot{appearance:none;font:inherit;color:inherit;letter-spacing:0;touch-action:manipulation;cursor:pointer;box-shadow:none;margin:0;text-transform:none;min-width:0}
+.qec-lab .ql-controls button{display:inline-flex;justify-content:center;align-items:center;line-height:1.2;background:#fff;border:1px solid #819697;border-radius:8px;padding:7px 11px;min-height:42px;min-width:42px}
+.qec-lab .ql-controls button[data-axis]{font-size:1.15em;font-weight:700}
+.qec-lab .ql-controls button[aria-pressed=true]{background:#15334b;color:white;border-color:#15334b}
+.qec-lab .ql-controls button:focus-visible,.qec-lab .ql-dot:focus-visible{outline:3px solid #076b91;outline-offset:2px}
+.qec-lab .ql-key{font-size:.865em;gap:8px 16px;color:#365467}
+.qec-lab .ql-key i{display:inline-grid;place-items:center;font:700 13px/1 Arial,sans-serif;width:21px;height:21px;background:#15334b;color:white;border-radius:50%}
+.qec-lab .ql-key i.ql-changed{border-radius:4px;background:#a43815}
+.qec-lab .ql-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));margin-top:13px}
+.qec-lab .ql-card{padding:12px 6px 10px;border:1px solid #d4ddda;background:#fff;border-radius:12px;text-align:center;min-width:0;display:flex;flex-direction:column}
+.qec-lab .ql-name{font-size:1.05em;font-weight:700;line-height:1.35}
+.qec-lab .ql-board{aspect-ratio:400/356;position:relative;width:100%;max-width:344px;margin:3px auto 0}
+.qec-lab .ql-board svg{width:100%;height:100%;position:absolute;top:0;left:0;display:block;margin:0;padding:0;border:0;overflow:visible}
+.qec-lab .ql-board rect{fill:transparent}
+.qec-lab .ql-board text{font:700 28px Arial,sans-serif;fill:#15334b;text-anchor:middle}
+.qec-lab .ql-board .ql-flip rect{fill:#a43815}
+.qec-lab .ql-board .ql-flip text{fill:white}
+.qec-lab button.ql-dot{position:absolute;display:grid;place-items:center;width:44px;height:44px;min-height:0;transform:translate(-50%,-50%);padding:0;background:transparent;border:0;border-radius:50%}
+.qec-lab .ql-dot span{width:22px;height:22px;border-radius:50%;color:white;background:#15334b;display:grid;place-items:center;border:2.5px solid white;font:700 16px/1 Arial,sans-serif}
+.qec-lab .ql-dot[aria-pressed=true] span{width:32px;height:32px;box-shadow:0 0 0 2px #15334b}
+@media(hover:hover){.qec-lab .ql-controls button:hover{box-shadow:0 0 0 2px #118079}.qec-lab .ql-dot:hover span{box-shadow:0 0 0 3px #118079}}
+.qec-lab .ql-result{margin:7px 6px 0;padding-top:9px;border-top:1px solid #d4ddda;font-size:.89em;line-height:1.42;color:#365467}
+.qec-lab .ql-outcome{font-size:1.18em;font-weight:700;color:#15334b}
+.qec-lab [data-kind="detected"] .ql-outcome{color:#a43815}
+.qec-lab [data-kind="stabilizer"] .ql-outcome{color:#006861}
+.qec-lab [data-kind="logical"] .ql-outcome{color:#693f84}
+.qec-lab .ql-why{margin:6px auto 0;max-width:320px}
+.qec-lab .ql-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.qec-lab .ql-note{margin-top:10px;font-size:.835em;color:#365467}
+@media(forced-colors:active){.qec-lab .ql-dot span,.qec-lab .ql-key i,.qec-lab .ql-board svg{forced-color-adjust:none}.qec-lab .ql-controls button[aria-pressed=true]{border:3px solid Highlight}}
+@container (max-width:384px){.qec-lab .ql-controls.ql-presets{display:grid;width:100%;grid-template-columns:1fr 1fr}.qec-lab .ql-controls.ql-presets button{padding:7px 5px}}
+@media print{.qec-lab{display:none!important}}
+</style>
+<div class="ql-title">Which checks will change?</div>
+<div class="ql-hint">Select the bottom row and switch between X and Z. Tap individual dots to add or remove errors.</div>
+<div class="ql-toolbar">
+<div class="ql-controls" role="group" aria-label="Error type">
+<span>Error type</span>
+<button type="button" data-axis="X" aria-pressed="true">X</button>
+<button type="button" data-axis="Z" aria-pressed="false">Z</button>
+</div>
+<div class="ql-controls ql-presets" role="group" aria-label="Apply to both codes">
+<button type="button" data-preset="bottom">Bottom row</button>
+<button type="button" data-preset="center">Center</button>
+<button type="button" data-preset="check">One face</button>
+<button type="button" data-preset="reset">Reset</button>
+</div>
+</div>
+<div class="ql-key">
+<span><i class="ql-error-key" aria-hidden="true">X</i>Selected error</span>
+<span><i class="ql-changed" aria-hidden="true">Z</i>Flipped check (+1 → −1)</span>
+</div>
+<div class="ql-grid">
+<div class="ql-card" role="group" aria-label="Rotated surface code" data-center="32" data-bottom="84" data-logical-z="25" data-face-x="297" data-face-z="418">
+<div class="ql-name">Rotated surface code</div><div class="ql-board">
+<svg aria-hidden="true" focusable="false" viewBox="0 86 400 356" xmlns="http://www.w3.org/2000/svg">
+<path d="M96,162 200,162 200,266 96,266 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(148 214)" data-support="418" data-check="Z" data-name="Upper left Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M200,162 304,162 304,266 200,266 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(252 214)" data-support="297" data-check="X" data-name="Upper right X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<path d="M96,266 200,266 200,370 96,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(148 318)" data-support="228" data-check="X" data-name="Lower left X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<path d="M200,266 304,266 304,370 200,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(252 318)" data-support="120" data-check="Z" data-name="Lower right Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M200,162 A52,52 0 0,1 304,162 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(252 139)" data-support="257" data-check="Z" data-name="Top arc Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M304,266 A52,52 0 0,1 304,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(326 318)" data-support="24" data-check="X" data-name="Right arc X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<path d="M200,370 A52,52 0 0,1 96,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(148 394)" data-support="68" data-check="Z" data-name="Bottom arc Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M96,266 A52,52 0 0,1 96,162 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(74 214)" data-support="130" data-check="X" data-name="Left arc X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+</svg>
+<button class="ql-dot" type="button" aria-label="Top left" aria-pressed="false" style="left:24%;top:21.3483%" data-bit="2"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Top center" aria-pressed="false" style="left:50%;top:21.3483%" data-bit="256"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Top right" aria-pressed="false" style="left:76%;top:21.3483%" data-bit="1"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Middle left" aria-pressed="false" style="left:24%;top:50.5618%" data-bit="128"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Middle center" aria-pressed="false" style="left:50%;top:50.5618%" data-bit="32"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Middle right" aria-pressed="false" style="left:76%;top:50.5618%" data-bit="8"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Bottom left" aria-pressed="false" style="left:24%;top:79.7753%" data-bit="4"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Bottom center" aria-pressed="false" style="left:50%;top:79.7753%" data-bit="64"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Bottom right" aria-pressed="false" style="left:76%;top:79.7753%" data-bit="16"><span></span></button>
+</div><div class="ql-result" role="status" aria-atomic="true">
+<span class="ql-sr">Rotated surface code </span><div class="ql-outcome"></div><div class="ql-summary"></div>
+<div class="ql-why"></div><span class="ql-sr ql-checks"></span></div></div>
+<div class="ql-card" role="group" aria-label="Triangular color code" data-center="64" data-bottom="7" data-logical-z="7" data-face-x="120" data-face-z="120">
+<div class="ql-name">Triangular color code</div><div class="ql-board">
+<svg aria-hidden="true" focusable="false" viewBox="400 86 400 356" xmlns="http://www.w3.org/2000/svg">
+<path d="M600,119 684,264.5 600,313 516,264.5 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f1ceb9"/>
+<path d="M600 223v24" stroke="#587889" stroke-width="1.5"/>
+<g transform="translate(579 235)" data-support="120" data-check="X" data-name="Top X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<g transform="translate(621 235)" data-support="120" data-check="Z" data-name="Top Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M516,264.5 600,313 600,410 432,410 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#b9e2d4"/>
+<path d="M536 344v24" stroke="#587889" stroke-width="1.5"/>
+<g transform="translate(515 356)" data-support="102" data-check="X" data-name="Bottom left X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<g transform="translate(557 356)" data-support="102" data-check="Z" data-name="Bottom left Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M600,313 684,264.5 768,410 600,410 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c2d6ee"/>
+<path d="M664 344v24" stroke="#587889" stroke-width="1.5"/>
+<g transform="translate(643 356)" data-support="85" data-check="X" data-name="Bottom right X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<g transform="translate(685 356)" data-support="85" data-check="Z" data-name="Bottom right Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+</svg>
+<button class="ql-dot" type="button" aria-label="Apex" aria-pressed="false" style="left:50%;top:9.2697%" data-bit="8"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Left midpoint" aria-pressed="false" style="left:29%;top:50.1404%" data-bit="32"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Right midpoint" aria-pressed="false" style="left:71%;top:50.1404%" data-bit="16"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Center" aria-pressed="false" style="left:50%;top:63.7640%" data-bit="64"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Bottom left" aria-pressed="false" style="left:8%;top:91.0112%" data-bit="2"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Bottom center" aria-pressed="false" style="left:50%;top:91.0112%" data-bit="4"><span></span></button>
+<button class="ql-dot" type="button" aria-label="Bottom right" aria-pressed="false" style="left:92%;top:91.0112%" data-bit="1"><span></span></button>
+</div><div class="ql-result" role="status" aria-atomic="true">
+<span class="ql-sr">Triangular color code </span><div class="ql-outcome"></div><div class="ql-summary"></div>
+<div class="ql-why"></div><span class="ql-sr ql-checks"></span></div></div>
+</div>
+<div class="ql-note">Both codes have distance 3. This example uses one error type at a time and assumes perfect checks.</div>
+<script>
+(() => {
+  const root = document.currentScript.closest('.qec-lab');
+  const ko = root.lang === 'ko';
+  const axisButtons = [...root.querySelectorAll('[data-axis]')];
+  let axis = 'X';
+  function weight(bits) {
+    let n = 0;
+    while (bits) { bits &= bits - 1; n++; }
+    return n;
+  }
+  function patch(card) {
+    const dots = [...card.querySelectorAll('[data-bit]')];
+    const n = dots.length;
+    // Low n bits hold X support, high n bits hold Z support. Ignore overall phase.
+    function pauli(mask, type) { return type === 'X' ? mask : mask << n; }
+    function anticommutes(p, q) {
+      return weight((p & (q >> n)) ^ ((p >> n) & q)) % 2 === 1;
+    }
+    const checks = [...card.querySelectorAll('[data-check]')].map(node => ({
+      node, op: pauli(+node.dataset.support, node.dataset.check)
+    }));
+    const group = new Set([0]);
+    for (const {op} of checks) {
+      for (const s of [...group]) group.add(s ^ op);
+    }
+    const lx = pauli(+card.dataset.bottom, 'X');
+    const lz = pauli(+card.dataset.logicalZ, 'Z');
+    const report = card.querySelector('.ql-result');
+    let mask = 0;
+    function render() {
+      const p = pauli(mask, axis);
+      const changed = [];
+      for (const {op, node} of checks) {
+        const flip = anticommutes(p, op);
+        node.classList.toggle('ql-flip', flip);
+        if (flip) changed.push(node.dataset.name);
+      }
+      for (const dot of dots) {
+        const selected = Boolean(mask & +dot.dataset.bit);
+        dot.setAttribute('aria-pressed', String(selected));
+        dot.firstElementChild.textContent = selected ? axis : '';
+      }
+      const k = weight(mask), m = changed.length, other = axis === 'X' ? 'Z' : 'X';
+      let kind, label, why;
+      if (!p) {
+        kind = 'identity';
+        label = ko ? '오류 없음' : 'No error';
+        why = ko ? '모든 검사값이 +1입니다.' : 'Every check returns +1.';
+      } else if (m) {
+        kind = 'detected';
+        label = ko ? '오류 검출' : 'Error detected';
+        why = ko ? '표시된 ' + other + ' 검사는 오류가 난 점을 홀수 개 포함합니다.'
+                 : 'Each highlighted ' + other + ' check covers an odd number of errors.';
+      } else if (group.has(p)) {
+        kind = 'stabilizer';
+        label = ko ? '안정자' : 'Stabilizer';
+        why = ko ? '검사 연산 또는 그 곱이므로 논리 상태가 유지됩니다.'
+                 : 'A check operator or a product of checks preserves the encoded state.';
+      } else {
+        kind = 'logical';
+        const x = anticommutes(p, lz), z = anticommutes(p, lx);
+        const logical = x && z ? 'Y' : x ? 'X' : 'Z';
+        label = (ko ? '논리 ' : 'Logical ') + logical;
+        why = ko ? '검사값이 그대로여도 논리 큐비트에 ' + logical + '가 작용합니다.'
+                 : 'All checks pass, but ' + logical + ' acts on the encoded qubit.';
+      }
+      const summary = ko ? axis + ' 오류 ' + k + '개 · 검사 ' + checks.length + '개 중 ' + m + '개 변화'
+                         : k + ' ' + axis + (k === 1 ? ' error' : ' errors') + ' · ' + m + ' of ' + checks.length + ' checks flipped';
+      report.dataset.kind = kind;
+      report.querySelector('.ql-outcome').textContent = label;
+      report.querySelector('.ql-summary').textContent = summary;
+      report.querySelector('.ql-why').textContent = why;
+      report.querySelector('.ql-checks').textContent = changed.join(', ');
+    }
+    for (const dot of dots) {
+      dot.addEventListener('click', () => { mask ^= +dot.dataset.bit; render(); });
+    }
+    return {render, preset(name) {
+      mask = name === 'reset' ? 0 : name === 'check' ? +card.dataset['face' + axis] : +card.dataset[name];
+      render();
+    }};
+  }
+  const patches = [...root.querySelectorAll('.ql-card')].map(patch);
+  function select(type) {
+    axis = type;
+    for (const b of axisButtons) b.setAttribute('aria-pressed', String(axis === b.dataset.axis));
+    root.querySelector('.ql-error-key').textContent = axis;
+    root.querySelector('.ql-changed').textContent = axis === 'X' ? 'Z' : 'X';
+  }
+  for (const b of axisButtons) {
+    b.addEventListener('click', () => {
+      select(b.dataset.axis);
+      patches.forEach(p => p.render());
+    });
+  }
+  root.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.preset === 'reset') select('X');
+    patches.forEach(p => p.preset(b.dataset.preset));
+  }));
+  select('X');
+  patches.forEach(p => p.render());
+  root.hidden = false;
+})();
+</script>
+</section>
+<p class="print-only"><a href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/en/#lab">↗ Try the interactive error patterns online</a></p></section>
+<section class="chapter" id="part-04" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      04     /     16"><div class="marker">04  /  Distance and decoding</div><h2>How large a patch, and which edge to join?</h2>
+<p>A patch can pass every check and still suffer a logical error. Consider an accidental X along the entire bottom edge. Its effect on the encoded qubit is indistinguishable from a deliberate logical X. The <strong>code distance d</strong> is the fewest sites a Pauli operation can touch while affecting logical information without tripping a check. The Pauli operations include X, Z and Y, which combines both effects.</p>
+<p>Both patches in Figure 1 have d = 3. Perfect checks let us correct any single-qubit error. Two flips can fool us. Flipping the two leftmost dots along the bottom gives the same syndrome as flipping the rightmost dot alone. Trying to fix that last dot completes a logical X.</p>
+<h3>The checks can go wrong too</h3>
+<p>A single bad reading and a persistent change suggest different causes. A classical program called a <strong>decoder</strong> uses repeated checks to infer a correction. It can keep track of X and Z corrections and account for them when interpreting later measurements.</p>
+<p>Suppose a check previously gave +1. Here are two possible histories over the next three rounds.</p>
+<table>
+<thead>
+<tr>
+<th>Readings</th>
+<th>One possible explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+, −, +</td>
+<td>One incorrect readout in the middle</td>
+</tr>
+<tr>
+<td>+, −, −</td>
+<td>A data error starting in the second round</td>
+</tr>
+</tbody>
+</table>
+<p>Several errors can mimic these patterns, so the decoder also looks at neighboring checks.</p>
+<p>At low enough noise, larger patches help. In <a href="https://www.nature.com/articles/s41586-024-08449-y">Google’s surface code memory experiment</a><a class="cite" href="#ref-6">[6]</a>, increasing d by two reduced the logical error rate per cycle by a factor of about 2.14. <a href="https://www.nature.com/articles/s41586-025-09061-4">A separate color code experiment</a><a class="cite" href="#ref-7">[7]</a> already demonstrated state teleportation using lattice surgery on hardware.</p>
+<h3>Which edges can meet?</h3>
+<p>On the square, logical X and Z run in perpendicular directions. On the triangle either can run along any edge, though a triangle has only three immediate neighbors to a square’s four.</p>
+<p>At d = 7, the square uses 49 data qubits and the triangle 37. The distance needed for a given reliability may differ between codes. <a href="https://arxiv.org/pdf/2607.05501v2">Sections II B and IV D</a><a class="cite" href="#ref-1">[1]</a></p></section>
+<section class="chapter" id="part-05" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      05     /     16"><div class="marker">05  /  Lattice surgery</div><h2>What can we learn by joining two patches?</h2>
+<p>Reading two logical qubits separately gives 00, 01, 10 or 11. A <strong>joint parity measurement</strong> asks only whether the two agree (+1) or differ (−1). It can leave a superposition of 00 and 11 intact. If both parities are present, the measurement keeps only the part consistent with the answer.</p>
+<p>We write ZZ for a comparison in the 0 and 1 basis, and XX for a comparison in the plus and minus basis. Each letter acts on one patch. <strong>Lattice surgery</strong> temporarily changes the checks along the edges, joining the patches and then separating them. The physical qubits stay put.</p>
+<h3>How seven checks give one answer</h3>
+<p>Prepare two extra data qubits between the triangles. Some newly introduced checks can give −1 even without errors. They reveal a relationship between patches. For XX, certain checks at the seam use X alone. This <strong>semitransparent domain wall</strong> lets X and Z extend across the seam in different ways. Count the seven X labels below. The short vertical line in the middle counts as a two-qubit check.</p>
+<figure class="merge"><img src="../figures/merge-en.svg" alt="Of 16 dots, only the three edge midpoints on each triangle appear in an odd number of selected checks."><figcaption>Figure 2. A distance-three merge reconstructed from the <a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd">authors’ code</a><a class="cite" href="#ref-8">[8]</a><a class="cite" href="#ref-9">[9]</a>. The paper’s Figure 7 uses distance seven. Each number counts the selected checks that touch that dot. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>Applying X twice cancels its effect. Multiply the checks together and <strong>both seam qubits cancel, each appearing four times</strong>. Six dots appear once or three times. On each triangle those three edge midpoints together carry logical X. Multiplying the seven measured signs therefore gives the logical XX result.</p></section>
+<section class="chapter" id="part-06" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      06     /     16"><div class="marker">06  /  Reading pipes</div><h2>Reading a pipe diagram from the bottom up</h2>
+<p>A <strong>pipe diagram</strong> shows where and when patches connect. The base represents the plane of the chip. Height represents time. Stack snapshots of a square patch and you get a box. A triangle gives a prism. Here each prism spans d rounds of checks.</p>
+<figure class="move"><img src="../figures/move-en.svg" alt="A is active at the bottom, A and B connect in the middle, and B alone continues at the top."><figcaption>Figure 3. The move in Figure 6 of the paper and its accompanying code, redrawn in three stages. Vertical links continue a patch in time. Red marks an X merge. Blue marks preparation and readout in the Z basis. The gap is exaggerated for clarity. <a class="cite" href="#ref-1">[1]</a> <a class="cite" href="#ref-8">[8]</a></figcaption></figure>
+
+<ol>
+<li><strong>Bottom.</strong> A protects the input. The vertical pipe carries it into the next interval without reading it out.</li>
+<li><strong>Middle.</strong> Prepare B and the seam in 0. Merge as in Figure 2 and run d rounds of checks to obtain XX.</li>
+<li><strong>Top.</strong> Read A and the seam in the Z basis. Keep checking B. <a href="https://arxiv.org/pdf/2607.05501v2">Section III C</a><a class="cite" href="#ref-1">[1]</a></li>
+</ol>
+<h3>Moving a state without learning it</h3>
+<p>This transfer is a form of quantum teleportation. In an ideal logical circuit, an XX result of +1 leaves the pair in <strong>(α|00⟩ + β|10⟩ + β|01⟩ + α|11⟩)/√2</strong>. The first digit represents A. Reading 0 there leaves B with amplitudes α, β. Reading 1 gives β, α, so apply X to swap them back.</p>
+<p>For XX = −1, the terms with B equal to 1 change sign. Apply Z first to undo that change. Either way, the two records suffice to recover the state in B. Reading A leaves no copy behind.</p></section>
+<section class="chapter" id="part-07" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      07     /     16"><div class="marker">07  /  Correlation surfaces</div><h2>How to tell whether a line preserves the computation</h2>
+<p>A continuous path from A to B could carry 0 and 1 correctly yet reverse their relative sign. The researchers therefore tracked <strong>how a logical X or Z at the input affects the output</strong>.</p>
+<p>Trace the sites of a logical operator through time and they sweep out a <strong>correlation surface</strong>. It also tells us which measurement results to multiply. The seven checks in Figure 2 form a small horizontal X correlation surface. A Z path ending at this seam would overlap an X check an odd number of times and flip its sign. The Z path must extend across both patches.</p>
+<h3>The challenge of joining triangles</h3>
+<p>X and Z can share an edge on one triangle. A merge changes how they connect. To treat all three edges equally, the authors chose a star-shaped logical operator. The three midpoints in Figure 2 form the smallest star. In larger triangles, three branches meet inside.</p>
+<p>This choice lets us draw connections before choosing d, then generate checks at the desired size. Vertical links preserve a patch over time. Horizontal ones merge patches. Turning the diagram on its side would mix those roles.</p>
+<h3>Why bring in ZX diagrams?</h3>
+<p>The <strong>ZX calculus</strong> uses dots and lines to rewrite a computation while preserving its meaning. At a red X junction, Z spreads along several legs while X can follow one. At a blue Z junction the roles reverse. The correlation surfaces follow these rules.</p>
+<p>We can simplify the ZX diagram first, then fit it into spacetime. Three sides plus two ends let one prism host a five-legged junction. The surface code construction in this comparison allows four. <a href="https://arxiv.org/pdf/2607.05501v2">Figures 4 and 10–12</a><a class="cite" href="#ref-1">[1]</a> · <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=1880s">Seminar at 31:20</a><a class="cite" href="#ref-10">[10]</a></p>
+<h3>Building a conditional operation from two joint checks</h3>
+<p>A controlled NOT (CNOT) uses one qubit to decide whether to flip another. Put an auxiliary patch in |+⟩ between the control and target. Measure <strong>ZZ</strong> on the control and auxiliary, then <strong>XX</strong> on the auxiliary and target. Read the auxiliary in Z and use all three answers to track corrections. The two outer patches have now undergone a CNOT. That is how two horizontal pipes can implement one gate. <a href="https://arxiv.org/pdf/1708.05012#page=5">Measurement sequence in Figure 4(a)</a><a class="cite" href="#ref-11">[11]</a></p></section>
+<section class="chapter" id="part-08" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      08     /     16"><div class="marker">08  /  CNOT layouts</div><h2>Do three CNOTs need three steps?</h2>
+<p>A <strong>controlled NOT (CNOT)</strong> flips its target if its control is 1. The rule applies to each component of a superposition. Read the circuit below from left to right. First a controls b, then the updated b controls c, and finally a controls c.</p>
+<figure class="zx"><img src="../figures/zx-en.svg" alt="Three CNOTs from a to b, b to c and a to c, alongside their ZX diagram."><figcaption>Figure 4. Redrawn from Figures 18–19 of the paper. Each control dot becomes a blue Z junction and each ⊕ target a red X junction. These letters label junctions. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>Input <strong>100</strong> becomes 110, then 111, then <strong>110</strong>. The two flips of c cancel. For any input, only the original b determines whether c flips. So two gates suffice. Let b control c first, then a control b. We checked all eight inputs. Neither circuit changes phases, so they also agree on superpositions.</p>
+<p>The authors combined each dashed pair of like junctions by <strong>spider fusion</strong>, arranged the remaining neighbors and added auxiliary patches. With input and output connections, or <strong>ports</strong>, confined to the top and bottom, the layout uses ten prisms. Opening side ports brings the count to six.</p>
+<figure class="cost"><img src="../figures/cost-en.svg" alt="Two stacked layouts use 18 and 16 prisms. Rearrangement gives 10 with time ports and 6 with side ports."><figcaption>Figure 5. Effective volume in Section IV B excludes prisms that merely extend ports. Under matching port rules, the surface code also achieves counts of ten and six in its own units. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>These counts come from specific layouts. Connecting side ports to the next operation may cost extra space. Going from 18 to six alone tells us little about runtime.</p></section>
+<section class="chapter" id="part-09" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      09     /     16"><div class="marker">09  /  Failure rates</div><h2>Does a smaller diagram mean fewer errors?</h2>
+<p>The order of checks matters. An auxiliary qubit that fails midway through a sequence of interactions can spread errors to several data qubits. If this <strong>hook error</strong> runs along a logical operator, fewer faults may suffice to corrupt the information.</p>
+<p>For faces with both X and Z checks, the authors entangled two auxiliary qubits to read both results. This is <strong>superdense syndrome extraction</strong>. For two-site checks at the seam, they used <strong>folding</strong>. A gate concentrates the parity on one data qubit for readout, then a second gate undoes the fold.</p>
+<p>Interleaving these procedures costs at most one extra time step. But for some vertical correlation surfaces the <strong>circuit distance</strong>, the fewest faults that can cause an undetected logical error, can fall from d to ⌈d/2⌉. At d = 5 that means three faults. <a href="https://arxiv.org/pdf/2607.05501v2">Sections V A–B</a><a class="cite" href="#ref-1">[1]</a></p>
+<h3>How often did a move fail?</h3>
+<p>The authors <strong>simulated a move and a single CNOT on a classical computer using Stim</strong>. The CNOT used time ports. The table covers only the move in Figure 28(c), with X-basis preparation and readout. The model set p = 0.001 for noise at each idle, gate, measurement and reset location. We count a failure when the final X readout disagrees with the preparation after decoding.</p>
+<table>
+<thead>
+<tr>
+<th>Distance</th>
+<th>Surface code · failures / trials</th>
+<th>Color code · failures / trials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>473 / 73,250 · <strong>0.6457%</strong></td>
+<td>400 / 31,217 · <strong>1.2814%</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>467 / 385,571 · <strong>0.1211%</strong></td>
+<td>400 / 174,980 · <strong>0.2286%</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>449 / 2,878,460 · <strong>0.0156%</strong></td>
+<td>98 / 412,397 · <strong>0.0238%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>We recalculated these rates from the <a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd/scripts-cococo/movement_sim">published counts</a><a class="cite" href="#ref-8">[8]</a>. At d = 5 the color code failed fewer times, but over far fewer trials. Its failure rate was higher. Both rates fell with increasing distance.</p>
+<p>The implementations also used different decoders, correlated PyMatching for the surface code and Tesseract for the color code. These trials do not test the six-prism layout for three CNOTs.</p>
+<p>At <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2860s">47:40</a><a class="cite" href="#ref-10">[10]</a>, Herzog reports that Tesseract took longer in her comparison. The table omits that delay, which matters when the next operation depends on a decoded result.</p></section>
+<section class="chapter" id="part-10" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      10     /     16"><div class="marker">10  /  Another simplification</div><h2>When would we choose the color code?</h2>
+<p>The Hadamard gate H swaps the roles of X and Z. The S gate turns the phase of the |1⟩ component by 90 degrees. Together with CNOT they generate <strong>Clifford operations</strong>, which map Pauli operators to products of Pauli operators.</p>
+<p>On a triangular color code patch, applying H to every data qubit implements logical H. Applying S at some sites and its inverse at others implements logical S. These <strong>transversal gates</strong> need no direct interaction between data qubits within the patch.</p>
+<h3>One more simplification</h3>
+<p>Figure 24 of the paper puts the sequence S, H, S on the target before and after a CNOT. The authors’ layouts use ten surface code cubes or four color code prisms. Transversal gates can simplify this design. A cube and a prism hold different numbers of physical qubits.</p>
+<p><strong>Our independent check</strong> revealed a shortcut. The sequence S, H, S commutes with X, so we can slide it past the CNOT, whose only possible action on the target is X. The two sequences together give X up to an unobservable global phase. We can perform the CNOT and simply record a target X for later.</p>
+<blockquote>
+<p>Write S = diag(1, i) and H = (X + Z)/√2. Then B = SHS = (I + iX)/√2, so BX = XB and B² = iX. I leaves the state unchanged and i² = −1. We also compared the two circuit matrices.</p>
+</blockquote>
+<p>Ten and four therefore need not be the minimum costs. <strong>Simplify both logical circuits equally and match the target error rate</strong> before comparing auxiliary qubits, measurement time and decoding delays.</p>
+<p>Return to the move from A to B. A designer can now draw a horizontal link and work out which local checks give the intended result at its ends. That ability to verify each link may prove the paper’s most lasting contribution.</p></section>
+<section class="chapter" id="part-11" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      11     /     16"><div class="marker">11  /  Scope of the paper</div><h2>What did the paper solve?</h2>
+<p>Earlier work introduced lattice surgery for <a href="https://arxiv.org/abs/1111.4022">surface codes</a><a class="cite" href="#ref-12">[12]</a> and <a href="https://arxiv.org/abs/1407.5103">color codes</a><a class="cite" href="#ref-13">[13]</a> and established <a href="https://quantum-journal.org/papers/q-2020-01-09-218/">the link between ZX diagrams and surface code surgery</a><a class="cite" href="#ref-14">[14]</a>. Color code researchers had already explored <a href="https://arxiv.org/abs/2212.00042">operations using domain walls</a><a class="cite" href="#ref-15">[15]</a> and <a href="https://arxiv.org/abs/2504.10591">placing and routing gates with fixed implementations</a><a class="cite" href="#ref-16">[16]</a>.</p>
+<p>Herzog and colleagues asked a question that connects those efforts. <strong>Can we redraw several operations together on triangular color code patches, then deduce which checks to run?</strong> That would let a compiler postpone deciding the shape of each gate.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What the paper demonstrates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logical circuit → ZX</td>
+<td>Fuse junctions while preserving the computation.</td>
+</tr>
+<tr>
+<td>ZX → pipe diagram</td>
+<td>Construct layouts by hand, leaving the distance open.</td>
+</tr>
+<tr>
+<td>Pipe diagram → check circuit</td>
+<td>Generate circuits automatically for selected examples once d is specified.</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Simulate a noisy move and CNOT. Hardware tests remain open.</td>
+</tr>
+</tbody>
+</table>
+<h3>What the speaker means by a pipeline</h3>
+<p>At <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=520s">08:40</a><a class="cite" href="#ref-10">[10]</a>, Herzog presents automation of the full <strong>compilation pipeline</strong> as a goal. A pipe diagram is an intermediate result. Macroscopic compilation places patches. Microscopic compilation determines which physical gates and measurements will implement a particular merge.</p>
+<p>At <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=3820s">63:40</a><a class="cite" href="#ref-10">[10]</a>, the discussion turns to two different shapes with the same volume. Counting prisms leaves the gaps free. Counting the smallest box enclosing the layout can charge for those gaps too. A practical question is whether the machine can do other work in that space.</p>
+<p>The authors posted their first manuscript on July 6. <a href="https://arxiv.org/abs/2607.28504">Independent work by Yu and Liu</a><a class="cite" href="#ref-17">[17]</a>, posted July 30, focused on automating large layouts. Herzog’s team traced the detailed checks for smaller ones. A practical compiler needs both capabilities.</p>
+<p>Full automation and integration of non-Clifford operations such as the T gate, a 45-degree phase rotation, remain open. Universal computation requires going beyond Clifford operations. That helps explain the first word of the paper’s title, <em>Towards</em>. <a href="https://doi.org/10.1103/5ct9-m7fn">Published paper, Section VI</a><a class="cite" href="#ref-1">[1]</a> · <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2960s">Seminar at 49:20</a><a class="cite" href="#ref-10">[10]</a></p></section>
+<section class="chapter" id="part-12" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      12     /     16"><div class="marker">12  /  Authors and talk</div><h2>Reading the paper alongside the seminar</h2>
+<p><strong>Laura S. Herzog, Gilad Kishony, Robert Wille, Austin Fowler.</strong> <a href="https://doi.org/10.1103/5ct9-m7fn">Towards lattice surgery compilation for the color code using pipe diagrams</a>. <em>Physical Review A</em> <strong>114</strong>, 062440. Published December 16, 2026. <a href="https://arxiv.org/abs/2607.05501v2">Open manuscript v2</a> · <a href="https://www.linkedin.com/posts/laura-s-herzog-122b68252_happy-to-share-that-our-paper-towards-lattice-activity-7539289810700668928-xZ06">Author’s announcement</a></p>
+<p><a href="https://www.cda.cit.tum.de/team/">Laura S. Herzog</a>, the corresponding author and speaker, studies quantum circuits and lattice surgery compilation at the Technical University of Munich. <a href="https://www.ionq.com/blog/from-magic-states-to-full-stack-accounting-how-resource-estimation-for-fault-tolerant-quantum-computing-is-growing-up">Gilad Kishony</a> leads quantum error correction research at Classiq. <a href="https://www.professoren.tum.de/en/wille-robert">Robert Wille</a> studies hardware and software design automation at the Technical University of Munich and also lists MQSC. <a href="https://arxiv.org/abs/1111.4022">Austin Fowler</a> coauthored an early surface code surgery paper. The journal lists him as an independent researcher.</p>
+<h3>Six moments in the December 1 ZX Seminar</h3>
+<p><a href="https://zxcalculus.com/zxseminar.html">Seminar listing</a> · <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w">Full 68-minute recording</a>. Times are approximate. Start with Figures 2, 6 and 7, then return to Figure 1 for the whole pipeline.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Question to follow in the paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=120s">02:00</a></td>
+<td>Fig. 2 · Which edges can carry X and Z?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=520s">08:40</a></td>
+<td>Fig. 1 · Which steps still need automation?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=1540s">25:40</a></td>
+<td>Fig. 7 · Why does a dot shared by two starred checks cancel?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2200s">36:40</a></td>
+<td>Figs. 18–23 · Where should three CNOTs have their ports?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2820s">47:00</a></td>
+<td>Fig. 28 · How do different decoders affect the comparison?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=3820s">63:40</a></td>
+<td>Q&amp;A · Count prisms or include empty space in the bounding box?</td>
+</tr>
+</tbody>
+</table></section>
+<section class="chapter" id="part-13" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      13     /     16"><div class="marker">13  /  Practice</div><h2>Change the conditions and try again</h2><p>Write down your answer and reasoning first. Use the two patches in Figure 1 for the first question.</p><h3>1　Which checks change?</h3><p>An X error hits the center of each patch. How many checks change on each? If X also hits the triangle’s top vertex, which single X error gives the same signal?</p><p class="hint print-only"><strong>Hint</strong> Count the affected dots in each Z check.</p><details><summary>Hint</summary><p>Count the affected dots in each Z check.</p></details><details><summary>Solution</summary><p>Two Z checks touch the square’s center and three touch the triangle’s center. The extra X flips the top face’s sign a second time, restoring it. Only the two lower faces change, just as if X hit only the midpoint of the base. <a href="#part-03">Revisit Section 3</a></p></details><h3>2　Which correction restores the state?</h3><p>A holds α|0⟩ + β|1⟩ and B starts in |0⟩. XX gives −1 and reading A in Z gives 1. What remains on B? How do you recover the input?</p><p class="hint print-only"><strong>Hint</strong> Keep only terms whose first bit is 1.</p><details><summary>Hint</summary><p>Keep only terms whose first bit is 1.</p></details><details><summary>Solution</summary><p>The −1 outcome puts a minus sign on terms with B equal to 1. Keeping A equal to 1 leaves B in β|0⟩ − α|1⟩. Applying Z gives β|0⟩ + α|1⟩. Applying X swaps the coefficients, restoring the input. <a href="#part-06">Revisit Section 6</a></p></details><h3>3　Which layouts can we compare?</h3><p>Suppose only top and bottom ports are allowed for the three-CNOT circuit. Starting from the 16-prism layout, what percentage of effective volume can you save? Does runtime fall by the same percentage?</p><p class="hint print-only"><strong>Hint</strong> Where does the six-prism layout connect to neighboring operations?</p><details><summary>Hint</summary><p>Where does the six-prism layout connect to neighboring operations?</p></details><details><summary>Solution</summary><p>Six prisms require side ports, so use ten. Saving six of sixteen gives 6 ÷ 16 = 37.5%. Prisms side by side each count toward volume. Runtime also depends on how many layers run in sequence and how long the checks in each layer take. <a href="#part-08">Revisit Section 8</a></p></details><h3>4　Is compilation complete?</h3><p>You have drawn the horizontal pipe in Figure 3. Can you send the diagram straight to a chip? Use Figure 2 to explain what remains in the compilation pipeline.</p><p class="hint print-only"><strong>Hint</strong> How many checks in Figure 2 contribute to one XX result?</p><details><summary>Hint</summary><p>How many checks in Figure 2 contribute to one XX result?</p></details><details><summary>Solution</summary><p>A horizontal pipe specifies when to merge two patches and which joint measurement to make. Here the target is logical XX. At distance three, we multiply seven local outcomes to get its value. The compilation pipeline must also produce the physical circuit, specifying which gates to apply to which qubits, in what order and when to measure. <a href="#part-11">Revisit Section 11</a></p></details><p class="print-only hint">Turn the page for worked solutions.</p></section>
+<section class="chapter print-only" id="part-14" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      14     /     16"><div class="marker">14  /  Solutions</div><h2>Worked solutions</h2><h3>1　Which checks change?</h3><p>Two Z checks touch the square’s center and three touch the triangle’s center. The extra X flips the top face’s sign a second time, restoring it. Only the two lower faces change, just as if X hit only the midpoint of the base. <a href="#part-03">Revisit Section 3</a></p><h3>2　Which correction restores the state?</h3><p>The −1 outcome puts a minus sign on terms with B equal to 1. Keeping A equal to 1 leaves B in β|0⟩ − α|1⟩. Applying Z gives β|0⟩ + α|1⟩. Applying X swaps the coefficients, restoring the input. <a href="#part-06">Revisit Section 6</a></p><h3>3　Which layouts can we compare?</h3><p>Six prisms require side ports, so use ten. Saving six of sixteen gives 6 ÷ 16 = 37.5%. Prisms side by side each count toward volume. Runtime also depends on how many layers run in sequence and how long the checks in each layer take. <a href="#part-08">Revisit Section 8</a></p><h3>4　Is compilation complete?</h3><p>A horizontal pipe specifies when to merge two patches and which joint measurement to make. Here the target is logical XX. At distance three, we multiply seven local outcomes to get its value. The compilation pipeline must also produce the physical circuit, specifying which gates to apply to which qubits, in what order and when to measure. <a href="#part-11">Revisit Section 11</a></p></section>
+<section class="chapter" id="part-15" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      15     /     16"><div class="marker"><span class="print-only">15</span><span class="screen-only">14</span> / References</div><h2>References<span class="print-only">　1–8</span></h2><ol class="references" start="1"><li id="ref-1"><a href="https://doi.org/10.1103/5ct9-m7fn">[1]</a><span><a href="https://doi.org/10.1103/5ct9-m7fn">L. S. Herzog, G. Kishony, R. Wille, and A. Fowler, Towards lattice surgery compilation for the color code using pipe diagrams, Phys. Rev. A <b>114</b>, 062440 (2026).</a></span></li><li id="ref-2"><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes">[2]</a><span><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes">IBM Quantum Learning, Repetition codes, in Foundations of Quantum Error Correction (accessed 21 December 2026).</a></span></li><li id="ref-3"><a href="https://errorcorrectionzoo.org/c/surface-17">[3]</a><span><a href="https://errorcorrectionzoo.org/c/surface-17">[[9,1,3]] Surface-17 code, in The Error Correction Zoo, edited by V. V. Albert and P. Faist (2026), accessed 21 December 2026.</a></span></li><li id="ref-4"><a href="https://errorcorrectionzoo.org/c/steane">[4]</a><span><a href="https://errorcorrectionzoo.org/c/steane">[[7,1,3]] Steane code, in The Error Correction Zoo, edited by V. V. Albert and P. Faist (2026), accessed 21 December 2026.</a></span></li><li id="ref-5"><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes">[5]</a><span><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes">IBM Quantum Learning, Stabilizer codes, in Foundations of Quantum Error Correction (accessed 21 December 2026).</a></span></li><li id="ref-6"><a href="https://doi.org/10.1038/s41586-024-08449-y">[6]</a><span><a href="https://doi.org/10.1038/s41586-024-08449-y">Google Quantum AI and Collaborators, Quantum error correction below the surface code threshold, Nature (London) <b>638</b>, 920 (2025).</a></span></li><li id="ref-7"><a href="https://doi.org/10.1038/s41586-025-09061-4">[7]</a><span><a href="https://doi.org/10.1038/s41586-025-09061-4">N. Lacroix <i>et al.</i>, Scaling and logic in the colour code on a superconducting quantum processor, Nature (London) <b>645</b>, 614 (2025).</a></span></li><li id="ref-8"><a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd">[8]</a><span><a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd">L. S. Herzog, Extension of tqec/tqec with support for color code pipe diagrams, correlation surfaces, and syndrome extraction circuits, based on TQEC Community, tqec 0.1.0, GitHub, commit 13a6c79c3075eb886a434057723eefc734b0f2cd (2026).</a></span></li></ol></section>
+<section class="chapter" id="part-16" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      16     /     16"><div class="marker">16  /  References</div><h2 class="print-only">References　9–17</h2><ol class="references" start="9"><li id="ref-9"><a href="https://doi.org/10.21105/joss.09142">[9]</a><span><a href="https://doi.org/10.21105/joss.09142">A. Suau, Y. Zhang, P. Thakre, Y. Zhao, K. Dubey, J. A. Bolanos, A. Schelpe, T. Hao, P. Seitz, G. G. Guerreschi, Á. E. Á. Pérez, R. Stahn, J. Lenssen, B. Reid, and A. Fowler, tqec: A Python package for topological quantum error correction, J. Open Source Softw. <b>11</b>, 9142 (2026).</a></span></li><li id="ref-10"><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w">[10]</a><span><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w">L. S. Herzog, Towards Lattice Surgery Compilation for the Color Code Using Pipe Diagrams, ZX Seminar, 1 December 2026, video recording (accessed 21 December 2026).</a></span></li><li id="ref-11"><a href="https://doi.org/10.1103/PhysRevB.96.205413">[11]</a><span><a href="https://doi.org/10.1103/PhysRevB.96.205413">D. Litinski and F. von Oppen, Braiding by Majorana tracking and long-range CNOT gates with color codes, Phys. Rev. B <b>96</b>, 205413 (2017).</a></span></li><li id="ref-12"><a href="https://doi.org/10.1088/1367-2630/14/12/123011">[12]</a><span><a href="https://doi.org/10.1088/1367-2630/14/12/123011">D. Horsman, A. G. Fowler, S. Devitt, and R. Van Meter, Surface code quantum computing by lattice surgery, New J. Phys. <b>14</b>, 123011 (2012).</a></span></li><li id="ref-13"><a href="https://arxiv.org/abs/1407.5103v1">[13]</a><span><a href="https://arxiv.org/abs/1407.5103v1">A. J. Landahl and C. Ryan-Anderson, Quantum computing by color-code lattice surgery, arXiv:1407.5103v1 (2014).</a></span></li><li id="ref-14"><a href="https://doi.org/10.22331/q-2020-01-09-218">[14]</a><span><a href="https://doi.org/10.22331/q-2020-01-09-218">N. de Beaudrap and D. Horsman, The ZX calculus is a language for surface code lattice surgery, Quantum <b>4</b>, 218 (2020).</a></span></li><li id="ref-15"><a href="https://doi.org/10.1103/PRXQuantum.5.010342">[15]</a><span><a href="https://doi.org/10.1103/PRXQuantum.5.010342">M. S. Kesselring, J. C. Magdalena de la Fuente, F. Thomsen, J. Eisert, S. D. Bartlett, and B. J. Brown, Anyon condensation and the color code, PRX Quantum <b>5</b>, 010342 (2024).</a></span></li><li id="ref-16"><a href="https://doi.org/10.1109/QCE65121.2025.00061">[16]</a><span><a href="https://doi.org/10.1109/QCE65121.2025.00061">L. S. Herzog, L. Berent, A. Kubica, and R. Wille, Lattice surgery compilation beyond the surface code, in 2025 IEEE International Conference on Quantum Computing and Engineering (QCE) (IEEE, 2025), Vol. 01, pp. 489–500.</a></span></li><li id="ref-17"><a href="https://arxiv.org/abs/2607.28504v1">[17]</a><span><a href="https://arxiv.org/abs/2607.28504v1">Q. Yu and K. Liu, Spacetime layout and logical compilation of color code, arXiv:2607.28504v1 (2026).</a></span></li></ol><div id="authoring-disclosure"><h3>Editorial and verification notes</h3><p>Responsible editor Hyun-Jung Kim · Evidence through 19 December 2026 · <a href="https://infant83.io/AI_Tech_Review/methods/">Editorial framework 2026.08</a>. OpenAI Codex assisted with research, writing, translation and the interactive exercise. The lecture edit used gpt-6.3-astra with ultra reasoning effort. Separate agents checked the merge, numbers and solutions. We searched the full automatic captions, sampled slides and listened to key passages. AI generated the cover and code produced the diagrams. No new noise simulation, hardware experiment or human expert review was conducted.</p></div></section></article><footer><div class="footer"><a href="#top">Back to top ↑</a><a href="https://infant83.io/AI_Tech_Review/lectures/en/">Lecture notes</a><a href="notes.pdf">Download PDF</a></div></footer></main></body></html>

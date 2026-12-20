@@ -346,8 +346,12 @@ def build_records(site_dir: Path) -> list[dict]:
             editions = {edition["language"]: edition for edition in (item, translation)}
             title, title_en = editions["ko"]["title"], editions["en"]["title"]
             summary, summary_en = editions["ko"]["summary"], editions["en"]["summary"]
-            href = "lectures/#" + item["id"]
-            href_en = "lectures/en/#" + item["id"]
+            if item.get("study_href"):
+                href = item["study_href"]
+                href_en = href + "en/"
+            else:
+                href = "lectures/#" + item["id"]
+                href_en = "lectures/en/#" + item["id"]
             date = max(date, translation["date"])
             tags = list(dict.fromkeys(tags + translation.get("tags", [])))
         records.append({"id": item["id"], "scope": scope, "title": title, "title_en": title_en, "url": href, "url_en": href_en, "date": date, "titles": title + " " + title_en, "topics": " ".join(tags) + " " + item.get("author", ""), "summary": summary, "summary_en": summary_en, "text": summary + " " + summary_en + " " + current_source_title(item.get("source_title", "")), "headings": headings})

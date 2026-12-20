@@ -48,6 +48,17 @@ LECTURE_READER_FILES = (
 
 # Reviewed, self-contained study sites. Never discover or copy a topic folder.
 LECTURE_BUNDLES = {
+    "2026-12-21-color-code-pipe-diagrams-ko": {
+        "source": "2026-12-21_color-code-pipe-diagrams/dist",
+        "href": "lectures/color-code-pipe-diagrams/",
+        "standalone_translation": "2026-12-21-color-code-pipe-diagrams-en",
+        "files": (
+            "index.html", "en/index.html", "notes.pdf", "en/notes.pdf", "hero.webp", "review.css",
+            "figures/codes-ko.svg", "figures/codes-en.svg", "figures/merge-ko.svg", "figures/merge-en.svg",
+            "figures/move-ko.svg", "figures/move-en.svg", "figures/zx-ko.svg", "figures/zx-en.svg",
+            "figures/cost-ko.svg", "figures/cost-en.svg",
+        ),
+    },
     "2026-11-27-photonic-fault-tolerant-computing-notes-ko": {
         "source": "2026-11-27_photonic-fault-tolerant-computing/dist",
         "href": "lectures/photonic-fault-tolerant-computing/",
@@ -509,8 +520,13 @@ def grouped_lectures(documents: list[dict]) -> list[dict]:
     members.update(supplement["document_id"] for doc in lectures for supplement in doc.get("study_supplements", []))
     translations = {doc["translation_of"]: doc for doc in lectures if doc.get("translation_of")}
     bundled = members | {doc["id"] for doc in lectures if doc.get("study_href")}
+    web_pairs = {(doc["id"], spec["standalone_translation"]) for doc in lectures
+                 if (spec := LECTURE_BUNDLES.get(doc["id"])) and spec.get("standalone_translation")
+                 and doc.get("study_href") == spec["href"] and doc["id"] not in members
+                 and spec["standalone_translation"] not in bundled}
     if any((original in bundled or translated["id"] in bundled)
            and (original, translated["id"]) not in course_translations
+           and (original, translated["id"]) not in web_pairs
            for original, translated in translations.items()):
         raise ValueError("Translation pairs must be standalone PDF lecture notes")
     grouped = []
@@ -541,7 +557,7 @@ def render_learning_teaser(documents: list[dict]) -> str:
     lectures = grouped_lectures(documents)
     recent = "".join(
         f'<li><time datetime="{escape(lecture_listing_date(doc))}">{escape(lecture_listing_date(doc))}</time>'
-        f'<a href="{escape("lectures/#" + doc["id"] if doc.get("lecture_translation") else doc.get("study_href") or doc["href"])}">'
+        f'<a href="{escape(doc.get("study_href") or ("lectures/#" + doc["id"] if doc.get("lecture_translation") else doc["href"]))}">'
         f'{escape(doc.get("study_series", {}).get("title") or doc["title"])}</a></li>'
         for doc in lectures[:2]
     )
@@ -778,7 +794,10 @@ def render_translated_lecture(doc: dict, prefix: str, language: str) -> str:
     en = language == "en"
     editions = {edition["language"]: edition for edition in (doc, doc["lecture_translation"])}
     selected = editions[language]
-    reader = lecture_reader_href(selected["id"], prefix=prefix, language=language)
+    study = prefix + doc["study_href"] if doc.get("study_href") else ""
+    format_label = "PDF lecture notes" if en else "PDF 강의 노트"
+    if study:
+        format_label = "Interactive notes &amp; PDF" if en else "실습 웹판 · PDF"
     rows = []
     for code in (language, "ko" if en else "en"):
         edition = editions[code]
@@ -786,14 +805,19 @@ def render_translated_lecture(doc: dict, prefix: str, language: str) -> str:
         language_name = "English" if code == "en" else "한국어"
         pdf = escape(prefix + edition["href"])
         href = escape(lecture_reader_href(edition["id"], prefix=prefix, language=code))
+        primary = escape(study + ("en/" if code == "en" else "")) if study else href
+        if code == language:
+            title_href = primary
+        annotate = (f'<a class="lecture-secondary" href="{href}" aria-label="{language_name} PDF '
+                    f'{"annotation" if en else "필기"}">{"Annotate" if en else "필기"}</a>') if study else ""
         download = "Download" if en else "다운로드"
         rows.append(f'''<div class="lecture-actions">
-          <a class="lecture-primary" href="{href}" lang="{code}">{label} →</a>
+          <a class="lecture-primary" href="{primary}" lang="{code}">{label} →</a>{annotate}
           <a class="lecture-secondary" href="{pdf}" lang="{code}" target="_blank" rel="noopener" aria-label="{language_name} PDF">PDF ↗</a>
           <a class="lecture-secondary" href="{pdf}" download aria-label="{language_name} PDF {download}">{download} ↓</a></div>''')
     return f'''<article class="lecture-card" id="{escape(doc['id'])}">
-      <div class="lecture-meta"><span class="lecture-format">{'PDF lecture notes' if en else 'PDF 강의 노트'}</span><time datetime="{escape(selected['date'])}">{escape(selected['date'])}</time></div>
-      <h2><a href="{escape(reader)}">{escape(selected['title'])}</a></h2>
+      <div class="lecture-meta"><span class="lecture-format">{format_label}</span><time datetime="{escape(selected['date'])}">{escape(selected['date'])}</time></div>
+      <h2><a href="{title_href}">{escape(selected['title'])}</a></h2>
       <p class="lecture-summary">{escape(selected['summary'])}</p>
       {''.join(rows)}
     </article>'''
@@ -907,6 +931,20 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
       </main>{search_script(prefix)}</body></html>'''
 
 
+def validate_standalone_translation(root: Path, document: dict, spec: dict, documents: list[dict]) -> None:
+    """Bind the second web edition to its registered English PDF, independent of the bundle hashes."""
+    translated = next((d for d in documents if d["id"] == spec["standalone_translation"]), None)
+    if (not translated or document["series"] != "lecture-notes" or document["language"] != "ko"
+            or document.get("translation_of") or translated.get("translation_of") != document["id"]
+            or translated["series"] != "lecture-notes" or translated["language"] != "en"
+            or translated.get("study_href") or translated["id"] in LECTURE_BUNDLES
+            or any(spec.get(key) for key in ("unit_registry", "supplement_registry", "chapter_pages"))
+            or not {"en/index.html", "en/notes.pdf"}.issubset(spec["files"])):
+        raise ValueError("Invalid standalone lecture translation")
+    if hashlib.sha256((root / "en/notes.pdf").read_bytes()).hexdigest() != translated["sha256"]:
+        raise ValueError("English lecture PDF differs from registered archive PDF")
+
+
 def stage_lecture_bundle(archive_dir: Path, staging: Path, document: dict, spec: dict,
                          base_url: str, decorate, documents: list[dict] | None = None) -> Path:
     """Copy only reviewed assets, validating everything before replacing output."""
@@ -943,6 +981,14 @@ def stage_lecture_bundle(archive_dir: Path, staging: Path, document: dict, spec:
     expected_pdf = series_latest_pdf(destination, series) if series else archive_dir / document["file"]
     if (destination / "notes.pdf").read_bytes() != expected_pdf.read_bytes():
         raise ValueError("Lecture PDF differs from registered archive PDF")
+    prefix = posixpath.relpath(".", href.rstrip("/")) + "/"
+    if spec.get("standalone_translation"):
+        validate_standalone_translation(destination, document, spec, documents or [])
+        # Both editions already carry their own canonical URL, navigation and credits.
+        for name, relative in (("index.html", prefix), ("en/index.html", prefix + "../")):
+            page = destination / name
+            page.write_text(decorate(page.read_text(encoding="utf-8"), relative), encoding="utf-8")
+        return destination
     index = destination / "index.html"
     text = index.read_text(encoding="utf-8")
     canonical = base_url + href
@@ -953,7 +999,6 @@ def stage_lecture_bundle(archive_dir: Path, staging: Path, document: dict, spec:
                 f'<meta property="og:title" content="{escape(display_title)}">'
                 f'<meta property="og:description" content="{escape(display_summary)}">'
                 f'<meta property="og:url" content="{escape(canonical)}">')
-    prefix = posixpath.relpath(".", href.rstrip("/")) + "/"
     navigation_links = spec.get("navigation", (
         ("doc-study-guide", "학습 시작 안내"),
         ("doc-glossary", "한영 용어집"),
@@ -1146,6 +1191,11 @@ def validate_lecture_bundles(site_dir: Path, documents: list[dict]) -> list[str]
                 errors.append(f"lecture asset checksum mismatch: {name}")
         if not spec.get("unit_registry") and (root / "notes.pdf").is_file() and hashlib.sha256((root / "notes.pdf").read_bytes()).hexdigest() != document["sha256"]:
             errors.append(f"lecture PDF differs from archive: {document['id']}")
+        if spec.get("standalone_translation"):
+            try:
+                validate_standalone_translation(root, document, spec, documents)
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                errors.append(f"invalid lecture translation: {document['id']}: {error}")
         supplements = []
         if spec.get("supplement_registry"):
             try:

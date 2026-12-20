@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>양자 오류 정정에서 두 삼각형을 잇는 법</title><meta name="description" content="양자 정보를 보호하면서 계산하려면 언제 어떤 큐비트를 함께 검사해야 할까? 표면 부호와 컬러 부호의 차이에서 출발해, 격자 수술을 설계하는 파이프 다이어그램을 읽어 본다."><meta property="og:title" content="양자 오류 정정에서 두 삼각형을 잇는 법"><meta property="og:description" content="양자 정보를 보호하면서 계산하려면 언제 어떤 큐비트를 함께 검사해야 할까? 표면 부호와 컬러 부호의 차이에서 출발해, 격자 수술을 설계하는 파이프 다이어그램을 읽어 본다."><meta property="og:type" content="article"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/"><meta property="og:image" content="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/hero.webp">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/en/"><link rel="alternate" hreflang="x-default" href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/">
+<link rel="stylesheet" href="review.css"></head>
+<body><header id="top"><a class="brand" href="https://infant83.io/AI_Tech_Review/">AGENTIC TECH REVIEW LETTERS</a><nav><a href="https://infant83.io/AI_Tech_Review/lectures/">렉처 노트</a><a href="en/" lang="en">English</a><a href="notes.pdf">PDF ↓</a><a href="#part-12">강의 시간표</a></nav></header><main><article><section class="chapter" id="part-01" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      01     /     16"><div class="marker">렉처 노트  /  양자 정보</div><h1>양자 오류 정정에서 두 삼각형을 잇는 법</h1>
+
+<p class="dek">양자 정보를 보호하면서 계산하려면 언제 어떤 큐비트를 함께 검사해야 할까? 표면 부호와 컬러 부호의 차이에서 출발해, 격자 수술을 설계하는 파이프 다이어그램을 읽어 본다.</p>
+
+<p class="byline">책임 편집 김현중 · 2026년 12월 21일 발행 · <a href="#authoring-disclosure">작성과 검증</a></p>
+
+<figure class="hero"><img src="hero.webp" alt="삼각형 종이 두 더미의 중간 높이에서 주홍색 종이 한 겹이 틈을 잇는다."><figcaption>여러 겹의 종이는 검사하는 동안 흐른 시간, 두 더미가 공유한 주홍색 층은 이웃을 함께 검사하는 구간을 상징한다. 종이 장수에 정량적 의미는 없다. AI로 만든 개념 그림이다.</figcaption></figure>
+
+<p>양자컴퓨터의 왼쪽 구역 A에 계산 중인 양자 상태가 있다. 다음 연산을 하려면 그 값을 오른쪽 구역 B로 옮겨야 한다. 보통 컴퓨터라면 A를 읽고 B에 쓰면 그만이다. 그런데 양자 상태를 그대로 읽어 내려 하면, 다음 계산에 쓸 정보의 일부가 사라진다.</p>
+<p>해법은 <strong>두 구역 사이의 관계를 먼저 측정하는 것</strong>이다. 그다음 A를 읽고 측정 기록에 따라 B를 보정하면 원래 상태가 B에 남는다. 이 간단해 보이는 한 칸 이동을 수십 개의 불완전한 큐비트로 어떻게 실행할까.</p>
+<p><a href="https://doi.org/10.1103/5ct9-m7fn">Herzog와 동료들의 논문</a><a class="cite" href="#ref-1">[1]</a>은 이 이동을 포함한 여러 연산을 삼각형 컬러 부호로 설계하는 규칙을 제시했다. 그림에 그은 연결 하나가 실제로 어떤 검사들의 곱을 뜻하는지 보이고, 선택한 예에서 그 검사를 수행할 회로까지 만들었다.</p><div class="guide"><p><strong>시작하기 전에</strong> 두 비트가 같은지 비교하고 홀수와 짝수를 구별할 수 있으면 된다. 큐비트의 상태를 적는 법부터 함께 익힌다.</p><strong>학습 목표</strong><ol><li>표면 부호와 컬러 부호에서 같은 오류가 어느 검사값을 바꾸는지 예측한다.</li><li>파이프 그림을 따라 두 측정값으로 옆 패치의 상태를 보정한다.</li><li>입출력 위치가 같은 배치끼리 비교하고, 부피만으로 실행 시간을 알 수 없는 이유를 설명한다.</li></ol></div><nav class="contents" aria-label="학습 순서"><strong>학습 순서</strong><ol><li><a href="#part-01"><small>01</small>한 칸 이동</a></li><li><a href="#part-02"><small>02</small>검사와 신드롬</a></li><li><a href="#part-03"><small>03</small>두 부호 비교</a></li><li><a href="#part-04"><small>04</small>거리와 디코더</a></li><li><a href="#part-05"><small>05</small>격자 수술</a></li><li><a href="#part-06"><small>06</small>파이프 읽기</a></li><li><a href="#part-07"><small>07</small>상관면과 ZX</a></li><li><a href="#part-08"><small>08</small>CNOT 배치</a></li><li><a href="#part-09"><small>09</small>오류율 재계산</a></li><li><a href="#part-10"><small>10</small>추가 검산</a></li><li><a href="#part-11"><small>11</small>논문의 범위</a></li><li><a href="#part-12"><small>12</small>저자와 강의</a></li><li><a href="#part-13"><small>13</small>복습 문제</a></li><li><a href="#part-15"><small>14</small>참고문헌</a></li></ol></nav></section>
+<section class="chapter" id="part-02" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      02     /     16"><div class="marker">02  /  검사와 신드롬</div><h2>값을 읽지 않고 오류 찾기</h2>
+<p>계산이 길어지면 주변의 미세한 잡음이나 부정확한 연산으로 양자 정보가 변할 기회도 늘어난다. 저장한 양자 정보를 직접 읽지 않고도 오류의 단서를 찾아 고치는 기술이 <strong>양자 오류 정정(quantum error correction, QEC)</strong>이다.</p>
+<p>먼저 고전 비트 세 개에 000 또는 111을 적었다고 하자. 가운데 비트가 뒤집히면 010 또는 101이 된다. 원래 어느 쪽이었는지 몰라도 <strong>첫째와 둘째가 다른지, 둘째와 셋째가 다른지</strong>만 알면 된다. 두 쌍이 모두 다르고 오류가 하나뿐이라면 둘째가 문제다.</p>
+<table>
+<thead>
+<tr>
+<th>뒤집힌 자리</th>
+<th>첫째와 둘째</th>
+<th>둘째와 셋째</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>없음</td>
+<td>같다</td>
+<td>같다</td>
+</tr>
+<tr>
+<td>첫째</td>
+<td>다르다</td>
+<td>같다</td>
+</tr>
+<tr>
+<td>둘째</td>
+<td>다르다</td>
+<td>다르다</td>
+</tr>
+<tr>
+<td>셋째</td>
+<td>같다</td>
+<td>다르다</td>
+</tr>
+</tbody>
+</table>
+<p>양자 정보의 기본 단위인 <strong>큐비트</strong>에서 |0⟩과 |1⟩은 각각 0과 1이 확실히 나오는 상태를 뜻한다. 두 상태가 겹친 <strong>중첩</strong>은 α|0⟩ + β|1⟩로 쓴다. α와 β는 두 성분이 서로 보강하거나 상쇄하는 방식을 정한다. 각각의 크기를 제곱하면 두 결과가 나올 확률이 되고, 그 합은 1이다.</p>
+<p>모르는 양자 상태는 똑같이 복제할 수 없다. 대신 세 큐비트 전체를 <strong>α|000⟩ + β|111⟩</strong>로 만들어 정보를 나눠 담는다. 이렇게 정보를 담는 규칙이 <strong>부호(code)</strong>다.</p>
+<p>가운데가 뒤집힌 <strong>α|010⟩ + β|101⟩</strong>에서도 두 성분은 모두 ‘다르다, 다르다’로 답한다. 그래서 답을 잠시 담을 보조 큐비트에 두 답만 옮겨 읽으면 어느 성분인지 드러나지 않는다. 이 두 답처럼 오류의 단서가 되는 검사값 묶음을 <strong>신드롬</strong>이라 한다. 가운데를 다시 뒤집으면 α와 β를 몰라도 상태가 복원된다. <a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes">IBM의 반복 부호 설명</a><a class="cite" href="#ref-2">[2]</a></p>
+<h3>위상 오류</h3>
+<p>0과 1을 맞바꾸는 연산을 <strong>X</strong>, 1 쪽에 마이너스 부호를 붙이는 연산을 <strong>Z</strong>라고 한다. Z 오류가 나면 두 성분 사이의 상대 위상이 바뀐다. 예컨대 000과 111 사이의 +가 −로 변해도 표의 두 쌍은 여전히 같다. 세 자리 예제의 한계다.</p>
+<p>한 큐비트에서 0과 1을 같은 크기로 더한 |+⟩와 뺀 |−⟩는 Z 기준으로 읽으면 둘 다 0과 1이 반반씩 나온다. X 기준으로 읽으면 둘을 구별할 수 있다. 하지만 저장한 정보의 위상을 직접 읽어 버리면 그 정보 자체를 건드리게 된다. 두 종류의 관계를 함께 지키려면 검사를 서로 방해하지 않도록 여러 자리에 걸쳐 설계해야 한다.</p></section>
+<section class="chapter" id="part-03" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      03     /     16"><div class="marker">03  /  두 부호 비교</div><h2>밑변의 세 점에 Z를 놓으면?</h2>
+<p>장치에서 직접 조작하는 단위가 <strong>물리 큐비트</strong>다. 여러 물리 큐비트에 나누어 보호한 정보 한 단위를 <strong>논리 큐비트</strong>, 이를 담은 격자 한 구역을 <strong>패치</strong>라고 부른다. 아래 두 패치는 각각 논리 큐비트 하나를 담는다. 먼저 가운데 점을 둘러싼 면을 보자.</p>
+<figure class="codes"><img src="figures/codes-ko.svg" alt="왼쪽은 데이터 9개의 회전 표면 부호, 오른쪽은 7개의 삼각형 컬러 부호. 밑변 세 점에는 굵은 선이 있다."><figcaption>그림 1. 점은 데이터 큐비트다. 면에 적힌 글자는 그 둘레에서 함께 검사할 연산이다. 논문 그림 2의 거리 7 예를 <a href="https://errorcorrectionzoo.org/c/surface-17">거리 3 표면 부호</a><a class="cite" href="#ref-3">[3]</a>와 <a href="https://errorcorrectionzoo.org/c/steane">7큐비트 부호</a><a class="cite" href="#ref-4">[4]</a>로 재구성했다. 보조 큐비트는 생략했다. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>왼쪽 <strong>회전 표면 부호(rotated surface code)</strong>는 사각형 넉 점, 가장자리 반원 두 점에서 X나 Z 중 하나를 검사한다. 오른쪽 <strong>삼각형 컬러 부호(color code)</strong>는 각 면에서 둘 다 따로 검사한다. 면의 세 색은 이웃한 면을 구분한다. 큰 격자 안쪽의 꼭짓점마다 육각형이 세 개씩 만나므로 6.6.6 격자라고 쓴다.</p>
+<p>부호에 맞게 저장된 상태에서 항상 +1을 주는 연산자를 <strong>안정자(stabilizer)</strong>라고 한다. 이상적인 검사라면 저장된 상태는 그대로 남는다. 한 점의 X 오류는 그 점을 포함한 Z 검사의 부호를 뒤집고, Z 오류는 X 검사의 부호를 뒤집는다. 두 번 뒤집히면 제자리다. 여기서 X 검사와 Z 검사는 서로 겹치는 점이 짝수라서 양쪽 답을 함께 정할 수 있다. <a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes">안정자 부호의 원리</a><a class="cite" href="#ref-5">[5]</a></p>
+<p>밑변 세 점 모두에 X를 적용하면 양쪽 모두 검사값이 그대로인 채 논리 X가 작용한다. 즉, 패치 전체에 저장한 0과 1이 바뀐다. <strong>같은 세 점에 Z를 적용하면</strong> 왼쪽에서는 오른쪽 반원의 X 검사만 바뀐다. 오른쪽에서는 어떤 검사도 바뀌지 않고 논리 Z가 작용한다. 이 차이가 다음에 어느 변으로 이웃과 연결할 수 있는지를 결정한다.</p>
+<p class="screen-only"><strong>직접 해 보기</strong> ‘아래 세 점’을 고른 뒤 X를 Z로 바꿔 보자. 달라질 검사값을 먼저 짚은 뒤 결과와 비교해 보자.</p><section id="lab" class="qec-lab" lang="ko" aria-label="어느 검사가 달라질까요?" hidden>
+<style>
+.qec-lab[hidden]{display:none!important}
+.qec-lab,.qec-lab *{box-sizing:border-box}
+.qec-lab{container-type:inline-size;margin:1.4rem auto;border:1px solid #cbd8d7;border-radius:16px;padding:clamp(10px,2.25%,20px);background:#fcfaf5;color:#15334b;font:16px/1.5 Arial,Pretendard,'Apple SD Gothic Neo',sans-serif;letter-spacing:normal;text-align:left;word-break:keep-all;overflow-wrap:normal}
+.qec-lab .ql-title{font-size:1.24em;line-height:1.35;font-weight:750}
+.qec-lab .ql-hint{margin-top:5px;color:#365467;font-size:.94em}
+.qec-lab .ql-toolbar,.qec-lab .ql-controls,.qec-lab .ql-key,.qec-lab .ql-key span{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.qec-lab .ql-toolbar{gap:10px 24px;margin:16px 0}
+.qec-lab .ql-controls{font-size:.91em;font-weight:650}
+.qec-lab .ql-controls button,.qec-lab .ql-dot{appearance:none;font:inherit;color:inherit;letter-spacing:0;touch-action:manipulation;cursor:pointer;box-shadow:none;margin:0;text-transform:none;min-width:0}
+.qec-lab .ql-controls button{display:inline-flex;justify-content:center;align-items:center;line-height:1.2;background:#fff;border:1px solid #819697;border-radius:8px;padding:7px 11px;min-height:42px;min-width:42px}
+.qec-lab .ql-controls button[data-axis]{font-size:1.15em;font-weight:700}
+.qec-lab .ql-controls button[aria-pressed=true]{background:#15334b;color:white;border-color:#15334b}
+.qec-lab .ql-controls button:focus-visible,.qec-lab .ql-dot:focus-visible{outline:3px solid #076b91;outline-offset:2px}
+.qec-lab .ql-key{font-size:.865em;gap:8px 16px;color:#365467}
+.qec-lab .ql-key i{display:inline-grid;place-items:center;font:700 13px/1 Arial,sans-serif;width:21px;height:21px;background:#15334b;color:white;border-radius:50%}
+.qec-lab .ql-key i.ql-changed{border-radius:4px;background:#a43815}
+.qec-lab .ql-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));margin-top:13px}
+.qec-lab .ql-card{padding:12px 6px 10px;border:1px solid #d4ddda;background:#fff;border-radius:12px;text-align:center;min-width:0;display:flex;flex-direction:column}
+.qec-lab .ql-name{font-size:1.05em;font-weight:700;line-height:1.35}
+.qec-lab .ql-board{aspect-ratio:400/356;position:relative;width:100%;max-width:344px;margin:3px auto 0}
+.qec-lab .ql-board svg{width:100%;height:100%;position:absolute;top:0;left:0;display:block;margin:0;padding:0;border:0;overflow:visible}
+.qec-lab .ql-board rect{fill:transparent}
+.qec-lab .ql-board text{font:700 28px Arial,sans-serif;fill:#15334b;text-anchor:middle}
+.qec-lab .ql-board .ql-flip rect{fill:#a43815}
+.qec-lab .ql-board .ql-flip text{fill:white}
+.qec-lab button.ql-dot{position:absolute;display:grid;place-items:center;width:44px;height:44px;min-height:0;transform:translate(-50%,-50%);padding:0;background:transparent;border:0;border-radius:50%}
+.qec-lab .ql-dot span{width:22px;height:22px;border-radius:50%;color:white;background:#15334b;display:grid;place-items:center;border:2.5px solid white;font:700 16px/1 Arial,sans-serif}
+.qec-lab .ql-dot[aria-pressed=true] span{width:32px;height:32px;box-shadow:0 0 0 2px #15334b}
+@media(hover:hover){.qec-lab .ql-controls button:hover{box-shadow:0 0 0 2px #118079}.qec-lab .ql-dot:hover span{box-shadow:0 0 0 3px #118079}}
+.qec-lab .ql-result{margin:7px 6px 0;padding-top:9px;border-top:1px solid #d4ddda;font-size:.89em;line-height:1.42;color:#365467}
+.qec-lab .ql-outcome{font-size:1.18em;font-weight:700;color:#15334b}
+.qec-lab [data-kind="detected"] .ql-outcome{color:#a43815}
+.qec-lab [data-kind="stabilizer"] .ql-outcome{color:#006861}
+.qec-lab [data-kind="logical"] .ql-outcome{color:#693f84}
+.qec-lab .ql-why{margin:6px auto 0;max-width:320px}
+.qec-lab .ql-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.qec-lab .ql-note{margin-top:10px;font-size:.835em;color:#365467}
+@media(forced-colors:active){.qec-lab .ql-dot span,.qec-lab .ql-key i,.qec-lab .ql-board svg{forced-color-adjust:none}.qec-lab .ql-controls button[aria-pressed=true]{border:3px solid Highlight}}
+@container (max-width:384px){.qec-lab .ql-controls.ql-presets{display:grid;width:100%;grid-template-columns:1fr 1fr}.qec-lab .ql-controls.ql-presets button{padding:7px 5px}}
+@media print{.qec-lab{display:none!important}}
+</style>
+<div class="ql-title">어느 검사가 달라질까요?</div>
+<div class="ql-hint">아래 세 점을 선택하고 X와 Z를 바꿔 보세요. 점을 직접 눌러 오류를 넣거나 지울 수도 있습니다.</div>
+<div class="ql-toolbar">
+<div class="ql-controls" role="group" aria-label="오류 종류">
+<span>오류 종류</span>
+<button type="button" data-axis="X" aria-pressed="true">X</button>
+<button type="button" data-axis="Z" aria-pressed="false">Z</button>
+</div>
+<div class="ql-controls ql-presets" role="group" aria-label="두 부호에 적용">
+<button type="button" data-preset="bottom">아래 세 점</button>
+<button type="button" data-preset="center">중앙 한 점</button>
+<button type="button" data-preset="check">한 면의 네 점</button>
+<button type="button" data-preset="reset">초기화</button>
+</div>
+</div>
+<div class="ql-key">
+<span><i class="ql-error-key" aria-hidden="true">X</i>선택한 오류</span>
+<span><i class="ql-changed" aria-hidden="true">Z</i>바뀐 검사 (+1 → −1)</span>
+</div>
+<div class="ql-grid">
+<div class="ql-card" role="group" aria-label="회전 표면 부호" data-center="32" data-bottom="84" data-logical-z="25" data-face-x="297" data-face-z="418">
+<div class="ql-name">회전 표면 부호</div><div class="ql-board">
+<svg aria-hidden="true" focusable="false" viewBox="0 86 400 356" xmlns="http://www.w3.org/2000/svg">
+<path d="M96,162 200,162 200,266 96,266 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(148 214)" data-support="418" data-check="Z" data-name="왼쪽 위 Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M200,162 304,162 304,266 200,266 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(252 214)" data-support="297" data-check="X" data-name="오른쪽 위 X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<path d="M96,266 200,266 200,370 96,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(148 318)" data-support="228" data-check="X" data-name="왼쪽 아래 X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<path d="M200,266 304,266 304,370 200,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(252 318)" data-support="120" data-check="Z" data-name="오른쪽 아래 Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M200,162 A52,52 0 0,1 304,162 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(252 139)" data-support="257" data-check="Z" data-name="위 반원 Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M304,266 A52,52 0 0,1 304,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(326 318)" data-support="24" data-check="X" data-name="오른쪽 반원 X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<path d="M200,370 A52,52 0 0,1 96,370 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c8dfef"/>
+<g transform="translate(148 394)" data-support="68" data-check="Z" data-name="아래 반원 Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M96,266 A52,52 0 0,1 96,162 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f5d5bc"/>
+<g transform="translate(74 214)" data-support="130" data-check="X" data-name="왼쪽 반원 X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+</svg>
+<button class="ql-dot" type="button" aria-label="윗줄 왼쪽" aria-pressed="false" style="left:24%;top:21.3483%" data-bit="2"><span></span></button>
+<button class="ql-dot" type="button" aria-label="윗줄 가운데" aria-pressed="false" style="left:50%;top:21.3483%" data-bit="256"><span></span></button>
+<button class="ql-dot" type="button" aria-label="윗줄 오른쪽" aria-pressed="false" style="left:76%;top:21.3483%" data-bit="1"><span></span></button>
+<button class="ql-dot" type="button" aria-label="가운뎃줄 왼쪽" aria-pressed="false" style="left:24%;top:50.5618%" data-bit="128"><span></span></button>
+<button class="ql-dot" type="button" aria-label="가운뎃줄 가운데" aria-pressed="false" style="left:50%;top:50.5618%" data-bit="32"><span></span></button>
+<button class="ql-dot" type="button" aria-label="가운뎃줄 오른쪽" aria-pressed="false" style="left:76%;top:50.5618%" data-bit="8"><span></span></button>
+<button class="ql-dot" type="button" aria-label="아랫줄 왼쪽" aria-pressed="false" style="left:24%;top:79.7753%" data-bit="4"><span></span></button>
+<button class="ql-dot" type="button" aria-label="아랫줄 가운데" aria-pressed="false" style="left:50%;top:79.7753%" data-bit="64"><span></span></button>
+<button class="ql-dot" type="button" aria-label="아랫줄 오른쪽" aria-pressed="false" style="left:76%;top:79.7753%" data-bit="16"><span></span></button>
+</div><div class="ql-result" role="status" aria-atomic="true">
+<span class="ql-sr">회전 표면 부호 </span><div class="ql-outcome"></div><div class="ql-summary"></div>
+<div class="ql-why"></div><span class="ql-sr ql-checks"></span></div></div>
+<div class="ql-card" role="group" aria-label="삼각형 컬러 부호" data-center="64" data-bottom="7" data-logical-z="7" data-face-x="120" data-face-z="120">
+<div class="ql-name">삼각형 컬러 부호</div><div class="ql-board">
+<svg aria-hidden="true" focusable="false" viewBox="400 86 400 356" xmlns="http://www.w3.org/2000/svg">
+<path d="M600,119 684,264.5 600,313 516,264.5 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#f1ceb9"/>
+<path d="M600 223v24" stroke="#587889" stroke-width="1.5"/>
+<g transform="translate(579 235)" data-support="120" data-check="X" data-name="위 X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<g transform="translate(621 235)" data-support="120" data-check="Z" data-name="위 Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M516,264.5 600,313 600,410 432,410 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#b9e2d4"/>
+<path d="M536 344v24" stroke="#587889" stroke-width="1.5"/>
+<g transform="translate(515 356)" data-support="102" data-check="X" data-name="왼쪽 아래 X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<g transform="translate(557 356)" data-support="102" data-check="Z" data-name="왼쪽 아래 Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+<path d="M600,313 684,264.5 768,410 600,410 Z" stroke="#587889" stroke-width="2.5" stroke-linejoin="round" fill="#c2d6ee"/>
+<path d="M664 344v24" stroke="#587889" stroke-width="1.5"/>
+<g transform="translate(643 356)" data-support="85" data-check="X" data-name="오른쪽 아래 X"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">X</text></g>
+<g transform="translate(685 356)" data-support="85" data-check="Z" data-name="오른쪽 아래 Z"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text x="0" y="10">Z</text></g>
+</svg>
+<button class="ql-dot" type="button" aria-label="꼭대기" aria-pressed="false" style="left:50%;top:9.2697%" data-bit="8"><span></span></button>
+<button class="ql-dot" type="button" aria-label="왼쪽 변 가운데" aria-pressed="false" style="left:29%;top:50.1404%" data-bit="32"><span></span></button>
+<button class="ql-dot" type="button" aria-label="오른쪽 변 가운데" aria-pressed="false" style="left:71%;top:50.1404%" data-bit="16"><span></span></button>
+<button class="ql-dot" type="button" aria-label="중앙" aria-pressed="false" style="left:50%;top:63.7640%" data-bit="64"><span></span></button>
+<button class="ql-dot" type="button" aria-label="왼쪽 아래" aria-pressed="false" style="left:8%;top:91.0112%" data-bit="2"><span></span></button>
+<button class="ql-dot" type="button" aria-label="밑변 가운데" aria-pressed="false" style="left:50%;top:91.0112%" data-bit="4"><span></span></button>
+<button class="ql-dot" type="button" aria-label="오른쪽 아래" aria-pressed="false" style="left:92%;top:91.0112%" data-bit="1"><span></span></button>
+</div><div class="ql-result" role="status" aria-atomic="true">
+<span class="ql-sr">삼각형 컬러 부호 </span><div class="ql-outcome"></div><div class="ql-summary"></div>
+<div class="ql-why"></div><span class="ql-sr ql-checks"></span></div></div>
+</div>
+<div class="ql-note">거리 3인 두 부호에서 한 번에 한 종류의 오류만 다룹니다. 검사 자체에는 오류가 없다고 가정합니다.</div>
+<script>
+(() => {
+  const root = document.currentScript.closest('.qec-lab');
+  const ko = root.lang === 'ko';
+  const axisButtons = [...root.querySelectorAll('[data-axis]')];
+  let axis = 'X';
+  function weight(bits) {
+    let n = 0;
+    while (bits) { bits &= bits - 1; n++; }
+    return n;
+  }
+  function patch(card) {
+    const dots = [...card.querySelectorAll('[data-bit]')];
+    const n = dots.length;
+    // Low n bits hold X support, high n bits hold Z support. Ignore overall phase.
+    function pauli(mask, type) { return type === 'X' ? mask : mask << n; }
+    function anticommutes(p, q) {
+      return weight((p & (q >> n)) ^ ((p >> n) & q)) % 2 === 1;
+    }
+    const checks = [...card.querySelectorAll('[data-check]')].map(node => ({
+      node, op: pauli(+node.dataset.support, node.dataset.check)
+    }));
+    const group = new Set([0]);
+    for (const {op} of checks) {
+      for (const s of [...group]) group.add(s ^ op);
+    }
+    const lx = pauli(+card.dataset.bottom, 'X');
+    const lz = pauli(+card.dataset.logicalZ, 'Z');
+    const report = card.querySelector('.ql-result');
+    let mask = 0;
+    function render() {
+      const p = pauli(mask, axis);
+      const changed = [];
+      for (const {op, node} of checks) {
+        const flip = anticommutes(p, op);
+        node.classList.toggle('ql-flip', flip);
+        if (flip) changed.push(node.dataset.name);
+      }
+      for (const dot of dots) {
+        const selected = Boolean(mask & +dot.dataset.bit);
+        dot.setAttribute('aria-pressed', String(selected));
+        dot.firstElementChild.textContent = selected ? axis : '';
+      }
+      const k = weight(mask), m = changed.length, other = axis === 'X' ? 'Z' : 'X';
+      let kind, label, why;
+      if (!p) {
+        kind = 'identity';
+        label = ko ? '오류 없음' : 'No error';
+        why = ko ? '모든 검사값이 +1입니다.' : 'Every check returns +1.';
+      } else if (m) {
+        kind = 'detected';
+        label = ko ? '오류 검출' : 'Error detected';
+        why = ko ? '표시된 ' + other + ' 검사는 오류가 난 점을 홀수 개 포함합니다.'
+                 : 'Each highlighted ' + other + ' check covers an odd number of errors.';
+      } else if (group.has(p)) {
+        kind = 'stabilizer';
+        label = ko ? '안정자' : 'Stabilizer';
+        why = ko ? '검사 연산 또는 그 곱이므로 논리 상태가 유지됩니다.'
+                 : 'A check operator or a product of checks preserves the encoded state.';
+      } else {
+        kind = 'logical';
+        const x = anticommutes(p, lz), z = anticommutes(p, lx);
+        const logical = x && z ? 'Y' : x ? 'X' : 'Z';
+        label = (ko ? '논리 ' : 'Logical ') + logical;
+        why = ko ? '검사값이 그대로여도 논리 큐비트에 ' + logical + '가 작용합니다.'
+                 : 'All checks pass, but ' + logical + ' acts on the encoded qubit.';
+      }
+      const summary = ko ? axis + ' 오류 ' + k + '개 · 검사 ' + checks.length + '개 중 ' + m + '개 변화'
+                         : k + ' ' + axis + (k === 1 ? ' error' : ' errors') + ' · ' + m + ' of ' + checks.length + ' checks flipped';
+      report.dataset.kind = kind;
+      report.querySelector('.ql-outcome').textContent = label;
+      report.querySelector('.ql-summary').textContent = summary;
+      report.querySelector('.ql-why').textContent = why;
+      report.querySelector('.ql-checks').textContent = changed.join(', ');
+    }
+    for (const dot of dots) {
+      dot.addEventListener('click', () => { mask ^= +dot.dataset.bit; render(); });
+    }
+    return {render, preset(name) {
+      mask = name === 'reset' ? 0 : name === 'check' ? +card.dataset['face' + axis] : +card.dataset[name];
+      render();
+    }};
+  }
+  const patches = [...root.querySelectorAll('.ql-card')].map(patch);
+  function select(type) {
+    axis = type;
+    for (const b of axisButtons) b.setAttribute('aria-pressed', String(axis === b.dataset.axis));
+    root.querySelector('.ql-error-key').textContent = axis;
+    root.querySelector('.ql-changed').textContent = axis === 'X' ? 'Z' : 'X';
+  }
+  for (const b of axisButtons) {
+    b.addEventListener('click', () => {
+      select(b.dataset.axis);
+      patches.forEach(p => p.render());
+    });
+  }
+  root.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.preset === 'reset') select('X');
+    patches.forEach(p => p.preset(b.dataset.preset));
+  }));
+  select('X');
+  patches.forEach(p => p.render());
+  root.hidden = false;
+})();
+</script>
+</section>
+<p class="print-only"><a href="https://infant83.io/AI_Tech_Review/lectures/color-code-pipe-diagrams/#lab">↗ 웹 실습에서 두 부호에 직접 오류 넣기</a></p></section>
+<section class="chapter" id="part-04" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      04     /     16"><div class="marker">04  /  거리와 디코더</div><h2>패치 크기</h2>
+<p>검사값이 멀쩡하다고 해서 정보까지 안전하다는 보장은 없다. 방금 본 밑변 전체의 X가 의도치 않게 일어나면, 장치는 합법적인 다른 논리 상태를 보게 된다. 이런 식으로 <strong>검사에 걸리지 않으면서 논리 정보에 영향을 주는 가장 작은 파울리 연산의 자리 수</strong>가 부호 거리 d다. 파울리 연산에는 X, Z와 두 효과를 합친 Y가 있다.</p>
+<p>그림 1의 두 부호는 d = 3이다. 이상적인 검사라면 어느 한 자리의 오류든 고칠 수 있지만, 두 자리 오류는 한 자리 오류로 잘못 판단할 수 있다. 밑변의 왼쪽 두 점이 뒤집혀도 오른쪽 한 점만 뒤집힌 것과 같은 신호가 난다. 이때 오른쪽까지 뒤집어 버리면 세 점의 논리 X가 완성된다.</p>
+<h3>검사도 틀린다</h3>
+<p>측정기까지 틀릴 수 있으므로 같은 검사를 여러 차례 한다. 한 번만 튄 값과 이후에도 계속 바뀐 값은 원인이 다를 수 있다. 시간에 따른 신호를 보고 어떤 보정이 좋을지 추정하는 고전 프로그램이 <strong>디코더</strong>다. 보정할 X와 Z를 기록해 두고 나중의 측정 결과를 해석할 때 반영할 수도 있다.</p>
+<p>예를 들어 직전까지 +였던 검사 하나가 다음 세 번에 걸쳐 어떻게 바뀌는지 보자.</p>
+<table>
+<thead>
+<tr>
+<th>기록</th>
+<th>먼저 살펴볼 원인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+, −, +</td>
+<td>가운데 한 번의 판독 실수</td>
+</tr>
+<tr>
+<td>+, −, −</td>
+<td>둘째부터 영향을 준 데이터 오류</td>
+</tr>
+</tbody>
+</table>
+<p>여러 오류가 겹쳐도 같은 기록이 나올 수 있어, 디코더는 이웃 검사의 기록도 함께 쓴다.</p>
+<p>잡음이 충분히 낮으면 패치를 키워 이득을 얻을 수 있다. <a href="https://www.nature.com/articles/s41586-024-08449-y">Google의 표면 부호 메모리 실험</a><a class="cite" href="#ref-6">[6]</a>에서 거리를 2씩 늘릴 때 한 주기당 논리 오류율은 약 2.14분의 1이 됐다. <a href="https://www.nature.com/articles/s41586-025-09061-4">별도의 컬러 부호 실험</a><a class="cite" href="#ref-7">[7]</a>에서는 이미 격자 수술로 양자 상태를 옆으로 보냈다. 두 실험은 정보를 보호하는 일이 실제 장치에서 가능하다는 배경을 제공한다.</p>
+<h3>이웃과 닿는 변</h3>
+<p>표면 부호에서는 대표적인 논리 X와 Z가 가로와 세로로 직교한다. 원하는 공동 측정을 하려면 어느 변이 마주 보는지를 따져야 한다. 삼각형은 세 변 어디에나 논리 X와 Z를 각각 놓을 수 있다. 다만 평면에서 바로 만나는 이웃은 네 곳에서 세 곳으로 줄어든다.</p>
+<p>같은 d = 7에서 한 패치의 데이터 큐비트는 사각형 49개, 삼각형 37개다. 실제로 같은 신뢰도를 내려면 필요한 d부터 달라질 수 있다. 이제 이웃을 잇는 동안 검사 자체가 어떻게 달라지는지 보자. <a href="https://arxiv.org/pdf/2607.05501v2">논문 II B·IV D</a><a class="cite" href="#ref-1">[1]</a></p></section>
+<section class="chapter" id="part-05" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      05     /     16"><div class="marker">05  /  격자 수술</div><h2>두 패치의 공동 측정</h2>
+<p>두 논리 큐비트를 각각 읽으면 00, 01, 10, 11 중 하나를 얻는다. 두 값이 같은지만 묻는다면 00과 11을 구별할 필요가 없다. 이 둘을 섞은 양자 상태도 그대로 남길 수 있다. 이렇게 두 값의 짝홀만 묻는 것이 <strong>공동 패리티 측정</strong>이다. 결과가 +1이면 같고 −1이면 다르다. 여러 짝홀이 섞여 있던 상태는 답에 맞는 부분으로 좁혀진다.</p>
+<p>0과 1을 기준으로 물으면 ZZ, 더하기와 빼기를 기준으로 물으면 XX라고 쓴다. 여기서 두 글자는 서로 다른 두 패치에 하나씩 작용한다. <strong>격자 수술(lattice surgery)</strong>은 양쪽 경계의 검사를 잠시 바꾸어 한 묶음으로 검사한 뒤 다시 나누는 연산이다. 장치에서 큐비트를 떼어 옮길 필요가 없다.</p>
+<h3>일곱 검사에서 답 하나로</h3>
+<p>두 삼각형 사이에 데이터 큐비트 두 개를 준비한다. 따로 저장할 때와 달리, 합치면서 처음 켠 검사는 고장이 없어도 −1이 나올 수 있다. 이 새 결과에 두 패치의 관계가 담긴다. 이 논문의 XX 예에서는 경계의 특정 검사에 X만 남긴다. 그 경계에서 X와 Z가 이어지는 방식이 달라져 <strong>반투명 영역벽(semitransparent domain wall)</strong>이라 부른다. 아래에서 X 표시를 세어 보자. 두 숫자 4를 잇는 짧은 세로선도 검사 하나다.</p>
+<figure class="merge"><img src="figures/merge-ko.svg" alt="두 삼각형 사이의 틈을 포함한 16개 점 중 양쪽의 세 변 중점만 X 검사에 홀수 번 들어간다."><figcaption>그림 2. <a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd">저자 코드</a><a class="cite" href="#ref-8">[8]</a><a class="cite" href="#ref-9">[9]</a>의 거리 3 접합을 재구성했다. 논문 그림 7은 거리 7이다. 숫자는 선택한 검사 중 각 점을 포함하는 검사의 수다. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>한 큐비트에 X를 두 번 하면 원래대로다. 그래서 선택한 검사들을 곱하면 두 번, 네 번 들어간 점은 사라진다. <strong>틈의 두 점도 각각 네 번 들어가서 사라진다.</strong> 한 번 또는 세 번 남은 여섯 점은 양쪽 삼각형의 세 변 중점이다. 각 세 점의 X가 바로 그 패치의 논리 X다. 따라서 일곱 검사 결과의 곱이 우리가 원한 논리 XX를 알려 준다.</p></section>
+<section class="chapter" id="part-06" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      06     /     16"><div class="marker">06  /  파이프 읽기</div><h2>아래에서 위로 읽기</h2>
+<p>논문에서 <strong>파이프 다이어그램(pipe diagram)</strong>은 패치가 언제 이어지는지 표시한 시공간 그림이다. 바닥은 칩의 평면, 높이는 시간이다. 사각형 패치를 위로 쌓으면 상자, 삼각형 패치를 쌓으면 삼각기둥이 된다. 이 논문에서 기둥 하나의 높이는 d차례의 검사를 뜻한다.</p>
+<figure class="move"><img src="figures/move-ko.svg" alt="아래 A에서 시작해 가운데에서 A와 B를 수평으로 잇고 맨 위에는 B만 남는 파이프를 세 구간으로 표시했다."><figcaption>그림 3. 논문 그림 6과 공개 코드의 이동 예를 세 구간으로 다시 그렸다. 세로 연결은 같은 자리의 계속된 검사다. 가로 연결의 붉은 옆면은 X형 접합, 파란 위아래 면은 Z 기준 준비와 읽기를 표시한다. 연결부를 길게 그린 만큼 칩에 빈 공간이 필요한 것은 아니다. <a class="cite" href="#ref-1">[1]</a> <a class="cite" href="#ref-8">[8]</a></figcaption></figure>
+
+<ol>
+<li><strong>아래</strong>에서 A가 원래 정보를 보호한다. 세로 파이프는 여기서 정보를 읽어 버리지 않고 다음 구간까지 이어 간다는 뜻이다.</li>
+<li><strong>가운데</strong>에서 B와 틈을 0으로 준비한다. 그림 2처럼 두 패치를 합쳐 d차례 검사하고 XX의 답을 얻는다.</li>
+<li><strong>위</strong>로 넘어가며 A와 틈을 Z 기준으로 읽는다. B만 남겨 계속 검사한다. <a href="https://arxiv.org/pdf/2607.05501v2">논문 III C</a><a class="cite" href="#ref-1">[1]</a></li>
+</ol>
+<h3>양자 텔레포테이션</h3>
+<p>오류가 없는 논리 연산만 따져 보자. 보정까지 마치면 입력과 출력은 같다. 이런 상태 전송을 양자 텔레포테이션이라 한다. XX의 답이 +1이면 A와 B에는 <strong>(α|00⟩ + β|10⟩ + β|01⟩ + α|11⟩)/√2</strong>가 남는다. 두 자리 중 앞자리가 A다. A를 읽어 0이 나오면 B의 두 계수는 α, β다. 1이 나오면 β, α이므로 B에 X를 적용하면 된다.</p>
+<p>XX가 −1이었다면 B에서 1인 항에 마이너스가 붙는다. 이때는 Z를 먼저 보정하면 위와 같다. 두 기록만 있으면 어느 경우든 B에 원래 정보가 남는다. 이미 측정한 A에는 복사본이 남지 않는다.</p></section>
+<section class="chapter" id="part-07" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      07     /     16"><div class="marker">07  /  상관면과 ZX</div><h2>계산이 보존될까?</h2>
+<p>그림 3에서 A부터 B까지 길이 이어진다는 사실만으로는 충분하지 않다. 0과 1은 맞게 옮겼어도 두 성분 사이의 부호가 뒤집혔을 수 있다. 그래서 연구진은 <strong>입력에 논리 X 또는 Z를 가했을 때 그 효과가 출력 어디에 남는지</strong> 각각 추적했다.</p>
+<p>시간을 따라 논리 연산이 걸린 점들을 이어 그리면 면이 생긴다. 논문은 이 <strong>상관면(correlation surface)</strong>에 어떤 검사 결과를 함께 곱할지도 담는다. 그림 2에서 추린 일곱 검사가 수평 X 상관면의 작은 예다. 같은 접합에서 Z의 선은 경계에서 갑자기 끝날 수 없다. 그러면 X 검사 하나와 홀수 번 겹쳐 검사값을 바꾸기 때문이다. Z는 두 패치에 걸쳐 이어진다.</p>
+<h3>삼각형의 세 변</h3>
+<p>한 패치에서는 X와 Z를 같은 변에 놓아도 된다. 그런데 위와 같이 합치는 순간 두 종류가 다르게 이어진다. 연구진은 어느 한쪽 변에 치우치지 않게 세 변으로 뻗는 별 모양의 논리 연산을 기준으로 삼았다. 그림 2의 세 중점이 가장 작은 별이다. 더 큰 삼각형에서는 안쪽에서 세 갈래가 만난다.</p>
+<p>이 선택 덕분에 먼저 거리 d를 정하지 않고도 연결을 그릴 수 있다. 나중에 d를 정하면 그 크기에 맞는 검사 목록을 구한다. 세로는 저장의 연속이고 가로는 접합이므로, 이 부호에서는 그림을 옆으로 눕혀 두 방향을 마음대로 바꿀 수 없다.</p>
+<h3>ZX 그림</h3>
+<p><strong>ZX 계산법(ZX calculus)</strong>은 X와 Z에 관한 규칙을 점과 선으로 써서 같은 계산을 여러 모양으로 바꾸는 방법이다. 논문의 빨간 X 접점에서는 Z의 효과가 여러 다리로 퍼지고 X는 한 경로를 택할 수 있다. 파란 Z 접점에서는 반대다. 앞서 본 접합과 상관면이 바로 이 규칙을 따른다.</p>
+<p>따라서 복잡한 계산을 ZX 그림에서 먼저 줄인 다음, 그 계산을 실행할 수 있는 삼각기둥 배치를 찾을 수 있다. 삼각형의 세 옆면과 시간의 위아래를 합치면 한 접점에 최대 다섯 다리를 직접 이을 수 있다. 비교한 표면 부호 방식은 네 다리까지다. 공간에서 이웃이 적어도 시공간에서는 다른 결과가 나오는 이유다. <a href="https://arxiv.org/pdf/2607.05501v2">논문 그림 4·10–12</a><a class="cite" href="#ref-1">[1]</a> · <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=1880s">강의 31분 20초</a><a class="cite" href="#ref-10">[10]</a></p>
+<h3>CNOT 만들기</h3>
+<p>그렇다면 한 값에 따라 다른 값을 뒤집는 제어 반전(CNOT)은 어떻게 만들까? 제어 패치와 표적 패치 사이에 |+⟩ 상태의 보조 패치를 둔다. 제어와 보조의 <strong>ZZ</strong>를 묻고, 이어 보조와 표적의 <strong>XX</strong>를 묻는다. 마지막으로 보조만 Z로 읽고 세 답에 맞게 보정하면 양 끝의 두 패치에 CNOT을 적용한 결과가 된다. 가로 파이프 두 개가 하나의 게이트를 구현하는 예다. <a href="https://arxiv.org/pdf/1708.05012#page=5">표준 측정 순서, 그림 4(a)</a><a class="cite" href="#ref-11">[11]</a></p></section>
+<section class="chapter" id="part-08" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      08     /     16"><div class="marker">08  /  CNOT 배치</div><h2>세 CNOT 재배치</h2>
+<p>CNOT은 제어 비트가 1일 때만 표적 비트를 뒤집는다. 양자 상태에서는 각 성분에 이 규칙이 적용된다. 그림 왼쪽을 가로로 읽으면 a가 b를, 바뀐 b가 c를, 마지막으로 a가 c를 뒤집을지를 정한다.</p>
+<figure class="zx"><img src="figures/zx-ko.svg" alt="a에서 b로, b에서 c로, a에서 c로 제어 반전을 적용하는 회로와 이 회로를 옮긴 ZX 그림."><figcaption>그림 4. 논문 그림 18–19를 재구성했다. 왼쪽의 검은 제어점은 오른쪽에서 파란 Z 접점, ⊕ 표적은 붉은 X 접점이 된다. 오른쪽의 X와 Z는 접점의 종류다. 단일 큐비트에 오류를 가한다는 뜻은 없다. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>입력이 <strong>100</strong>이면 110, 111을 거쳐 <strong>110</strong>이 된다. c가 두 번 뒤집혀 돌아왔다. 일반적으로도 c에는 원래 b의 영향만 남는다. 그래서 b로 c를 먼저 제어하고 a로 b를 제어하는 두 연산으로도 같은 일을 할 수 있다. 이 노트에서는 여덟 입력 모두에서 확인했다. 두 회로 모두 위상을 바꾸지 않으므로 중첩에서도 같다.</p>
+<p>논문에서는 오른쪽의 같은 종류끼리 직접 이어진 접점을 두 번 합쳤다. 이를 <strong>스파이더 융합</strong>이라 한다. 이어서 실제로 이웃할 수 있는 위치를 찾고 연결에 필요한 보조 패치를 더했다. 입출력 연결점인 <strong>포트</strong>를 아래와 위에만 두면 배치가 10칸, 옆면에도 열면 6칸이 된다.</p>
+<figure class="cost"><img src="figures/cost-ko.svg" alt="두 순차 배치는 18칸과 16칸, 시간 포트만 허용한 재배치는 10칸, 공간 포트까지 허용하면 6칸이다."><figcaption>그림 5. 논문 IV B의 배치별 유효 삼각기둥 수. 단순히 입출력을 연장하는 기둥은 제외한다. 6칸은 포트 조건이 바뀐 값이다. 같은 조건에서 표면 부호도 10칸과 6칸이 가능하다. <a class="cite" href="#ref-1">[1]</a></figcaption></figure>
+
+<p>이 수는 저자가 만든 배치에서 센 값이다. 앞의 두 연산 등식만으로는 도출되지 않는다. 6칸짜리 부품의 옆면을 다음 부품에 연결하려면 추가 공간이 들 수도 있다. 18에서 6으로 줄었다고 프로그램이 세 배 빨라졌다고 말할 수 없는 이유다.</p></section>
+<section class="chapter" id="part-09" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      09     /     16"><div class="marker">09  /  오류율 재계산</div><h2>작을수록 정확할까?</h2>
+<p>패치 그림을 정해도 검사를 수행하는 순서가 남는다. 한 보조 큐비트가 여러 데이터 큐비트를 차례로 만나다 중간에 고장 나면, 그 뒤에 만난 여러 곳으로 오류를 퍼뜨릴 수 있다. 이런 <strong>훅 오류(hook error)</strong>가 논리 연산이 지나가는 방향과 겹치면 예상보다 적은 고장으로도 정보가 달라진다.</p>
+<p>연구진은 보조 큐비트 두 개를 얽어 한 면에서 X와 Z를 모두 읽는 <strong>초밀집 신드롬 추출(superdense)</strong>을 썼다. 경계에서 두 점만 검사할 때는 데이터를 직접 묶어 한 점에 모아 읽고 되푸는 <strong>폴딩(folding)</strong>을 끼워 넣었다. 추가 시간은 최대 한 단계다. 대신 일부 세로 상관면에서는 논리 오류가 들키지 않게 일어나는 최소 고장 수인 <strong>회로 거리</strong>가 d에서 ⌈d/2⌉로 떨어질 수 있다. d = 5라면 3이다. <a href="https://arxiv.org/pdf/2607.05501v2">논문 V A–B</a><a class="cite" href="#ref-1">[1]</a></p>
+<h3>이동 오류율</h3>
+<p>저자들은 한 칸 이동과 시간 포트를 쓰는 CNOT 한 개를 <strong>Stim으로 고전 컴퓨터에서 모사</strong>했다. 아래는 이동 전후를 X 기준으로 준비하고 읽은 그림 28(c)다. 대기·게이트·읽기·초기화 등 각 위치의 잡음 확률 p를 0.001로 설정했다. 분모는 시행 횟수, 분자는 디코더의 보정을 반영해도 X 기준에서 마지막 답이 준비한 답과 달랐던 횟수다.</p>
+<table>
+<thead>
+<tr>
+<th>거리</th>
+<th>표면 부호 · 오류 / 시행</th>
+<th>컬러 부호 · 오류 / 시행</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>473 / 73,250 · <strong>0.6457%</strong></td>
+<td>400 / 31,217 · <strong>1.2814%</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>467 / 385,571 · <strong>0.1211%</strong></td>
+<td>400 / 174,980 · <strong>0.2286%</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>449 / 2,878,460 · <strong>0.0156%</strong></td>
+<td>98 / 412,397 · <strong>0.0238%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd/scripts-cococo/movement_sim">공개 집계 파일</a><a class="cite" href="#ref-8">[8]</a>에서 다시 나눴다. d = 5에서 컬러 부호가 틀린 횟수는 400번으로 더 적어 보여도, 시행 횟수까지 고려하면 오류율은 더 높다. 양쪽 다 거리를 키울수록 이 예의 오류율이 내려간다.</p>
+<p>표면 부호에는 상관관계를 반영한 PyMatching, 컬러 부호에는 Tesseract를 썼다. 디코더까지 다른 두 구현의 비교다. 세 CNOT의 6칸 배치는 이 표의 실험 대상에 들어 있지 않다.</p>
+<p>한 가지 더 살펴볼 것은 속도다. <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2860s">강의 47분 40초</a><a class="cite" href="#ref-10">[10]</a>에서 Herzog는 자신의 비교에서 Tesseract가 더 오래 걸렸다고 설명한다. 표에는 그 시간이 들어 있지 않다. 다음 연산이 검사 결과를 기다려야 하는 장치라면 판독을 해석하는 시간까지 포함해 따져야 한다.</p></section>
+<section class="chapter" id="part-10" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      10     /     16"><div class="marker">10  /  추가 검산</div><h2>횡단 연산</h2>
+<p>한 큐비트에 적용하는 아다마르 게이트 H는 X와 Z의 역할을 바꾸고, S는 1 성분의 위상을 90도 돌린다. 이들과 CNOT은 파울리 연산을 다른 파울리 곱으로 바꾸는 <strong>클리퍼드(Clifford) 연산</strong>을 구성한다. 삼각형 컬러 부호에서는 논리 H를 각 데이터 큐비트의 H로, 논리 S를 위치에 따라 S와 그 역연산으로 실행할 수 있다. 이런 <strong>횡단 연산(transversal gate)</strong>은 한 패치 안에서 서로 다른 데이터 큐비트를 직접 연결하지 않아도 된다.</p>
+<h3>회로 간소화</h3>
+<p>논문 그림 24는 CNOT의 표적에 앞뒤로 S, H, S를 붙인다. 저자의 배치에서 표면 부호는 정육면체 10개 분량, 컬러 부호는 삼각기둥 4개 분량을 쓴다. 횡단 연산이 있으면 설계가 간결해질 수 있다는 예다. 두 단위에 들어가는 물리 큐비트 수는 다르다.</p>
+<p><strong>이 노트의 추가 검산</strong>에서 이 회로는 더 간단해졌다. S, H, S 묶음은 X와 순서를 바꿔도 결과가 같다. CNOT의 표적에는 조건에 따라 X만 적용되므로 앞의 묶음을 뒤로 옮겨 두 묶음을 붙일 수 있다. 두 번의 묶음은 관측에 영향이 없는 공통 위상을 빼면 X 하나다. 결국 CNOT 뒤에 표적 X를 기록해 두면 된다.</p>
+<blockquote>
+<p>수식으로 확인하려면 S = diag(1, i), H = (X + Z)/√2를 쓴다. B = SHS = (I + iX)/√2이므로 BX = XB, B² = iX다. I는 그대로 두는 연산, i는 제곱이 −1인 수다. 원래 회로와 간단한 회로의 행렬도 대조했다.</p>
+</blockquote>
+<p>따라서 이 사례의 10과 4를 두 부호가 반드시 치러야 할 비용 차이로 볼 수 없다. <strong>논리 회로부터 같은 수준으로 줄이고, 같은 목표 오류율을 맞춘 뒤</strong> 추가 큐비트와 검사 시간, 디코딩 지연을 함께 비교해야 한다.</p>
+<p>처음의 한 칸 이동으로 돌아가자. 이 논문 덕분에 이제 설계자는 컬러 부호 그림에 가로 연결을 하나 그린 뒤, 어떤 작은 검사들을 곱해야 양 끝에서 원한 답이 나오는지 따져 볼 수 있다. 이 연결을 하나씩 검증할 수 있다는 점이 특정 도형 몇 칸을 줄였다는 기록보다 오래 남을 성과다.</p></section>
+<section class="chapter" id="part-11" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      11     /     16"><div class="marker">11  /  논문의 범위</div><h2>어디까지 자동화했나?</h2>
+<p><a href="https://arxiv.org/abs/1111.4022">표면 부호 격자 수술</a><a class="cite" href="#ref-12">[12]</a>과 <a href="https://arxiv.org/abs/1407.5103">컬러 부호 격자 수술</a><a class="cite" href="#ref-13">[13]</a>은 이미 제안돼 있었다. <a href="https://quantum-journal.org/papers/q-2020-01-09-218/">표면 부호에서 ZX와 수술의 대응</a><a class="cite" href="#ref-14">[14]</a>도 알려져 있었다. 컬러 부호에는 <a href="https://arxiv.org/abs/2212.00042">영역벽을 이용한 연산</a><a class="cite" href="#ref-15">[15]</a>과 <a href="https://arxiv.org/abs/2504.10591">정해진 게이트를 배치하고 경로를 찾는 연구</a><a class="cite" href="#ref-16">[16]</a>가 선행했다.</p>
+<p>이번 논문의 질문은 그 사이에 있다. 삼각형 컬러 부호에서도 연산 하나하나의 모양을 미리 정하지 않고, <strong>여러 연산을 한꺼번에 다시 그린 뒤 그 그림으로부터 실행할 검사들을 정할 수 있을까?</strong></p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>이 논문에서 확인할 수 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>논리 회로 → ZX</td>
+<td>계산을 보존하면서 접점을 합친다.</td>
+</tr>
+<tr>
+<td>ZX → 파이프</td>
+<td>거리를 나중에 정할 수 있는 배치를 손으로 구성했다.</td>
+</tr>
+<tr>
+<td>파이프 → 검사 회로</td>
+<td>선택한 예에서 d를 주면 회로를 자동으로 만든다.</td>
+</tr>
+<tr>
+<td>성능 점검</td>
+<td>이동과 CNOT의 잡음 모사다. 실기기 구동은 남아 있다.</td>
+</tr>
+</tbody>
+</table>
+<h3>파이프와 파이프라인</h3>
+<p><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=520s">강의 8분 40초</a><a class="cite" href="#ref-10">[10]</a>에서 발표자는 이 전체 번역 과정인 <strong>컴파일 파이프라인</strong>을 자동화가 향하는 목표로 소개한다. 파이프 다이어그램은 그 중간 결과다. 어느 패치를 어디에 둘지는 거시적 컴파일, 하나의 접합을 어떤 물리 게이트와 측정 순서로 실행할지는 미시적 컴파일에 해당한다.</p>
+<p><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=3820s">질의응답 63분 40초</a><a class="cite" href="#ref-10">[10]</a>에는 부피가 같아도 모양이 다르면 비용을 어떻게 따질지 묻는 질문이 나온다. 기둥 수만 세면 빈틈은 비용에 들어가지 않는다. 두 설계를 각각 통째로 감싸는 직육면체를 세면, 한쪽으로 길게 뻗은 설계는 빈틈까지 부담한다. 장치가 그 틈에서 다른 일을 할 수 있는지가 평가를 바꾸는 셈이다.</p>
+<p>7월 6일 첫 원고에 이어 7월 30일 발표된 <a href="https://arxiv.org/abs/2607.28504">Yu와 Liu의 독립 연구</a><a class="cite" href="#ref-17">[17]</a>는 대규모 배치 자동화에 더 무게를 뒀다. Herzog 연구진은 작은 배치의 세부 검사를 추적했다. 두 논문을 함께 보면 큰 문제를 배치하는 일과 각 연결을 실제로 구현하는 일이 왜 모두 필요한지 보인다.</p>
+<p>완전 자동화와 범용 계산에 필요한 비클리퍼드 연산, 특히 위상을 45도 돌리는 T 게이트 통합은 이 논문의 다음 과제다. 저자가 제목 첫머리에 <em>Towards</em>를 쓴 배경이기도 하다. <a href="https://doi.org/10.1103/5ct9-m7fn">출판본 VI</a><a class="cite" href="#ref-1">[1]</a> · <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2960s">강의 49분 20초</a><a class="cite" href="#ref-10">[10]</a></p></section>
+<section class="chapter" id="part-12" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      12     /     16"><div class="marker">12  /  저자와 강의</div><h2>논문과 강의</h2>
+<p><strong>Laura S. Herzog, Gilad Kishony, Robert Wille, Austin Fowler.</strong> <a href="https://doi.org/10.1103/5ct9-m7fn">Towards lattice surgery compilation for the color code using pipe diagrams</a>. <em>Physical Review A</em> <strong>114</strong>, 062440. 2026년 12월 16일 출판. <a href="https://arxiv.org/abs/2607.05501v2">공개 원고 v2</a> · <a href="https://www.linkedin.com/posts/laura-s-herzog-122b68252_happy-to-share-that-our-paper-towards-lattice-activity-7539289810700668928-xZ06">저자의 소개 글</a></p>
+<p><a href="https://www.cda.cit.tum.de/team/">Laura S. Herzog</a>는 뮌헨공대에서 양자 회로와 격자 수술 컴파일을 연구하며 이 논문의 연락저자이자 발표자다. <a href="https://www.ionq.com/blog/from-magic-states-to-full-stack-accounting-how-resource-estimation-for-fault-tolerant-quantum-computing-is-growing-up">Gilad Kishony</a>는 Classiq의 양자 오류 정정 연구팀을 이끈다. <a href="https://www.professoren.tum.de/en/wille-robert">Robert Wille</a>는 뮌헨공대에서 하드웨어와 소프트웨어 설계 자동화를 연구하며 논문에는 MQSC도 병기했다. <a href="https://arxiv.org/abs/1111.4022">Austin Fowler</a>는 표면 부호 격자 수술의 초기 논문 공저자로 이번 출판본에는 독립 연구자로 기재됐다.</p>
+<h3>12월 1일 ZX 세미나</h3>
+<p><a href="https://zxcalculus.com/zxseminar.html">세미나 안내</a> · <a href="https://www.youtube.com/watch?v=xbjUkPVPf0w">68분 전체 녹화</a>. 아래 시간은 해당 설명이 시작되는 부근이다. 처음에는 그림 2·6·7을 펼치고, 나중에 그림 1의 전체 과정으로 돌아오면 된다.</p>
+<table>
+<thead>
+<tr>
+<th>영상</th>
+<th>함께 볼 논문 그림과 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=120s">02:00</a></td>
+<td>그림 2 · 삼각형의 어느 변에 X와 Z를 놓을 수 있나?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=520s">08:40</a></td>
+<td>그림 1 · 전체 과정에서 자동화가 남은 곳은 어디인가?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=1540s">25:40</a></td>
+<td>그림 7 · 별표가 붙은 검사 둘이 만나는 점은 왜 사라지나?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2200s">36:40</a></td>
+<td>그림 18–23 · 세 CNOT의 입출력을 어디에 놓을까?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=2820s">47:00</a></td>
+<td>그림 28 · 디코더가 다르면 오류율을 어떻게 읽어야 할까?</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w&amp;t=3820s">63:40</a></td>
+<td>질의응답 · 기둥만 셀까, 빈 곳까지 포함한 상자를 셀까?</td>
+</tr>
+</tbody>
+</table></section>
+<section class="chapter" id="part-13" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      13     /     16"><div class="marker">13  /  복습 문제</div><h2>연습 문제</h2><p>먼저 답과 그 이유를 적어 보자. 첫 문제에서는 그림 1의 두 패치를 그대로 쓴다.</p><h3>1　검사값 예측</h3><p>사각형과 삼각형의 중심에 각각 X 오류가 났다. 어느 검사값이 몇 개씩 바뀔까? 삼각형에서는 맨 위 꼭짓점도 함께 뒤집어 보자. 한 점만 뒤집어 이와 같은 신호를 내려면 어디를 골라야 할까?</p><p class="hint print-only"><strong>힌트</strong> 각 Z 검사에 오류가 난 점이 몇 개 들어가는지 세어 보자.</p><details><summary>힌트</summary><p>각 Z 검사에 오류가 난 점이 몇 개 들어가는지 세어 보자.</p></details><details><summary>풀이</summary><p>사각형에서는 중심을 지나는 Z 검사 두 개, 삼각형에서는 세 개가 바뀐다. 꼭짓점까지 뒤집히면 위쪽 면의 부호는 두 번 바뀌어 원래대로 돌아온다. 아래 두 면만 바뀌므로 밑변의 가운데 점에만 X 오류가 난 경우와 신호가 같다. <a href="#part-03">3절 다시 보기</a></p></details><h3>2　상태 보정</h3><p>A의 상태는 α|0⟩ + β|1⟩이고 B는 |0⟩이다. XX 측정값은 −1, A를 Z로 읽은 값은 1이다. B에 무엇이 남고 어떻게 원래 상태를 되찾을까?</p><p class="hint print-only"><strong>힌트</strong> 두 자리 중 앞자리가 1인 항만 남겨 보자.</p><details><summary>힌트</summary><p>두 자리 중 앞자리가 1인 항만 남겨 보자.</p></details><details><summary>풀이</summary><p>XX가 −1이면 B가 1인 항에 음의 부호가 붙는다. A가 1인 두 항에서 B의 상태는 β|0⟩ − α|1⟩이다. Z로 부호를 되돌리면 β|0⟩ + α|1⟩이 된다. X로 두 계수를 맞바꾸면 입력과 같다. <a href="#part-06">6절 다시 보기</a></p></details><h3>3　배치 비교</h3><p>세 CNOT을 구현할 때 입출력 포트를 위아래에만 둘 수 있다고 하자. 16칸짜리 순차 배치를 바꾸면 유효 부피를 몇 퍼센트 줄일 수 있을까? 실행 시간도 그만큼 줄까?</p><p class="hint print-only"><strong>힌트</strong> 6칸 배치에서 다음 연산이 어디에 연결되는지 보자.</p><details><summary>힌트</summary><p>6칸 배치에서 다음 연산이 어디에 연결되는지 보자.</p></details><details><summary>풀이</summary><p>6칸 배치에는 옆면 포트가 필요하므로 10칸 배치를 쓴다. 16칸 중 6칸을 아껴 6 ÷ 16 = 37.5% 줄어든다. 같은 높이에 나란히 놓인 기둥도 각각 한 칸으로 센다. 실행 시간을 알려면 시간 방향으로 몇 층을 거치는지와 한 층의 검사 시간이 필요하다. <a href="#part-08">8절 다시 보기</a></p></details><h3>4　컴파일 단계</h3><p>그림 3에서 두 패치 사이에 가로 파이프를 그었다. 이 그림만으로 칩에 보낼 명령이 모두 정해졌을까? 컴파일 파이프라인에 남은 일을 그림 2와 연결해 설명해 보자.</p><p class="hint print-only"><strong>힌트</strong> 그림 3의 XX 하나에 그림 2의 검사가 몇 개 쓰였나?</p><details><summary>힌트</summary><p>그림 3의 XX 하나에 그림 2의 검사가 몇 개 쓰였나?</p></details><details><summary>풀이</summary><p>가로 파이프는 두 패치를 언제 합쳐서 무엇을 물을지 정한다. 여기서는 논리 XX다. 거리 3 예에서는 작은 검사 일곱 개의 결과를 곱해야 그 답이 나온다. 물리 큐비트에 어느 게이트를 어떤 순서로 적용하고 언제 읽을지 정해 검사 회로를 만드는 일도 컴파일 파이프라인에 속한다. <a href="#part-11">11절 다시 보기</a></p></details><p class="print-only hint">풀이가 다음 쪽에 있다.</p></section>
+<section class="chapter print-only" id="part-14" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      14     /     16"><div class="marker">14  /  풀이</div><h2>풀이</h2><h3>1　검사값 예측</h3><p>사각형에서는 중심을 지나는 Z 검사 두 개, 삼각형에서는 세 개가 바뀐다. 꼭짓점까지 뒤집히면 위쪽 면의 부호는 두 번 바뀌어 원래대로 돌아온다. 아래 두 면만 바뀌므로 밑변의 가운데 점에만 X 오류가 난 경우와 신호가 같다. <a href="#part-03">3절 다시 보기</a></p><h3>2　상태 보정</h3><p>XX가 −1이면 B가 1인 항에 음의 부호가 붙는다. A가 1인 두 항에서 B의 상태는 β|0⟩ − α|1⟩이다. Z로 부호를 되돌리면 β|0⟩ + α|1⟩이 된다. X로 두 계수를 맞바꾸면 입력과 같다. <a href="#part-06">6절 다시 보기</a></p><h3>3　배치 비교</h3><p>6칸 배치에는 옆면 포트가 필요하므로 10칸 배치를 쓴다. 16칸 중 6칸을 아껴 6 ÷ 16 = 37.5% 줄어든다. 같은 높이에 나란히 놓인 기둥도 각각 한 칸으로 센다. 실행 시간을 알려면 시간 방향으로 몇 층을 거치는지와 한 층의 검사 시간이 필요하다. <a href="#part-08">8절 다시 보기</a></p><h3>4　컴파일 단계</h3><p>가로 파이프는 두 패치를 언제 합쳐서 무엇을 물을지 정한다. 여기서는 논리 XX다. 거리 3 예에서는 작은 검사 일곱 개의 결과를 곱해야 그 답이 나온다. 물리 큐비트에 어느 게이트를 어떤 순서로 적용하고 언제 읽을지 정해 검사 회로를 만드는 일도 컴파일 파이프라인에 속한다. <a href="#part-11">11절 다시 보기</a></p></section>
+<section class="chapter" id="part-15" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      15     /     16"><div class="marker"><span class="print-only">15</span><span class="screen-only">14</span> / 참고문헌</div><h2>참고문헌<span class="print-only">　1–8</span></h2><ol class="references" start="1"><li id="ref-1"><a href="https://doi.org/10.1103/5ct9-m7fn">[1]</a><span><a href="https://doi.org/10.1103/5ct9-m7fn">L. S. Herzog, G. Kishony, R. Wille, and A. Fowler, Towards lattice surgery compilation for the color code using pipe diagrams, Phys. Rev. A <b>114</b>, 062440 (2026).</a></span></li><li id="ref-2"><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes">[2]</a><span><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes">IBM Quantum Learning, Repetition codes, in Foundations of Quantum Error Correction (accessed 21 December 2026).</a></span></li><li id="ref-3"><a href="https://errorcorrectionzoo.org/c/surface-17">[3]</a><span><a href="https://errorcorrectionzoo.org/c/surface-17">[[9,1,3]] Surface-17 code, in The Error Correction Zoo, edited by V. V. Albert and P. Faist (2026), accessed 21 December 2026.</a></span></li><li id="ref-4"><a href="https://errorcorrectionzoo.org/c/steane">[4]</a><span><a href="https://errorcorrectionzoo.org/c/steane">[[7,1,3]] Steane code, in The Error Correction Zoo, edited by V. V. Albert and P. Faist (2026), accessed 21 December 2026.</a></span></li><li id="ref-5"><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes">[5]</a><span><a href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes">IBM Quantum Learning, Stabilizer codes, in Foundations of Quantum Error Correction (accessed 21 December 2026).</a></span></li><li id="ref-6"><a href="https://doi.org/10.1038/s41586-024-08449-y">[6]</a><span><a href="https://doi.org/10.1038/s41586-024-08449-y">Google Quantum AI and Collaborators, Quantum error correction below the surface code threshold, Nature (London) <b>638</b>, 920 (2025).</a></span></li><li id="ref-7"><a href="https://doi.org/10.1038/s41586-025-09061-4">[7]</a><span><a href="https://doi.org/10.1038/s41586-025-09061-4">N. Lacroix <i>et al.</i>, Scaling and logic in the colour code on a superconducting quantum processor, Nature (London) <b>645</b>, 614 (2025).</a></span></li><li id="ref-8"><a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd">[8]</a><span><a href="https://github.com/LSHerzog/tqec/tree/13a6c79c3075eb886a434057723eefc734b0f2cd">L. S. Herzog, Extension of tqec/tqec with support for color code pipe diagrams, correlation surfaces, and syndrome extraction circuits, based on TQEC Community, tqec 0.1.0, GitHub, commit 13a6c79c3075eb886a434057723eefc734b0f2cd (2026).</a></span></li></ol></section>
+<section class="chapter" id="part-16" data-folio="AGENTIC TECH REVIEW LETTERS    /    QEC      •      16     /     16"><div class="marker">16  /  참고문헌</div><h2 class="print-only">참고문헌　9–17</h2><ol class="references" start="9"><li id="ref-9"><a href="https://doi.org/10.21105/joss.09142">[9]</a><span><a href="https://doi.org/10.21105/joss.09142">A. Suau, Y. Zhang, P. Thakre, Y. Zhao, K. Dubey, J. A. Bolanos, A. Schelpe, T. Hao, P. Seitz, G. G. Guerreschi, Á. E. Á. Pérez, R. Stahn, J. Lenssen, B. Reid, and A. Fowler, tqec: A Python package for topological quantum error correction, J. Open Source Softw. <b>11</b>, 9142 (2026).</a></span></li><li id="ref-10"><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w">[10]</a><span><a href="https://www.youtube.com/watch?v=xbjUkPVPf0w">L. S. Herzog, Towards Lattice Surgery Compilation for the Color Code Using Pipe Diagrams, ZX Seminar, 1 December 2026, video recording (accessed 21 December 2026).</a></span></li><li id="ref-11"><a href="https://doi.org/10.1103/PhysRevB.96.205413">[11]</a><span><a href="https://doi.org/10.1103/PhysRevB.96.205413">D. Litinski and F. von Oppen, Braiding by Majorana tracking and long-range CNOT gates with color codes, Phys. Rev. B <b>96</b>, 205413 (2017).</a></span></li><li id="ref-12"><a href="https://doi.org/10.1088/1367-2630/14/12/123011">[12]</a><span><a href="https://doi.org/10.1088/1367-2630/14/12/123011">D. Horsman, A. G. Fowler, S. Devitt, and R. Van Meter, Surface code quantum computing by lattice surgery, New J. Phys. <b>14</b>, 123011 (2012).</a></span></li><li id="ref-13"><a href="https://arxiv.org/abs/1407.5103v1">[13]</a><span><a href="https://arxiv.org/abs/1407.5103v1">A. J. Landahl and C. Ryan-Anderson, Quantum computing by color-code lattice surgery, arXiv:1407.5103v1 (2014).</a></span></li><li id="ref-14"><a href="https://doi.org/10.22331/q-2020-01-09-218">[14]</a><span><a href="https://doi.org/10.22331/q-2020-01-09-218">N. de Beaudrap and D. Horsman, The ZX calculus is a language for surface code lattice surgery, Quantum <b>4</b>, 218 (2020).</a></span></li><li id="ref-15"><a href="https://doi.org/10.1103/PRXQuantum.5.010342">[15]</a><span><a href="https://doi.org/10.1103/PRXQuantum.5.010342">M. S. Kesselring, J. C. Magdalena de la Fuente, F. Thomsen, J. Eisert, S. D. Bartlett, and B. J. Brown, Anyon condensation and the color code, PRX Quantum <b>5</b>, 010342 (2024).</a></span></li><li id="ref-16"><a href="https://doi.org/10.1109/QCE65121.2025.00061">[16]</a><span><a href="https://doi.org/10.1109/QCE65121.2025.00061">L. S. Herzog, L. Berent, A. Kubica, and R. Wille, Lattice surgery compilation beyond the surface code, in 2025 IEEE International Conference on Quantum Computing and Engineering (QCE) (IEEE, 2025), Vol. 01, pp. 489–500.</a></span></li><li id="ref-17"><a href="https://arxiv.org/abs/2607.28504v1">[17]</a><span><a href="https://arxiv.org/abs/2607.28504v1">Q. Yu and K. Liu, Spacetime layout and logical compilation of color code, arXiv:2607.28504v1 (2026).</a></span></li></ol><div id="authoring-disclosure"><h3>작성과 검증</h3><p>책임 편집 김현중 · 근거 기준일 2026년 12월 19일 · <a href="https://infant83.io/AI_Tech_Review/methods/">편집 하네스 2026.08</a>. OpenAI Codex가 조사와 집필, 번역과 실습 제작을 도왔다. 렉처 노트 편집에 기록된 모델은 gpt-6.3-astra, 추론 강도는 ultra다. 별도 에이전트가 접합부와 수치, 문제 풀이를 검산했다. 강의는 전체 자동 자막을 검색하고 표본 화면과 주요 구간의 음성을 확인했다. 표지는 AI로, 도식은 코드로 만들었다. 새로운 잡음 모사나 실기기 실험, 사람의 전문 감수는 수행하지 않았다.</p></div></section></article><footer><div class="footer"><a href="#top">처음으로 ↑</a><a href="https://infant83.io/AI_Tech_Review/lectures/">렉처 노트 목록</a><a href="notes.pdf">PDF 내려받기</a></div></footer></main></body></html>

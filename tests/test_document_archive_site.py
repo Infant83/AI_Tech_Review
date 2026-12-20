@@ -963,6 +963,89 @@ class DocumentArchiveSiteTests(unittest.TestCase):
                     self.assertTrue(any(link.get("href", "").endswith(path) and "download" in link for link in links.anchors))
                     self.assertEqual((self.site / path).read_bytes(), payload)
 
+    def standalone_pair(self):
+        korean = archive_document("2026-12-21-color-code-pipe-diagrams-ko")
+        korean.update(series="lecture-notes", title="한국어 웹 강의")
+        english = archive_document("2026-12-21-color-code-pipe-diagrams-en")
+        english.update(series="lecture-notes", language="en", title="English notes", translation_of=korean["id"])
+        self.registry([korean, english])
+        (self.archive / english["file"]).write_bytes(PDF_BYTES.replace(b"1.4", b"1.5"))
+        spec = archive_site.LECTURE_BUNDLES[korean["id"]]
+        source = self.root / spec["source"]
+        for name in spec["files"]:
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            edition = english if name.startswith("en/") else korean
+            if name.endswith(".pdf"):
+                path.write_bytes((self.archive / edition["file"]).read_bytes())
+            elif name.endswith(".html"):
+                canonical = BASE_URL + spec["href"] + ("en/" if edition == english else "")
+                path.write_text(f'<html><head><link rel="canonical" href="{canonical}"></head>'
+                                f'<body><nav>Contents</nav><main><h1>{edition["title"]}</h1></main></body></html>')
+            else:
+                path.write_bytes(b"fixture")
+        return korean, english, spec, source
+
+    def test_standalone_bilingual_web_lecture_links_and_assets(self) -> None:
+        from scripts.site_search import build_records
+
+        korean, english, spec, source = self.standalone_pair()
+        (source / "unlisted.txt").write_text("Do not publish")
+        published = publish_archive(self.archive, self.site, BASE_URL,
+                                    lambda text, prefix: text + f"<!-- decorated {prefix} -->")
+        self.assertEqual(validate_archive(self.site), [])
+        self.assertEqual(len(archive_site.grouped_lectures(published)), 1)
+        root = self.site / spec["href"]
+        self.assertFalse((root / "unlisted.txt").exists())
+        records = build_records(self.site)
+        self.assertEqual([(rec["id"], rec["url"], rec["url_en"]) for rec in records],
+                         [(korean["id"], spec["href"], spec["href"] + "en/")])
+        for folder, edition, prefix in (("", korean, "../../"), ("en/", english, "../../../")):
+            page = root / folder / "index.html"
+            self.assertEqual(page.read_text(), (source / folder / "index.html").read_text() + f"<!-- decorated {prefix} -->")
+            catalog = self.site / "lectures" / folder
+            parser = NavigationParser()
+            parser.feed((catalog / "index.html").read_text())
+            title = next(link for link in parser.anchors if link["text"] == edition["title"])
+            self.assertEqual((catalog / title["href"]).resolve(), page.parent)
+            web = [(catalog / link["href"]).resolve() for link in parser.anchors if link.get("class") == "lecture-primary"]
+            self.assertEqual(web[0], page.parent)
+            self.assertEqual(set(web), {root, root / "en"})
+            for doc in (korean, english):
+                self.assertTrue(any(parse_qs(urlsplit(link["href"]).query).get("id") == [doc["id"]]
+                                    for link in parser.anchors))
+                self.assertTrue(any(link["href"].endswith(doc["file"]) and "download" in link for link in parser.anchors))
+
+    def test_standalone_lecture_requires_approved_pair_and_independent_pdf_checks(self) -> None:
+        korean, english, spec, source = self.standalone_pair()
+        published = self.publish()
+        root = self.site / spec["href"]
+        parent = next(doc for doc in published if doc["id"] == korean["id"])
+        translated = next(doc for doc in published if doc["id"] == english["id"])
+        wrong = {**translated, "id": "2026-12-21-other-translation"}
+        with self.assertRaisesRegex(ValueError, "Translation pairs"):
+            archive_site.grouped_lectures([parent, wrong])
+        self.assertTrue(archive_site.validate_lecture_bundles(self.site, [parent, wrong]))
+        self.assertTrue(archive_site.validate_lecture_bundles(self.site, [parent, {**translated, "language": "ko"}]))
+        for name in ("notes.pdf", "en/notes.pdf"):
+            with self.subTest(name=name):
+                original = (source / name).read_bytes()
+                changed = original + b"\n% changed"
+                (source / name).write_bytes(changed)
+                with self.assertRaisesRegex(ValueError, "PDF differs"):
+                    self.publish()
+                (source / name).write_bytes(original)
+                self.assertEqual((root / name).read_bytes(), original)
+                (root / name).write_bytes(changed)
+                parent["study_assets"][name] = hashlib.sha256(changed).hexdigest()
+                errors = archive_site.validate_lecture_bundles(self.site, published)
+                self.assertTrue(any("PDF differs" in error for error in errors))
+                (root / name).write_bytes(original)
+                parent["study_assets"][name] = hashlib.sha256(original).hexdigest()
+        self.registry([korean])
+        with self.assertRaisesRegex(ValueError, "Invalid standalone lecture translation"):
+            self.publish()
+
     def test_lecture_actions_open_web_study_and_pdf_only_materials_without_broken_paths(self) -> None:
         study, bundles, _source = self.lecture_fixture()
         pdf_only = archive_document("2026-10-16-condensed-matter-lecture")
