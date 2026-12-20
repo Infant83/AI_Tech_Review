@@ -36,9 +36,11 @@ class ReleaseGuardTests(unittest.TestCase):
         self.change("index.html")
         self.assertTrue(release.validate_release(self.old, self.new)["ok"])
 
-    def test_active_v4_regeneration_remains_derived_while_article_edits_need_declaration(self):
+    def test_search_regeneration_remains_derived_while_article_edits_need_declaration(self):
         paths = ("assets/site-search-v4.js", "assets/site-search-gzip-v4.js",
-                 "assets/site-search-gzip-worker-v4.js", "assets/search-records-v4.json")
+                 "assets/site-search-gzip-worker-v4.js", "assets/search-records-v4.json",
+                 "assets/site-search-v6.js", "assets/site-search-runtime-v6.js",
+                 "assets/search-records-v6.json")
         for name in paths:
             self.old["files"][name] = copy.deepcopy(self.old["files"]["index.html"])
             self.new["files"][name] = copy.deepcopy(self.old["files"][name])

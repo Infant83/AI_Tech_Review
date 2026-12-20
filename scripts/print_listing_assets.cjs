@@ -1,6 +1,6 @@
 /* Reproduce listing, reader and search assets; the legacy tool name stays.
  * Never run during publication CI. Pass a verified node_modules directory
- * containing Terser 5.44.1 and Acorn 8.19.0. All files stay separate.
+ * containing Terser 5.44.1 and Acorn 8.19.0. Each printed member stays separate; v6 runtime composition is a separate exact-segment step.
  * Readable companions remain the maintenance source. No compression or mangling.
  */
 const fs = require('node:fs');
@@ -28,7 +28,9 @@ const outputs = [
   'scripts/public_assets/site-search-v5.js',
   'scripts/public_assets/site-search-lzma-v5.js',
   'scripts/public_assets/site-search-lzma-worker-v5.js',
-  'scripts/public_assets/site-search-lzma-byte-v5.js'
+  'scripts/public_assets/site-search-lzma-byte-v5.js',
+  'scripts/public_assets/site-search-v6.js',
+  'scripts/public_assets/site-search-lzma-v6.js'
 ];
 const ternarySpacing = new Set(outputs.slice(2));
 const arrowPolicy = 'Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.';
@@ -85,7 +87,7 @@ async function main() {
     printer_postprocess: 'Per-file tokenizer-offset spacing policies listed in files[].printer_postprocess; no string replacement.',
     AST_normalization: ['Positions excluded', 'Literal.raw excluded; template raw retained',
       'Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method'],
-    scope: 'Listing, reader and search only; legacy manifest name retained. Readable originals preserved. Separate files and script execution boundaries retained; no bundle, compression, mangling, identifier/value/branch changes or runtime dependencies.',
+    scope: 'Listing, reader and search only; legacy manifest name retained. Readable originals preserved. This printer retains separate files and script execution boundaries; no compression, mangling, identifier/value/branch changes or runtime dependencies. The separately generated v6 exact-segment bundle is bound by scripts/search-runtime-bundle-v6.json, not produced by this printer.',
     files
   }, null, 2) + '\n');
 }

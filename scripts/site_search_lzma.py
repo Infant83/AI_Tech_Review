@@ -1,4 +1,4 @@
-"""Canonical format5 LZMA-alone envelope around the unchanged v3 search wire.
+"""Canonical format5/6 LZMA-alone envelopes around unchanged v3 search bytes.
 
 The offline generator uses Python's standard-library liblzma binding with fixed
 filter settings. It makes no cross-version compressed-byte reproducibility
@@ -44,8 +44,9 @@ def _header(packed: bytes, expected: int) -> None:
              and int.from_bytes(packed[5:13], "little") == expected, "lzma_header_size")
 
 
-def encode_lzma_transport(raw_v3: bytes) -> bytes:
-    """Preserve exact v3 bytes using the fixed, known-size format5 envelope."""
+def encode_lzma_transport(raw_v3: bytes, *, version: int = 5) -> bytes:
+    """Preserve exact v3 bytes using one explicitly selected known-size version."""
+    _require(type(version) is int and version in {5, 6}, "version_encoding")
     _require(type(raw_v3) is bytes and 0 < len(raw_v3) <= MAX_RAW_BYTES, "raw_limit")
     _inner(raw_v3)  # Existing duplicate/shape, thirteen-field and UTF16 limits.
     try:
@@ -57,22 +58,23 @@ def encode_lzma_transport(raw_v3: bytes) -> bytes:
     packed[5:13] = len(raw_v3).to_bytes(8, "little")
     packed = bytes(packed)
     _header(packed, len(raw_v3))
-    envelope = {"version": 5, "encoding": "lzma-alone-base64", "bytes": len(raw_v3),
+    envelope = {"version": version, "encoding": "lzma-alone-base64", "bytes": len(raw_v3),
                 "sha256": hashlib.sha256(raw_v3).hexdigest(),
                 "compressedBytes": len(packed), "compressedSha256": hashlib.sha256(packed).hexdigest(),
                 "data": base64.b64encode(packed).decode("ascii")}
     raw = canonical_json(envelope)
     _require(len(raw) <= MAX_WIRE_BYTES, "envelope_limit")
-    _require(decode_lzma_transport(raw) == raw_v3, "generator_roundtrip")
+    _require(decode_lzma_transport(raw, version=version) == raw_v3, "generator_roundtrip")
     return raw
 
 
-def decode_lzma_transport(raw: bytes) -> bytes:
+def decode_lzma_transport(raw: bytes, *, version: int = 5) -> bytes:
     """Return exact inner bytes only after binding, header and bounded EOF checks."""
+    _require(type(version) is int and version in {5, 6}, "version_encoding")
     _require(type(raw) is bytes and 0 < len(raw) <= MAX_WIRE_BYTES, "envelope_limit")
     value = _json(raw)
     _require(isinstance(value, dict) and tuple(value) == ENVELOPE_KEYS, "keys")
-    _require(type(value["version"]) is int and value["version"] == 5
+    _require(type(value["version"]) is int and value["version"] == version
              and value["encoding"] == "lzma-alone-base64", "version_encoding")
     _require(type(value["bytes"]) is int and 0 < value["bytes"] <= MAX_RAW_BYTES, "size")
     _require(type(value["compressedBytes"]) is int

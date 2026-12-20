@@ -18,6 +18,7 @@ SEARCH_CLOSURES = {
     "v2": {"minisearch.js", "site-search-core.js", "site-search-wire.js", "search-records-v2.json"},
     "v3": {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "search-records-v3.json"},
     "v5": {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "search-records-v5.json"},
+    "v6": {"site-search-runtime-v6.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "search-records-v6.json"},
     "v4": {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "search-records-v4.json"},
 }
 LAZY_SEARCH = set().union(*SEARCH_CLOSURES.values())
@@ -454,7 +455,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
             if listing["variants_960_bytes"] > listing["variants_960_soft_max_bytes"]:
                 warnings.append("960px listing image choices exceed 800KB; review quality and dimensions: " + name)
         pages[name] = report
-    if search_formats - {"1", "2", "3", "4", "5"}:
+    if search_formats - {"1", "2", "3", "4", "5", "6"}:
         failures.append("Unknown search transport format")
     # Every complete path remains bounded. The loader selects one before any
     # request and never automatically falls back across formats.
@@ -467,6 +468,8 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         formats.add("v4")
     if "5" in search_formats or any((site / "assets" / name).exists() for name in ("site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "search-records-v5.json")):
         formats.add("v5")
+    if "6" in search_formats or any((site / "assets" / name).exists() for name in ("site-search-runtime-v6.js", "search-records-v6.json")):
+        formats.add("v6")
     search_by_format = {}
     complete_formats = set()
     for name in sorted(formats):
@@ -480,7 +483,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
             complete_formats.add(name)
     # This describes HTML declarations and available files, not runtime validity
     # or overall success. Keep generic compatibility costs and gates unchanged.
-    valid_selection = not (search_formats - {"1", "2", "3", "4", "5"})
+    valid_selection = not (search_formats - {"1", "2", "3", "4", "5", "6"})
     active_by_format = {"v" + value: search_by_format["v" + value]
                         for value in sorted(search_formats)
                         if "v" + value in complete_formats} if valid_selection else {}

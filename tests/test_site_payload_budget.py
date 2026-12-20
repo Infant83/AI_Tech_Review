@@ -139,7 +139,7 @@ class PayloadBudgetTests(unittest.TestCase):
             (self.site / "index.html").write_text('<form data-site-search data-search-format="3"></form><script src="assets/' + name + '"></script>')
             self.assertTrue(any("before interaction" in error for error in check_budget(self.site)["failures"]))
         # Invalid declarations cannot disappear into a valid second widget.
-        for declaration, marker in [('data-search-format="6"', "6"),
+        for declaration, marker in [('data-search-format="7"', "7"),
                                     ('data-search-format', "bare"),
                                     ('data-search-format=""', ""),
                                     ('data-search-format="5" data-search-format="3"', "duplicate")]:
@@ -220,6 +220,47 @@ class PayloadBudgetTests(unittest.TestCase):
         path.write_bytes(random.Random(6).randbytes(100100))
         (self.site / "index.html").write_text('<script src="assets/site-search-v5.js"></script>')
         self.assertTrue(any("Initial HTML/JS/CSS" in value for value in check_budget(self.site)["failures"]))
+
+    def test_v6_four_request_closure_is_separate_and_never_hides_retained_v5_cost(self):
+        from scripts.site_payload_budget import SEARCH_CLOSURES, compressed
+        import random
+        for name in set().union(*SEARCH_CLOSURES.values()):
+            (self.site / "assets" / name).write_text(name)
+        normal = '<form data-site-search data-search-format="6"></form>'
+        (self.site / "index.html").write_text(normal)
+        report = check_budget(self.site)
+        self.assertTrue(report["ok"])
+        expected = {"site-search-runtime-v6.js", "site-search-lzma-worker-v5.js",
+                    "site-search-lzma-byte-v5.js", "search-records-v6.json"}
+        self.assertEqual(SEARCH_CLOSURES["v6"], expected)
+        self.assertEqual(report["active_search"]["declared_formats"], ["6"])
+        self.assertEqual(report["active_search"]["gzip_by_format"],
+                         {"v6": sum(compressed(self.site / "assets" / name) for name in expected)})
+        self.assertEqual(set(report["lazy_search_files_by_format"]), {"v1", "v2", "v3", "v4", "v5", "v6"})
+        frozen = self.site / "assets/search-records-v5.json"
+        original = frozen.read_bytes()
+        frozen.write_bytes(random.Random(65).randbytes(100_100))
+        blocked = check_budget(self.site)
+        self.assertFalse(blocked["ok"])
+        self.assertEqual(blocked["active_search"], report["active_search"])
+        self.assertTrue(any("Lazy metadata" in failure for failure in blocked["failures"]))
+        frozen.write_bytes(original)
+        for name in sorted(expected):
+            path = self.site / "assets" / name
+            raw = path.read_bytes()
+            path.unlink()
+            missing = check_budget(self.site)
+            self.assertEqual(missing["active_search"]["cost_status"], "incomplete")
+            self.assertIsNone(missing["active_search"]["gzip_bytes"])
+            self.assertFalse(missing["ok"])
+            path.write_bytes(raw)
+            (self.site / "index.html").write_text(normal + '<link rel="preload" href="assets/' + name + '">')
+            self.assertTrue(any("before interaction" in failure for failure in check_budget(self.site)["failures"]))
+            (self.site / "index.html").write_text(normal)
+        controller = self.site / "assets/site-search-v6.js"
+        controller.write_bytes(random.Random(66).randbytes(100_100))
+        (self.site / "index.html").write_text('<script src="assets/site-search-v6.js"></script>')
+        self.assertTrue(any("Initial HTML/JS/CSS" in failure for failure in check_budget(self.site)["failures"]))
 
     def calendar_fixture(self, *, relative="briefings/page/2/index.html", summary="한영 <본문> & detail"):
         from scripts.briefing_site import PUBLIC_FIELDS

@@ -14,7 +14,7 @@
     "Literal.raw excluded; template raw retained",
     "Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method"
   ],
-  "scope": "Listing, reader and search only; legacy manifest name retained. Readable originals preserved. Separate files and script execution boundaries retained; no bundle, compression, mangling, identifier/value/branch changes or runtime dependencies.",
+  "scope": "Listing, reader and search only; legacy manifest name retained. Readable originals preserved. This printer retains separate files and script execution boundaries; no compression, mangling, identifier/value/branch changes or runtime dependencies. The separately generated v6 exact-segment bundle is bound by scripts/search-runtime-bundle-v6.json, not produced by this printer.",
   "files": [
     {
       "source": "scripts/assets/briefings.source.js",
@@ -203,6 +203,32 @@
       "output_sha256": "b1098880a9791f4e1826667d9a18bc2959391bc6e76920e1fa9510a28a4d29ee",
       "source_bytes": 30650,
       "output_bytes": 20760,
+      "semantic_AST_equivalent": true,
+      "printer_postprocess": [
+        "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.",
+        "Single ASCII space after ternary Question tokens using tokenizer offsets; no string replacement."
+      ]
+    },
+    {
+      "source": "scripts/public_assets/site-search-v6.source.js",
+      "output": "scripts/public_assets/site-search-v6.js",
+      "source_sha256": "01b84d7f8eb84efec57ab2c3e9545c088856ac5046dae1f813811fb938416b3b",
+      "output_sha256": "444771984f7a6da2629ce3a32900a82480b6b09907c1886293e32d1acdd88499",
+      "source_bytes": 10096,
+      "output_bytes": 8452,
+      "semantic_AST_equivalent": true,
+      "printer_postprocess": [
+        "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.",
+        "Single ASCII space after ternary Question tokens using tokenizer offsets; no string replacement."
+      ]
+    },
+    {
+      "source": "scripts/public_assets/site-search-lzma-v6.source.js",
+      "output": "scripts/public_assets/site-search-lzma-v6.js",
+      "source_sha256": "f85c0e296a11c29c0862672b052c6d2682124b01008cf395b6197d8c841ae218",
+      "output_sha256": "1dec1dc632b1f6ad4e3abde1d862a6366c7e8ad569a94c0b62ca116c97121eeb",
+      "source_bytes": 4941,
+      "output_bytes": 3955,
       "semantic_AST_equivalent": true,
       "printer_postprocess": [
         "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.",

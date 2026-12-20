@@ -63,6 +63,49 @@ class SearchLzmaTests(unittest.TestCase):
         self.assertEqual([tuple(row) for row in actual["records"]], [wire.FIELDS, wire.FIELDS])
         self.assertEqual(self.records, before)
 
+    def test_explicit_version6_changes_only_envelope_version_and_never_accepts_v5_implicitly(self):
+        original = transport.encode_lzma_transport(self.raw)
+        current = transport.encode_lzma_transport(self.raw, version=6)
+        five, six = json.loads(original), json.loads(current)
+        self.assertEqual(tuple(six), transport.ENVELOPE_KEYS)
+        self.assertEqual(six["version"], 6)
+        self.assertEqual({key: value for key, value in five.items() if key != "version"},
+                         {key: value for key, value in six.items() if key != "version"})
+        self.assertEqual(transport.decode_lzma_transport(current, version=6), self.raw)
+        self.assertEqual(wire.decode_wire_v3(json.loads(transport.decode_lzma_transport(current, version=6)))["records"],
+                         self.records)
+        for payload, expected in ((original, 6), (current, 5)):
+            with self.subTest(expected=expected), patch.object(transport.lzma, "LZMADecompressor") as native:
+                with self.assertRaisesRegex(ValueError, "version_encoding"):
+                    transport.decode_lzma_transport(payload, version=expected)
+                native.assert_not_called()
+        with self.assertRaises(ValueError):
+            transport.decode_lzma_transport(current)
+        for version in (True, False, 6.0, "6", None, 4, 7):
+            with self.subTest(version=version), patch.object(transport.lzma, "compress") as compressor:
+                with self.assertRaisesRegex(ValueError, "version_encoding"):
+                    transport.encode_lzma_transport(self.raw, version=version)
+                compressor.assert_not_called()
+            with self.subTest(version=version), patch.object(transport.lzma, "LZMADecompressor") as native:
+                with self.assertRaisesRegex(ValueError, "version_encoding"):
+                    transport.decode_lzma_transport(current, version=version)
+                native.assert_not_called()
+
+    def test_version6_keeps_same_old_raw_domain_and_rejects_binding_or_trailing_stream_changes(self):
+        raw = b" \n" + self.raw + b"\t\n"
+        current = transport.encode_lzma_transport(raw, version=6)
+        self.assertEqual(transport.decode_lzma_transport(current, version=6), raw)
+        normal = json.loads(current)
+        for changes in ({"bytes": transport.MAX_RAW_BYTES + 1}, {"compressedBytes": transport.MAX_COMPRESSED_BYTES + 1},
+                        {"sha256": "0" * 64}, {"compressedSha256": "0" * 64}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                transport.decode_lzma_transport(transport.canonical_json({**normal, **changes}), version=6)
+        packed = base64.b64decode(normal["data"]) + b"trailing"
+        forged = {**normal, "compressedBytes": len(packed), "compressedSha256": hashlib.sha256(packed).hexdigest(),
+                  "data": base64.b64encode(packed).decode("ascii")}
+        with self.assertRaisesRegex(ValueError, "lzma_size_eof"):
+            transport.decode_lzma_transport(transport.canonical_json(forged), version=6)
+
     def test_inner_literal_whitespace_and_all_unicode_units_are_lossless(self):
         raw = b" \n\t" + self.raw + b" \n"
         encoded = transport.encode_lzma_transport(raw)
