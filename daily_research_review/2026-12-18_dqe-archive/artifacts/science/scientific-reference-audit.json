@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "document_id": "2026-12-18-daily-quantum-exercise",
+  "issue_date": "2026-12-18",
+  "editorial_evidence_date": "2026-12-20",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles technical publication checks.",
+  "source_exercise_scope": "Read all three original pages as text and at 144 dpi. The 15-minute problem on page 1 has four parts. Pages 2 and 3 give the solution. Checked the recovery curves, scenario table, probability encoding, sensitivity, timing and comparison criteria. The 36 original URI annotations on page 3 have two targets, 19 for the Society of Actuaries and 17 for the arXiv manuscript.",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "The hypothetical insurer compares expected annual premium plus retained losses under one common law, ignoring capital costs, discounting and taxes. The attachment is KRW 4 billion, the payout limits are KRW 6 and 10 billion, and B costs an additional KRW 220 million. All timings, normalized half-widths and nominal coverage are given assumptions.",
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md, APS Style Basics under References and subsidiary remarks, and the APS Journals Style Guide for Authors. The linked guide is dated November 2026. The reference list is now in section II.S.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "Order of first citation, authors, source titles, dates, section and page numbers, journal abbreviation, volume, article number and DOI. The web and appendix references identify the publication of record. Page 3 retains the original issue’s preprint link."
+  },
+  "references": [
+    {
+      "number": 1,
+      "citation": "J. Friedland, Fundamentals of General Insurance Actuarial Analysis 2019 Supplement (Society of Actuaries, 2020), Appendix H, Secs. H.4.3 and H.4.4, pp. 38–39.",
+      "url": "https://www.soa.org/globalassets/assets/files/edu/2019/fall/girr-supplement-friedland.pdf",
+      "author_count": 1,
+      "all_authors_listed": true,
+      "actual_read_scope": "Society of Actuaries study note, title and printing dates, contents, introduction, and Appendix H, especially H.4.3 and H.4.4 on printed pages 38–39 (PDF pages 42–43).",
+      "bibliographic_checks": "Jacqueline Friedland is the named author. The supplement title and copyright bear 2019. The cover and printing date are 18 February 2020.",
+      "directly_supported_claim": "The reinsurer responds above an attachment point. Aggregate excess of loss applies to accumulated losses across risks over a stated period, typically one year.",
+      "scope_limit": "The two finite payout limits, premium and annual loss scenarios belong to the exercise. The study note does not establish their values."
+    },
+    {
+      "number": 2,
+      "citation": "S. Woerner and D. J. Egger, Quantum risk analysis, npj Quantum Inf. 5, 15 (2019).",
+      "url": "https://doi.org/10.1038/s41534-019-0130-6",
+      "doi": "10.1038/s41534-019-0130-6",
+      "publication_record": "https://www.nature.com/articles/s41534-019-0130-6",
+      "author_institution": "https://research.ibm.com/publications/quantum-risk-analysis",
+      "source_issue_preprint": "https://arxiv.org/abs/1806.06893v1",
+      "author_count": 2,
+      "all_authors_listed": true,
+      "actual_read_scope": "Publisher text and citation record, especially Results Eqs. (1)–(3), T-bill Eq. (12), the hardware discussion and captions of Figs. 1–2, the two-asset model Eq. (13), ideal and noisy simulations and Fig. 5 caption. Also checked the IBM Research record and abstract and the arXiv v1 abstract, hardware passage and ideal simulation passage.",
+      "bibliographic_checks": "Stefan Woerner and Daniel J. Egger posted the preprint on 18 June 2018. The journal published volume 5, article 15, on 8 February 2019.",
+      "directly_supported_claim": "For bounded f, scenario amplitudes scale as square roots of the probabilities. The final qubit has conditional probability f(i) of being measured as one, yielding the probability-weighted mean. The authors report a Treasury bill example on IBM Q 5 Yorktown and a simulated portfolio of a Treasury bill and a Treasury note.",
+      "scope_limit": "The hardware example used 8,192 shots per circuit, treated as constant overhead in the convergence comparison. The two-asset simulation and the hardware example provide no timing or coverage measurement for this reinsurance calculation."
+    }
+  ],
+  "supplementary_source_checks": [
+    {
+      "citation": "G. Brassard, P. Høyer, M. Mosca, and A. Tapp, Quantum amplitude amplification and estimation, Contemp. Math. 305, 53 (2002).",
+      "url": "https://doi.org/10.1090/conm/305/05215",
+      "metadata": "https://api.crossref.org/works/10.1090/conm/305/05215",
+      "read_source": "https://arxiv.org/pdf/quant-ph/0005055",
+      "actual_read_scope": "arXiv v1, introduction on forward and inverse operations, and Sec. 4, Theorem 12. Crossref confirms author order, title, publication year, DOI and pages 53–74.",
+      "application": "Standard amplitude estimation uses coherent forward and inverse operations. Theorem 12 gives an algorithm-specific error bound and success probability. The exercise stipulates both the 400 circuit calls and the illustrative 95% interval. One does not imply the other."
+    }
+  ],
+  "figure_review": {
+    "procedure": "Run python3 verify_exercise.py --pdf ../../dist/2026-12-18-daily-quantum-exercise.pdf with PyMuPDF. The default run needs only Python’s standard library.",
+    "tool": "PyMuPDF 1.26.4",
+    "figure_1": "Matched the five labeled loss ticks and three labeled recovery grid lines to the vector paths. One unit corresponds to KRW 100 million and spans 2.25 horizontal or 1.11 vertical PDF points. Checked the solid A and dashed B curves at each endpoint and interpolated all four scenario losses. The paths coincide through a loss of 100 units. Their gap grows until 140 units and is then 40 units.",
+    "page_2_table": "Located each word by its coordinates and checked six headers and 24 numeric cells against the independently calculated scenario rows.",
+    "page_4_table": "Checked all 16 cells against independently computed tail probabilities, means, intervals and annual expected savings, including the conversions between KRW 100 million and KRW 10,000.",
+    "checked_versions": [
+      "original",
+      "public"
+    ]
+  },
+  "interpretive_supplements": [
+    "All unmarked amounts here are in units of KRW 100 million. Additional recovery equals max(0, L − 100) − max(0, L − 140). Its values are 0, 0, 20 and 40. The original expected recoveries are 10 and 12.4. B reduces expected annual cost by 2.4 − 2.2 = 0.2, or KRW 20 million.",
+    "At L = 120 the conditional amplitude is 1/√2 and the probability is 1/2. The weighted probability of one is 0.060. Using D/40 directly as the amplitude would yield 0.040 and reverse the economic choice. Two qubits index four scenarios. An objective qubit and any work or evaluation qubits are additional resources.",
+    "The hypothetical normalized half-width of 0.003 gives 0.12 for direct estimation and 0.48 as the worst-case half-width after subtracting the two marginal intervals. The direct interval [2.28, 2.52] exceeds the premium. The separate range [1.92, 2.88] includes it. A union bound gives at least 90% simultaneous coverage for two 95% procedures with unknown dependence. The exact coverage for the difference remains unspecified.",
+    "Move only mass δ from the 180 to the 20 loss scenario. Expected extra recovery falls by 40δ. Recenter the example on each exact mean. At δ = 0.002 the lower endpoint touches 2.20. At δ = 0.0025 the mean is 2.30, so B saves KRW 10 million in expectation. The interval [2.18, 2.42] straddles 2.20. At δ = 0.005 the exact costs tie and the tail probability is 1.50%. These examples test sensitivity to the input distribution. Their exact centers cannot validate repeated coverage.",
+    "The stipulated four-row sum takes 0.04 seconds. One estimate takes 1.40 seconds. Two serial estimates that each incur setup take 2.80 seconds, beyond the 1.50-second deadline. A larger benchmark could compare paired loss samples and tail stratification under the same contract, distribution and decision criterion. End-to-end time would include preparation, arithmetic, compilation, queueing, repeated measurements, error handling and interval validation."
+  ],
+  "calculation_scope": "Exact rational arithmetic over four synthetic rows and a grid of 201 shifts from 0 to 2 percentage points in steps of 0.01. An independent integer calculation using 10,000 weights and successive KRW 100 million coverage layers reproduced the seven reported cases. Negative controls rejected a changed page 2 recovery and a changed page 4 interval endpoint. No QPU, circuit simulation, insurance dataset, empirical coverage estimate or performance measurement was used.",
+  "related_reading": [
+    {
+      "ko_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_ko.md",
+      "en_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_en.md",
+      "selected_scope": "Figure 3 caption and nearby text on MaxCut, Grover and amplitude estimation in both languages.",
+      "connection": "The earlier target was the probability of measuring an optimal candidate from the prepared state. Here the objective probability gives the normalized expected additional recovery."
+    },
+    {
+      "ko_source": "../../../../archive/files/2026-12-20-classiq-qae-l036-notes-ko.pdf",
+      "selected_scope": "Korean Classiq lecture 36, pp. 9–11, especially Eqs. (18) and (19) on p. 10.",
+      "connection": "The lecture uses a pricing distribution, a 10 CU cap and a discount factor of 0.98. Apply the encoding to the additional recovery under annual loss probabilities, with a KRW 4 billion scale and a discount factor of one. The symbol D in the lecture denotes its discount factor."
+    }
+  ],
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 12640,
+      "sha256": "fc40faf5a280efc4187c97f676afe6d79b389278ac707396e81bf64c59d9477a"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 5770,
+      "sha256": "56c027e4032eef9ac6dbb6b5947d09d43cac856e45f09d7b7f920f3d64d68638"
+    }
+  },
+  "reviewed_at": "2026-12-20T13:40:13+00:00",
+  "review_status": "PASS for the scientific content and references of the two manuscripts, compiled fragments, listing and both public PDF copies.",
+  "correction_status": "No numerical erratum required. The public PDF corrects the extraction of two digit shapes on page 2, retains the original graph, table and source links, removes the recent issue list and adds the sensitivity comparison on page 4.",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-20T13:40:13+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Each guide has one initially closed details element. The weighted sum, oracle values, contract choice, confidence intervals, shifted probabilities, tie point and timing comparison appear inside.",
+    "listing_metadata": {
+      "title": "재보험 한도를 높이면 얼마나 더 돌려받을까?",
+      "title_en": "How much more would a higher reinsurance limit pay?",
+      "summary": "같은 손실에 두 재보험 계약을 적용해 회수액의 차이를 계산한다. 큰 손실이 날 확률과 양자 진폭 추정의 오차가 계약 선택에 각각 어떤 영향을 주는지 살펴본다.",
+      "summary_en": "Apply two reinsurance contracts to the same losses. Test how the chance of a large loss and the precision of quantum amplitude estimation each affect the renewal decision."
+    },
+    "listing_tags": [
+      "Reinsurance",
+      "Risk Analysis",
+      "Quantum Amplitude Estimation"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "reader_flow": "The vertical gap at the same loss gives the extra recovery. Its weighted mean can be compared to the premium. A change in the tail probability can make the interval inconclusive while the exact comparison still favors B.",
+    "context_refinements": [
+      "The Korean and English examples distinguish assumed repeated coverage from the exact centers used to illustrate interval widths.",
+      "The lecture comparison specifies the loss distribution, cap and discount appropriate for this exercise."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "Checked the registered listing and compiled fragments. Browser, deployment and live URL checks belong to publication QA."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-18-daily-quantum-exercise.pdf",
+    "pages": 4,
+    "bytes": 481210,
+    "sha256": "9869c9f7765bc3cbd3db13d666f0a2b40e6424164a3ff1d7f3447c094890134c",
+    "reference_page": 4,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 38,
+    "unique_URI_targets": [
+      "https://arxiv.org/abs/1806.06893",
+      "https://doi.org/10.1038/s41534-019-0130-6",
+      "https://www.soa.org/globalassets/assets/files/edu/2019/fall/girr-supplement-friedland.pdf"
+    ],
+    "visual_scope": "Read all three original and four public page images, including the revised appendix. Checked formulas, axis scales, legend, tables, unit conversions, source links, dates and model disclosure. Distribution and archive copies are byte-identical."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 6566,
+      "sha256": "3825324c7ec915b470c6d71ebfbbfd0ddeb4e06fc2d0679cab48c738c693c49c"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 6971,
+      "sha256": "589b8d708da4be4e67d0c15667b58f8760b789866fb7a869c20ef9a2da8f867b"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6236,
+      "sha256": "41d96c37458c49cd2553b8f524137f50971d0204fd00531d27c8128ec2a36058"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 6649,
+      "sha256": "8fd52769b3d09d4deddd993bfd87a2445da0938f6b04195199eb0ef7d00c8973"
+    },
+    "../../../../archive/entries/2026-12-18-daily-quantum-exercise.json": {
+      "bytes": 916,
+      "sha256": "5c90fef929a802f7bc3fa2b938d9d12294c13ee122cb50c033d5b19a8209096b"
+    },
+    "../../../../publication/briefings/2026-12-18-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "f2f6b809d821c690fbc97f8fcfb0d185322e63d9906fd7706b67fed3f9fc01b4"
+    },
+    "../../../../archive/files/2026-12-18-daily-quantum-exercise.pdf": {
+      "bytes": 481210,
+      "sha256": "9869c9f7765bc3cbd3db13d666f0a2b40e6424164a3ff1d7f3447c094890134c"
+    },
+    "../../dist/2026-12-18-daily-quantum-exercise.pdf": {
+      "bytes": 481210,
+      "sha256": "9869c9f7765bc3cbd3db13d666f0a2b40e6424164a3ff1d7f3447c094890134c"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "15c656c4805e3576005bf04eb673efb7ee554a5880dbf2d4dde11ca557ac37e3"
+    },
+    "verify_exercise.py": {
+      "bytes": 12640,
+      "sha256": "fc40faf5a280efc4187c97f676afe6d79b389278ac707396e81bf64c59d9477a"
+    },
+    "calculations.json": {
+      "bytes": 5770,
+      "sha256": "56c027e4032eef9ac6dbb6b5947d09d43cac856e45f09d7b7f920f3d64d68638"
+    }
+  },
+  "frozen_model_sha256": "15c656c4805e3576005bf04eb673efb7ee554a5880dbf2d4dde11ca557ac37e3",
+  "final_scientific_editorial_review_completed_at": "2026-12-20T13:40:13+00:00"
+}

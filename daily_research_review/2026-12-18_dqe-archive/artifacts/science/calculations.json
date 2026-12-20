@@ -1,0 +1,289 @@
+{
+  "issue_date": "2026-12-18",
+  "editorial_evidence_date": "2026-12-20",
+  "scope": "Synthetic exercise. Exact classical sums. The centers, interval widths, nominal coverage and costs are assumptions. No QPU run or circuit simulation.",
+  "monetary_unit_KRW": 100000000,
+  "annual_contracts": {
+    "attachment": 40,
+    "limits_A_B": [
+      60,
+      100
+    ],
+    "extra_annual_premium_B": 2.2,
+    "columns": [
+      "loss",
+      "p",
+      "recovery_A",
+      "recovery_B",
+      "D",
+      "pD"
+    ],
+    "rows": [
+      [
+        20,
+        0.7,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      [
+        60,
+        0.2,
+        20,
+        20,
+        0,
+        0.0
+      ],
+      [
+        120,
+        0.08,
+        60,
+        80,
+        20,
+        1.6
+      ],
+      [
+        180,
+        0.02,
+        60,
+        100,
+        40,
+        0.8
+      ]
+    ],
+    "mean_loss": 39.2,
+    "mean_recovery_A": 10.0,
+    "mean_recovery_B": 12.4,
+    "mean_D": 2.4,
+    "mean_cost_B_minus_A": -0.2,
+    "mean_saving_B_in_KRW": 20000000
+  },
+  "estimation": {
+    "scale_D": 40,
+    "conditional_p_one": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "joint_p_zero_one_by_scenario": [
+      [
+        0.7,
+        0.0
+      ],
+      [
+        0.2,
+        0.0
+      ],
+      [
+        0.04,
+        0.04
+      ],
+      [
+        0.0,
+        0.02
+      ]
+    ],
+    "p_one": 0.06,
+    "assumed_normalized_half_width": 0.003,
+    "assumed_marginal_coverage": 0.95,
+    "normalized_interval_D": [
+      0.057,
+      0.063
+    ],
+    "interval_D": [
+      2.28,
+      2.52
+    ],
+    "interval_A": [
+      9.82,
+      10.18
+    ],
+    "interval_B": [
+      12.1,
+      12.7
+    ],
+    "interval_B_minus_A": [
+      1.92,
+      2.88
+    ],
+    "half_width_direct": 0.12,
+    "half_width_separate_worst_case": 0.48,
+    "simultaneous_coverage_lower_bound": 0.9,
+    "wrong_p_one_if_D_over_scale_were_amplitude": 0.04
+  },
+  "sensitivity": {
+    "assumptions": "Transfer probability from loss 180 to 20. Recenter each hypothetical interval at the new exact mean with the same normalized half-width.",
+    "grid_points_checked": 201,
+    "step_percentage_points": 0.01,
+    "tie_shift_percentage_points": 0.5,
+    "tie_probability_loss_180": 0.015,
+    "cases": [
+      {
+        "shift_percentage_points": 0.0,
+        "probabilities": [
+          0.7,
+          0.2,
+          0.08,
+          0.02
+        ],
+        "mean_D": 2.4,
+        "mean_cost_B_minus_A": -0.2,
+        "exact_choice": "B",
+        "p_one": 0.06,
+        "normalized_interval": [
+          0.057,
+          0.063
+        ],
+        "interval_D": [
+          2.28,
+          2.52
+        ],
+        "strict_interval_choice": "B"
+      },
+      {
+        "shift_percentage_points": 0.2,
+        "probabilities": [
+          0.702,
+          0.2,
+          0.08,
+          0.018
+        ],
+        "mean_D": 2.32,
+        "mean_cost_B_minus_A": -0.12,
+        "exact_choice": "B",
+        "p_one": 0.058,
+        "normalized_interval": [
+          0.055,
+          0.061
+        ],
+        "interval_D": [
+          2.2,
+          2.44
+        ],
+        "strict_interval_choice": "unresolved"
+      },
+      {
+        "shift_percentage_points": 0.25,
+        "probabilities": [
+          0.7025,
+          0.2,
+          0.08,
+          0.0175
+        ],
+        "mean_D": 2.3,
+        "mean_cost_B_minus_A": -0.1,
+        "exact_choice": "B",
+        "p_one": 0.0575,
+        "normalized_interval": [
+          0.0545,
+          0.0605
+        ],
+        "interval_D": [
+          2.18,
+          2.42
+        ],
+        "strict_interval_choice": "unresolved"
+      },
+      {
+        "shift_percentage_points": 0.5,
+        "probabilities": [
+          0.705,
+          0.2,
+          0.08,
+          0.015
+        ],
+        "mean_D": 2.2,
+        "mean_cost_B_minus_A": 0.0,
+        "exact_choice": "tie",
+        "p_one": 0.055,
+        "normalized_interval": [
+          0.052,
+          0.058
+        ],
+        "interval_D": [
+          2.08,
+          2.32
+        ],
+        "strict_interval_choice": "unresolved"
+      },
+      {
+        "shift_percentage_points": 0.8,
+        "probabilities": [
+          0.708,
+          0.2,
+          0.08,
+          0.012
+        ],
+        "mean_D": 2.08,
+        "mean_cost_B_minus_A": 0.12,
+        "exact_choice": "A",
+        "p_one": 0.052,
+        "normalized_interval": [
+          0.049,
+          0.055
+        ],
+        "interval_D": [
+          1.96,
+          2.2
+        ],
+        "strict_interval_choice": "unresolved"
+      },
+      {
+        "shift_percentage_points": 0.81,
+        "probabilities": [
+          0.7081,
+          0.2,
+          0.08,
+          0.0119
+        ],
+        "mean_D": 2.076,
+        "mean_cost_B_minus_A": 0.124,
+        "exact_choice": "A",
+        "p_one": 0.0519,
+        "normalized_interval": [
+          0.0489,
+          0.0549
+        ],
+        "interval_D": [
+          1.956,
+          2.196
+        ],
+        "strict_interval_choice": "A"
+      },
+      {
+        "shift_percentage_points": 2.0,
+        "probabilities": [
+          0.72,
+          0.2,
+          0.08,
+          0.0
+        ],
+        "mean_D": 1.6,
+        "mean_cost_B_minus_A": 0.6,
+        "exact_choice": "A",
+        "p_one": 0.04,
+        "normalized_interval": [
+          0.037,
+          0.043
+        ],
+        "interval_D": [
+          1.48,
+          1.72
+        ],
+        "strict_interval_choice": "A"
+      }
+    ]
+  },
+  "timing_ms": {
+    "fixed_per_estimate": 600,
+    "calls_per_estimate": 400,
+    "per_call": 2,
+    "direct": 1400,
+    "two_serial_including_setup_twice": 2800,
+    "deadline": 1500,
+    "exact_classical": 40,
+    "choice": "exact classical"
+  }
+}
