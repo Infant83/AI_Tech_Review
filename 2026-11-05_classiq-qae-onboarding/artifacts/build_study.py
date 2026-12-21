@@ -12,8 +12,8 @@ TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
 SUMMARY = '양자컴퓨팅의 원리와 수학을 익히고 고객의 요구를 계산 문제로 옮기는 독립 학습 과정입니다. 상태·측정·회로에서 출발해 에너지·최적화·금융 예제를 계산합니다. 회차별 유도·문제·해설을 읽고 필기하며, 알고리즘의 출력이 원래 요구를 만족하는지 확인합니다.'
 EN_SUMMARY = 'Study the quantum principles and mathematics needed to translate a customer’s question into a computational problem. Work from states, measurements and circuits through energy, optimization and finance examples. Read the derivations, solve the exercises and annotate the PDFs while checking whether each algorithm’s output meets the original requirements.'
-INDEX_UPDATED = '2026-12-20'
-PLANNED_NEXT = dict(id='L037', status='planned-not-published', topic='전자구조 계산과 양자 솔버')
+INDEX_UPDATED = '2026-12-21'
+PLANNED_NEXT = dict(id='L038', status='planned-not-published', topic='Born–Oppenheimer 근사·기저·전자 적분')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -567,6 +567,30 @@ DETAILS = {
         exercise_count=8, exercise_page=15, answer_page=16, glossary_page=17, reference_page=19,
         intro='세 자산의 정수 주문과 손실 사건, 현재 가격을 고객 요구에 맞춰 명세한다. 벌점과 허용성·성공 확률을 '
               '검산하고 확률 법칙·오차·신뢰수준·전체 비용을 다음 실험의 인수 조건에 연결한다.'),
+    'L037': dict(
+        short='같은 분자, 어느 에너지인가?',
+        en='One molecule, which energy?',
+        summary='수소 분자를 최소 기저 STO-3G로 계산해 제한 하트리–폭(RHF)과 완전배치상호작용(FCI)의 총에너지를 '
+                '비교합니다. 핵 사이가 멀어질 때 한 전자 배치만으로 놓치는 상관과, 궤도 에너지의 합이 총에너지와 '
+                '다른 이유를 살핍니다. 전자수·대칭·해밀토니안·상수항을 맞춰 DFT와 양자 솔버의 결과가 같은 대상을 '
+                '뜻하는지 확인합니다.',
+        summary_en='Compare restricted Hartree–Fock (RHF) and full configuration interaction (FCI) total energies for H2 in '
+                   'the minimal STO-3G basis. Examine the correlation missed by one electronic configuration as the nuclei '
+                   'separate, and why the orbital-energy sum differs from the total molecular energy. Match electron number, '
+                   'symmetry, Hamiltonian and constant terms when comparing DFT and quantum-solver results.',
+        archive_summary='최소 기저 STO-3G의 수소 분자로 RHF와 FCI의 총에너지, 궤도 에너지의 합과 전자 상관을 살핍니다. '
+                        'DFT·HF·양자 솔버를 비교할 때 전자수·대칭·해밀토니안·상수항을 맞추는 기준을 익힙니다. '
+                        '문제 8개와 해설·용어색인을 포함한 21쪽 한국어 독립 학습 노트입니다.',
+        archive_summary_en='Use H2 in the minimal STO-3G basis to compare RHF and FCI total energies and study orbital-energy '
+                           'sums and electron correlation. Match electron number, symmetry, Hamiltonian and constant terms '
+                           'when comparing DFT, HF and quantum solvers. A 21-page Korean study note with eight exercises, '
+                           'worked answers and a glossary.',
+        topics=['전자 에너지·핵 반발·총에너지', 'DFT·Kohn–Sham 궤도 합', 'RHF·전자 상관·FCI',
+                'STO-3G 적분·전자수·스핀 대칭', '1큐비트 VQE·변분 상한·측정 오차',
+                'Classiq 입력·상수항·고전 기준선·전체비용'],
+        exercise_count=8, exercise_page=15, answer_page=16, glossary_page=17, reference_page=19,
+        intro='최소 기저 수소 분자의 RHF와 FCI, 궤도 에너지 합과 총에너지를 비교한다. 전자수·대칭·해밀토니안과 '
+              '상수항을 맞춰 DFT와 양자 솔버의 결과를 검증하고, 입력 명세와 전체 계산 비용을 살핀다.'),
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -1016,10 +1040,11 @@ def course_page(units, english=False):
 <p>{'L034 is available in Korean and English. It uses four synthetic loss scenarios to explain the VaR cutoff, partial probability mass in Expected Shortfall and monetary error budgets. The supplementary code and results describe the separate classical checks.' if english else 'L034는 한국어·영어 PDF를 제공합니다. 네 가지 교육용 손실 시나리오로 VaR의 경계와 기대초과손실에 포함되는 확률질량, 금액 오차 예산을 설명합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L035 uses a synthetic three-asset portfolio to distinguish an equality-constrained linear solve from optimization with a ban on short selling. It follows the recovery of signed weights from an HHL solution state. The supplementary code and results describe the separate classical checks. This course archive provides the Korean PDF for L035.' if english else 'L035는 세 자산의 교육용 모형에서 등식 제약의 선형계와 공매도 금지 최적화를 구별하고, HHL 상태에서 부호 있는 비중을 복원하는 과정을 살핍니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다. 이 과정 아카이브의 L035는 한국어 PDF입니다.'}</p>
 <p>{'L036 separates integer-order selection, loss probabilities and pricing in a synthetic finance case. The original PDF includes a classical Python state-vector illustration; the supplementary code and results document the separate classical checks. This course archive provides the Korean PDF for L036.' if english else 'L036은 가상 금융 사례의 정수 주문 선택·손실 확률·가격 계산을 각각의 요구에 맞춰 다룹니다. 원판은 Python의 고전 상태벡터 모사를 포함하며, 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다. 이 과정 아카이브의 L036은 한국어 PDF입니다.'}</p>
+<p>{'L037 compares orbital and total energies, RHF and FCI in a fixed-basis H2 model, then checks energy references in selected DFT and Classiq examples. The supplementary code and results describe the separate classical checks. This course archive provides the Korean PDF for L037.' if english else 'L037은 고정 기저의 수소 분자에서 궤도·총에너지와 RHF·FCI를 비교하고, 선택한 DFT·Classiq 예제의 에너지 기준을 대조합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다. 이 과정 아카이브의 L037은 한국어 PDF입니다.'}</p>
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · Electronic structure and quantum solvers (planned)."
+        future = f"{PLANNED_NEXT['id']} · Born–Oppenheimer approximation, basis sets and electronic integrals (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 독립 학습 과정입니다. L034는 한국어·영어 PDF를 선택할 수 있습니다. '
@@ -1045,6 +1070,7 @@ def course_page(units, english=False):
 <p>{'L034 is available in Korean and English. It uses four synthetic loss scenarios to explain the VaR cutoff, partial probability mass in Expected Shortfall and monetary error budgets. The supplementary code and results describe the separate classical checks.' if english else 'L034는 한국어·영어 PDF를 제공합니다. 네 가지 교육용 손실 시나리오로 VaR의 경계와 기대초과손실에 포함되는 확률질량, 금액 오차 예산을 설명합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다.'}</p>
 <p>{'L035 uses a synthetic three-asset portfolio to distinguish an equality-constrained linear solve from optimization with a ban on short selling. It follows the recovery of signed weights from an HHL solution state. The supplementary code and results describe the separate classical checks. This course archive provides the Korean PDF for L035.' if english else 'L035는 세 자산의 교육용 모형에서 등식 제약의 선형계와 공매도 금지 최적화를 구별하고, HHL 상태에서 부호 있는 비중을 복원하는 과정을 살핍니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다. 이 과정 아카이브의 L035는 한국어 PDF입니다.'}</p>
 <p>{'L036 separates integer-order selection, loss probabilities and pricing in a synthetic finance case. The original PDF includes a classical Python state-vector illustration; the supplementary code and results document the separate classical checks. This course archive provides the Korean PDF for L036.' if english else 'L036은 가상 금융 사례의 정수 주문 선택·손실 확률·가격 계산을 각각의 요구에 맞춰 다룹니다. 원판은 Python의 고전 상태벡터 모사를 포함하며, 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다. 이 과정 아카이브의 L036은 한국어 PDF입니다.'}</p>
+<p>{'L037 compares orbital and total energies, RHF and FCI in a fixed-basis H2 model, then checks energy references in selected DFT and Classiq examples. The supplementary code and results describe the separate classical checks. This course archive provides the Korean PDF for L037.' if english else 'L037은 고정 기저의 수소 분자에서 궤도·총에너지와 RHF·FCI를 비교하고, 선택한 DFT·Classiq 예제의 에너지 기준을 대조합니다. 별도 고전 검산의 범위는 보충 코드와 결과에서 확인할 수 있습니다. 이 과정 아카이브의 L037은 한국어 PDF입니다.'}</p>
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -1084,6 +1110,7 @@ def course_page(units, english=False):
 <section><h2>{'L034 independent classical checks' if english else 'L034 별도 고전 검산'}</h2><p>{'Check the VaR cutoff, partial-atom Expected Shortfall, the convex objective and monetary error conversion.' if english else 'VaR 경계와 원자 일부를 포함하는 기대초과손실, 볼록 목적함수와 금액 오차 환산을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l034.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l034-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L035 independent classical checks' if english else 'L035 별도 고전 검산'}</h2><p>{'Check constrained portfolio weights, the linear-system residual, signed-state reconstruction and the original budget and return.' if english else '제약이 있는 포트폴리오 비중과 선형계 잔차, 상태에서의 부호 복원과 원래 예산·수익률을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l035.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l035-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L036 independent classical checks' if english else 'L036 별도 고전 검산'}</h2><p>{'Check integer orders, penalty ties, loss-event boundaries and the conversion of probabilities into monetary values.' if english else '정수 주문과 벌점 동점, 손실 사건의 경계와 확률의 금액 환산을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l036.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l036-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L037 independent classical checks' if english else 'L037 별도 고전 검산'}</h2><p>{'Check H2 energy references, the fixed-basis spectrum, one-qubit energy recovery and constant-term corrections.' if english else '수소 분자의 에너지 기준과 고정 기저 스펙트럼, 1큐비트 에너지 복원과 상수항 보정을 검산합니다.'}</p><p><a href="{prefix}labs/recompute_l037.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l037-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -1173,6 +1200,8 @@ def main():
     shutil.copyfile(ROOT / 'reports/l035-independent-classical-checks.json', dist / 'labs/results/l035-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'artifacts/recompute_l036.py', dist / 'labs/recompute_l036.py')
     shutil.copyfile(ROOT / 'reports/l036-independent-classical-checks.json', dist / 'labs/results/l036-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l037.py', dist / 'labs/recompute_l037.py')
+    shutil.copyfile(ROOT / 'reports/l037-independent-classical-checks.json', dist / 'labs/results/l037-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')

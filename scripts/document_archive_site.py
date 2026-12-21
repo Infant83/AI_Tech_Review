@@ -90,7 +90,7 @@ LECTURE_BUNDLES = {
         "start_anchor": "study-guide",
         "navigation": (("study-guide", "학습 안내"), ("units", "회차별 학습"), ("practice", "별도 재계산"), ("references", "출처")),
         "publication_note": (
-            "2026-12-20 · 책임 편집자 김현중 · AI 보조 OpenAI Codex. "
+            "2026-12-21 · 책임 편집자 김현중 · AI 보조 OpenAI Codex. "
             "L001–L003의 공개판 정제·20조건 부분검산은 public_pdf_qa/auth_audit의 기존 작업이다. "
             "L004의 공개판 보존·개인정보·링크·전체 조판 검수는 qae_l004_public이, 등록·발행 통합은 root가 담당했다. "
             "L005의 같은 공개판 검수는 qae_l005_public이, 핵심 통계 유도·일부 수치의 별도 검토는 qae_l005_science가 맡았다. "
@@ -127,6 +127,7 @@ LECTURE_BUNDLES = {
             "L034는 손실 분위수와 임계 원자 일부를 포함하는 기대초과손실, 볼록 목적함수와 금액 오차 예산을 다루며 한국어·영어 PDF를 제공한다. "
             "L035는 세 자산의 등식 제약과 공매도 금지 모형을 비교하고, HHL 상태에서 비중의 부호·크기를 복원해 원래 예산과 수익률을 검증한다. "
             "L036은 가상 금융 고객의 정수 주문·손실 확률·가격 계산을 다루고, 벌점·사건 경계·확률 법칙·오차와 전체 비용을 인수 조건에 연결한다. "
+            "L037은 최소 기저 수소 분자의 RHF·FCI와 궤도·총에너지를 비교하고, 전자수·대칭·해밀토니안·상수항이 일치하는 비교 기준을 살핀다. "
             "Classiq 공식 강의가 아닌 자체 집필 과정이며 원판 검증 전체를 이번 아카이빙에서 새로 재실행하지 않았다. "
             "L034는 한국어·영어 PDF를 선택할 수 있으며 나머지 회차는 한국어 PDF다."
         ),
@@ -169,6 +170,7 @@ LECTURE_BUNDLES = {
             "2026-12-18-classiq-qae-l034-notes-en.pdf",
             "2026-12-19-classiq-qae-l035-notes-ko.pdf",
             "2026-12-20-classiq-qae-l036-notes-ko.pdf",
+            "2026-12-21-classiq-qae-l037-notes-ko.pdf",
             "labs/reference_checks.py", "labs/results/reference-checks.json",
             "labs/recompute_l020.py", "labs/results/l020-independent-classical-checks.json",
             "labs/recompute_l021.py", "labs/results/l021-independent-classical-checks.json",
@@ -188,6 +190,7 @@ LECTURE_BUNDLES = {
             "labs/recompute_l034.py", "labs/results/l034-independent-classical-checks.json",
             "labs/recompute_l035.py", "labs/results/l035-independent-classical-checks.json",
             "labs/recompute_l036.py", "labs/results/l036-independent-classical-checks.json",
+            "labs/recompute_l037.py", "labs/results/l037-independent-classical-checks.json",
         ),
     },
     "2026-11-04-quantum-computing-applications-lecture-notes-ko": {
