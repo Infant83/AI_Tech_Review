@@ -435,3 +435,5 @@ L037 「같은 분자, 어느 에너지인가?」는 수소 분자의 궤도 에
 한국어 공개판은 원 교육 20쪽과 공개 범위 안내 1쪽으로 구성했다. 문제와 해설 각 8개, 용어 22개와 관련 문헌을 보존했다. 원 작성자의 분자 적분과 유한 차원 계산 기록은 공개판에 출처를 밝혀 수록했다. 이번 감수는 별도의 [Python 코드](artifacts/recompute_l037.py)로 작은 행렬과 에너지 환산, 변분 및 오차에 관한 [35개 조건](reports/l037-independent-classical-checks.json)을 확인했다. [모델 기록](artifacts/ai-model-provenance-L037-archive.json)에 발행 검수와 계산 검토 설정을 남겼다.
 
 원판은 L038 「Born–Oppenheimer 근사·기저·전자 적분」을 다음 계획 회차로 예고한다.
+
+2026-12-21 배포 확인. 출판 커밋 `9df9becd010d404e4805b6331566e92453137b6f`의 [GitHub Pages 실행](https://github.com/Infant83/AI_Tech_Review/actions/runs/50742159693)에서 빌드, 배포, 복구 사본, 독자 카탈로그 동기화가 완료됐다. 실제 HTTPS에서 PDF 주소 78개의 SHA-256과 한영 필기 주소 74개를 확인했다. 폭 390px의 Chrome에서 L037 한국어판의 마지막 쪽과 새로고침 뒤 책갈피 복원을 확인했다. 검증 프로필은 통계에서 제외했다.
