@@ -14,7 +14,7 @@
     "Literal.raw excluded; template raw retained",
     "Noncomputed init {name} normalized to {name:name} only for equal Identifier names and no method"
   ],
-  "scope": "Listing, reader and search only; legacy manifest name retained. Readable originals preserved. This printer retains separate files and script execution boundaries; no compression, mangling, identifier/value/branch changes or runtime dependencies. The separately generated v6 exact-segment bundle is bound by scripts/search-runtime-bundle-v6.json, not produced by this printer.",
+  "scope": "Listing, reader and search only; legacy manifest name retained. Readable originals preserved. This printer retains separate files and script execution boundaries; no compression, mangling, identifier/value/branch changes or runtime dependencies. Separately generated v6/v7 exact-segment bundles are bound by scripts/search-runtime-bundle-v6.json and scripts/search-runtime-bundle-v7.json, not produced by this printer.",
   "files": [
     {
       "source": "scripts/assets/briefings.source.js",
@@ -229,6 +229,32 @@
       "output_sha256": "1dec1dc632b1f6ad4e3abde1d862a6366c7e8ad569a94c0b62ca116c97121eeb",
       "source_bytes": 4941,
       "output_bytes": 3955,
+      "semantic_AST_equivalent": true,
+      "printer_postprocess": [
+        "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.",
+        "Single ASCII space after ternary Question tokens using tokenizer offsets; no string replacement."
+      ]
+    },
+    {
+      "source": "scripts/public_assets/site-search-v7.source.js",
+      "output": "scripts/public_assets/site-search-v7.js",
+      "source_sha256": "7a54f021658ee7c0ff36a21c5738e7e118c4a72c26e78537986ee3e72da32fa4",
+      "output_sha256": "9c83120e42cb7d4c8d1c42de9dd1ee5008cc9d6e6ef1e035971eb9baf00c1b62",
+      "source_bytes": 10044,
+      "output_bytes": 8403,
+      "semantic_AST_equivalent": true,
+      "printer_postprocess": [
+        "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.",
+        "Single ASCII space after ternary Question tokens using tokenizer offsets; no string replacement."
+      ]
+    },
+    {
+      "source": "scripts/public_assets/site-search-binary-v7.source.js",
+      "output": "scripts/public_assets/site-search-binary-v7.js",
+      "source_sha256": "6900c94353087d06e802e9f4be936b0669eaef02b325e720ee71730e7e57ce07",
+      "output_sha256": "b9c22695af39a1117f8f2d41deef70e2371705e93761e6060dfa2cba77062d85",
+      "source_bytes": 5623,
+      "output_bytes": 4463,
       "semantic_AST_equivalent": true,
       "printer_postprocess": [
         "Single ASCII space after Arrow tokens using tokenizer offsets; no string replacement.",

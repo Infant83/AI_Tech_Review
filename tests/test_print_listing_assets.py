@@ -33,6 +33,8 @@ PAIRS = {
     "scripts/public_assets/site-search-v4.js": "scripts/public_assets/site-search-v4.source.js",
     "scripts/public_assets/site-search-v6.js": "scripts/public_assets/site-search-v6.source.js",
     "scripts/public_assets/site-search-lzma-v6.js": "scripts/public_assets/site-search-lzma-v6.source.js",
+    "scripts/public_assets/site-search-v7.js": "scripts/public_assets/site-search-v7.source.js",
+    "scripts/public_assets/site-search-binary-v7.js": "scripts/public_assets/site-search-binary-v7.source.js",
 }
 
 

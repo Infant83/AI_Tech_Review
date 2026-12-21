@@ -687,6 +687,26 @@ class ReaderEnrichmentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.validate_public_artifact(site)
 
+    def test_search_binary_requires_successful_search_validation_and_exact_path(self):
+        self.assertNotIn(".bin", reader.PUBLIC_EXTENSIONS)
+        with tempfile.TemporaryDirectory() as temporary:
+            site, frontend = self.fixture(Path(temporary))
+            reader.enrich_site(site, revision=REVISION, frontend_dir=frontend)
+            packet = site / "assets/search-records-v7.bin"
+            packet.write_bytes(b"reviewed packet fixture")
+            with self.assertRaisesRegex(ValueError, "Unapproved public file type"):
+                reader.validate_public_artifact(site, verify_search=False)
+            (site / "assets/search-assets.json").write_text("{}")
+            with patch("scripts.site_search.validate_search", return_value=["invalid packet"]):
+                with self.assertRaisesRegex(ValueError, "invalid packet"):
+                    reader.validate_public_artifact(site)
+            with patch("scripts.site_search.validate_search", return_value=[]) as verified:
+                self.assertEqual(reader.validate_public_artifact(site)["articles"], 3)
+                verified.assert_called_once_with(site)
+                (site / "assets/other.bin").write_bytes(b"not a search packet")
+                with self.assertRaisesRegex(ValueError, "Unapproved public file type"):
+                    reader.validate_public_artifact(site)
+
     def test_legacy_image_exception_accepts_only_the_exact_reviewed_bytes(self):
         with tempfile.TemporaryDirectory() as temporary:
             site, frontend = self.fixture(Path(temporary))

@@ -492,6 +492,7 @@ def validate_public_artifact(site_dir: Path, *, verify_search: bool = True,
     # A search corpus must describe this artifact's public registries, not an
     # older independently generated list. Its engine files are pinned to source.
     home = site_dir / "index.html"
+    verified_search = False
     if verify_search and ((site_dir / "assets/search-assets.json").exists()
             or (home.is_file() and "data-site-search" in home.read_text(encoding="utf-8"))):
         try:
@@ -501,6 +502,7 @@ def validate_public_artifact(site_dir: Path, *, verify_search: bool = True,
         search_errors = validate_search(site_dir)
         if search_errors:
             raise ValueError("; ".join(search_errors))
+        verified_search = True
     catalog = validate_catalog(json.loads((site_dir / CATALOG_NAME).read_text(encoding="utf-8")))
     updates = validate_updates(json.loads((site_dir / UPDATES_NAME).read_text(encoding="utf-8")))
     if build_updates(site_dir, updates) != updates:
@@ -601,7 +603,8 @@ def validate_public_artifact(site_dir: Path, *, verify_search: bool = True,
                     or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
                 raise ValueError(f"Unapproved reviewed study archive: {relative}")
         if (name not in {".nojekyll", "CNAME", "sitemap.xml"} and path.suffix.lower() not in PUBLIC_EXTENSIONS
-                and name not in shared_reader_assets and not reviewed_archive):
+                and name not in shared_reader_assets and not reviewed_archive
+                and not (verified_search and name == "assets/search-records-v7.bin")):
             raise ValueError(f"Unapproved public file type: {relative}")
         if ((relative.parts[0] == "reviews" or name.startswith(("archive/files/", "archive/editions/"))
              or (relative.parts[0] == "lectures" and name not in {"lectures/index.html", "lectures/en/index.html"}))

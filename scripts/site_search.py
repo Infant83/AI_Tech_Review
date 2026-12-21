@@ -10,11 +10,13 @@ try:
     from .site_search_wire import COVERAGE, MAX_WIRE_BYTES, decode_wire, encode_records_v3, decode_wire_v3
     from .site_search_gzip import canonical_json, decode_gzip_transport
     from .site_search_lzma import encode_lzma_transport, decode_lzma_transport
+    from .site_search_binary import encode_binary_transport, decode_binary_transport
 except ImportError:
     from site_brand import current_source_title
     from site_search_wire import COVERAGE, MAX_WIRE_BYTES, decode_wire, encode_records_v3, decode_wire_v3
     from site_search_gzip import canonical_json, decode_gzip_transport
     from site_search_lzma import encode_lzma_transport, decode_lzma_transport
+    from site_search_binary import encode_binary_transport, decode_binary_transport
 
 import argparse
 import hashlib
@@ -38,7 +40,7 @@ except ImportError:
     from hub_localization import localize_manifest
 
 SOURCE = Path(__file__).parent / "public_assets"
-ASSETS = ("site-search-v6.js", "site-search-runtime-v6.js", "site-search-v5.js", "site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "lzma-js-LICENSE.txt", "site-search.js", "site-search-v3.js", "site-search-v4.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "site-search-core.js", "site-search-wire.js", "site-search-wire-v3.js", "site-search.css", "minisearch.js", "minisearch-LICENSE.txt", "listing-pages.js")
+ASSETS = ("site-search-v7.js", "site-search-runtime-v7.js", "site-search-v6.js", "site-search-runtime-v6.js", "site-search-v5.js", "site-search-lzma-v5.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "lzma-js-LICENSE.txt", "site-search.js", "site-search-v3.js", "site-search-v4.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "site-search-core.js", "site-search-wire.js", "site-search-wire-v3.js", "site-search.css", "minisearch.js", "minisearch-LICENSE.txt", "listing-pages.js")
 SCOPES = ("all", "reviews", "lectures", "briefings", "books")
 LEGACY_SOURCE = SOURCE.parents[1] / "publication/search-compatibility/v1-0fa2a07.json"
 LEGACY_SHA256 = "3d8616f8fd622eeddf0a462ab1f4e06a74e497ab100b4f01c47832259271f5de"
@@ -55,6 +57,9 @@ V4_REVISION = "7313d707f193938aa146a8a570763ea6ade90831"
 V5_SOURCE = SOURCE.parents[1] / "publication/search-compatibility/v5-bfe6f297.json"
 V5_SHA256 = "56b9f866efe0e8d04fb84c77bb27206640113d3f7b1d9b3cc9fe1dcb0e748f38"
 V5_REVISION = "bfe6f297bfb1467d3aa72ef3fc45f341b94c1d39"
+V6_SOURCE = Path(__file__).with_name("search-records-v6-legacy.json")
+V6_SHA256 = "bbb1bb53e6288b04149ad701f2556a04d3158107a6452e38bf9f64375cb3eda5"
+V6_REVISION = "5454b0797ed86d594db4026647f8205d368076d9"
 FROZEN_ASSETS = {"site-search.js": "9a1a3260dca7f7e7211988e1f1cbd086f313078aa712438e0b528146ba798629",
                  "site-search-wire.js": "b500ec6d804102af7657b16de73b43d1c38e77e0ad00b97fc08e81381de33653",
                  "site-search-v3.js": "d1a7f24d9915669e8c52a1a141a67c1b29cebd099195a9d7ab86d13a6b9170a6",
@@ -65,18 +70,22 @@ FROZEN_ASSETS = {"site-search.js": "9a1a3260dca7f7e7211988e1f1cbd086f313078aa712
                  "site-search-v5.js": "fbc38ef5947a163bd88dc7e29b0ffe8922705ed9078b7fb1c0d30cd08a17f9a1",
                  "site-search-lzma-v5.js": "2b9d2c3117ce86383a0d5705048875dae6308b2d0f671faf699c4a534e1c3cbb",
                  "site-search-lzma-worker-v5.js": "8181100f76b77b57389fa2f18d245423b83f3907127408ef7d1cfb91abc69690",
-                 "site-search-lzma-byte-v5.js": "b1098880a9791f4e1826667d9a18bc2959391bc6e76920e1fa9510a28a4d29ee"}
-DATA_FILES = ("search-records.json", "search-records-v2.json", "search-records-v3.json", "search-records-v4.json", "search-records-v5.json", "search-records-v6.json")
+                 "site-search-lzma-byte-v5.js": "b1098880a9791f4e1826667d9a18bc2959391bc6e76920e1fa9510a28a4d29ee",
+                 "site-search-v6.js": "444771984f7a6da2629ce3a32900a82480b6b09907c1886293e32d1acdd88499",
+                 "site-search-runtime-v6.js": "ed75a491b375345c0f716ce74384e434cdc4e5918ca50abe3ad4831aaa531efa"}
+DATA_FILES = ("search-records.json", "search-records-v2.json", "search-records-v3.json", "search-records-v4.json", "search-records-v5.json", "search-records-v6.json", "search-records-v7.bin")
 LEGACY_METADATA = {"revision": LEGACY_REVISION, "sha256": LEGACY_SHA256, "records": 192,
-                   "freshness": "cutover snapshot; reload current page for latest v6"}
+                   "freshness": "cutover snapshot; reload current page for latest v7"}
 V2_METADATA = {"revision": V2_REVISION, "sha256": V2_SHA256, "records": 206,
-               "freshness": "cutover snapshot; reload current page for latest v6"}
+               "freshness": "cutover snapshot; reload current page for latest v7"}
 V3_METADATA = {"revision": V3_REVISION, "sha256": V3_SHA256, "records": 217,
-               "freshness": "cutover snapshot; reload current page for latest v6"}
+               "freshness": "cutover snapshot; reload current page for latest v7"}
 V4_METADATA = {"revision": V4_REVISION, "sha256": V4_SHA256, "records": 229,
-               "freshness": "cutover snapshot; reload current page for latest v6"}
+               "freshness": "cutover snapshot; reload current page for latest v7"}
 V5_METADATA = {"revision": V5_REVISION, "sha256": V5_SHA256, "bytes": 108404, "records": 244,
-               "freshness": "cutover snapshot; reload current page for latest v6"}
+               "freshness": "cutover snapshot; reload current page for latest v7"}
+V6_METADATA = {"revision": V6_REVISION, "sha256": V6_SHA256, "bytes": 109688, "records": 247,
+               "freshness": "cutover snapshot; reload current page for latest v7"}
 STAMP_KEYS = ("data-site-search", "data-search-version", "data-search-format", "data-search-wire-version",
               "data-search-codec-version", "data-search-v3-codec-version", "data-search-worker-version", "data-search-byte-decoder-version", "data-search-runtime-version", "data-search-wire-sha256")
 
@@ -131,13 +140,23 @@ def frozen_v5_raw() -> bytes:
     return raw
 
 
+def frozen_v6_raw() -> bytes:
+    if V6_SOURCE.is_symlink() or V6_SOURCE.parent.is_symlink():
+        raise ValueError("Invalid v6 search snapshot")
+    with V6_SOURCE.open("rb") as handle:
+        raw = handle.read(MAX_WIRE_BYTES + 1)
+    if len(raw) != V6_METADATA["bytes"] or hashlib.sha256(raw).hexdigest() != V6_SHA256:
+        raise ValueError("V6 search snapshot differs from cutover pin")
+    return raw
+
+
 def validate_runtime_bundle() -> None:
     try:
-        from .build_search_runtime_v6 import build_bundle_bytes, validate_bundle
+        from .build_search_runtime_v7 import build_bundle_bytes, validate_bundle
     except ImportError:
-        from build_search_runtime_v6 import build_bundle_bytes, validate_bundle
+        from build_search_runtime_v7 import build_bundle_bytes, validate_bundle
     errors = validate_bundle(repo_root=SOURCE.parents[1])
-    if errors or (SOURCE / "site-search-runtime-v6.js").read_bytes() != build_bundle_bytes(repo_root=SOURCE.parents[1]):
+    if errors or (SOURCE / "site-search-runtime-v7.js").read_bytes() != build_bundle_bytes(repo_root=SOURCE.parents[1]):
         raise ValueError("Search runtime bundle differs from its exact component/source binding")
 
 
@@ -159,7 +178,7 @@ class SearchForms(HTMLParser):
         if tag == "script":
             sources = [source for key, source in attrs if key == "src"]
             if any(posixpath.basename(unquote(urlsplit(source or "").path)).lower()
-                   in {"site-search.js", "site-search-v3.js", "site-search-v4.js", "site-search-v5.js", "site-search-v6.js"} for source in sources):
+                   in {"site-search.js", "site-search-v3.js", "site-search-v4.js", "site-search-v5.js", "site-search-v6.js", "site-search-v7.js"} for source in sources):
                 self.loaders.extend(sources)
         if tag == "form" and any(key == "data-site-search" for key, _ in attrs):
             names = [key for key, _ in attrs]
@@ -176,11 +195,11 @@ def search_head(prefix: str = "") -> str:
 
 
 def search_script(prefix: str = "") -> str:
-    return f'<script src="{prefix}assets/site-search-v6.js?v={version("site-search-v6.js")}" defer></script>'
+    return f'<script src="{prefix}assets/site-search-v7.js?v={version("site-search-v7.js")}" defer></script>'
 
 
 def _current_loader(source: str, entrypoint: str) -> bool:
-    loader = "site-search-v6.js"
+    loader = "site-search-v7.js"
     parsed = urlsplit(source)
     if (parsed.scheme or parsed.netloc or parsed.fragment or parsed.path.startswith("/")
             or "\\" in parsed.path or "%" in parsed.path
@@ -261,12 +280,14 @@ def _read_json(path: Path, fallback):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _read_wire(root: Path, name="search-records-v6.json"):
+def _read_wire(root: Path, name="search-records-v7.bin"):
     path = _public_file(root, "assets/" + name)
     with path.open("rb") as handle:
         raw = handle.read(MAX_WIRE_BYTES + 1)
     if len(raw) > MAX_WIRE_BYTES:
         raise ValueError("Search wire exceeds raw byte limit")
+    if name == "search-records-v7.bin":
+        return None, raw
     def nonfinite(_value):
         raise ValueError("Nonfinite search wire JSON")
     return json.loads(raw.decode("utf-8"), parse_constant=nonfinite), raw
@@ -381,12 +402,13 @@ def build_search(site_dir: Path) -> dict:
     frozen_v3 = frozen_v3_raw()
     frozen_v4 = frozen_v4_raw()
     frozen_v5 = frozen_v5_raw()
+    frozen_v6 = frozen_v6_raw()
     validate_runtime_bundle()
     for name, checksum in FROZEN_ASSETS.items():
         if hashlib.sha256((SOURCE / name).read_bytes()).hexdigest() != checksum:
             raise ValueError("Frozen search asset differs from cutover pin")
     wire = encode_records_v3(records)
-    raw = encode_lzma_transport(canonical_json(wire), version=6)
+    raw = encode_binary_transport(canonical_json(wire))
     for name in (*ASSETS, *DATA_FILES, "search-assets.json"):
         destination = assets / name
         if destination.is_symlink() or (destination.exists() and not destination.is_file()):
@@ -398,7 +420,8 @@ def build_search(site_dir: Path) -> dict:
     (assets / "search-records-v3.json").write_bytes(frozen_v3)
     (assets / "search-records-v4.json").write_bytes(frozen_v4)
     (assets / "search-records-v5.json").write_bytes(frozen_v5)
-    (assets / "search-records-v6.json").write_bytes(raw)
+    (assets / "search-records-v6.json").write_bytes(frozen_v6)
+    (assets / "search-records-v7.bin").write_bytes(raw)
     records_sha = hashlib.sha256(raw).hexdigest()
     records_version = records_sha[:12]
     # Version the catalog URL in each generated entry point. The same revision
@@ -411,16 +434,16 @@ def build_search(site_dir: Path) -> dict:
             text = page.read_text(encoding="utf-8")
             def stamp(match):
                 tag = re.sub(r'''\sdata-search-(?:version|format|wire-version|codec-version|v3-codec-version|worker-version|byte-decoder-version|runtime-version|wire-sha256)=(?:"[^"]*"|'[^']*'|[^\s>]+)''', "", match.group(0), flags=re.I)
-                return tag[:-1] + (f' data-search-version="{LEGACY_SHA256[:12]}" data-search-format="6" data-search-wire-version="{records_version}"'
-                                   f' data-search-runtime-version="{version("site-search-runtime-v6.js")}" data-search-codec-version="{version("site-search-lzma-v6.js")}" data-search-v3-codec-version="{version("site-search-wire-v3.js")}"'
+                return tag[:-1] + (f' data-search-version="{LEGACY_SHA256[:12]}" data-search-format="7" data-search-wire-version="{records_version}"'
+                                   f' data-search-runtime-version="{version("site-search-runtime-v7.js")}" data-search-codec-version="{version("site-search-binary-v7.js")}" data-search-v3-codec-version="{version("site-search-wire-v3.js")}"'
                                    f' data-search-worker-version="{version("site-search-lzma-worker-v5.js")}" data-search-byte-decoder-version="{version("site-search-lzma-byte-v5.js")}" data-search-wire-sha256="{records_sha}">')
             changed = re.sub(r'<form\b[^>]*\bdata-site-search(?=\s|>)[^>]*>', stamp, text)
-            changed = re.sub(r'''(?P<prefix><script\b[^>]*\bsrc=(?P<quote>["'])[^"']*?assets/)site-search(?:-v[3456])?\.js\?v=[a-f0-9]{12}(?P=quote)''',
-                             lambda match: match["prefix"] + "site-search-v6.js?v=" + version("site-search-v6.js") + match["quote"], changed, flags=re.I)
+            changed = re.sub(r'''(?P<prefix><script\b[^>]*\bsrc=(?P<quote>["'])[^"']*?assets/)site-search(?:-v[34567])?\.js\?v=[a-f0-9]{12}(?P=quote)''',
+                             lambda match: match["prefix"] + "site-search-v7.js?v=" + version("site-search-v7.js") + match["quote"], changed, flags=re.I)
             if changed != text:
                 page.write_text(changed, encoding="utf-8")
-    manifest = {"version": 6, "runtime_profile": "main-four-bundle-v1", "minisearch": "7.2.0", "records": len(records),
-                "legacy": dict(LEGACY_METADATA), "frozen_v2": dict(V2_METADATA), "frozen_v3": dict(V3_METADATA), "frozen_v4": dict(V4_METADATA), "frozen_v5": dict(V5_METADATA),
+    manifest = {"version": 7, "runtime_profile": "main-four-binary-v1", "minisearch": "7.2.0", "records": len(records),
+                "legacy": dict(LEGACY_METADATA), "frozen_v2": dict(V2_METADATA), "frozen_v3": dict(V3_METADATA), "frozen_v4": dict(V4_METADATA), "frozen_v5": dict(V5_METADATA), "frozen_v6": dict(V6_METADATA),
                 "files": {name: hashlib.sha256((assets / name).read_bytes()).hexdigest() for name in (*ASSETS, *DATA_FILES)}}
     (assets / "search-assets.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
@@ -435,13 +458,13 @@ def validate_search(site_dir: Path) -> list[str]:
     try:
         manifest = _read_json(path, {})
         if (not isinstance(manifest, dict) or not isinstance(manifest.get("files"), dict)
-                or type(manifest.get("version")) is not int or manifest.get("version") != 6
-                or manifest.get("runtime_profile") != "main-four-bundle-v1"
+                or type(manifest.get("version")) is not int or manifest.get("version") != 7
+                or manifest.get("runtime_profile") != "main-four-binary-v1"
                 or set(manifest.get("files", {})) != set((*ASSETS, *DATA_FILES))):
             return ["search asset allowlist differs"]
         validate_runtime_bundle()
         data = {name: _read_wire(root, name) for name in DATA_FILES}
-        current_name = "search-records-v6.json"
+        current_name = "search-records-v7.bin"
         _envelope, wire_raw = data[current_name]
         for name, checksum in manifest["files"].items():
             target = _public_file(root, "assets/" + name)
@@ -470,17 +493,21 @@ def validate_search(site_dir: Path) -> list[str]:
         if (frozen_raw_v5 != frozen_v5_raw() or manifest.get("frozen_v5") != V5_METADATA
                 or len(decode_wire_v3(json.loads(decode_lzma_transport(frozen_raw_v5)))["records"]) != 244):
             errors.append("v5 search snapshot differs from cutover pin")
-        actual = decode_wire_v3(json.loads(decode_lzma_transport(wire_raw, version=6)))
+        frozen_raw_v6 = data["search-records-v6.json"][1]
+        if (frozen_raw_v6 != frozen_v6_raw() or manifest.get("frozen_v6") != V6_METADATA
+                or len(decode_wire_v3(json.loads(decode_lzma_transport(frozen_raw_v6, version=6)))["records"]) != 247):
+            errors.append("v6 search snapshot differs from cutover pin")
+        actual = decode_wire_v3(json.loads(decode_binary_transport(wire_raw)))
         if actual != {"version": 1, "coverage": COVERAGE, "records": expected} or manifest.get("records") != len(expected):
             errors.append("search records do not match public catalogs")
-        stamps = {"data-search-format": "6", "data-search-version": LEGACY_SHA256[:12],
+        stamps = {"data-search-format": "7", "data-search-version": LEGACY_SHA256[:12],
                   "data-search-wire-version": manifest["files"][current_name][:12],
-                  "data-search-codec-version": version("site-search-lzma-v6.js"),
+                  "data-search-codec-version": version("site-search-binary-v7.js"),
                   "data-search-v3-codec-version": version("site-search-wire-v3.js"),
                   "data-search-worker-version": version("site-search-lzma-worker-v5.js"),
                   "data-search-byte-decoder-version": version("site-search-lzma-byte-v5.js"),
                   "data-search-wire-sha256": manifest["files"][current_name]}
-        stamps["data-search-runtime-version"] = manifest["files"]["site-search-runtime-v6.js"][:12]
+        stamps["data-search-runtime-version"] = manifest["files"]["site-search-runtime-v7.js"][:12]
         for relative in sorted(search_entry_points(root)):
             page = _public_file(root, relative)
             if not page.is_file():
