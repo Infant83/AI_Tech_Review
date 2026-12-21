@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "document_id": "2026-12-20-daily-quantum-exercise",
+  "issue_date": "2026-12-20",
+  "editorial_evidence_date": "2026-12-21",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles technical publication checks.",
+  "source_exercise_scope": "Read all three original pages as text and at 144 dpi. The 15-minute problem on page 1 has four parts. The worked solution starts on page 2. The 34 original URI annotations on page 3 point to the Lee manuscript (19) and the Balzer and Kassal PubMed entry (15).",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "One excitation starts on D. D and R are resonant within each pair, and the common site-energy offset is removed. Both Hamiltonians have the form JX, with different J. The model omits vibrations, dephasing and decay. Each ideal shot starts from the same donor preparation, selects one time afresh under the same fixed p and measures once. The timing and zero bias are hypothetical.",
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md, APS Style Basics under References and subsidiary remarks, and the APS Journals Style Guide for Authors. The linked guide is dated November 2026. The reference list is in section II.S.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "First citations and references agree within each document. The additional web argument cites Hoeffding first. Lee and Balzer are web references 2 and 3 and appendix references 1 and 2. Checked author order, sentence-case titles, journals, volumes, first pages, publication years and DOIs. Page 3 retains the source issue’s original links."
+  },
+  "references": [
+    {
+      "number": 1,
+      "pdf_number": null,
+      "citation": "W. Hoeffding, Probability inequalities for sums of bounded random variables, J. Am. Stat. Assoc. 58, 13 (1963).",
+      "doi": "10.1080/01621459.1963.10500830",
+      "url": "https://doi.org/10.1080/01621459.1963.10500830",
+      "metadata": "https://api.crossref.org/works/10.1080/01621459.1963.10500830",
+      "author_count": 1,
+      "all_authors_listed": true,
+      "read_source": "https://userpages.cs.umbc.edu/lomonaco/f08/643/hwk643/Hoeffding.pdf",
+      "actual_read_scope": "Public copy of the paper, Sec. 2, Theorem 1 including Eq. (2.3), Theorem 2 and the corollary on the difference of sample means, Eq. (2.7). Publisher metadata and Crossref.",
+      "bibliographic_checks": "Wassily Hoeffding, volume 58, issue 301, pp. 13–30, March 1963. The digital posting is dated 2012.",
+      "directly_supported_claim": "Two tails on each of two means give a union bound of 4 exp(−2Nε²). For the one-sided comparison in Eq. (2.7), let Y be B’s binary outcomes and Z be A’s. Both samples have size N and range [0,1]. At p = 0.38 the B minus A mean is −0.07. A tie or reversal requires an upward deviation of at least 0.07.",
+      "scope_limit": "This extension is web-only. The direct comparison assumes independence both within and across the samples, with fixed p, fresh time draws and unbiased readout. Its probability bound does not quantify the uncertainty in p or establish a film’s efficiency."
+    },
+    {
+      "number": 2,
+      "pdf_number": 1,
+      "citation": "C.-K. Lee, J. W. Z. Lau, L. Shi, and L. C. Kwek, Simulating energy transfer in molecular systems with digital quantum computers, J. Chem. Theory Comput. 18, 1347 (2022).",
+      "doi": "10.1021/acs.jctc.1c01296",
+      "url": "https://doi.org/10.1021/acs.jctc.1c01296",
+      "metadata": "https://api.crossref.org/works/10.1021/acs.jctc.1c01296",
+      "author_count": 4,
+      "all_authors_listed": true,
+      "publication_record": "https://pubs.acs.org/doi/10.1021/acs.jctc.1c01296",
+      "author_publications": "https://shi-theory-group.github.io/publications/",
+      "source_issue_preprint": "https://arxiv.org/abs/2101.06879v3",
+      "read_source": "https://arxiv.org/pdf/2101.06879v3",
+      "actual_read_scope": "ACS publication record and issue contents as indexed, abstract, Crossref, coauthor Shi’s group bibliography and the original linked arXiv v3. Read the manuscript abstract, Fig. 1 caption and Sec. V, especially the description of Fig. 6(a), the noiseless simulation comparison and the discussion of hardware errors.",
+      "bibliographic_checks": "The journal and manuscript list Chee-Kong Lee, Jonathan Wei Zhong Lau, Liang Shi and Leong Chuan Kwek. The initials J. W. Z. Lau follow the coauthor’s bibliography. Crossref groups Zhong with the family name. Manuscript v3 dates to 2 December 2021. The ACS issue dated 8 March 2022 is volume 18, issue 3, pp. 1347–1358.",
+      "directly_supported_claim": "The authors encoded one excitation on four bithiophene molecules in two qubits and used IBM hardware. The variational population oscillations had lower frequencies than the exact calculation. Their workflow starts from molecular configurations and derives an exciton Hamiltonian for simulation.",
+      "scope_limit": "In the Sec. V example 40 meV is a nearest-neighbor coupling and 20 meV a site-energy difference. Here 20 and 40 meV are hypothetical couplings for two distinct resonant pairs. The four-site hardware observation cannot determine these films’ scores or a runtime."
+    },
+    {
+      "number": 3,
+      "pdf_number": 2,
+      "citation": "D. Balzer and I. Kassal, Mechanism of delocalization-enhanced exciton transport in disordered organic semiconductors, J. Phys. Chem. Lett. 14, 2155 (2023).",
+      "doi": "10.1021/acs.jpclett.2c03886",
+      "url": "https://doi.org/10.1021/acs.jpclett.2c03886",
+      "metadata": "https://api.crossref.org/works/10.1021/acs.jpclett.2c03886",
+      "author_count": 2,
+      "all_authors_listed": true,
+      "publication_record": "https://pubmed.ncbi.nlm.nih.gov/36802583/",
+      "read_source": "https://www.kassal.group/assets/papers/kassal037.pdf",
+      "actual_read_scope": "PubMed record and abstract, Crossref and the author-hosted journal article. Read the model of disorder, treatment of vibrational coupling and polarons, kinetic Monte Carlo procedure and the discussion of Figs. 1–2.",
+      "bibliographic_checks": "Daniel Balzer and Ivan Kassal. Published online 20 February 2023. Volume 14, issue 8, dated 2 March 2023, pp. 2155–2162.",
+      "directly_supported_claim": "The authors modeled exciton transport with delocalized kinetic Monte Carlo, including disorder, coupling to vibrational modes and polaron formation. They compared diffusion with and without delocalization.",
+      "scope_limit": "Comparison to such a model is a proposed test for larger transport problems. Its diffusion observable differs from the two-time score of the isolated pair."
+    }
+  ],
+  "supplementary_source_checks": [
+    {
+      "citation": "IBM Quantum, RXGate (accessed 21 December 2026).",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RXGate",
+      "actual_read_scope": "Matrix representation of the single-qubit X rotation.",
+      "application": "The generator has a factor of one half. The circuit angle is twice the evolution phase."
+    },
+    {
+      "citation": "P. J. Mohr, D. B. Newell, B. N. Taylor, and E. Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025).",
+      "url": "https://doi.org/10.1103/RevModPhys.97.025002",
+      "read_source": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf",
+      "actual_read_scope": "Table XXXIII, reduced Planck constant in eV s.",
+      "application": "Multiplying 6.582119569… × 10⁻¹⁶ eV s by 10¹⁸ converts it to 658.2119569… meV fs. Use the worksheet’s rounded 658.2 consistently."
+    },
+    {
+      "citation": "H. Nakanotani, T. Higuchi, T. Furukawa, K. Masui, K. Morimoto, M. Numata, H. Tanaka, Y. Sagara, T. Yasuda, and C. Adachi, High-efficiency organic light-emitting diodes with fluorescent emitters, Nat. Commun. 5, 4016 (2014).",
+      "url": "https://doi.org/10.1038/ncomms5016",
+      "actual_read_scope": "Journal text around Eq. (1) and discussion of light outcoupling.",
+      "application": "Charge balance, production of radiative excitons, photoluminescence yield and optical extraction affect device efficiency. The pair model supplies none of those quantities."
+    },
+    {
+      "citation": "Y. Saad, Analysis of some Krylov subspace approximations to the matrix exponential operator, SIAM J. Numer. Anal. 29, 209 (1992).",
+      "url": "https://doi.org/10.1137/0729014",
+      "read_source": "https://experts.umn.edu/en/publications/analysis-of-some-krylov-subspace-approximations-to-the-matrix-exp/",
+      "actual_read_scope": "Author institution’s publication record and abstract.",
+      "application": "Projection onto a small Krylov subspace can approximate the action of a matrix exponential on a vector. The sparse comparison on page 3 is a proposal."
+    },
+    {
+      "citation": "H. J. Kantrow, E. Gutiérrez-Meza, E. R. Bittner, H. Li, and C. Silva-Acuña, Collective excitonic structure governs anomalously weak thermal optical dephasing in conjugated polymers, arXiv:2609.06742v1 (2026).",
+      "url": "https://arxiv.org/abs/2609.06742v1",
+      "actual_read_scope": "Preprint abstract and text accompanying Fig. 3(a), pp. 7–8.",
+      "application": "The PBTTT linewidth changed with the detection method. The two-time contrast test proposed in the guide is a different experiment."
+    }
+  ],
+  "figure_review": {
+    "procedure": "Run python3 verify_exercise.py --pdf ../../dist/2026-12-20-daily-quantum-exercise.pdf with PyMuPDF. The default run needs only the Python standard library.",
+    "tool": "PyMuPDF 1.26.4",
+    "figure_1": "Matched two equal-height solid levels to D and R and the connecting dashed line to J. Checked 20 and 40 meV in the legend. The marker centers are 100, 285 and 470 PDF points along the horizontal axis. The two equal intervals correspond to t₁ and 2t₁ from zero. Their labels give 60% and 40% sampling weights.",
+    "page_2_table": "Compared the five column headings, both candidate names and all eight numeric entries by word coordinates against the computed time evolution and the baseline weighted scores.",
+    "page_4_table": "Checked all four rows including the two limits for the gap in each row and the feasible count example below the table.",
+    "checked_versions": [
+      "original",
+      "public"
+    ]
+  },
+  "interpretive_supplements": [
+    "With the common energy removed, the symmetric and antisymmetric states have energies +J and −J. Subtracting their phase factors and dividing by two gives −i sin(Jt/ℏ). The ratios of the phase to π are 1/4 and 1/2 for A and 1/2 and 1 for B. The ratio Jt/ℏ is dimensionless and t₁ is about 25.85 fs. At 2t₁ the B state is the donor up to a global phase.",
+    "The acceptor probabilities are (1/2, 1) and (1, 0). The weighted gap A minus B is (3p − 1)/2. The preferred candidate changes at p = 1/3. A rule requiring the same leader for every p from 0.30 to 0.50 therefore defers selection. The score is a sampled population and does not measure cumulative arrivals or external quantum efficiency.",
+    "With both score errors within 0.04, the estimated gap lies within 0.08 of the true gap. At p = 0.40 the lower limit is +0.02. At p = 0.38 the gap range extends from −0.01 to +0.15. Counts of 895 and 900 in 1,370 shots per candidate give estimates of approximately 0.6533 and 0.6569. Both meet the tolerance while B leads.",
+    "The supplied failure bound is above 0.05 at 1,369 shots and below 0.05 at 1,370. This establishes sufficiency for the stated bound. A fixed 0.30 seconds once per batch and 2,740 shots at 0.00040 seconds each cost 1.396 seconds. The stipulated exact classical solver takes 0.030 seconds. Both fit the deadline.",
+    "For p = 0.38 with independent samples across and within candidates, Eq. (2.7) gives a tie-or-reversal bound of exp(−6.713) < 0.00122. It is unconditional on the simultaneous tolerance event and conditional on the chosen model and p. The count example establishes feasibility only.",
+    "One excitation on M sites with a single excited state per site has M basis states. Adding vibrational modes or allowing multiple excitations changes the comparison. A future benchmark should match the model, initial state and sampling rule, include end-to-end time and validate the accuracy and confidence requirements."
+  ],
+  "calculation_scope": "Exact rational checks of phases in units of π, finite probabilities, scores, gap bounds, counts and timings. Numerical cross-check by complex eigenphases and rotation amplitudes. Rational Taylor bounds enclose the exponential at both adjacent sample sizes and at p = 0.38. A separate integer binomial sum verified the joint tolerance and one-sided bounds at p = 0.38 and 0.40 for the independent ideal model. No QPU run, random sampling, spectroscopy or OLED characterization.",
+  "related_reading": [
+    {
+      "ko_source": "../../../../archive/files/2026-11-28-classiq-qae-l019-notes-ko.pdf",
+      "selected_scope": "Korean Classiq Lecture 19, PDF page 4 (printed page 3), Eqs. (2.3)–(2.4).",
+      "connection": "A single Pauli term exponentiates exactly. The gate angle is 2Jt/ℏ. There is no product-formula splitting for this Hamiltonian."
+    },
+    {
+      "ko_source": "../../../../2026-09-11_weekly-oled-inverse-design-excitonic-reliability/reports/2026-09-11_weekly-oled-inverse-design-excitonic-reliability_final_review.md",
+      "en_source": "../../../../2026-09-11_weekly-oled-inverse-design-excitonic-reliability/reports/2026-09-11_weekly-oled-inverse-design-excitonic-reliability_final_review_en.md",
+      "selected_scope": "Both languages, introduction and section 1 on temperature and optical dephasing.",
+      "connection": "The prior review compares two detection methods on PBTTT. The guide proposes measuring the two-time signal contrast under recorded temperature and detection conditions."
+    }
+  ],
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 11631,
+      "sha256": "607f44cf8b8b781bbc4ed16b547f94eaee471add52038be071c01a2ecc9a320f"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 4656,
+      "sha256": "33bd81bf646366ec159271fa4efa6c55d2e7bc905604ae58a5b83c17f941d97f"
+    }
+  },
+  "reviewed_at": "2026-12-21T13:39:09+00:00",
+  "review_status": "PASS for both manuscripts and HTML fragments, the registered listing, both public PDF copies and their scientific content and references.",
+  "correction_status": "No numerical erratum required. The appendix clarifies the common Hamiltonian form and shared setup, then adds the ranking example. The web guide adds a one-sided bound. The public version corrects extracted digits and the rotation subscript and removes the recent issue list.",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-21T13:39:09+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Both versions have one initially closed details element. The transition values, ranking and tie, shot count, timing, solver, counterexample and web probability bound are inside.",
+    "listing_metadata": {
+      "title": "관측 시점에 따라 어떤 OLED 박막을 고를까?",
+      "title_en": "How does timing affect the choice of an OLED film?",
+      "summary": "두 분자 사이를 오가는 여기자를 서로 다른 시점에 관측한다. 분광 실험에 쓸 박막을 고를 때 관측 시점과 측정 오차가 각각 어떤 영향을 주는지 따져 본다.",
+      "summary_en": "Choose one OLED film for spectroscopy. Work out how the timing of an observation and the uncertainty in a one-qubit estimate affect which film you select."
+    },
+    "listing_tags": [
+      "OLED",
+      "Exciton Dynamics",
+      "Quantum Simulation"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2,
+      3
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "shared_reference_mapping": "Web [2] and [3] are PDF [1] and [2]. Web [1] supports the additional one-sided comparison.",
+    "reader_flow": "Choose one observation time per fresh donor preparation. Weight the two populations to select a candidate. The fixed-p sampling error and the effect of changing p then have different tests.",
+    "context_refinements": [
+      "Both guides distinguish worksheet page 4 from lecture PDF page 4 and state the rounded estimates in the constructed reversal.",
+      "The proposed film test and a separate device efficiency measurement are distinguished from the synthetic probabilities."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "The registered listing and compiled fragments were checked against the source files. Browser, deployment and live URL checks belong to publication QA."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-20-daily-quantum-exercise.pdf",
+    "pages": 4,
+    "bytes": 906166,
+    "sha256": "e60eb4ad778a35091b7420df73817f7a00cc062545fd5f08c90e08017bf2106b",
+    "reference_page": 4,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 36,
+    "unique_URI_targets": [
+      "https://arxiv.org/abs/2101.06879v3",
+      "https://doi.org/10.1021/acs.jctc.1c01296",
+      "https://doi.org/10.1021/acs.jpclett.2c03886",
+      "https://pubmed.ncbi.nlm.nih.gov/36802583/"
+    ],
+    "visual_scope": "Reviewed three original and four public page images. Checked the coupling diagram, time labels, two tables, equations, shot counts, timing, citations, dates and model disclosure. Archive and distribution copies are byte-identical."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 7023,
+      "sha256": "e125ed1c46b6e054d58c7aecca13290cdb62db3556f1547a0f60a2dc09c6373f"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 7417,
+      "sha256": "b830e0cad2c959120bdda6339642adf27ab1c5d071c14bd8569dfb95107ad4b5"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6725,
+      "sha256": "fc1ccb5333c6c222d383c1ce58d79ccfb5599d4ee690214544125a405d2c94db"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 7127,
+      "sha256": "dd1a17d8e3a5df8da1a21e8729856f187abaab7853414f665b9d28cb898abdb7"
+    },
+    "../../../../archive/entries/2026-12-20-daily-quantum-exercise.json": {
+      "bytes": 872,
+      "sha256": "1bc7dec52ada702685d6ea1bb61ea620c2641bd284ab4b487488cd5414773092"
+    },
+    "../../../../publication/briefings/2026-12-20-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "8d6679d92f24239436a5d2154571776909e58ffc55fac107db4188059705c08a"
+    },
+    "../../../../archive/files/2026-12-20-daily-quantum-exercise.pdf": {
+      "bytes": 906166,
+      "sha256": "e60eb4ad778a35091b7420df73817f7a00cc062545fd5f08c90e08017bf2106b"
+    },
+    "../../dist/2026-12-20-daily-quantum-exercise.pdf": {
+      "bytes": 906166,
+      "sha256": "e60eb4ad778a35091b7420df73817f7a00cc062545fd5f08c90e08017bf2106b"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "8511b6a1cd3cd46fd3bbc5e7129e2787592b9da5de89b740764aeedddcf64ad1"
+    },
+    "verify_exercise.py": {
+      "bytes": 11631,
+      "sha256": "607f44cf8b8b781bbc4ed16b547f94eaee471add52038be071c01a2ecc9a320f"
+    },
+    "calculations.json": {
+      "bytes": 4656,
+      "sha256": "33bd81bf646366ec159271fa4efa6c55d2e7bc905604ae58a5b83c17f941d97f"
+    }
+  },
+  "frozen_model_sha256": "8511b6a1cd3cd46fd3bbc5e7129e2787592b9da5de89b740764aeedddcf64ad1",
+  "final_scientific_editorial_review_completed_at": "2026-12-21T13:39:09+00:00"
+}
