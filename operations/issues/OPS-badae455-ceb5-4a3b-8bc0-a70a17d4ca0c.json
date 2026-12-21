@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c",
   "uuid": "badae455-ceb5-4a3b-8bc0-a70a17d4ca0c",
-  "record_version": 28,
+  "record_version": 29,
   "title": "렉처 알림이 원본 PDF 뷰어로 열려 ATRL 복귀 경로가 없는 문제",
   "type": "notification_navigation",
   "created_at": "2026-11-11T14:40:55Z",
-  "updated_at": "2026-12-21T05:01:53.737992+00:00",
+  "updated_at": "2026-12-21T20:57:33.012254Z",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -268,12 +268,41 @@
         ]
       },
       "limits": "Existing state/P/source/authority/acceptance/recovery/legacy epochs, old nulls and historical branches preserved; read-only plan review is not new device/Google/security-context/content/restore acceptance."
+    },
+    "evening_20261221_signal": {
+      "run_reference": "operations/runs/20261221T092833Z-8440cb3e-2898-4860-9329-7ca12ebc07b3.md",
+      "metadata_completed_BY": "2026-12-21T09:36:09.820782Z",
+      "mode": "accessible_shared_signal_only",
+      "new_accessible_feedback": 0,
+      "new_security_metadata": 0,
+      "new_direct_acceptance_evidence": false,
+      "scope": "Actual evening signals only; formal midday assessment reused. The preflight completion is a bound after separately timestamped feedback/security reads, not the earlier fullAPI clock or a backdated direct acceptance."
+    },
+    "dawn_20261222_signal": {
+      "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
+      "signals": {
+        "checked_at": "2026-12-21T20:30:20.348196Z",
+        "new_feedback": 0,
+        "new_security": 0,
+        "unknown": 6,
+        "resolved": 3,
+        "direct_acceptance": false
+      },
+      "preserved_midday_formal_reference": {
+        "revision": "b2865debb199436dea776c8a847e03fc144511f3",
+        "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
+        "pointers": [
+          "/verification/midday_20261221_formal_review",
+          "/schedule/next_review_at"
+        ]
+      },
+      "next_formal_review_at": "2026-12-22T13:30:00+09:00"
     }
   },
   "observation": {
-    "status": "12/21 정오 정식 읽기 재평가: 남은 acceptance의 새 직접 완료 근거 없음",
-    "period": "2026-12-21 KST midday formal read-only reassessment; reviewed 2026-12-21T04:33:09.817679+00:00",
-    "result": "실제 렉처 알림→공유 리더→목록/홈 복귀의 새 직접 근거가 없다. 정상 알림의 실제 기기 기록을 푸시 일감과 재사용한다. L034 재사용 metadata는 이 흐름을 새로 측정한 증거가 아니다. 기존 기술/정상게시 근거는 재사용하며 새 직접 acceptance 완료로 확대하지 않는다.",
+    "status": "20261222_dawn_signal_only_no_new_direct_acceptance",
+    "period": "2026-12-22 KST dawn; actual Dec21 evening signals separately dated",
+    "result": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
     "shared_evidence_review_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "checked_at": "2026-11-16T10:03:36.184882Z",
@@ -309,7 +338,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "공유 리더/서버·Chrome의 기존 복귀 검증을 유지한다. 실제 iPhone 렉처 알림→리더→목록/홈의 새 직접 근거는 없다.",
@@ -341,21 +370,21 @@
     "execution_reference": null,
     "result": "Pages 복구 사본 생성 성공; 실제 롤백·개인 DB 복원은 미실행"
   },
-  "next_action": "실제12/21 정오 읽기 정식 재평가: 실제 렉처 알림→공유 리더→목록/홈 복귀의 새 직접 근거가 없다. 정상 알림의 실제 기기 기록을 푸시 일감과 재사용한다. L034 재사용 metadata는 이 흐름을 새로 측정한 증거가 아니다. 검색P1의 모델·로컬검사·정상CI를 남은 기기/계정·Google·정확 보안 문맥·원판/내용 acceptance의 직접 완료 근거로 바꾸지 않는다. 원 상태·P·권한·미확인/null과 원12/5 및 과거 미수행 이력은 유지한다. 다음정식12/22 13:30·중요신호오늘12/21 18:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 반복 배포·테스트 푸시·질문/외부 시험은 없다.",
+  "next_action": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "awaiting_new_physical_device_evidence",
     "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
     "next_review_at": "2026-12-22T13:30:00+09:00",
-    "scheduled_step": "실제12/21 정오 읽기 정식 재평가: 실제 렉처 알림→공유 리더→목록/홈 복귀의 새 직접 근거가 없다. 정상 알림의 실제 기기 기록을 푸시 일감과 재사용한다. L034 재사용 metadata는 이 흐름을 새로 측정한 증거가 아니다. 검색P1의 모델·로컬검사·정상CI를 남은 기기/계정·Google·정확 보안 문맥·원판/내용 acceptance의 직접 완료 근거로 바꾸지 않는다. 원 상태·P·권한·미확인/null과 원12/5 및 과거 미수행 이력은 유지한다. 다음정식12/22 13:30·중요신호오늘12/21 18:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 반복 배포·테스트 푸시·질문/외부 시험은 없다.",
-    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
-    "replan_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
-    "replan_reason": "실제12/21 정오 남은 근거·장기 지연을 읽기 재평가했으나 새 직접 완료 근거가 없어 정식12/22 13:30·중요신호12/21 18:30으로 연결한다. 기존 상태/P/권한/null·과거 미수행과 외부 소유 원본은 유지하며 검증/질문·배포를 반복하지 않는다.",
+    "scheduled_step": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
+    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
+    "replan_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
+    "replan_reason": "실제 저녁/새벽 새신호0만 통합하고 정식12/22 13:30·권한/null/미수행 이력은 유지한다.",
     "next_review_if_no_new_evidence": "2026-12-22T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
     "next_planning_reassessment_at": "2026-12-22T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-21T18:30:00+09:00",
+    "next_signal_review_at": "2026-12-22T13:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
