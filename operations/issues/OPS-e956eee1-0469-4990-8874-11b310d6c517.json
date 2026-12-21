@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e956eee1-0469-4990-8874-11b310d6c517",
   "uuid": "e956eee1-0469-4990-8874-11b310d6c517",
-  "record_version": 28,
+  "record_version": 29,
   "title": "편집 하네스 공개 버전과 글별 실제 적용 판본의 추적 정합성",
   "type": "editorial_provenance",
   "created_at": "2026-11-09T03:12:43Z",
-  "updated_at": "2026-12-20T09:55:09.165869+00:00",
+  "updated_at": "2026-12-21T05:01:53.737992+00:00",
   "status": "planned",
   "priority": "P2",
   "source": {
@@ -102,7 +102,7 @@
     "deployment_reference": null
   },
   "verification": {
-    "status": "새 CASH-QSE/DQB20 원고별 감수 근거 부분 인수, 정확 정책 입력 결속/기술 연결 구현 전",
+    "status": "기존 기술 단계·판본/검증과 미확인은 유지한다. 실제12/21 정오 남은 근거 읽기 재평가: 과거 원고의 정확 writing-harness 입력판본·Human Audit/원 energy 적용의 새 직접 근거가 없다. 새 번역 인계 metadata만으로 이를 소급 확정할 수 없다. 새 직접 acceptance 완료0이며 다음정식12/22 13:30·중요신호오늘18:30이다.",
     "checks": [
       "문체 하네스 updated2026-11-06, 마지막 Git변경d4d4bdc(2026-11-07) 확인",
       "방법서 Version2026.08과 10월 보완 이력, 공통 렌더러 고정값 확인",
@@ -247,12 +247,47 @@
       "next_formal_review_at": "2026-12-20T13:30:00+09:00",
       "next_important_signal_check_at": "2026-12-19T18:30:00+09:00",
       "original_20261205_missed_goal_preserved": true
+    },
+    "midday_20261221_formal_review": {
+      "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+      "reviewed_at": "2026-12-21T04:33:09.817679+00:00",
+      "mode": "read_only_remaining_evidence_formal_reassessment",
+      "new_direct_remaining_acceptance_evidence": false,
+      "current_evidence_assessment": "과거 원고의 정확 writing-harness 입력판본·Human Audit/원 energy 적용의 새 직접 근거가 없다. 새 번역 인계 metadata만으로 이를 소급 확정할 수 없다.",
+      "needed_evidence_or_decision": "AEDAUT의 실제 원고별 입력판본/감수 범위를 받으면 기술 연결을 검토한다. 내용·과학 감수는 인수하지 않는다.",
+      "next_formal_review_at": "2026-12-22T13:30:00+09:00",
+      "important_signal_review_at": "2026-12-21T18:30:00+09:00",
+      "next_step_provisional": true,
+      "previous_current_reference": {
+        "revision": "1d83297a1b31d709fc28db493a3d071b520bed2c",
+        "path": "operations/issues/OPS-e956eee1-0469-4990-8874-11b310d6c517.json",
+        "pointers": [
+          "/next_action",
+          "/observation/period",
+          "/observation/result",
+          "/observation/run_reference",
+          "/observation/status",
+          "/schedule",
+          "/schedule/next_planning_reassessment_at",
+          "/schedule/next_review_at",
+          "/schedule/next_scheduled_step_at",
+          "/schedule/next_signal_review_at",
+          "/schedule/planning_reassessment_at",
+          "/schedule/replan_reason",
+          "/schedule/replan_reference",
+          "/schedule/run_reference",
+          "/schedule/scheduled_step",
+          "/verification",
+          "/verification/status"
+        ]
+      },
+      "limits": "Existing state/P/source/authority/acceptance/recovery/legacy epochs, old nulls and historical branches preserved; read-only plan review is not new device/Google/security-context/content/restore acceptance."
     }
   },
   "observation": {
-    "status": "12/19 정식 재평가: 원 미완료 범위의 새 직접 완료 근거 없음",
-    "period": "2026-12-19 13:30 KST formal planning reassessment",
-    "result": "L035 출판 SHA/역할별 감수와 새 DRB 기능의 테스트 pin은 과거 원고에 실제 적용한 writing-harness/policy 입력 판본 전체 결속·사람 Human Audit·과거 energy 적용의 새 증거가 아니다. 부분 인수/구현 전을 유지한다.",
+    "status": "12/21 정오 정식 읽기 재평가: 남은 acceptance의 새 직접 완료 근거 없음",
+    "period": "2026-12-21 KST midday formal read-only reassessment; reviewed 2026-12-21T04:33:09.817679+00:00",
+    "result": "과거 원고의 정확 writing-harness 입력판본·Human Audit/원 energy 적용의 새 직접 근거가 없다. 새 번역 인계 metadata만으로 이를 소급 확정할 수 없다. AEDAUT의 실제 원고별 입력판본/감수 범위를 받으면 기술 연결을 검토한다. 내용·과학 감수는 인수하지 않는다. 기존 기술/정상게시 근거는 재사용하며 새 직접 acceptance 완료로 확대하지 않는다.",
     "checkpoint_20261113_15": {
       "result": "공용 감수 기록·EVTd950와11시 인수 이후 delta에서 새 글별 하네스 적용 commit/hash·검토 원고를 잇는 공통 근거는 없었다. 네 표시 필드 보존 해결을 전체 적용 추적으로 확대하지 않는다. Git 최신 정책을 과거 적용/사람 감수 증거로 만들지 않는다.",
       "run_reference": "operations/runs/20261113T060249Z-263dad96-9a9d-4824-be22-3266ad2c3166.md"
@@ -338,7 +373,7 @@
       "result": "공용 변경/지원 인계의 새 직접 근거가 없어 기존 차단 조건과 우선순위를 유지한다. 다음25일11시 재평가하며 새 중요 근거는 받은 기본 회차에서 먼저 판단한다.",
       "next_review_at": "2026-11-25T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
+    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
     "midday_20261126": {
       "run_reference": "operations/runs/20261126T043248Z-3eb6a539-c950-4c3f-b962-31071b1bab5d.md",
       "result": "새L017/DQB의작성/발행QA는energy과거초안/현v2의정확policy/harness입력판본을소급확정하는근거가아니다. 원고SHA·현재Git날짜를적용판본/사람감수증거로바꾸지않고기존부분기술연결안/P2를유지한다.",
@@ -371,20 +406,20 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "실제12/20 저녁 공유기록 기반 읽기 재평가: 과거 원고의 정확 writing-harness 입력판본·Human Audit/원 energy 적용의 새 직접 근거는 현재 읽은 인계/일감에 없다. 새 P1 검색 번들 구현·기술 소스 인수/정상 게시 근거를 이 미완료 조건의 실사용·내용·보안 확인으로 바꾸지 않는다. 원 상태·P·담당·권한과 미확인을 유지한다.12/20 13:30 수행 기록은 발견하지 못했으므로 해당회차 완료를 소급하지 않는다. 다음 정식 검토12/21 13:30·중요신호12/21 05:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 원12/5 미수행 목표/과거이력·null목표는 보존하며 반복 배포·테스트 푸시는 없다.",
+  "next_action": "실제12/21 정오 읽기 정식 재평가: 과거 원고의 정확 writing-harness 입력판본·Human Audit/원 energy 적용의 새 직접 근거가 없다. 새 번역 인계 metadata만으로 이를 소급 확정할 수 없다. AEDAUT의 실제 원고별 입력판본/감수 범위를 받으면 기술 연결을 검토한다. 내용·과학 감수는 인수하지 않는다. 검색P1의 모델·로컬검사·정상CI를 남은 기기/계정·Google·정확 보안 문맥·원판/내용 acceptance의 직접 완료 근거로 바꾸지 않는다. 원 상태·P·권한·미확인/null과 원12/5 및 과거 미수행 이력은 유지한다. 다음정식12/22 13:30·중요신호오늘12/21 18:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 반복 배포·테스트 푸시·질문/외부 시험은 없다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "minimal_linkage_design_reviewed_exact_policy_evidence_pending",
-    "next_scheduled_step_at": "2026-12-21T13:30:00+09:00",
-    "next_review_at": "2026-12-21T13:30:00+09:00",
-    "scheduled_step": "실제12/20 저녁 공유기록 기반 읽기 재평가: 과거 원고의 정확 writing-harness 입력판본·Human Audit/원 energy 적용의 새 직접 근거는 현재 읽은 인계/일감에 없다. 새 P1 검색 번들 구현·기술 소스 인수/정상 게시 근거를 이 미완료 조건의 실사용·내용·보안 확인으로 바꾸지 않는다. 원 상태·P·담당·권한과 미확인을 유지한다.12/20 13:30 수행 기록은 발견하지 못했으므로 해당회차 완료를 소급하지 않는다. 다음 정식 검토12/21 13:30·중요신호12/21 05:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 원12/5 미수행 목표/과거이력·null목표는 보존하며 반복 배포·테스트 푸시는 없다.",
-    "run_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
-    "replan_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
-    "replan_reason": "12/20 13:30 수행근거를 공용 기록에서 발견하지 못해 실제저녁 시각에 장기지연/반복순연을 읽기 재평가했다. P1 긴급 용량을 우선하되 원 미완료 상태/P/권한/null과 기기·외부판정·내용근거의 부재를 유지하고 다음 확인 시각만 갱신한다.",
-    "planning_reassessment_at": "2026-12-20T09:55:09.165869+00:00",
-    "next_planning_reassessment_at": "2026-12-21T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-21T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
+    "next_review_at": "2026-12-22T13:30:00+09:00",
+    "scheduled_step": "실제12/21 정오 읽기 정식 재평가: 과거 원고의 정확 writing-harness 입력판본·Human Audit/원 energy 적용의 새 직접 근거가 없다. 새 번역 인계 metadata만으로 이를 소급 확정할 수 없다. AEDAUT의 실제 원고별 입력판본/감수 범위를 받으면 기술 연결을 검토한다. 내용·과학 감수는 인수하지 않는다. 검색P1의 모델·로컬검사·정상CI를 남은 기기/계정·Google·정확 보안 문맥·원판/내용 acceptance의 직접 완료 근거로 바꾸지 않는다. 원 상태·P·권한·미확인/null과 원12/5 및 과거 미수행 이력은 유지한다. 다음정식12/22 13:30·중요신호오늘12/21 18:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 반복 배포·테스트 푸시·질문/외부 시험은 없다.",
+    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+    "replan_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+    "replan_reason": "실제12/21 정오 남은 근거·장기 지연을 읽기 재평가했으나 새 직접 완료 근거가 없어 정식12/22 13:30·중요신호12/21 18:30으로 연결한다. 기존 상태/P/권한/null·과거 미수행과 외부 소유 원본은 유지하며 검증/질문·배포를 반복하지 않는다.",
+    "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
+    "next_planning_reassessment_at": "2026-12-22T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-21T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-e956eee1-0469-4990-8874-11b310d6c517.json",
@@ -409,6 +444,7 @@
       "revision": "6e928ddf32fc7e6cc1aeb1e2ebd7f419f938ad93",
       "path": "operations/issues/OPS-e956eee1-0469-4990-8874-11b310d6c517.json",
       "pointer": "/schedule"
-    }
+    },
+    "next_step_provisional": true
   }
 }

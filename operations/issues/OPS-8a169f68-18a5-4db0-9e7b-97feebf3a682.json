@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682",
   "uuid": "8a169f68-18a5-4db0-9e7b-97feebf3a682",
-  "record_version": 17,
+  "record_version": 18,
   "title": "개인 학습 공간의 저장 위치·동기화·백업과 설정 경험 개선",
   "type": "reader_workspace_ux",
   "created_at": "2026-11-29T00:01:00Z",
-  "updated_at": "2026-12-20T09:55:09.165869+00:00",
+  "updated_at": "2026-12-21T05:01:53.737992+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -81,7 +81,7 @@
     }
   },
   "verification": {
-    "status": "첫 저장 상태 표시 932844f7을 전용 82·문서 race 16·독립 30/7군·전체 리더 246·격리 IAB와 원격 후보/정상 네 작업·실제 HTTPS 확인 뒤 배포했다. 실제 계정·실기기/Pencil/native fullscreen·개인 DB 복원과 전체 개인 공간/설정 완료는 별도다.",
+    "status": "기존 기술 단계·판본/검증과 미확인은 유지한다. 실제12/21 정오 남은 근거 읽기 재평가: 실계정 ACK/revision·물리기기/Pencil/fullscreen/AT·개인 DB 복원/R2 직접 근거가 없다. 새 직접 acceptance 완료0이며 다음정식12/22 13:30·중요신호오늘18:30이다.",
     "new_runtime_or_operational_data_changes": 0,
     "provider_scoped_read_20261129": {
       "run_reference": "operations/runs/20261128T235319Z-9398187e-f765-4fe0-a672-8d6f35e27020.md",
@@ -313,6 +313,41 @@
       "next_formal_review_at": "2026-12-20T13:30:00+09:00",
       "next_important_signal_check_at": "2026-12-19T18:30:00+09:00",
       "original_20261205_missed_goal_preserved": true
+    },
+    "midday_20261221_formal_review": {
+      "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+      "reviewed_at": "2026-12-21T04:33:09.817679+00:00",
+      "mode": "read_only_remaining_evidence_formal_reassessment",
+      "new_direct_remaining_acceptance_evidence": false,
+      "current_evidence_assessment": "실계정 ACK/revision·물리기기/Pencil/fullscreen/AT·개인 DB 복원/R2 직접 근거가 없다.",
+      "needed_evidence_or_decision": "기존 계정/문서와 기기 증거로 첫 저장 표시 후속만 판정한다. 전체 설정·복원을 완료로 확대하지 않는다.",
+      "next_formal_review_at": "2026-12-22T13:30:00+09:00",
+      "important_signal_review_at": "2026-12-21T18:30:00+09:00",
+      "next_step_provisional": true,
+      "previous_current_reference": {
+        "revision": "1d83297a1b31d709fc28db493a3d071b520bed2c",
+        "path": "operations/issues/OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682.json",
+        "pointers": [
+          "/next_action",
+          "/observation/period",
+          "/observation/result",
+          "/observation/run_reference",
+          "/observation/status",
+          "/schedule",
+          "/schedule/next_planning_reassessment_at",
+          "/schedule/next_review_at",
+          "/schedule/next_scheduled_step_at",
+          "/schedule/next_signal_review_at",
+          "/schedule/planning_reassessment_at",
+          "/schedule/replan_reason",
+          "/schedule/replan_reference",
+          "/schedule/run_reference",
+          "/schedule/scheduled_step",
+          "/verification",
+          "/verification/status"
+        ]
+      },
+      "limits": "Existing state/P/source/authority/acceptance/recovery/legacy epochs, old nulls and historical branches preserved; read-only plan review is not new device/Google/security-context/content/restore acceptance."
     }
   },
   "limitations": [
@@ -323,12 +358,12 @@
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "first_save_status_slice_deployed_observing",
-    "next_scheduled_step_at": "2026-12-21T13:30:00+09:00",
-    "next_review_at": "2026-12-21T13:30:00+09:00",
-    "scheduled_step": "실제12/20 저녁 공유기록 기반 읽기 재평가: 실제 계정 ACK/revision·Pencil/fullscreen/AT·DB 복원/R2의 새 직접 근거는 현재 읽은 인계/일감에 없다. 새 P1 검색 번들 구현·기술 소스 인수/정상 게시 근거를 이 미완료 조건의 실사용·내용·보안 확인으로 바꾸지 않는다. 원 상태·P·담당·권한과 미확인을 유지한다.12/20 13:30 수행 기록은 발견하지 못했으므로 해당회차 완료를 소급하지 않는다. 다음 정식 검토12/21 13:30·중요신호12/21 05:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 원12/5 미수행 목표/과거이력·null목표는 보존하며 반복 배포·테스트 푸시는 없다.",
-    "run_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
-    "replan_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
-    "replan_reason": "12/20 13:30 수행근거를 공용 기록에서 발견하지 못해 실제저녁 시각에 장기지연/반복순연을 읽기 재평가했다. P1 긴급 용량을 우선하되 원 미완료 상태/P/권한/null과 기기·외부판정·내용근거의 부재를 유지하고 다음 확인 시각만 갱신한다.",
+    "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
+    "next_review_at": "2026-12-22T13:30:00+09:00",
+    "scheduled_step": "실제12/21 정오 읽기 정식 재평가: 실계정 ACK/revision·물리기기/Pencil/fullscreen/AT·개인 DB 복원/R2 직접 근거가 없다. 기존 계정/문서와 기기 증거로 첫 저장 표시 후속만 판정한다. 전체 설정·복원을 완료로 확대하지 않는다. 검색P1의 모델·로컬검사·정상CI를 남은 기기/계정·Google·정확 보안 문맥·원판/내용 acceptance의 직접 완료 근거로 바꾸지 않는다. 원 상태·P·권한·미확인/null과 원12/5 및 과거 미수행 이력은 유지한다. 다음정식12/22 13:30·중요신호오늘12/21 18:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 반복 배포·테스트 푸시·질문/외부 시험은 없다.",
+    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+    "replan_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+    "replan_reason": "실제12/21 정오 남은 근거·장기 지연을 읽기 재평가했으나 새 직접 완료 근거가 없어 정식12/22 13:30·중요신호12/21 18:30으로 연결한다. 기존 상태/P/권한/null·과거 미수행과 외부 소유 원본은 유지하며 검증/질문·배포를 반복하지 않는다.",
     "dependencies": [
       "OPS-4b849a94-be8d-4cf0-a73e-d12a21104824"
     ],
@@ -338,11 +373,11 @@
     "implementation_reference": "operations/runs/20261129T093157Z-ea44939c-e9bc-41b5-b703-452f6d825cde.md",
     "candidate_revision": "932844f7d415af29896bb37bbc62b164dc1cf406",
     "candidate_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46250075332",
-    "next_planning_reassessment_at": "2026-12-21T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-22T13:30:00+09:00",
     "technical_delivery_complete": true,
     "technical_delivery_scope": "First device-save / current notebook server confirmation / original PDF status slice only.",
-    "planning_reassessment_at": "2026-12-20T09:55:09.165869+00:00",
-    "next_signal_review_at": "2026-12-21T05:30:00+09:00",
+    "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
+    "next_signal_review_at": "2026-12-21T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682.json",
@@ -367,13 +402,14 @@
       "revision": "6e928ddf32fc7e6cc1aeb1e2ebd7f419f938ad93",
       "path": "operations/issues/OPS-8a169f68-18a5-4db0-9e7b-97feebf3a682.json",
       "pointer": "/schedule"
-    }
+    },
+    "next_step_provisional": true
   },
-  "next_action": "실제12/20 저녁 공유기록 기반 읽기 재평가: 실제 계정 ACK/revision·Pencil/fullscreen/AT·DB 복원/R2의 새 직접 근거는 현재 읽은 인계/일감에 없다. 새 P1 검색 번들 구현·기술 소스 인수/정상 게시 근거를 이 미완료 조건의 실사용·내용·보안 확인으로 바꾸지 않는다. 원 상태·P·담당·권한과 미확인을 유지한다.12/20 13:30 수행 기록은 발견하지 못했으므로 해당회차 완료를 소급하지 않는다. 다음 정식 검토12/21 13:30·중요신호12/21 05:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 원12/5 미수행 목표/과거이력·null목표는 보존하며 반복 배포·테스트 푸시는 없다.",
+  "next_action": "실제12/21 정오 읽기 정식 재평가: 실계정 ACK/revision·물리기기/Pencil/fullscreen/AT·개인 DB 복원/R2 직접 근거가 없다. 기존 계정/문서와 기기 증거로 첫 저장 표시 후속만 판정한다. 전체 설정·복원을 완료로 확대하지 않는다. 검색P1의 모델·로컬검사·정상CI를 남은 기기/계정·Google·정확 보안 문맥·원판/내용 acceptance의 직접 완료 근거로 바꾸지 않는다. 원 상태·P·권한·미확인/null과 원12/5 및 과거 미수행 이력은 유지한다. 다음정식12/22 13:30·중요신호오늘12/21 18:30 또는 새 직접 근거 도착 시 기존회차에서 앞당긴다. 반복 배포·테스트 푸시·질문/외부 시험은 없다.",
   "observation": {
-    "status": "12/19 정식 재평가: 원 미완료 범위의 새 직접 완료 근거 없음",
-    "period": "2026-12-19 13:30 KST formal planning reassessment",
-    "result": "L035 저장 게시 근거와 DRB 논리 ID 테스트는 실제 계정 첫 저장 ACK/서버 revision·물리 기기/Pencil/fullscreen/AT·개인 DB 복원/R2 운영의 새 직접 근거가 아니다.",
-    "run_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md"
+    "status": "12/21 정오 정식 읽기 재평가: 남은 acceptance의 새 직접 완료 근거 없음",
+    "period": "2026-12-21 KST midday formal read-only reassessment; reviewed 2026-12-21T04:33:09.817679+00:00",
+    "result": "실계정 ACK/revision·물리기기/Pencil/fullscreen/AT·개인 DB 복원/R2 직접 근거가 없다. 기존 계정/문서와 기기 증거로 첫 저장 표시 후속만 판정한다. 전체 설정·복원을 완료로 확대하지 않는다. 기존 기술/정상게시 근거는 재사용하며 새 직접 acceptance 완료로 확대하지 않는다.",
+    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md"
   }
 }

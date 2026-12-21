@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 28,
+  "record_version": 29,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2026-12-20T21:09:47.439572+00:00",
+  "updated_at": "2026-12-21T05:38:42.287703+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -301,7 +301,7 @@
     }
   },
   "verification": {
-    "status": "fixed_B1_Markdown_span_exact_inverse_CI_source_integrated",
+    "status": "fixed_B1_source_integrated_proofs_reused_no_new_cut",
     "checks": [
       "로드맵29문단·일정표67항목을 옮기고 실제 이력 역변환으로 원문을 확인했다. 기존 heading과 재배정 anchor를 보존했다.",
       "기존113실행 중108개 전체bytes는 그대로이며 최근5개는 탐색만 덧붙였고 제거 시 원문SHA가 일치한다.",
@@ -643,7 +643,7 @@
         "/schedule"
       ]
     },
-    "current_candidate_scope": "One fixed historical Markdown span only; no general lineage, default hydration or API/Git writer.",
+    "current_candidate_scope": "No new B1 implementation. Preserve its exact prior cut/inverse/CI/source proof; additional history migration unassigned.",
     "dawn_20261221": {
       "run_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
       "actual_public_source": "b00eddf9b2cb6928bba99a95b2c65f7d17137927",
@@ -683,18 +683,37 @@
       "current_contract_outside_span_unchanged": true,
       "RAM_token_latency_gain": "unmeasured",
       "production_deployment_required": false
+    },
+    "previous_current_reference_before_20261221_midday": {
+      "revision": "1d83297a1b31d709fc28db493a3d071b520bed2c",
+      "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+      "pointers": [
+        "/verification",
+        "/observation",
+        "/next_action",
+        "/schedule"
+      ]
+    },
+    "midday_20261221": {
+      "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+      "phase": "B1_completed_proofs_reused_P1_dependency_observation",
+      "P1_phase": "public_verified",
+      "B1_source": "5892f7788acd2edd2905d9704144e00e378b8253",
+      "new_B1_cut_reconstruction_or_test": 0,
+      "original_span_158239_17403_33079_15676_8anchors_2links_v3_unchanged": true,
+      "scope": "No new B1 implementation. Preserve its exact prior cut/inverse/CI/source proof; additional history migration unassigned."
     }
   },
   "observation": {
-    "status": "one_closed_B1_span_source_integrated",
-    "period": "2026-12-21 dawn",
-    "result": "고정 한 구간의 raw bytes·원 제목/앵커·링크·밖의 계약 보존과 독립 역변환을 확인하고 정확 CI 뒤 소스만 인수했다. 전체 이력 이관·실제 성능/저장 절감은 주장하지 않는다.",
+    "status": "fixed_B1_source_integrated_proofs_reused_no_new_cut",
+    "period": "2026-12-21 KST midday; public_verified",
+    "result": "B1 한 구간은 기존5892의 완료 근거를 재사용하며 새cut/검사0이다. 다음 기존오늘18:30에 새 CI·실제공개/active 성장·동시 소유를 확인한다. 정확소스CI·main 인수·정상 네 작업/실제HTTPS로 binary7을 전달했다. 현재 공개600d5bbb active7 99,321B/하드여유679B와 한정 로컬7 99,321B/597B 절감을 구분한다. 준비된 Admin은 한정P1 안전전달 뒤 가장 이른18:30 구현→독립12/22 05:30/소스13:30 조건부로 이어가며 B1 완료근거를 반복하지 않는다. DQE 제품일·추가 영문 등록/공개·과금/이전·삭제는 배정하지 않는다. 실제 공개600d5bbb active7 99,321B/하드여유679B. 정확소스CI·main 인수·정상 네 작업/실제HTTPS로 binary7을 전달했다. 98k 검토선·장기성장/전체 저장과 실효quota·비공개 쌍 원격복원은 별도 미완료다. 과거3e2/새벽b00 수치는 해당 날짜의 근거로 보존한다.",
     "previous_current_reference": {
       "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
+    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
     "previous_summary_before_20261221_dawn": {
       "revision": "bc91164e14ccdd90fc0a9f3d8d70181b7da480aa",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
@@ -706,20 +725,20 @@
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "다음 기존12/21 13:30에 active6 99,496B/하드여유504B 성장·새 CI/공개본과 장기 대기·동시 소유를 재평가한다. B1 한 구간은 완료했고 FIFO 관리 후속은13:30 읽기 검토→18:30 독립→12/22 05:30 소스의 가장 이른 조건부 목표다. 장기 P1 전체 종료를 고정 대기로 두지 않는다. DQE 제품일은 미배정이며 내용·번역·영문 발행은 편집부(AEDAUT)의 기존 권한이다.",
+  "next_action": "B1 한 구간은 기존5892의 완료 근거를 재사용하며 새cut/검사0이다. 다음 기존오늘18:30에 새 CI·실제공개/active 성장·동시 소유를 확인한다. 정확소스CI·main 인수·정상 네 작업/실제HTTPS로 binary7을 전달했다. 현재 공개600d5bbb active7 99,321B/하드여유679B와 한정 로컬7 99,321B/597B 절감을 구분한다. 준비된 Admin은 한정P1 안전전달 뒤 가장 이른18:30 구현→독립12/22 05:30/소스13:30 조건부로 이어가며 B1 완료근거를 반복하지 않는다. DQE 제품일·추가 영문 등록/공개·과금/이전·삭제는 배정하지 않는다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "fixed_B1_span_source_integrated_observe_no_general_migration",
     "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2026-12-21T13:30:00+09:00",
-    "next_review_at": "2026-12-21T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-21T13:30:00+09:00",
-    "scheduled_step": "다음 기존12/21 13:30에 active6 99,496B/하드여유504B 성장·새 CI/공개본과 장기 대기·동시 소유를 재평가한다. B1 한 구간은 완료했고 FIFO 관리 후속은13:30 읽기 검토→18:30 독립→12/22 05:30 소스의 가장 이른 조건부 목표다. 장기 P1 전체 종료를 고정 대기로 두지 않는다. DQE 제품일은 미배정이며 내용·번역·영문 발행은 편집부(AEDAUT)의 기존 권한이다.",
-    "run_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
-    "replan_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
-    "replan_reason": "실제 새벽에 B1 한 구간의 독립 원문/역변환·정확 CI와 소스 인수를 완료해 기존 후속 목표를 앞당긴다. P1 head504 성장과 동시 소유·준비 조건, 편집부 권한·미확인 복구를 유지한다.",
+    "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
+    "next_review_at": "2026-12-22T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-21T18:30:00+09:00",
+    "scheduled_step": "B1 한 구간은 기존5892의 완료 근거를 재사용하며 새cut/검사0이다. 다음 기존오늘18:30에 새 CI·실제공개/active 성장·동시 소유를 확인한다. 정확소스CI·main 인수·정상 네 작업/실제HTTPS로 binary7을 전달했다. 현재 공개600d5bbb active7 99,321B/하드여유679B와 한정 로컬7 99,321B/597B 절감을 구분한다. 준비된 Admin은 한정P1 안전전달 뒤 가장 이른18:30 구현→독립12/22 05:30/소스13:30 조건부로 이어가며 B1 완료근거를 반복하지 않는다. DQE 제품일·추가 영문 등록/공개·과금/이전·삭제는 배정하지 않는다.",
+    "run_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+    "replan_reference": "operations/runs/20261221T042928Z-2f015765-78ef-47dc-8dbb-7c296111ea15.md",
+    "replan_reason": "실제 정오 P1 여유82B 확인으로 주요 작업을 binary7 한정 완화로 바꾸고 Admin은 읽기 설계만 보존했다. 기존18:30 재개/독립·후속 소스 목표는 실제 안전전달·P1/소유 준비에 조건부이며 장기P1 전체종료를 고정 대기로 두지 않는다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
@@ -727,13 +746,13 @@
       "next_planning_reassessment_at": "2026-12-15T18:30:00+09:00",
       "scheduled_step": "기존 v1/v2 소스·봉인과 두 원판본 조회/역변환33검사 근거를 보존했다. 이번에는 지난 구간 밖 두 관찰을 실제 정상화 인계와 월/주 색인에 연결했다. 추가 이관·일반 계보·전체 큰JSON/DEC 분리는 수행하지 않았다. P1과 관리 계획 뒤 다음12/15 18:30에 완료 기간 묶음 계약을 검토하며 실제 RAM/토큰/속도 효과는 미측정이다."
     },
-    "planning_reassessment_at": "2026-12-20T21:09:47.439572+00:00",
+    "planning_reassessment_at": "2026-12-21T05:38:42.287703+00:00",
     "previous_current_schedule_before_20261217_midday": {
       "revision": "602ac3e94a7c0e687f4fbf530242ce372b296b09",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-21T05:30:00+09:00",
+    "next_signal_review_at": "2026-12-21T18:30:00+09:00",
     "next_step_provisional": true,
     "dependency_reassessment_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
     "dependency_reassessment_at": "2026-12-17T21:07:52.533319+00:00",
@@ -750,7 +769,7 @@
       ]
     },
     "next_target_scope_reference": "operations/runs/20261218T093343Z-d63fb9f1-23d5-4fa7-b75e-e7f21fa384b3.md",
-    "next_scope_independent_review_target": "2026-12-21T13:30:00+09:00",
+    "next_scope_independent_review_target": "2026-12-22T13:30:00+09:00",
     "next_source_integration_target": null,
     "downstream_targets_condition": "Conditional on this finite P1 mitigation actual safe delivery/resource readiness and FIFO B1 before Admin; not waiting for all long-term P1 ideas; earlier safe existing slot allowed, no parallel second product.",
     "previous_schedule_before_20261220_dawn": {
@@ -796,9 +815,14 @@
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/schedule"
     },
-    "current_scheduled_step_at": "2026-12-21T05:30:00+09:00",
+    "current_scheduled_step_at": "2026-12-21T13:30:00+09:00",
     "current_scope_source_integration_completed_at": "2026-12-20T21:09:31.251536+00:00",
     "current_scope_source_revision": "5892f7788acd2edd2905d9704144e00e378b8253",
-    "next_source_integration_scope": "This fixed B1 cut is complete. Further history migration is unassigned; next observation/planning is not another source integration."
+    "next_source_integration_scope": "FixedB1 is already complete. Further migration unassigned; formal review/signals are not a new source target.",
+    "previous_current_schedule_before_20261221_midday": {
+      "revision": "1d83297a1b31d709fc28db493a3d071b520bed2c",
+      "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
+      "pointer": "/schedule"
+    }
   }
 }
