@@ -106,13 +106,20 @@ def _registration(source, tracker, descriptor, request):
     return original, candidate_raw, changed
 
 
-def _prepare(root, request, baseline, outer):
+class _PreparedContext:
+    """Private live collector state; never a returned permit or public handle."""
+    def __init__(self, **values):
+        self.__dict__.update(values)
+
+
+def _prepare_context(root, request, baseline, outer, *, frozen_request=None):
     budget = evidence._budget(outer)
     consumer = _consumer_pin(budget)  # Before the sole parse of caller input.
     _checkpoint("after_consumer_pin")
     code, adapter = evidence._code(budget)
     root, request, baseline = map(intake._safe, (root, request, baseline))
-    frozen = requests._FrozenRequest(intake._control(request, requests.MAX_REQUEST_BYTES, budget=budget))
+    frozen = (requests._FrozenRequest(intake._control(request, requests.MAX_REQUEST_BYTES, budget=budget))
+              if frozen_request is None else frozen_request)
     descriptor, source, tracker, original_code = intake._collect_intake(
         root, request, baseline, budget, frozen_request=frozen)
     if original_code != code:
@@ -153,6 +160,16 @@ def _prepare(root, request, baseline, outer):
     if len(evidence._raw(result)) != expected:
         raise CandidateError("plan_size_limit")
     _checkpoint("after_serialization")
+    return _PreparedContext(root=root, request=request, baseline=baseline, budget=budget,
+        frozen=frozen, source=source, tracker=tracker, consumer=consumer, code=code,
+        adapter=adapter, source_context=source_context, input_identities=input_identities,
+        result=result)
+
+
+def _verify_context(context):
+    # Reuse the very same source sub-budget, not a new adapter with reset
+    # source counters/deadline. All reads still charge its original outer.
+    root, source, tracker, budget = context.root, context.source, context.tracker, context.budget
     # Keep the original live readset through the wrapper's serialization. A
     # consumer-file pin alone cannot detect a late source, request or baseline
     # change. Revalidate the same context without parsing or attesting again;
@@ -160,21 +177,26 @@ def _prepare(root, request, baseline, outer):
     tracker.verify()
     if source.verify(root, tracker) != (source.revision, "match"):
         raise CandidateError("input_changed")
-    if evidence._source_context(source) != source_context:
+    if evidence._source_context(source) != context.source_context:
         raise CandidateError("source_context_changed")
-    if evidence._code(budget) != (code, adapter):
+    if evidence._code(budget) != (context.code, context.adapter):
         raise CandidateError("tool_changed")
     # The raw/membership verifier does not establish mode or inode identity.
-    for path, identity in input_identities.items():
+    for path, identity in context.input_identities.items():
         if evidence._identity(path) != identity:
             raise CandidateError("input_changed")
-    if _consumer_pin(budget) != consumer:
+    if _consumer_pin(budget) != context.consumer:
         raise CandidateError("consumer_changed")
     source.guard()
     if source.head() != source.revision:
         raise CandidateError("source_conflict")
     budget.check()
-    return result
+
+
+def _prepare(root, request, baseline, outer):
+    context = _prepare_context(root, request, baseline, outer)
+    _verify_context(context)
+    return context.result
 
 
 def prepare_request_candidate(root, request, baseline, *, budget):
