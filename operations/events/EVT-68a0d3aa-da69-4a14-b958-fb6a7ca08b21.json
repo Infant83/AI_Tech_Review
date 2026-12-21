@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "EVT-68a0d3aa-da69-4a14-b958-fb6a7ca08b21",
+  "issue_id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
+  "created_at": "2026-12-21T00:02:13.867292+00:00",
+  "base_record_version": 53,
+  "reporting_role": "편집부(AEDAUT)",
+  "technical_owner": "운영팀(ADOPT)",
+  "observation": "12월 21일 한영 양자 오류 정정 렉처 노트의 첫 로컬 후보에서 지연 검색 용량이 100,277 B로 100,000 B 한도를 넘었다. 첫 후보는 배포하지 않았다. 새 강의의 목록 소개와 소제목을 간결하게 다듬고 태그의 중복을 줄였다. 기존 글과 검색 용량 기준을 보존했고, 한영 검색 결과에서 실습으로 직접 이동하는 동작을 확인했다.",
+  "evidence": [
+    "scripts/site_payload_budget.py",
+    "2026-12-21_color-code-pipe-diagrams/publication-completion.json",
+    "https://github.com/Infant83/AI_Tech_Review/actions/runs/50696750877"
+  ],
+  "observed_versions": {
+    "previous_deployment": "b00eddf9b2cb6928bba99a95b2c65f7d17137927",
+    "source_revision": "5454b0797ed86d594db4026647f8205d368076d9",
+    "active_search_gzip_bytes": 99918,
+    "hard_limit_bytes": 100000,
+    "headroom_bytes": 82
+  },
+  "proposed_next_action": "기존 검색 용량 일감에서 다음 게시 전 남은 용량과 검색 자료 증가 추이를 확인한다. 검색 범위와 다국어 순위 검증을 유지한다."
+}
