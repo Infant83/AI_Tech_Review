@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "document_id": "2026-12-22-daily-quantum-exercise",
+  "issue_date": "2026-12-22",
+  "editorial_evidence_date": "2026-12-22",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles publication checks.",
+  "source_exercise_scope": "Read both original pages in full as text and inspected both 144 dpi page images. Page 1 presents the vehicle costs, gate diagram and four parts of the 15-minute exercise. Page 2 gives the worked solution. Its 48 URI annotations point to Google OR-Tools (28) and D-Wave (20).",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "Each vehicle takes one route and each route has one vehicle. Gate occupancy intervals are fixed, include the start and exclude the end. Only A on route 2 and B on route 1 can overlap. Concurrent use is allowed and incurs a staffing cost only during the overlap. Operating costs, gate times, processing times, read quality and the dispatch deadline are illustrative. An independent read is successful when it yields a feasible optimum. A validation trial covers the entire process through a verified answer by the deadline.",
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md, APS Style Basics under References and subsidiary remarks, and the APS Journals Style Guide for Authors. The linked guide is dated November 2026 and covers the reference list in Sec. II.S.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "Checked citation order, source titles, organizations, access dates, author order, DOI and journal record. The appendix uses the same references [1] and [2] as the guides. The guides add [3] and [4] for timing and binomial inference."
+  },
+  "references": [
+    {
+      "number": 1,
+      "pdf_number": 1,
+      "citation": "Google OR-Tools, Linear Sum Assignment Solver (accessed 22 December 2026).",
+      "url": "https://developers.google.com/optimization/assignment/linear_assignment",
+      "actual_read_scope": "Introductory comparison of specialized assignment, MIP and CP-SAT solvers and the cost matrix example.",
+      "directly_supported_claim": "The specialized solver minimizes a sum of fixed cell costs in a simple assignment.",
+      "scope_limit": "The extra cost of selecting two particular cells together belongs to this exercise. The documentation supplies no dispatch timing."
+    },
+    {
+      "number": 2,
+      "pdf_number": 2,
+      "citation": "D-Wave, Minor Embedding (accessed 22 December 2026).",
+      "url": "https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html",
+      "actual_read_scope": "Opening mapping example and Chains section, including the two-variable and five-variable examples.",
+      "directly_supported_claim": "The logical interaction graph must fit the target hardware topology. Some embeddings use connected chains of multiple physical qubits for one variable.",
+      "scope_limit": "Nine logical bits and nineteen logical pairs do not specify the physical qubit count. No embedding for this instance was attempted."
+    },
+    {
+      "number": 3,
+      "pdf_number": null,
+      "citation": "D-Wave, Operation and Timing (accessed 22 December 2026).",
+      "url": "https://docs.dwavequantum.com/en/latest/quantum_research/operation_timing.html",
+      "actual_read_scope": "QMI Timing and Service Time, including the discussion of Fig. 124.",
+      "directly_supported_claim": "The client sees network latency and service time. Queuing and processing can add time beyond QPU access.",
+      "scope_limit": "Real postprocessing can overlap execution. The worksheet specifies serial stages and hypothetical durations."
+    },
+    {
+      "number": 4,
+      "pdf_number": null,
+      "citation": "C. J. Clopper and E. S. Pearson, The use of confidence or fiducial limits illustrated in the case of the binomial, Biometrika 26, 404 (1934).",
+      "doi": "10.1093/biomet/26.4.404",
+      "url": "https://doi.org/10.1093/biomet/26.4.404",
+      "metadata": "https://api.crossref.org/works/10.1093/biomet/26.4.404",
+      "author_count": 2,
+      "all_authors_listed": true,
+      "read_source": "https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2025/06/Clopper-Pearson-Original.pdf",
+      "actual_read_scope": "Publisher listing and Crossref metadata. Read the original article’s discussion on pp. 404–408, especially the footnote on p. 405, Eqs. (4) and (5), and the x = n endpoint on p. 410.",
+      "bibliographic_checks": "C. J. Clopper and E. S. Pearson, Biometrika 26, issue 4, pp. 404–413, December 1934.",
+      "directly_supported_claim": "The binomial confidence procedure inverts tail probabilities. With all n trials successful the relevant tail is qⁿ.",
+      "scope_limit": "The original central 95% interval uses 0.025 per tail. The one-sided example assigns 0.05 to the relevant tail."
+    }
+  ],
+  "supplementary_source_checks": [
+    {
+      "citation": "D-Wave, QUBOs and Ising Models (accessed 22 December 2026).",
+      "url": "https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html",
+      "actual_read_scope": "Binary Quadratic Models, subsection QUBO.",
+      "directly_supported_claim": "In the upper-triangular convention the diagonal holds linear coefficients and each off-diagonal term appears once for i < j.",
+      "scope_limit": "The constant offset shifts energies uniformly. The verifier retains it to match the reported cost."
+    },
+    {
+      "citation": "Google OR-Tools, Solving an Assignment Problem (accessed 22 December 2026).",
+      "url": "https://developers.google.com/optimization/assignment/assignment_example",
+      "actual_read_scope": "Opening example and MIP data definition.",
+      "directly_supported_claim": "OR-Tools offers MIP and CP-SAT approaches to constrained assignments.",
+      "scope_limit": "The documented example is rectangular. The worksheet is square and adds a pair cost. Both classical approaches are proposed comparison methods."
+    },
+    {
+      "citation": "National Institute of Standards and Technology, EXACT BINOMIAL (accessed 22 December 2026).",
+      "url": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm",
+      "actual_read_scope": "Dataplot reference, Description and Syntax 3 for the lower one-sided limit.",
+      "directly_supported_claim": "The lower exact limit follows by inversion of a binomial tail. A one-sided lower bound allocates the full error probability to one tail.",
+      "scope_limit": "The 59/59 example is an editorial calculation for hypothetical end-to-end trials."
+    },
+    {
+      "citation": "D. W. Webb, A comparison of various methods used to determine the sample size requirements for meeting a 90/90 reliability specification, U.S. Army Research Laboratory Report No. ARL-TR-5468 (2011).",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D101-PURL-gpo7618/pdf/GOVPUB-D101-PURL-gpo7618.pdf",
+      "actual_read_scope": "Cover, Secs. 2 and 2.1 on one-sided Clopper–Pearson limits, and Sec. 3 on coverage.",
+      "directly_supported_claim": "For all successes, Sec. 2.1 gives the lower confidence limit as the nth root of the tail probability.",
+      "scope_limit": "Webb’s numerical example concerns a 90/90 criterion. The exercise uses a 95% lower confidence limit and a 95% target."
+    }
+  ],
+  "figure_review": {
+    "procedure": "Run python3 verify_exercise.py --pdf ../../dist/2026-12-22-daily-quantum-exercise.pdf with PyMuPDF. The calculation alone needs only the Python standard library.",
+    "tool": "PyMuPDF 1.26.4",
+    "page_1_table": "Checked the three vehicle labels, route order and nine cell costs against the input matrix. One cost unit is KRW 10,000 per assignment.",
+    "figure_1": "Tick marks at x = 140, 208, 276, 344, 412 and 480 PDF points represent 0 to 10 minutes in steps of two. A→2 spans [2,6) and B→1 spans [4,8). The intersection [4,6) lasts two minutes.",
+    "page_2_table": "Checked all six dispatch codes and both rows of costs against independent enumeration. Checked the extracted product and both squared penalties against the printed expression.",
+    "checked_versions": [
+      "original",
+      "public"
+    ],
+    "page_3_table": "Recomputed read capacity, the chance of at least one success rounded to four decimal places in percent, and the unrounded decision for each of the five overhead and per-read probability combinations. Checked the per-read threshold to six decimal places in percent."
+  },
+  "interpretive_supplements": [
+    "Only 213 selects both gate assignments. Its cost is 7 + 2r in units of KRW 10,000 when r is expressed in those units per minute. The cheapest alternative is 123 at 10. They tie at KRW 15,000 per minute. At the stipulated KRW 20,000 per minute, choosing the cheapest base dispatch would cost KRW 10,000 extra.",
+    "Each of the two sets {123,231,312} and {132,213,321} uses every cost cell once. Each base-cost sum is 45. The totals with the gate fee are 45 and 49. A single additive vehicle-by-route table cannot reproduce all six totals. A binary auxiliary z with z ≤ a, z ≤ b, z ≥ a + b − 1 represents the pair a = xA2 and b = xB1 in an integer program.",
+    "Expanding the squares with x² = x gives a constant 66, linear coefficients cᵢⱼ − 22 and eighteen unordered pairs with coefficient 22. The gate contributes one further pair with coefficient 4. The two expressions agree on all 512 bitstrings. Six satisfy all constraints. At penalty 11 the minimum feasible and infeasible energies are 10 and 26. The worksheet’s sufficient bound uses nonnegative pre-penalty costs and a feasible value below 11.",
+    "For this instance, let C be the operating cost with congestion, V the sum of squared violations and λ the common penalty coefficient. Requiring C + λV > 10 on every infeasible string gives λ > max[(10 − C)/V] = 3. At equality, the partial assignments A1,C3 and B1,C3 each have C = 4 and V = 2, tying the feasible optimum. This threshold concerns the logical objective at this staffing rate.",
+    "The exact classical path takes 150 ms by assumption. Serial annealer overhead is 100 + 250 + 450 = 800 ms including preparation and verification once. With 2 ms per read, 100 independent reads fit in one second. At p = 0.02 a batch succeeds with probability 1 − 0.98¹⁰⁰ ≈ 0.867380. The probabilities at 148 and 149 reads are about 0.949713 and 0.950718. The latter takes 1098 ms. Holding read quality and duration fixed, the overhead must fall by at least 98 ms to at most 702 ms.",
+    "Keeping 100 independent reads instead requires p ≥ 1 − 0.05^(1/100) ≈ 2.951305%. At 2.95% the batch probability is approximately 94.9933%. At 2.96% it is approximately 95.0446%. Compare unrounded values to the target. Either model threshold can motivate a test. Neither establishes hardware performance.",
+    "Let q denote the success probability of an entire dispatch under a fixed protocol. For n prespecified independent runs with common q, observing n successes gives the one-sided 95% exact lower limit L from Lⁿ = 0.05. The limits for 58/58 and 59/59 are approximately 94.9661% and 95.0492%. A single failure in 59 runs misses the requirement. This illustration presumes a fixed sample size and counts timeouts as failures. The coverage statement concerns repeated use of the procedure. It does not assign a posterior probability to q or establish practical benefit."
+  ],
+  "calculation_scope": "Classical checks by permutation and full binary enumeration, a truth table for the linearized product, exact integer timing and rational comparisons of binomial probabilities. Only displayed approximations use floating point. The editor’s separate calculation agrees. No QPU execution, embedding, solver benchmark or field trial. No proof assistant run.",
+  "related_reading": [
+    {
+      "ko_source": "../../../2026-12-16_dqe-archive/reports/briefing_ko.md",
+      "en_source": "../../../2026-12-16_dqe-archive/reports/briefing_en.md",
+      "selected_scope": "Both introductions and the first part of the mask assignment solution.",
+      "connection": "The earlier exercise charges repair time for two nearby features on the same mask. In this exercise one pair incurs a staffing cost. A gate with capacity one would instead require a different constraint or schedule."
+    },
+    {
+      "ko_source": "../../../../2026-08-27_dwave-molecular-inverse-design-benchmark/reports/2026-08-27_dwave-molecular-inverse-design-benchmark_final_review.md",
+      "en_source": "../../../../2026-08-27_dwave-molecular-inverse-design-benchmark/reports/2026-08-27_dwave-molecular-inverse-design-benchmark_final_review_en.md",
+      "selected_scope": "Both introductions and the sections on batch selection and subsequent PySCF calculations.",
+      "connection": "The molecular experiment used a QUBO acquisition score for a batch and subsequently calculated orbital gaps for the molecules. The dispatch guide proposes checking forecast staffing costs against actual payments and tracking departure delays."
+    }
+  ],
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 12248,
+      "sha256": "1d72a4a90602b224b67f90893cd3b4e378244fca277fd61e5e650eaa69a94c6f"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 3975,
+      "sha256": "a89856bc9d7636990aeb64f4519b687e64d417ce22b9ffe0ed97c4804e6893fc"
+    }
+  },
+  "reviewed_at": "2026-12-22T13:42:26+00:00",
+  "review_status": "PASS for both manuscripts, compiled HTML fragments, registered listing and both copies of the public PDF, including their scientific content and sources.",
+  "correction_status": "The original needs no numerical correction. The public PDF repairs two copied route subscripts, removes the recent-issue list and adds five timing and read-quality scenarios. The web guides add a check of the additive cost model and an illustrative exact confidence calculation.",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-22T13:42:26+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Both versions use one initially closed details element. The dispatches, cost comparison, tie, penalty, read counts, method choice, retest thresholds and confidence calculations are inside it.",
+    "listing_metadata": {
+      "title": "게이트 인건비를 더해도 가장 싼 배차일까?",
+      "title_en": "Which dispatch costs least when two trucks share a gate?",
+      "summary": "차량 세 대에 노선을 하나씩 배정한다. 두 차량의 게이트 사용 시간이 겹칠 때 인건비가 배차를 바꾸는 조건과 양자 어닐러가 시한 안에 최적 배차를 찾을 확률을 계산한다.",
+      "summary_en": "Assign three trucks to three routes. Find when extra staffing at a shared gate changes the cheapest dispatch and calculate how likely a quantum annealer is to find it by the deadline."
+    },
+    "listing_tags": [
+      "Logistics",
+      "QUBO",
+      "Quantum Annealing"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "shared_reference_mapping": "Web [1] and [2] are appendix [1] and [2]. Web [3] and [4] support the two additional discussions.",
+    "reader_flow": "First ask when shared use creates a cost. Compare all feasible schedules, encode the pair, and use a time budget to count samples. A field trial then measures whether an entire dispatch request succeeded on time.",
+    "context_refinements": [
+      "The listing distinguishes the three vehicles from the two intervals drawn in Fig. 1. The guides leave staffing headcount unspecified.",
+      "The guides identify 26 as the minimum among 506 infeasible strings. They separate per-read success from a prespecified independent trial for each dispatch."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "Compared source manuscripts, compiled fragments, listing and registered files. Browser, deployment and live URL verification are handled in publication QA."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-22-daily-quantum-exercise.pdf",
+    "pages": 3,
+    "bytes": 2157117,
+    "sha256": "02e8b985b8d7f07122548105b0ec433652bbdfcbf499e8666a9b563fe67628b1",
+    "reference_page": 3,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 50,
+    "unique_URI_targets": [
+      "https://developers.google.com/optimization/assignment/linear_assignment",
+      "https://docs.dwavequantum.com/en/latest/quantum_research/embedding_intro.html"
+    ],
+    "visual_scope": "Inspected two original page images and all three public pages in both MuPDF and Poppler renders provided by PDF production. Compared the cost tables, gate bars, half-open time convention, penalty, timing table, citations, date and disclosure with extracted text and the independent results. Archive and distribution copies are byte-identical."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 7325,
+      "sha256": "348a96f61886c31ce0428ebf809b2aa7c9bc6cb1e12f6b0a14fc835a47f1dfc3"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 7735,
+      "sha256": "0aac53bac9fcf3916348e49b01afa6ed165bbaeaa82c7b69a8fbb0316259696d"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6824,
+      "sha256": "4bf3fa7e917e12f11e6b536da7c41b133efda421fa10dced7eedfd0d5cfac00b"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 7242,
+      "sha256": "ccbfcbed99013ec5077b361542d768260f1b340f8f03ce9502860469b83863a0"
+    },
+    "../../../../archive/entries/2026-12-22-daily-quantum-exercise.json": {
+      "bytes": 922,
+      "sha256": "cbddc5972f4bab5bee37abaa50052490fbaf600eb2c926d99e77109b4c57191b"
+    },
+    "../../../../publication/briefings/2026-12-22-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "d6c509b71959a20fc6f28a306a5d2d660310b48f882329f72c4c4e6baccfb16e"
+    },
+    "../../../../archive/files/2026-12-22-daily-quantum-exercise.pdf": {
+      "bytes": 2157117,
+      "sha256": "02e8b985b8d7f07122548105b0ec433652bbdfcbf499e8666a9b563fe67628b1"
+    },
+    "../../dist/2026-12-22-daily-quantum-exercise.pdf": {
+      "bytes": 2157117,
+      "sha256": "02e8b985b8d7f07122548105b0ec433652bbdfcbf499e8666a9b563fe67628b1"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "5e6202dcd2e4dc13969a5362bfbf2535ff5466ca2a48218f017c62f17b458810"
+    },
+    "verify_exercise.py": {
+      "bytes": 12248,
+      "sha256": "1d72a4a90602b224b67f90893cd3b4e378244fca277fd61e5e650eaa69a94c6f"
+    },
+    "calculations.json": {
+      "bytes": 3975,
+      "sha256": "a89856bc9d7636990aeb64f4519b687e64d417ce22b9ffe0ed97c4804e6893fc"
+    }
+  },
+  "frozen_model_sha256": "5e6202dcd2e4dc13969a5362bfbf2535ff5466ca2a48218f017c62f17b458810",
+  "final_scientific_editorial_review_completed_at": "2026-12-22T13:42:26+00:00"
+}

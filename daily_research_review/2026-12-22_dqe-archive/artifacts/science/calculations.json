@@ -1,0 +1,207 @@
+{
+  "issue_date": "2026-12-22",
+  "editorial_evidence_date": "2026-12-22",
+  "scope": "Synthetic data. Classical enumeration and probability calculations. No solver benchmark, QPU run or observed dispatches.",
+  "cost_unit_KRW": 10000,
+  "dispatch": {
+    "cost_matrix": [
+      [
+        2,
+        3,
+        9
+      ],
+      [
+        2,
+        6,
+        8
+      ],
+      [
+        9,
+        4,
+        2
+      ]
+    ],
+    "gate_windows_min": {
+      "A2": [
+        2,
+        6
+      ],
+      "B1": [
+        4,
+        8
+      ]
+    },
+    "intersection_min": [
+      4,
+      6
+    ],
+    "rate_per_min": 2,
+    "dispatches": {
+      "123": {
+        "base": 10,
+        "overlap_min": 0,
+        "total": 10
+      },
+      "132": {
+        "base": 14,
+        "overlap_min": 0,
+        "total": 14
+      },
+      "213": {
+        "base": 7,
+        "overlap_min": 2,
+        "total": 11
+      },
+      "231": {
+        "base": 20,
+        "overlap_min": 0,
+        "total": 20
+      },
+      "312": {
+        "base": 15,
+        "overlap_min": 0,
+        "total": 15
+      },
+      "321": {
+        "base": 24,
+        "overlap_min": 0,
+        "total": 24
+      }
+    },
+    "best_without_fee": [
+      "213"
+    ],
+    "best_with_fee": [
+      "123"
+    ],
+    "tie_rate_per_min": 1.5,
+    "joint_best": [
+      "123",
+      "213"
+    ],
+    "cell_covering_groups": [
+      [
+        "123",
+        "231",
+        "312"
+      ],
+      [
+        "132",
+        "213",
+        "321"
+      ]
+    ],
+    "group_sums": {
+      "base": [
+        45,
+        45
+      ],
+      "total": [
+        45,
+        49
+      ]
+    }
+  },
+  "qubo": {
+    "bit_order": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "penalty": 11,
+    "offset": 66,
+    "linear": [
+      -20,
+      -19,
+      -13,
+      -20,
+      -16,
+      -14,
+      -13,
+      -18,
+      -20
+    ],
+    "quadratic_unordered_pairs": 19,
+    "quadratic": {
+      "A1 A2": 22,
+      "A1 A3": 22,
+      "A1 B1": 22,
+      "A1 C1": 22,
+      "A2 A3": 22,
+      "A2 B1": 4,
+      "A2 B2": 22,
+      "A2 C2": 22,
+      "A3 B3": 22,
+      "A3 C3": 22,
+      "B1 B2": 22,
+      "B1 B3": 22,
+      "B1 C1": 22,
+      "B2 B3": 22,
+      "B2 C2": 22,
+      "B3 C3": 22,
+      "C1 C2": 22,
+      "C1 C3": 22,
+      "C2 C3": 22
+    },
+    "bitstrings": 512,
+    "feasible": 6,
+    "minimum_infeasible_residual": 2,
+    "minimum_infeasible_energy": 26,
+    "minimum_energy": 10,
+    "minimizers": [
+      "123"
+    ],
+    "strict_penalty_must_exceed": 3.0,
+    "infeasible_ties_at_cutoff": [
+      "000100001",
+      "100000001"
+    ]
+  },
+  "serial_timing": {
+    "common_ms": 100,
+    "exact_total_ms": 150,
+    "annealer_fixed_ms": 800,
+    "mapping_ms": 250,
+    "transfer_wait_setup_ms": 450,
+    "per_read_ms": 2,
+    "deadline_ms": 1000,
+    "per_read_success": 0.02,
+    "target": 0.95,
+    "reads_by_deadline": 100,
+    "minimum_reads": 149,
+    "total_ms_for_minimum_reads": 1098,
+    "fixed_ms_limit_at_current_p": 702,
+    "fixed_ms_reduction": 98,
+    "iid_read_success_by_count": {
+      "100": 0.8673804441052468,
+      "148": 0.9497125976223576,
+      "149": 0.9507183456699104
+    },
+    "per_read_threshold_at_100_approx": 0.029513049607039932,
+    "success_at_100_by_per_read_probability": {
+      "0.0295": 0.9499327229662285,
+      "0.0296": 0.950445992086432
+    }
+  },
+  "end_to_end_validation": {
+    "scope": "Hypothetical fixed-size independent runs with a common success probability. A verified optimal feasible dispatch must be returned by the deadline.",
+    "one_sided_confidence": 0.95,
+    "required_lower_limit": 0.95,
+    "minimum_all_success_run_count": 59,
+    "lower_limit_approx": {
+      "58/58": 0.9496606616695799,
+      "59/59": 0.950492390111773
+    },
+    "tail_at_target": {
+      "58/58": 0.051046868683603405,
+      "59/59": 0.048494525249423236,
+      "at_least_58/59": 0.1990827878660533
+    }
+  }
+}
