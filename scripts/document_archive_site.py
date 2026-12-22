@@ -128,6 +128,7 @@ LECTURE_BUNDLES = {
             "L035는 세 자산의 등식 제약과 공매도 금지 모형을 비교하고, HHL 상태에서 비중의 부호·크기를 복원해 원래 예산과 수익률을 검증한다. "
             "L036은 가상 금융 고객의 정수 주문·손실 확률·가격 계산을 다루고, 벌점·사건 경계·확률 법칙·오차와 전체 비용을 인수 조건에 연결한다. "
             "L037은 최소 기저 수소 분자의 RHF·FCI와 궤도·총에너지를 비교하고, 전자수·대칭·해밀토니안·상수항이 일치하는 비교 기준을 살핀다. "
+            "L038은 고정핵 HeH⁺의 궤도 겹침을 반영해 전자 수를 복원하고 Classiq에 넘길 적분의 계수와 순서를 살핀다. "
             "Classiq 공식 강의가 아닌 자체 집필 과정이며 원판 검증 전체를 이번 아카이빙에서 새로 재실행하지 않았다. "
             "L034는 한국어·영어 PDF를 선택할 수 있으며 나머지 회차는 한국어 PDF다."
         ),
@@ -171,6 +172,7 @@ LECTURE_BUNDLES = {
             "2026-12-19-classiq-qae-l035-notes-ko.pdf",
             "2026-12-20-classiq-qae-l036-notes-ko.pdf",
             "2026-12-21-classiq-qae-l037-notes-ko.pdf",
+            "2026-12-22-classiq-qae-l038-notes-ko.pdf",
             "labs/reference_checks.py", "labs/results/reference-checks.json",
             "labs/recompute_l020.py", "labs/results/l020-independent-classical-checks.json",
             "labs/recompute_l021.py", "labs/results/l021-independent-classical-checks.json",
@@ -191,6 +193,7 @@ LECTURE_BUNDLES = {
             "labs/recompute_l035.py", "labs/results/l035-independent-classical-checks.json",
             "labs/recompute_l036.py", "labs/results/l036-independent-classical-checks.json",
             "labs/recompute_l037.py", "labs/results/l037-independent-classical-checks.json",
+            "labs/recompute_l038.py", "labs/results/l038-independent-classical-checks.json",
         ),
     },
     "2026-11-04-quantum-computing-applications-lecture-notes-ko": {

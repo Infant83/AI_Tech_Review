@@ -1,0 +1,50 @@
+{
+  "unit": "L038",
+  "status": "PASS",
+  "source_credit": "Agentic Tech Review Letters, Classiq QAE L038 v1.0 numerical handoff",
+  "scope": "Selected classical arithmetic using the producer's numerical matrices and the examples in pp. 4–16.",
+  "check_count": 25,
+  "checks": [
+    "AO density trace",
+    "AO cross terms",
+    "AO electron count",
+    "MO normalization",
+    "AO projector",
+    "AO projector ordering",
+    "One-electron AO to MO transform",
+    "Four-index AO to MO transform",
+    "Phase flips (01|01)",
+    "Phase preserves (01|10)",
+    "Phase preserves (00|11)",
+    "Phase rotates h01",
+    "Nuclear repulsion",
+    "RHF electronic energy",
+    "RHF total energy",
+    "Double prefactor error",
+    "Alpha-beta spin-sector matrix",
+    "Occupation mask",
+    "Crossing minimum gap",
+    "Crossing derivative coupling",
+    "Exercise minimum gap",
+    "Exercise derivative coupling",
+    "Synthetic density trace",
+    "Synthetic overlap-weighted trace",
+    "Synthetic squared density trace"
+  ],
+  "observations": {
+    "density_trace": 1.6281103327638196,
+    "overlap_contribution": 0.37188966723618,
+    "electron_count": 1.9999999999999996,
+    "nuclear_repulsion_Ha": 1.3333333333333333,
+    "electronic_energy_Ha": -4.17861089637811,
+    "total_energy_Ha": -2.8452775630447773,
+    "four_index_transform_max_difference_Ha": 2.0122792321330962e-16,
+    "spin_sector_matrix_max_difference_Ha": 8.881784197001252e-16
+  },
+  "not_rerun": [
+    "Gaussian primitive integrals and full self-consistent field convergence",
+    "The producer's PySCF comparison and fault injections",
+    "Classiq SDK, circuit synthesis, simulator and QPU",
+    "Physical experiment"
+  ]
+}
