@@ -16,4 +16,11 @@
 
 원본 표지와 세 도식의 내용을 유지하고 한영 본문에 맞게 글꼴을 다시 포함했다. 국문 13쪽, 영문 14쪽을 모두 렌더링해 표·그림·참고문헌과 작성 정보를 살폈다. 웹의 단락·표·캡션·서지·작성 표시와 PDF의 텍스트, 인용 목적지, 외부 주소, 포함 글꼴, 첨부 및 실행 동작을 대조했다. 이전 국문 13쪽과 영문 16쪽은 각각 원래 해시의 보존판으로 남겼다. [직전 표시 기록](declaration-transition-review.json)의 두 HTML 해시를 이번 개정의 기준값에 연결했다.
 
-- 공개 확인 전에는 진행 중으로 유지한다.
+
+## 공개 확인
+
+[국문 개정판](https://infant83.io/AI_Tech_Review/reviews/2026-10-23_php-ai-vulnerability-disclosure/)과 [영문 개정판](https://infant83.io/AI_Tech_Review/reviews/2026-10-23_php-ai-vulnerability-disclosure/en/)을 커밋 `ba85acae05c6c9b3bf8ab2cc89aaa238f1ac2f39`으로 배포했다. [배포 작업](https://github.com/Infant83/AI_Tech_Review/actions/runs/51109427031)과 [검증 기록](publication-completion.json)을 대조했다. 실서비스의 판본을 확인 전후에 대조하고 공개 경로 33개에서 한영 본문, 두 PDF와 보관본, 이전 두 판본, 목록·검색·문서 정보를 확인했다. Chrome의 두 화면 너비에서 두 언어의 본문과 인용 링크를 확인했다. 독자 반응이나 메일 수신 여부는 검사하지 않았다.
+
+운영팀(ADOPT) 참고 사항으로 배포 기록 파일을 붙이기 전 용량은 1,094,566,072바이트였다. 현행 검색 자료의 gzip 전송량은 98,669바이트다.
+
+초기 49편 중 45편을 마쳤다. 다음 글은 「광양자 샘플링과 생성형 AI: 출발 분포는 분자 설계를 바꾸는가」이다.

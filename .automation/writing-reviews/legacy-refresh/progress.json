@@ -3,14 +3,7 @@
   "baseline_commit": "12cf0f9cab909eee428b13f501840818519cbbab",
   "purpose": "기존 게시물을 원 발행일 순서로 한 편씩 검토하고 필요한 개편을 실제 게시한다. 이미 개편한 허브 소개는 본문과 어긋날 때만 조정한다.",
   "order": "original publication date ascending, then stable article id",
-  "current": {
-    "id": "2026-10-23_php-ai-vulnerability-disclosure",
-    "base_commit": "9c1cfcdc0e66b2e7ca7c1550325255b0afd49616",
-    "stage": "release_validation",
-    "started_at": "2026-12-23T01:07:13.846683+09:00",
-    "resume": "두 언어와 이전 판본·인용·검색·후보 검사를 마쳤다. 최종 커밋 재빌드와 보존·용량·패키지 검사 후 게시 및 실서비스를 확인한다.",
-    "updated_at": "2026-12-23T01:22:49.666897+09:00"
-  },
+  "current": null,
   "completed": {
     "2026-05-09_ai-updates-weekly": {
       "status": "updated",
@@ -1425,6 +1418,31 @@
       "workflow_conclusion": "success",
       "actual_https_unique_routes": 32,
       "reason": "같은 문장에 대한 개입과 국소 대체모델의 보정, 뉴런과 위치의 조합, 예시 수와 감사 성공 기준을 구분했다. 한영 웹과 신구 PDF, 언어 전환을 확인했다."
+    },
+    "2026-10-23_php-ai-vulnerability-disclosure": {
+      "status": "updated",
+      "reviewed_version": "9c1cfcdc0e66b2e7ca7c1550325255b0afd49616",
+      "reviewed_source_commit": "ba85acae05c6c9b3bf8ab2cc89aaa238f1ac2f39",
+      "publication_commit": "ba85acae05c6c9b3bf8ab2cc89aaa238f1ac2f39",
+      "actual_verified_live_release_revision": "ba85acae05c6c9b3bf8ab2cc89aaa238f1ac2f39",
+      "workflow_run": 51109427031,
+      "attempt": 1,
+      "editorial_revision": "2026-12-23",
+      "original_published_at": "2026-10-23",
+      "evidence_cutoff": "2026-10-23",
+      "audit": "2026-12-23-php-disclosure/README.md",
+      "live_url": "https://infant83.io/AI_Tech_Review/reviews/2026-10-23_php-ai-vulnerability-disclosure/",
+      "verified_at": "2026-12-22T16:44:31.269050+00:00",
+      "https_verified_at": "2026-12-22T16:43:51.544855+00:00",
+      "actual_jobs": {
+        "build": "success",
+        "deploy": "success",
+        "recovery-copy": "success",
+        "notify-readers": "success"
+      },
+      "workflow_conclusion": "success",
+      "actual_https_unique_routes": 33,
+      "reason": "연구진의 실증과 공개 전 관측의 연혁, 신고와 공개 식별자의 집계 단위를 구분하고 유지·전환의 판단을 주문 서버 사례로 연결했다. 한영 웹·PDF와 과거 판본 보존을 확인했다."
     }
   },
   "queue": [
