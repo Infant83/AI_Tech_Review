@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 55,
+  "record_version": 56,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-21T20:57:33.012254Z",
+  "updated_at": "2026-12-22T05:38:10.771809Z",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -474,7 +474,7 @@
     }
   },
   "verification": {
-    "status": "current0147295c_source_bound_read_only_observation",
+    "status": "runtime7_public_delivery_verified",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -1952,43 +1952,19 @@
       "scope": "Previous current headers/candidates/schedules preserved at exact integrated record revision; dated history retained."
     },
     "current_candidate": {
-      "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-      "phase": "source_integrated_public_unchanged",
-      "source": "c66efcaaac88f7e036b823190bee8f124593ccd8",
-      "evening_source": "960dd0bc691c96a467cac494319b55b644f7a934",
-      "source_parent_main": "0147295cfff2e3ce44d27339cec78be0dd2e7832",
-      "source3_and_DEC_exact_to_evening": true,
-      "new_local_product_test_runs": 0,
-      "source_CI": {
-        "status": "PASS_EXACT_ADMIN_NONMAIN_CI_ONLY",
-        "source": "c66efcaaac88f7e036b823190bee8f124593ccd8",
-        "run_id": 50892616796,
-        "run_checked_at": "2026-12-21T20:51:12.041886Z",
-        "jobs_checked_at": "2026-12-21T20:51:12.517309Z",
-        "validation_checked_at": "2026-12-21T20:51:14.175501Z",
-        "ZIP_bytes": 7815,
-        "ZIP_sha256": "bd4033012f815deffac7ac9f741f38e3565753a92cc7b9b67742a4b110acb561",
-        "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50892616796"
+      "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+      "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+      "candidate_status": "PASS_FULL_CANDIDATE_ONLY",
+      "delivery_status_by_stage": {
+        "local_browser": "PASS",
+        "feature_CI": "PASS",
+        "source_adoption": "PASS",
+        "normal_deployment": "PASS",
+        "public_verification": "PASS"
       },
-      "source_integration": {
-        "status": "PASS",
-        "source": "c66efcaaac88f7e036b823190bee8f124593ccd8",
-        "checked_at": "2026-12-21T20:52:48.123441+00:00",
-        "public_before_after_exact": true,
-        "public_source": "0147295cfff2e3ce44d27339cec78be0dd2e7832",
-        "public_after_checked_at": "2026-12-21T20:52:48.123081+00:00",
-        "public_raw_SHA256": "37a09d0ee676e5f0b9a7b12baa066d56a5eb7bbbd5208b8acc814c7213590712",
-        "site_deployment": false,
-        "operating_activation": false
-      },
-      "source_main_integrated": true,
-      "site_deployment_or_public_adoption": false,
-      "operating_roots_fence_storage4MiBfit_72E_API_writer_active": false,
-      "isolated_whole_history_and_fresh_preparation_verified": true,
-      "local_evidence_run": "operations/runs/20261221T092833Z-8440cb3e-2898-4860-9329-7ca12ebc07b3.md",
-      "scope": "12/21 저녁 격리whole-history/fresh PREPARATION은 기존17·새8 최초통과와oracle실패1/두표적단계/2줄오류분류수정·최종1방법두하위PASS, 독립새2·정적7로 검증했다. 전체26을 다시 실행하지 않았다. 동시 게시를 보존한 결합소스c66efcaa의 정확CI 뒤 운영용 소스만main에 인수했고 실제공개 전후는 동일하다. 다음 기존12/22 13:30에 검색여유53B의P1·CI/공개/소유와 활성7 identifier minification의 한정 계약/구현 가능성을 먼저 검토한다. 한 차례 runtime7 비용모형(Terser5.44.1)은 runtime gzip1,629B 감소·합계98,318B/여유1,682B를 추정했다.98k 검토선보다318B 높으며 의미검증·구현·전체후보·CI·실제공개 절감은 아니다. 독립18:30은 준비된 후보에만 조건부이고 구현·전달 완료 약속이 아니다. Admin의 남은storage-layout/read-amplification과 실제root/fence/4MiBfit/72E/API/writer는 별도·미활성이다. 추가영문 등록/공개·과금/이전/삭제를 배정하지 않으며 번역·과학 감수·개별 게재는 편집부(AEDAUT)에 둔다."
+      "P1_reference": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json"
     },
-    "current_candidate_scope": "현재 실제공개0147295c active7 99,947B/하드여유53B(저녁9df보다330B 증가)다. 한 차례 runtime7 비용모형(Terser5.44.1)은 runtime gzip1,629B 감소·합계98,318B/여유1,682B를 추정했다.98k 검토선보다318B 높으며 의미검증·구현·전체후보·CI·실제공개 절감은 아니다. 다음기존12/22 13:30 활성7 한정 계약/구현 가능성을 우선 검토하고 독립18:30은 준비된 후보에만 조건부다.100k 하드/98k 검토선·구판1–7을 유지하며 구현·전달 완료를 약속하지 않는다. 한정동치검사는 최초export1군 통과 뒤 fixture의TextEncoder 누락을 고쳐 미도달4군만 통과했다. 생성기·provenance·실Worker/압축해제기/브라우저/cache·전체후보·P1 CI/실제공개 비용은 미확인이다.",
+    "current_candidate_scope": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
     "evening_20261219_DQB": {
       "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
       "source": "7dc9b921ac5d527fd0489ce73e4f25434155e1b0",
@@ -2001,7 +1977,7 @@
       "new_services_permissions_or_schedules": 0
     },
     "current_remaining_limits": [
-      "현재 실제공개0147295c active7 99,947B/하드여유53B이며 봉인포함 논리1,087,273,451B다. 현재 정상CI·소형 검증과 실제metadata에 결속한 값이며 실제quota·비공개쌍 복원/새영문 비용은 아니다. 12/21 저녁9df99,617B/여유383B와 당시450동일/1승인alias교체+2신규는 날짜별 근거로 보존한다.",
+      "실제공개d08aad9d active7 98,364B/하드여유1,636B; 논리/광고bytes는 실제quota·비공개쌍 원격복원/새영문비용 근거가 아니다.",
       "Actual provider effective quota/usage, private English pair remote recovery and R2 paid activation remain unconfirmed or outside this request.",
       "No English PDFs registered/published this run; AEDAUT retains translation, review and publication authority. DQE corrected problem/answer/pagenote and old PDF-only DQB input remain separate bounded follow-ups.",
       "Original historical DQB same-input recovery and DRB retention-refusal cause/same-input recovery remain unconfirmed; later keep3 health does not establish them.",
@@ -2387,13 +2363,125 @@
         "product_source_edits_or_new_minifier_cost_model_runs": 0,
         "limitation": "Prior export group plus four explicitly resumed groups on eight synthetic records only; first TextEncoder fixture gap is preserved. Restore stub bypasses decompression; generator/provenance, real Worker/cache/browser, implementation/full candidate/CI and actual public capacity remain unverified."
       }
+    },
+    "midday_20261222": {
+      "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+      "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+      "previous_current_reference": {
+        "revision": "f5431d4c9b14405fa87689edf896455967772ce6",
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "next_existing_slot": "2026-12-22T18:30:00+09:00",
+      "local_implementation": {
+        "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+        "runtime_bytes": 28582,
+        "runtime_sha256": "83b0dc9b04e08d1f268d922f38ac07087d5ea1b98a20c8da59c97d56b7e10863",
+        "Python_contract_FIRSTPASS": 8,
+        "independent_Node_FIRSTPASS": 7,
+        "raw_source4_and_old1_to6_packet7_Worker5_preserved": true,
+        "AST_binding_count": 657,
+        "AST_scope_count": 511,
+        "scope": "Actual committed candidate input/recipe/generated runtime plus focused checks; exact delivery stages remain separate."
+      },
+      "candidate": {
+        "status": "PASS_FULL_CANDIDATE_ONLY",
+        "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+        "checked_at": "2026-12-22T04:52:35.879359+00:00",
+        "active7_bytes": 98364,
+        "hard_headroom_bytes": 1636,
+        "gain_bytes": 1611,
+        "above_informational_98k_bytes": 364,
+        "generic_frozen5_max": 99975,
+        "old457PDFs_and283archive_records_preserved": true,
+        "scope": "Actual complete local candidate only; does not establish source adoption, normal deployment or actual public costs."
+      },
+      "delivery_stages": {
+        "local_browser": {
+          "status": "PASS",
+          "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+          "checked_at": "2026-12-22T05:00:53.094151+00:00",
+          "states": 8,
+          "actual_Chrome": true,
+          "production_API_or_device_acceptance": false
+        },
+        "feature_CI": {
+          "status": "PASS",
+          "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+          "run_id": 50975718789,
+          "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50975718789",
+          "checked_at": "2026-12-22T05:12:35.015706Z",
+          "selected_run_checked_at": "2026-12-22T05:12:32.688385Z",
+          "selected_jobs_checked_at": "2026-12-22T05:12:33.209687Z",
+          "selected_ZIP_checked_at": "2026-12-22T05:12:35.009304Z",
+          "ZIP_bytes": 8508,
+          "raw3_local_reports_exact": true,
+          "required14_PASS": true,
+          "scope": "Exact selected run only; full API/mail coverage clocks unchanged.",
+          "first_observation_in_progress_at": "2026-12-22T05:09:19.695392Z"
+        },
+        "source_adoption": {
+          "status": "PASS",
+          "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+          "checked_at": "2026-12-22T05:13:13.694392+00:00",
+          "previous_main": "f5431d4c9b14405fa87689edf896455967772ce6",
+          "public_before_after_source_only_push_unchanged": true,
+          "source_only_push_did_not_deploy": true
+        },
+        "normal_deployment": {
+          "status": "PASS",
+          "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+          "run_id": 50978955235,
+          "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50978955235",
+          "checked_at": "2026-12-22T05:35:31.616564Z",
+          "selected_run_checked_at": "2026-12-22T05:35:29.080472Z",
+          "selected_jobs_checked_at": "2026-12-22T05:35:30.002736Z",
+          "selected_ZIP_checked_at": "2026-12-22T05:35:31.610718Z",
+          "ZIP_bytes": 8508,
+          "raw3_local_reports_exact": true,
+          "required14_PASS": true,
+          "scope": "Exact selected run only; full API/mail coverage clocks unchanged.",
+          "four_jobs_Pages_deploy_recovery_notify_success": true
+        },
+        "public_verification": {
+          "status": "PASS",
+          "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+          "checked_at": "2026-12-22T05:35:45.047303+00:00",
+          "seal_bytes": 1679536,
+          "seal_sha256": "12470caf8a33110a29da1c4a8e9e3b40f5a85de09fcf6b7be230e2179b11dfc1",
+          "raw_seal_exact_local_candidate": true,
+          "actual_HTTPS_assets": 7,
+          "actual_public_Chrome_checked_at": "2026-12-22T05:38:10.597168+00:00",
+          "actual_Chrome_states": 5,
+          "same457PDF_metadata": true,
+          "catalog126_logical_updates277": true,
+          "production_API_health_or_device_acceptance": false
+        }
+      },
+      "current_public": {
+        "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+        "active7_bytes": 98364,
+        "hard_headroom_bytes": 1636,
+        "gain_vs1bf5_bytes": 1611,
+        "above_informational98k_bytes": 364,
+        "including_seal_logical_bytes": 1087976932,
+        "keep3_advertised_bytes": 2933503497,
+        "retained_recovery_count": 3,
+        "PDF_metadata_count": 457,
+        "current_metadata_checked_at": "2026-12-22T05:35:45.047303+00:00",
+        "retention_metadata_checked_at": "2026-12-22T05:35:40.023516+00:00",
+        "scope": "Actual HTTPS source-bound runtime/cost metadata plus retained artifact advertised bytes only; not provider physical quota/usage, fresh unpublished English-pair fit or remote private-pair restore."
+      }
     }
   },
   "observation": {
-    "status": "current0147295c_source_bound_read_only_observation",
-    "period": "2026-12-22 KST dawn continuation; evening evidence separately dated",
+    "status": "runtime7_public_delivery_verified",
+    "period": "2026-12-22 KST midday finite runtime7 candidate/delivery stages",
     "result_scope": "Normal-source evidence is separate from the pending feature checkpoint; no provider quota, phone/network speed or new English publication claim.",
-    "result": "현재 실제공개0147295c active7 99,947B/하드여유53B(저녁9df보다330B 증가)다. 한 차례 runtime7 비용모형(Terser5.44.1)은 runtime gzip1,629B 감소·합계98,318B/여유1,682B를 추정했다.98k 검토선보다318B 높으며 의미검증·구현·전체후보·CI·실제공개 절감은 아니다. 다음기존12/22 13:30 활성7 한정 계약/구현 가능성을 우선 검토하고 독립18:30은 준비된 후보에만 조건부다.100k 하드/98k 검토선·구판1–7을 유지하며 구현·전달 완료를 약속하지 않는다. 한정동치검사는 최초export1군 통과 뒤 fixture의TextEncoder 누락을 고쳐 미도달4군만 통과했다. 생성기·provenance·실Worker/압축해제기/브라우저/cache·전체후보·P1 CI/실제공개 비용은 미확인이다.",
+    "result": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -2438,7 +2526,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -2548,22 +2636,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "현재 실제공개0147295c active7 99,947B/하드여유53B(저녁9df보다330B 증가)다. 한 차례 runtime7 비용모형(Terser5.44.1)은 runtime gzip1,629B 감소·합계98,318B/여유1,682B를 추정했다.98k 검토선보다318B 높으며 의미검증·구현·전체후보·CI·실제공개 절감은 아니다. 다음기존12/22 13:30 활성7 한정 계약/구현 가능성을 우선 검토하고 독립18:30은 준비된 후보에만 조건부다.100k 하드/98k 검토선·구판1–7을 유지하며 구현·전달 완료를 약속하지 않는다. 한정동치검사는 최초export1군 통과 뒤 fixture의TextEncoder 누락을 고쳐 미도달4군만 통과했다. 생성기·provenance·실Worker/압축해제기/브라우저/cache·전체후보·P1 CI/실제공개 비용은 미확인이다.",
+  "next_action": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "current0147295c_source_bound_read_only_observation",
+    "state": "runtime7_public_delivery_observing",
     "current_scheduled_step_at": "2026-12-21T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
-    "next_review_at": "2026-12-22T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-22T18:30:00+09:00",
+    "next_review_at": "2026-12-22T18:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "현재 실제공개0147295c active7 99,947B/하드여유53B(저녁9df보다330B 증가)다. 한 차례 runtime7 비용모형(Terser5.44.1)은 runtime gzip1,629B 감소·합계98,318B/여유1,682B를 추정했다.98k 검토선보다318B 높으며 의미검증·구현·전체후보·CI·실제공개 절감은 아니다. 다음기존12/22 13:30 활성7 한정 계약/구현 가능성을 우선 검토하고 독립18:30은 준비된 후보에만 조건부다.100k 하드/98k 검토선·구판1–7을 유지하며 구현·전달 완료를 약속하지 않는다. 한정동치검사는 최초export1군 통과 뒤 fixture의TextEncoder 누락을 고쳐 미도달4군만 통과했다. 생성기·provenance·실Worker/압축해제기/브라우저/cache·전체후보·P1 CI/실제공개 비용은 미확인이다.",
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-    "replan_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-    "replan_reason": "12/21 저녁 후보/대기를 보존하고 실제12/22 새벽에 동시 게시 보존·현재P1/정확 결합소스 상태를 확인했다. 다음13:30은 새P1/CI와 남은설계이며admission활성화가 아니다.",
-    "next_planning_reassessment_at": "2026-12-22T13:30:00+09:00",
+    "scheduled_step": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "replan_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "replan_reason": "최신P1 한정후보의 실제 구현/독립 검증과 배포단계를 분리하고 기존18:30 관찰/지원으로 잇는다. 날짜는 완료·검증 생략·새source/admission 목표의 근거가 아니다.",
+    "next_planning_reassessment_at": "2026-12-22T18:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "현재 실제공개0147295c active7 99,947B/하드여유53B(저녁9df보다330B 증가)다. 한 차례 runtime7 비용모형(Terser5.44.1)은 runtime gzip1,629B 감소·합계98,318B/여유1,682B를 추정했다.98k 검토선보다318B 높으며 의미검증·구현·전체후보·CI·실제공개 절감은 아니다. 다음기존12/22 13:30 활성7 한정 계약/구현 가능성을 우선 검토하고 독립18:30은 준비된 후보에만 조건부다.100k 하드/98k 검토선·구판1–7을 유지하며 구현·전달 완료를 약속하지 않는다. 한정동치검사는 최초export1군 통과 뒤 fixture의TextEncoder 누락을 고쳐 미도달4군만 통과했다. 생성기·provenance·실Worker/압축해제기/브라우저/cache·전체후보·P1 CI/실제공개 비용은 미확인이다.",
+    "current_scheduled_step_scope": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -2604,7 +2692,7 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-22T13:30:00+09:00"
+    "next_signal_review_at": "2026-12-22T18:30:00+09:00"
   },
   "historical_tuple_v2_acceptance_criteria": [
     "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",

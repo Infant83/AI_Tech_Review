@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33",
   "uuid": "716b0f60-ba8e-4c17-b941-bc34b5620b33",
-  "record_version": 30,
+  "record_version": 31,
   "title": "PDF 필기 전체화면과 자동 저장 안내의 깜빡임 완화",
   "type": "reader_usability",
   "created_at": "2026-11-11T12:45:56Z",
-  "updated_at": "2026-12-21T20:57:33.012254Z",
+  "updated_at": "2026-12-22T05:38:10.771809Z",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -293,12 +293,33 @@
         ]
       },
       "next_formal_review_at": "2026-12-22T13:30:00+09:00"
+    },
+    "midday_20261222_formal_review": {
+      "reviewed_at": "2026-12-22T04:35:54.387530+00:00",
+      "mode": "read_only_remaining_evidence_formal_reassessment",
+      "new_direct_remaining_acceptance_evidence": false,
+      "current_evidence_assessment": "원 fullscreen 왕복2px/회 누적·실제 기기/Pencil 조건의 새 직접 근거가 없다. 원 위치 문제와 PDF 링크/확대 배포 근거를 합쳐 완료하지 않는다.",
+      "needed_evidence_or_decision": "같은 원판/쪽/배율/방향/필기의 실제 결과가 있어야 남은 최소 수정 범위를 정한다.",
+      "next_formal_review_at": "2026-12-23T13:30:00+09:00",
+      "important_signal_review_at": "2026-12-22T18:30:00+09:00",
+      "next_step_provisional": true,
+      "previous_current_reference": {
+        "revision": "f5431d4c9b14405fa87689edf896455967772ce6",
+        "path": "operations/issues/OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33.json",
+        "pointers": [
+          "/verification/midday_20261221_formal_review",
+          "/verification/dawn_20261222_signal",
+          "/schedule"
+        ]
+      },
+      "limits": "Formal read/planning review only; actual status/P/owner/authority/acceptance/history/old nulls and original12/5 missed target remain unchanged. No new device/Google/security-context/content/restore acceptance.",
+      "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md"
     }
   },
   "observation": {
-    "status": "20261222_dawn_signal_only_no_new_direct_acceptance",
-    "period": "2026-12-22 KST dawn; actual Dec21 evening signals separately dated",
-    "result": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
+    "status": "midday_20261222_formal_read_no_new_direct_acceptance",
+    "period": "2026-12-22 KST midday actual formal reassessment",
+    "result": "원 fullscreen 왕복2px/회 누적·실제 기기/Pencil 조건의 새 직접 근거가 없다. 원 위치 문제와 PDF 링크/확대 배포 근거를 합쳐 완료하지 않는다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
     "browser_focus_roundtrip_20261114_15": {
       "scope": "390x844 Chromium·L007·200%·두 페이지 경계",
       "baseline_revision": "561595296bb31c662400ae367640b2506d16f45f",
@@ -342,7 +363,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "기존 전체화면2px/회 누적 근거를 보존한다. 같은 조건의 새 재발이나 물리 기기/펜 검증은 추가되지 않았으며 미해결을 정상으로 지우지 않는다.",
@@ -374,21 +395,21 @@
     "execution_reference": null,
     "result": "복구 사본 생성 성공; 실제 롤백·개인 데이터 복원 미실행"
   },
-  "next_action": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
+  "next_action": "원 fullscreen 왕복2px/회 누적·실제 기기/Pencil 조건의 새 직접 근거가 없다. 원 위치 문제와 PDF 링크/확대 배포 근거를 합쳐 완료하지 않는다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "awaiting_new_physical_device_evidence",
-    "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
-    "next_review_at": "2026-12-22T13:30:00+09:00",
-    "scheduled_step": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-    "replan_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-    "replan_reason": "실제 저녁/새벽 새신호0만 통합하고 정식12/22 13:30·권한/null/미수행 이력은 유지한다.",
-    "next_review_if_no_new_evidence": "2026-12-22T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-23T13:30:00+09:00",
+    "next_review_at": "2026-12-23T13:30:00+09:00",
+    "scheduled_step": "원 fullscreen 왕복2px/회 누적·실제 기기/Pencil 조건의 새 직접 근거가 없다. 원 위치 문제와 PDF 링크/확대 배포 근거를 합쳐 완료하지 않는다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "replan_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "replan_reason": "실제12/22 13:30의 남은 근거/계획 정식 읽기 재평가를 기록했다. 새 직접acceptance0이며 다음정식12/23 13:30·중요신호18:30, 원12/5 미수행/권한/null을 보존한다.",
+    "next_review_if_no_new_evidence": "2026-12-23T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
-    "next_planning_reassessment_at": "2026-12-22T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-22T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-23T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-22T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33.json",

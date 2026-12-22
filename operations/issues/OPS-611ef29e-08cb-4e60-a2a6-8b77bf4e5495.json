@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 47,
+  "record_version": 48,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-12-21T20:57:33.012254Z",
+  "updated_at": "2026-12-22T05:38:10.771809Z",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -784,12 +784,33 @@
         ]
       },
       "next_formal_review_at": "2026-12-22T13:30:00+09:00"
+    },
+    "midday_20261222_formal_review": {
+      "reviewed_at": "2026-12-22T04:35:54.387530+00:00",
+      "mode": "read_only_remaining_evidence_formal_reassessment",
+      "new_direct_remaining_acceptance_evidence": false,
+      "current_evidence_assessment": "실제 독자/관리 프로필의 내부 제외·누적 API·청구/사람 구분을 확정할 새 직접 근거가 없다. 미추출·미수집을0으로 바꾸지 않는다.",
+      "needed_evidence_or_decision": "기기별 통계 제외·실제 누적 데이터/사용 단위 근거를 받으면 범위를 한정해 대조하고 분류·해석은 편집부(AEDAUT)에 둔다.",
+      "next_formal_review_at": "2026-12-23T13:30:00+09:00",
+      "important_signal_review_at": "2026-12-22T18:30:00+09:00",
+      "next_step_provisional": true,
+      "previous_current_reference": {
+        "revision": "f5431d4c9b14405fa87689edf896455967772ce6",
+        "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
+        "pointers": [
+          "/verification/midday_20261221_formal_review",
+          "/verification/dawn_20261222_signal",
+          "/schedule"
+        ]
+      },
+      "limits": "Formal read/planning review only; actual status/P/owner/authority/acceptance/history/old nulls and original12/5 missed target remain unchanged. No new device/Google/security-context/content/restore acceptance.",
+      "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md"
     }
   },
   "observation": {
-    "status": "20261222_dawn_signal_only_no_new_direct_acceptance",
-    "period": "2026-12-22 KST dawn; actual Dec21 evening signals separately dated",
-    "result": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
+    "status": "midday_20261222_formal_read_no_new_direct_acceptance",
+    "period": "2026-12-22 KST midday actual formal reassessment",
+    "result": "실제 독자/관리 프로필의 내부 제외·누적 API·청구/사람 구분을 확정할 새 직접 근거가 없다. 미추출·미수집을0으로 바꾸지 않는다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
     "handoff_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "result": "15시 최소 기능 근거 검토 뒤 공개 전체/갱신/알림 카탈로그 raw bytes와 공유 피드백의 새 delta가 없다. 기존 정상 API/한영 근거를 재사용해 API/브라우저 검사를 반복하지 않았고 실사용/실기기 관찰을 유지한다."
@@ -843,7 +864,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "통계 최소 배포·기존 실제 CI 근거는 유지한다. 새 독자 이용/분류·실기기 근거는 없으며 같은 catalog의 목록 수를 이용/수신 증거로 만들지 않는다.",
@@ -918,31 +939,31 @@
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
+  "next_action": "실제 독자/관리 프로필의 내부 제외·누적 API·청구/사람 구분을 확정할 새 직접 근거가 없다. 미추출·미수집을0으로 바꾸지 않는다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_usage_observation",
-    "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
-    "next_review_at": "2026-12-22T13:30:00+09:00",
-    "scheduled_step": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
+    "next_scheduled_step_at": "2026-12-23T13:30:00+09:00",
+    "next_review_at": "2026-12-23T13:30:00+09:00",
+    "scheduled_step": "실제 독자/관리 프로필의 내부 제외·누적 API·청구/사람 구분을 확정할 새 직접 근거가 없다. 미추출·미수집을0으로 바꾸지 않는다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
     "implementation_start_target": "2026-11-15T11:00:00+09:00",
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
     ],
-    "replan_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-    "replan_reason": "실제 저녁/새벽 새신호0만 통합하고 정식12/22 13:30·권한/null/미수행 이력은 유지한다.",
+    "replan_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "replan_reason": "실제12/22 13:30의 남은 근거/계획 정식 읽기 재평가를 기록했다. 새 직접acceptance0이며 다음정식12/23 13:30·중요신호18:30, 원12/5 미수행/권한/null을 보존한다.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
     "technical_delivery_complete": true,
-    "next_review_if_no_new_evidence": "2026-12-22T13:30:00+09:00",
+    "next_review_if_no_new_evidence": "2026-12-23T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
     "historical_minimum_delivery_complete": true,
-    "next_planning_reassessment_at": "2026-12-22T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-22T13:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-23T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-22T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",

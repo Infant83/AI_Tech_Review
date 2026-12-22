@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-829558a6-eeca-4e1e-b7a6-bc381583b595",
   "uuid": "829558a6-eeca-4e1e-b7a6-bc381583b595",
-  "record_version": 17,
+  "record_version": 18,
   "title": "받은 새 글 알림을 이 기기에서 모두 읽음으로 표시",
   "type": "reader_notification_usability",
   "created_at": "2026-11-28T12:31:04.531751+00:00",
-  "updated_at": "2026-12-21T20:57:33.012254Z",
+  "updated_at": "2026-12-22T05:38:10.771809Z",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -370,33 +370,54 @@
         ]
       },
       "next_formal_review_at": "2026-12-22T13:30:00+09:00"
+    },
+    "midday_20261222_formal_review": {
+      "reviewed_at": "2026-12-22T04:35:54.387530+00:00",
+      "mode": "read_only_remaining_evidence_formal_reassessment",
+      "new_direct_remaining_acceptance_evidence": false,
+      "current_evidence_assessment": "실제 OS 알림의 읽음/배지·수신·오래된 항목 닫기를 확정할 새 직접 근거가 없다. 정상 notify-readers 성공은 기기 도착/읽음의 증거가 아니다.",
+      "needed_evidence_or_decision": "다음 정상 수신의 실제 기기 관찰을 재사용하며 테스트 푸시·구독 초기화·재배포를 만들지 않는다.",
+      "next_formal_review_at": "2026-12-23T13:30:00+09:00",
+      "important_signal_review_at": "2026-12-22T18:30:00+09:00",
+      "next_step_provisional": true,
+      "previous_current_reference": {
+        "revision": "f5431d4c9b14405fa87689edf896455967772ce6",
+        "path": "operations/issues/OPS-829558a6-eeca-4e1e-b7a6-bc381583b595.json",
+        "pointers": [
+          "/verification/midday_20261221_formal_review",
+          "/verification/dawn_20261222_signal",
+          "/schedule"
+        ]
+      },
+      "limits": "Formal read/planning review only; actual status/P/owner/authority/acceptance/history/old nulls and original12/5 missed target remain unchanged. No new device/Google/security-context/content/restore acceptance.",
+      "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md"
     }
   },
   "observation": {
-    "status": "20261222_dawn_signal_only_no_new_direct_acceptance",
-    "period": "2026-12-22 KST dawn; actual Dec21 evening signals separately dated",
-    "result": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md"
+    "status": "midday_20261222_formal_read_no_new_direct_acceptance",
+    "period": "2026-12-22 KST midday actual formal reassessment",
+    "result": "실제 OS 알림의 읽음/배지·수신·오래된 항목 닫기를 확정할 새 직접 근거가 없다. 정상 notify-readers 성공은 기기 도착/읽음의 증거가 아니다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md"
   },
   "recovery": {
     "plan_reference": "PUBLICATION_WORKFLOW.md",
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46146976043",
     "result": "Normal recovery-copy completed successfully. No actual rollback/restore or private DB restore."
   },
-  "next_action": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
+  "next_action": "실제 OS 알림의 읽음/배지·수신·오래된 항목 닫기를 확정할 새 직접 근거가 없다. 정상 notify-readers 성공은 기기 도착/읽음의 증거가 아니다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_actual_device_observing",
     "operating_order": null,
-    "next_scheduled_step_at": "2026-12-22T13:30:00+09:00",
-    "next_review_at": "2026-12-22T13:30:00+09:00",
-    "run_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-    "replan_reference": "operations/runs/20261221T202835Z-1bd775da-d1e0-441a-aa2a-092e01fa3a26.md",
-    "replan_reason": "실제 저녁/새벽 새신호0만 통합하고 정식12/22 13:30·권한/null/미수행 이력은 유지한다.",
-    "scheduled_step": "12/21 저녁과12/22 새벽에는 접근 가능한 공용feedback/security 새신호0만 확인했다. 정오 정식 감수/남은acceptance를 완료로 바꾸지 않는다. 다음정식·중요신호12/22 13:30이며 원12/5 미수행·원상태/P/권한/null을 유지한다.",
-    "next_planning_reassessment_at": "2026-12-22T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-22T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-23T13:30:00+09:00",
+    "next_review_at": "2026-12-23T13:30:00+09:00",
+    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "replan_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "replan_reason": "실제12/22 13:30의 남은 근거/계획 정식 읽기 재평가를 기록했다. 새 직접acceptance0이며 다음정식12/23 13:30·중요신호18:30, 원12/5 미수행/권한/null을 보존한다.",
+    "scheduled_step": "실제 OS 알림의 읽음/배지·수신·오래된 항목 닫기를 확정할 새 직접 근거가 없다. 정상 notify-readers 성공은 기기 도착/읽음의 증거가 아니다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
+    "next_planning_reassessment_at": "2026-12-23T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-22T18:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
