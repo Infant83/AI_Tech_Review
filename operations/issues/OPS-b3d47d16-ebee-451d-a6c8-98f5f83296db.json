@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 56,
+  "record_version": 57,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-22T05:38:10.771809Z",
+  "updated_at": "2026-12-22T10:26:27.512760Z",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -2475,13 +2475,50 @@
         "retention_metadata_checked_at": "2026-12-22T05:35:40.023516+00:00",
         "scope": "Actual HTTPS source-bound runtime/cost metadata plus retained artifact advertised bytes only; not provider physical quota/usage, fresh unpublished English-pair fit or remote private-pair restore."
       }
+    },
+    "evening_20261222": {
+      "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+      "checked_scope": "Current read-only operations/support; no publication or activation.",
+      "previous_current_reference": {
+        "revision": "630f05e520a7a16c9b92a8f2816a240723ae33fe",
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "next_existing_signal_at": "2026-12-23T05:30:00+09:00",
+      "canonical_private_capacity_reference": {
+        "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
+        "pointer": "/verification/evening_20261222",
+        "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md"
+      },
+      "private_candidate_cost_metadata": {
+        "active7_gzip_bytes": 98364,
+        "active7_hard_headroom_bytes": 1636,
+        "above_98k_informational_review_bytes": 364,
+        "all1_to7_costs_unchanged": true,
+        "generic_max_gzip_bytes": 99975,
+        "candidate_full_logical_bytes": 1089436462,
+        "full_logical_increment_bytes": 1459530,
+        "raw_EN_increment_bytes": 1321805
+      },
+      "current_public": {
+        "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+        "checked_at": "2026-12-22T09:33:52.367916Z",
+        "active7_bytes": 98364,
+        "hard_headroom_bytes": 1636,
+        "above_information_line_bytes": 364,
+        "release_SHA256": "12470caf8a33110a29da1c4a8e9e3b40f5a85de09fcf6b7be230e2179b11dfc1"
+      },
+      "scope": "Private candidate costs are not current public costs, quota, restore or publication."
     }
   },
   "observation": {
-    "status": "runtime7_public_delivery_verified",
-    "period": "2026-12-22 KST midday finite runtime7 candidate/delivery stages",
+    "status": "evening_private_capacity_support_public_unchanged",
+    "period": "2026-12-22 KST evening current signal/private-capacity support",
     "result_scope": "Normal-source evidence is separate from the pending feature checkpoint; no provider quota, phone/network speed or new English publication claim.",
-    "result": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
+    "result": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -2526,7 +2563,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -2636,22 +2673,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
+  "next_action": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "runtime7_public_delivery_observing",
+    "state": "current_public_capacity_observing",
     "current_scheduled_step_at": "2026-12-21T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-22T18:30:00+09:00",
-    "next_review_at": "2026-12-22T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-23T05:30:00+09:00",
+    "next_review_at": "2026-12-23T05:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
-    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
-    "replan_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
-    "replan_reason": "최신P1 한정후보의 실제 구현/독립 검증과 배포단계를 분리하고 기존18:30 관찰/지원으로 잇는다. 날짜는 완료·검증 생략·새source/admission 목표의 근거가 아니다.",
-    "next_planning_reassessment_at": "2026-12-22T18:30:00+09:00",
+    "scheduled_step": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
+    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+    "replan_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+    "replan_reason": "P1 한정 구현/전달의 기존 완료를 재사용하고 준비된FIFO 한영 비공개2쌍의 현재소스 비용/정합성을 이번주요과제로 배정했다. Admin은 읽기분류만 수행했으며 새source/admission일정·운영활성화는 만들지 않았다. 다음기존05:30에서 실제결과/소유를 잇는다.",
+    "next_planning_reassessment_at": "2026-12-23T05:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "고정 offline 최적화·binding AST와 원입력 결속을 구현했고 Python8/독립 Node7은 첫 실행 통과했다. 실제 생성번들의 Worker5/byte5·UTF16/순위·캐시/재시도를 검증했다. 실제 전체후보98,364B/여유1,636B·현재1bf5 대비1,611B 한정절감(98k보다364B 높음). 로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 다음기존18:30 새성장/CI·공개를 관찰하고 장기P1·98k 검토선을 유지한다. 원13필드·행/UTF16/순위·구판1–6·packet7/Worker5와100k 하드를 보존했다.",
+    "current_scheduled_step_scope": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -2692,7 +2729,7 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-22T18:30:00+09:00"
+    "next_signal_review_at": "2026-12-23T05:30:00+09:00"
   },
   "historical_tuple_v2_acceptance_criteria": [
     "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",

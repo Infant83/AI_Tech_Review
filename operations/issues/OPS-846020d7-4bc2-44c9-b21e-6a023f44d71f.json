@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f",
   "uuid": "846020d7-4bc2-44c9-b21e-6a023f44d71f",
-  "record_version": 36,
+  "record_version": 37,
   "title": "렉처 PDF의 읽기·필기 모드별 링크와 세로 연속 스크롤 개선",
   "type": "reader_usability",
   "created_at": "2026-11-10T01:55:24Z",
-  "updated_at": "2026-12-22T05:38:10.771809Z",
+  "updated_at": "2026-12-22T10:26:27.512760Z",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -557,12 +557,20 @@
       },
       "limits": "Formal read/planning review only; actual status/P/owner/authority/acceptance/history/old nulls and original12/5 missed target remain unchanged. No new device/Google/security-context/content/restore acceptance.",
       "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md"
+    },
+    "evening_20261222_signal_read": {
+      "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+      "read_at": "2026-12-22T09:42:08.498193+00:00",
+      "scope": "Actual shared current-record signal read only; no repeat formal review or new direct acceptance.",
+      "new_direct_acceptance_evidence": false,
+      "next_signal_review_at": "2026-12-23T05:30:00+09:00",
+      "formal_review_fields_preserved": true
     }
   },
   "observation": {
-    "status": "midday_20261222_formal_read_no_new_direct_acceptance",
-    "period": "2026-12-22 KST midday actual formal reassessment",
-    "result": "동일 PDF 판본의 실제 iPhone/iPad/Pencil·Safari/Windows 펜·위치/스크롤·클라우드 쓰기 직접 근거는 새로 없다. 정상 L038 게시 기술 검증은 실기기 리더 감수가 아니다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
+    "status": "evening_20261222_signal_read_no_new_direct_acceptance",
+    "period": "2026-12-22 KST evening current signal/private-capacity support",
+    "result": "동일 PDF 판본의 실제 iPhone/iPad/Pencil·Safari/Windows 펜·위치/스크롤·클라우드 쓰기 직접 근거는 새로 없다. 정상 L038 게시 기술 검증은 실기기 리더 감수가 아니다. 다음정식12/23 13:30·중요신호12/23 05:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
     "navigation_followup": "공개617b의 링크/목차·이전 위치 복귀·펜 차단·200% 재열기/합성 필기 보존 확인. 실제 기기·클라우드 운영 쓰기와 기존716 위치 누적은 미완료다.",
     "initial_deployment_period": "2026-11-11T16:03:32Z 배포 이후 16:07:20Z까지 공개 HTTPS·Chrome·CI 확인",
     "shared_evidence_review_20261116_19": {
@@ -600,7 +608,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "PDF 링크·점프 복귀·필기/Pencil·기기/동기화의 새 직접 근거는 확인하지 않았다. 기존 기술 배포·보존/Chrome 근거를 유지한다.",
@@ -651,7 +659,7 @@
       "private_db_or_device_data_restore": false
     }
   },
-  "next_action": "동일 PDF 판본의 실제 iPhone/iPad/Pencil·Safari/Windows 펜·위치/스크롤·클라우드 쓰기 직접 근거는 새로 없다. 정상 L038 게시 기술 검증은 실기기 리더 감수가 아니다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
+  "next_action": "동일 PDF 판본의 실제 iPhone/iPad/Pencil·Safari/Windows 펜·위치/스크롤·클라우드 쓰기 직접 근거는 새로 없다. 정상 L038 게시 기술 검증은 실기기 리더 감수가 아니다. 다음정식12/23 13:30·중요신호12/23 05:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
   "design": {
     "interaction_rule": "입력 장치보다 현재 선택한 도구로 사용 의도를 판단한다. 펜·마우스·손가락을 사용했다는 이유만으로 도구를 자동 전환하지 않는다. 현재 선택과 전환 방법을 화면·접근성 이름으로 명확히 알린다.",
     "mode_matrix": [
@@ -696,15 +704,15 @@
     "state": "technically_deployed_device_observation_pending",
     "next_scheduled_step_at": "2026-12-23T13:30:00+09:00",
     "next_review_at": "2026-12-23T13:30:00+09:00",
-    "scheduled_step": "동일 PDF 판본의 실제 iPhone/iPad/Pencil·Safari/Windows 펜·위치/스크롤·클라우드 쓰기 직접 근거는 새로 없다. 정상 L038 게시 기술 검증은 실기기 리더 감수가 아니다. 다음정식12/23 13:30·중요신호오늘18:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
-    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "scheduled_step": "동일 PDF 판본의 실제 iPhone/iPad/Pencil·Safari/Windows 펜·위치/스크롤·클라우드 쓰기 직접 근거는 새로 없다. 정상 L038 게시 기술 검증은 실기기 리더 감수가 아니다. 다음정식12/23 13:30·중요신호12/23 05:30, 원12/5 미수행·상태/P/권한·남은acceptance는 유지한다.",
+    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
     "technical_predecessor_satisfied": true,
-    "replan_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
-    "replan_reason": "실제12/22 13:30의 남은 근거/계획 정식 읽기 재평가를 기록했다. 새 직접acceptance0이며 다음정식12/23 13:30·중요신호18:30, 원12/5 미수행/권한/null을 보존한다.",
+    "replan_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+    "replan_reason": "저녁에는 접근가능 공유기록의 신호만 읽었다. 정식 재검토·새 직접acceptance0이며 다음신호12/23 05:30, 기존정식12/23 13:30·원12/5 미수행·권한/null을 보존한다.",
     "next_review_if_no_new_evidence": "2026-12-23T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
     "next_planning_reassessment_at": "2026-12-23T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-22T18:30:00+09:00",
+    "next_signal_review_at": "2026-12-23T05:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-846020d7-4bc2-44c9-b21e-6a023f44d71f.json",

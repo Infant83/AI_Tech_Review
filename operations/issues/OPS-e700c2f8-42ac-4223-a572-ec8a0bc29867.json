@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 117,
+  "record_version": 118,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-12-22T05:38:10.771809Z",
+  "updated_at": "2026-12-22T10:26:27.512760Z",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -3157,11 +3157,67 @@
         "normal_selected_failure": false,
         "scope": "Only saved full preflight window and two exact selected final runs. No broader recent API cursor advancement or new whole-history scan."
       }
+    },
+    "evening_20261222": {
+      "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+      "checked_scope": "Current read-only operations/support; no publication or activation.",
+      "previous_current_reference": {
+        "revision": "630f05e520a7a16c9b92a8f2816a240723ae33fe",
+        "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
+        "pointers": [
+          "/verification",
+          "/monitoring_baseline"
+        ]
+      },
+      "next_existing_signal_at": "2026-12-23T05:30:00+09:00",
+      "full_API": {
+        "coverage_start": "2026-12-20T04:30:26Z",
+        "coverage_upper": "2026-12-22T09:33:47Z",
+        "completed_at": "2026-12-22T09:33:48.277925Z",
+        "rows": 18,
+        "end_reached": true,
+        "new_failed_count": 0,
+        "active_count": 0
+      },
+      "mail": {
+        "status": "PASS_READ_ONLY_ZERO_END",
+        "coverage_start": "2026-12-20T04:30:10.000Z",
+        "coverage_end": "2026-12-22T09:33:02.000Z",
+        "query_before_unix": 1797931982,
+        "query_completed_BY": "2026-12-22 09:33:04 UTC",
+        "count": 0,
+        "end_reached": true,
+        "all_read_states_including_Trash": true,
+        "sender_repository_filter": "GitHub notification senders and AI_Tech_Review",
+        "metadata_reads": 0,
+        "body_reads": 0,
+        "mail_mutations": 0,
+        "no_message_or_account_identifiers_saved": true,
+        "overlap_basis": "Prior actual coverage upper04:30:10Z minus48h; conservative relative to prior successful-query completed_BY04:31:28Z."
+      },
+      "current_public": {
+        "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+        "checked_at": "2026-12-22T09:33:52.367916Z",
+        "active7_bytes": 98364,
+        "hard_headroom_bytes": 1636,
+        "above_information_line_bytes": 364,
+        "release_SHA256": "12470caf8a33110a29da1c4a8e9e3b40f5a85de09fcf6b7be230e2179b11dfc1"
+      },
+      "metadata": {
+        "feedback_new_count": 0,
+        "security_metadata_unchanged": true,
+        "security_open_unknown": 6,
+        "security_resolved": 3,
+        "keep3_metadata_unchanged": true,
+        "keep3_advertised_bytes": 2933503497,
+        "old_DQB_same_input_recovery_confirmed": false
+      },
+      "selected_CI": "Prior completed feature/normal proofs reused without new jobs/ZIP or changed completion clocks."
     }
   },
   "monitoring_baseline": {
     "last_successful_mail_check_at": "2026-12-21T04:30:41.313Z",
-    "last_successful_actions_check_at": "2026-12-22T04:30:26.235040Z",
+    "last_successful_actions_check_at": "2026-12-22T09:33:48.277925Z",
     "mail_window": {
       "after_epoch": 1797625870,
       "before_epoch": 1797827439,
@@ -3192,10 +3248,10 @@
       "45532017728"
     ],
     "live_source_revision": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
-    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
     "supplemental_actions_check_at": "2026-12-07T05:17:34.864898Z",
     "supplemental_in_progress_runs": [],
-    "last_full_actions_check_at": "2026-12-22T04:30:26.235040Z",
+    "last_full_actions_check_at": "2026-12-22T09:33:48.277925Z",
     "supplemental_successful_runs": [],
     "supplemental_scope": "Exact9a6 selected originalCI failure: build/deploy/notify/package success, retention incomplete_metadata4vs3 refusal beforedelete. Separate content/guarded retention maintenance facts do not rewrite original conclusion or fullAPI/mail clocks.",
     "historical_supplemental_fields_precede_current_full_check": true,
@@ -3444,7 +3500,7 @@
       "live_source_revision_checked_at": "2026-12-05T04:34:19.213882Z",
       "live_source_scope": "2998e79b raw3 HTTPS metadata의 안정성/source 및 동결 baseline만 확인; 새 후보 공개 완료·전체PDF 다운로드·실기기 관찰 아님"
     },
-    "last_successful_recent_run_list_check_at": "2026-12-22T04:30:26.235040Z",
+    "last_successful_recent_run_list_check_at": "2026-12-22T09:33:48.277925Z",
     "recent_run_list_scope": "16rows/onepage/end,12exact metadata reused+4new. Outsidewindow4553 metadata only refreshed; oldDQB jobs/logs not reread.",
     "current_mail_search_pages": 1,
     "current_mail_search_pages_end": true,
@@ -3640,7 +3696,7 @@
     "current_mail_body_messages_read": 0,
     "current_mail_notice_count_confirmed": 0,
     "mail_window_scope": "GitHub repository notifications, all read states; Dec17 20:30:05Z toDec20 09:33:20Z, known3/end, metadata3/body0. Earlier body reconciliation is reused; no GSC query this run.",
-    "full_API_and_mail_scope": "Actual midday fullAPI completed04:30:26.235040Z, coverage through04:30:25Z; actual mail coverage through04:30:10Z, successful completion boundedBY04:31:28Z. Selected feature/normal jobs/ZIP clocks remain separate and do not advance full coverage.",
+    "full_API_and_mail_scope": "Fresh full API18/end completed2026-12-22T09:33:48.277925Z with coverage upper2026-12-22T09:33:47Z. Separate Gmail0/end coverage upper2026-12-22T09:33:02.000Z and completed_BY2026-12-22T09:33:04Z; no new notice bodies or selected-CI jobs/ZIP replay. Prior exact last_successful_mail_check_at and selected-CI clocks remain dated.",
     "full_API_metadata_clock_note": "16run completewindow metadata; no newnormalZIP. Originalfailedjob steps/safe refusal counts and directchildfixture correction linked, not blanketclosure from laterdifferent-input success.",
     "own_active_budget_report_candidate_20261218": {
       "status": "PASS",
@@ -3753,9 +3809,9 @@
       "P1_reference": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json"
     },
     "mail_reconciliation_completed_at": "2026-12-19T05:46:16Z",
-    "last_full_actions_coverage_end_at": "2026-12-22T04:30:25Z",
+    "last_full_actions_coverage_end_at": "2026-12-22T09:33:47Z",
     "current_public_source_revision": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
-    "last_full_mail_coverage_end_at": "2026-12-22T04:30:10.000Z",
+    "last_full_mail_coverage_end_at": "2026-12-22T09:33:02.000Z",
     "current_evening_20261220": {
       "run_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
       "verification_pointer": "/verification/evening_20261220",
@@ -3763,10 +3819,10 @@
     },
     "current_mail_search": {
       "status": "PASS_READ_ONLY_ZERO_END",
-      "coverage_start": "2026-12-19T20:28:29Z",
-      "coverage_end": "2026-12-22T04:30:10.000Z",
-      "query_before_unix": 1797913810,
-      "query_completed_BY": "2026-12-22 04:31:28 UTC",
+      "coverage_start": "2026-12-20T04:30:10.000Z",
+      "coverage_end": "2026-12-22T09:33:02.000Z",
+      "query_before_unix": 1797931982,
+      "query_completed_BY": "2026-12-22 09:33:04 UTC",
       "count": 0,
       "end_reached": true,
       "all_read_states_including_Trash": true,
@@ -3774,14 +3830,15 @@
       "metadata_reads": 0,
       "body_reads": 0,
       "mail_mutations": 0,
-      "no_message_or_account_identifiers_saved": true
+      "no_message_or_account_identifiers_saved": true,
+      "overlap_basis": "Prior actual coverage upper04:30:10Z minus48h; conservative relative to prior successful-query completed_BY04:31:28Z."
     },
     "current_dawn_20261221": {
       "run_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
       "verification_pointer": "/verification/dawn_20261221"
     },
-    "last_successful_mail_check_completed_by": "2026-12-22T04:31:28Z",
-    "last_successful_mail_check_completed_by_scope": "Upper bound after successful read-only query, not an exact completion instant; actual query coverage ends04:30:10Z. Previous exact success stamp remains dated.",
+    "last_successful_mail_check_completed_by": "2026-12-22T09:33:04Z",
+    "last_successful_mail_check_completed_by_scope": "Actual new Gmail0 query covered through2026-12-22T09:33:02.000Z and completed_BY2026-12-22T09:33:04Z; bounded completion is distinct from an exact successful-mail timestamp. The prior exact last_successful_mail_check_at remains dated and unchanged.",
     "current_selected_feature_check": {
       "status": "PASS",
       "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
@@ -3826,12 +3883,68 @@
       "catalog126_logical_updates277": true,
       "production_API_health_or_device_acceptance": false
     },
-    "mail_success_clock_scope": "Previous exact last_successful_mail_check_at retained as dated history; latest actual successful query is bounded completed_BY04:31:28Z with exact coverage upper04:30:10Z, not an invented exact completion."
+    "mail_success_clock_scope": "Gmail coverage upper2026-12-22T09:33:02.000Z; successful query completed_BY2026-12-22T09:33:04Z. Full API completed2026-12-22T09:33:48.277925Z/coverage upper2026-12-22T09:33:47Z; prior selected feature/normal CI clocks are retained.",
+    "current_evening_20261222": {
+      "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+      "checked_scope": "Current read-only operations/support; no publication or activation.",
+      "previous_current_reference": {
+        "revision": "630f05e520a7a16c9b92a8f2816a240723ae33fe",
+        "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
+        "pointers": [
+          "/verification",
+          "/monitoring_baseline"
+        ]
+      },
+      "next_existing_signal_at": "2026-12-23T05:30:00+09:00",
+      "full_API": {
+        "coverage_start": "2026-12-20T04:30:26Z",
+        "coverage_upper": "2026-12-22T09:33:47Z",
+        "completed_at": "2026-12-22T09:33:48.277925Z",
+        "rows": 18,
+        "end_reached": true,
+        "new_failed_count": 0,
+        "active_count": 0
+      },
+      "mail": {
+        "status": "PASS_READ_ONLY_ZERO_END",
+        "coverage_start": "2026-12-20T04:30:10.000Z",
+        "coverage_end": "2026-12-22T09:33:02.000Z",
+        "query_before_unix": 1797931982,
+        "query_completed_BY": "2026-12-22 09:33:04 UTC",
+        "count": 0,
+        "end_reached": true,
+        "all_read_states_including_Trash": true,
+        "sender_repository_filter": "GitHub notification senders and AI_Tech_Review",
+        "metadata_reads": 0,
+        "body_reads": 0,
+        "mail_mutations": 0,
+        "no_message_or_account_identifiers_saved": true,
+        "overlap_basis": "Prior actual coverage upper04:30:10Z minus48h; conservative relative to prior successful-query completed_BY04:31:28Z."
+      },
+      "current_public": {
+        "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+        "checked_at": "2026-12-22T09:33:52.367916Z",
+        "active7_bytes": 98364,
+        "hard_headroom_bytes": 1636,
+        "above_information_line_bytes": 364,
+        "release_SHA256": "12470caf8a33110a29da1c4a8e9e3b40f5a85de09fcf6b7be230e2179b11dfc1"
+      },
+      "metadata": {
+        "feedback_new_count": 0,
+        "security_metadata_unchanged": true,
+        "security_open_unknown": 6,
+        "security_resolved": 3,
+        "keep3_metadata_unchanged": true,
+        "keep3_advertised_bytes": 2933503497,
+        "old_DQB_same_input_recovery_confirmed": false
+      },
+      "selected_CI": "Prior completed feature/normal proofs reused without new jobs/ZIP or changed completion clocks."
+    }
   },
   "observation": {
-    "status": "runtime7_public_delivery_verified",
-    "period": "2026-12-22 KST midday finite runtime7 candidate/delivery stages",
-    "result": "로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 전체API/메일의 실제 완료·커버리지와 선택 feature/normal jobs·ZIP/공개 확인은 별도 시각이다. 다음18:30 새실패/성장·현재 공개를 확인하며 무조건 재실행·중복 알림은 없다.",
+    "status": "evening_private_capacity_support_public_unchanged",
+    "period": "2026-12-22 KST evening current signal/private-capacity support",
+    "result": "이번 전체API18건/끝·새실패/진행0, 접근가능 feedback/보안 metadata 변화0·keep3동일을 확인했다. Gmail0은09:33:02Z까지의 조회를09:33:04Z 이내 완료한 별도 근거다. 실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 선택CI/ZIP은 기존 완료 근거를 재사용했다. 다음12/23 05:30 새신호;원DQB 같은입력 복구 미확인·재실행/알림0을 유지한다.",
     "concurrent_drb_publication": {
       "checked_at": "2026-11-13T02:44:33.722384Z",
       "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43353879664",
@@ -4649,7 +4762,7 @@
       "actual_public_revision": "6a920806fdad48eea569d0a61f6819244876f430",
       "scope": "Use existing normal QA/cache-fix737d verification; no new browser/device/restore or B2a GitHub execution claim."
     },
-    "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
+    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
     "evening_20261124": {
       "run_reference": "operations/runs/20261124T122500Z-a394f3d1-dbf1-496f-b161-b7dd24183516.md",
       "mail_success_at": "2026-11-24T12:25:11Z",
@@ -5802,7 +5915,7 @@
     "execution_reference": null,
     "result": "사이트·DB·글·PDF·CI 코드 변경이나 실제 롤백 없음"
   },
-  "next_action": "로컬 Chrome:PASS·정확 feature CI:PASS·main 소스 인수:PASS·정상 배포:PASS·실제 공개 검증:PASS이며 각 실제 시각과 근거를 실행에 구분했다. 실제공개d08aad9d active7 98,364B/하드여유1,636B. 전체API/메일의 실제 완료·커버리지와 선택 feature/normal jobs·ZIP/공개 확인은 별도 시각이다. 다음18:30 새실패/성장·현재 공개를 확인하며 무조건 재실행·중복 알림은 없다.",
+  "next_action": "이번 전체API18건/끝·새실패/진행0, 접근가능 feedback/보안 metadata 변화0·keep3동일을 확인했다. Gmail0은09:33:02Z까지의 조회를09:33:04Z 이내 완료한 별도 근거다. 실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 선택CI/ZIP은 기존 완료 근거를 재사용했다. 다음12/23 05:30 새신호;원DQB 같은입력 복구 미확인·재실행/알림0을 유지한다.",
   "history_refs": [
     {
       "archive_path": "operations/history/2026-12/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867-v81.json",
