@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 110,
+  "record_version": 111,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-22T10:26:27.512760Z",
+  "updated_at": "2026-12-22T20:45:40.325075Z",
   "status": "in_progress",
   "priority": "P1",
   "source": {
@@ -2763,12 +2763,58 @@
         "release_SHA256": "12470caf8a33110a29da1c4a8e9e3b40f5a85de09fcf6b7be230e2179b11dfc1"
       },
       "scope": "Private candidate costs are not current public costs, quota, restore or publication."
+    },
+    "dawn_20261223": {
+      "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
+      "scope": "Actual new current-public cost metadata is separate from the referenced dated private-pair derived correction; no new capacity test or quota/remote restore claim.",
+      "previous_current_reference": {
+        "revision": "1c4c738846535141bed62b21e7bc056df2cff4e7",
+        "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "prior_completed_operations_record": "9bf48fc0d30641a48fc4ab3e3606780e4e236ce0",
+      "next_signal_at": "2026-12-23T13:30:00+09:00",
+      "next_planning_at": "2026-12-23T13:30:00+09:00",
+      "current_public": {
+        "source": "ba85acae05c6c9b3bf8ab2cc89aaa238f1ac2f39",
+        "checked_at": "2026-12-22T20:35:25.480847Z",
+        "release_raw_SHA256": "07f40dde2578156d5ccd1e92066af268990af943c71e34f9d50d9039a0fa2201",
+        "current_main_record_source": "1c4c738846535141bed62b21e7bc056df2cff4e7",
+        "active7_bytes": 98669,
+        "hard_headroom_bytes": 1331,
+        "above_98k_information_line_bytes": 669,
+        "generic_max_gzip_bytes": 99975,
+        "preseal_logical_bytes": 1094566072,
+        "including_seal_logical_bytes": 1096250048,
+        "initial_page_count": 102,
+        "initial_max_gzip_bytes": 69672,
+        "deferred_calendar_gzip_bytes": 39621,
+        "calendar_page_count": 30,
+        "cold_max_sealed_initial_plus_measured_calendar_gzip_bytes": 109293,
+        "publisher_source_cost_reused": true,
+        "new_native_budget_run": false,
+        "current_private_pair_fit_checked": false,
+        "cost_scope": "Exact ba85 publisher source cost and existing CI acceptance reused against fresh same-source seal. First current calendar bytes/gzip and sealed initial metadata arithmetic are separate; no new full native cold/guard/browser or private pair fit.",
+        "PDF_metadata_count": 461,
+        "reviews": 64,
+        "catalog": 126,
+        "physical_archive": 285,
+        "normal_new_logical_origins": 2
+      },
+      "canonical_private_correction_reference": {
+        "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
+        "pointer": "/verification/dawn_20261223",
+        "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md"
+      }
     }
   },
   "observation": {
-    "status": "evening_private_capacity_support_public_unchanged",
-    "period": "2026-12-22 KST evening current signal/private-capacity support",
-    "result": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 현재keep3 metadata는 같고 논리/광고bytes는 실효quota·다운로드·복원 근거가 아니다. 비공개2쌍 비용/정합성의 정본은 한영 연결 일감이며 다음12/23 05:30 새용량/보존 신호를 확인한다. 원실패입력 복구·비공개쌍 원격복원·과금은 미확인, 수동삭제/이전0이다.",
+    "status": "dawn_20261223_overnight_monitoring_forward_correction_only",
+    "period": "2026-12-23 KST dawn signal-only routine monitoring/forward correction",
+    "result": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신보존/피드백/보안 metadata의 실제조회는 이번 실행에, 전회 비공개 파생값 정정은 한영 일감 정본에 둔다. 새quota·remote/DB복원·이전/삭제·원실패입력 복구 완료는 주장하지 않는다. 다음13:30 용량/보존 신호·기존주간12/25/월간1/1을 유지한다.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -3391,7 +3437,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+    "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -3990,17 +4036,17 @@
     },
     "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 현재keep3 metadata는 같고 논리/광고bytes는 실효quota·다운로드·복원 근거가 아니다. 비공개2쌍 비용/정합성의 정본은 한영 연결 일감이며 다음12/23 05:30 새용량/보존 신호를 확인한다. 원실패입력 복구·비공개쌍 원격복원·과금은 미확인, 수동삭제/이전0이다.",
+  "next_action": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신보존/피드백/보안 metadata의 실제조회는 이번 실행에, 전회 비공개 파생값 정정은 한영 일감 정본에 둔다. 새quota·remote/DB복원·이전/삭제·원실패입력 복구 완료는 주장하지 않는다. 다음13:30 용량/보존 신호·기존주간12/25/월간1/1을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "current_public_capacity_observing",
-    "next_scheduled_step_at": "2026-12-23T05:30:00+09:00",
-    "next_review_at": "2026-12-23T05:30:00+09:00",
-    "scheduled_step": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 현재keep3 metadata는 같고 논리/광고bytes는 실효quota·다운로드·복원 근거가 아니다. 비공개2쌍 비용/정합성의 정본은 한영 연결 일감이며 다음12/23 05:30 새용량/보존 신호를 확인한다. 원실패입력 복구·비공개쌍 원격복원·과금은 미확인, 수동삭제/이전0이다.",
-    "replan_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
-    "replan_reason": "P1 한정 구현/전달의 기존 완료를 재사용하고 준비된FIFO 한영 비공개2쌍의 현재소스 비용/정합성을 이번주요과제로 배정했다. Admin은 읽기분류만 수행했으며 새source/admission일정·운영활성화는 만들지 않았다. 다음기존05:30에서 실제결과/소유를 잇는다.",
-    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+    "state": "overnight_monitoring_and_forward_metadata_correction",
+    "next_scheduled_step_at": "2026-12-23T13:30:00+09:00",
+    "next_review_at": "2026-12-23T13:30:00+09:00",
+    "scheduled_step": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신보존/피드백/보안 metadata의 실제조회는 이번 실행에, 전회 비공개 파생값 정정은 한영 일감 정본에 둔다. 새quota·remote/DB복원·이전/삭제·원실패입력 복구 완료는 주장하지 않는다. 다음13:30 용량/보존 신호·기존주간12/25/월간1/1을 유지한다.",
+    "replan_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
+    "replan_reason": "새벽은 정상 야간게시/운영 metadata·공유신호와 전회 파생값 정정/입력 인계의 읽기 후속이다. 구현/검사/재생성/발행은 반복하지 않았다. 다음기존13:30의 신호·정식·계획 범위를 구분하며 새source/admission 목표를 만들지 않는다.",
+    "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -4018,7 +4064,7 @@
     "current_footprint_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
     "monthly_public_restore_last_completed_at": "2026-12-01T05:05:27.108413+00:00",
     "next_monthly_review_existing_slot": "2027-01-01T13:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-23T05:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-23T13:30:00+09:00",
     "weekly_review_completed_at": "2026-12-18T04:34:03.960153+00:00",
     "next_weekly_review_at": "2026-12-25T13:30:00+09:00",
     "weekly_review_previous_missed_target": "2026-12-11T13:30:00+09:00",
@@ -4050,10 +4096,10 @@
     "operating_order": 0,
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
-    "current_scheduled_step_scope": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 현재keep3 metadata는 같고 논리/광고bytes는 실효quota·다운로드·복원 근거가 아니다. 비공개2쌍 비용/정합성의 정본은 한영 연결 일감이며 다음12/23 05:30 새용량/보존 신호를 확인한다. 원실패입력 복구·비공개쌍 원격복원·과금은 미확인, 수동삭제/이전0이다.",
+    "current_scheduled_step_scope": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신보존/피드백/보안 metadata의 실제조회는 이번 실행에, 전회 비공개 파생값 정정은 한영 일감 정본에 둔다. 새quota·remote/DB복원·이전/삭제·원실패입력 복구 완료는 주장하지 않는다. 다음13:30 용량/보존 신호·기존주간12/25/월간1/1을 유지한다.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
     "next_source_integration_scope": "Current bounded3e2 source/delivery is complete. Observe growth at the next existing slot; any further product/source integration is unassigned until a concrete next candidate is selected. This does not block prepared B1/Admin on all long-term P1 ideas.",
-    "current_scheduled_step_at": "2026-12-21T13:30:00+09:00",
+    "current_scheduled_step_at": "2026-12-23T05:30:00+09:00",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "next_step_provisional": true,
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
@@ -4072,7 +4118,7 @@
       "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-23T05:30:00+09:00",
+    "next_signal_review_at": "2026-12-23T13:30:00+09:00",
     "next_formal_review_at": "2026-12-22T13:30:00+09:00"
   },
   "history_refs": [

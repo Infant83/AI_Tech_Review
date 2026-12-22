@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 57,
+  "record_version": 58,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-22T10:26:27.512760Z",
+  "updated_at": "2026-12-22T20:45:40.325075Z",
   "status": "observing",
   "priority": "P1",
   "source": {
@@ -2512,13 +2512,59 @@
         "release_SHA256": "12470caf8a33110a29da1c4a8e9e3b40f5a85de09fcf6b7be230e2179b11dfc1"
       },
       "scope": "Private candidate costs are not current public costs, quota, restore or publication."
+    },
+    "dawn_20261223": {
+      "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
+      "scope": "Actual new current-public cost metadata is separate from the referenced dated private-pair derived correction; no new capacity test or quota/remote restore claim.",
+      "previous_current_reference": {
+        "revision": "1c4c738846535141bed62b21e7bc056df2cff4e7",
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "prior_completed_operations_record": "9bf48fc0d30641a48fc4ab3e3606780e4e236ce0",
+      "next_signal_at": "2026-12-23T13:30:00+09:00",
+      "next_planning_at": "2026-12-23T13:30:00+09:00",
+      "current_public": {
+        "source": "ba85acae05c6c9b3bf8ab2cc89aaa238f1ac2f39",
+        "checked_at": "2026-12-22T20:35:25.480847Z",
+        "release_raw_SHA256": "07f40dde2578156d5ccd1e92066af268990af943c71e34f9d50d9039a0fa2201",
+        "current_main_record_source": "1c4c738846535141bed62b21e7bc056df2cff4e7",
+        "active7_bytes": 98669,
+        "hard_headroom_bytes": 1331,
+        "above_98k_information_line_bytes": 669,
+        "generic_max_gzip_bytes": 99975,
+        "preseal_logical_bytes": 1094566072,
+        "including_seal_logical_bytes": 1096250048,
+        "initial_page_count": 102,
+        "initial_max_gzip_bytes": 69672,
+        "deferred_calendar_gzip_bytes": 39621,
+        "calendar_page_count": 30,
+        "cold_max_sealed_initial_plus_measured_calendar_gzip_bytes": 109293,
+        "publisher_source_cost_reused": true,
+        "new_native_budget_run": false,
+        "current_private_pair_fit_checked": false,
+        "cost_scope": "Exact ba85 publisher source cost and existing CI acceptance reused against fresh same-source seal. First current calendar bytes/gzip and sealed initial metadata arithmetic are separate; no new full native cold/guard/browser or private pair fit.",
+        "PDF_metadata_count": 461,
+        "reviews": 64,
+        "catalog": 126,
+        "physical_archive": 285,
+        "normal_new_logical_origins": 2
+      },
+      "canonical_private_correction_reference": {
+        "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
+        "pointer": "/verification/dawn_20261223",
+        "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md"
+      }
     }
   },
   "observation": {
-    "status": "evening_private_capacity_support_public_unchanged",
-    "period": "2026-12-22 KST evening current signal/private-capacity support",
+    "status": "dawn_20261223_overnight_monitoring_forward_correction_only",
+    "period": "2026-12-23 KST dawn signal-only routine monitoring/forward correction",
     "result_scope": "Normal-source evidence is separate from the pending feature checkpoint; no provider quota, phone/network speed or new English publication claim.",
-    "result": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
+    "result": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신 정상 게시의 기존 검증을 재사용하고 전회 비공개 후보 파생값 정정은 한영 일감의 새벽 정본을 참조한다. 새용량시험/검색구현/빌드0이며 사적후보 비용을 현재공개 비용으로 바꾸지 않는다. 다음13:30 성장/CI·공개 신호와 계획;100k 하드/98k 정보선·구판1–6/packet7/Worker5 및 장기P1을 유지한다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -2563,7 +2609,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
+    "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -2673,22 +2719,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
+  "next_action": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신 정상 게시의 기존 검증을 재사용하고 전회 비공개 후보 파생값 정정은 한영 일감의 새벽 정본을 참조한다. 새용량시험/검색구현/빌드0이며 사적후보 비용을 현재공개 비용으로 바꾸지 않는다. 다음13:30 성장/CI·공개 신호와 계획;100k 하드/98k 정보선·구판1–6/packet7/Worker5 및 장기P1을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "current_public_capacity_observing",
-    "current_scheduled_step_at": "2026-12-21T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-23T05:30:00+09:00",
-    "next_review_at": "2026-12-23T05:30:00+09:00",
+    "state": "overnight_monitoring_and_forward_metadata_correction",
+    "current_scheduled_step_at": "2026-12-23T05:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-23T13:30:00+09:00",
+    "next_review_at": "2026-12-23T13:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
-    "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
-    "replan_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
-    "replan_reason": "P1 한정 구현/전달의 기존 완료를 재사용하고 준비된FIFO 한영 비공개2쌍의 현재소스 비용/정합성을 이번주요과제로 배정했다. Admin은 읽기분류만 수행했으며 새source/admission일정·운영활성화는 만들지 않았다. 다음기존05:30에서 실제결과/소유를 잇는다.",
-    "next_planning_reassessment_at": "2026-12-23T05:30:00+09:00",
+    "scheduled_step": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신 정상 게시의 기존 검증을 재사용하고 전회 비공개 후보 파생값 정정은 한영 일감의 새벽 정본을 참조한다. 새용량시험/검색구현/빌드0이며 사적후보 비용을 현재공개 비용으로 바꾸지 않는다. 다음13:30 성장/CI·공개 신호와 계획;100k 하드/98k 정보선·구판1–6/packet7/Worker5 및 장기P1을 유지한다.",
+    "run_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
+    "replan_reference": "operations/runs/20261222T203120Z-8eac9081-c81b-4000-a7f8-a8873d5b2d4f.md",
+    "replan_reason": "새벽은 정상 야간게시/운영 metadata·공유신호와 전회 파생값 정정/입력 인계의 읽기 후속이다. 구현/검사/재생성/발행은 반복하지 않았다. 다음기존13:30의 신호·정식·계획 범위를 구분하며 새source/admission 목표를 만들지 않는다.",
+    "next_planning_reassessment_at": "2026-12-23T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "실제공개d08aad9d active7 98,364B/하드여유1,636B는 그대로다. 새 비공개2쌍의 비용/정합성 결과는 한영 연결 일감의 이번 실행 근거를 참조한다. 후보 비용을 공개 비용으로 바꾸지 않는다. 다음12/23 05:30 새 성장/CI·공개 관찰;100k 하드/98k 정보선·구판1–6/packet7/Worker5와 장기P1을 유지한다.",
+    "current_scheduled_step_scope": "현재 실제공개ba85acae active7 98,669B/하드여유1,331B다. 최신 정상 게시의 기존 검증을 재사용하고 전회 비공개 후보 파생값 정정은 한영 일감의 새벽 정본을 참조한다. 새용량시험/검색구현/빌드0이며 사적후보 비용을 현재공개 비용으로 바꾸지 않는다. 다음13:30 성장/CI·공개 신호와 계획;100k 하드/98k 정보선·구판1–6/packet7/Worker5 및 장기P1을 유지한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -2729,7 +2775,7 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-23T05:30:00+09:00"
+    "next_signal_review_at": "2026-12-23T13:30:00+09:00"
   },
   "historical_tuple_v2_acceptance_criteria": [
     "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",
