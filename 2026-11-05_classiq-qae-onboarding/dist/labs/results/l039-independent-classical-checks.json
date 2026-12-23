@@ -1,0 +1,74 @@
+{
+  "unit": "L039",
+  "status": "PASS",
+  "source_credit": "ATRL Classiq QAE L038 public reference integrals and L039 v1.0 pp. 4\u201316",
+  "scope": "Python standard-library calculation for fixed-nuclei HeH+ at 1.5 bohr in STO-3G",
+  "check_count": 31,
+  "checks": [
+    "Hermitian spatial Hamiltonian",
+    "Particle exchange symmetry",
+    "Singlet-triplet coupling 1",
+    "Singlet-triplet coupling 2",
+    "Singlet-triplet coupling 3",
+    "Total energy of level 1",
+    "Total spin squared of level 1",
+    "Total energy of level 2",
+    "Total spin squared of level 2",
+    "Total energy of level 3",
+    "Total spin squared of level 3",
+    "Total energy of level 4",
+    "Total spin squared of level 4",
+    "Triplet gap",
+    "First excited singlet gap",
+    "Gap shortfall from selecting the wrong sector",
+    "Triplet from the exchange integral",
+    "FCI correlation energy",
+    "Half-strength repulsion error at the RHF determinant",
+    "Unsigned orbital-permutation matrix error",
+    "Reordered mask for (0, 2)",
+    "Reordered sign for (0, 2)",
+    "Reordered mask for (1, 2)",
+    "Reordered sign for (1, 2)",
+    "Reordered mask for (0, 3)",
+    "Reordered sign for (0, 3)",
+    "Two-step annihilation starting at mode 0",
+    "Two-step annihilation starting at mode 2",
+    "Singlets from four spatial orbitals",
+    "Spin-squared variance of one open-shell determinant",
+    "Tutorial Hamiltonian spin commutator element"
+  ],
+  "observations": {
+    "levels_hartree_and_spin_squared": [
+      [
+        -2.8547950963640396,
+        0
+      ],
+      [
+        -2.0664813645592535,
+        2
+      ],
+      [
+        -1.8521632098984562,
+        0
+      ],
+      [
+        -0.5301463533366888,
+        0
+      ]
+    ],
+    "triplet_gap_hartree": 0.7883137318047861,
+    "first_excited_singlet_gap_hartree": 1.0026318864655834,
+    "wrong_spin_gap_shortfall_hartree": 0.2143181546607973,
+    "unsigned_permutation_matrix_error_hartree": 0.4270203529226396,
+    "nuclear_repulsion_hartree": 1.3333333333333333
+  },
+  "not_rerun": [
+    "producer source package",
+    "SCF or PySCF",
+    "Lean or Rocq",
+    "Classiq SDK",
+    "circuit synthesis or simulation",
+    "QPU",
+    "physical experiment"
+  ]
+}
