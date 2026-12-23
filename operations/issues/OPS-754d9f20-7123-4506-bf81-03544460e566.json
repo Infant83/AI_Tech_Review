@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-754d9f20-7123-4506-bf81-03544460e566",
   "uuid": "754d9f20-7123-4506-bf81-03544460e566",
-  "record_version": 12,
+  "record_version": 13,
   "title": "브리핑 원호의 한영 PDF 연결과 기존 주소·필기·알림 보존",
   "type": "bilingual_archive_pairing",
   "created_at": "2026-12-18T20:37:39.472614+00:00",
-  "updated_at": "2026-12-23T04:59:35.509555Z",
+  "updated_at": "2026-12-23T10:15:02.170747+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -1008,12 +1008,37 @@
         ],
         "scope": "Completed dated evidence, not current-public fit or a new replay."
       }
+    },
+    "evening_20261223": {
+      "run_reference": "operations/runs/20261223T093143Z-f7fe4d96-8a03-4d87-af13-8c7f6ea72d9e.md",
+      "content_base": "d867342723a4c724f2396860103d76c11e1ee9ea",
+      "current_public_reference": {
+        "source": "b7f117cf5dee6966a0ec4c71b0ae9fbca6baa643",
+        "primary_issue": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json"
+      },
+      "next_signal_at": "2026-12-24T05:30:00+09:00",
+      "next_formal_at": "2026-12-24T13:30:00+09:00",
+      "previous_current_reference": {
+        "revision": "d867342723a4c724f2396860103d76c11e1ee9ea",
+        "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "primary_P1_reference": {
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointer": "/verification/evening_20261223",
+        "run_reference": "operations/runs/20261223T093143Z-f7fe4d96-8a03-4d87-af13-8c7f6ea72d9e.md"
+      },
+      "technical_dependency_only": true,
+      "new_source_or_admission_target": false
     }
   },
   "observation": {
-    "status": "midday_20261223_source_API_only_actual_stages",
-    "period": "2026-12-23 KST midday formal planning/source API stages",
-    "result": "native seed-precheck 소스 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/범위를 실행에 둔다. First24 methods had0 failures/2 fixture errors. After the historical-registration fixture correction, the changed5 passed; the unaffected first18 legacy cases and reader binary guard were reused, with no full24 replay. Independent actual tiny2 passed separately. 현재 실제공개b7f117cf active7 99,554B/하드여유446B다. 원 v7 seed의 실제 search 검증을 선택하는 소스 API 한정 과제다. 비공개2쌍/한영 전체 완료·새영문 등록/게재·사이트 배포로 확대하지 않는다. 전회 R630f+d08 strict-adapter/Chrome/로컬복원·파생값 정정은 당시 근거로 보존하며 새입력 자동import0·편집부(AEDAUT) 권한을 유지한다. 두 파일 소스 인수를 마쳤으며 다음18:30은 주요 P1 용량 우선 검토다. Admin/신규한영import보다 먼저다.",
+    "status": "evening_20261223_P1_private_layout_not_adopted",
+    "period": "2026-12-23 KST evening actual P1 decision/signal only",
+    "result": "낮 native seed-precheck 도구 소스1f5b52d8·정확CI/인수는 완료 근거로 보존한다. 이번 검색 비공개layout 미채택은 새한영 후보fit/영문등록·게재 인수가 아니다. R630f+d08의 두쌍/strict-adapter/Chrome/로컬복원·새벽정정은 당시근거로 두고 재생성/import0·편집부(AEDAUT) 권한을 유지한다. 다음 기존12/24 05:30은 P1 용량을 먼저 확인하고 Admin/신규한영 입력·소유 검토는 그 뒤에 둔다. 정식 계획12/24 13:30·새source/admission목표 없음·편집부(AEDAUT) 권한을 유지한다.",
     "evening_20261219_delta": {
       "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
       "full_API_completed_at": "2026-12-19T09:28:51.609144Z",
@@ -1060,29 +1085,29 @@
     "execution_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
     "result": "아직 새 배포가 없어 롤백/실제 복구는 미실시다. 후보는 기존 단일 경로·최신 공개본/원 bytes·복구 사본을 결속하며 개인 DB 복원과 구분한다."
   },
-  "next_action": "native seed-precheck 소스 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/범위를 실행에 둔다. First24 methods had0 failures/2 fixture errors. After the historical-registration fixture correction, the changed5 passed; the unaffected first18 legacy cases and reader binary guard were reused, with no full24 replay. Independent actual tiny2 passed separately. 현재 실제공개b7f117cf active7 99,554B/하드여유446B다. 원 v7 seed의 실제 search 검증을 선택하는 소스 API 한정 과제다. 비공개2쌍/한영 전체 완료·새영문 등록/게재·사이트 배포로 확대하지 않는다. 전회 R630f+d08 strict-adapter/Chrome/로컬복원·파생값 정정은 당시 근거로 보존하며 새입력 자동import0·편집부(AEDAUT) 권한을 유지한다. 두 파일 소스 인수를 마쳤으며 다음18:30은 주요 P1 용량 우선 검토다. Admin/신규한영import보다 먼저다.",
+  "next_action": "낮 native seed-precheck 도구 소스1f5b52d8·정확CI/인수는 완료 근거로 보존한다. 이번 검색 비공개layout 미채택은 새한영 후보fit/영문등록·게재 인수가 아니다. R630f+d08의 두쌍/strict-adapter/Chrome/로컬복원·새벽정정은 당시근거로 두고 재생성/import0·편집부(AEDAUT) 권한을 유지한다. 다음 기존12/24 05:30은 P1 용량을 먼저 확인하고 Admin/신규한영 입력·소유 검토는 그 뒤에 둔다. 정식 계획12/24 13:30·새source/admission목표 없음·편집부(AEDAUT) 권한을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "native_seed_precheck_source_only_actual_stage_followup",
+    "state": "P1_private_layout_no_adoption_next_existing_dawn",
     "operating_order": 1,
-    "next_scheduled_step_at": "2026-12-23T18:30:00+09:00",
-    "next_review_at": "2026-12-23T18:30:00+09:00",
-    "next_planning_reassessment_at": "2026-12-23T18:30:00+09:00",
-    "next_scope_independent_review_target": "2026-12-23T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-24T05:30:00+09:00",
+    "next_review_at": "2026-12-24T05:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-24T05:30:00+09:00",
+    "next_scope_independent_review_target": "2026-12-24T05:30:00+09:00",
     "next_source_integration_target": null,
     "next_step_provisional": true,
-    "scheduled_step": "native seed-precheck 소스 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/범위를 실행에 둔다. First24 methods had0 failures/2 fixture errors. After the historical-registration fixture correction, the changed5 passed; the unaffected first18 legacy cases and reader binary guard were reused, with no full24 replay. Independent actual tiny2 passed separately. 현재 실제공개b7f117cf active7 99,554B/하드여유446B다. 원 v7 seed의 실제 search 검증을 선택하는 소스 API 한정 과제다. 비공개2쌍/한영 전체 완료·새영문 등록/게재·사이트 배포로 확대하지 않는다. 전회 R630f+d08 strict-adapter/Chrome/로컬복원·파생값 정정은 당시 근거로 보존하며 새입력 자동import0·편집부(AEDAUT) 권한을 유지한다. 두 파일 소스 인수를 마쳤으며 다음18:30은 주요 P1 용량 우선 검토다. Admin/신규한영import보다 먼저다.",
-    "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
-    "replan_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
-    "replan_reason": "실제13:30 정식 계획의 초기 비용미확인과 이후 같은소스 정상CI 비용 보충근거를 구분한다. 두 파일 소스 인수를 마쳤으며 다음18:30은 주요 P1 용량 우선 검토다. Admin/신규한영import보다 먼저다. 하드/cold실패 판정이나100k완화가 아니며 구현/검증/CI/인수 실제근거와12/24 13:30 정식계획·편집부 권한을 보존한다.",
-    "current_scheduled_step_at": "2026-12-23T13:30:00+09:00",
+    "scheduled_step": "낮 native seed-precheck 도구 소스1f5b52d8·정확CI/인수는 완료 근거로 보존한다. 이번 검색 비공개layout 미채택은 새한영 후보fit/영문등록·게재 인수가 아니다. R630f+d08의 두쌍/strict-adapter/Chrome/로컬복원·새벽정정은 당시근거로 두고 재생성/import0·편집부(AEDAUT) 권한을 유지한다. 다음 기존12/24 05:30은 P1 용량을 먼저 확인하고 Admin/신규한영 입력·소유 검토는 그 뒤에 둔다. 정식 계획12/24 13:30·새source/admission목표 없음·편집부(AEDAUT) 권한을 유지한다.",
+    "run_reference": "operations/runs/20261223T093143Z-f7fe4d96-8a03-4d87-af13-8c7f6ea72d9e.md",
+    "replan_reference": "operations/runs/20261223T093143Z-f7fe4d96-8a03-4d87-af13-8c7f6ea72d9e.md",
+    "replan_reason": "순276B 한정실측과 미수행검증/미채택을 구분해 다음기존05:30 주요P1을 유지한다.13관찰의 정식12/24 13:30·원권한/null과 Admin/신규한영 뒤순서·새source/admission목표없음을 보존한다.",
+    "current_scheduled_step_at": "2026-12-23T18:30:00+09:00",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
     "scope_independent_review_completed_at": "2026-12-19T05:42:03.222378Z",
     "next_source_integration_scope": "DQE product/source date remains unassigned pending its specific edition/page-role/route/note contract and a safe FIFO slot. Static review is recorded; existing verified DRB/DQB/independent lecture support stays available without a new general approval gate.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
-    "current_scheduled_step_scope": "native seed-precheck 소스 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/범위를 실행에 둔다. First24 methods had0 failures/2 fixture errors. After the historical-registration fixture correction, the changed5 passed; the unaffected first18 legacy cases and reader binary guard were reused, with no full24 replay. Independent actual tiny2 passed separately. 현재 실제공개b7f117cf active7 99,554B/하드여유446B다. 원 v7 seed의 실제 search 검증을 선택하는 소스 API 한정 과제다. 비공개2쌍/한영 전체 완료·새영문 등록/게재·사이트 배포로 확대하지 않는다. 전회 R630f+d08 strict-adapter/Chrome/로컬복원·파생값 정정은 당시 근거로 보존하며 새입력 자동import0·편집부(AEDAUT) 권한을 유지한다. 두 파일 소스 인수를 마쳤으며 다음18:30은 주요 P1 용량 우선 검토다. Admin/신규한영import보다 먼저다.",
+    "current_scheduled_step_scope": "낮 native seed-precheck 도구 소스1f5b52d8·정확CI/인수는 완료 근거로 보존한다. 이번 검색 비공개layout 미채택은 새한영 후보fit/영문등록·게재 인수가 아니다. R630f+d08의 두쌍/strict-adapter/Chrome/로컬복원·새벽정정은 당시근거로 두고 재생성/import0·편집부(AEDAUT) 권한을 유지한다. 다음 기존12/24 05:30은 P1 용량을 먼저 확인하고 Admin/신규한영 입력·소유 검토는 그 뒤에 둔다. 정식 계획12/24 13:30·새source/admission목표 없음·편집부(AEDAUT) 권한을 유지한다.",
     "previous_current_schedule_before_20261220_evening": {
       "revision": "6e928ddf32fc7e6cc1aeb1e2ebd7f419f938ad93",
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
@@ -1099,7 +1124,7 @@
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-23T18:30:00+09:00",
-    "next_scope_independent_review_scope": "Existing18:30 support/owner/actual API-stage followup only; primaryP1capacity precedes new bilingual imports/Admin. Completed source validation/integration clocks stay actual; no new source/admission or publication commitment."
+    "next_signal_review_at": "2026-12-24T05:30:00+09:00",
+    "next_scope_independent_review_scope": "P1 이후 소유/입력/의존의 기존05:30 후속만 검토한다. 완료한 낮API/이전사적쌍 재검사와 새source/admission·게재 목표는 배정하지 않는다."
   }
 }
