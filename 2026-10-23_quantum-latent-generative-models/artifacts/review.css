@@ -10,3 +10,12 @@
 figure img.figure-mobile{display:none}
 @media screen and (max-width:650px){figure img.figure-desktop{display:none}figure img.figure-mobile{display:block}}
 @media print{figure img.figure-mobile{display:none!important}figure img.figure-desktop{display:block!important}}
+.citation{font-size:.88em}
+.references li{scroll-margin-top:1.5em;overflow-wrap:anywhere}
+.references li:target{background:#e0f2eb}
+@media print{
+ .references li,.authoring-disclosure dl>div{break-inside:avoid}
+ .references li{margin-bottom:6pt}
+ .authoring-disclosure{break-inside:auto}
+ .authoring-disclosure h2{break-after:avoid}
+}

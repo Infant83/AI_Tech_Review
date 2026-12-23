@@ -64,3 +64,7 @@ Published the [Korean review](https://infant83.github.io/AI_Tech_Review/reviews/
 Both canonical language URLs returned HTTP 200 and matched the local pages. All 43 checked deployed files—including full review assets, both PDFs, archive copies, the hub and catalogs—matched their reviewed local SHA256 values. The unrelated video-pilot work was excluded from this publication.
 
 Live Chrome inspection also passed for both languages at 1440×1000 and 390×844. Titles, the cover and every image loaded; all four mobile figure variants were selected correctly. Korean → English → Korean navigation and both PDF links worked. Document overflow, page errors and console errors/warnings were zero. QA screenshots and detailed records remain in ignored temporary storage.
+
+## 2026-12-24 한영 개정
+
+표 4에서 유효하고 서로 다른 그래프의 증가분 642개와 훈련 집합에 없던 그래프의 증가분 316개를 구분했다. 부록 H에서는 학습 조건과 회로가 모두 달랐다. 초판 CPU 예제의 저장 좌표를 다시 집계했다. 장치 실험이나 재학습은 하지 않았다. 최초 인용순으로 14건을 배열하고 원저자와 정식 서지를 연결했다. [개정판 역할별 모델 기록](artifacts/ai-model-provenance-20261224.json)은 최초 작성 이력과 구분한다. 표지와 도표, 수식의 과학적 의미은 유지했다.
