@@ -10,6 +10,143 @@ from unittest.mock import patch
 
 from scripts import prepare_publication as prepare
 from scripts import publish_public_site as publisher
+from scripts import reader_engagement_publish as reader
+from scripts import site_search
+
+
+class PreparePublicationBinarySeedTests(unittest.TestCase):
+    """Exercise the real pre-copy validator, without the legacy fixture's mock."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.source = self.root / "site"
+        self.output = self.root / "candidate"
+        self.packet = self.source / "assets/search-records-v7.bin"
+        self.stack = ExitStack()
+        self.addCleanup(self.stack.close)
+        for name, value in (("ROOT", self.root), ("SITE_DIR", self.source),
+                            ("REVIEWS_DIR", self.source / "reviews"),
+                            ("ASSETS_DIR", self.source / "assets"), ("REVIEWS", ())):
+            self.stack.enter_context(patch.object(publisher, name, value))
+        self.real_validator = reader.validate_public_artifact
+        self.real_search_validator = site_search.validate_search
+        self.precheck_results = []
+
+    def seed(self, *, binary=True):
+        from scripts.publication_intent import source_digest
+        from scripts.review_registry import load_review_registry
+
+        self.source.mkdir()
+        registered = publisher.PublicReview(folder="2026-11-07_seed-fixture", title="Seed fixture",
+            subtitle="Small seed", date="2026-11-07", updated="2026-11-07",
+            category="AI", tags=(), summary="Public fixture")
+        review = {"folder": registered.folder, "href": "reviews/" + registered.folder + "/index.html",
+                  "title": registered.title, "date": registered.date, "summary": registered.summary,
+                  "subtitle": registered.subtitle, "category": registered.category, "tags": [],
+                  "translations": [], "assets": []}
+        (self.source / "manifest.json").write_text(json.dumps([review]))
+        (self.source / "archive-manifest.json").write_text(json.dumps({"documents": []}))
+        page = self.source / review["href"]
+        page.parent.mkdir(parents=True)
+        page.write_text("<html><head><title>Seed fixture</title></head><body>Original</body></html>")
+        dist = self.root / registered.folder / "dist"
+        dist.mkdir(parents=True)
+        (dist / "index.html").write_bytes(page.read_bytes())
+        registrations = self.root / "publication/reviews"
+        registrations.mkdir(parents=True)
+        (registrations / (registered.folder + ".json")).write_text(json.dumps({
+            "version": 1, "source_sha256": source_digest(dist), "review": asdict(registered)}))
+        reviews = load_review_registry(registrations, publisher.PublicReview,
+                                       publisher.PublicTranslation, publisher.PublicAgent)
+        self.stack.enter_context(patch.object(publisher, "REVIEWS", reviews))
+        search = site_search.search_form() + site_search.search_script() if binary else ""
+        (self.source / "index.html").write_text("<html><head></head><body>" + search + "</body></html>")
+        frontend = self.root / "frontend"
+        frontend.mkdir()
+        for name in reader.ASSETS:
+            (frontend / name).write_text("asset " + name)
+        if binary:
+            # Real current packet, frozen transports, runtime and source pins.
+            site_search.build_search(self.source)
+        # Bind recency after search has stamped the initial page's descriptors.
+        reader.enrich_site(self.source, revision="a" * 40, frontend_dir=frontend)
+
+    def precheck(self, site, **options):
+        self.assertFalse(self.output.exists())
+        result = self.real_validator(site, **options)
+        self.precheck_results.append(result)
+        return result
+
+    def update_manifest_hash(self, name):
+        path = self.source / "assets/search-assets.json"
+        manifest = json.loads(path.read_text())
+        manifest["files"][name] = hashlib.sha256((self.source / "assets" / name).read_bytes()).hexdigest()
+        path.write_text(json.dumps(manifest))
+
+    def assert_rejected_before_copy(self, message=None):
+        packet = self.packet.read_bytes()
+        with patch.object(prepare, "validate_public_artifact", side_effect=self.precheck) as artifact, \
+                patch.object(site_search, "validate_search", wraps=self.real_search_validator) as search, \
+                patch.object(publisher, "main", return_value=0) as build:
+            assertion = self.assertRaisesRegex(ValueError, message) if message else self.assertRaises(ValueError)
+            with assertion:
+                prepare.prepare_candidate(self.output, revision="a" * 40)
+        artifact.assert_called_once_with(self.source, verify_search=True, verify_reader_source=False)
+        search.assert_called_once_with(self.source)
+        build.assert_not_called()
+        self.assertFalse(self.output.exists())
+        self.assertEqual(self.packet.read_bytes(), packet)
+
+    def test_current_binary_seed_passes_real_search_validation_before_copy(self):
+        self.seed()
+        packet = self.packet.read_bytes()
+        with patch.object(prepare, "validate_public_artifact", side_effect=self.precheck) as artifact, \
+                patch.object(site_search, "validate_search", wraps=self.real_search_validator) as search, \
+                patch.object(publisher, "main", return_value=0) as build:
+            report = prepare.prepare_candidate(self.output, revision="a" * 40)
+        artifact.assert_called_once_with(self.source, verify_search=True, verify_reader_source=False)
+        search.assert_called_once_with(self.source)
+        build.assert_called_once()
+        self.assertEqual(self.precheck_results[0]["articles"], 1)
+        self.assertGreater(self.precheck_results[0]["validated_files"], 0)
+        self.assertTrue(report["comparison"]["structural_ok"])
+        self.assertEqual((self.output / "site/assets/search-records-v7.bin").read_bytes(), packet)
+
+    def test_corrupted_binary_packet_is_rejected_before_copy(self):
+        self.seed()
+        raw = self.packet.read_bytes()
+        self.packet.write_bytes(bytes([raw[0] ^ 1]) + raw[1:])
+        # A matching outer checksum cannot replace the real packet validation.
+        self.update_manifest_hash(self.packet.name)
+        self.assert_rejected_before_copy()
+
+    def test_self_consistent_seed_asset_must_still_match_current_source_before_copy(self):
+        self.seed()
+        name = "site-search-runtime-v7.js"
+        asset = self.source / "assets" / name
+        asset.write_bytes(asset.read_bytes() + b"\n// mixed seed fixture\n")
+        self.update_manifest_hash(name)
+        self.assert_rejected_before_copy("search asset differs from source")
+
+    def test_verified_binary_seed_does_not_admit_another_binary_path(self):
+        self.seed()
+        (self.source / "assets/other.bin").write_bytes(b"unregistered binary fixture")
+        self.assert_rejected_before_copy("Unapproved public file type")
+
+    def test_nonbinary_seed_keeps_real_legacy_precheck_and_candidate_behavior(self):
+        self.seed(binary=False)
+        with patch.object(prepare, "validate_public_artifact", side_effect=self.precheck) as artifact, \
+                patch.object(site_search, "validate_search", wraps=self.real_search_validator) as search, \
+                patch.object(publisher, "main", return_value=0) as build:
+            report = prepare.prepare_candidate(self.output, revision="a" * 40)
+        artifact.assert_called_once_with(self.source, verify_search=False, verify_reader_source=False)
+        search.assert_not_called()
+        build.assert_called_once()
+        self.assertEqual(self.precheck_results[0]["articles"], 1)
+        self.assertTrue(report["comparison"]["structural_ok"])
+        self.assertFalse((self.output / "site/assets/search-records-v7.bin").exists())
 
 
 class PreparePublicationTests(unittest.TestCase):

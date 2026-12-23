@@ -117,7 +117,10 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
     output.parent.mkdir(parents=True, exist_ok=True)
     with publication_lock(publisher.ROOT / "archive" / ".publication.lock"):
         # Validate before copying so symlinks/private assets cannot enter staging.
-        validate_public_artifact(source_site, verify_search=False, verify_reader_source=False)
+        # Legacy seeds can predate current search sources. A binary seed must
+        # pass the real search validator before its exact packet is admitted.
+        verify_seed_search = (source_site / "assets/search-records-v7.bin").exists()
+        validate_public_artifact(source_site, verify_search=verify_seed_search, verify_reader_source=False)
         baseline = read_json(baseline_snapshot) if baseline_snapshot is not None else capture_site(baseline_site)
         if baseline_snapshot is not None:
             prior_updates = read_baseline_updates(baseline_snapshot, baseline)
