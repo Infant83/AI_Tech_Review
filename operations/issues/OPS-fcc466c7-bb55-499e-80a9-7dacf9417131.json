@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 116,
+  "record_version": 117,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-24T09:55:45.717911+00:00",
+  "updated_at": "2026-12-24T21:27:11.294889+00:00",
   "status": "in_progress",
   "priority": "P1",
   "source": {
@@ -2970,12 +2970,41 @@
         "effective_quota_usage_remote_DB_restore": "UNCONFIRMED",
         "migration_or_delete": false
       }
+    },
+    "dawn_20261225": {
+      "run_reference": "operations/runs/20261224T203218Z-fccbf46c-3d66-4dac-93bb-b0d572d72e94.md",
+      "content_base": "d84f8aa3ea6dfff1c6e9eabf5cbc1d3178e51484",
+      "source_integration_parent": "be1619349550990ec309b7364ba57dbb9f5625e3",
+      "previous_current_reference": {
+        "revision": "d84f8aa3ea6dfff1c6e9eabf5cbc1d3178e51484",
+        "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "next_signal_at": "2026-12-25T13:30:00+09:00",
+      "next_formal_at": "2026-12-25T13:30:00+09:00",
+      "primary_P1_reference": {
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointer": "/verification/dawn_20261225",
+        "run_reference": "operations/runs/20261224T203218Z-fccbf46c-3d66-4dac-93bb-b0d572d72e94.md"
+      },
+      "technical_dependency_only": true,
+      "new_implementation_admission_activation_publication_promise": false,
+      "current_public_retention_metadata": {
+        "PDF_metadata_count": 477,
+        "including_seal_logical_bytes": 1112886987,
+        "provider_displayed_keep3_metadata_bytes": 2987661462,
+        "effective_quota_usage_remote_DB_restore": "UNCONFIRMED",
+        "migration_or_delete": false
+      }
     }
   },
   "observation": {
-    "status": "evening_20261224_contract_reviewed_no_product_activation",
-    "period": "2026-12-24 KST evening actual design review and signal only",
-    "result": "현재 실제공개366179b5 active7 99,962B/하드여유38B·원100k/cold통과는 그대로다.  공개474PDF/봉인포함 논리1,104,168,450B와 공급자 표시 keep3 메타데이터 합2,977,828,933B는 동일하다. 계약의 새경로·원7보존·완성closure 비용과 query 경계를 검색 정본에 연결하며 실효quota/사용량·remote/개인DB복원·삭제 근거로 확대하지 않는다. 원본/필기·주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 05:30은 실제소스/진행을 확인한 뒤 HTTP/controller/publisher/D1과 분리한 순수13필드 query snapshot/oracle·작은 독립 합성fixture 경계를 이어간다.13:30 독립검토는 준비된 경우이며 정식13관찰/주간검토와 함께한다.18:30은 검증된 후보의 통합판단만 가능하며 admission/활성화/게재 완료 약속은 없다. Admin/신규한영 소유·입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
+    "status": "dawn_20261225_actual_source_checkpoint_and_headroom7_risk",
+    "period": "2026-12-25 KST dawn actual source-only delivery and signal only",
+    "result": "현재 실제공개9a361f2f active7·generic 99,993B/하드여유7B(3661 대비31B 증가)이며 원100k/cold는 통과했다. 공개 장애로 확정하지 않고 P1 성장 위험을 우선한다. 공개477PDF/봉인포함 논리1,112,886,987B·공급자 표시 keep3 메타데이터2,987,661,462B를 실제 정상근거로 확인했다. 용량표시와 실효quota/원격·개인DB복원은 별개다. 순수13필드 query snapshot/oracle·독립 합성fixture 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/근거를 실행에 구분한다. 소스기반 검증은 용량절감·서비스 활성화·사적쌍fit·게재 완료 근거가 아니다. 주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 13:30은 실제 현재소스/CI·공개 게이트를 먼저 확인하고, 닫힌 경우에만 기존14,051B byte 산출물을 재사용하는 비공개 S별도snapshot 1개 후보의 전체4자원·새경로/구판cutover 비용·복구 가능성 범위를 잇는다. 689B는 당시3661 기준 gross 모형이며 현재 절감/fit이 아니다. L공유최신/S별도snapshot 및 정적인덱스A/WorkerB의 실제운영 선택은 미확정이다. 같은13:30 정식13관찰·주간 검토는 아직 수행하지 않았다.18:30은 검증된 후보의 통합판단만 가능하며 활성화/게재 완료 약속은 없다. Admin/비공개영문11입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -3598,7 +3627,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261224T093318Z-13199452-7ad1-410b-9976-4179acae2b98.md",
+    "run_reference": "operations/runs/20261224T203218Z-fccbf46c-3d66-4dac-93bb-b0d572d72e94.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -4133,7 +4162,7 @@
         "/verification/status"
       ]
     },
-    "result_scope": "Actual concrete technical design/static independent review and signal only; no product/native/model/source/behavioral/CI/publication/adoption acceptance. Prior actualformal13 and finite models remain dated.",
+    "result_scope": "Actual local/independent/exact featureCI/source-main statuses and clocks are distinct. No production profile/service activation, capacity saving, privatepair currentfit or bilingual/publication closure. Formal13/weekly remains scheduled13:30, not done05:30.",
     "evening_20261219_delta": {
       "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
       "full_API_completed_at": "2026-12-19T09:28:51.609144Z",
@@ -4197,17 +4226,17 @@
     },
     "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "현재 실제공개366179b5 active7 99,962B/하드여유38B·원100k/cold통과는 그대로다.  공개474PDF/봉인포함 논리1,104,168,450B와 공급자 표시 keep3 메타데이터 합2,977,828,933B는 동일하다. 계약의 새경로·원7보존·완성closure 비용과 query 경계를 검색 정본에 연결하며 실효quota/사용량·remote/개인DB복원·삭제 근거로 확대하지 않는다. 원본/필기·주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 05:30은 실제소스/진행을 확인한 뒤 HTTP/controller/publisher/D1과 분리한 순수13필드 query snapshot/oracle·작은 독립 합성fixture 경계를 이어간다.13:30 독립검토는 준비된 경우이며 정식13관찰/주간검토와 함께한다.18:30은 검증된 후보의 통합판단만 가능하며 admission/활성화/게재 완료 약속은 없다. Admin/신규한영 소유·입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
+  "next_action": "현재 실제공개9a361f2f active7·generic 99,993B/하드여유7B(3661 대비31B 증가)이며 원100k/cold는 통과했다. 공개 장애로 확정하지 않고 P1 성장 위험을 우선한다. 공개477PDF/봉인포함 논리1,112,886,987B·공급자 표시 keep3 메타데이터2,987,661,462B를 실제 정상근거로 확인했다. 용량표시와 실효quota/원격·개인DB복원은 별개다. 순수13필드 query snapshot/oracle·독립 합성fixture 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/근거를 실행에 구분한다. 소스기반 검증은 용량절감·서비스 활성화·사적쌍fit·게재 완료 근거가 아니다. 주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 13:30은 실제 현재소스/CI·공개 게이트를 먼저 확인하고, 닫힌 경우에만 기존14,051B byte 산출물을 재사용하는 비공개 S별도snapshot 1개 후보의 전체4자원·새경로/구판cutover 비용·복구 가능성 범위를 잇는다. 689B는 당시3661 기준 gross 모형이며 현재 절감/fit이 아니다. L공유최신/S별도snapshot 및 정적인덱스A/WorkerB의 실제운영 선택은 미확정이다. 같은13:30 정식13관찰·주간 검토는 아직 수행하지 않았다.18:30은 검증된 후보의 통합판단만 가능하며 활성화/게재 완료 약속은 없다. Admin/비공개영문11입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "P1_contract_reviewed_next_existing_pure_query_fixture_boundary",
-    "next_scheduled_step_at": "2026-12-25T05:30:00+09:00",
-    "next_review_at": "2026-12-25T05:30:00+09:00",
-    "scheduled_step": "현재 실제공개366179b5 active7 99,962B/하드여유38B·원100k/cold통과는 그대로다.  공개474PDF/봉인포함 논리1,104,168,450B와 공급자 표시 keep3 메타데이터 합2,977,828,933B는 동일하다. 계약의 새경로·원7보존·완성closure 비용과 query 경계를 검색 정본에 연결하며 실효quota/사용량·remote/개인DB복원·삭제 근거로 확대하지 않는다. 원본/필기·주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 05:30은 실제소스/진행을 확인한 뒤 HTTP/controller/publisher/D1과 분리한 순수13필드 query snapshot/oracle·작은 독립 합성fixture 경계를 이어간다.13:30 독립검토는 준비된 경우이며 정식13관찰/주간검토와 함께한다.18:30은 검증된 후보의 통합판단만 가능하며 admission/활성화/게재 완료 약속은 없다. Admin/신규한영 소유·입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
-    "replan_reference": "operations/runs/20261224T093318Z-13199452-7ad1-410b-9976-4179acae2b98.md",
-    "replan_reason": "실제 새전달/질의 계약·역사6/현재7 문구정정의 독립검토와 구현/배포 미수행을 구분한다. 다음기존05:30은 순수query snapshot/oracle 합성fixture 경계/실제소스게이트,13:30은 준비때독립+정식13관찰/주간,18:30은 검증때통합판단이다. P1뒤 Admin/신규한영·원권한/null과 새admission/활성화/게재완료약속없음을 보존한다.",
-    "run_reference": "operations/runs/20261224T093318Z-13199452-7ad1-410b-9976-4179acae2b98.md",
+    "state": "P1_actual_source_gate_then_one_private_S_fullcost_cutover_scope",
+    "next_scheduled_step_at": "2026-12-25T13:30:00+09:00",
+    "next_review_at": "2026-12-25T13:30:00+09:00",
+    "scheduled_step": "현재 실제공개9a361f2f active7·generic 99,993B/하드여유7B(3661 대비31B 증가)이며 원100k/cold는 통과했다. 공개 장애로 확정하지 않고 P1 성장 위험을 우선한다. 공개477PDF/봉인포함 논리1,112,886,987B·공급자 표시 keep3 메타데이터2,987,661,462B를 실제 정상근거로 확인했다. 용량표시와 실효quota/원격·개인DB복원은 별개다. 순수13필드 query snapshot/oracle·독립 합성fixture 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/근거를 실행에 구분한다. 소스기반 검증은 용량절감·서비스 활성화·사적쌍fit·게재 완료 근거가 아니다. 주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 13:30은 실제 현재소스/CI·공개 게이트를 먼저 확인하고, 닫힌 경우에만 기존14,051B byte 산출물을 재사용하는 비공개 S별도snapshot 1개 후보의 전체4자원·새경로/구판cutover 비용·복구 가능성 범위를 잇는다. 689B는 당시3661 기준 gross 모형이며 현재 절감/fit이 아니다. L공유최신/S별도snapshot 및 정적인덱스A/WorkerB의 실제운영 선택은 미확정이다. 같은13:30 정식13관찰·주간 검토는 아직 수행하지 않았다.18:30은 검증된 후보의 통합판단만 가능하며 활성화/게재 완료 약속은 없다. Admin/비공개영문11입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
+    "replan_reference": "operations/runs/20261224T203218Z-fccbf46c-3d66-4dac-93bb-b0d572d72e94.md",
+    "replan_reason": "현재공개99,993B/여유7B와 새순수query 소스의 실제구현·검증·exactCI·인수를 구분한다.13:30은 현재게이트먼저/닫히면기존byte재사용 비공개S한후보 전체cost·cutover, 정식13관찰·주간도해당시각이다. 운영S/A/B미선택·용량절감/게재약속없음·Admin/영문11뒤·원null/권한을보존한다.",
+    "run_reference": "operations/runs/20261224T203218Z-fccbf46c-3d66-4dac-93bb-b0d572d72e94.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -4257,10 +4286,10 @@
     "operating_order": 0,
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
-    "current_scheduled_step_scope": "현재 실제공개366179b5 active7 99,962B/하드여유38B·원100k/cold통과는 그대로다.  공개474PDF/봉인포함 논리1,104,168,450B와 공급자 표시 keep3 메타데이터 합2,977,828,933B는 동일하다. 계약의 새경로·원7보존·완성closure 비용과 query 경계를 검색 정본에 연결하며 실효quota/사용량·remote/개인DB복원·삭제 근거로 확대하지 않는다. 원본/필기·주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 05:30은 실제소스/진행을 확인한 뒤 HTTP/controller/publisher/D1과 분리한 순수13필드 query snapshot/oracle·작은 독립 합성fixture 경계를 이어간다.13:30 독립검토는 준비된 경우이며 정식13관찰/주간검토와 함께한다.18:30은 검증된 후보의 통합판단만 가능하며 admission/활성화/게재 완료 약속은 없다. Admin/신규한영 소유·입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
+    "current_scheduled_step_scope": "현재 실제공개9a361f2f active7·generic 99,993B/하드여유7B(3661 대비31B 증가)이며 원100k/cold는 통과했다. 공개 장애로 확정하지 않고 P1 성장 위험을 우선한다. 공개477PDF/봉인포함 논리1,112,886,987B·공급자 표시 keep3 메타데이터2,987,661,462B를 실제 정상근거로 확인했다. 용량표시와 실효quota/원격·개인DB복원은 별개다. 순수13필드 query snapshot/oracle·독립 합성fixture 한정 후속은 구현:PASS·로컬검증:PASS·독립검증:PASS·정확소스CI:PASS·소스인수:PASS이며 각 실제시각/근거를 실행에 구분한다. 소스기반 검증은 용량절감·서비스 활성화·사적쌍fit·게재 완료 근거가 아니다. 주간12/25·월간1/1·이전/삭제0을 유지한다. 다음 기존12/25 13:30은 실제 현재소스/CI·공개 게이트를 먼저 확인하고, 닫힌 경우에만 기존14,051B byte 산출물을 재사용하는 비공개 S별도snapshot 1개 후보의 전체4자원·새경로/구판cutover 비용·복구 가능성 범위를 잇는다. 689B는 당시3661 기준 gross 모형이며 현재 절감/fit이 아니다. L공유최신/S별도snapshot 및 정적인덱스A/WorkerB의 실제운영 선택은 미확정이다. 같은13:30 정식13관찰·주간 검토는 아직 수행하지 않았다.18:30은 검증된 후보의 통합판단만 가능하며 활성화/게재 완료 약속은 없다. Admin/비공개영문11입력은 P1뒤이고 편집부(AEDAUT) 권한을 유지한다.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
     "next_source_integration_scope": "Current bounded3e2 source/delivery is complete. Observe growth at the next existing slot; any further product/source integration is unassigned until a concrete next candidate is selected. This does not block prepared B1/Admin on all long-term P1 ideas.",
-    "current_scheduled_step_at": "2026-12-24T18:30:00+09:00",
+    "current_scheduled_step_at": "2026-12-25T05:30:00+09:00",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "next_step_provisional": true,
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
@@ -4279,7 +4308,7 @@
       "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-25T05:30:00+09:00",
+    "next_signal_review_at": "2026-12-25T13:30:00+09:00",
     "next_formal_review_at": "2026-12-25T13:30:00+09:00"
   },
   "history_refs": [
