@@ -1,0 +1,88 @@
+{
+  "unit": "L040",
+  "status": "PASS",
+  "numerical_input_credit": "https://infant83.io/AI_Tech_Review/lectures/classiq-qae-onboarding/labs/recompute_l039.py",
+  "scope": "Independent classical calculation from archived L039 integrals for fixed-nuclei HeH+ at 1.5 bohr in STO-3G. Energies include nuclear repulsion once; Pauli coefficients are electronic.",
+  "check_count": 21,
+  "checks": [
+    "The Fock matrix is real symmetric",
+    "The Fock matrix preserves both spin populations",
+    "The N=0 through N=4 sectors have dimensions 1, 4, 6, 4, 1",
+    "The five sector minima match the lecture table",
+    "The global minimum belongs to the wrong charge sector",
+    "The stated reduced basis has masks 10, 9, 6, 5",
+    "Odd alpha and beta parities select the same four masks",
+    "The two CNOTs give fixed parity bits at modes 1 and 3",
+    "Even total parity alone admits eight masks",
+    "With 3 modes per spin, odd parity admits more than the (1,1) sector",
+    "With 4 modes per spin, odd parity admits more than the (1,1) sector",
+    "The full electronic Hamiltonian has 27 Pauli terms",
+    "Four full electronic Pauli coefficients match the lecture table",
+    "The reduced electronic Hamiltonian has the nine stated Pauli terms",
+    "All nine reduced electronic Pauli coefficients match the lecture",
+    "The two controlled flip entries match the lecture example",
+    "The four reduced levels match the lecture and preserve the target ground energy",
+    "The normalized reduced ground vector solves the original eigenvalue equation",
+    "Four setting variances including within-setting covariance sum to the lecture value",
+    "The ideal equal-allocation shot totals match both standard-error targets",
+    "The intervening occupied mode changes the hopping sign"
+  ],
+  "observations": {
+    "sector_dimensions": [
+      1,
+      4,
+      6,
+      4,
+      1
+    ],
+    "sector_minimum_total_energies_Ha": [
+      1.3333333333333333,
+      -1.2516660209728003,
+      -2.8547950963640405,
+      -3.0333242770322117,
+      -2.466599949141864
+    ],
+    "target_above_global_minimum_Ha": 0.17852918066817125,
+    "reduced_masks": [
+      10,
+      9,
+      6,
+      5
+    ],
+    "full_pauli_count": 27,
+    "reduced_pauli_coefficients_Ha": {
+      "II": -3.1592298393729434,
+      "IX": -0.10675508823065792,
+      "IZ": 0.5583259954037814,
+      "XI": -0.10675508823065792,
+      "XX": 0.143313924717249,
+      "XZ": -0.10675508823066192,
+      "ZI": 0.5583259954037815,
+      "ZX": -0.10675508823066192,
+      "ZZ": 0.09727093380239538
+    },
+    "reduced_total_energies_Ha": [
+      -2.8547950963640405,
+      -2.0664813645592552,
+      -1.8521632098984597,
+      -0.530146353336689
+    ],
+    "ideal_setting_variances_Ha_squared": {
+      "ZZ": 0.022085071297306635,
+      "XX": 0.04164048680717699,
+      "XZ": 0.011387713707399544,
+      "ZX": 0.011387713707399544
+    },
+    "ideal_variance_sum_Ha_squared": 0.08650098551928273,
+    "equal_allocation_total_shots_by_target_Ha": {
+      "0.001": 346004,
+      "0.0005": 1384016
+    }
+  },
+  "not_rerun": [
+    "Producer package replay or integral generation with PySCF",
+    "Producer Lean or Rocq proofs",
+    "Classiq SDK, synthesis, and circuit simulation",
+    "QPU, DFT, or physical experiment"
+  ]
+}

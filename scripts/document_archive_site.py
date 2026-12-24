@@ -130,6 +130,7 @@ LECTURE_BUNDLES = {
             "L037은 최소 기저 수소 분자의 RHF·FCI와 궤도·총에너지를 비교하고, 전자수·대칭·해밀토니안·상수항이 일치하는 비교 기준을 살핀다. "
             "L038은 고정핵 HeH⁺의 궤도 겹침을 반영해 전자 수를 복원하고 Classiq에 넘길 적분의 계수와 순서를 살핀다. "
             "L039는 고정핵 HeH⁺의 네 행렬식으로 에너지 고유상태를 구하고 총스핀으로 두 번째 준위의 삼중항과 첫 들뜬 단일항을 구별한다. "
+            "L040은 요르단–비그너 변환으로 전자 수별 최저 에너지를 비교하고 두 스핀 패리티를 고정해 목표 공간의 네 준위를 두 큐비트에 남긴다. "
             "Classiq 공식 강의가 아닌 자체 집필 과정이며 원판 검증 전체를 이번 아카이빙에서 새로 재실행하지 않았다. "
             "L034는 한국어·영어 PDF를 선택할 수 있으며 나머지 회차는 한국어 PDF다."
         ),
@@ -175,6 +176,7 @@ LECTURE_BUNDLES = {
             "2026-12-21-classiq-qae-l037-notes-ko.pdf",
             "2026-12-22-classiq-qae-l038-notes-ko.pdf",
             "2026-12-23-classiq-qae-l039-notes-ko.pdf",
+            "2026-12-24-classiq-qae-l040-notes-ko.pdf",
             "labs/reference_checks.py", "labs/results/reference-checks.json",
             "labs/recompute_l020.py", "labs/results/l020-independent-classical-checks.json",
             "labs/recompute_l021.py", "labs/results/l021-independent-classical-checks.json",
@@ -197,6 +199,7 @@ LECTURE_BUNDLES = {
             "labs/recompute_l037.py", "labs/results/l037-independent-classical-checks.json",
             "labs/recompute_l038.py", "labs/results/l038-independent-classical-checks.json",
             "labs/recompute_l039.py", "labs/results/l039-independent-classical-checks.json",
+            "labs/recompute_l040.py", "labs/results/l040-independent-classical-checks.json",
         ),
     },
     "2026-11-04-quantum-computing-applications-lecture-notes-ko": {
