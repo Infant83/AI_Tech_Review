@@ -1,0 +1,23 @@
+You have 2.5 million measurements from a quantum circuit. To get a better energy estimate, would you run a different circuit or process the same measurements differently?
+
+Ricci and Dobrautz tried both on a half-filled Hubbard ring with 22 sites.<span class="citation">[<a href="#ref-1">1</a>]</span> In sample-based quantum diagonalization (SQD), a quantum circuit samples electron configurations. A classical computer then finds the lowest energy it can represent with those configurations. The authors changed the circuit to sample a wider variety of configurations. They also transformed the Hamiltonian so that fewer configurations could capture the ground state. They call the combined method transcorrelated SQD (TC-SQD).
+
+Let t denote the hopping amplitude between neighboring sites and U the energy cost of double occupancy. At U/t = 3, the researchers pooled five sets of 500,000 shots per circuit on IBM’s ibm_phoenix processor. Standard SQD missed the Bethe ansatz reference energy by 1.354t. Changing only the circuit increased the error to 1.730t. Changing both stages brought that gap down to 0.357t. **The closest estimate, off by just 0.188t, came from applying the new calculation to the original circuit’s samples.**
+
+How could the same records lead to different sets of configurations? To repair measurements with the wrong electron count for either spin, the team used estimates of orbital occupation probabilities. Those probabilities depend on the Hamiltonian. After recovery, the number of distinct configurations with zero total momentum changed from 108,899 to 109,080.<span class="citation">[<a href="#ref-2">2</a>]</span>
+
+As we saw in our [review of variational methods](https://infant83.io/AI_Tech_Review/reviews/2026-10-03_vqe-energy-subspaces-and-digital-validation/en/), exact diagonalization of the original Hamiltonian in a restricted space gives an upper bound on the ground-state energy.<span class="citation">[<a href="#ref-3">3</a>]</span> The transformed Hamiltonian is non-Hermitian. Restricting it to a subset of configurations loses that guarantee, so we compare distances from the reference energy. Changing both stages gave the smallest distance in nine of the twelve cases (six lattices at U/t = 1 and 3). In the other three, rings of 14, 18 and 22 sites at U/t = 3, reusing the original circuit’s samples worked best.
+
+**A correction to page 2 of the brief.** The paper’s text and the brief report a 10- to 1,000-fold reduction in error when both stages changed. Dividing the absolute energy error of standard SQD by the absolute error with both stages changed in the data behind Fig. 6 gives a factor of about 3.79 for the 22-site case above. The reported 1.1- to 3-fold benefit from changing the sampling circuit also reverses here. For each condition the figure shows the run that most favored changing both stages over standard SQD at the largest shot budget. The ratios do not measure average gains or time savings.<span class="citation">[<a href="#ref-1">1</a>,<a href="#ref-2">2</a>]</span>
+
+## References
+
+<span id="ref-1">[1]</span> E. Ricci and W. Dobrautz, Sample-based quantum diagonalization of similarity-transformed Hamiltonians for strongly correlated systems, [arXiv:2612.37285v1](https://arxiv.org/abs/2612.37285v1) (2026), [Fig. 6](https://arxiv.org/pdf/2612.37285v1#page=9).
+
+<span id="ref-2">[2]</span> W. Dobrautz, Data and scripts for “Sample-Based Quantum Diagonalization of Similarity-Transformed Hamiltonians for Strongly Correlated Systems”, version v1.0.0, [Zenodo](https://doi.org/10.5281/zenodo.25506859) (2026), [Fig. 6 data](https://github.com/AI-4-Quantum/tc-sqd-data/blob/v1.0.0/fig6_hw_bars/data/points_paper.json) and [plotting code](https://github.com/AI-4-Quantum/tc-sqd-data/blob/v1.0.0/fig6_hw_bars/script/fig_hw_bars.py).
+
+<span id="ref-3">[3]</span> H.-J. Kim, VQE Today and Beyond: Energy Minimization, Subspace Methods, and Digital Validation, [Agentic Tech Review Letters](https://infant83.io/AI_Tech_Review/reviews/2026-10-03_vqe-energy-subspaces-and-digital-validation/en/) (2026).
+
+## Authorship and verification
+
+The source issue is dated December 24, 2026. The editorial team (AEDAUT) wrote both commentaries and checked the evidence that day. We compared both source editions with Fig. 6, Supplementary Table S1, the published data and the plotting code. A second AI agent independently checked the ratios for all twelve cases and both 22-site result tables at U/t = 3. We did not rerun the hardware experiment or conduct a reader study. The source issue’s production model is unknown. {{AI_MODEL_DISCLOSURE}} Hyun-Jung Kim is the responsible editor. [Methods and disclosure](https://infant83.io/AI_Tech_Review/methods/).
