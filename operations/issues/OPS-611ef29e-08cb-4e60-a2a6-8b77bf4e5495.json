@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 51,
+  "record_version": 52,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-12-23T04:59:35.509555Z",
+  "updated_at": "2026-12-24T04:55:54.370719+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -831,12 +831,22 @@
       "next_signal_at": "2026-12-23T18:30:00+09:00",
       "next_formal_at": "2026-12-24T13:30:00+09:00",
       "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md"
+    },
+    "midday_20261224_formal_review": {
+      "formal_read_at": "2026-12-24T04:37:48.931300+00:00",
+      "remaining_direct_evidence": "독자/관리 프로필의 내부 제외, 누적 API 추출, 청구와 사람 구분",
+      "priority_reason": "새 게시와 CI는 누적 통계 API·내부 제외·사람/계정 해석을 새로 측정한 근거가 아니다. 미추출을0으로 바꾸지 않고 P2를 유지하며 AEDAUT 분류/문구 판단과 ADOPT 집계를 분리한다.",
+      "decision": "retain_current_priority_status_authority_acceptance_and_missing_evidence; next existing signal/formal",
+      "new_accessible_direct_acceptance_evidence": false,
+      "next_signal_at": "2026-12-24T18:30:00+09:00",
+      "next_formal_at": "2026-12-25T13:30:00+09:00",
+      "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md"
     }
   },
   "observation": {
-    "status": "midday_20261223_formal_planning_review_no_new_direct_acceptance",
-    "period": "2026-12-23 KST midday formal planning/source API stages",
-    "result": "독자/관리 프로필의 내부 제외, 누적 API 추출, 청구와 사람 구분의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
+    "status": "midday_20261224_actual_formal_planning_no_new_direct_acceptance",
+    "period": "2026-12-24 KST midday actual formal planning and distinct finite cost-model/contract decision",
+    "result": "독자/관리 프로필의 내부 제외, 누적 API 추출, 청구와 사람 구분의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
     "handoff_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "result": "15시 최소 기능 근거 검토 뒤 공개 전체/갱신/알림 카탈로그 raw bytes와 공유 피드백의 새 delta가 없다. 기존 정상 API/한영 근거를 재사용해 API/브라우저 검사를 반복하지 않았고 실사용/실기기 관찰을 유지한다."
@@ -890,7 +900,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
+    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "통계 최소 배포·기존 실제 CI 근거는 유지한다. 새 독자 이용/분류·실기기 근거는 없으며 같은 catalog의 목록 수를 이용/수신 증거로 만들지 않는다.",
@@ -965,22 +975,22 @@
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "독자/관리 프로필의 내부 제외, 누적 API 추출, 청구와 사람 구분의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
+  "next_action": "독자/관리 프로필의 내부 제외, 누적 API 추출, 청구와 사람 구분의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_usage_observation",
-    "next_scheduled_step_at": "2026-12-24T13:30:00+09:00",
-    "next_review_at": "2026-12-24T13:30:00+09:00",
-    "scheduled_step": "독자/관리 프로필의 내부 제외, 누적 API 추출, 청구와 사람 구분의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
+    "next_scheduled_step_at": "2026-12-25T13:30:00+09:00",
+    "next_review_at": "2026-12-25T13:30:00+09:00",
+    "scheduled_step": "독자/관리 프로필의 내부 제외, 누적 API 추출, 청구와 사람 구분의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
     "implementation_start_target": "2026-11-15T11:00:00+09:00",
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
     ],
-    "replan_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
-    "replan_reason": "실제13:30 정식 근거/우선순위 재평가를 수행했다. 새직접acceptance0이며 다음신호12/23 18:30·다음정식12/24 13:30, 원12/5 미수행/권한/null을 보존한다.",
+    "replan_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
+    "replan_reason": "실제12/24 정식13건 종료조건·담당·우선순위/대기를 재평가했다. 새직접acceptance0·다음신호12/24 18:30·정식12/25 13:30이며 원12/5 미수행·원권한/null과 정확한 남은범위를 보존한다.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
+    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
@@ -988,8 +998,8 @@
     "next_review_if_no_new_evidence": "2026-12-23T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
     "historical_minimum_delivery_complete": true,
-    "next_planning_reassessment_at": "2026-12-24T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-23T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-25T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-24T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",

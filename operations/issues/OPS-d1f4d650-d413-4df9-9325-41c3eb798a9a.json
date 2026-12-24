@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-d1f4d650-d413-4df9-9325-41c3eb798a9a",
   "uuid": "d1f4d650-d413-4df9-9325-41c3eb798a9a",
-  "record_version": 36,
+  "record_version": 37,
   "title": "비밀정보 탐지 후보 분류와 과거 공개 기록의 후속 검토",
   "type": "security_operations",
   "created_at": "2026-11-09T01:38:21Z",
-  "updated_at": "2026-12-23T04:59:35.509555Z",
+  "updated_at": "2026-12-24T04:55:54.370719+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -349,12 +349,22 @@
       "next_signal_at": "2026-12-23T18:30:00+09:00",
       "next_formal_at": "2026-12-24T13:30:00+09:00",
       "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md"
+    },
+    "midday_20261224_formal_review": {
+      "formal_read_at": "2026-12-24T04:37:48.931300+00:00",
+      "remaining_direct_evidence": "열린6unknown 후보의 정확 값/위치/문맥·유효성·분류",
+      "priority_reason": "새 공급자 metadata 열린6unknown/해결3·변화없음을 공유된 정확 receipt로 확인했다. 값/위치/정확 문맥·유효성은 읽지 않았으며 건수·정상 구조로 유출/오탐을 판정하지 않는다. 보안파트 프로시커의 P2/문맥 대기를 유지한다.",
+      "decision": "retain_current_priority_status_authority_acceptance_and_missing_evidence; next existing signal/formal",
+      "new_accessible_direct_acceptance_evidence": false,
+      "next_signal_at": "2026-12-24T18:30:00+09:00",
+      "next_formal_at": "2026-12-25T13:30:00+09:00",
+      "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md"
     }
   },
   "observation": {
-    "status": "midday_20261223_formal_planning_review_no_new_direct_acceptance",
-    "period": "2026-12-23 KST midday formal planning/source API stages",
-    "result": "열린6unknown 후보의 정확 값/위치/문맥·유효성·분류의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
+    "status": "midday_20261224_actual_formal_planning_no_new_direct_acceptance",
+    "period": "2026-12-24 KST midday actual formal planning and distinct finite cost-model/contract decision",
+    "result": "열린6unknown 후보의 정확 값/위치/문맥·유효성·분류의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
     "checkpoint_20261113_15": {
       "security_metadata_at": "2026-11-13T06:01:47.986020Z",
       "total": 9,
@@ -429,7 +439,7 @@
       "values_or_positions_retained": false,
       "result": "기존 unknown/문맥 대기 유지. 기존 접근 한계/권한을 재사용했고 새 운영 시험·경고 종료는0."
     },
-    "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
+    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
     "midday_20261126": {
       "run_reference": "operations/runs/20261126T043248Z-3eb6a539-c950-4c3f-b962-31071b1bab5d.md",
       "result": "공급자metadata/보호controls는열린6unknown·resolved3으로같다. 정확후보문맥/기존7위치의독립재매칭·유효성을이번delta조회로재확정하지않았다. 새자료를받지않은전체이력/구조검사를중복하거나유출/오탐으로닫지않고P2를유지한다.",
@@ -486,7 +496,7 @@
     "execution_reference": null,
     "result": null
   },
-  "next_action": "열린6unknown 후보의 정확 값/위치/문맥·유효성·분류의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
+  "next_action": "열린6unknown 후보의 정확 값/위치/문맥·유효성·분류의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
   "triage_summary": {
     "checked_at": "2026-11-09T18:06:18Z",
     "closed_false_positives": 3,
@@ -502,15 +512,15 @@
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "minimum_context_reviewed_no_new_exact_location_evidence",
-    "next_scheduled_step_at": "2026-12-24T13:30:00+09:00",
-    "next_review_at": "2026-12-24T13:30:00+09:00",
-    "scheduled_step": "열린6unknown 후보의 정확 값/위치/문맥·유효성·분류의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
-    "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
-    "replan_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
-    "replan_reason": "실제13:30 정식 근거/우선순위 재평가를 수행했다. 새직접acceptance0이며 다음신호12/23 18:30·다음정식12/24 13:30, 원12/5 미수행/권한/null을 보존한다.",
+    "next_scheduled_step_at": "2026-12-25T13:30:00+09:00",
+    "next_review_at": "2026-12-25T13:30:00+09:00",
+    "scheduled_step": "열린6unknown 후보의 정확 값/위치/문맥·유효성·분류의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
+    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
+    "replan_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
+    "replan_reason": "실제12/24 정식13건 종료조건·담당·우선순위/대기를 재평가했다. 새직접acceptance0·다음신호12/24 18:30·정식12/25 13:30이며 원12/5 미수행·원권한/null과 정확한 남은범위를 보존한다.",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
-    "next_planning_reassessment_at": "2026-12-24T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-23T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-25T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-24T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-d1f4d650-d413-4df9-9325-41c3eb798a9a.json",

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-829558a6-eeca-4e1e-b7a6-bc381583b595",
   "uuid": "829558a6-eeca-4e1e-b7a6-bc381583b595",
-  "record_version": 21,
+  "record_version": 22,
   "title": "받은 새 글 알림을 이 기기에서 모두 읽음으로 표시",
   "type": "reader_notification_usability",
   "created_at": "2026-11-28T12:31:04.531751+00:00",
-  "updated_at": "2026-12-23T04:59:35.509555Z",
+  "updated_at": "2026-12-24T04:55:54.370719+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -417,33 +417,43 @@
       "next_signal_at": "2026-12-23T18:30:00+09:00",
       "next_formal_at": "2026-12-24T13:30:00+09:00",
       "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md"
+    },
+    "midday_20261224_formal_review": {
+      "formal_read_at": "2026-12-24T04:37:48.931300+00:00",
+      "remaining_direct_evidence": "실제 OS 알림의 읽음/배지·수신·오래된 알림 닫기",
+      "priority_reason": "정상 notify 공급자 결과는 단말의 읽음/배지·수신과 오래된 알림 닫힘의 직접 측정이 아니다. 기존 이력/구독 보존을 유지하고 테스트 푸시·배지 리셋을 만들지 않으며 P2 관찰이다.",
+      "decision": "retain_current_priority_status_authority_acceptance_and_missing_evidence; next existing signal/formal",
+      "new_accessible_direct_acceptance_evidence": false,
+      "next_signal_at": "2026-12-24T18:30:00+09:00",
+      "next_formal_at": "2026-12-25T13:30:00+09:00",
+      "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md"
     }
   },
   "observation": {
-    "status": "midday_20261223_formal_planning_review_no_new_direct_acceptance",
-    "period": "2026-12-23 KST midday formal planning/source API stages",
-    "result": "실제 OS 알림의 읽음/배지·수신·오래된 알림 닫기의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
-    "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md"
+    "status": "midday_20261224_actual_formal_planning_no_new_direct_acceptance",
+    "period": "2026-12-24 KST midday actual formal planning and distinct finite cost-model/contract decision",
+    "result": "실제 OS 알림의 읽음/배지·수신·오래된 알림 닫기의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
+    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md"
   },
   "recovery": {
     "plan_reference": "PUBLICATION_WORKFLOW.md",
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46146976043",
     "result": "Normal recovery-copy completed successfully. No actual rollback/restore or private DB restore."
   },
-  "next_action": "실제 OS 알림의 읽음/배지·수신·오래된 알림 닫기의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
+  "next_action": "실제 OS 알림의 읽음/배지·수신·오래된 알림 닫기의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "technical_delivery_complete_actual_device_observing",
     "operating_order": null,
-    "next_scheduled_step_at": "2026-12-24T13:30:00+09:00",
-    "next_review_at": "2026-12-24T13:30:00+09:00",
-    "run_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
-    "replan_reference": "operations/runs/20261223T042659Z-1d1736a7-275a-4388-83cb-e74de19295f3.md",
-    "replan_reason": "실제13:30 정식 근거/우선순위 재평가를 수행했다. 새직접acceptance0이며 다음신호12/23 18:30·다음정식12/24 13:30, 원12/5 미수행/권한/null을 보존한다.",
-    "scheduled_step": "실제 OS 알림의 읽음/배지·수신·오래된 알림 닫기의 새 직접 근거는 없다. 실제13:30에 근거/우선순위를 정식 재평가했으며 상태/P/권한·원12/5 미수행과 남은acceptance는 유지한다. 다음중요신호12/23 18:30·정식12/24 13:30이다.",
-    "next_planning_reassessment_at": "2026-12-24T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-23T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-25T13:30:00+09:00",
+    "next_review_at": "2026-12-25T13:30:00+09:00",
+    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
+    "replan_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
+    "replan_reason": "실제12/24 정식13건 종료조건·담당·우선순위/대기를 재평가했다. 새직접acceptance0·다음신호12/24 18:30·정식12/25 13:30이며 원12/5 미수행·원권한/null과 정확한 남은범위를 보존한다.",
+    "scheduled_step": "실제 OS 알림의 읽음/배지·수신·오래된 알림 닫기의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
+    "next_planning_reassessment_at": "2026-12-25T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-24T18:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
