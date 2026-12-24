@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "document_id": "2026-12-24-daily-quantum-exercise",
+  "issue_date": "2026-12-24",
+  "editorial_evidence_date": "2026-12-24",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles publication checks.",
+  "source_exercise_scope": "Read the complete text and inspected both original pages in two renderings. Page 1 gives four correction bars and four questions. Page 2 includes the solution, the single-surface assumption and a note on the HeH⁺ study. The 40 URI annotations on page 2 lead to PySCF (18) and the Peruzzo preprint (22).",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "The exercise fixes the nuclear geometries, thermal corrections, a rate-determining step, temperature and rate prefactors for the comparison. Each active fragment has four fixed spatial orbitals with two α and two β electrons. The worked solution additionally assumes one adiabatic electronic ground-state surface. The final VQE measurements of the four energies are independent and equally numerous. Their standard errors follow the supplied shot law. The central estimates remain fixed for planning. The bound of 1.50 kJ/mol applies once to the difference of barriers, with other biases set to zero. Times, energies, uncertainty and the catalyst example are hypothetical.",
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md and the APS Journals Style Guide for Authors, Sec. II.S. The guide at the linked URL is dated November 2026. Also checked the indexed APS Style Basics section on references and subsidiary remarks.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "First use, claim scope, title, author order, journal, year, volume, article identifier and DOI. The PDF lists two sources. The guides add the IUPAC definition and the direct occupation-number mapping."
+  },
+  "references": [
+    {
+      "number": 1,
+      "pdf_number": null,
+      "citation": "IUPAC, Transition structure, in Compendium of Chemical Terminology, 5th ed. (IUPAC, 2025).",
+      "url": "https://doi.org/10.1351/goldbook.T06471",
+      "doi": "10.1351/goldbook.T06471",
+      "read_source": "https://goldbook.iupac.org/terms/view/T06471/pdf",
+      "entry": "https://goldbook.iupac.org/terms/view/T06471",
+      "actual_read_scope": "T06471 definition in the one-page Gold Book PDF. The current entry's recommended citation identifies the fifth edition, online version 5.0.0 (2025).",
+      "directly_supported_claim": "A transition structure is a first-order saddle point of the potential energy surface in nuclear coordinates.",
+      "scope_limit": "The choice of a single adiabatic electronic ground-state surface is an extra premise in the exercise solution. The definition does not choose an electronic state."
+    },
+    {
+      "number": 2,
+      "pdf_number": 1,
+      "citation": "PySCF, Multi-configuration self-consistent field (MCSCF) (accessed 24 December 2026).",
+      "url": "https://pyscf.org/user/mcscf.html",
+      "actual_read_scope": "Overview, CASCI example and discussion of spin projection versus spin multiplicity.",
+      "directly_supported_claim": "A CASCI calculation fixes the orbitals and optimizes determinant coefficients in the active space. The α and β electron counts fix the spin projection.",
+      "scope_limit": "The exercise assumes exact diagonalization in this sector. Fixed spin projection need not specify total spin. The 8-second runtime and the bound on differential bias are supplied assumptions."
+    },
+    {
+      "number": 3,
+      "pdf_number": null,
+      "citation": "J. T. Seeley, M. J. Richard, and P. J. Love, The Bravyi-Kitaev transformation for quantum computation of electronic structure, J. Chem. Phys. 137, 224109 (2012).",
+      "doi": "10.1063/1.4768229",
+      "url": "https://doi.org/10.1063/1.4768229",
+      "metadata": "https://api.crossref.org/works/10.1063/1.4768229",
+      "read_source": "https://www.jacobtseeley.com/files/seeley2012.pdf#page=3",
+      "author_count": 3,
+      "all_authors_listed": true,
+      "actual_read_scope": "The authors’ copy of the published paper, Sec. II B, Eq. (8) and its explanation. Checked the three authors, title, journal record and article number against Crossref.",
+      "directly_supported_claim": "The Jordan–Wigner occupation encoding stores each spin orbital's occupation in its own qubit.",
+      "scope_limit": "Eight counts the data qubits before symmetry reduction. The result is independent of ancillas, physical encoding overhead and any particular hardware implementation."
+    },
+    {
+      "number": 4,
+      "pdf_number": 2,
+      "citation": "A. Peruzzo, J. McClean, P. Shadbolt, M.-H. Yung, X.-Q. Zhou, P. J. Love, A. Aspuru-Guzik, and J. L. O’Brien, A variational eigenvalue solver on a photonic quantum processor, Nat. Commun. 5, 4213 (2014).",
+      "doi": "10.1038/ncomms5213",
+      "url": "https://doi.org/10.1038/ncomms5213",
+      "metadata": "https://api.crossref.org/works/10.1038/ncomms5213",
+      "read_source": "https://www.nature.com/articles/ncomms5213.pdf",
+      "author_count": 8,
+      "all_authors_listed": true,
+      "preprint": "https://arxiv.org/pdf/1304.3061v1#page=4",
+      "preprint_title": "A variational eigenvalue solver on a quantum processor",
+      "actual_read_scope": "Read the title, experiment description, axes, figure captions and related discussion for Figs. 3 and 4 on p. 4 of arXiv:1304.3061v1 (10 April 2013). Checked the publisher PDF, including the HeH⁺ results and captions to Figs. 3 and 4, and the Crossref record.",
+      "bibliographic_checks": "The published article title includes the word photonic. Eight authors, Nature Communications 5, article 4213, published 23 July 2014.",
+      "directly_supported_claim": "At a fixed 90 pm separation, Fig. 3(a) tracks energy through optimization and Fig. 3(b) tracks state overlap. Fig. 4 shows the dissociation curve from ground-state estimates at several separations. The figure distinguishes measurements before and after a systematic correction and shows standard deviations.",
+      "scope_limit": "This was an experimental photonic calculation on HeH⁺. Its error bars and correction do not set either the sampling error or the bias bound in the hypothetical catalyst exercise."
+    }
+  ],
+  "supplementary_source_checks": [
+    {
+      "citation": "PySCF, Configuration interaction (CISD and FCI) (accessed 24 December 2026).",
+      "url": "https://pyscf.org/user/ci.html",
+      "actual_read_scope": "Introduction and discussion of the determinant basis.",
+      "directly_supported_claim": "Full configuration interaction includes every determinant of the appropriate symmetry.",
+      "scope_limit": "The exact calculation here is confined to the active orbitals of the specified fragment model."
+    },
+    {
+      "citation": "IUPAC, Transition state theory, in Compendium of Chemical Terminology.",
+      "url": "https://goldbook.iupac.org/terms/view/T06470/pdf",
+      "actual_read_scope": "Rate expression and definition of the standard Gibbs energy of activation.",
+      "directly_supported_claim": "The barrier compares the activated complex with reactants. At equal temperature and prefactors a lower Gibbs barrier implies a larger rate constant.",
+      "scope_limit": "Ranking barriers under this model does not measure initial turnover frequency in a reactor."
+    },
+    {
+      "citation": "B. N. Taylor and C. E. Kuyatt, Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results, NIST Technical Note 1297 (1994).",
+      "url": "https://physics.nist.gov/cuu/pdf/tn1297.pdf",
+      "actual_read_scope": "Appendix A, Eq. (A-3) and explanation of covariances.",
+      "directly_supported_claim": "For an independent linear combination the variance is the sum of component variances weighted by the squared coefficients.",
+      "scope_limit": "The exercise supplies the sampling law, independence and two-standard-error convention. The worst-case bias allowance follows separately from the deterministic absolute-error bound."
+    }
+  ],
+  "figure_review": {
+    "procedure": "Run python3 verify_exercise.py --pdf ../../dist/2026-12-24-daily-quantum-exercise.pdf with PyMuPDF. The arithmetic alone uses the Python standard library.",
+    "tool": "PyMuPDF 1.26.1",
+    "figure_1": "The five grid lines at 152, 239, 326, 413 and 500 PDF points span −12 to 0 kJ/mol. Each kJ/mol spans 29 points. The four bars start at 442, 326, 413 and 181 and end at 500. Their signed corrections match −2, −6, −3 and −11 for A R, A TS, B R and B TS.",
+    "page_2": "Checked the correction signs, the two relative-energy pairs, sector dimension, qubit count, standard error, intervals, strict inequality, shot counts, times, method choice and condition for withholding a recommendation.",
+    "page_3_table": "Compared all four rows against independent calculations of total time, statistical half-width, lower endpoint and decision. The last two rows distinguish zero from a positive lower endpoint of about 0.00000391 kJ/mol. The 1.17 and 1.18 examples lie on opposite sides of the unrounded bias threshold.",
+    "checked_versions": [
+      "original",
+      "public"
+    ]
+  },
+  "interpretive_supplements": [
+    "The barrier correction is δ(TS) − δ(R). With the uncorrected reactant of each candidate set separately to zero, the corrected levels are (−2, 54) for A and (−3, 51) for B in kJ/mol. The barriers go from 60 and 62 to 56 and 54. Thus D = barrier(A) − barrier(B) changes from −2 to +2.",
+    "Enumeration of all 256 eight-bit occupations gives 70 four-electron determinants and 36 with two α and two β electrons. This agrees with C(4,2)². The count fixes M_S = 0 without selecting only singlets. The single-surface assumption makes the electronic ground state the target even at the saddle in nuclear coordinates.",
+    "The four coefficients in A R, A TS, B R, B TS order are −1, +1, +1, −1. Independent sampling gives Var(D) = 4000/N in (kJ/mol)². The approximate statistical half-width is twice its square root. Widen each side by the single absolute bias bound on D. At 4000 shots per structure the interval is [−1.50, 5.50] kJ/mol.",
+    "At the fixed center 2 and bias bound 1.50, a strictly positive lower endpoint requires sqrt(4000/N) < 1/4. Squaring nonnegative sides and multiplying by positive 16N gives N > 64000. At equality the lower endpoint is zero. The first permitted integer is 64001.",
+    "With 25000 ms of overhead and four serial 1 ms shots per increment of N, that plan takes 281004 ms. The 120000 ms budget permits 23750 shots per structure. The sampling half-width there is 8/sqrt(95) kJ/mol. Retaining b = 1.50 gives the interval [−0.32078268, 4.32078268] kJ/mol to eight decimal places.",
+    "At this deadline and center the required bound must satisfy b < 2 − 8/sqrt(95) ≈ 1.17921731833 kJ/mol. Equality fails. A smaller bound needs independent scientific support. Repeating the same measurement, agreement between solvers on the same Hamiltonian or a single observed model residual cannot bound contributions omitted from that Hamiltonian. A changed center or measurement protocol calls for a new calculation.",
+    "The stipulated eight-second CASCI calculation supports testing B under the given assumptions. Its range [0.50, 3.50] kJ/mol includes only bounded model bias. If b ≥ 2 the range includes zero. The recommendation is for experimental testing. Actual initial turnover frequency must be checked under matched conditions."
+  ],
+  "calculation_scope": "Classical enumeration of occupations, signed energy differences and exact rational comparisons for the decision thresholds. Only the reported square roots and displayed intervals use floating point. No fragment Hamiltonian was solved and no circuit or catalyst experiment was run. The editor’s separate calculation agrees on the barriers, dimensions, four intervals, shot cap, elapsed time and bias threshold.",
+  "related_reading": [
+    {
+      "source": "../../../../archive/files/2026-12-24-classiq-qae-l040-notes-ko.pdf",
+      "selected_scope": "Korean QAE L040, pp. 3, 8 and 9. The guides point to p. 8.",
+      "connection": "At the specified HeH⁺ geometry the lowest energy over all particle counts belongs to neutral three-electron HeH. The two-electron state is the relevant one for the ion. The exercise also specifies the spin projection."
+    },
+    {
+      "ko_source": "../../../2026-11-30_dqe-archive/reports/briefing_ko.md",
+      "en_source": "../../../2026-11-30_dqe-archive/reports/briefing_en.md",
+      "selected_scope": "Both introductions and the start of the worked selectivity calculation.",
+      "connection": "The earlier branching reaction shares an intermediate whose energy cancels in the barrier difference. The two catalysts here use four independently estimated energies."
+    },
+    {
+      "ko_source": "../../../../2026-10-03_vqe-energy-subspaces-and-digital-validation/reports/review_ko.md",
+      "en_source": "../../../../2026-10-03_vqe-energy-subspaces-and-digital-validation/reports/review_en.md",
+      "selected_scope": "Section 3 in both editions on energy estimates, shot allocation and end-to-end time.",
+      "connection": "Real VQE time includes state preparation, repeated measurement and classical updates. This exercise models a fixed overhead for all four structures and a serial cost for final shots."
+    }
+  ],
+  "formal_review": {
+    "status": "PROVED_FOR_SPEC",
+    "tool": "QARL integer checker",
+    "scope": "For positive integer N per structure, checked both directions of N > 64000 iff N ≥ 64001, the sharp 23750-shot cap from 25000 + 4N ≤ 120000 ms, failure to meet the strict count under this cap, and a sharp 281004 ms minimum when N > 64000.",
+    "assumptions": "An equal shot count for four geometries, serial final shots of 1 ms and 25000 ms of total overhead. The real-valued reduction assumes the 2 kJ/mol center and 1.50 kJ/mol bound.",
+    "integer_claims": [
+      {
+        "id": "C001",
+        "theorem": "qarl_dqe_necessary",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "64000 < n"
+          ],
+          "claim": "64001 <= n",
+          "counterclaim": "64002 <= n",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 64001
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C002",
+        "theorem": "qarl_dqe_sufficient",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "64001 <= n"
+          ],
+          "claim": "64000 < n",
+          "counterclaim": "64001 < n",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 64001
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C003",
+        "theorem": "qarl_dqe_deadline_cap",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "25000 + n + n + n + n <= 120000"
+          ],
+          "claim": "n <= 23750",
+          "counterclaim": "n < 23750",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 23750
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C004",
+        "theorem": "qarl_dqe_deadline_excludes",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "25000 + n + n + n + n <= 120000"
+          ],
+          "claim": "n <= 64000",
+          "counterclaim": "64000 < n",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 23750
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C005",
+        "theorem": "qarl_dqe_earliest_approval",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "64000 < n"
+          ],
+          "claim": "281004 <= 25000 + n + n + n + n",
+          "counterclaim": "281004 < 25000 + n + n + n + n",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 64001
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      }
+    ],
+    "lean": {
+      "version": "4.20.0",
+      "status": "CHECKED",
+      "axioms": "propext and Quot.sound for the five implications. None for the witnesses."
+    },
+    "rocq": {
+      "version": "9.1.0",
+      "status": "CHECKED",
+      "assumptions": "All five implications and five witnesses closed under the global context."
+    },
+    "negative_control": "Both tools rejected 64002 ≤ 64001.",
+    "scope_limit": "The proof assistants check only the integer implications and boundary witnesses. The reduction of the square-root inequality, sampling assumptions, chemistry and source correspondence were reviewed separately."
+  },
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 10516,
+      "sha256": "e103fbd5c76ff9fa85611ec409df7bb5f64ac3f57c98d2b8025df9f489ac3539"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 5015,
+      "sha256": "22e578c813a3cc70960414f827934d5b68eb74c3e81cddf6ce356c5efdaf422d"
+    }
+  },
+  "reviewed_at": "2026-12-24T13:45:50+00:00",
+  "review_status": "PASS for the scientific content and citations in the two manuscripts, compiled fragments, registered listing and both public PDF copies.",
+  "correction_status": "No numerical erratum. The public PDF removes the recent-issue list, retains the exercise and clarifies on page 3 that the ground-state surface is an additional assumption. The appendix adds four timing cases, a strict bias threshold and full references.",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-24T13:45:50+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Each guide has one initially closed details element. The barrier corrections, electronic target, determinant and qubit counts, interval, strict shot and bias thresholds and experimental recommendation are inside it.",
+    "listing_metadata": {
+      "title": "촉매 선택의 오차 예산",
+      "title_en": "Error budgets for catalyst selection",
+      "summary": "두 촉매의 반응 장벽 차이를 CASCI와 VQE로 계산하고 실험 후보를 고른다.",
+      "summary_en": "Compare CASCI and VQE estimates of the barrier difference to choose a catalyst for testing."
+    },
+    "listing_tags": [
+      "Catalysis",
+      "Quantum Chemistry",
+      "VQE"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "reference_text_matches_both_languages_and_PDF": true,
+    "shared_reference_mapping": "Web [2] and [4] correspond to PDF [1] and [2]. Web [1] defines the transition structure and [3] supplies the direct Jordan–Wigner map.",
+    "reader_flow": "The opening asks what more measurements can improve. The solution connects the bar differences to a corrected ranking and checks whether the lower endpoint remains positive by the deadline. The proposed reactor check compares initial turnover frequencies under matched conditions.",
+    "context_refinements": [
+      "The guides attribute the ground-state premise to the worked solution and identify the lecture as an ATRL resource.",
+      "The deadline threshold specifies the bias control needed at a fixed estimate. Both guides call for independent benchmark evidence before relying on a tighter bound."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "Manuscripts, compiled fragments, registered listing and public file copies reviewed. Browser, deployment and live URL checks belong to publication QA."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-24-daily-quantum-exercise.pdf",
+    "pages": 3,
+    "bytes": 472727,
+    "sha256": "d2603524d05f307cacf6de8b3c4c209f436ed7dedc0b9d33a0bc8f1d6746c356",
+    "reference_page": 3,
+    "exact_two_bibliographic_strings_match": true,
+    "URI_actions": 42,
+    "unique_URI_targets": [
+      "https://arxiv.org/pdf/1304.3061",
+      "https://doi.org/10.1038/ncomms5213",
+      "https://pyscf.org/user/mcscf.html"
+    ],
+    "visual_scope": "Read both original pages and all three public pages in the MuPDF and Poppler images supplied by PDF production. Compared the bar positions and values, arithmetic, units, four appendix rows, strict inequalities, sources, dates and model disclosure with the extracted text. The archive and distribution PDFs are byte-identical."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 7014,
+      "sha256": "9d1e61ad67baba6b8cb3f08a11abf748c38e3ecc058cd6c371bc75e2bc2f2a79"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 7430,
+      "sha256": "c7ad9b424e2de8c67da1130c5db85409ac39bbe81564288d1c0e3cd91e05e56d"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6762,
+      "sha256": "222fadbfa14b67ad31eb5c008e90de3ee1c1143bf631bdd4f71dbb0d71d01bab"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 7186,
+      "sha256": "f7906a46b0c070601be678cdea1617fe61d4f8b401e0b72dc7d7dd40d2de945d"
+    },
+    "../../../../archive/entries/2026-12-24-daily-quantum-exercise.json": {
+      "bytes": 648,
+      "sha256": "bc389ca20c712174c15851a14f603d5a0d3535ec116b9060a2f012b712e90e8c"
+    },
+    "../../../../publication/briefings/2026-12-24-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "d04531e585d07648b01d63a160b2f2fdf95ec1e33f313e60b16eeb440b6a7d42"
+    },
+    "../../../../archive/files/2026-12-24-daily-quantum-exercise.pdf": {
+      "bytes": 472727,
+      "sha256": "d2603524d05f307cacf6de8b3c4c209f436ed7dedc0b9d33a0bc8f1d6746c356"
+    },
+    "../../dist/2026-12-24-daily-quantum-exercise.pdf": {
+      "bytes": 472727,
+      "sha256": "d2603524d05f307cacf6de8b3c4c209f436ed7dedc0b9d33a0bc8f1d6746c356"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "d0745295830d40dccd5fea7d4313d0914ed4bd38b31924a7261bd7339d688c63"
+    },
+    "verify_exercise.py": {
+      "bytes": 10516,
+      "sha256": "e103fbd5c76ff9fa85611ec409df7bb5f64ac3f57c98d2b8025df9f489ac3539"
+    },
+    "calculations.json": {
+      "bytes": 5015,
+      "sha256": "22e578c813a3cc70960414f827934d5b68eb74c3e81cddf6ce356c5efdaf422d"
+    }
+  },
+  "frozen_model_sha256": "d0745295830d40dccd5fea7d4313d0914ed4bd38b31924a7261bd7339d688c63",
+  "final_scientific_editorial_review_completed_at": "2026-12-24T13:45:50+00:00"
+}

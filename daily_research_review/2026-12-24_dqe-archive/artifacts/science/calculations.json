@@ -1,0 +1,185 @@
+{
+  "issue_date": "2026-12-24",
+  "editorial_evidence_date": "2026-12-24",
+  "scope": "Synthetic exercise. Fixed center, one bias bound on D, all other biases set to zero. No electronic structure calculation, hardware run or TOF test.",
+  "energy_unit": "kJ/mol",
+  "barriers": {
+    "baseline": {
+      "A": 60,
+      "B": 62
+    },
+    "delta": {
+      "A R": -2,
+      "A TS": -6,
+      "B R": -3,
+      "B TS": -11
+    },
+    "change_in_barrier": {
+      "A": -4,
+      "B": -8
+    },
+    "corrected_R_TS": {
+      "A": [
+        -2,
+        54
+      ],
+      "B": [
+        -3,
+        51
+      ]
+    },
+    "corrected_barriers": {
+      "A": 56,
+      "B": 54
+    },
+    "D_initial": -2,
+    "D_center": 2,
+    "lowest_baseline": "A",
+    "lowest_corrected": "B"
+  },
+  "state_space": {
+    "spatial_orbitals": 4,
+    "alpha": 2,
+    "beta": 2,
+    "spin_projection": 0.0,
+    "occupation_strings": {
+      "all": 256,
+      "four_electrons": 70,
+      "alpha2_beta2": 36
+    },
+    "CASCI_dimension": 36,
+    "JW_data_qubits_before_reduction": 8,
+    "scope": "Fixed spin projection, no projection onto a specified total spin. The exercise assumes a single adiabatic electronic ground-state surface."
+  },
+  "decision": {
+    "model": {
+      "reference_shots_each": 4000,
+      "reference_SE_each": 0.5,
+      "independent_coefficients": {
+        "A R": -1,
+        "A TS": 1,
+        "B R": 1,
+        "B TS": -1
+      },
+      "SE_multiplier": 2,
+      "absolute_D_bias_bound": 1.5,
+      "VQE_fixed_ms": 25000,
+      "per_shot_ms": 1,
+      "budget_ms": 120000
+    },
+    "CASCI": {
+      "elapsed_ms": 8000,
+      "D_model_range": [
+        0.5,
+        3.5
+      ],
+      "bias_bound_where_lower_is_zero": 2,
+      "candidate_for_experiment": "B"
+    },
+    "VQE": {
+      "strict_count_cutoff": 64000.0,
+      "minimum_shots_each": 64001,
+      "minimum_elapsed_ms": 281004,
+      "maximum_shots_each": 23750,
+      "cases": [
+        {
+          "shots_each": 4000,
+          "total_shots": 16000,
+          "elapsed_ms": 41000,
+          "fits_deadline": true,
+          "absolute_D_bias_bound": 1.5,
+          "SE_each": 0.5,
+          "SE_D": 1.0,
+          "statistical_half_width": 2.0,
+          "interval_approx": [
+            -1.5,
+            5.5
+          ],
+          "lower_strictly_positive": false
+        },
+        {
+          "shots_each": 23750,
+          "total_shots": 95000,
+          "elapsed_ms": 120000,
+          "fits_deadline": true,
+          "absolute_D_bias_bound": 1.5,
+          "SE_each": 0.20519567041703082,
+          "SE_D": 0.41039134083406165,
+          "statistical_half_width": 0.8207826816681233,
+          "interval_approx": [
+            -0.3207826816681233,
+            4.320782681668123
+          ],
+          "lower_strictly_positive": false
+        },
+        {
+          "shots_each": 64000,
+          "total_shots": 256000,
+          "elapsed_ms": 281000,
+          "fits_deadline": false,
+          "absolute_D_bias_bound": 1.5,
+          "SE_each": 0.125,
+          "SE_D": 0.25,
+          "statistical_half_width": 0.5,
+          "interval_approx": [
+            0.0,
+            4.0
+          ],
+          "lower_strictly_positive": false
+        },
+        {
+          "shots_each": 64001,
+          "total_shots": 256004,
+          "elapsed_ms": 281004,
+          "fits_deadline": false,
+          "absolute_D_bias_bound": 1.5,
+          "SE_each": 0.12499902344894395,
+          "SE_D": 0.2499980468978879,
+          "statistical_half_width": 0.4999960937957758,
+          "interval_approx": [
+            3.906204224191079e-06,
+            3.999996093795776
+          ],
+          "lower_strictly_positive": true
+        }
+      ]
+    },
+    "fixed_center_deadline_extension": {
+      "strict_upper_limit_on_bias_bound": "2 - 8/sqrt(95)",
+      "limit_approx": 1.1792173183318768,
+      "hypothetical_bounds": [
+        {
+          "shots_each": 23750,
+          "total_shots": 95000,
+          "elapsed_ms": 120000,
+          "fits_deadline": true,
+          "absolute_D_bias_bound": 1.17,
+          "SE_each": 0.20519567041703082,
+          "SE_D": 0.41039134083406165,
+          "statistical_half_width": 0.8207826816681233,
+          "interval_approx": [
+            0.009217318331876667,
+            3.990782681668123
+          ],
+          "lower_strictly_positive": true
+        },
+        {
+          "shots_each": 23750,
+          "total_shots": 95000,
+          "elapsed_ms": 120000,
+          "fits_deadline": true,
+          "absolute_D_bias_bound": 1.18,
+          "SE_each": 0.20519567041703082,
+          "SE_D": 0.41039134083406165,
+          "statistical_half_width": 0.8207826816681233,
+          "interval_approx": [
+            -0.0007826816681233417,
+            4.000782681668124
+          ],
+          "lower_strictly_positive": false
+        }
+      ],
+      "scope": "The limit describes the bias control needed at the original center and cost. It gives no evidence that this control has been achieved."
+    }
+  }
+}
