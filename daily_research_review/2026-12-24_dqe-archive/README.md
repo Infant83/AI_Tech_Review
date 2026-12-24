@@ -15,3 +15,7 @@
 [역할별 모델 기록](artifacts/ai-model-provenance.json)은 한영 집필·과학 감수·공개 PDF 제작·발행 검수의 클라이언트 설정을 다룬다. 원호 생성 모델과 서버 가중치는 확인 범위에 들어 있지 않다. 별도 사람 감수 기록은 없다.
 
 [게시 검증 기록](artifacts/publication-qa.json)에 편집부와 운영팀(ADOPT)의 확인 결과를 남긴다. 같은 날짜의 Daily Quantum Brief와 Classiq QAE 렉처 40을 포함한 기존 자료의 등록과 주소를 보존한다.
+
+[한국어 안내](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-24/) · [English](https://infant83.io/AI_Tech_Review/briefings/exercises/2026-12-24/en/) · [문제와 해설 PDF](https://infant83.io/AI_Tech_Review/archive/files/2026-12-24-daily-quantum-exercise.pdf)
+
+[배포 기록](https://github.com/Infant83/AI_Tech_Review/actions/runs/51599023067)에서 빌드, 배포, 복구 사본, 독자용 목록 동기화가 모두 성공했다. 원호 날짜는 `2026-12-24`이며 공개 시각은 `2026-12-24T14:07:34Z`이다. 배포 소스는 `11ab713a0e7703859dfd235036b89f4cf7e622bf`이다. 실제 한영 주소의 본문과 PDF를 내려받아 검수한 사본과 SHA-256을 대조했다. 첫 호와 별도 기획호를 포함해 DQE 22건의 PDF가 모두 등록 해시와 일치했다. 독자별 알림 수신 여부는 확인 범위에 포함하지 않았다.
