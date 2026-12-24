@@ -1,0 +1,120 @@
+# 검색7 전달 프로필과 원본 결속 질의 대조 계약
+
+상태: 기술 설계안. 자산 경로·원본 범위·검증 조건을 정한 문서이며 새 전달 프로필의 채택이나 소스 구현·배포 완료가 아니다. 기준 소스는 `de146e331d1f59eebe07ece7dc2cea1de98d8191`이다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
+
+운영팀(ADOPT)은 이 계약의 개발·독립 검증·운영 인계를 맡는다. 편집부(AEDAUT)의 내용·번역·과학 감수·개별 발행 권한을 유지한다. 서버 검색, 별도 서비스, 과금, 질의 저장·로깅은 선택하지 않았다.
+
+## 1. 이미 확인한 것과 아직 확인하지 않은 것
+
+현재 공개 `366179b5f54a08aa48f7cdc84f596155955d3f1d`의 정상 CI 비용은 활성7 `99,962B`, 하드여유 `38B`다. 초기104화면 최대 `70,060B`, 달력 `41,044B`, cold 최대 `111,104B`는 해당 정상 소스에 묶인 근거다. 원래100,000B 하드·cold 규칙을 통과했으며 현재 공개 장애로 분류하지 않는다. 이 수치는 다음 게시물의 수용 약속이나 일일 성장률이 아니다.
+
+기존 guarded byte5의 local identifier만 바꾼 사적 출력은 `14,051B`, SHA-256 `65d249ad45ed4f57782ab4b71cb4fb025bc3de8ac7e6430267a487a53b3d30df`, gzip `4,951B`다. 기존 byte5 gzip `5,640B`와의 차이는 **총689B**다. 이 출력의 lexical-binding AST·함수명·공개 이름·속성·literal·연산자·제어 흐름·가드·라이선스 일치는 확인했지만 실제 decoder·Worker·브라우저 실행은 하지 않았다. 다시 인쇄·압축·AST 검사하지 않고 이 결과를 재사용한다.
+
+`84,628 + 8,982 + 712 + 4,951 = 99,273B`는 기존 packet·runtime·Worker 비용에 새 byte 출력만 넣은 산술이다. 새 Worker·runtime·controller·경로 선택과 모든 실제 의존성의 비용이 빠졌으므로 채택 가능한 완성 closure가 아니다. 유한한 자원 절감과 장기 자료 성장은 별개다. URL4·5 literal의 `+683B` 악화와 Hangul2/새8 layout의 순276B 미채택, 실패한 recipe와 미수행 Worker 범위는 기존 기록을 재사용한다.
+
+## 2. 먼저 구별할 전달 방식 두 가지
+
+현재 `scripts/site_search.py`의 `LEGACY_METADATA`, `V2_METADATA`부터 `V6_METADATA`까지는 전환 시점 snapshot이며 현재 페이지를 다시 열어 최신7을 읽는다고 명시한다. **현재7은 아직 snapshot이 아니다.** 원 controller7은 고정 경로 `assets/search-records-v7.bin`을 요청하고, 그 경로에는 새 게시 때마다 최신 호환7 packet을 쓴다. HTML SHA는 빌드·캐시 힌트이며 packet은 자신의 header·SHA·크기·EOS로 검증된다.
+
+| 선택 | 원7의 자료 범위 | 실제 남는 제약 |
+| --- | --- | --- |
+| L. 기존 최신7 packet을 공유 | 기존 controller/runtime/Worker5/byte5는 새 활성 프로필과 같은 최신 packet을 계속 읽는다. | 원7 closure도 계속 `8,982 + 712 + 5,640 + 최신packet`으로 계산한다. 현재38B 제약이 그대로 남는다. 새 byte의689B를 generic 최대나 원7의 성장 여유로 보고할 수 없다. |
+| S. 자원 프로필을 분리하고 원7을 snapshot으로 전환 | 원7의 원래 경로·코드·packet을 검증한 전환 소스에 고정한다. 현재 페이지는 별도 활성7 프로필과 새 packet 경로를 읽는다. | 원7의 최신성 의미가 기존1–6처럼 전환 snapshot으로 바뀐다. 정확한 전환 소스·원13필드·행순서·coverage·SHA·크기·기존 URL과 stale/hot-cache 동작을 명시하고 검증해야 한다. 저장 증가와 새 closure 비용도 계산한다. |
+
+서로 다른 이름의 byte/Worker만 추가하거나 원7 runtime에 선택 분기를 더해도 L의 성장 제약은 사라지지 않는다. 공유 runtime 증가가 원7 비용을 더 높일 수도 있다. S는 기존1–6의 생명주기와 맞는 검토 대상이지만 아직 선택·구현하지 않았다. 검증된 버전 전환은 기존 ADOPT 유지보수 권한 안의 작업이며 새로운 일반 발행 승인자를 만들지 않는다. 현재 부족한 것은 전환 범위·최신 소스·비용·캐시의 기술 근거다.
+
+## 3. S를 선택할 때 사용할 고정 자산 배치
+
+아래 이름은 구현 후보의 닫힌 경로 집합이다. 전달 **프로필** 식별자는 `main-four-binary-local-byte-v1`이며 Binary7 wire/protocol version은 계속 `7`이다. `ATRL7\n`, ordered6-key header, 원 v3 13필드·UTF16, preset6/dictionary1MiB, Worker5의 네 요청 키·두 응답 키와 모든 입력·출력·연산·취소·EOS 한도는 바꾸지 않는다. 형식8이나 새 codec을 암묵적으로 도입하지 않는다.
+
+| 역할 | 보존할 원래 경로 | 제안하는 활성 프로필 경로 |
+| --- | --- | --- |
+| controller | `assets/site-search-v7.js` | `assets/site-search-v7-local.js` |
+| 메인 네 멤버 runtime | `assets/site-search-runtime-v7.js` | `assets/site-search-runtime-v7-local.js` |
+| Worker shim | `assets/site-search-lzma-worker-v5.js` | `assets/site-search-lzma-worker-v7-local.js` |
+| guarded byte decoder | `assets/site-search-lzma-byte-v5.js` | `assets/site-search-lzma-byte-v7-local.js` |
+| 자료 packet | `assets/search-records-v7.bin` | `assets/search-records-v7-local.bin` |
+
+원 Worker5 SHA `8181100f76b77b57389fa2f18d245423b83f3907127408ef7d1cfb91abc69690`, byte5 SHA `b1098880a9791f4e1826667d9a18bc2959391bc6e76920e1fa9510a28a4d29ee`와 원 runtime7 SHA `83b0dc9b04e08d1f268d922f38ac07087d5ea1b98a20c8da59c97d56b7e10863`는 보존 대상이다. 원5·6 loader도 같은 Worker5/byte5를 계속 사용한다. query의 `?v=`만 바꾸어 같은 파일 경로에 두 본문을 제공한다고 가정하지 않는다.
+
+S의 전환 packet은 구현 직전 최신의 검증된 공개/결합 소스에 다시 결속한다. 현재3661을 미래 전환 소스로 확약하지 않는다. 선택한 packet을 `publication/search-compatibility/v7-<전환소스앞8자>.bin`과 원래 공개7 경로에 정확히 보존하고 `V7_SOURCE`, `V7_SHA256`, `V7_REVISION`, `V7_METADATA`에 bytes·records·coverage·snapshot 범위를 둔다. 별도 활성 경로만 새 `build_records()` 결과로 갱신한다. 두 경로의 논리 용량과 복구 사본은 모두 계상한다.
+
+### 코드와 생성 경로
+
+1. `scripts/public_assets/site-search-v7-local.source.js`는 원 controller7의 흐름을 유지하고 packet·runtime 파일명을 새 경로로 선택한다. 현재 HTML은 `data-search-format="7"`과 `data-search-runtime-profile="main-four-binary-local-byte-v1"`을 함께 선언한다. 새 controller는 이 조합을 검증하며 메인 runtime을 항상 한 번 읽는다. 이미 있는 구6/구7 전역이 새 runtime 읽기를 생략하게 하지 않는다. 원 controller7 파일은 바꾸지 않는다.
+2. `site-search-binary-v7-local.source.js`는 원 `site-search-binary-v7.source.js`와 **Worker basename 한 곳만** 다르다. `decodeAsync()`의 header·view 복사·hash·same-origin·메시지·timeout·signal·정리·fatal UTF8·v3 decoder 동작과 `{version:7, decodeAsync}` 공개 API를 유지한다. 새 helper도 `SiteSearchBinaryV7`을 제공한다. 원 helper와 원 runtime7은 그대로 둔다.
+3. `site-search-lzma-worker-v7-local.source.js`는 원 Worker5 shim에서 import할 byte basename만 바꾼다. `decoderVersion`의12-hex 형식, `BoundedLzmaBytes.version === 1`, preflight와 compressed/raw SHA, 단일 처리·실패 응답·종료를 유지한다. eval·Blob Worker·자동 fallback·외부 출처는 추가하지 않는다.
+4. 새 byte 출력은 이미 검증한 `14,051B` 아티팩트를 재사용한다. 읽기 원본을 복제하지 않고 원 guarded `site-search-lzma-byte-v5.source.js`와 원 printing-only `site-search-lzma-byte-v5.js`를 파생 입력으로 결속한다. 기존 `lzma-js-provenance.json`의 upstream·guard·MIT 정보를 보존하고 새 파생 경로를 별도 명세에 기록한다. `preflight`·`decodeBytes` 함수명, `LZMA`/`BoundedLzmaBytes` 전역·CommonJS export와 `limits`를 바꾸지 않는다.
+5. 제안할 `scripts/build_search_local_profile.py`는 source-bound byte edit recipe에서 새 byte 기대값을 재생성하고, 검증된 원 runtime7에서 고정 Worker 문자열 한 곳만 치환해 새 runtime 기대값을 만든다. 원 `build_search_runtime_v7.build_bundle_bytes()`/`validate_bundle()` 결속을 먼저 확인하고 치환 위치·old bytes/SHA·횟수1·결과를 검증한다. 새로운 MiniSearch/core/v3 최적화나 재-minify는 필요하지 않다. 새 helper를 포함한 메인 네 멤버와 결과의 정상화 AST 결속도 별도로 검증한다. 기존 output 자신을 재생성의 입력/기대값으로 삼지 않는다.
+6. `scripts/search-local-profile-v1.json`에는 byte 파생 입력·typed 고정 옵션·원 byte edit slices·Terser5.44.1/Acorn8.19.0 결속·AST/라이선스 증거, runtime의 원83b0 입력과 한 곳 치환, 새 파일별 source/output SHA·크기와 네 의존성을 둔다. publisher/CI는 이 기대 bytes를 읽기 전용으로 검증하며 자동 설치·인쇄·수선하지 않는다.
+7. `scripts/print_listing_assets.cjs`는 현재19개를 모두 쓰는 도구다. 최소 변경안은 명시적 `--profile search-local-v1` 모드를 추가해 새 controller/helper/shim 세 쌍만 printing-only로 출력하고 `scripts/search-local-print-v1.json`에 기록하는 것이다. 기본19개 출력과 `print-only-listing-assets.json`, 원 runtime6/7의 입력 manifest는 이 모드가 건드리지 않는다. 새 byte의 mangling 결과를 compression:false/mangling:false인 원 printing manifest에 섞지 않는다.
+
+### 현재 producer·validator·예산에 필요한 변경
+
+| 기존 지점 | 필요한 닫힌 변경과 유지할 거절 |
+| --- | --- |
+| `site_search.ASSETS`, `DATA_FILES`, `FROZEN_ASSETS` | 새 공개 controller/runtime/Worker/byte 네 JS와 새 binary 경로를 추가한다. 새 Binary7 helper는 bundle 생성 입력이며 기본적으로 별도 공개 파일을 추가하지 않는다. S에서는 원7 controller/runtime/packet도 전환 pin으로 보존한다. 원1–6·Worker5·byte5 pin을 바꾸지 않는다. |
+| `site_search.build_search()` | `build_records()`·`encode_records_v3()`·`encode_binary_transport()`로 만든 현재 packet은 새 활성 경로에 쓴다. 원7 경로는 snapshot bytes를 쓴다. 13필드·순서·URL·coverage와 모든 원본 등록을 그대로 유지한다. |
+| `validate_runtime_bundle()` | 원 runtime7 결속과 별도로 새 `validate_profile()`를 호출한다. 원본·printing·byte 파생·한 곳 치환·source/output·라이선스 오류는 거절하며 수선하지 않는다. |
+| `SearchForms.handle_starttag()`, `STAMP_KEYS`, `search_script()`, `_current_loader()` | 새 loader basename과 profile stamp를 정확히 인식한다. 현재 생성 entrypoint는 새 profile/loader/runtime/Worker/byte의 정확한 hash prefix 조합이어야 한다. 누락·중복·잘못된 상대경로·encoding/query·교차 profile 혼합을 거절한다. 원 cached HTML에 새 stamp가 없다는 이유로 원래7 loader를 바꾸거나 깨뜨리지 않는다. |
+| `site_search._read_wire()`, `validate_search()` | 원래 binary 경로와 새 binary 경로를 정확히 구별한다. manifest version7 안에서 profile·현재 packet·원7 snapshot을 각각 검증하고 현재 packet의 full13 decoded값을 현재 `build_records()`와 대조한다. JSON으로 binary를 읽거나 새 profile을 version8로 해석하지 않는다. |
+| `reader_engagement_publish.validate_public_artifact()` | `verified_search`는 기존 실제 `validate_search()` 성공 뒤에만 true다. 새 `.bin` 허용은 이 성공과 **두 정확한 검색 경로**에만 연결한다. 임의 `other.bin`, 미검증 `verify_search=False`, 잘못된 packet/source/manifest는 계속 거절한다. 일반 `.bin` 확장자 허용을 추가하지 않는다. |
+| `prepare_publication.prepare_candidate()` | 현재 exact binary seed 사전 검사(1f5)를 유지하고 원/새 두 exact binary 중 하나가 있으면 복사 전에 실제 전체 검색 검증을 요구한다. 임의 다른 binary의 존재를 허용 근거로 삼지 않는다. |
+| `site_payload_budget.SEARCH_CLOSURES`, `LAZY_SEARCH`, `Resources`, `check_budget()` | 기존v1–v7 완전 closure와 새 profile의 완전 closure를 각각 계산한다. 현재 HTML의 format7과 profile을 함께 선택한다. 잘못되거나 누락된 현재 profile을 generic 파일 존재만으로 complete라 하지 않는다. generic 최대는 모든 지원 closure의 최대다. |
+| `reader_engagement_publish.build_updates()`, 등록·보존 선언 | 자산 경로·listing/search entrypoint 변경이 글·PDF·원호·필기·알림 내용 개정으로 승격되지 않는지 기존 정합성 경로로 검증한다. 새 공개 자산과 원7 snapshot의 정확한 전후 해시·보존·복구를 선언하고 동시 새 게시물을 유지한다. |
+
+새 profile 비용은 새 runtime + 새 Worker + 새 byte + 새 현재 packet의 실제 gzip 합이다. 초기 HTML·새 controller의 실제 비용과 same-source cold/달력 검사는 별도다. 기존보고의 `lazy_search_gzip_by_format["v7"]`는 원7 비용을 보존하고 새 `lazy_search_gzip_by_profile`/`active_search.declared_profiles`로 새 profile을 구별하는 방식이 가능하다. 현재 예산은 HTML 선언뿐 아니라 지원 파일이 존재하는 형식도 열거한다. 새 profile도 파일 존재로 계산하며 inactive라는 이유로 generic 최대에서 빼지 않는다. 현재 generic 최대는 고정v5의99,975B이고 원7은99,962B다. schema 최종 이름은 구현 전에 고정하되 generic·active·보존 비용을 섞지 않는다. 모든 원래100k·cold 규칙과98k 정보선은 유지한다.
+
+## 4. 자산 후보의 필요한 수용 근거
+
+아래는 앞으로의 검사 범위이며 이번 계약 작성에서 실행하지 않았다.
+
+- 원 Worker5/byte5·원7 controller/runtime와 선택한 snapshot의 raw SHA·크기·원13필드/UTF16/행순서가 유지된다. 새 byte는 저장한65d249 출력과 일치하며 source recipe로 독립 재생성된다. guard·ABI·라이선스와 새 runtime의 단일 경로 치환이 결속된다.
+- 실제 새 decoder/Worker 경로에서 유효 tail과 경계 입력·손상·truncation·EOS·output/work cap·취소·15초 Worker 종료·실패/정리·메시지 형태를 기존 의미로 검증한다. AST 일치를 이 결과로 대체하지 않는다. 기존 호환 검사에서 이미 확인한 것을 무조건 다시 전부 돌리지 않고 바뀐 경로와 필요한 old/current 조합을 선택한다.
+- 원7 HTML×hot cache, 원7 HTML×cold cache, 새 profile HTML×hot old globals, 새 HTML×cold, stale version hint, 새 페이지의 새 packet, profile/runtime/Worker/byte stamp 혼합·실패를 구별한다. S에서는 원7이 명시한 snapshot을 받고 현재 페이지 reload가 최신 활성 profile을 받는지 확인한다. 원7 URL을 최신이라고 보고하지 않는다.
+- 실제 완성 후보에서 두7 closure·원1–6·초기/cold 예산과 모든 원본·판본·URL·ID·필기·catalog/update 관계를 확인한다. 정확 소스 CI, 기존 단일 정상 배포, 실제 HTTPS와 공개 브라우저는 그 뒤 별도 단계다. 구현을 배포·기기·실사용·실효quota·개인 DB 복원 완료로 올리지 않는다.
+
+## 5. HTTP와 독립된 질의 대조 read model
+
+장기 선택 A(정적 사전 색인/metadata)와 B(기존 Worker의 읽기 전용 질의)는 아직 선택하지 않았다. 먼저 두 선택이 같은 결과를 내는지 대조할 작은 순수 모듈을 만든다. 서버 endpoint·D1 쓰기·질의 로깅·새 브라우저 경로를 이 단계에 연결하지 않는다.
+
+제안 파일은 `scripts/search_query_contract.cjs`, 독립 fixture는 `tests/helpers/search_query_contract_fixtures.cjs`, 검사는 `tests/search_query_contract.test.cjs`다. 기존 MiniSearch `7.2.0`, `site-search-core.js`, `site-search-wire-v3.js`를 주입하며 원 Core API를 고치지 않는다.
+
+```text
+bindQuerySnapshot({revision, rawV3, rawV3Sha256}, {MiniSearch, core, wire, yieldTask, now})
+  -> Promise<BoundSnapshot>
+evaluateQuery(snapshot, rawQuery, scope = "all", {signal, generation, isCurrent})
+  -> BoundResult(identity, generation, originalRows)
+pageQuery(boundResult, {offset = 0, count = 10, expectedIdentity, generation, isCurrent})
+  -> {identity, total, offset, nextOffset, rows}
+```
+
+`revision`은 source40-hex, `rawV3Sha256`은 실제 canonical v3 raw bytes의 SHA다. canonical 원본은 `site_search_gzip.canonical_json()`의 compact JSON·UTF8/backslashreplace·마지막LF다. 필드 순서는 `id, scope, title, title_en, url, url_en, date, titles, topics, summary, summary_en, text, headings`이며 모두 원 string을 보존한다. raw bytes를 자신의 검증된 snapshot으로 보존하고 fatal UTF8·기존 v3 decoder의 13필드·행순서·UTF16·크기 제한을 거친다. 해시는 발행자 인증이 아니다. snapshot은 원본 row 전체와 source identity에 결속되며 caller의 이후 배열/객체 변경으로 질의 중 자료를 바꾸지 않는다. engine/vendor/core/wire source SHA도 대조 receipt에 둔다. `BoundResult`는 계산한 query/scope와 전체 원 결과를 immutable handle로 보유하며 다른 query의 다음 page와 섞지 않는다. 이를 서버 cursor나 질의 로그로 직렬화하는 것은 이번 단계가 아니다. 새 출력 프로젝션이 필요하면 full13 원본을 보존한 별도 명시 schema로 검토한다. BoundResult와 page는 원13필드를 그대로 보존하고, 일반 검색에는 기존 Core가 덧붙이는 score를14번째 키로 유지한다. 날짜·빈 query 결과는 원13필드만 가지며 score를 새로 붙이지 않는다.
+
+### 그대로 대조할 의미
+
+| 항목 | 대조 기준 |
+| --- | --- |
+| raw query / UI | `Core.search`에180 제한이나 새 정규화를 넣지 않는다. URL 초기화/popstate의 `(q || "").slice(0,180)`, input의 기존 `maxlength`, run의 trim은 UI 경계다. **slice는 NFKC 전의 UTF16 code units**다. 정규화 뒤 길이가 늘어도 다시 자르지 않는다. 원 Core의 raw 입력/coercion 영역을 그대로 둔다. |
+| 검색어 처리 | 원 core의 NFKC, `toLocaleLowerCase("en-US")`, 공백 처리, QML/QEC/MLFF alias, Unicode tokenization, AND·boost·prefix·fuzzy:false를 사용한다. 전처리한 단어 집합을 임의로 줄이거나 제목만 검색하지 않는다. |
+| 점수와 scope | 전체 snapshot으로 한 MiniSearch engine의 전역 통계를 만든다. 일반 검색은 전역 검색·점수 계산 뒤 scope를 필터한다. scope별 별도 index의 점수나 필터 먼저 적용한 BM25 통계로 대체하지 않는다. |
+| date / empty | 원래 날짜 분기와 빈 query 분기는 original records를 scope/date 조건으로 고르고 date 내림차순·ID 오름차순으로 정렬한다. 일반 검색의 score를 인위적으로 붙이지 않는다. 일반 검색은 score 내림차순, date 내림차순, ID 오름차순이다. |
+| 페이지 | 전체 원 결과를 결정한 뒤 offset/count로 나눈다. total은 필터 후 전체 결과 수, nextOffset은 같은 identity·질의·generation에 묶인다. 같은 결과를 이어붙였을 때 원 순서·중복 없음·종료가 정확해야 한다. snapshot이 바뀌면 이어 읽기를 조용히 혼합하지 않는다. |
+| 취소·판본 | signal/generation은 계산 전후와 page 반환 직전에 확인한다. 완료한 동기 검색 CPU를 취소로 되돌렸다고 주장하지 않는다. 오래된 generation/identity는 명시적 stale/cancel 결과로 구별하고 빈 검색 결과로 위장하지 않는다. |
+| safe URL / render | 현재 controller는 언어에 따라 `url_en` 또는 `url`을 원문 그대로 선택한다. books는 HTTPS, 다른 scope는 root와 같은 origin 및 root pathname prefix를 요구한다. 이 검사는 결과 page를 자른 뒤 render에서 링크를 건너뛰는 판단이며 total은 Core 결과 수를 유지한다. 순수 질의 모듈이 이를 이유로 원13필드·ID·질의 결과·total을 필터하거나 고치지 않는다. HTTP 요청이나 새 외부 URL 허용을 추가하지 않는다. summary230자 표시도 render 경계이며 원본/질의 row를 자르지 않는다. |
+
+독립 fixture는 현재 corpus나 저장한 모델을 재생하지 않는 작은13필드 자료로 만든다. 다중 scope가 같은 term을 공유해 **전역 점수 후 scope 필터**와 scope별 재색인의 차이가 드러나야 한다. 한국어·영어 alias, NFKC가 길이를 늘리는 문자,180 경계의 astral/고립 surrogate, 공백·날짜·월·빈 query, 점수/date/ID 동점, 영문 URL 부재, book HTTPS·외부 origin·root 밖 경로를 포함한다. 판본 불일치·동일 query의 모든 page 합·page 사이 generation 변경·입력 객체 변경과 cancellation을 확인한다.
+
+oracle은 바뀌지 않은 `core.create()`/`createAsync()`와 full13 원본이다. IDs·정확한 scores·키/값·순서·total·page 합과 UTF16 code units를 직접 비교한다. 임의의 epsilon이나 순위 허용 오차를 넣지 않는다. 구현자가 만든 serializer를 기대값으로 다시 읽는 검사는 근거가 아니다. Node fixture의 통과는 실제 browser/Worker·네트워크·플랫폼 Unicode/locale·서버 CPU/요금제 검증이 아니다.
+
+## 6. 최소 다음 범위와 현재의 열린 결정
+
+우선 재개할 수 있는 최소 구현은 **HTTP에서 분리된 위 query snapshot/oracle fixture 경계**다. 새 순수 모듈·독립 작은 fixture·의미 있는 대조만 작성하고 현재 publisher·controller·D1·production route를 연결하지 않는다. 기존 개발 권한 안의 가역적인 작업이며 운영 승인을 다시 받을 이유가 없다. Root가 기존 회차에서 소유·검토 순서를 원장에 연결한다. 구현·발행 날짜나 admission 목표를 이 문서가 배정하지 않는다.
+
+유한 byte 자산 후보는 아래 기술 결정이 닫힌 뒤 별도 한정 구현을 선택할 수 있다.
+
+1. L의 최신 공유 packet을 유지할지, S의 원7 snapshot/새 활성 경로 전환을 선택할지와 exact coverage·cutover 소스를 정한다. L을 유지하면38B 제약이 그대로라는 결과도 함께 인수한다. S의 최신성 의미를 숨기지 않는다.
+2. 새 profile의 닫힌 파일·manifest·printing/byte recipe·runtime 한 곳 치환·native binary allowlist와 전체 비용을 확인한다. 저장한689B를 완성 절감으로 가정하지 않는다.
+3. stale/hot-cache·HTML/loader/profile 조합과 old/current 자료 범위가 원 계약대로 동작한다는 독립 근거를 만든다. 준비된 후보만 기존 CI/통합/공개 검증 단계로 넘긴다.
+
+서버 검색 선택, 실제 서비스 가용성·CPU/traffic/quota, 질의의 새 네트워크 전달/보존, 새 과금·서비스·권한 확대는 이 순수 경계 밖이다. 그런 안을 실제 선택할 때 해당 데이터 흐름·사용량·복구와 권한을 검토한다. 이번 설계는 서버 검색·유료 활성화·질의 로그·과학 원문 변경을 승인하거나 요구하지 않는다.

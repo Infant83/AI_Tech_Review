@@ -4,7 +4,7 @@
 
 [개발 운영 정책](../DEVELOPMENT_OPERATIONS_POLICY.md)과 [개발 계획](../DEVELOPMENT_ROADMAP.md)에 따라 피드백·개발 과제·검증·운영 관찰을 연결한다. 현재 운영 주기와 과제별 착수·검토 목표는 [일정표](SCHEDULE.md)에서 관리하고, 일감의 schedule 필드는 그 참조와 다음 예정 시각만 연결한다. 이 폴더의 기록은 대화가 바뀌어도 이어서 사용할 공용 업무 기억이다. 기록을 만들었다고 구현·예약 실행·배포가 완료되는 것은 아니다.
 
-현재 인계는 [12/24 정오 실행](runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md), [검색 용량 정본](issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)과 [W52](summaries/2026-12.md#2026-w52)에 있다. 현재 실제공개366179b5 active7 99,962B/하드여유38B·원100k/cold통과다. 단일 byte 자원은 gzip5,640→4,951B로689B 줄었으나 새Worker/runtime/loader/경로·provenance 비용은 미포함/미확인이다. 낙관모형99,273B/여유727B는 완성closure·공개절감·채택이 아니다.13관찰 실제정식검토/새직접0·다음신호오늘18:30/정식12/25 13:30이다. 다음18:30은 활성7자산/Worker/전체비용 결속설계와13필드질의차분fixture계약 검토이며 새구현/소스·admission/게재 날짜가 아니다.
+현재 인계는 [12/24 저녁 실행](runs/20261224T093318Z-13199452-7ad1-410b-9976-4179acae2b98.md), [검색 용량 정본](issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json), [전달/질의 계약](../publication/search-compatibility/search-delivery-query-contract.md)과 [W52](summaries/2026-12.md#2026-w52)에 있다. 현재 실제공개366179b5 active7 99,962B/하드여유38B·원100k/cold통과는 그대로다.  전달/질의 계약과 역사6·현재7 설명을 독립 정적검토했으며 L공유최신/S별도snapshot과 구조A/B는 미선택이다. 원13필드·일반query 원score·date/empty13·render-only URLskip 경계를 구분했다. 기존689B/낙관99,273B는 새경로비용 미포함으로 완성절감/채택이 아니며 새구현/모형반복/게재0이다. 다음12/25 05:30 순수snapshot/oracle 합성fixture·소스경계,13:30 준비때독립+정식/주간,18:30 검증때통합판단만 잇는다.13관찰은 낮 정식완료를 보존하고 저녁새직접0/반복0이다.
 
 ## 기록 위치
 
