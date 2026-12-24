@@ -86,3 +86,7 @@ The preferred Qiskit overview citation names its 12 authors; the TKET overview n
 `aps_standard_audit` checked the official APS format, `software_credit_metadata` checked the cited projects' author and citation records, and `bibliography_source_index` checked original documentation titles and the final bilingual correspondence. `root` integrated reference typography, output and publication. The updated PDFs have 11 Korean pages and 13 English pages; all 24 pages were rendered and visually inspected. Each PDF contains 21 public citation links and no file-URL links or attachments. All four PDF copies per language are byte-identical.
 
 The citation standard is recorded in the repository's reference-style guide and linked from the authoring instructions and editorial policy. The original publication date and October 25 scientific evidence cutoff remain intact; the dated reference revision is recorded separately.
+
+## 2026-12-25 한영 개정
+
+정답표를 명세와 독립적으로 만드는 이유와 두 덧셈기의 자원 차이를 풀었다. QuantumKatas의 통과 건수는 표 6에서 환산했다. 초판의 제품 판단과 근거 기준일을 유지하고, 2026년 12월 25일에 문서 판본과 디코더 지연의 근거를 보강했다. 3큐비트 교육 계산만 다시 실행했다. 10월판의 표지와 그림, 수식, 발행일과 작성 이력을 보존했다. [참고문헌 기록](artifacts/reference-manifest.json)은 한영 공통 19개 항목과 이번 개정 전후 원고의 해시를 담는다. [개정판 모델 기록](artifacts/ai-model-provenance-20261225.json)의 확인일은 UTC 기준이다.
