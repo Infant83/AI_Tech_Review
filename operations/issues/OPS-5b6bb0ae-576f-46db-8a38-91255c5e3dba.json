@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-5b6bb0ae-576f-46db-8a38-91255c5e3dba",
   "uuid": "5b6bb0ae-576f-46db-8a38-91255c5e3dba",
-  "record_version": 44,
+  "record_version": 45,
   "title": "푸시 알림의 테스트 시점 동반 수신과 지연 전달·표시 조사",
   "type": "push_delivery_observation",
   "created_at": "2026-11-10T10:55:05Z",
-  "updated_at": "2026-12-24T04:55:54.370719+00:00",
+  "updated_at": "2026-12-25T05:23:04.720076+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -447,12 +447,53 @@
       "next_signal_at": "2026-12-24T18:30:00+09:00",
       "next_formal_at": "2026-12-25T13:30:00+09:00",
       "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md"
+    },
+    "midday_20261225": {
+      "run_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
+      "content_base": "afe9c60096dd7299795e0cfd4fcd62de2d25a46e",
+      "source_integration_parent": "afe9c60096dd7299795e0cfd4fcd62de2d25a46e",
+      "previous_current_reference": {
+        "revision": "afe9c60096dd7299795e0cfd4fcd62de2d25a46e",
+        "path": "operations/issues/OPS-5b6bb0ae-576f-46db-8a38-91255c5e3dba.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "next_signal_at": "2026-12-25T18:30:00+09:00",
+      "next_formal_at": "2026-12-26T13:30:00+09:00",
+      "actual_formal_case_review": {
+        "path": "operations/issues/OPS-5b6bb0ae-576f-46db-8a38-91255c5e3dba.json",
+        "original_SHA256": "5ce98fd4d128bbb2fb77f634a78e1546da98609cfc799d52aee255ac1427f7a3",
+        "record_version": 44,
+        "title": "푸시 알림의 테스트 시점 동반 수신과 지연 전달·표시 조사",
+        "status": "observing",
+        "priority": "P2",
+        "owner_role": "운영팀(ADOPT)",
+        "acceptance_criteria_SHA256": "2bbd0ca62937980240806b7a537db89af4d3569558b67eb14a49df9ae7cbc6e9",
+        "criteria_count": 4,
+        "remaining_direct_evidence": "동일 iPhone의 배너→목록→배지 유지→읽음 차감·원 지연의 새 직접 근거는 없다.",
+        "limitations_SHA256": "8c95f611b9c7f5dcdfd24cbc8e49f96ce50a2dc5094b1e90b58eba4147f9ee0c",
+        "formal_scope_reviewed_now": true,
+        "status_priority_owner_authority_preserved": true,
+        "new_local_direct_acceptance_count": 0,
+        "ordinary_CI_or_query_synthetic_fixture_does_not_close_remaining_acceptance": true,
+        "next_safe_action": "Read only genuinely new direct or shared evidence in existing slots; retain technical completion and unmet evidence separately. No duplicate implementation/device tests/Google request/original PDF reconstruction/extra approval.",
+        "actual_formal_completed_at": "2026-12-25T04:42:15.096139+00:00",
+        "new_direct_acceptance_count": 0,
+        "formal_review_result": "Criteria, owner, priority, evidence waiting and safe next action actually reassessed with fresh shared signals. Existing status/P/authority and unmet direct evidence remain; no case closure.",
+        "next_signal_at": "2026-12-25T18:30:00+09:00",
+        "next_formal_at": "2026-12-26T13:30:00+09:00",
+        "original12_5_unexecuted_history_preserved": true
+      },
+      "formal13_receipt_scope": "Actual criteria/owner/P/wait and fresh shared-signal review; no new direct case acceptance or closure.",
+      "status_P_owner_authority_original12_5_unexecuted_history_preserved": true
     }
   },
   "observation": {
-    "status": "midday_20261224_actual_formal_planning_no_new_direct_acceptance",
-    "period": "2026-12-24 KST midday actual formal planning and distinct finite cost-model/contract decision",
-    "result": "동일 iPhone의 배너→목록→배지 유지→읽음 차감·원 지연의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
+    "status": "midday_20261225_actual_formal_review_no_new_direct_acceptance",
+    "period": "2026-12-25 KST midday actual formal review and P1 scope",
+    "result": "동일 iPhone의 배너→목록→배지 유지→읽음 차감·원 지연의 새 직접 근거는 없다. 실제12/25 정식검토에서 종료조건·담당·우선순위·대기와 새공유근거를 재평가했다. 새직접acceptance0이며 상태/P/원권한·원12/5 미수행과 남은acceptance를 보존한다. 다음중요신호12/25 18:30·정식12/26 13:30이다.",
     "shared_evidence_review_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "checked_at": "2026-11-16T10:03:36.184882Z",
@@ -500,7 +541,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
+    "run_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "기존 현재 제목 참조와 배포 근거를 유지한다. 알림 배너→목록→배지 유지/해당 글 읽음 차감의 실제 기기 전체 동선은 새 직접 근거가 없다.",
@@ -540,21 +581,21 @@
     "execution_reference": null,
     "result": "Pages/Worker배포와읽기운영검증완료. 실제롤백·개인DB복원·구독초기화·테스트푸시·과거재발송없음"
   },
-  "next_action": "동일 iPhone의 배너→목록→배지 유지→읽음 차감·원 지연의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
+  "next_action": "동일 iPhone의 배너→목록→배지 유지→읽음 차감·원 지연의 새 직접 근거는 없다. 실제12/25 정식검토에서 종료조건·담당·우선순위·대기와 새공유근거를 재평가했다. 새직접acceptance0이며 상태/P/원권한·원12/5 미수행과 남은acceptance를 보존한다. 다음중요신호12/25 18:30·정식12/26 13:30이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "deployed_current_title_reference_observing_existing_device_flow",
-    "next_scheduled_step_at": "2026-12-25T13:30:00+09:00",
-    "next_review_at": "2026-12-25T13:30:00+09:00",
-    "scheduled_step": "동일 iPhone의 배너→목록→배지 유지→읽음 차감·원 지연의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
-    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
-    "replan_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
-    "replan_reason": "실제12/24 정식13건 종료조건·담당·우선순위/대기를 재평가했다. 새직접acceptance0·다음신호12/24 18:30·정식12/25 13:30이며 원12/5 미수행·원권한/null과 정확한 남은범위를 보존한다.",
+    "next_scheduled_step_at": "2026-12-26T13:30:00+09:00",
+    "next_review_at": "2026-12-26T13:30:00+09:00",
+    "scheduled_step": "동일 iPhone의 배너→목록→배지 유지→읽음 차감·원 지연의 새 직접 근거는 없다. 실제12/25 정식검토에서 종료조건·담당·우선순위·대기와 새공유근거를 재평가했다. 새직접acceptance0이며 상태/P/원권한·원12/5 미수행과 남은acceptance를 보존한다. 다음중요신호12/25 18:30·정식12/26 13:30이다.",
+    "run_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
+    "replan_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
+    "replan_reason": "실제12/25 정식13·주간검토의 완료와 새직접0/미해결acceptance를 구분한다. P1비공개고정C S의 실제도달·미도달/원querybe완료·공개9a·L041미게시후보를 구분하고18:30남은게이트뒤Admin/영문11로 잇는다. 다음정식12/26·주간/기존월간1/1이며 원12/5미수행·null·상태/P·권한을보존한다.",
     "next_review_if_no_new_evidence": "2026-12-23T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
-    "next_planning_reassessment_at": "2026-12-25T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-24T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-26T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-25T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-5b6bb0ae-576f-46db-8a38-91255c5e3dba.json",

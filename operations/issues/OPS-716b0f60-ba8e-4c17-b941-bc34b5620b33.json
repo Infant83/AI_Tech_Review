@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33",
   "uuid": "716b0f60-ba8e-4c17-b941-bc34b5620b33",
-  "record_version": 35,
+  "record_version": 36,
   "title": "PDF 필기 전체화면과 자동 저장 안내의 깜빡임 완화",
   "type": "reader_usability",
   "created_at": "2026-11-11T12:45:56Z",
-  "updated_at": "2026-12-24T04:55:54.370719+00:00",
+  "updated_at": "2026-12-25T05:23:04.720076+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -350,12 +350,53 @@
       "next_signal_at": "2026-12-24T18:30:00+09:00",
       "next_formal_at": "2026-12-25T13:30:00+09:00",
       "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md"
+    },
+    "midday_20261225": {
+      "run_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
+      "content_base": "afe9c60096dd7299795e0cfd4fcd62de2d25a46e",
+      "source_integration_parent": "afe9c60096dd7299795e0cfd4fcd62de2d25a46e",
+      "previous_current_reference": {
+        "revision": "afe9c60096dd7299795e0cfd4fcd62de2d25a46e",
+        "path": "operations/issues/OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33.json",
+        "pointers": [
+          "/verification",
+          "/schedule"
+        ]
+      },
+      "next_signal_at": "2026-12-25T18:30:00+09:00",
+      "next_formal_at": "2026-12-26T13:30:00+09:00",
+      "actual_formal_case_review": {
+        "path": "operations/issues/OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33.json",
+        "original_SHA256": "cc9db871db21befb487f072dfe23c4a59482fe1cf90b1576940d01f99219e2ff",
+        "record_version": 35,
+        "title": "PDF 필기 전체화면과 자동 저장 안내의 깜빡임 완화",
+        "status": "observing",
+        "priority": "P2",
+        "owner_role": "운영팀(ADOPT)",
+        "acceptance_criteria_SHA256": "89995b94a1ebf2e0406222ba00bccf02b543824d017be57448c9731691c394ab",
+        "criteria_count": 5,
+        "remaining_direct_evidence": "원 fullscreen 왕복2px/회 누적과 동일 실제 기기/Pencil 조건의 새 직접 근거는 없다.",
+        "limitations_SHA256": "217ac93e7e431b1e54fa3d3dc1bdb988fbeb66bed54b4edfbfd4b8c2ac8845a4",
+        "formal_scope_reviewed_now": true,
+        "status_priority_owner_authority_preserved": true,
+        "new_local_direct_acceptance_count": 0,
+        "ordinary_CI_or_query_synthetic_fixture_does_not_close_remaining_acceptance": true,
+        "next_safe_action": "Read only genuinely new direct or shared evidence in existing slots; retain technical completion and unmet evidence separately. No duplicate implementation/device tests/Google request/original PDF reconstruction/extra approval.",
+        "actual_formal_completed_at": "2026-12-25T04:42:15.096139+00:00",
+        "new_direct_acceptance_count": 0,
+        "formal_review_result": "Criteria, owner, priority, evidence waiting and safe next action actually reassessed with fresh shared signals. Existing status/P/authority and unmet direct evidence remain; no case closure.",
+        "next_signal_at": "2026-12-25T18:30:00+09:00",
+        "next_formal_at": "2026-12-26T13:30:00+09:00",
+        "original12_5_unexecuted_history_preserved": true
+      },
+      "formal13_receipt_scope": "Actual criteria/owner/P/wait and fresh shared-signal review; no new direct case acceptance or closure.",
+      "status_P_owner_authority_original12_5_unexecuted_history_preserved": true
     }
   },
   "observation": {
-    "status": "midday_20261224_actual_formal_planning_no_new_direct_acceptance",
-    "period": "2026-12-24 KST midday actual formal planning and distinct finite cost-model/contract decision",
-    "result": "원 fullscreen 왕복2px/회 누적과 동일 실제 기기/Pencil 조건의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
+    "status": "midday_20261225_actual_formal_review_no_new_direct_acceptance",
+    "period": "2026-12-25 KST midday actual formal review and P1 scope",
+    "result": "원 fullscreen 왕복2px/회 누적과 동일 실제 기기/Pencil 조건의 새 직접 근거는 없다. 실제12/25 정식검토에서 종료조건·담당·우선순위·대기와 새공유근거를 재평가했다. 새직접acceptance0이며 상태/P/원권한·원12/5 미수행과 남은acceptance를 보존한다. 다음중요신호12/25 18:30·정식12/26 13:30이다.",
     "browser_focus_roundtrip_20261114_15": {
       "scope": "390x844 Chromium·L007·200%·두 페이지 경계",
       "baseline_revision": "561595296bb31c662400ae367640b2506d16f45f",
@@ -399,7 +440,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
+    "run_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "기존 전체화면2px/회 누적 근거를 보존한다. 같은 조건의 새 재발이나 물리 기기/펜 검증은 추가되지 않았으며 미해결을 정상으로 지우지 않는다.",
@@ -431,21 +472,21 @@
     "execution_reference": null,
     "result": "복구 사본 생성 성공; 실제 롤백·개인 데이터 복원 미실행"
   },
-  "next_action": "원 fullscreen 왕복2px/회 누적과 동일 실제 기기/Pencil 조건의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
+  "next_action": "원 fullscreen 왕복2px/회 누적과 동일 실제 기기/Pencil 조건의 새 직접 근거는 없다. 실제12/25 정식검토에서 종료조건·담당·우선순위·대기와 새공유근거를 재평가했다. 새직접acceptance0이며 상태/P/원권한·원12/5 미수행과 남은acceptance를 보존한다. 다음중요신호12/25 18:30·정식12/26 13:30이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "awaiting_new_physical_device_evidence",
-    "next_scheduled_step_at": "2026-12-25T13:30:00+09:00",
-    "next_review_at": "2026-12-25T13:30:00+09:00",
-    "scheduled_step": "원 fullscreen 왕복2px/회 누적과 동일 실제 기기/Pencil 조건의 새 직접 근거는 없다. 실제12/24 정식검토에서 종료조건·담당·우선순위·대기를 재평가했고 상태/P/권한·원12/5 미수행과 남은acceptance를 유지한다. 다음중요신호12/24 18:30·정식12/25 13:30이다.",
-    "run_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
-    "replan_reference": "operations/runs/20261224T043211Z-12e7bfb9-9da7-4a14-ba64-f878eb9a842e.md",
-    "replan_reason": "실제12/24 정식13건 종료조건·담당·우선순위/대기를 재평가했다. 새직접acceptance0·다음신호12/24 18:30·정식12/25 13:30이며 원12/5 미수행·원권한/null과 정확한 남은범위를 보존한다.",
+    "next_scheduled_step_at": "2026-12-26T13:30:00+09:00",
+    "next_review_at": "2026-12-26T13:30:00+09:00",
+    "scheduled_step": "원 fullscreen 왕복2px/회 누적과 동일 실제 기기/Pencil 조건의 새 직접 근거는 없다. 실제12/25 정식검토에서 종료조건·담당·우선순위·대기와 새공유근거를 재평가했다. 새직접acceptance0이며 상태/P/원권한·원12/5 미수행과 남은acceptance를 보존한다. 다음중요신호12/25 18:30·정식12/26 13:30이다.",
+    "run_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
+    "replan_reference": "operations/runs/20261225T043511Z-44b5a854-675f-423c-86fb-6d7e0d64d592.md",
+    "replan_reason": "실제12/25 정식13·주간검토의 완료와 새직접0/미해결acceptance를 구분한다. P1비공개고정C S의 실제도달·미도달/원querybe완료·공개9a·L041미게시후보를 구분하고18:30남은게이트뒤Admin/영문11로 잇는다. 다음정식12/26·주간/기존월간1/1이며 원12/5미수행·null·상태/P·권한을보존한다.",
     "next_review_if_no_new_evidence": "2026-12-23T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-21T04:33:09.817679+00:00",
-    "next_planning_reassessment_at": "2026-12-25T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-24T18:30:00+09:00",
+    "next_planning_reassessment_at": "2026-12-26T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-25T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-716b0f60-ba8e-4c17-b941-bc34b5620b33.json",
