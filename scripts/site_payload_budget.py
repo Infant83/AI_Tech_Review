@@ -9,7 +9,9 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+import sys
+import zlib
+from urllib.parse import unquote, urlsplit
 
 PAGES = ("index.html", "en/index.html", "archive/index.html", "archive/en/index.html",
          "lectures/index.html", "lectures/en/index.html", "briefings/index.html", "briefings/en/index.html")
@@ -22,7 +24,15 @@ SEARCH_CLOSURES = {
     "v7": {"site-search-runtime-v7.js", "site-search-lzma-worker-v5.js", "site-search-lzma-byte-v5.js", "search-records-v7.bin"},
     "v4": {"minisearch.js", "site-search-core.js", "site-search-wire-v3.js", "site-search-gzip-v4.js", "site-search-gzip-worker-v4.js", "search-records-v4.json"},
 }
-LAZY_SEARCH = set().union(*SEARCH_CLOSURES.values())
+LOCAL_SEARCH_PROFILE = "main-four-binary-local-byte-v1"
+SEARCH_PROFILE_CLOSURES = {
+    LOCAL_SEARCH_PROFILE: {"site-search-runtime-v7-local.js", "site-search-lzma-worker-v7-local.js",
+                           "site-search-lzma-byte-v7-local.js", "search-records-v7-local.bin"},
+}
+LOCAL_PROFILE_FILES = SEARCH_PROFILE_CLOSURES[LOCAL_SEARCH_PROFILE] | {"site-search-v7-local.js"}
+LAZY_SEARCH = set().union(*SEARCH_CLOSURES.values(), *SEARCH_PROFILE_CLOSURES.values())
+SEARCH_VERSION_ATTRIBUTES = {"data-search-version", "data-search-wire-version", "data-search-codec-version",
+    "data-search-v3-codec-version", "data-search-worker-version", "data-search-byte-decoder-version", "data-search-runtime-version"}
 CALENDAR_ASSET = "assets/briefing-calendar-v1.json"
 CALENDAR_V2_ASSET = "assets/briefing-calendar-v2.json"
 CALENDAR_ASSETS = {"briefing-calendar-v1": CALENDAR_ASSET, "briefing-calendar-v2": CALENDAR_V2_ASSET}
@@ -47,6 +57,10 @@ class Resources(HTMLParser):
         self.urls = []
         self.has_search = False
         self.search_formats = set()
+        self.search_profiles = set()
+        self.search_selections = set()
+        self.search_declaration_errors = set()
+        self.search_loaders = []
         self.images = []
         self.stack = []
         self.card_count = 0
@@ -54,9 +68,20 @@ class Resources(HTMLParser):
         self.briefing_script = None
 
     def handle_starttag(self, tag, attrs):
-        if tag == "form" and any(key == "data-site-search" for key, _ in attrs):
-            if sum(key == "data-search-format" for key, _ in attrs) > 1:
+        names = [key for key, _ in attrs]
+        if "data-site-search" in names:
+            if names.count("data-search-format") > 1:
                 self.search_formats.add("duplicate")
+            guarded = SEARCH_VERSION_ATTRIBUTES | {"data-site-search", "data-search-format", "data-search-runtime-profile", "data-search-profile", "data-search-wire-sha256"}
+            if any(names.count(name) > 1 for name in guarded):
+                self.search_declaration_errors.add("Duplicate search profile/version attribute")
+            for key, value in attrs:
+                if key in SEARCH_VERSION_ATTRIBUTES and (type(value) is not str or not re.fullmatch(r"[a-f0-9]{12}", value)):
+                    self.search_declaration_errors.add("Invalid search version attribute")
+                if key == "data-search-wire-sha256" and (type(value) is not str or not re.fullmatch(r"[a-f0-9]{64}", value)):
+                    self.search_declaration_errors.add("Invalid search wire hash attribute")
+            if "data-search-profile" in names:
+                self.search_declaration_errors.add("Unknown search profile attribute")
         attrs = dict(attrs)
         if tag == "script" and attrs.get("id") == "briefing-data":
             self.briefing_data.append([])
@@ -64,9 +89,19 @@ class Resources(HTMLParser):
         if "data-site-search" in attrs:
             self.has_search = True
             declared = attrs.get("data-search-format", "1")
-            self.search_formats.add("bare" if declared is None else declared)
+            declared = declared if type(declared) is str else "bare" if declared is None else "non_string"
+            self.search_formats.add(declared)
+            profile = attrs.get("data-search-runtime-profile")
+            if "data-search-runtime-profile" in attrs:
+                profile = profile if type(profile) is str else "bare" if profile is None else "non_string"
+                self.search_profiles.add(profile)
+                if profile != LOCAL_SEARCH_PROFILE or declared != "7":
+                    self.search_declaration_errors.add("Unknown or mismatched search runtime profile")
+            self.search_selections.add((declared, profile))
         if tag == "script" and attrs.get("src"):
             self.urls.append(attrs["src"])
+            if re.fullmatch(r"site-search(?:-v[0-9]+(?:-local)?)?\.js", Path(unquote(urlsplit(attrs["src"]).path)).name):
+                self.search_loaders.append(attrs["src"])
         if tag == "link" and attrs.get("rel") in {"stylesheet", "preload", "modulepreload"} and attrs.get("href"):
             self.urls.append(attrs["href"])
         context = dict(self.stack[-1][1]) if self.stack else {}
@@ -163,10 +198,28 @@ def page_payload(site: Path, relative: str) -> dict:
             continue
         target = resource_file(site, page, url)
         local.add(target)
+    if LOCAL_SEARCH_PROFILE in parser.search_profiles:
+        valid_loader = len(parser.search_loaders) == 1
+        if valid_loader:
+            source = parser.search_loaders[0]
+            parts = urlsplit(source)
+            valid_loader = not (parts.scheme or parts.netloc or parts.fragment or "%" in parts.path or "\\" in parts.path or parts.path.startswith("/"))
+            if valid_loader:
+                target = resource_file(site, page, source)
+                valid_loader = (target == (site / "assets/site-search-v7-local.js").resolve()
+                                and parts.query == "v=" + hashlib.sha256(target.read_bytes()).hexdigest()[:12])
+        if not valid_loader:
+            parser.search_declaration_errors.add("Local search profile requires one exact local loader/hash")
+    elif any(Path(unquote(urlsplit(source).path)).name == "site-search-v7-local.js" for source in parser.search_loaders):
+        parser.search_declaration_errors.add("Local search loader requires its exact runtime profile")
     report = {"gzip_bytes": sum(compressed(path) for path in local),
             "local_files": sorted(path.relative_to(root).as_posix() for path in local),
             "external_resources": sorted(external), "has_search": parser.has_search,
             "search_formats": sorted(parser.search_formats)}
+    if parser.search_profiles or parser.search_declaration_errors:
+        report.update(search_profiles=sorted(parser.search_profiles),
+                      search_selections=[list(pair) for pair in sorted(parser.search_selections, key=lambda pair: (pair[0], pair[1] or ""))],
+                      search_declaration_errors=sorted(parser.search_declaration_errors))
     if len(parser.briefing_data) > 1:
         raise ValueError("Duplicate briefing calendar data descriptor")
     if parser.briefing_data:
@@ -420,6 +473,8 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         raise ValueError("Baseline payload must map known page names to nonnegative gzip byte counts")
     has_search = False
     search_formats = set()
+    search_profiles, search_selections = set(), set()
+    valid_declarations = True
     try:
         from .listing_pagination import generated_paths
     except ImportError:
@@ -430,6 +485,11 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         report = page_payload(site, name)
         has_search = has_search or report["has_search"]
         search_formats.update(report["search_formats"])
+        search_profiles.update(report.get("search_profiles", []))
+        search_selections.update(tuple(pair) for pair in report.get("search_selections", [[value, None] for value in report["search_formats"]]))
+        for error in report.get("search_declaration_errors", []):
+            failures.append(error + ": " + name)
+            valid_declarations = False
         if any(Path(path).name in LAZY_SEARCH for path in report["local_files"]):
             failures.append("Search engine/index loaded before interaction: " + name)
         if set(CALENDAR_ASSETS.values()) & set(report["local_files"]):
@@ -458,6 +518,9 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         pages[name] = report
     if search_formats - {"1", "2", "3", "4", "5", "6", "7"}:
         failures.append("Unknown search transport format")
+    if LOCAL_SEARCH_PROFILE in search_profiles and search_selections != {("7", LOCAL_SEARCH_PROFILE)}:
+        failures.append("Mixed search runtime profile declarations")
+        valid_declarations = False
     # Every complete path remains bounded. The loader selects one before any
     # request and never automatically falls back across formats.
     formats = {"v1"}
@@ -484,21 +547,47 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         search_by_format[name] = sum(compressed(path) for path in paths if path.is_file() and not path.is_symlink())
         if all(path.is_file() and not path.is_symlink() for path in paths):
             complete_formats.add(name)
+    # A declaration is not required for a retained path to remain charged.
+    # Even one local-profile public asset activates the complete four-file cost
+    # requirement; declaring original7 cannot hide an expensive inactive path.
+    local_present = (LOCAL_SEARCH_PROFILE in search_profiles
+                     or any((site / "assets" / name).exists() or (site / "assets" / name).is_symlink()
+                            for name in LOCAL_PROFILE_FILES))
+    search_by_profile = {}
+    complete_profiles = set()
+    if local_present:
+        paths = [site / "assets" / name for name in sorted(SEARCH_PROFILE_CLOSURES[LOCAL_SEARCH_PROFILE])]
+        def regular_asset(path):
+            return (path.is_file() and not path.is_symlink() and not site.is_symlink() and not (site / "assets").is_symlink()
+                    and path.resolve().is_relative_to(site.resolve()))
+        for path in paths:
+            if not regular_asset(path):
+                failures.append("Local search profile requires missing/invalid lazy asset: " + path.name)
+        search_by_profile[LOCAL_SEARCH_PROFILE] = sum(compressed(path) for path in paths if regular_asset(path))
+        if all(regular_asset(path) for path in paths):
+            complete_profiles.add(LOCAL_SEARCH_PROFILE)
     # This describes HTML declarations and available files, not runtime validity
     # or overall success. Keep generic compatibility costs and gates unchanged.
-    valid_selection = not (search_formats - {"1", "2", "3", "4", "5", "6", "7"})
+    valid_selection = valid_declarations and not (search_formats - {"1", "2", "3", "4", "5", "6", "7"}) and not (search_profiles - {LOCAL_SEARCH_PROFILE})
     active_by_format = {"v" + value: search_by_format["v" + value]
                         for value in sorted(search_formats)
-                        if "v" + value in complete_formats} if valid_selection else {}
-    active_complete = has_search and bool(search_formats) and valid_selection and len(active_by_format) == len(search_formats)
-    active_bytes = max(active_by_format.values()) if active_complete else None
+                        if "v" + value in complete_formats} if valid_selection and not search_profiles else {}
+    active_by_profile = {value: search_by_profile[value] for value in sorted(search_profiles)
+                         if value in complete_profiles} if valid_selection else {}
+    active_complete = (has_search and bool(search_formats) and valid_selection
+                       and (len(active_by_profile) == len(search_profiles) if search_profiles
+                            else len(active_by_format) == len(search_formats)))
+    active_costs = active_by_profile if search_profiles else active_by_format
+    active_bytes = max(active_costs.values()) if active_complete else None
     active_search = {"declared_formats": sorted(search_formats),
                      "cost_status": "complete" if active_complete else "incomplete" if has_search else "not_present",
                      "gzip_by_format": active_by_format, "gzip_bytes": active_bytes,
                      "hard_headroom_bytes": 100_000 - active_bytes if active_bytes is not None else None,
                      "review_headroom_bytes": 98_000 - active_bytes if active_bytes is not None else None,
                      "scope": "HTML-declared required-resource closure costs only; complete does not establish semantic/runtime validity or overall budget success. Headrooms are informational."}
-    search_bytes = max(search_by_format.values())
+    if search_profiles:
+        active_search.update(declared_profiles=sorted(search_profiles), gzip_by_profile=active_by_profile)
+    search_bytes = max((*search_by_format.values(), *search_by_profile.values()))
     if search_bytes > 100_000:
         failures.append("Lazy metadata search exceeds 100KB gzip")
     elif search_bytes > 80_000:
@@ -512,12 +601,18 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
     icon_bytes = sum(compressed(path) for path in icons if path.is_file())
     if icon_bytes > 30_000:
         failures.append("Browser favicon payload exceeds 30KB gzip")
-    return {"ok": not failures, "failures": failures, "warnings": warnings, "pages": pages,
+    result = {"ok": not failures, "failures": failures, "warnings": warnings, "pages": pages,
             "lazy_search_gzip_bytes": search_bytes, "lazy_search_gzip_by_format": search_by_format,
             "lazy_search_files_by_format": {name: sorted(SEARCH_CLOSURES[name]) for name in sorted(formats)},
             "active_search": active_search,
             "browser_icons_gzip_bytes": icon_bytes, "public_artifact_bytes": total_bytes,
             "limits": "Local HTML/JS/CSS gzip estimates, delayed calendar bytes/cold sums and separate listing-image byte models exclude external fonts, edge scripts and API traffic. Calendar warm body zero is conditional on a reusable matching cached response; headers and revalidation are not modeled. The versioned pre-split loader measurement reconstructs same-source inline cost, not a prior deployment. No claim of mobile speed or measured network transfer."}
+    if local_present:
+        result.update(lazy_search_gzip_by_profile=search_by_profile,
+                      lazy_search_files_by_profile={LOCAL_SEARCH_PROFILE: sorted(SEARCH_PROFILE_CLOSURES[LOCAL_SEARCH_PROFILE])},
+                      native_gzip_backend={"implementation": "stdlib gzip.compress", "compresslevel": 9, "mtime": 0,
+                                           "Python": sys.version, "zlib": zlib.ZLIB_VERSION, "cached_costs_used": False})
+    return result
 
 
 def main(argv=None) -> int:

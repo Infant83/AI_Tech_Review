@@ -6,6 +6,22 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      validation_only:
+        description: Validate a non-main candidate without Pages, recovery or notification writes
+        type: boolean
+        default: false
+      search_profile:
+        description: Explicit candidate profile; normal publication keeps the existing default
+        type: choice
+        default: main-four-binary-v1
+        options:
+          - main-four-binary-v1
+          - main-four-binary-local-byte-v1
+      expected_source_sha:
+        description: Full selected branch commit SHA required for validation-only runs
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -17,6 +33,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      validation_only: ${{ steps.profile.outputs.validation_only }}
+      release_writes_allowed: ${{ steps.profile.outputs.release_writes_allowed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +45,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Admit the exact source and explicit CI profile before preparation
+        id: profile
+        env:
+          PUBLICATION_CI_INPUTS_JSON: ${{ github.event_name == 'workflow_dispatch' && toJSON(inputs) || '{}' }}
+        run: >-
+          python3 scripts/publication_ci_profile.py admit
+          --head-sha "$(git rev-parse HEAD)"
+          --output output/ci-profile-admission.json
+          --github-output "$GITHUB_OUTPUT"
       - name: Install the pinned build-only image dependency
         run: python3 -m pip install -r scripts/requirements-listing-images.txt
       - uses: actions/setup-node@v4
@@ -53,7 +81,14 @@ jobs:
       - name: Read the deployed source revision and extract its immutable baseline
         run: python3 scripts/publication_release.py baseline --output output/release-baseline
       - name: Build an independent candidate from the combined source registrations
-        run: python3 scripts/prepare_publication.py --output output/publication --revision "$GITHUB_SHA" --baseline-snapshot output/release-baseline/snapshot.json
+        env:
+          SEARCH_PROFILE: ${{ steps.profile.outputs.search_profile }}
+        run: |
+          arguments=(--output output/publication --revision "$GITHUB_SHA" --baseline-snapshot output/release-baseline/snapshot.json)
+          if [ "$SEARCH_PROFILE" != 'main-four-binary-v1' ]; then
+            arguments+=(--search-profile "$SEARCH_PROFILE")
+          fi
+          python3 scripts/prepare_publication.py "${arguments[@]}"
       - name: Reject missing identities and undeclared article or PDF changes
         run: python3 scripts/publication_release.py check --baseline-snapshot output/release-baseline/snapshot.json --site output/publication/site --output output/publication/release-check.json
       - name: Enforce initial payload and deferred search budgets
@@ -62,8 +97,16 @@ jobs:
         run: python3 scripts/publication_release.py seal --site output/publication/site --revision "$GITHUB_SHA" --payload-report output/publication/payload-check.json
       - name: Validate the complete sealed public artifact
         run: python3 scripts/reader_engagement_publish.py validate --site-dir output/publication/site
+      - name: Bind the selected CI profile to the exact sealed artifact
+        run: >-
+          python3 scripts/publication_ci_profile.py report
+          --admission output/ci-profile-admission.json
+          --site output/publication/site
+          --prepare-report output/publication/report.json
+          --head-sha "$(git rev-parse HEAD)"
+          --output output/ci-profile-report.json
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.profile.outputs.validation_only == 'false' && steps.profile.outputs.release_writes_allowed == 'true'
         with:
           path: output/publication/site
       - name: Preserve the exact catalog packaged with Pages
@@ -77,6 +120,8 @@ jobs:
         with:
           name: publication-validation
           path: |
+            output/ci-profile-admission.json
+            output/ci-profile-report.json
             output/publication/report.json
             output/publication/release-check.json
             output/publication/payload-check.json
@@ -84,7 +129,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.validation_only == 'false' && needs.build.outputs.release_writes_allowed == 'true'
     outputs:
       current: ${{ steps.guard.outputs.current }}
     permissions:
@@ -109,13 +154,13 @@ jobs:
             echo "current=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Deploy the verified Pages artifact
-        if: steps.guard.outputs.current == 'true'
+        if: steps.guard.outputs.current == 'true' && needs.build.outputs.validation_only == 'false' && needs.build.outputs.release_writes_allowed == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
 
   recovery-copy:
     needs: [build, deploy]
-    if: needs.deploy.result == 'success' && needs.deploy.outputs.current == 'true'
+    if: needs.deploy.result == 'success' && needs.deploy.outputs.current == 'true' && needs.build.outputs.validation_only == 'false' && needs.build.outputs.release_writes_allowed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -157,7 +202,7 @@ jobs:
   notify-readers:
     # A branch push or a green build does not prove that an article is public.
     needs: [build, deploy]
-    if: needs.deploy.result == 'success' && needs.deploy.outputs.current == 'true'
+    if: needs.deploy.result == 'success' && needs.deploy.outputs.current == 'true' && needs.build.outputs.validation_only == 'false' && needs.build.outputs.release_writes_allowed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

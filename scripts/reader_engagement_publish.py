@@ -492,17 +492,20 @@ def validate_public_artifact(site_dir: Path, *, verify_search: bool = True,
     # A search corpus must describe this artifact's public registries, not an
     # older independently generated list. Its engine files are pinned to source.
     home = site_dir / "index.html"
-    verified_search = False
+    verified_binary_paths = frozenset()
     if verify_search and ((site_dir / "assets/search-assets.json").exists()
             or (home.is_file() and "data-site-search" in home.read_text(encoding="utf-8"))):
         try:
-            from .site_search import validate_search
+            from .site_search import validate_search_bundle
         except ImportError:
-            from site_search import validate_search
-        search_errors = validate_search(site_dir)
+            from site_search import validate_search_bundle
+        search_result = validate_search_bundle(site_dir)
+        search_errors = search_result["errors"]
         if search_errors:
             raise ValueError("; ".join(search_errors))
-        verified_search = True
+        # This tuple is produced only after the one real native validation.
+        # Disabling search validation leaves every binary path unapproved.
+        verified_binary_paths = frozenset(search_result["binary_paths"])
     catalog = validate_catalog(json.loads((site_dir / CATALOG_NAME).read_text(encoding="utf-8")))
     updates = validate_updates(json.loads((site_dir / UPDATES_NAME).read_text(encoding="utf-8")))
     if build_updates(site_dir, updates) != updates:
@@ -604,7 +607,7 @@ def validate_public_artifact(site_dir: Path, *, verify_search: bool = True,
                 raise ValueError(f"Unapproved reviewed study archive: {relative}")
         if (name not in {".nojekyll", "CNAME", "sitemap.xml"} and path.suffix.lower() not in PUBLIC_EXTENSIONS
                 and name not in shared_reader_assets and not reviewed_archive
-                and not (verified_search and name == "assets/search-records-v7.bin")):
+                and name not in verified_binary_paths):
             raise ValueError(f"Unapproved public file type: {relative}")
         if ((relative.parts[0] == "reviews" or name.startswith(("archive/files/", "archive/editions/"))
              or (relative.parts[0] == "lectures" and name not in {"lectures/index.html", "lectures/en/index.html"}))

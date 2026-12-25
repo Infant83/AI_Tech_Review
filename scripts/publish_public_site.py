@@ -3083,6 +3083,8 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--preserve-existing", action="store_true",
                         help="Rebuild catalogs from registration sources; republish only new or explicitly selected reviews.")
     parser.add_argument("--revision", help="Exact Git revision stamped into the publication artifact")
+    parser.add_argument("--search-profile", choices=("main-four-binary-v1", "main-four-binary-local-byte-v1"),
+                        default="main-four-binary-v1", help="Explicit search delivery profile; default remains unchanged")
     return parser.parse_args(argv)
 
 
@@ -3219,7 +3221,10 @@ def main(argv: Iterable[str] | None = None) -> int:
     # Display normalization can change registered lecture HTML; refresh its
     # derived checksums before search validates the exact current bytes.
     refresh_registered_html_hashes(SITE_DIR)
-    build_search(SITE_DIR)
+    if args.search_profile == "main-four-binary-v1":
+        build_search(SITE_DIR)
+    else:
+        build_search(SITE_DIR, profile=args.search_profile)
     enrich_reader_engagement(SITE_DIR, revision=args.revision)
     build_sitemap(SITE_DIR)
     install_search_console_verification(SITE_DIR)

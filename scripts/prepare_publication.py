@@ -91,7 +91,8 @@ def reviewed_article_is_current(site: Path, baseline: dict, folder: str, changes
 
 
 def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), baseline_site: Path | None = None,
-                      baseline_snapshot: Path | None = None, change_reason: str = "") -> dict:
+                      baseline_snapshot: Path | None = None, change_reason: str = "",
+                      search_profile: str = "main-four-binary-v1") -> dict:
     """Seed immutable historical pages, rebuild registrations and validate.
 
     Existing scientific articles are never regenerated unless explicitly named.
@@ -99,6 +100,11 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
     This command creates a candidate only: integration, prior-release policy and
     deployment are handled by CI after independent visual/browser checks.
     """
+    try:
+        from .site_search import search_layout
+    except ImportError:
+        from site_search import search_layout
+    search_layout(search_profile)
     if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("revision must be a complete lowercase Git commit SHA")
     requested_output = Path(output).absolute()
@@ -119,7 +125,8 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
         # Validate before copying so symlinks/private assets cannot enter staging.
         # Legacy seeds can predate current search sources. A binary seed must
         # pass the real search validator before its exact packet is admitted.
-        verify_seed_search = (source_site / "assets/search-records-v7.bin").exists()
+        verify_seed_search = any((source_site / "assets" / name).exists()
+                                 for name in ("search-records-v7.bin", "search-records-v7-local.bin"))
         validate_public_artifact(source_site, verify_search=verify_seed_search, verify_reader_source=False)
         baseline = read_json(baseline_snapshot) if baseline_snapshot is not None else capture_site(baseline_site)
         if baseline_snapshot is not None:
@@ -154,6 +161,8 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
         (stage / "reader-updates.json").write_bytes(prior_updates)
         with candidate_site(stage):
             arguments = ["--preserve-existing", "--revision", revision]
+            if search_profile != "main-four-binary-v1":
+                arguments.extend(("--search-profile", search_profile))
             for review in sorted(rebuilt_reviews):
                 arguments.extend(("--review", review))
             result = publisher.main(arguments)
@@ -238,6 +247,8 @@ def main(argv=None):
     parser.add_argument("--baseline-site", type=Path, help="Previous approved release's site directory")
     parser.add_argument("--baseline-snapshot", type=Path, help="Snapshot of the actual previously approved artifact")
     parser.add_argument("--change-reason", default="", help="Reason recorded for explicit review content changes")
+    parser.add_argument("--search-profile", choices=("main-four-binary-v1", "main-four-binary-local-byte-v1"),
+                        default="main-four-binary-v1", help="Explicit search delivery candidate; default preserves the existing profile")
     args = parser.parse_args(argv)
     revision = args.revision or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=publisher.ROOT, text=True).strip()
     try:
@@ -254,7 +265,8 @@ def main(argv=None):
                 else:
                     args.baseline_snapshot = temporary / "release/snapshot.json"
             report = prepare_candidate(args.output, revision=revision, reviews=args.review, documents=args.document, baseline_site=args.baseline_site,
-                                       baseline_snapshot=args.baseline_snapshot, change_reason=args.change_reason)
+                                       baseline_snapshot=args.baseline_snapshot, change_reason=args.change_reason,
+                                       search_profile=args.search_profile)
     except (ValueError, OSError, RuntimeError, TimeoutError) as error:
         parser.exit(1, f"Publication preparation failed: {error}\n")
     print(json.dumps({key: report[key] for key in ("revision", "reviews", "archive_documents", "status")}, ensure_ascii=False))
