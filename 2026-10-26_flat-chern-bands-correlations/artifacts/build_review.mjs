@@ -119,12 +119,21 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
   const heroStart=body.lastIndexOf('<figure',heroEnd);
   body=body.slice(0,heroStart)+editor+body.slice(heroStart,heroEnd+9)+tocHTML+body.slice(heroEnd+9);
  }else{body=body.replace(/<\/h1>/,'</h1>'+editor+tocHTML)}
+ const cited=new Set();
  const referenceStart=body.search(/<h2[^>]*>(?:참고문헌[^<]*|출처와 검토 범위|References[^<]*|Sources and scope)<\/h2>/);
  if(referenceStart>=0){
   const main=body.slice(0,referenceStart).replace(/\[(\d+(?:[–-]\d+)?(?:,\s*\d+(?:[–-]\d+)?)*)\]/g,(label,numbers)=>{
-   const first=numbers.match(/^\d+/)[0];
-   const href=publicBase?publicBase+(ko?'':'en/')+`#ref-${first}`:`#ref-${first}`;
-   return `<a class="citation" role="doc-biblioref" href="${esc(href)}">${label}</a>`;
+   // Keep each source reachable in the web edition and in downloaded PDFs.
+   const links=numbers.split(',').flatMap(part=>{
+    const [first,last=first]=part.trim().split(/[–-]/).map(Number);
+    if(first<1||last<first||last>7)throw Error('Invalid citation '+label);
+    return Array.from({length:last-first+1},(_,index)=>{
+     const n=first+index;
+     cited.add(n);
+     return '<a role="doc-biblioref" href="#ref-'+n+'">'+n+'</a>';
+    });
+   });
+   return '<span class="citation">['+links.join(', ')+']</span>';
   });
   body=main+body.slice(referenceStart);
  }
@@ -134,6 +143,8 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
    const number=++reference;
    return `<li id="ref-${number}"><span class="reference-number">[${number}]</span><span class="reference-text">${entry}</span></li>`;
   });
+  if(reference!==7||reference!==cited.size||[...cited].some((n,i)=>n!==i+1))
+   throw Error('Check first citations and references in '+lang);
   return heading+`<div class="references">${list}</div>`;
  });
  const dir=path.join(root,'dist',ko?'':'en');fs.mkdirSync(dir,{recursive:true});
@@ -143,8 +154,8 @@ for(const lang of onlyLanguage?[onlyLanguage]:['ko','en']){
  const localBadge=publicBase?'':`<span class="local-status">${ko?'로컬 검토본':'Local review copy'}</span>`;
  const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="${ko?'김현중':'Hyun-Jung Kim'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">${metadata}<link rel="stylesheet" href="review.css"></head><body>
-<header><a class="brand" href="https://infant83.io/AI_Tech_Review/">AI TECH REVIEW LETTERS</a><div class="topline-actions">${localBadge}<nav class="language-switcher" aria-label="${ko?'언어 선택':'Language'}"><span class="language-current" aria-current="page" lang="${lang}">${ko?'한국어':'English'}</span><a href="${other}" lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}">${ko?'English':'한국어'}</a></nav><a class="download" href="review_${lang}.pdf">PDF ↓</a></div></header>
-<main class="paper"><div class="issue-meta"><span>RESEARCH LETTER</span><span>2026.10.26</span><span>${config.issue[lang]}</span></div><article>${body}${disclosure(ko)}</article><div class="downloads"><a href="review_${lang}.pdf">${ko?'한국어 PDF 내려받기':'Download English PDF'}</a><a href="${other}">${ko?'English version':'한국어판'}</a></div><footer class="footer">AI Tech Review Letters · ${cutoff}<br>${config.issue[lang]}</footer></main></body></html>\n`;
+<header><a class="brand" href="https://infant83.io/AI_Tech_Review/">AGENTIC TECH REVIEW LETTERS</a><div class="topline-actions">${localBadge}<nav class="language-switcher" aria-label="${ko?'언어 선택':'Language'}"><span class="language-current" aria-current="page" lang="${lang}">${ko?'한국어':'English'}</span><a href="${other}" lang="${ko?'en':'ko'}" hreflang="${ko?'en':'ko'}">${ko?'English':'한국어'}</a></nav><a class="download" href="review_${lang}.pdf">PDF ↓</a></div></header>
+<main class="paper"><div class="issue-meta"><span>RESEARCH LETTER</span><span>2026.10.26</span><span>${config.issue[lang]}</span></div><article>${body}${disclosure(ko)}</article><div class="downloads"><a href="review_${lang}.pdf">${ko?'한국어 PDF 내려받기':'Download English PDF'}</a><a href="${other}">${ko?'English version':'한국어판'}</a></div><footer class="footer">Agentic Tech Review Letters · ${cutoff} · Rev. 2026-12-26<br>${config.issue[lang]}</footer></main></body></html>\n`;
  fs.writeFileSync(path.join(dir,'index.html'),html.split('\n').map(line=>line.trimEnd()).join('\n'));
  fs.writeFileSync(path.join(dir,'review.css'),stylesheet);
  const allowedFigures=new Set(['hero.webp',...figureStems.flatMap(stem=>[`${stem}_${lang}.svg`,`${stem}_mobile_${lang}.svg`])]);
