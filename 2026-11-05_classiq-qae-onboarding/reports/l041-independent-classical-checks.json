@@ -1,0 +1,150 @@
+{
+  "unit": "L041",
+  "status": "PASS",
+  "scope": "Frozen-core LiH/STO-3G at 3 and 6 bohr. Active matrices up to 25 by 25, with separate direct projection and spin-pair assembly. Nuclear repulsion is included once in each total.",
+  "inputs": "Fixed RHF integrals, supplied FCI comparison energies, and cross-MO overlap entries from the L041 reproducibility files reference.json and overlap.json.",
+  "check_count": 32,
+  "checks": [
+    "R=3: 1,2 active contraction agrees with projected original terms",
+    "R=3: 1,2 lowest energy agrees with the rounded lecture table",
+    "R=3: 1,5 active contraction agrees with projected original terms",
+    "R=3: 1,5 lowest energy agrees with the rounded lecture table",
+    "R=3: 1,2,5 active contraction agrees with projected original terms",
+    "R=3: 1,2,5 lowest energy agrees with the rounded lecture table",
+    "R=3: 1,2,3,4,5 active contraction agrees with projected original terms",
+    "R=3: 1,2,3,4,5 lowest energy agrees with the rounded lecture table",
+    "R=3: core offset, effective integral and RHF reference expectation",
+    "R=3: energy produced by omitting the core contribution to the active h matrix",
+    "R=3: exchange-sign exercise",
+    "R=3: orbital 2 two-configuration gap, coupling and gain",
+    "R=3: orbital 5 two-configuration gap, coupling and gain",
+    "R=3: one-of-each-spin JW block agrees with the spatial pair matrix",
+    "R=3: 27 electronic Pauli terms and the electronic identity coefficient",
+    "R=3: electronic ground energy before adding the frozen-core offset",
+    "R=6: 1,2 active contraction agrees with projected original terms",
+    "R=6: 1,2 lowest energy agrees with the rounded lecture table",
+    "R=6: 1,5 active contraction agrees with projected original terms",
+    "R=6: 1,5 lowest energy agrees with the rounded lecture table",
+    "R=6: 1,2,5 active contraction agrees with projected original terms",
+    "R=6: 1,2,5 lowest energy agrees with the rounded lecture table",
+    "R=6: 1,2,3,4,5 active contraction agrees with projected original terms",
+    "R=6: 1,2,3,4,5 lowest energy agrees with the rounded lecture table",
+    "Signed two-point errors for all four models",
+    "Both 1 mHa selection tests",
+    "Double-counted nuclear repulsion exercise",
+    "Model error split into virtual and core contributions",
+    "Model and state error exercise",
+    "Old-new and new-new determinant count exercise",
+    "1,2 cross-geometry minimum singular value from the supplied overlap",
+    "1,5 cross-geometry minimum singular value from the supplied overlap"
+  ],
+  "observations": {
+    "fixed_geometry_results": {
+      "3": {
+        "supplied_FCI_Ha": -7.882504329372313,
+        "recomputed_RHF_expectation_Ha": -7.862246310410318,
+        "nuclear_Ha": 1.0,
+        "frozen_core_offset_Ha": -6.8014100418841466,
+        "models": {
+          "1,2": {
+            "dimension": 4,
+            "qubits_before_tapering": 4,
+            "lowest_total_Ha": -7.862504477514381,
+            "error_vs_supplied_FCI_mHa": 19.99985185793207,
+            "max_projection_difference_Ha": 8.881784197001252e-16
+          },
+          "1,5": {
+            "dimension": 4,
+            "qubits_before_tapering": 4,
+            "lowest_total_Ha": -7.8766776639402165,
+            "error_vs_supplied_FCI_mHa": 5.826665432096867,
+            "max_projection_difference_Ha": 1.7763568394002505e-15
+          },
+          "1,2,5": {
+            "dimension": 9,
+            "qubits_before_tapering": 6,
+            "lowest_total_Ha": -7.881240698286959,
+            "error_vs_supplied_FCI_mHa": 1.263631085354433,
+            "max_projection_difference_Ha": 2.6645352591003757e-15
+          },
+          "1,2,3,4,5": {
+            "dimension": 25,
+            "qubits_before_tapering": 10,
+            "lowest_total_Ha": -7.8822774179920625,
+            "error_vs_supplied_FCI_mHa": 0.22691138025088264,
+            "max_projection_difference_Ha": 3.552713678800501e-15
+          }
+        }
+      },
+      "6": {
+        "supplied_FCI_Ha": -7.793859059834126,
+        "recomputed_RHF_expectation_Ha": -7.691978561918841,
+        "nuclear_Ha": 0.5,
+        "frozen_core_offset_Ha": -6.968623318628182,
+        "models": {
+          "1,2": {
+            "dimension": 4,
+            "qubits_before_tapering": 4,
+            "lowest_total_Ha": -7.719204339431905,
+            "error_vs_supplied_FCI_mHa": 74.65472040222122,
+            "max_projection_difference_Ha": 3.552713678800501e-15
+          },
+          "1,5": {
+            "dimension": 4,
+            "qubits_before_tapering": 4,
+            "lowest_total_Ha": -7.724852768143065,
+            "error_vs_supplied_FCI_mHa": 69.00629169106142,
+            "max_projection_difference_Ha": 7.993605777301127e-15
+          },
+          "1,2,5": {
+            "dimension": 9,
+            "qubits_before_tapering": 6,
+            "lowest_total_Ha": -7.793415194450419,
+            "error_vs_supplied_FCI_mHa": 0.44386538370755346,
+            "max_projection_difference_Ha": 7.993605777301127e-15
+          },
+          "1,2,3,4,5": {
+            "dimension": 25,
+            "qubits_before_tapering": 10,
+            "lowest_total_Ha": -7.7935109892488255,
+            "error_vs_supplied_FCI_mHa": 0.3480705853009525,
+            "max_projection_difference_Ha": 7.993605777301127e-15
+          }
+        }
+      }
+    },
+    "two_configuration_results_at_3_bohr": {
+      "2": {
+        "gap_Ha": 0.6855085411138557,
+        "coupling_Ha": 0.012940014725275853,
+        "gain_mHa": 0.24417545427794066
+      },
+      "5": {
+        "gap_Ha": 1.0476405343473656,
+        "coupling_Ha": 0.12379245132230458,
+        "gain_mHa": 14.428971846953049
+      }
+    },
+    "two_point_baseline_change_mHa": 88.64526953818697,
+    "two_point_signed_errors_mHa": {
+      "1,2": 54.654868544289144,
+      "1,5": 63.179626258964554,
+      "1,2,5": -0.8197657016468796,
+      "1,2,3,4,5": 0.12115920505006983
+    },
+    "smallest_space_within_1_mHa_of_change": "1,2,5",
+    "smallest_space_within_1_mHa_at_both_points": "1,2,3,4,5",
+    "cross_geometry_minimum_overlap_singular_values": {
+      "1,2": 0.6057617766556532,
+      "1,5": 0.16585708063152732
+    },
+    "bare_h_total_at_3_bohr_Ha": -9.334117429992554,
+    "electronic_pauli_count": 27,
+    "electronic_identity_Ha": -0.38017503117308193
+  },
+  "not_rerun": [
+    "Producer package replay or its PySCF RHF, integral generation, full FCI and CASCI calls",
+    "AO cross-overlap generation or producer Lean and Rocq proofs",
+    "Classiq SDK, synthesis, simulation, QPU, DFT or physical experiment"
+  ]
+}
