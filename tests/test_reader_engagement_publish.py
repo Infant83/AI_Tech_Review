@@ -688,24 +688,96 @@ class ReaderEnrichmentTests(unittest.TestCase):
                 reader.validate_public_artifact(site)
 
     def test_search_binary_requires_successful_search_validation_and_exact_path(self):
+        from scripts import site_search as search
+
         self.assertNotIn(".bin", reader.PUBLIC_EXTENSIONS)
         with tempfile.TemporaryDirectory() as temporary:
-            site, frontend = self.fixture(Path(temporary))
-            reader.enrich_site(site, revision=REVISION, frontend_dir=frontend)
-            packet = site / "assets/search-records-v7.bin"
-            packet.write_bytes(b"reviewed packet fixture")
-            with self.assertRaisesRegex(ValueError, "Unapproved public file type"):
-                reader.validate_public_artifact(site, verify_search=False)
-            (site / "assets/search-assets.json").write_text("{}")
-            with patch("scripts.site_search.validate_search", return_value=["invalid packet"]):
-                with self.assertRaisesRegex(ValueError, "invalid packet"):
+            root = Path(temporary)
+            site, frontend = self.fixture(root)
+            archive_path = site / "archive-manifest.json"
+            archive = json.loads(archive_path.read_text())
+            for document in archive["documents"]:
+                document.setdefault("summary", "")
+            archive_path.write_text(json.dumps(archive))
+            home = site / "index.html"
+            home.write_text(home.read_text().replace(
+                "</body>", search.search_form() + search.search_script() + "</body>"))
+
+            def snapshot():
+                return {path.relative_to(root).as_posix(): path.read_bytes()
+                        for path in root.rglob("*") if path.is_file()}
+
+            real_validator = search.validate_search_bundle
+            validator_results = []
+
+            def observe_validator(*args, **kwargs):
+                result = real_validator(*args, **kwargs)
+                validator_results.append(copy.deepcopy(result))
+                return result
+
+            with patch.object(search, "validate_search_bundle", wraps=real_validator,
+                              side_effect=observe_validator) as verified:
+                # Generate the actual tiny packet and frozen/source-bound assets;
+                # no producer, native codec or structured success is replaced.
+                manifest = search.build_search(site)
+                reader.enrich_site(site, revision=REVISION, frontend_dir=frontend)
+                self.assertEqual(manifest["runtime_profile"], search.DEFAULT_PROFILE)
+                packet = site / "assets/search-records-v7.bin"
+                original_packet = packet.read_bytes()
+                manifest_path = site / "assets/search-assets.json"
+                original_manifest = manifest_path.read_bytes()
+
+                before = snapshot()
+                with self.assertRaisesRegex(ValueError, r"Unapproved public file type: assets/search-records-v7\.bin"):
+                    reader.validate_public_artifact(site, verify_search=False)
+                verified.assert_not_called()
+                self.assertEqual(validator_results, [])
+                self.assertEqual(snapshot(), before)
+
+                # Coherent transport and outer hashes leave native EOS/unused
+                # data validation responsible for rejecting the changed tail.
+                header_size = int.from_bytes(original_packet[6:10], "little")
+                header = json.loads(original_packet[10:10 + header_size])
+                tail = original_packet[10 + header_size:] + b"\0"
+                header.update(compressedBytes=len(tail), compressedSha256=hashlib.sha256(tail).hexdigest())
+                header_raw = json.dumps(header, ensure_ascii=True, separators=(",", ":"), allow_nan=False).encode("ascii")
+                packet.write_bytes(original_packet[:6] + len(header_raw).to_bytes(4, "little") + header_raw + tail)
+                changed_manifest = json.loads(original_manifest)
+                changed_manifest["files"][packet.name] = hashlib.sha256(packet.read_bytes()).hexdigest()
+                manifest_path.write_text(json.dumps(changed_manifest))
+                before = snapshot()
+                with self.assertRaisesRegex(ValueError, r"^invalid search output: Invalid public search transport \(lzma_size_eof\)\.$"):
                     reader.validate_public_artifact(site)
-            with patch("scripts.site_search.validate_search", return_value=[]) as verified:
+                verified.assert_called_once_with(site)
+                self.assertEqual(validator_results[-1]["errors"], ["invalid search output: Invalid public search transport (lzma_size_eof)."])
+                self.assertIsNone(validator_results[-1]["profile"])
+                self.assertEqual(validator_results[-1]["binary_paths"], ())
+                self.assertEqual(snapshot(), before)
+
+                # Restore the exact producer bytes, then admit that one real
+                # current packet through exactly one whole-artifact validation.
+                packet.write_bytes(original_packet)
+                manifest_path.write_bytes(original_manifest)
+                verified.reset_mock()
+                before = snapshot()
                 self.assertEqual(reader.validate_public_artifact(site)["articles"], 3)
                 verified.assert_called_once_with(site)
+                self.assertEqual(validator_results[-1]["errors"], [])
+                self.assertEqual(validator_results[-1]["profile"], search.DEFAULT_PROFILE)
+                self.assertEqual(validator_results[-1]["binary_paths"], ("assets/search-records-v7.bin",))
+                self.assertEqual(snapshot(), before)
+
                 (site / "assets/other.bin").write_bytes(b"not a search packet")
-                with self.assertRaisesRegex(ValueError, "Unapproved public file type"):
+                verified.reset_mock()
+                before = snapshot()
+                with self.assertRaisesRegex(ValueError, "Search binary path allowlist differs"):
                     reader.validate_public_artifact(site)
+                verified.assert_called_once_with(site)
+                self.assertEqual(validator_results[-1]["errors"], ["invalid search output: Search binary path allowlist differs"])
+                self.assertIsNone(validator_results[-1]["profile"])
+                self.assertEqual(validator_results[-1]["binary_paths"], ())
+                self.assertEqual(len(validator_results), 3)
+                self.assertEqual(snapshot(), before)
 
     def test_legacy_image_exception_accepts_only_the_exact_reviewed_bytes(self):
         with tempfile.TemporaryDirectory() as temporary:

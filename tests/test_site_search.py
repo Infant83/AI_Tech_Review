@@ -216,6 +216,11 @@ class SiteSearchTests(unittest.TestCase):
         self.assertEqual((self.root / "assets/search-records-v6.json").read_bytes(), frozen_v6)
         self.assertEqual(self.current_records()["records"], build_records(self.root))
         (self.root / "assets/search-records.json").write_bytes(legacy + b" ")
+        # A coherent outer hash must still reach and fail the immutable inner pin.
+        manifest_path = self.root / "assets/search-assets.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["files"]["search-records.json"] = hashlib.sha256(legacy + b" ").hexdigest()
+        manifest_path.write_text(json.dumps(manifest))
         self.assertTrue(any("legacy search snapshot" in error for error in validate_search(self.root)))
 
     def test_wire_raw_byte_limit_cannot_be_hidden_by_json_whitespace(self):
@@ -309,6 +314,7 @@ class SiteSearchTests(unittest.TestCase):
         self.assertTrue(any("v5 search snapshot" in error for error in validate_search(self.root)))
 
     def test_v7_bundle_and_profile_cannot_be_tampered_even_with_coherent_file_hash(self):
+        from scripts.site_search import validate_search_bundle
         page = self.root / "index.html"
         page.write_text(search_form() + search_script())
         manifest = build_search(self.root)
@@ -316,11 +322,21 @@ class SiteSearchTests(unittest.TestCase):
         bundle.write_bytes(bundle.read_bytes() + b"\nwindow.UNAPPROVED = true;\n")
         manifest["files"][bundle.name] = hashlib.sha256(bundle.read_bytes()).hexdigest()
         (self.root / "assets/search-assets.json").write_text(json.dumps(manifest))
-        self.assertTrue(any("asset differs from source" in error for error in validate_search(self.root)))
+        result = validate_search_bundle(self.root)
+        self.assertTrue(any("asset differs from source" in error for error in result["errors"]))
+        self.assertEqual(result["binary_paths"], ())
+        self.assertIsNone(result["profile"])
+        self.assertIsNone(result["root_binding"])
+        self.assertIsNone(result["manifest_sha256"])
         manifest = build_search(self.root)
         manifest["runtime_profile"] = "standalone-v5"
         (self.root / "assets/search-assets.json").write_text(json.dumps(manifest))
-        self.assertIn("search asset allowlist differs", validate_search(self.root))
+        result = validate_search_bundle(self.root)
+        self.assertEqual(result["errors"], ["invalid search output: Unknown search runtime profile"])
+        self.assertEqual(result["binary_paths"], ())
+        self.assertIsNone(result["profile"])
+        self.assertIsNone(result["root_binding"])
+        self.assertIsNone(result["manifest_sha256"])
 
     def test_frozen6_exact_247_rows_runtime_and_packet7_cannot_be_replaced(self):
         from scripts.site_search import V6_METADATA, V6_SHA256, FROZEN_ASSETS
@@ -367,11 +383,25 @@ class SiteSearchTests(unittest.TestCase):
         page.write_text(search_form() + search_script())
         build_search(self.root)
         normal = page.read_text()
+        profile_keys = {"data-search-runtime-profile", "data-search-profile"}
         for key in STAMP_KEYS[1:]:
+            if key in profile_keys:
+                self.assertNotIn(key + '="', normal)
+                continue
+            self.assertIn(key + '="', normal)
             for altered in (normal.replace(key + '="', key + '="wrong', 1),
                             normal.replace(key + '="', key + '="duplicate" ' + key + '="', 1)):
                 page.write_text(altered)
                 self.assertTrue(any("form transport/version" in error for error in validate_search(self.root)))
+        # Default forms omit S-only profile labels and reject either label even
+        # when its value names the valid opt-in profile. S stamps are covered by
+        # the separate local-profile tests rather than required on default HTML.
+        for key in sorted(profile_keys):
+            altered = normal.replace(' data-site-search ',
+                ' data-site-search ' + key + '="main-four-binary-local-byte-v1" ', 1)
+            self.assertNotEqual(altered, normal)
+            page.write_text(altered)
+            self.assertTrue(any("form transport/version" in error for error in validate_search(self.root)))
         page.write_text(normal)
         self.assertEqual(validate_search(self.root), [])
 

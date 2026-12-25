@@ -31,7 +31,7 @@ class PreparePublicationBinarySeedTests(unittest.TestCase):
                             ("ASSETS_DIR", self.source / "assets"), ("REVIEWS", ())):
             self.stack.enter_context(patch.object(publisher, name, value))
         self.real_validator = reader.validate_public_artifact
-        self.real_search_validator = site_search.validate_search
+        self.real_search_validator = site_search.validate_search_bundle
         self.precheck_results = []
 
     def seed(self, *, binary=True):
@@ -88,7 +88,7 @@ class PreparePublicationBinarySeedTests(unittest.TestCase):
     def assert_rejected_before_copy(self, message=None):
         packet = self.packet.read_bytes()
         with patch.object(prepare, "validate_public_artifact", side_effect=self.precheck) as artifact, \
-                patch.object(site_search, "validate_search", wraps=self.real_search_validator) as search, \
+                patch.object(site_search, "validate_search_bundle", wraps=self.real_search_validator) as search, \
                 patch.object(publisher, "main", return_value=0) as build:
             assertion = self.assertRaisesRegex(ValueError, message) if message else self.assertRaises(ValueError)
             with assertion:
@@ -103,7 +103,7 @@ class PreparePublicationBinarySeedTests(unittest.TestCase):
         self.seed()
         packet = self.packet.read_bytes()
         with patch.object(prepare, "validate_public_artifact", side_effect=self.precheck) as artifact, \
-                patch.object(site_search, "validate_search", wraps=self.real_search_validator) as search, \
+                patch.object(site_search, "validate_search_bundle", wraps=self.real_search_validator) as search, \
                 patch.object(publisher, "main", return_value=0) as build:
             report = prepare.prepare_candidate(self.output, revision="a" * 40)
         artifact.assert_called_once_with(self.source, verify_search=True, verify_reader_source=False)
@@ -120,7 +120,7 @@ class PreparePublicationBinarySeedTests(unittest.TestCase):
         self.packet.write_bytes(bytes([raw[0] ^ 1]) + raw[1:])
         # A matching outer checksum cannot replace the real packet validation.
         self.update_manifest_hash(self.packet.name)
-        self.assert_rejected_before_copy()
+        self.assert_rejected_before_copy("packet_magic")
 
     def test_self_consistent_seed_asset_must_still_match_current_source_before_copy(self):
         self.seed()
@@ -133,12 +133,12 @@ class PreparePublicationBinarySeedTests(unittest.TestCase):
     def test_verified_binary_seed_does_not_admit_another_binary_path(self):
         self.seed()
         (self.source / "assets/other.bin").write_bytes(b"unregistered binary fixture")
-        self.assert_rejected_before_copy("Unapproved public file type")
+        self.assert_rejected_before_copy("Search binary path allowlist differs")
 
     def test_nonbinary_seed_keeps_real_legacy_precheck_and_candidate_behavior(self):
         self.seed(binary=False)
         with patch.object(prepare, "validate_public_artifact", side_effect=self.precheck) as artifact, \
-                patch.object(site_search, "validate_search", wraps=self.real_search_validator) as search, \
+                patch.object(site_search, "validate_search_bundle", wraps=self.real_search_validator) as search, \
                 patch.object(publisher, "main", return_value=0) as build:
             report = prepare.prepare_candidate(self.output, revision="a" * 40)
         artifact.assert_called_once_with(self.source, verify_search=False, verify_reader_source=False)
