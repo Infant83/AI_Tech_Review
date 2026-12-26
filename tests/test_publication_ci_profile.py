@@ -39,7 +39,9 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
             "expected_source_sha": SOURCE_SHA,
         }
 
-    def test_existing_events_keep_default_profile_without_implicit_opt_in(self):
+    def test_normal_events_use_tracked_S_profile_and_keep_release_ref_boundary(self):
+        self.assertEqual(profile.DEFAULT_PROFILE, DEFAULT_PROFILE)
+        self.assertEqual(profile.NORMAL_PROFILE, LOCAL_PROFILE)
         cases = [
             ("push", "refs/heads/main", {}),
             ("pull_request", "refs/pull/17/merge", {}),
@@ -47,16 +49,23 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
             ("workflow_dispatch", FEATURE_REF, {}),
             ("workflow_dispatch", "refs/heads/main", {
                 "validation_only": False,
-                "search_profile": DEFAULT_PROFILE,
+                "search_profile": LOCAL_PROFILE,
                 "expected_source_sha": "",
             }),
+            ("workflow_dispatch", FEATURE_REF, {
+                "validation_only": False,
+                "search_profile": LOCAL_PROFILE,
+                "expected_source_sha": "",
+            }),
+            ("workflow_dispatch", "refs/heads/main", {"search_profile": LOCAL_PROFILE}),
         ]
         for event_name, ref, inputs in cases:
             with self.subTest(event=event_name, ref=ref, inputs=inputs):
                 result = self.select(inputs, event_name=event_name, ref=ref)
-                self.assertEqual(result["search_profile"], DEFAULT_PROFILE)
+                self.assertEqual(result["search_profile"], LOCAL_PROFILE)
                 self.assertIs(result["validation_only"], False)
                 self.assertEqual(result["source_revision"], SOURCE_SHA)
+                self.assertIs(result["release_writes_allowed"], ref == "refs/heads/main")
 
     def test_explicit_feature_validation_pins_source_and_disables_release_writes(self):
         for selected in (DEFAULT_PROFILE, LOCAL_PROFILE):
@@ -66,17 +75,28 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
                 self.assertEqual(result["source_revision"], SOURCE_SHA)
                 self.assertIs(result["validation_only"], True)
                 self.assertIs(result["release_writes_allowed"], False)
+        # Preserve the direct validation API's legacy fallback. The workflow's
+        # separately declared choice default is S, and both explicit choices work.
+        result = self.select({"validation_only": True, "expected_source_sha": SOURCE_SHA})
+        self.assertEqual(result["search_profile"], DEFAULT_PROFILE)
+        self.assertIs(result["release_writes_allowed"], False)
 
-    def test_local_profile_needs_explicit_manual_validation_mode(self):
+    def test_normal_policy_rejects_legacy_override_and_reserved_validation_inputs(self):
         cases = [
             ("push", "refs/heads/main", self.validation_inputs()),
             ("pull_request", "refs/pull/17/merge", self.validation_inputs()),
-            ("workflow_dispatch", FEATURE_REF, {"search_profile": LOCAL_PROFILE}),
+            ("workflow_dispatch", FEATURE_REF, {"search_profile": DEFAULT_PROFILE}),
+            ("workflow_dispatch", "refs/heads/main", {
+                "validation_only": False,
+                "search_profile": DEFAULT_PROFILE,
+                "expected_source_sha": "",
+            }),
             ("workflow_dispatch", FEATURE_REF, {
                 "validation_only": False,
                 "search_profile": LOCAL_PROFILE,
                 "expected_source_sha": SOURCE_SHA,
             }),
+            ("workflow_dispatch", "refs/heads/main", {"expected_source_sha": SOURCE_SHA}),
             ("schedule", FEATURE_REF, {}),
             ("", FEATURE_REF, {}),
             ("push", "refs/heads/main", {"search_profile": DEFAULT_PROFILE}),
@@ -120,6 +140,11 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
             for value in (True, None, [], 1)
         )
         invalid_inputs.append({**self.validation_inputs(), "allow_deploy": True})
+        invalid_inputs.extend([
+            {"validation_only": "false", "search_profile": LOCAL_PROFILE},
+            {"validation_only": False, "search_profile": None},
+            {"validation_only": False, "search_profile": "unknown"},
+        ])
         for inputs in invalid_inputs:
             with self.subTest(inputs=inputs):
                 with self.assertRaises(ValueError):
@@ -134,9 +159,10 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
                     self.select({**self.validation_inputs(), "expected_source_sha": value})
         for changed in ({"sha": OTHER_SHA}, {"head_sha": OTHER_SHA},
                         {"sha": SOURCE_SHA.upper()}, {"head_sha": SOURCE_SHA[:12]}):
-            with self.subTest(context=changed):
-                with self.assertRaises(ValueError):
-                    self.select(self.validation_inputs(), **changed)
+            for inputs in (self.validation_inputs(), {}):
+                with self.subTest(context=changed, inputs=inputs):
+                    with self.assertRaises(ValueError):
+                        self.select(inputs, **changed)
         with self.assertRaises(ValueError):
             self.select({"validation_only": True, "search_profile": LOCAL_PROFILE})
 
@@ -180,6 +206,10 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
             (json.dumps({**self.validation_inputs(), "unknown": "value"}), {}),
             (json.dumps(self.validation_inputs()), {"GITHUB_REF": "refs/heads/main"}),
             (json.dumps(self.validation_inputs()), {"GITHUB_SHA": OTHER_SHA}),
+            (json.dumps({"validation_only": False, "search_profile": DEFAULT_PROFILE,
+                         "expected_source_sha": ""}), {}),
+            (json.dumps({"validation_only": False, "search_profile": LOCAL_PROFILE,
+                         "expected_source_sha": SOURCE_SHA}), {}),
         ]
         for index, (inputs_json, environment) in enumerate(cases):
             with self.subTest(case=index):
@@ -193,20 +223,31 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
                     self.assertEqual(sorted(path.name for path in root.iterdir()),
                                      ["github-output.txt"])
 
-    def test_cli_records_real_typed_manual_selection_without_running_preparation(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            completed, report, github_output = self.run_admission_cli(
-                root, json.dumps(self.validation_inputs()))
-            self.assertEqual(completed.returncode, 0, completed.stderr)
-            result = json.loads(report.read_text(encoding="utf-8"))
-            self.assertEqual(result["search_profile"], LOCAL_PROFILE)
-            self.assertEqual(result["source_revision"], SOURCE_SHA)
-            self.assertIs(result["validation_only"], True)
-            self.assertIs(result["release_writes_allowed"], False)
-            self.assertTrue(github_output.read_bytes().startswith(b"preserved-output=before\n"))
-            self.assertEqual(sorted(path.name for path in root.iterdir()),
-                             ["admission.json", "github-output.txt"])
+    def test_cli_records_normal_policy_and_true_validation_without_preparation(self):
+        cases = [
+            ({}, {"GITHUB_EVENT_NAME": "push", "GITHUB_REF": "refs/heads/main",
+                  "SEARCH_PROFILE": DEFAULT_PROFILE}, LOCAL_PROFILE, False, True),
+            ({"validation_only": False, "search_profile": LOCAL_PROFILE,
+              "expected_source_sha": ""}, {"GITHUB_REF": "refs/heads/main"},
+             LOCAL_PROFILE, False, True),
+            (self.validation_inputs(DEFAULT_PROFILE), {}, DEFAULT_PROFILE, True, False),
+            (self.validation_inputs(LOCAL_PROFILE), {}, LOCAL_PROFILE, True, False),
+        ]
+        for inputs, environment, selected, validation_only, writes_allowed in cases:
+            with self.subTest(inputs=inputs, environment=environment):
+                with tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    completed, report, github_output = self.run_admission_cli(
+                        root, json.dumps(inputs), **environment)
+                    self.assertEqual(completed.returncode, 0, completed.stderr)
+                    result = json.loads(report.read_text(encoding="utf-8"))
+                    self.assertEqual(result["search_profile"], selected)
+                    self.assertEqual(result["source_revision"], SOURCE_SHA)
+                    self.assertIs(result["validation_only"], validation_only)
+                    self.assertIs(result["release_writes_allowed"], writes_allowed)
+                    self.assertTrue(github_output.read_bytes().startswith(b"preserved-output=before\n"))
+                    self.assertEqual(sorted(path.name for path in root.iterdir()),
+                                     ["admission.json", "github-output.txt"])
 
     def file_digest(self, path):
         raw = path.read_bytes()
@@ -238,9 +279,12 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
         seal_path.write_text(json.dumps(seal), encoding="utf-8")
         return site, paths, manifest_path, manifest, seal_path, seal
 
-    def test_synthetic_old_and_local_reports_bind_files_without_claiming_validation(self):
+    def test_normal_and_true_validation_reports_roundtrip_without_native_claim(self):
         admissions = [
             self.select({}, event_name="push", ref="refs/heads/main"),
+            self.select({"validation_only": False, "search_profile": LOCAL_PROFILE,
+                         "expected_source_sha": ""}, ref="refs/heads/main"),
+            self.select(self.validation_inputs(DEFAULT_PROFILE)),
             self.select(self.validation_inputs()),
         ]
         for admission in admissions:
@@ -253,6 +297,8 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
                         admission, site, {"revision": SOURCE_SHA}, head_sha=SOURCE_SHA)
                     self.assertEqual(result["search_profile"], selected)
                     self.assertEqual(result["source_revision"], SOURCE_SHA)
+                    self.assertIs(result["validation_only"], admission["validation_only"])
+                    self.assertIs(result["release_writes_allowed"], admission["release_writes_allowed"])
                     self.assertEqual(result["binary_paths"], paths)
                     self.assertEqual(result["search_files"], {
                         path: self.file_digest(site / path)
@@ -267,11 +313,13 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
 
     def test_profile_report_rejects_changed_identity_inventory_and_typed_hash_pins(self):
         original_admission = self.select(self.validation_inputs())
+        normal_admission = self.select({}, event_name="push", ref="refs/heads/main")
         cases = [
             "selected-profile", "admission-validation-int", "admission-release-int",
             "admission-version-bool", "changed-head", "prepare-revision",
             "missing-bin", "extra-bin", "linked-bin", "binary-hash",
             "seal-hash", "seal-byte-bool", "seal-byte-float", "duplicate-manifest",
+            "normal-legacy-admission", "normal-legacy-artifact",
         ]
         for case in cases:
             with self.subTest(case=case):
@@ -282,6 +330,7 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
                     admission = copy.deepcopy(original_admission)
                     prepared = {"revision": SOURCE_SHA}
                     head_sha = SOURCE_SHA
+                    error = None
                     local_packet = site / "assets/search-records-v7-local.bin"
                     if case == "selected-profile":
                         manifest["runtime_profile"] = DEFAULT_PROFILE
@@ -325,7 +374,19 @@ class PublicationCIProfileAdmissionTests(unittest.TestCase):
                         manifest_path.write_text(duplicate, encoding="utf-8")
                         seal["artifact_files"]["assets/search-assets.json"] = self.file_digest(manifest_path)
                         seal_path.write_text(json.dumps(seal), encoding="utf-8")
-                    with self.assertRaises(ValueError):
+                    elif case == "normal-legacy-admission":
+                        admission = copy.deepcopy(normal_admission)
+                        admission["search_profile"] = DEFAULT_PROFILE
+                        error = "Changed CI profile admission decision"
+                    elif case == "normal-legacy-artifact":
+                        admission = copy.deepcopy(normal_admission)
+                        manifest["runtime_profile"] = DEFAULT_PROFILE
+                        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+                        seal["artifact_files"]["assets/search-assets.json"] = self.file_digest(manifest_path)
+                        seal_path.write_text(json.dumps(seal), encoding="utf-8")
+                        error = "Artifact search profile differs from admitted CI profile"
+                    assertion = self.assertRaisesRegex(ValueError, error) if error else self.assertRaises(ValueError)
+                    with assertion:
                         profile.record_profile_artifact(
                             admission, site, prepared, head_sha=head_sha)
 

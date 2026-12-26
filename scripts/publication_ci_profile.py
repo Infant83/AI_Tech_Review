@@ -1,4 +1,4 @@
-"""Admit an explicit non-production search profile in the existing CI path.
+"""Select the tracked normal search profile or isolated explicit CI validation.
 
 This module never prepares, decodes, deploys or notifies. Admission precedes the
 normal pipeline; the final report binds its selected profile to the sealed files
@@ -16,6 +16,9 @@ import re
 
 DEFAULT_PROFILE = "main-four-binary-v1"
 LOCAL_PROFILE = "main-four-binary-local-byte-v1"
+# The legacy layout/caller default remains distinct from normal CI delivery.
+# This normal selection is tracked source policy, never a provider variable.
+NORMAL_PROFILE = LOCAL_PROFILE
 PROFILES = (DEFAULT_PROFILE, LOCAL_PROFILE)
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 INPUT_KEYS = {"validation_only", "search_profile", "expected_source_sha"}
@@ -71,10 +74,10 @@ def admit_profile(*, event_name: str, ref: str, sha: str, head_sha: str,
     if event_name != "workflow_dispatch" and inputs:
         raise ValueError("Only workflow_dispatch accepts publication CI inputs")
     validation_only = inputs.get("validation_only", False)
-    profile = inputs.get("search_profile", DEFAULT_PROFILE)
-    expected = inputs.get("expected_source_sha", "")
     if type(validation_only) is not bool:
         raise ValueError("validation_only must be a Boolean")
+    profile = inputs.get("search_profile", DEFAULT_PROFILE if validation_only else NORMAL_PROFILE)
+    expected = inputs.get("expected_source_sha", "")
     if type(profile) is not str or profile not in PROFILES:
         raise ValueError("Unknown publication CI search profile")
     if type(expected) is not str:
@@ -83,8 +86,8 @@ def admit_profile(*, event_name: str, ref: str, sha: str, head_sha: str,
         if (event_name != "workflow_dispatch" or not ref.startswith("refs/heads/")
                 or ref == "refs/heads/main" or not _full_sha(expected) or expected != sha):
             raise ValueError("Validation-only CI requires a non-main branch and matching full source SHA")
-    elif profile != DEFAULT_PROFILE or expected:
-        raise ValueError("Explicit profile/source inputs require validation-only CI")
+    elif profile != NORMAL_PROFILE or expected:
+        raise ValueError("Normal publication requires the tracked profile without a source override")
     return {"version": 1, "validation_only": validation_only,
             "search_profile": profile, "source_revision": sha,
             "release_writes_allowed": not validation_only and ref == "refs/heads/main",
@@ -120,6 +123,8 @@ def record_profile_artifact(admission: dict, site: Path, prepare_report: dict,
     site = Path(site)
     if type(admission) is not dict or set(admission) != ADMISSION_KEYS:
         raise ValueError("Invalid CI profile admission report")
+    # A normal report is reconstructed from the same tracked NORMAL_PROFILE,
+    # rather than accepting the profile claimed by the report itself.
     expected = admit_profile(event_name=admission["event_name"], ref=admission["ref"],
         sha=admission["source_revision"], head_sha=head_sha,
         inputs=({"validation_only": True, "search_profile": admission["search_profile"],
