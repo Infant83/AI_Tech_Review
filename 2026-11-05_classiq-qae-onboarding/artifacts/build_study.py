@@ -12,8 +12,10 @@ TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
 SUMMARY = '양자 상태·측정·회로에서 출발해 분자 에너지·최적화·금융 예제로 이어지는 독립 과정입니다. 회차별 유도와 문제를 풀고 필기하며 고객 요구를 계산 문제로 옮기는 법과 결과 검증을 익힙니다.'
 EN_SUMMARY = 'An independent course in quantum states, measurement, circuits, molecular energy, optimization and finance. Use the derivations, exercises and PDF notes to model customer questions and verify the results.'
-INDEX_UPDATED = '2026-12-25'
-PLANNED_NEXT = dict(id='L042', status='planned-not-published', topic='수소 분자 실습')
+INDEX_UPDATED = '2026-12-26'
+PLANNED_NEXT = dict(
+    id='L043', status='planned-not-published',
+    topic='UCC와 ADAPT를 이용한 회로 선택', topic_en='UCC and ADAPT ansatz selection')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -646,6 +648,16 @@ DETAILS = {
         topics=['LiH', '활성 공간', '동결 코어', 'FCI'],
         exercise_count=8, exercise_page=15, answer_page=16, glossary_page=17, reference_page=19,
         intro='LiH의 동결 코어와 활성 공간을 정해 FCI 기준과 비교한다. 네 큐비트 모형에서 각 점의 총에너지 오차와 두 점 사이 에너지 차이의 오차를 살핀다.'),
+    'L042': dict(
+        short='바닥보다 낮은 에너지가 나왔다',
+        en='Below the ground energy?',
+        summary='수소 분자(H₂)의 VQE에서 유한 샷 추정값이 FCI 바닥 에너지보다 낮아지는 이유와 최저값 선택 편향을 살핍니다.',
+        summary_en='In H₂ VQE, finite-shot estimates can fall below the FCI ground energy. See how selecting the lowest estimate adds bias.',
+        archive_summary='같은 STO-3G 해밀토니안에서 정확한 변분 기댓값을 FCI와 비교합니다. 유한 샷과 최저값 선택이 에너지 추정에 미치는 영향을 고전 계산으로 확인합니다.',
+        archive_summary_en='Compare exact variational expectations with FCI for the same STO-3G Hamiltonian. Classical calculations show how finite shots and minimum selection affect estimated energies.',
+        topics=['H₂', 'VQE', 'FCI', '유한 샷', '선택 편향'],
+        exercise_count=8, exercise_page=15, answer_page=16, glossary_page=17, reference_page=19,
+        intro='수소 분자의 정확한 변분 기댓값을 FCI 바닥 에너지와 대조하고, 유한 샷과 최저값 선택이 에너지 추정에 미치는 영향을 살핀다.'),
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
@@ -1100,10 +1112,11 @@ def course_page(units, english=False):
 <p>{'L039 builds the energy spectrum of fixed-nuclei HeH⁺ from four determinants. Total spin distinguishes the triplet at the second level from the first excited singlet. The archive provides the Korean PDF.' if english else 'L039는 고정핵 HeH⁺의 네 행렬식으로 에너지 준위를 구합니다. 총스핀을 계산해 두 번째 준위의 삼중항과 첫 들뜬 단일항을 구별합니다. 아카이브는 한국어 PDF를 제공합니다.'}</p>
 <p>{'L040 uses the Jordan–Wigner map to compare the lowest energies by electron count. Fixing the two spin parities retains the four levels for one alpha and one beta electron on two qubits. The archive provides the Korean PDF.' if english else 'L040은 요르단–비그너 변환으로 전자 수별 최저 에너지를 비교합니다. 알파와 베타 전자의 패리티를 고정해 전자가 각각 하나인 부분공간의 네 준위를 두 큐비트에 남깁니다. 아카이브는 한국어 PDF를 제공합니다.'}</p>
 <p>{'L041 uses a frozen-core LiH model to compare active spaces at the same qubit count. It follows the errors in total energies and in the difference between two bond lengths.' if english else 'L041은 동결 코어를 둔 LiH 모형에서 큐비트 수가 같은 활성 공간을 비교합니다. 각 점의 총에너지와 두 핵간 거리에서 얻은 에너지 차이의 오차를 살핍니다.'}</p>
+<p>{'L042 compares an exact variational energy for H₂ with estimates from simulated shot counts. Separate classical checks independently confirm the spectrum, the count-based example and the aggregate statistics.' if english else 'L042는 수소 분자의 정확한 변분 에너지를 모의 샷의 추정값과 비교합니다. 별도 고전 검산으로 에너지 준위, 횟수 예제와 반복 실험의 집계를 확인했습니다.'}</p>
 <p>References were checked on 5 November 2026 for official web content and source metadata; the books and papers were not newly reread in full. Each PDF retains its detailed references and original source-reading record. For L008–L022, current official documentation and distribution metadata were also checked during this archive update.</p>'''
         practice = ('<a href="../labs/reference_checks.py" download>Download supplementary code</a> · '
                     '<a href="../labs/results/reference-checks.json">Recorded results</a>')
-        future = f"{PLANNED_NEXT['id']} · Active spaces and frozen cores (planned)."
+        future = f"{PLANNED_NEXT['id']} · {PLANNED_NEXT['topic_en']} (planned)."
     else:
         guide = (f'L001부터 {latest}까지 차례로 선택하세요. 수식·유도·문제·해설·용어색인은 각 회차 PDF에 있습니다. '
                  'QAE는 Quantum Application Engineer를 뜻하며, 이 자료는 공식 Classiq 교육과 별개로 집필한 독립 학습 과정입니다. L034는 한국어·영어 PDF를 선택할 수 있습니다. '
@@ -1134,6 +1147,7 @@ def course_page(units, english=False):
 <p>{'L039 builds the energy spectrum of fixed-nuclei HeH⁺ from four determinants. Total spin distinguishes the triplet at the second level from the first excited singlet. The archive provides the Korean PDF.' if english else 'L039는 고정핵 HeH⁺의 네 행렬식으로 에너지 준위를 구합니다. 총스핀을 계산해 두 번째 준위의 삼중항과 첫 들뜬 단일항을 구별합니다. 아카이브는 한국어 PDF를 제공합니다.'}</p>
 <p>{'L040 uses the Jordan–Wigner map to compare the lowest energies by electron count. Fixing the two spin parities retains the four levels for one alpha and one beta electron on two qubits. The archive provides the Korean PDF.' if english else 'L040은 요르단–비그너 변환으로 전자 수별 최저 에너지를 비교합니다. 알파와 베타 전자의 패리티를 고정해 전자가 각각 하나인 부분공간의 네 준위를 두 큐비트에 남깁니다. 아카이브는 한국어 PDF를 제공합니다.'}</p>
 <p>{'L041 uses a frozen-core LiH model to compare active spaces at the same qubit count. It follows the errors in total energies and in the difference between two bond lengths.' if english else 'L041은 동결 코어를 둔 LiH 모형에서 큐비트 수가 같은 활성 공간을 비교합니다. 각 점의 총에너지와 두 핵간 거리에서 얻은 에너지 차이의 오차를 살핍니다.'}</p>
+<p>{'L042 compares an exact variational energy for H₂ with estimates from simulated shot counts. Separate classical checks independently confirm the spectrum, the count-based example and the aggregate statistics.' if english else 'L042는 수소 분자의 정확한 변분 에너지를 모의 샷의 추정값과 비교합니다. 별도 고전 검산으로 에너지 준위, 횟수 예제와 반복 실험의 집계를 확인했습니다.'}</p>
 <p>공식 웹 자료와 서지·판본 정보는 2026-11-05 확인했습니다. 교재·논문 전체를 이번에 다시 정독한 기록은 아닙니다. 회차별 상세 참고문헌과 원판의 읽은 위치는 각 PDF에 보존했습니다. L008–L022의 SDK 예제와 판본 정보는 이번 아카이빙에서 공식 문서·배포 메타데이터와도 대조했습니다.</p>'''
         practice = ('<a href="labs/reference_checks.py" download>보충 코드 다운로드</a> · '
                     '<a href="labs/results/reference-checks.json">실행 결과</a>')
@@ -1178,6 +1192,7 @@ def course_page(units, english=False):
 <section><h2>{'L039 independent classical checks' if english else 'L039 별도 고전 검산'}</h2><p>{'Recompute fixed-nuclei HeH⁺ energy gaps in the singlet and triplet spin sectors.' if english else '고정핵 HeH⁺의 단일항과 삼중항 스핀 구역에서 에너지 간격을 다시 계산합니다.'}</p><p><a href="{prefix}labs/recompute_l039.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l039-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L040 independent classical checks' if english else 'L040 별도 고전 검산'}</h2><p>{'Check electron counts and spin-parity reduction with classical calculations.' if english else '고전 계산으로 전자 수와 스핀 패리티를 고정한 축소 행렬을 확인합니다.'}</p><p><a href="{prefix}labs/recompute_l040.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l040-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section><h2>{'L041 independent classical checks' if english else 'L041 별도 고전 검산'}</h2><p>{'Compare active-space errors in the LiH example.' if english else 'LiH 예제의 활성 공간별 오차를 비교합니다.'}</p><p><a href="{prefix}labs/recompute_l041.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l041-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
+<section><h2>{'L042 independent classical checks' if english else 'L042 별도 고전 검산'}</h2><p>{'Recompute the H₂ energy spectrum and the estimates from recorded shot counts.' if english else '수소 분자의 에너지 준위와 기록된 샷의 에너지 추정값을 재계산합니다.'}</p><p><a href="{prefix}labs/recompute_l042.py">{'Python code' if english else 'Python 코드'}</a> · <a href="{prefix}labs/results/l042-independent-classical-checks.json">{'Results and scope' if english else '결과와 범위'}</a></p></section>
 <section id="references"><details><summary>{'Sources and publication scope' if english else '출처와 작성 범위'}</summary>{scope}<ol class="references">{refs}</ol>
 <p><a href="{'../../../' if english else '../../'}methods/">AI Tech Review Editorial Harness 2026.08</a> · <a href="{prefix}unit-registry.json">{'Unit registry' if english else '회차 등록부'}</a></p><p>{future}</p></details></section>
 </main><footer><a href="{home}">{'Lecture notes' if english else '렉처 노트 목록'}</a> · <a href="{alternate}">{'Korean series' if english else 'English'}</a></footer>
@@ -1274,9 +1289,11 @@ def main():
     shutil.copyfile(ROOT / 'artifacts/recompute_l039.py', dist / 'labs/recompute_l039.py')
     shutil.copyfile(ROOT / 'artifacts/recompute_l040.py', dist / 'labs/recompute_l040.py')
     shutil.copyfile(ROOT / 'artifacts/recompute_l041.py', dist / 'labs/recompute_l041.py')
+    shutil.copyfile(ROOT / 'artifacts/recompute_l042.py', dist / 'labs/recompute_l042.py')
     shutil.copyfile(ROOT / 'reports/l039-independent-classical-checks.json', dist / 'labs/results/l039-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'reports/l040-independent-classical-checks.json', dist / 'labs/results/l040-independent-classical-checks.json')
     shutil.copyfile(ROOT / 'reports/l041-independent-classical-checks.json', dist / 'labs/results/l041-independent-classical-checks.json')
+    shutil.copyfile(ROOT / 'reports/l042-independent-classical-checks.json', dist / 'labs/results/l042-independent-classical-checks.json')
     (dist / 'index.html').write_text(course_page(units), encoding='utf-8')
     (dist / 'en').mkdir(exist_ok=True)
     (dist / 'en/index.html').write_text(course_page(units, english=True), encoding='utf-8')

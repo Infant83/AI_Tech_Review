@@ -178,6 +178,7 @@ LECTURE_BUNDLES = {
             "2026-12-23-classiq-qae-l039-notes-ko.pdf",
             "2026-12-24-classiq-qae-l040-notes-ko.pdf",
             "2026-12-25-classiq-qae-l041-notes-ko.pdf",
+            "2026-12-26-classiq-qae-l042-notes-ko.pdf",
             "labs/reference_checks.py", "labs/results/reference-checks.json",
             "labs/recompute_l020.py", "labs/results/l020-independent-classical-checks.json",
             "labs/recompute_l021.py", "labs/results/l021-independent-classical-checks.json",
@@ -202,6 +203,7 @@ LECTURE_BUNDLES = {
             "labs/recompute_l039.py", "labs/results/l039-independent-classical-checks.json",
             "labs/recompute_l040.py", "labs/results/l040-independent-classical-checks.json",
             "labs/recompute_l041.py", "labs/results/l041-independent-classical-checks.json",
+            "labs/recompute_l042.py", "labs/results/l042-independent-classical-checks.json",
         ),
     },
     "2026-11-04-quantum-computing-applications-lecture-notes-ko": {

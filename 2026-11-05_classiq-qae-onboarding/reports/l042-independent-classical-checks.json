@@ -1,0 +1,77 @@
+{
+  "unit": "L042",
+  "status": "PASS",
+  "scope": "Fixed-integral H2/STO-3G at 1.4 bohr, all two electrons active, (1,1) spin sector, 16 by 16 electronic Fock matrix, logical two-state optimum, and stored simulated shot counts.",
+  "inputs": "Producer L042 reference integrals and FCI comparator, recorded grid and validation counts, and optional trials.csv counts. Nuclear repulsion is added once to totals.",
+  "check_count": 18,
+  "checks": [
+    "Four-state total Hamiltonian",
+    "Ordered double-excitation sign",
+    "Fifteen electronic Pauli words and reconstruction",
+    "Electronic identity and XXYY",
+    "Bonding and antibonding normalization from AO overlap",
+    "Odd sector lies above the even-sector minimum",
+    "Three-angle recovery and exact energy versus supplied FCI",
+    "Opposite amplitude sign raises energy with unchanged occupations",
+    "Single and double nuclear-offset exercise",
+    "Bit action of ideal preparation and logical X and Z probes",
+    "Fixed-angle standard error and shot requirement",
+    "Recorded 21-point search and exact grid winner",
+    "Search and fresh energy estimates from counts",
+    "Fresh counts exceed the Bloch bound by an integer test",
+    "Fresh estimate is lower than the ground value while its state expectation is higher",
+    "Fresh estimate error in fixed-angle standard errors",
+    "Equivalent shots for the single run and all stored runs",
+    "Reaggregated all 4,096 recorded trials from winner and validation counts"
+  ],
+  "observations": {
+    "electronic_pauli_count": 15,
+    "pauli_rebuild_difference_Ha": 2.7755575615628914e-16,
+    "electronic_identity_Ha": -0.8124419696351868,
+    "four_state_spectrum_Ha": [
+      -1.1372759436170434,
+      -0.5318075704969144,
+      -0.16929174091069762,
+      0.48113808077188674
+    ],
+    "exact_optimum_angle_rad": -0.11295559572759171,
+    "exact_optimum_total_Ha": -1.1372759436170434,
+    "opposite_angle_total_Ha": -1.0560743940010837,
+    "ideal_optimum_SE_at_4096_shots_per_axis_mHa": 3.903499579212331,
+    "ideal_shots_per_axis_for_1_mHa_SE": 62413,
+    "noiseless_grid_winner_rad": -0.11,
+    "recorded_grid_winner_rad": -0.14,
+    "recorded_winner_exact_error_vs_ground_mHa": 1.1834191380024617,
+    "recorded_search_error_vs_ground_mHa": -2.3015952621594504,
+    "recorded_fresh_error_vs_ground_mHa": -4.518895632490194,
+    "recorded_fresh_error_vs_state_mHa": -5.702314770492656,
+    "recorded_fresh_Z_X_norm": 1.0080171126018127,
+    "recorded_fresh_error_in_fixed_angle_SEs": -2.616032007273588,
+    "equivalent_shots_all_stored_runs": 839065600,
+    "reaggregated_4096_recorded_trials": {
+      "search": {
+        "mean_minus_FCI_mHa": -5.109487442279022,
+        "sample_SD_mHa": 2.283061760033523,
+        "below_FCI": 4081,
+        "mean_minus_selected_expectation_mHa": -6.2484110977039125
+      },
+      "selected_expectation": {
+        "mean_minus_FCI_mHa": 1.138923655424891,
+        "sample_SD_mHa": 1.6021432227450754,
+        "below_FCI": 0,
+        "mean_minus_selected_expectation_mHa": 0.0
+      },
+      "fresh": {
+        "mean_minus_FCI_mHa": 1.083901666463587,
+        "sample_SD_mHa": 2.5928449417593886,
+        "below_FCI": 1432,
+        "mean_minus_selected_expectation_mHa": -0.055021988961304114
+      }
+    }
+  },
+  "not_rerun": [
+    "Producer package replay, PySCF RHF/integral generation/FCI/CASCI",
+    "PCG64 binomial draws and Lean/Rocq proof replay",
+    "Classiq SDK, synthesis, external quantum simulator, QPU, DFT, or physical experiment"
+  ]
+}
