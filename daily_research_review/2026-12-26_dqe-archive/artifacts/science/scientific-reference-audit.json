@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "document_id": "2026-12-26-daily-quantum-exercise",
+  "issue_date": "2026-12-26",
+  "editorial_evidence_date": "2026-12-26",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles publication checks.",
+  "source_exercise_scope": "Read both original pages and inspected the supplied renders. Page 1 sets out the two traces, transform conventions and four questions. Page 2 gives the worked solution, timing assumptions, proposed field checks and source notes. Its 23 URI annotations target MathWorks (12) and IBM (11).",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "Two windows of four real, calibrated acceleration samples each at 1,000 Hz. Rectangular window with periodic extension. The alarm fires for a 250 Hz mean-square contribution of at least 5 (m/s²)². The estimator uses independent, identically prepared ideal shots and an exact total mean square. The 95% accuracy requirement and the serial 15 ms budget apply per window. Four milliseconds of acquisition are stipulated even though the plotted sample times run from 0 to 3 ms.",
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md and the APS Journals Style Guide for Authors. The edition returned by the linked PDF is dated November 2026. See Secs. II.G.2(a), II.S.1–4 and II.S.10. Also checked the indexed References and subsidiary remarks section of APS Style Basics.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "First use, numbered entries, institutional attribution, source titles, author, journal, year, volume, opening page, DOI, web links and access date. The exercise PDF retains its two unnumbered source links. Each web guide supplies a numbered list."
+  },
+  "references": [
+    {
+      "number": 1,
+      "pdf_number": null,
+      "pdf_location": "Page 2, MathWorks link.",
+      "citation": "MathWorks, Rolling Element Bearing Fault Diagnosis (accessed 26 December 2026).",
+      "url": "https://www.mathworks.com/help/predmaint/ug/Rolling-Element-Bearing-Fault-Diagnosis.html",
+      "actual_read_scope": "MathWorks Help Center, R2026b. Read the introduction, Problem Overview, Machinery Failure Prevention Technology (MFPT) Challenge Data and Envelope Spectrum Analysis for Bearing Diagnosis, including the inner-race example.",
+      "directly_supported_claim": "Other components can mask bearing signatures. This example uses acceleration from a test rig with known conditions and constant shaft speed. It compares the raw spectrum with an envelope spectrum showing characteristic frequencies and their harmonics.",
+      "scope_limit": "The example uses acceleration in g. The four samples in m/s², the 250 Hz alarm and the threshold of 5 are synthetic. The field checks across speeds and loads are proposals."
+    },
+    {
+      "number": 2,
+      "pdf_number": null,
+      "citation": "NumPy, Discrete Fourier Transform, NumPy Manual (accessed 26 December 2026).",
+      "url": "https://numpy.org/doc/stable/reference/routines.fft.html",
+      "actual_read_scope": "NumPy v2.5 Manual, Implementation details, Normalization, and Real and Hermitian transforms.",
+      "directly_supported_claim": "The default forward DFT uses the negative exponent without scaling. For real samples the opposite frequencies have conjugate coefficients. The Nyquist bin is unpaired for even length.",
+      "scope_limit": "The frequency assignment, L² denominator in the mean square and alarm decisions were checked by direct calculation for the stated rectangular four-sample window."
+    },
+    {
+      "number": 3,
+      "pdf_number": null,
+      "pdf_location": "Page 2, IBM Qiskit link.",
+      "citation": "IBM, QFTGate, IBM Quantum Documentation (accessed 26 December 2026).",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.QFTGate",
+      "actual_read_scope": "Qiskit API reference labeled latest version. Checked the QFTGate basis action and inverse method.",
+      "directly_supported_claim": "The forward QFT uses a positive exponent and a factor 1/√L. Its adjoint has the minus sign of the unscaled forward DFT.",
+      "scope_limit": "The probability in the guide follows by applying the adjoint to the normalized input and squaring the output modulus. The documentation supplies no hardware timings for these pumps."
+    },
+    {
+      "number": 4,
+      "pdf_number": null,
+      "citation": "W. Hoeffding, Probability inequalities for sums of bounded random variables, J. Am. Stat. Assoc. 58, 13 (1963).",
+      "url": "https://doi.org/10.1080/01621459.1963.10500830",
+      "doi": "10.1080/01621459.1963.10500830",
+      "read_source": "https://userpages.cs.umbc.edu/lomonaco/f08/643/hwk643/Hoeffding.pdf#page=3",
+      "entry": "https://api.crossref.org/works/10.1080/01621459.1963.10500830",
+      "actual_read_scope": "Article text in the university-hosted copy, introduction, Sec. 2, Theorem 1, Eq. (2.3) on p. 15, and the corresponding derivation in Sec. 4. Crossref metadata confirms W. Hoeffding, volume 58, issue 301, pp. 13–30, March 1963. Publisher metadata was visible in the search index.",
+      "directly_supported_claim": "For independent target-bin indicators bounded by 0 and 1, apply the one-sided inequality to each of the indicator and its complement. The union bound gives at most 2 exp(−2nε²) for an absolute error above ε.",
+      "scope_limit": "The resulting count is sufficient under the supplied bound. The bound alone cannot establish that fewer shots would fail the accuracy target."
+    },
+    {
+      "number": 5,
+      "pdf_number": null,
+      "citation": "NIST/SEMATECH, Binomial Distribution, in e-Handbook of Statistical Methods, Sec. 1.3.6.6.18 (accessed 26 December 2026).",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm",
+      "actual_read_scope": "Sec. 1.3.6.6.18, binomial probability mass function, including the allowed counts and fixed success probability.",
+      "directly_supported_claim": "Independent shots with the same hit probability p give binomial mass for the number of hits.",
+      "scope_limit": "The count range and sum at p = 2/3 are additional editorial calculations. A hit means reading either target bin. The 98.808% figure is the probability of estimating p within tolerance in one window."
+    }
+  ],
+  "supplementary_source_checks": [],
+  "figure_review": {
+    "procedure": "Run python3 verify_exercise.py --pdf ../../dist/2026-12-26-daily-quantum-exercise.pdf with PyMuPDF. The arithmetic alone uses the Python standard library.",
+    "tool": "PyMuPDF 1.26.4",
+    "figure_1": "Verified the five y-axis labels and grid lines, four sample times, line styles and segments, all eight marker centers and legend values. The x positions 90, 189, 288 and 387 points are 1 ms apart. The y position is 270 points minus 13 points per m/s². Solid circles mark (3, −1, −1, −1) and dashed-line squares mark (6, −2, −2, −2).",
+    "page_2": "The reconstructed tone, orthogonal Nyquist residual, normalized probabilities, error ranges, threshold, time totals and upper bound on shot duration match the worksheet. Both source notes remain legible and linked."
+  },
+  "interpretive_supplements": [
+    "For unscaled forward transforms, the spectra in bin order are (0, 4, 4, 4) and (0, 8, 8, 8). Bins 1 and 3 form the ±250 Hz pair. Bin 2 is the unpaired 500 Hz Nyquist term. Parseval’s identity and direct time-domain projection give the same mean squares.",
+    "In (m/s²)², A has M = 3 and S = 2. B has M = 12 and S = 8. Only B meets the inclusive threshold of 5. Counting the positive bin without its partner’s weight gives 1 and 4 and misses B.",
+    "The norm doubles from A to B. Their normalized states and ideal inverse-QFT distributions coincide. Each measurement returns one bin with probabilities (0, 1/3, 1/3, 1/3). For nonzero input the two-bin probability is p = S/M. At p = 2/3 and absolute error at most 0.10, multiplying by exact M gives ranges [1.7, 2.3] and [6.8, 9.2] in (m/s²)².",
+    "The supplied two-sided bound is about 0.050446 at 184 shots and 0.049447 at 185. The latter count suffices. The serial plan takes 17.25 ms. To fit 185 shots in the budget the cost per shot can be at most 7/185 ms, approximately 37.83784 µs. Direct evaluation of one DFT coefficient takes 4.2 ms including acquisition under the assumed costs.",
+    "The 140-shot plan uses 15 ms. Its failure bound is about 12.16%. At p = 2/3 the accepted combined counts are 80 through 107 inclusive. Summing C(140,k) 2^k / 3^140 gives probability 0.9880801318382453 to displayed precision. This extra web calculation concerns estimation in one ideal window at this p. The bound alone does not rule out fewer than 185 shots.",
+    "The synthetic alarm selects a pump for inspection. Missed faults and unnecessary inspections require validation against labeled maintenance outcomes across operating conditions."
+  ],
+  "calculation_scope": "Independent classical calculation with integer DFT components, rational comparisons and a separate time-domain projection. An asymmetric test input checks the phase sign. Rational Taylor enclosures certify the bound crossover. Exact binomial weights were checked by repeated Bernoulli convolution. Floating-point logs, exponentials and decimals provide display values. The editor’s separate calculation agrees, including the exact binomial fraction. No circuit, pump or QPU was tested.",
+  "related_reading": [
+    {
+      "source": "../../../../archive/files/2026-11-27-classiq-qae-l018-notes-ko.pdf",
+      "selected_scope": "ATRL Classiq QAE L018, PDF pages 3–4. Equation (2.3) and the paragraph below it appear on PDF page 4, numbered 3 in the footer.",
+      "connection": "The basis transform produces complex amplitudes. Each measurement returns one integer with the corresponding squared-modulus probability."
+    },
+    {
+      "ko_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_ko.md",
+      "en_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_en.md",
+      "selected_scope": "Application comparisons and the closing discussion of a classical baseline at matched accuracy.",
+      "connection": "Allow for input preparation, measurement, repetition and classical processing when comparing complete methods."
+    },
+    {
+      "ko_source": "../../../2026-11-17_dqe-ntca/reports/briefing_ko.md",
+      "en_source": "../../../2026-11-17_dqe-ntca/reports/briefing_en.md",
+      "selected_scope": "Opening description of the three-platform exercise and its measurement criterion.",
+      "connection": "Relative phases and conditions for accepting a trial matter when validating a nonlinear amplitude transformation across platforms."
+    }
+  ],
+  "formal_review": {
+    "status": "PROVED_FOR_SPEC",
+    "tool": "QARL 1.3.3 integer checker",
+    "scope": "For positive integer shot counts n, the deadline is met exactly when n ≤ 140. Plans with n ≥ 185 require at least 17.25 ms. For integer hit counts in 140 shots, the estimate lies within the specified tolerance at p = 2/3 exactly when 80 ≤ k ≤ 107.",
+    "assumptions": "Each time unit is 0.05 ms. Acquisition and additional setup are each 80 units, each shot costs one unit and the deadline is 300 units. In the last four claims k denotes the combined number of hits in bins 1 and 3. Multiplying 17/30 ≤ k/140 ≤ 23/30 by 420 gives 238 ≤ 3k ≤ 322.",
+    "integer_claims": [
+      {
+        "id": "C001",
+        "theorem": "qarl_dqe_deadline_cap",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "80 + 80 + n <= 300"
+          ],
+          "claim": "n <= 140",
+          "counterclaim": "n < 140",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 140
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C002",
+        "theorem": "qarl_dqe_deadline_fits",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "n <= 140"
+          ],
+          "claim": "80 + 80 + n <= 300",
+          "counterclaim": "80 + 80 + n < 300",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 140
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C003",
+        "theorem": "qarl_dqe_bound_time",
+        "formula": {
+          "assume": [
+            "185 <= n"
+          ],
+          "claim": "345 <= 80 + 80 + n",
+          "counterclaim": "345 < 80 + 80 + n",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 185
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C004",
+        "theorem": "qarl_dqe_bound_excluded",
+        "formula": {
+          "assume": [
+            "0 < n",
+            "80 + 80 + n <= 300"
+          ],
+          "claim": "n < 185",
+          "counterclaim": "185 <= n",
+          "variables": [
+            "n"
+          ],
+          "witness": {
+            "n": 140
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C005",
+        "theorem": "qarl_dqe_count_min",
+        "formula": {
+          "assume": [
+            "0 <= k",
+            "k <= 140",
+            "238 <= k + k + k",
+            "k + k + k <= 322"
+          ],
+          "claim": "80 <= k",
+          "counterclaim": "80 < k",
+          "variables": [
+            "k"
+          ],
+          "witness": {
+            "k": 80
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C006",
+        "theorem": "qarl_dqe_count_max",
+        "formula": {
+          "assume": [
+            "0 <= k",
+            "k <= 140",
+            "238 <= k + k + k",
+            "k + k + k <= 322"
+          ],
+          "claim": "k <= 107",
+          "counterclaim": "k < 107",
+          "variables": [
+            "k"
+          ],
+          "witness": {
+            "k": 107
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C007",
+        "theorem": "qarl_dqe_count_lo_suffices",
+        "formula": {
+          "assume": [
+            "80 <= k",
+            "k <= 107"
+          ],
+          "claim": "238 <= k + k + k",
+          "counterclaim": "240 < k + k + k",
+          "variables": [
+            "k"
+          ],
+          "witness": {
+            "k": 80
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C008",
+        "theorem": "qarl_dqe_count_hi_suffices",
+        "formula": {
+          "assume": [
+            "80 <= k",
+            "k <= 107"
+          ],
+          "claim": "k + k + k <= 322",
+          "counterclaim": "k + k + k < 321",
+          "variables": [
+            "k"
+          ],
+          "witness": {
+            "k": 107
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      }
+    ],
+    "lean": {
+      "version": "4.20.0",
+      "status": "CHECKED",
+      "axioms": "propext and Quot.sound for the eight implications. None for the eight witnesses."
+    },
+    "rocq": {
+      "version": "9.1.0",
+      "status": "CHECKED",
+      "assumptions": "All eight implications and eight witnesses closed under the global context."
+    },
+    "negative_control": "Both tools rejected 140 < 140.",
+    "scope_limit": "The proof assistants check the integer implications and their witnesses. The Fourier transforms, sensor interpretation, reduction of the exponential bound, binomial mass and physical assumptions were checked separately."
+  },
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 10190,
+      "sha256": "6162e5701ff1a8382fd3d5a30a896a88196407fdf632f82d749c3f7231c5a991"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 4039,
+      "sha256": "23b1814e843dff53d6c61dc135854e5bd8403d7185332c79cb32dd03a75a667f"
+    }
+  },
+  "reviewed_at": "2026-12-26T13:42:26+00:00",
+  "review_status": "PASS for the scientific content and citations in the two manuscripts, compiled fragments, registered listing and both public PDF copies.",
+  "correction_status": "No numerical erratum. The two-page public PDF removes the recent-issue footer text and repairs text extraction of digit variants and adjacent Korean characters. The additional pointwise binomial calculation appears in the closed web solutions.",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-26T13:42:26+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Both guides have one initially closed details element. The decisions, computed spectra and probabilities, timing comparison, sufficient count and additional binomial result remain inside it.",
+    "listing_metadata": {
+      "title": "펌프 진동 경보에 양자 푸리에 변환을 쓴다면",
+      "title_en": "A quantum Fourier transform for a pump vibration alarm",
+      "summary": "두 펌프의 250 Hz 진동을 비교하고 15 ms 안에 점검 대상을 고르려면 센서에서 어떤 값을 남겨야 할지 따져 본다.",
+      "summary_en": "Compare the 250 Hz vibration of two pumps. Which sensor data does a QFT alarm need to flag a pump for inspection within 15 ms?"
+    },
+    "listing_tags": [
+      "QFT",
+      "Signal Processing",
+      "Predictive Maintenance"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "reference_text_matches_both_languages": true,
+    "shared_reference_mapping": "The two unnumbered PDF source notes match web [1] and [3] by title and link. Both web guides also cite [2] on the DFT, [4] on the probability bound and [5] on binomial mass.",
+    "reader_flow": "The opening asks what survives rescaling the traces. The solution connects a single measured index to the fraction of the mean square and then restores sensor units. It evaluates the conservative plan and compares its guarantee with the exact probability at a specified p.",
+    "context_refinements": [
+      "Both guides explicitly identify a single-shot result, count hits in the two bins together and separate estimation accuracy from fault detection.",
+      "The Classiq link points to the explanation following Eq. (2.3) on PDF page 4. The review link explains the costs to include in a comparison."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "Manuscripts, compiled fragments, registered listing and public file copies reviewed. Browser, deployment and live URL checks belong to publication QA."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-26-daily-quantum-exercise.pdf",
+    "pages": 2,
+    "bytes": 416466,
+    "sha256": "b96e2f90045d293092fc1b6945f66091c960b914a505a8675fed9a5c130d9c4d",
+    "reference_page": 2,
+    "URI_actions": 23,
+    "unique_URI_targets": [
+      "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.QFTGate",
+      "https://www.mathworks.com/help/predmaint/ug/Rolling-Element-Bearing-Fault-Diagnosis.html"
+    ],
+    "visual_scope": "Checked both pages in the supplied MuPDF and Poppler images. Page 1 is identical between editions in each renderer. On page 2 the recent-issue footer text is gone. Numeric text, formulas, symbols, source titles and page labels remain legible. Both public copies have identical bytes. Extracted text matches the original after the footer removal and digit substitutions, and drawings and link positions agree."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 7089,
+      "sha256": "0d3917f511ce523ab2722aae72e5d580b09390513389eceaaa185dcf00cfdbba"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 7516,
+      "sha256": "71400e9b76402c1decc73b62be1149eda089d5560a3008acefbe140c66e3e6c2"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6900,
+      "sha256": "b2e49d65944f58b598072a6721669848fd6a5e4cdd25a98f90f82fd34489a0ba"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 7335,
+      "sha256": "746ac55001c3e9af2c3be1fa41b90e4c37891a105cd3d3cd97d77b628c7a2de7"
+    },
+    "../../../../archive/entries/2026-12-26-daily-quantum-exercise.json": {
+      "bytes": 795,
+      "sha256": "ac1435c48203dca895a2da7af1e28345f8aaec806293a8e7288f13b0144858d8"
+    },
+    "../../../../publication/briefings/2026-12-26-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "12b2861380420acdcd3fb31947472b9c4c5c9b6a4dea6e4712ed186ee0ee17c0"
+    },
+    "../../../../archive/files/2026-12-26-daily-quantum-exercise.pdf": {
+      "bytes": 416466,
+      "sha256": "b96e2f90045d293092fc1b6945f66091c960b914a505a8675fed9a5c130d9c4d"
+    },
+    "../../dist/2026-12-26-daily-quantum-exercise.pdf": {
+      "bytes": 416466,
+      "sha256": "b96e2f90045d293092fc1b6945f66091c960b914a505a8675fed9a5c130d9c4d"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "df8402385f2f55ee28b3d6908e63ac9855a6db96fc17934e267704aa860ea05b"
+    },
+    "verify_exercise.py": {
+      "bytes": 10190,
+      "sha256": "6162e5701ff1a8382fd3d5a30a896a88196407fdf632f82d749c3f7231c5a991"
+    },
+    "calculations.json": {
+      "bytes": 4039,
+      "sha256": "23b1814e843dff53d6c61dc135854e5bd8403d7185332c79cb32dd03a75a667f"
+    }
+  },
+  "frozen_model_sha256": "df8402385f2f55ee28b3d6908e63ac9855a6db96fc17934e267704aa860ea05b",
+  "final_scientific_editorial_review_completed_at": "2026-12-26T13:42:26+00:00"
+}

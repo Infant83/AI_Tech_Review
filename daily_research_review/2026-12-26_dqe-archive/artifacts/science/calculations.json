@@ -1,0 +1,192 @@
+{
+  "issue_date": "2026-12-26",
+  "editorial_evidence_date": "2026-12-26",
+  "scope": "Synthetic calibrated signals, rectangular window and periodic extension. Independent ideal shots, exact M and assumed serial costs. No QPU or plant trial.",
+  "sample_unit": "m/s²",
+  "mean_square_unit": "(m/s²)²",
+  "sample_rate_Hz": 1000,
+  "samples_per_window": 4,
+  "bin_spacing_Hz": 250,
+  "target_bins": [
+    1,
+    3
+  ],
+  "alarm_at_or_above": 5,
+  "windows": {
+    "A": {
+      "samples": [
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "squared_norm": 12,
+      "DFT_real_imag": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "tone_250_Hz": [
+        2.0,
+        0.0,
+        -2.0,
+        0.0
+      ],
+      "nyquist_500_Hz": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "M": 3.0,
+      "mean_square_by_bin": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "S": 2.0,
+      "inspect": false,
+      "uncorrected_bin_1_alone": 1.0,
+      "inspect_if_partner_omitted": false,
+      "inverse_QFT_probabilities": [
+        "0",
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "p": "2/3",
+      "S_error_limit_given_tolerance": 0.3,
+      "S_estimate_range_given_tolerance": [
+        1.7,
+        2.3
+      ]
+    },
+    "B": {
+      "samples": [
+        6,
+        -2,
+        -2,
+        -2
+      ],
+      "squared_norm": 48,
+      "DFT_real_imag": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "tone_250_Hz": [
+        4.0,
+        0.0,
+        -4.0,
+        0.0
+      ],
+      "nyquist_500_Hz": [
+        2.0,
+        -2.0,
+        2.0,
+        -2.0
+      ],
+      "M": 12.0,
+      "mean_square_by_bin": [
+        0.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "S": 8.0,
+      "inspect": true,
+      "uncorrected_bin_1_alone": 4.0,
+      "inspect_if_partner_omitted": false,
+      "inverse_QFT_probabilities": [
+        "0",
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "p": "2/3",
+      "S_error_limit_given_tolerance": 1.2,
+      "S_estimate_range_given_tolerance": [
+        6.8,
+        9.2
+      ]
+    }
+  },
+  "timing": {
+    "per_window": true,
+    "tolerance": 0.1,
+    "failure_limit": 0.05,
+    "acquisition_ms": 4,
+    "classical_extra_ms": 0.2,
+    "classical_total_ms": 4.2,
+    "quantum_extra_fixed_ms": 4,
+    "per_shot_ms": 0.05,
+    "deadline_ms": 15,
+    "shot_cap": 140,
+    "bound_cutoff_approx": 184.4439727056968,
+    "sufficient_shots_by_bound": 185,
+    "max_ms_per_shot_at_sufficient_count": "7/185",
+    "max_us_per_shot_approx": 37.83783783783784,
+    "cases": [
+      {
+        "shots": 140,
+        "two_sided_failure_bound_approx": 0.12162012525043595,
+        "certified_by_supplied_bound": false,
+        "quantum_ms": 15.0,
+        "fits_deadline": true
+      },
+      {
+        "shots": 184,
+        "two_sided_failure_bound_approx": 0.050445949670454425,
+        "certified_by_supplied_bound": false,
+        "quantum_ms": 17.2,
+        "fits_deadline": false
+      },
+      {
+        "shots": 185,
+        "two_sided_failure_bound_approx": 0.049447052940678776,
+        "certified_by_supplied_bound": true,
+        "quantum_ms": 17.25,
+        "fits_deadline": false
+      }
+    ]
+  },
+  "pointwise_binomial": {
+    "scope": "Additional calculation for one ideal window at the specified p. The event concerns error in p, not fault-detection performance.",
+    "shots": 140,
+    "p": "2/3",
+    "target_count_inclusive": [
+      80,
+      107
+    ],
+    "probability_exact": "229300004498549472423451772577723389860958679233971956794439761920/232066203043628532565045340531182604896544238770765380550355483363",
+    "probability_approx": 0.9880801318382453,
+    "passes_per_window_target": true
+  }
+}
