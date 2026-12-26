@@ -6,7 +6,7 @@
     "title": "관측량과 항의 크기에 맞춘 양자 동역학 계산",
     "subtitle": "StateDRIFT의 선택 확률과 norm-aware 곱 공식의 항 배치를 오차·연산 수로 비교한다",
     "date": "2026-10-26",
-    "updated": "2026-10-26",
+    "updated": "2026-12-27",
     "category": "Quantum Computing",
     "tags": [
       "Quantum Dynamics",
@@ -28,8 +28,8 @@
     "responsible_editor_en": "Hyun-Jung Kim",
     "ai_system": "OpenAI Codex",
     "ai_system_ko": "OpenAI Codex",
-    "ai_model": "exact model identifier not retained",
-    "ai_model_ko": "정확한 모델 식별자는 보존되지 않음",
+    "ai_model": "Original model identifier unavailable. The 27 December 2026 revision used the recorded setting gpt-6.3-astra (reasoning effort ultra).",
+    "ai_model_ko": "초판 모델 식별자 미보존. 2026년 12월 27일 개정 모델 설정은 gpt-6.3-astra (추론 강도 ultra)입니다.",
     "agents": [
       {
         "name": "root",
@@ -60,6 +60,31 @@
         "name": "publication_pipeline_audit",
         "role": "independent bilingual claim and cover-semantics review; publication-pipeline audit",
         "role_ko": "한영 주장·표지 의미의 독립 검토 및 게시 파이프라인 감사"
+      },
+      {
+        "name": "dynamics_identity (2026-12-27)",
+        "role": "polynomial identity check",
+        "role_ko": "한 큐비트 노름 항등식 검증"
+      },
+      {
+        "name": "root (2026-12-27)",
+        "role": "bilingual revision and production checks",
+        "role_ko": "한영 개정 집필과 출력 검수"
+      },
+      {
+        "name": "dynamics_science (2026-12-27)",
+        "role": "scientific review",
+        "role_ko": "독립 과학 감수"
+      },
+      {
+        "name": "dynamics_prose (2026-12-27)",
+        "role": "independent bilingual prose review",
+        "role_ko": "한영 문체와 논지 감수"
+      },
+      {
+        "name": "dynamics_bib (2026-12-27)",
+        "role": "primary sources and bibliographic checks",
+        "role_ko": "원 논문·공식 자료와 서지 대조"
       }
     ],
     "agent_roles": [],
@@ -67,12 +92,14 @@
     "verification_scope": [
       "StateDRIFT arXiv:2610.31515v1 and norm-aware product-formula arXiv:2610.31070v1; formula order, benchmark initial states, times, denominators and molecular conditions crosschecked.",
       "Exact one-qubit product formulas and stochastic first/second moments, 27-trajectory enumeration and independent SO(3) moment calculation; educational oracle distribution is not the StateDRIFT allocator.",
-      "Bilingual equations, original desktop/mobile figures, generated conceptual cover, complete HTML/PDF output, metadata, archive hashes and live links. No molecular benchmark, StateDRIFT allocator or QPU reproduction; no cost-matched native-gate or measurement-shot benchmark."
+      "Bilingual equations, original desktop/mobile figures, generated conceptual cover, complete HTML/PDF output, metadata, archive hashes and live links. No molecular benchmark, StateDRIFT allocator or QPU reproduction; no cost-matched native-gate or measurement-shot benchmark.",
+      "2026-12-27. The equality of the two errors follows from the qubit rotations. We corrected the original explanation, checked both observables by enumerating 81 paths per distribution and clarified the BeH₂ depth criterion and gate count per path. We did not repeat the molecular calculations or run a device."
     ],
     "verification_scope_ko": [
       "StateDRIFT arXiv:2610.31515v1·norm-aware 곱 공식 arXiv:2610.31070v1의 차수·벤치마크 초기상태·시간·분모·분자 조건 대조.",
       "한 큐비트의 정확 곱 공식과 확률 1차/2차 모멘트·27 trajectory 직접 열거·별도 SO(3) 모멘트 검산; 교육 oracle 분포는 StateDRIFT allocator 구현이 아님.",
-      "한영 수식·원본 PC/모바일 도표·생성 개념 표지·전체 HTML/PDF 출력·메타데이터·아카이브 해시와 공개 링크 확인. 분자 벤치마크·StateDRIFT allocator·QPU 재현 및 native gate·측정 shot 비용을 맞춘 실험은 수행하지 않음."
+      "한영 수식·원본 PC/모바일 도표·생성 개념 표지·전체 HTML/PDF 출력·메타데이터·아카이브 해시와 공개 링크 확인. 분자 벤치마크·StateDRIFT allocator·QPU 재현 및 native gate·측정 shot 비용을 맞춘 실험은 수행하지 않음.",
+      "2026-12-27. 한 큐비트의 두 오차가 같은 이유를 회전 행렬의 성질로 바로잡았다. 네 단계의 81개 경로를 분포별로 열거해 두 관측량의 평균제곱오차를 검산하고 BeH₂의 깊이 판정과 경로당 게이트 수를 명시했다. 분자 계산이나 장치 실험은 재현하지 않았다."
     ],
     "primary_sources_checked": true,
     "evidence_cutoff": "2026-10-26",

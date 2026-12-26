@@ -34,3 +34,7 @@
 - APS citation metadata, primary sources and numbering are in artifacts/reference-manifest.json. NumPy developer credit and actual version2.0.2 are distinguished.
 - Cover briefs, full prompt, bilingual captions/alts and final hashes are preserved in cover-art-brief.md, artifacts/cover-spec.json and figure-manifest.json. The built-in image_gen cover is conceptual; no data or hardware is depicted.
 - publication_pipeline_audit independently checked bilingual claims, cover meaning and every PDF page. QA images and private source material are excluded from dist and site. Human line-by-line approval and comprehension testing were not performed.
+
+## 2026-12-27 한영 개정
+
+한 큐비트의 두 오차가 같은 이유를 회전 행렬의 성질로 바로잡았다. 네 단계의 81개 경로를 분포별로 열거해 두 관측량의 평균제곱오차를 검산하고 BeH₂의 깊이 판정과 경로당 게이트 수를 명시했다. 분자 계산이나 장치 실험은 재현하지 않았다. 10월판의 표지와 그림, 수식, 발행일과 작성 이력을 보존했다. [참고문헌 기록](artifacts/reference-manifest.json)은 한영 공통 4개 항목과 이번 개정 전후 원고의 해시를 담는다. [개정판 모델 기록](artifacts/ai-model-provenance-20261227.json)의 확인일은 UTC 기준이다.

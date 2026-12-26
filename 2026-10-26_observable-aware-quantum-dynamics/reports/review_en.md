@@ -1,30 +1,32 @@
 # Quantum dynamics tailored to observables and Hamiltonian scales
 
-<p class="dek">For the same Hamiltonian, a useful approximation depends on the observable and the relative sizes of its terms. Exact teaching calculations distinguish what StateDRIFT and norm-aware product formulas change.</p>
+<p class="dek">To predict the final Z expectation more accurately, should we sample more Z rotations? A one-qubit example shows how the order of rotations and the probabilities of choosing them affect different errors.</p>
 
 <p class="kicker">TECH REVIEW · 26 October 2026 · Quantum dynamics · Hamiltonian simulation · Computational science</p>
 
 <figure class="hero"><img src="hero.webp" alt="A broad green arc and small ochre slivers on the left of ivory paper; on the right, fine traces are viewed through a narrow tilted aperture."><figcaption>A broad arc with small slivers evokes unequal Hamiltonian terms; an oriented aperture evokes a target observable. The two design choices are shown side by side in an AI-generated conceptual illustration, not an actual circuit or calculation result.</figcaption></figure>
 
-Calculations using the same Hamiltonian need not ask for the same answer. One task may require accurate time evolution for every initial state. Another may ask only how a particular occupation changes from one specified state. Imposing every requirement of the first task on the second can produce unnecessarily long circuits. Conversely, reusing an approximation tailored to one observable can reduce accuracy for another.
+Suppose we draw 200 random circuits to estimate how many electrons remain in one orbital. Now we want the occupation of a second orbital. Can we keep the circuits and just change what we measure at the end?
 
-Two preprints released in October 2026—StateDRIFT and norm-aware product formulas—make this choice at different points. The former adjusts the probabilities of selecting random time-evolution terms using the initial state and target observable. The latter changes the deterministic product formula used to arrange large and small terms. Once the error each method addresses and the input it requires are specified, one can compare the operations needed to reach the same target accuracy. [1,2]
+Reusing the circuits would save work. The catch is that a sampling rule tailored to the first observable can leave a bias in the second **that persists no matter how many more circuits we draw**. We can calculate the size of that bias for two observables, Z and X, on a single qubit.
 
-## Three meanings of accurate time evolution
+Two October 2026 preprints examine choices we make when building a circuit. In StateDRIFT, Coyle and colleagues use the initial state and the target observable to decide how often to sample each rotation [1]. Piñeiro Moreno and colleagues use the norms of the Hamiltonian terms to decide how to arrange the rotations and divide up their durations [2]. Let us start by splitting the largest rotation between the two ends of a step.
 
-In energy calculations such as VQE, reading an expectation value from a prepared state and allocating repeated measurements are important problems. Here the object of interest is **the approximation that constructs time evolution itself**. Measuring an observable more often and applying a Hamiltonian-term rotation more often are different design choices.
+## Where do we measure the error?
 
-Set ħ=1 and write the exact propagator of H as U(T)=exp(−iHT). To control all input states, one can examine the propagator error ||U−Ũ||. For a specified initial state |ψ₀⟩, one can instead examine the distance between the two output states. If the physical observable O is also specified, the target is the expectation value
+A Hamiltonian H fixes the evolution of a state over a time T. In units with ħ=1, the exact propagator is U(T)=exp(−iHT). Suppose a circuit implements an approximation Ũ.
+
+If the circuit must work for every normalized input, we can ask for the greatest distance between the two output vectors. This gives the operator 2-norm error ‖U−Ũ‖. For a single initial state |ψ₀⟩, we may only need the output distance for that state. Specifying an observable O, such as the occupation of an orbital, narrows the target further to the expectation value
 
 $$
 f(T)=\langle\psi_0|U^{\dagger}(T)\,O\,U(T)|\psi_0\rangle.
 $$
 
-An accurate propagator gives a bound on observable error. The reverse inference does not follow: one accurately predicted observable does not establish accuracy for every state and observable. Moreover, averaging the outputs of random circuits generally produces a mixed state. Its error cannot simply be treated as the error of a single approximate unitary.
+A small distance between output vectors bounds the difference in their predictions for O. Agreement on one occupation tells us less. Changing just the relative phase of the two amplitudes of a qubit, for example, leaves the Z expectation unchanged but can alter the X expectation.
 
 ## Why place half of the large term at each end?
 
-Consider H=H₀+α(H₁+H₂), with the three H terms having comparable norms and |α| small. A step has duration δ=T/N. Compare the elementary Lie product with a Partial–Strang product that places the dominant term at both ends:
+Consider H=H₀+α(H₁+H₂), where the three operators H₀, H₁ and H₂ have comparable norms and |α| is small. Divide T into N steps of duration δ=T/N. The Lie product L applies the three rotations in sequence. The Partial–Strang product P divides the H₀ rotation into two equal parts [2].
 
 $$
 \begin{aligned}
@@ -33,9 +35,9 @@ P(\delta)&=e^{-iH_0\delta/2}e^{-i\alpha H_1\delta}e^{-i\alpha H_2\delta}e^{-iH_0
 \end{aligned}
 $$
 
-These are matrix products in the written order; the rightmost factor acts on a state first. P treats H₀ symmetrically, but the middle H₁ and H₂ factors do not return in reverse order. It is therefore generally a **first-order formula**, distinct from a fully symmetric, second-order Strang formula.
+The rightmost factor acts first. Placing the H₀ rotation first or last gives opposite signs for the leading error due to its ordering relative to the smaller rotations. In P, the two half steps cancel this term of order αδ². The middle two rotations still occur in just one order. If H₁ and H₂ do not commute, an error of order α²δ² remains.
 
-The arrangement aims to suppress a leading contribution from the noncommutation of large and small terms. Stopping the local-error discussion at α²δ², however, loses an important condition. With constants C₁ and C₂ depending on the fixed terms and norms, the two relevant contributions can be read as
+This makes P a **first-order formula** in general. A full Strang step, symmetric through the middle as well, is second order. P also retains an error term linear in α. With constants C₁ and C₂ set by the operators, the following bounds show how the two contributions accumulate over N steps. Appendix B of the preprint examines where they cross over [2].
 
 $$
 \begin{aligned}
@@ -44,36 +46,38 @@ $$
 \end{aligned}
 $$
 
-Taking shorter steps at fixed α differs from reducing α at fixed step size. In the latter limit, the residual linear in α can dominate. Appendix B of the source paper distinguishes this crossover. Identifying which contribution limits the target precision is more useful for choosing a calculation than assuming that small terms always give an α² improvement. [2]
+At fixed α, doubling N halves the first contribution and quarters the second. At fixed N, halving |α| quarters the first and halves the second. Making the small terms smaller can therefore leave the contribution linear in |α| in control of the error.
 
-The reported 4.5–8-fold improvement across five molecules is a reduction in mean **state-propagation ℓ2 error**, using the STO-3G basis, T=1 au, N=100, and ten Hartree–Fock initial states subjected to orbital rotations. Implementing the extra dominant-term placement also has a cost that must be evaluated in orbital rotations and native gates. An operator-norm guarantee, a numerical error for specified states, and device execution time are different metrics.
+Piñeiro Moreno and colleagues used double factorization for five molecular Hamiltonians in the STO-3G basis and split the dominant one-body term between the ends of each step. For each molecule they generated ten initial states by applying Haar-random orbital rotations to the Hartree–Fock determinant. At T=1 atomic unit and N=100, Partial–Strang reduced the **mean output-state ℓ₂ error** by a factor of 4.5 to 8 relative to the Lie formula [2]. This is the second of our three measures. The number of native gates needed for each rotation depends on the implementation.
 
-## Order and cost in an exact one-qubit calculation
+## What does one extra exponential buy?
 
-An independent teaching calculation uses NumPy 2.0.2 for H=Z+0.2X+0.2Y at T=1. [3] The initial state is cos(1.05/2)|0⟩+exp(0.38i)sin(1.05/2)|1⟩. Exact 2×2 matrices expose the behavior of a noncommuting sum; this is distinct from reproducing either paper's molecular benchmarks. The λ formula in the table is the second-order construction in Equation (22) of the norm-aware paper. It uses λ=1/2−√3/6 to suppress a leading contribution linear in α from the coupling between large and small terms. [2]
+For one qubit we can count the extra rotations directly. The original calculation used NumPy 2.0.2 to compare exact 2×2 evolution with four approximations for H=Z+0.2X+0.2Y at T=1 [3, 4]. Here X, Y and Z are Pauli matrices and the initial state is cos(1.05/2)|0⟩+exp(0.38i)sin(1.05/2)|1⟩. The last row uses λ=1/2−√3/6 in Eq. (22) of the preprint to cancel the leading error term linear in α [2].
 
-| Formula | State ℓ2 error at N=16 | Exponentials after merging adjacent identical terms |
+| Formula | State ℓ₂ error at N=16 | Exponentials after merging adjacent identical terms |
 |---|---:|---:|
 | First-order Lie | 0.01485170 | 48 |
 | First-order Partial–Strang | 0.00238632 | 49 |
 | Fully symmetric second-order Strang | 0.00017549 | 65 |
-| Paper's optimized-λ second-order formula | 0.00001408 | 129 |
+| Second-order λ formula | 0.00001408 | 129 |
 
-<figure><picture><source media="screen and (max-width: 640px)" srcset="product_formula_comparison_mobile_en.svg"><img src="product_formula_comparison_en.svg" alt="An independent teaching calculation separates state-propagation error versus step count from propagator error versus the relative norm scale"></picture><figcaption>Figure 1. Independent one-qubit teaching calculation. First panel: state ℓ2 error versus step count N at α=0.2 and T=1. Second panel: operator 2-norm error versus α at N=64 and T=1. The two panels use different error definitions. Exponential counts are neither device gate counts nor execution times. [4]</figcaption></figure>
+<figure><picture><source media="screen and (max-width: 640px)" srcset="product_formula_comparison_mobile_en.svg"><img src="product_formula_comparison_en.svg" alt="An independent teaching calculation separates state-propagation error versus step count from propagator error versus the relative norm scale"></picture><figcaption>Figure 1. The first panel varies the step count N at α=0.2 and plots the output-state distance. The second varies α at N=64 and plots the operator 2-norm error. Both calculations use T=1 [4].</figcaption></figure>
 
-The log–log slopes over N=32–256 are approximately −1 for Lie and Partial–Strang, and −2 for the two second-order formulas. Calling P second order merely because H₀ appears as two half steps would fail to explain this result. Greater accuracy at the same N can require more exponentials, so practical selection requires a cost comparison at the same target error. In this one-qubit example, the state distance happens to equal the operator 2-norm error; that equality is not a general property of the two metrics.
+Joining 16 copies of P brings the last H₀ half step of each copy next to the first half step of the next. Merging these pairs takes the count from 64 exponentials to 49. Just one more exponential than the Lie formula cuts the state error by a factor of about six here. Yet both log–log slopes are close to −1 from N=32 to 256. **Methods of the same order can have quite different errors.** The two second-order methods have slopes near −2 and require more rotations at a given N.
 
-## StateDRIFT changes the probability of executing a term
+The original article called the agreement between the state distance and the operator error a coincidence. It follows from the rotations. Since X, Y and Z are traceless, the exact evolution and all four approximations here are 2×2 unitaries with determinant one. The relative rotation U†Ũ has eigenvalues exp(±iθ). Both eigendirections give the same squared output distance, 2−2cos θ, so every normalized input attains the maximum. Larger systems can have several distinct pairs of eigenphases.
 
-Write H=ΣⱼcⱼPⱼ, where Pⱼ is a Pauli string and cⱼ its coefficient. Standard qDRIFT samples terms with qⱼ∝|cⱼ|. A selected term applies exp(−icⱼδPⱼ/qⱼ), so changing its probability also requires changing its rotation angle. StateDRIFT adjusts this distribution using response and commutator information about the initial state and target observable. [1]
+## What changes when we draw rotations at random?
 
-This changes neither just the measurement basis nor just the number of shots assigned to an otherwise fixed final circuit. It changes the ensemble of random circuits generated at finite depth. A term that appears unimportant in the initial state may matter later, so the paper mixes in a coefficient-based distribution to prevent probabilities from disappearing without control.
+Now draw just one of Z, X and Y at each step. For a general Hamiltonian H=ΣⱼcⱼPⱼ with Pauli strings Pⱼ, standard qDRIFT draws term j with probability qⱼ proportional to |cⱼ|. It then applies exp(−icⱼδPⱼ/qⱼ). For a fixed term, halving its probability doubles the magnitude of its rotation angle when selected. This preserves the correct first-order term in the average short-time expansion [1].
 
-Suppose M independent random circuits are drawn and each circuit's expectation value is known exactly. The mean squared error (MSE) of their average splits into bias²+V/M. Bias is the difference between the exact-evolution expectation and the ensemble mean; V is the variance of the expectation values across circuit draws. A device introduces additional quantum measurement shot noise within each circuit. The M used below counts **circuit trajectories**, not these final measurement shots.
+Higher orders still depend on the probabilities. StateDRIFT uses commutators to estimate how the observable responds to rotations in the initial state. To retain terms that may grow in importance later, the authors mix a portion of the coefficient-based distribution back in [1].
 
-## Does a distribution that helps Z also help X?
+Draw M independent circuits and average their exact expectation values. The **mean squared error (MSE) of the average is bias²+V/M**. Bias is the ensemble mean minus the exact target value. V measures how much the expectation varies from circuit to circuit. Drawing more circuits reduces only V/M. On hardware, estimating each expectation from a finite number of measurement shots introduces additional noise.
 
-Keep the same H and initial state, and fix T=0.4, N=4 and M=200. The distribution search here is an **educational oracle search**: it knows the exact complete dynamics when evaluating MSE. It does not implement StateDRIFT's allocator based on low-order commutator information and a truncated bias expansion, and it makes no claim of global optimality. With that boundary, the example can test what observable-specific design means.
+## Can we reuse a distribution tuned for Z to estimate X?
+
+Return to our qubit and its initial state, now with T=0.4 and N=4. For each of three distributions we calculated the expected error of an average over 200 independent circuits. To find the two tailored distributions, we evaluated the MSE against the known exact evolution, keeping each probability at or above 20% of its baseline value. The table rounds probabilities to six decimal places. This teaching example relies on knowing the answer. The search carries no guarantee of global optimality and does not implement the StateDRIFT allocation rule [4].
 
 | Sampling distribution q(Z,X,Y) | MSE of the Z expectation | MSE of the X expectation |
 |---|---:|---:|
@@ -81,25 +85,31 @@ Keep the same H and initial state, and fix T=0.4, N=4 and M=200. The distributio
 | Z-targeted search (0.315497, 0.354291, 0.330211) | 0.00078901 | 0.00464612 |
 | X-targeted search (0.776217, 0.041251, 0.182531) | 0.00485711 | 0.00084950 |
 
-<figure><picture><source media="screen and (max-width: 640px)" srcset="observable_sampling_comparison_mobile_en.svg"><img src="observable_sampling_comparison_en.svg" alt="Bias squared and trajectory variance show an improvement for the targeted observable and a penalty for the other observable"></picture><figcaption>Figure 2. Exact ensemble means and variances for the same model. Both MSE components share a linear axis. Finite-shot measurement noise, state preparation and the cost of searching for the distribution are excluded. This is an independent teaching calculation, not a performance figure from the StateDRIFT paper. [4]</figcaption></figure>
+<figure><picture><source media="screen and (max-width: 640px)" srcset="observable_sampling_comparison_mobile_en.svg"><img src="observable_sampling_comparison_en.svg" alt="Bias squared and trajectory variance show an improvement for the targeted observable and a penalty for the other observable"></picture><figcaption>Figure 2. For each distribution, the two contributions to the MSE of Z and X are shown on the same linear scale. The plot uses M=200. Increasing M reduces V/M while the squared bias stays fixed [4].</figcaption></figure>
 
-The Z-targeted distribution reduces Z's MSE while increasing X's. Targeting X produces the opposite tradeoff. Reusing a calculation tailored to one observable as a common result for several observables therefore requires reassessment. The example shows both why observable-specific distributions can differ from a coefficient-based choice and where the benefit of tailoring ends.
+In the distribution that improved the Z estimate, the probability of choosing a Z rotation actually fell from 0.714 to 0.315. Measuring Z and rotating about Z play different roles. A final rotation about Z leaves the Z component unchanged. An earlier one can affect the final Z component through subsequent X and Y rotations.
 
-The mean was not calculated by taking powers of the matrix ΣqⱼUⱼ. Instead, the density-matrix channel 𝓔(ρ)=ΣqⱼUⱼρUⱼ† was iterated, and a channel for two copies sharing the same circuit choices supplied the second moment. Independent recalculation using SO(3) rotations of Bloch vectors and first- and second-moment matrices agreed to within 1.06×10⁻¹⁵. Agreement between different representations checks these numerical values; it does not validate device errors.
+Now try the same distribution for X. The exact expectation is about 0.42849, but the ensemble mean is 0.36803. Squaring the difference gives about **0.003655**. That squared bias alone exceeds the entire MSE of 0.00127419 for 200 draws from the baseline distribution. At this depth and with this sampling rule, no number of additional circuits can close the gap [4].
 
-## Questions that remain for practical calculations
+Four steps allow 3⁴=81 paths. The original calculation obtained the mean by iterating the density-matrix channel 𝓔(ρ)=ΣⱼqⱼUⱼρUⱼ†. For the second moment, two copies shared the same choice of rotation at every step. Independent choices would give the square of the mean instead of the mean of the square. The original enumeration checked the 27 paths at three steps. A separate Bloch-sphere rotation calculation checked the four-step results to within 1.06×10⁻¹⁵. For this revision we summed all 81 four-step paths for each distribution to verify the table.
 
-One must establish whether the initial-state information required by StateDRIFT can be obtained cheaply from a classical surrogate or classical shadows, and how errors in that information change the selection probabilities. Benefits from reusing a distribution across different times or observables also require separate assessment. A practical validity indicator for the fourth-order truncation is not a rigorous guarantee of performance under every condition. Appendix I gives cases where the time regime makes StateDRIFT less favorable than qDRIFT. [1]
+## What do 983 gates represent?
 
-For molecular BeH₂, the reported reduction from 11,201 to 983 concerns expected two-qubit gate counts relative to vanilla qDRIFT. The setup uses 14 qubits, STO-3G/Jordan–Wigner, and T=1 au, with a bias threshold corresponding to resolving half the weighted-occupation change. Appendix J explicitly presents the quench between two geometries without orbital alignment as a method benchmark. A materials-dynamics application must first define the Hamiltonian, initial state and observable consistently in a common basis.
+For a molecule whose exact evolution is unknown, we need a way to choose probabilities without the answer. In their molecular tests, Coyle and colleagues minimized the magnitude of the bias estimated through fourth order in the time step. They capped the estimated variance at 105% of the standard qDRIFT value. For water at T=1 atomic unit, the omitted terms mattered even when the retained terms canceled. The authors shortened the evolution time for water to 0.5 atomic units in Fig. 6 [1].
 
-## Flat bands do not automatically meet the algorithmic assumptions
+For BeH₂, the team prepared a state at the equilibrium bond length of 1.330 Å and evolved it under the Hamiltonian for a stretched geometry of 2.660 Å for T=1 atomic unit. The 14-qubit model used the STO-3G basis and the Jordan–Wigner transformation. The team tracked the change in the sum of spin-orbital occupations weighted by their indices [1].
 
-Flat dispersion can make electron interactions important, but it does not by itself generate a small norm ratio α between Hamiltonian terms. Consider the teaching counterexample H(k)=A[cos(k)Z+sin(k)X]. Its energies are ±A at every k, so each band has zero bandwidth. At k=π/4, however, the two component norms are both |A|/√2 and their commutator norm is A².
+At each depth they sampled 5,000 paths. They chose the first depth at which the absolute estimated bias plus two standard errors fell below half the magnitude of the occupation change and stayed below it at every deeper point tested. At the selected depths, the **expected number of two-qubit gates for time evolution along one path** was 11,201 for standard qDRIFT and 983 for StateDRIFT [1].
 
-<figure><picture><source media="screen and (max-width: 640px)" srcset="flat_band_norm_counterexample_mobile_en.svg"><img src="flat_band_norm_counterexample_en.svg" alt="A teaching counterexample compares flat energy bands with varying Hamiltonian components"></picture><figcaption>Figure 3. Algebraic counterexample in an independent two-orbital Bloch model. In the second panel, the orange curve is A cos(k); the teal curve is A sin(k). This is not a molecular-integral calculation, a Jordan–Wigner transformation of a many-body Hamiltonian or a calculation for ReAg₂Cl₆. [4]</figcaption></figure>
+The benchmark used separate Hartree–Fock orbitals for the two geometries without aligning them. Interpreting the result as electron motion during bond stretching would require a consistent mapping of orbitals and observables. Assessing the full cost also requires accounting for the work of estimating initial-state information and the effect of those estimates on the sampling probabilities.
 
-Connecting flat-band research to time-evolution algorithms starts by specifying the projected Hamiltonian, its interactions, the terms in its decomposition and the target observable. One can then evaluate the large- and small-term norms and commutators, and ask whether the information needed for an observable-specific sampling distribution is affordable. Physical bandwidth, propagator error and statistical error for a particular observable play different roles in that sequence.
+## A flat band can hide large rotations
+
+Can we tell which terms are small just by looking at the bands? In the two-orbital model H(k)=A[cos(k)Z+sin(k)X], the energies are ±A for every k. Each band has zero width. Yet at k=π/4 the two terms both have norm |A|/√2 and the norm of their commutator is A². The rotation axis varies with k even though the energies stay fixed [4].
+
+<figure><picture><source media="screen and (max-width: 640px)" srcset="flat_band_norm_counterexample_mobile_en.svg"><img src="flat_band_norm_counterexample_en.svg" alt="A teaching counterexample compares flat energy bands with varying Hamiltonian components"></picture><figcaption>Figure 3. Energies and Hamiltonian components of the two-orbital model. The orange and teal curves in the second panel show A cos(k) and A sin(k). Their combined vector has constant length even as the components change [4].</figcaption></figure>
+
+For flat-band dynamics, I would start by asking which orbital occupation we want to read and at what time. Then we can split the projected Hamiltonian into the terms we can implement and examine their norms and commutators. If we plan to reuse circuits designed for one orbital to study another, we need to check the bias that will remain for each orbital even after many more draws.
 
 ## References and reproducible material
 
