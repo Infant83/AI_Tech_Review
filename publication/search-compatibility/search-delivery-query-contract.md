@@ -1,6 +1,6 @@
 # 검색7 전달 프로필과 원본 결속 질의 대조 계약
 
-상태: 기술 설계안. 자산 경로·원본 범위·검증 조건을 정한 문서이며 새 전달 프로필의 채택이나 소스 구현·배포 완료가 아니다. 기준 소스는 `de146e331d1f59eebe07ece7dc2cea1de98d8191`이다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
+현재 상태는 [12/27 보충](#7-1227-재발과-로컬-page-전달-경계)을 따른다. 아래 §1–6은 기준 소스 `de146e331d1f59eebe07ece7dc2cea1de98d8191` 당시의 기술 설계와 미완료 서술을 보존한다. 이후 S 전환·순수 질의 모듈의 실제 완료를 당시의 미선택 서술과 구별한다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
 
 운영팀(ADOPT)은 이 계약의 개발·독립 검증·운영 인계를 맡는다. 편집부(AEDAUT)의 내용·번역·과학 감수·개별 발행 권한을 유지한다. 서버 검색, 별도 서비스, 과금, 질의 저장·로깅은 선택하지 않았다.
 
@@ -118,3 +118,41 @@ oracle은 바뀌지 않은 `core.create()`/`createAsync()`와 full13 원본이�
 3. stale/hot-cache·HTML/loader/profile 조합과 old/current 자료 범위가 원 계약대로 동작한다는 독립 근거를 만든다. 준비된 후보만 기존 CI/통합/공개 검증 단계로 넘긴다.
 
 서버 검색 선택, 실제 서비스 가용성·CPU/traffic/quota, 질의의 새 네트워크 전달/보존, 새 과금·서비스·권한 확대는 이 순수 경계 밖이다. 그런 안을 실제 선택할 때 해당 데이터 흐름·사용량·복구와 권한을 검토한다. 이번 설계는 서버 검색·유료 활성화·질의 로그·과학 원문 변경을 승인하거나 요구하지 않는다.
+
+## 7. 12/27 재발과 로컬 page 전달 경계
+
+기록 기준 main은 `ff2274d49f1338b5a72a09b52127fa8043f8e35b`, 실제 공개본은 `33d1c1812af1a75d2a1db7013e4374f67c8bf58f`다. S 전환은 이미 완료했고 현재 활성 검색은99,974B/하드여유26B다. 구1–7을 포함한 generic 최대99,993B와 구분한다. `be1619349550990ec309b7364ba57dbb9f5625e3`의 §5 순수 query snapshot/oracle도 구현·독립 검증·정확 source CI·source-only 인수까지 완료했다. 당시의16개 합성 검사군과 독립3군을 이번 새 성과로 다시 세지 않는다. 현재 HTTP·브라우저·publisher·D1에 연결하지 않았으며 A/B는 여전히 미선택이다.
+
+편집부(AEDAUT)의12/25–27 DQB 세 호 결합 후보 `6aac29b351ef860c4947c12e445c4d0cd026e482`는 활성100,396B로396B 초과했다. 개별 호 투영100,191/100,135/100,144B도 초과한다. 현행 검사가 배포 전에 거절한 것이며 현재 공개 검색의 장애나 공급자 CI 실패로 표현하지 않는다. 새 본문·PDF 축약이나 범위 제외·상한 완화를 적용하지 않는다.
+
+같은 후보의 packet SHA `150e4ccbc525657ec517f2f1b138879593be70d2c523bc4eabd544cf0c72b1cb`, 원 v3 `313,080B`/SHA `3d0eedcf23683f8f72e1946f76e93c8eec71dc2c7a7a8c9cd19231fb70407f10`를 사용한 한 번의 순차 비용 시험에서 preset6·1MiB/lc3/lp0/pb2를 유지하고 nice_len128/192/273만 바꾼 결과는100,450/100,465/100,454B였다. 기존 bounded native receiver로 원 bytes를 정확히 복원했지만 각각54/69/58B 악화되어 기각했다. native JSON의 gzip104,550B와 기존 MiniSearch/core/v3의9,912B 합114,462B도 새 receiver 비용 전부터 상한을 넘으므로 채택하지 않는다. 이 수치들은 비용 모형이며 생성기·프로필·배포 변경이나 실제 전송 측정이 아니다. 같은 시험을 다음 회차에 반복하지 않는다.
+
+### 이번에 구현하는 독립 로컬 경계
+
+`scripts/search_query_page_transport.cjs`는 기존 opaque `BoundResult`의 한 page를 고정 envelope로 직렬화하고 다시 읽는 순수 로컬 모듈이다. §5 모듈·MiniSearch·core·wire와 기존 검색 결과는 수정하지 않는다. 별도 HTTP·controller·Worker·cache·cursor·질의 로그·프로필 활성화는 추가하지 않는다.
+
+```text
+encodeQueryPage(boundResult, pageOptions, expectedSource, requestIdentity, maxBytes = 100000)
+  -> owned Uint8Array
+decodeQueryPage(bytes, expectedSource, requestIdentity, maxBytes = 100000)
+  -> frozen envelope
+```
+
+envelope의 키 순서는 `version, source, request, total, offset, nextOffset, rows`이며 version은1이다. source는 순서가 고정된 `{revision, rawV3Sha256}`다. request는 신뢰한 로컬 호출자가 질의·generation과 짝지은64자리 소문자 hex 식별자다. 이 값은 인증·서버 cursor·질의 비밀보장의 근거가 아니고, 재사용한 식별자를 decoder가 자동 발견한다고 약속하지 않는다. raw query와 사용자 식별정보는 envelope에 넣지 않는다.
+
+encoder는 임의 plain rows 대신 기존 `pageQuery()`의 opaque handle·원 취소/generation 검사와 명시적 source identity를 사용한다. 원 total·offset·nextOffset·13필드 순서/문자열·선택적 마지막 score를 보존한다. 날짜·빈 질의에 score를 추가하지 않고, offset이 total보다 큰 경우 원 offset과 빈 rows/null nextOffset을 유지한다. 전역 순위·total이나 unsafe URL을 전송 단계에서 다시 필터하지 않는다. 렌더의 언어별 링크 선택·안전 URL 판단은 기존 경계다.
+
+UTF16의 고립 surrogate·결합 문자·비BMP 문자도 원 code units를 유지한다. finite score와 offset의 `-0`는 JSON 숫자 `-0`로 명시해 보존하고, JSON으로 정확히 보존할 수 없는 NaN/Infinity score는 닫힌 오류로 거절한다. 문자열별 escaped UTF8 길이를 먼저 계측하고 punctuation·LF를 포함한 공유 byte 상한 안에서만 문자열화·출력한다. 한 page 상한은1–100,000B다. 초과하면 필드 삭제·count 축소·빈 결과·묵시적 다음 page로 숨기지 않는다. 이는 wire 출력의 경계이며 전체 engine/snapshot·JSON parser·프로세스 peak heap이나 전체 검색 CPU 한도를 보장하지 않는다.
+
+receiver는 intrinsic 길이와 nonshared ArrayBuffer brand를 확인한 뒤 상한 내 bytes만 복사한다. fatal UTF8·고정 키/행/숫자/범위·기대 source/request를 검사하고, 고정 canonical 재직렬화와 원 bytes의 완전 일치를 요구한다. 중복·알 수 없는 키·키/필드 순서 변경·잘림·BOM·후행 bytes·비정규 숫자와 잘못된 UTF8은 거절한다. 정상 JSON escape의 고립 surrogate는 거절하거나 정규화하지 않는다. 반환된 envelope/source/rows/각 row는 동결한다.
+
+source SHA/request 일치는 **식별자 일치**다. 수신 row가 실제 oracle corpus의 멤버이거나 올바른 순위라는 증명, 서버 인증 또는 악의적인 sender에 대한 무결성 증명은 아니다. 신뢰한 encoder에서 나온 로컬 bytes의 roundtrip 시험과 실제 네트워크 신뢰 경계를 분리한다. 이 작은 모듈의 검증·정확 source CI·소스 인수는 기존 검색 일감과 실행 기록에 연결한다.
+
+### 다음 실제 전달 선택에 필요한 근거
+
+| 후보 | 다음 검증할 경계 | 지금 완료로 보지 않는 것 |
+| --- | --- | --- |
+| A 정적 사전 색인/metadata | 같은 full13 corpus·전역 score oracle과 비교하고 최악 질의의 모든 필요한 metadata/page·runtime·인덱스/고정 자원을 합친 원100k 전체 closure를 계상한다. | 작은 page가100k 안이라는 사실이나 단순 shard 분리는 전체 질의 비용 통과가 아니다. |
+| B 기존 Worker 읽기 질의 | 위 로컬 경계를 재사용할 수 있으나 query의 실제 전송 표현/UTF16·source 전환·generation·응답/오류와 종료를 먼저 명시한다. 운영 연결 전에 실제 CPU/usage/quota·질의 개인정보/로그·동일출처/HTTPS·장애/복구를 확인한다. | 로컬 serializer는 서버·권한·서비스 가용성·실효quota 검증이나 B 채택이 아니다. |
+
+다음 기존 안전 슬롯에서는 새 로컬 경계의 독립 검증·정확 source CI를 확인하고 source-only 인수를 판단한다. 이미 완료한 oracle/byte 자산/C2·D2/PDF·브라우저·한정 복원은 source와 입력이 같으면 재사용한다. 실제 quota와 네트워크 개인정보 조사는 B의 운영 연결 전 조건이며, 미연결 로컬 개발 전체를 막는 추가 승인 게이트가 아니다. source-only 코드 인수·A/B 채택·운영 연결·미게시 DQB 실제 게재는 각각 별도 사실이다. 공개 S를 계속 유지하며 모든 장기 P1 종료를 다른 독립 작업의 일괄 선행조건으로 만들지 않는다.
