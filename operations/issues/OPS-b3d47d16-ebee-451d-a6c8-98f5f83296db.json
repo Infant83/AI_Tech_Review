@@ -2,12 +2,12 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 70,
+  "record_version": 71,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-26T21:31:55.998417+00:00",
-  "status": "observing",
+  "updated_at": "2026-12-27T05:04:07.137888+00:00",
+  "status": "in_progress",
   "priority": "P1",
   "source": {
     "kind": "publication_validation",
@@ -474,7 +474,7 @@
     }
   },
   "verification": {
-    "status": "runtime7_public_delivery_verified",
+    "status": "ACTUAL_MIDDAY27_LOCAL_PAGE_BOUNDARY_AND_FORMAL13_REVIEW_NOT_PUBLIC_CAPACITY_RECOVERY",
     "checks": [
       "Pinned official MiniSearch7.2.0 and Terser5.44.1 integrity verified; printing-only minification, unchanged MIT notice and no runtime dependency upgrade.",
       "25038 exact full-result comparisons passed. All169 L012-candidate catalog records are byte-identical before/after the engine minification; the publication itself correctly adds L012.",
@@ -4190,13 +4190,142 @@
         "f1439889d7ec6ca77ebb23487960e85273a6bc1be30e4bab06932bbed773147e",
         "f35c552def940210a7ee51316a4b63ff55d42a4ef98a924ccb0365e197d36930"
       ]
+    },
+    "midday_20261227": {
+      "run_reference": "operations/runs/20261227T043224Z-385298a4-c3c6-4e4c-83f0-67214241899c.md",
+      "base_record_source": "ff2274d49f1338b5a72a09b52127fa8043f8e35b",
+      "actual_public_source": "33d1c1812af1a75d2a1db7013e4374f67c8bf58f",
+      "checked_at": "2026-12-27T05:04:07.137888+00:00",
+      "next_signal_at": "2026-12-27T18:30:00+09:00",
+      "next_formal_at": "2026-12-28T13:30:00+09:00",
+      "weekly_existing_monthly_next": "2027-01-01T13:30:00+09:00",
+      "weekly_monthly_not_repeated": true,
+      "canonical_current_reference": {
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointer": "/verification/midday_20261227"
+      },
+      "status": "ACTUAL_MIDDAY27_LOCAL_PAGE_BOUNDARY_AND_FORMAL13_REVIEW_NOT_PUBLIC_CAPACITY_RECOVERY",
+      "original_publication_blocker": {
+        "event_reference": "operations/events/EVT-fdbb7e6b-b521-4217-9911-258731320d49.json",
+        "source": "6aac29b351ef860c4947c12e445c4d0cd026e482",
+        "published": false,
+        "DQB_issue_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "active_gzip_bytes": 100396,
+        "hard_limit": 100000,
+        "excess_bytes": 396,
+        "single_issue_projections": [
+          100191,
+          100135,
+          100144
+        ],
+        "actual_public_source": "33d1c1812af1a75d2a1db7013e4374f67c8bf58f",
+        "actual_public_active_gzip": 99974,
+        "public_hard_headroom": 26,
+        "generic_max": 99993,
+        "provider_failure_or_public_outage_inferred": false
+      },
+      "local_page_boundary": {
+        "source": "2078a172b236f8ce318cc4c61887c062bade0749",
+        "scope": "Opaque query page encoder/strict canonical receiver only; existing query/engine/HTTP/controller/publisher/profile untouched.",
+        "paths": [
+          "scripts/search_query_page_transport.cjs",
+          "tests/search_query_page_transport.test.cjs",
+          "publication/search-compatibility/search-delivery-query-contract.md",
+          ".github/workflows/pages.yml"
+        ],
+        "initial_new_groups_passed": 8,
+        "post_brand_fix_selected_group_passed": 1,
+        "independent_new_groups_passed": 3,
+        "source_CI": {
+          "status": "PASS_EXACT_SOURCE_VALIDATION_ONLY",
+          "source": "2078a172b236f8ce318cc4c61887c062bade0749",
+          "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52058857672",
+          "attempt": 1,
+          "paths": [
+            "scripts/search_query_page_transport.cjs",
+            "tests/search_query_page_transport.test.cjs",
+            "publication/search-compatibility/search-delivery-query-contract.md",
+            ".github/workflows/pages.yml"
+          ],
+          "required_steps_passed": 16,
+          "profile": "validation-only S",
+          "release_writes_allowed": false,
+          "deploy_recovery_notify": "expected skipped",
+          "private_receipt_SHA256": "6df782384a14f4de837d35461d32d881cad06e42d3454fa1a0c83c50b8e1d0da",
+          "provider_candidate_selected_and_rebuilt_reviews": 64,
+          "release_content_changes_or_additions": 0
+        },
+        "source_only_main_commit": "c4f0cafbcea2eb11a36d9703bfcb0b01a24e5169",
+        "main_source_tree_equal_to_verified_feature": true,
+        "source_main_integration": "PASS_SOURCE_ONLY_PUBLIC_UNCHANGED",
+        "public_connection": false,
+        "page_byte_cap": 100000,
+        "complete_query_closure_100k_or_P1_recovery_inferred": false
+      },
+      "rejected_models": {
+        "nice_len128_192_273_closure_gzip": [
+          100450,
+          100465,
+          100454
+        ],
+        "delta_vs_existing_100396": [
+          54,
+          69,
+          58
+        ],
+        "native_original_raw_exact_roundtrip": true,
+        "native_JSON_raw_gzip": 104550,
+        "existing_three_members_gzip": 9912,
+        "native_JSON_lower_bound_without_new_receiver": 114462,
+        "adopted": false,
+        "existing_generator_changed": false
+      },
+      "new_English_intake": {
+        "old_dated_count": 13,
+        "old_dated_raw_bytes": 5420440,
+        "new_count": 2,
+        "new_raw_bytes": 706482,
+        "reported_ready_count": 15,
+        "reported_ready_raw_bytes_sum": 6126922,
+        "today_completed": 2,
+        "daily_target": 2,
+        "daily_max": 3,
+        "third_started": false,
+        "new_two_PDF_byte_identity_checked": true,
+        "all15_PDFs_rehashed": false,
+        "all13_fit": "UNKNOWN",
+        "all15_fit": "UNKNOWN",
+        "effective_provider_quota": "UNKNOWN",
+        "PDFs_created_or_translated_by_ADOPT_this_run": 0,
+        "individual_publication": false
+      },
+      "original_query_oracle_be161934_reused_not_reimplemented": true,
+      "formal13": {
+        "reviewed": 13,
+        "new_direct_evidence_bundles": 1,
+        "status_P_or_exit_criteria_changes": 0
+      },
+      "previous_current": {
+        "revision": "ff2274d49f1338b5a72a09b52127fa8043f8e35b",
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointers": [
+          "/next_action",
+          "/schedule",
+          "/status",
+          "/verification/status"
+        ]
+      }
     }
   },
   "observation": {
-    "status": "dawn_20261227_actual_private_candidate_and_local_fix_no_formal_repeat",
-    "period": "2026-12-27 KST dawn actual private one-input candidate and bounded local source fix",
+    "status": "actual_midday27_review_or_scoped_implementation_not_public_recovery",
+    "period": "2026-12-27 existing13:30 operating round",
     "result_scope": "Actual public and corrected private-candidate stages are separate; olderC1/D1 is dated, production publication/quota/all-English/accountDB acceptance is not inferred.",
-    "result": "공개33d와 비공개 C2의 S99,974B·한도여유26B 및 원1–7포함 generic99,993B를 결속했다. 새 영문 한 건에도 packet이 동일하고108초기·32지연/cold 검사를 통과했으며 cold 최소여유644B다. 원한도·기준을 유지하고 전체13건 fit은 미확인이다. 다음 기존12/27 13:30에 기존13개 관찰 일감의 정식 검토와 P1를 재평가한다. 한 건·배지 수정 근거를 재사용해 최신 main·공개본·실효용량을 대조하고 편집부(AEDAUT)의 기존 게재 절차로 인계한다. L037·준비된 Admin 독립 후속은 별도로 유지하며 주간·기존 월간은1/1 13:30이다.",
+    "result": "P1 재발: 미게시 DQB 세 호의 S100,396B를 기존100k 검사가 거절했다. 원13필드/전역순위 oracle 뒤의 로컬 page 경계를 구현·독립검증·정확소스CI로 확인했으나 전체 전송/공개 차단은 미해결이다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -4241,7 +4370,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261226T203440Z-9163bcca-28b2-49dc-ad2e-27d0ebc6ad52.md",
+    "run_reference": "operations/runs/20261227T043224Z-385298a4-c3c6-4e4c-83f0-67214241899c.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -4351,22 +4480,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "공개33d와 비공개 C2의 S99,974B·한도여유26B 및 원1–7포함 generic99,993B를 결속했다. 새 영문 한 건에도 packet이 동일하고108초기·32지연/cold 검사를 통과했으며 cold 최소여유644B다. 원한도·기준을 유지하고 전체13건 fit은 미확인이다. 다음 기존12/27 13:30에 기존13개 관찰 일감의 정식 검토와 P1를 재평가한다. 한 건·배지 수정 근거를 재사용해 최신 main·공개본·실효용량을 대조하고 편집부(AEDAUT)의 기존 게재 절차로 인계한다. L037·준비된 Admin 독립 후속은 별도로 유지하며 주간·기존 월간은1/1 13:30이다.",
+  "next_action": "P1 재발: 미게시 DQB 세 호의 S100,396B를 기존100k 검사가 거절했다. 원13필드/전역순위 oracle 뒤의 로컬 page 경계를 구현·독립검증·정확소스CI로 확인했으나 전체 전송/공개 차단은 미해결이다. 다음 기존12/27 18:30에 새 로컬 page 경계의 소스 인수·실제 공개 불변과 미게시 DQB 용량 후속을 확인한다. page 한 건의 상한을 전체 검색100k·A/B 채택·서버 연결·게재 완료로 보지 않는다. 준비된 배지b365·L037·Admin의 독립 작업은 현재 소유/입력과 P1 영향으로 재평가하며 모든 장기 P1 종료까지 묶지 않는다. 다음 정식13관찰은12/28 13:30, 주간/기존월간은1/1 13:30이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_private_one_candidate_and_local_fix_proofs_no_production_activation",
-    "current_scheduled_step_at": "2026-12-27T05:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-27T13:30:00+09:00",
-    "next_review_at": "2026-12-27T13:30:00+09:00",
+    "state": "actual_midday27_scoped_source_and_formal_review_followup",
+    "current_scheduled_step_at": "2026-12-27T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-27T18:30:00+09:00",
+    "next_review_at": "2026-12-28T13:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "공개33d와 비공개 C2의 S99,974B·한도여유26B 및 원1–7포함 generic99,993B를 결속했다. 새 영문 한 건에도 packet이 동일하고108초기·32지연/cold 검사를 통과했으며 cold 최소여유644B다. 원한도·기준을 유지하고 전체13건 fit은 미확인이다. 다음 기존12/27 13:30에 기존13개 관찰 일감의 정식 검토와 P1를 재평가한다. 한 건·배지 수정 근거를 재사용해 최신 main·공개본·실효용량을 대조하고 편집부(AEDAUT)의 기존 게재 절차로 인계한다. L037·준비된 Admin 독립 후속은 별도로 유지하며 주간·기존 월간은1/1 13:30이다.",
-    "run_reference": "operations/runs/20261226T203440Z-9163bcca-28b2-49dc-ad2e-27d0ebc6ad52.md",
-    "replan_reference": "operations/runs/20261226T203440Z-9163bcca-28b2-49dc-ad2e-27d0ebc6ad52.md",
-    "replan_reason": "Actual dawn one-input private candidate and bounded local fix; public/source/CI/publisher decisions remain separate. Formal13 is due at the next existing13:30, not performed early; weekly/monthly not repeated.",
-    "next_planning_reassessment_at": "2026-12-27T13:30:00+09:00",
+    "scheduled_step": "P1 재발: 미게시 DQB 세 호의 S100,396B를 기존100k 검사가 거절했다. 원13필드/전역순위 oracle 뒤의 로컬 page 경계를 구현·독립검증·정확소스CI로 확인했으나 전체 전송/공개 차단은 미해결이다. 다음 기존12/27 18:30에 새 로컬 page 경계의 소스 인수·실제 공개 불변과 미게시 DQB 용량 후속을 확인한다. page 한 건의 상한을 전체 검색100k·A/B 채택·서버 연결·게재 완료로 보지 않는다. 준비된 배지b365·L037·Admin의 독립 작업은 현재 소유/입력과 P1 영향으로 재평가하며 모든 장기 P1 종료까지 묶지 않는다. 다음 정식13관찰은12/28 13:30, 주간/기존월간은1/1 13:30이다.",
+    "run_reference": "operations/runs/20261227T043224Z-385298a4-c3c6-4e4c-83f0-67214241899c.md",
+    "replan_reference": "operations/runs/20261227T043224Z-385298a4-c3c6-4e4c-83f0-67214241899c.md",
+    "replan_reason": "New exact unpublished DQB100396B budget recurrence prioritized within existing slots; no P0/public outage inferred. Local source boundary proceeds without requiring all provider quota/long-termP1 ideas to close.",
+    "next_planning_reassessment_at": "2026-12-28T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "공개33d와 비공개 C2의 S99,974B·한도여유26B 및 원1–7포함 generic99,993B를 결속했다. 새 영문 한 건에도 packet이 동일하고108초기·32지연/cold 검사를 통과했으며 cold 최소여유644B다. 원한도·기준을 유지하고 전체13건 fit은 미확인이다. 다음 기존12/27 13:30에 기존13개 관찰 일감의 정식 검토와 P1를 재평가한다. 한 건·배지 수정 근거를 재사용해 최신 main·공개본·실효용량을 대조하고 편집부(AEDAUT)의 기존 게재 절차로 인계한다. L037·준비된 Admin 독립 후속은 별도로 유지하며 주간·기존 월간은1/1 13:30이다.",
+    "current_scheduled_step_scope": "P1 재발: 미게시 DQB 세 호의 S100,396B를 기존100k 검사가 거절했다. 원13필드/전역순위 oracle 뒤의 로컬 page 경계를 구현·독립검증·정확소스CI로 확인했으나 전체 전송/공개 차단은 미해결이다. 다음 기존12/27 18:30에 새 로컬 page 경계의 소스 인수·실제 공개 불변과 미게시 DQB 용량 후속을 확인한다. page 한 건의 상한을 전체 검색100k·A/B 채택·서버 연결·게재 완료로 보지 않는다. 준비된 배지b365·L037·Admin의 독립 작업은 현재 소유/입력과 P1 영향으로 재평가하며 모든 장기 P1 종료까지 묶지 않는다. 다음 정식13관찰은12/28 13:30, 주간/기존월간은1/1 13:30이다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -4388,7 +4517,7 @@
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
-    "next_source_integration_scope": "다음 기존05:30에 실제입력과source를 확인한다. DQB8/27단건 native검색/달력자산은 완료해 정확bytes면 재사용한다. 새한영HTML/cold/전체후보·L037대응·소유입력 준비된Admin독립후속은 별도검증이며 모든장기P1종료를 일괄선행조건으로 두지 않고 새통합/활성화/개별게재날짜를 확약하지 않는다.",
+    "next_source_integration_scope": "P1 재발: 미게시 DQB 세 호의 S100,396B를 기존100k 검사가 거절했다. 원13필드/전역순위 oracle 뒤의 로컬 page 경계를 구현·독립검증·정확소스CI로 확인했으나 전체 전송/공개 차단은 미해결이다. 다음 기존12/27 18:30에 새 로컬 page 경계의 소스 인수·실제 공개 불변과 미게시 DQB 용량 후속을 확인한다. page 한 건의 상한을 전체 검색100k·A/B 채택·서버 연결·게재 완료로 보지 않는다. 준비된 배지b365·L037·Admin의 독립 작업은 현재 소유/입력과 P1 영향으로 재평가하며 모든 장기 P1 종료까지 묶지 않는다. 다음 정식13관찰은12/28 13:30, 주간/기존월간은1/1 13:30이다.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
     "previous_current_schedule_before_20261220_evening": {
@@ -4407,7 +4536,7 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-27T13:30:00+09:00"
+    "next_signal_review_at": "2026-12-27T18:30:00+09:00"
   },
   "historical_tuple_v2_acceptance_criteria": [
     "Tuple-v2 restores every current record's thirteen original strings, IDs, row/key order and UTF16 exactly; full sync/async indexes and ranked IDs/scores retain existing behavior without a new normalization or query restriction.",

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "EVT-fdbb7e6b-b521-4217-9911-258731320d49",
+  "issue_id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
+  "created_at": "2026-12-27T02:09:10.150121+00:00",
+  "reporting_role": "편집부(AEDAUT)",
+  "technical_owner": "운영팀(ADOPT)",
+  "publication_stage": "validated_candidate_blocked_on_search_payload",
+  "observation": "12월 25~27일 DQB 세 호 결합 후보의 활성 검색은 gzip 100,396바이트로 기존 상한을 396바이트 초과한다. 검사가 배포 전에 거절했고 현재 공개본은 유지된다.",
+  "evidence": {
+    "record_main": "ff2274d49f1338b5a72a09b52127fa8043f8e35b",
+    "actual_public_source": "33d1c1812af1a75d2a1db7013e4374f67c8bf58f",
+    "actual_public_active_gzip_bytes": 99974,
+    "candidate_source": "6aac29b351ef860c4947c12e445c4d0cd026e482",
+    "candidate_active_gzip_bytes": 100396,
+    "candidate_packet_SHA256": "150e4ccbc525657ec517f2f1b138879593be70d2c523bc4eabd544cf0c72b1cb",
+    "hard_limit_bytes": 100000,
+    "single_issue_projections": [100191, 100135, 100144],
+    "publisher_reported_continuity_and_local_browser": "PASS_SCOPED_NOT_RERUN_BY_ADOPT",
+    "ADOPT_exact_packet_native_roundtrip_and_existing_closure_cost": "PASS_MATCHED_REPORT",
+    "deployment_triggered": false
+  },
+  "triage": {
+    "classification": "existing_P1_search_budget_recurrence",
+    "public_outage_or_provider_CI_failure_inferred": false,
+    "scope": "내용·검색 범위·구판·기존 한도를 보존하고 전송 경계의 다음 기술 작업으로 연결한다. 편집부(AEDAUT)의 과학 감수·개별 게재 권한은 유지한다.",
+    "run_reference": "operations/runs/20261227T043224Z-385298a4-c3c6-4e4c-83f0-67214241899c.md"
+  }
+}
