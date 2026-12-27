@@ -1,6 +1,6 @@
 # 검색7 전달 프로필과 원본 결속 질의 대조 계약
 
-현재 상태는 [12/27 저녁 요청 경계](#8-1227-저녁-로컬-request-전달-경계)를 따르며, [12/27 정오 page 경계](#7-1227-재발과-로컬-page-전달-경계)를 함께 보존한다. 아래 §1–6은 기준 소스 `de146e331d1f59eebe07ece7dc2cea1de98d8191` 당시의 기술 설계와 미완료 서술을 보존한다. 이후 S 전환·순수 질의 모듈의 실제 완료를 당시의 미선택 서술과 구별한다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
+현재 상태는 [12/28 새벽 운영 근거](#9-1228-새벽-기존-worker와-로그-경계의-읽기-근거)를 따른다. [12/27 저녁 request 경계](#8-1227-저녁-로컬-request-전달-경계)와 [정오 page 경계](#7-1227-재발과-로컬-page-전달-경계), 아래 §1–8의 날짜별 기술 설계·구현·제한을 그대로 보존한다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
 
 운영팀(ADOPT)은 이 계약의 개발·독립 검증·운영 인계를 맡는다. 편집부(AEDAUT)의 내용·번역·과학 감수·개별 발행 권한을 유지한다. 서버 검색, 별도 서비스, 과금, 질의 저장·로깅은 선택하지 않았다.
 
@@ -182,3 +182,17 @@ decodeQueryRequest(bytes, expectedSource, requestIdentity, maxBytes = 4096)
 request identity는 호출자가 질의·generation과 짝지어 관리할 값이며 인증·재전송 방지·비밀보장이나 결과 정답 증명이 아니다. generation·signal·isCurrent는 신뢰한 로컬 호출자에게 남겨 wire로 직렬화하지 않는다. 기존 opaque 결과의 취소·stale 검사를 새 callback이나 request identity로 되살리지 않는다. 실제 프로세스·네트워크의 판본 교체·generation 매핑·응답/장애/종료와 보존 정책은 아직 구현하지 않았다.
 
 이 구현과 정확 CI/source-only 인수는 P1 전달 경계를 한 단계 준비한 것이다. A 정적 전달/B 기존 Worker 질의는 미선택이며, 전체 원100k closure·실효quota·질의 네트워크 개인정보·동일출처HTTPS·CPU/usage·복구를 확인한 것으로 올리지 않는다. quota가 미확인이라는 이유로 미연결 로컬 개발 전체에 새 승인 단계를 만들지도 않는다. 다음 기존 슬롯에서는 A/B 선택에 필요한 한정 근거 또는 독립적으로 준비된 기술 수정의 최신 source 결속을 이어간다. 운영팀(ADOPT)의 기술 인수와 편집부(AEDAUT)의 실제 DQB/번역 발행을 구분한다.
+
+## 9. 12/28 새벽 기존 Worker와 로그 경계의 읽기 근거
+
+이번 회차의 주요 기술 작업은 새 serializer/서비스 구현이 아니라 **실제 운영 Worker·로그 경계와 야간 새 공개본을 A/B 선택 근거로 인수**한 것이다. 기준 source·실제 공개는 `1b3fd727299d73818ffaf31f93813c19d90797f9`이며 [실행](../../operations/runs/20261227T203337Z-4f3ee0b9-ebdb-47b5-84fe-f657fce142ed.md)에 stage와 조회 범위를 구분한다. 기술 근거 고정시각 `2026-12-27T20:49:24.581948+00:00`은 실행 종료시각이 아니다. §1–8의 원 입력·oracle·request/page wire·취소/generation·권한과 날짜별 결과를 바꾸지 않았다.
+
+새 정상 [CI](https://github.com/Infant83/AI_Tech_Review/actions/runs/52126040928) attempt1의 build/deploy/recovery-copy/notify-readers와 필수16, 실제 HTTPS raw seal을 확인했다. 현재 S closure는99,983B/원100,000B 여유17B다. 기존6aac의100,396B/+396B는 해당 원소스의 미게시 거절 측정이며, **1b3와 세DQB를 동시 보존한 새 결합비용은 재계산하지 않았다**. +9B를 후보에 선형 가산하거나 당시 거절값을 fresh fit으로 바꾸지 않는다. b365/C2·D2도33d 기준 날짜별 근거이며1b3 재결속·현재15입력 전체fit을 완료로 쓰지 않는다.
+
+기존 cache CLI의 인증과 실제100% serving 배포를 읽었다. 운영 runtime은 standard·compatibility date2026-08-06이다. 실제 settings GET200에서 `observability.enabled`·`logs.enabled`·`persist`·`invocation_logs`가 true, sampling0.1, `redact_query_string` false, logpush false임을 확인했다. 구독 조회는403/code10000으로 실제 plan·효과한도는 UNKNOWN이다. runtime의 standard 표기나 인증 성공만으로 유료 plan·CPU 한도·잔여quota를 추정하지 않는다. 새 설치·토큰/권한 확대·설정·배포·과금 변경은 없다.
+
+기존 Worker의 고정 UTC24시간(2026-12-26T20:47:47+00:00–2026-12-27T20:47:47+00:00) GraphQL read query는 HTTP200/GraphQL errors0, 요청1,272·오류0과 CPU raw P50=380/P99=10,333을 반환했다. CPU 단위는 **UNVERIFIED이며 변환하지 않는다**. 이는 기존 운영 workload의 집계로 미래 검색·최악 질의 CPU·전체100k 비용·계정 요금제/효과한도 합격이 아니다. 원시 invocation·URL/query·ID/IP·credential은 읽기 결과나 공개 기록에 복제하지 않았다.
+
+[공식 Workers Logs 기준](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)은 invocation metadata에 redaction 후 request URL/query가 포함될 수 있고 기본 query-string 제거가 false임을 설명한다. 따라서 미래 검색어를 URL의 q 등으로 보내는 선택은 현재 실제 로그 설정과 개인정보/보존 경계를 함께 검토해야 한다. sampling0.1이나 앱의 오류명 제한은 비수집 증명이 아니다. 이 관찰은 **현재 검색어 노출 사고를 확정한 것이 아니며**, 새 검색 endpoint·질의 저장/로깅을 활성화하지 않았다. [공식 Observability 보존 기준](https://developers.cloudflare.com/observability/pricing/)의 기본7일과 실제계정/별도destination 설정도 구분한다.
+
+A 정적 사전색인/metadata와 B 기존 Worker 읽기 질의는 아직 선택하지 않았다. A는 원 full13/global score oracle과 모든 필요한 metadata/page·runtime/index/고정 자원의 원100k 전체 closure를 확인해야 한다. B 운영 연결은 실제 plan·효과한도·CPU단위/새 질의 비용·개인정보/로그·동일출처 HTTPS·실패/복구의 남은 근거를 확인한다. 미연결 로컬 개발 전체에 새 승인 게이트를 만들지 않는다. 다음 기존12/28 13:30 계획·정식에서 원P1 지연과 남은 선택 근거 또는 기존 badge의 최신source 결속을 재평가한다. 오늘05:30에 원13 정식·주간·월간 검토를 반복하지 않았고, 콘텐츠·과학감수·개별 발행은 AEDAUT에 유지한다.
