@@ -1,6 +1,6 @@
 # 검색7 전달 프로필과 원본 결속 질의 대조 계약
 
-현재 상태는 [12/27 보충](#7-1227-재발과-로컬-page-전달-경계)을 따른다. 아래 §1–6은 기준 소스 `de146e331d1f59eebe07ece7dc2cea1de98d8191` 당시의 기술 설계와 미완료 서술을 보존한다. 이후 S 전환·순수 질의 모듈의 실제 완료를 당시의 미선택 서술과 구별한다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
+현재 상태는 [12/27 저녁 요청 경계](#8-1227-저녁-로컬-request-전달-경계)를 따르며, [12/27 정오 page 경계](#7-1227-재발과-로컬-page-전달-경계)를 함께 보존한다. 아래 §1–6은 기준 소스 `de146e331d1f59eebe07ece7dc2cea1de98d8191` 당시의 기술 설계와 미완료 서술을 보존한다. 이후 S 전환·순수 질의 모듈의 실제 완료를 당시의 미선택 서술과 구별한다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
 
 운영팀(ADOPT)은 이 계약의 개발·독립 검증·운영 인계를 맡는다. 편집부(AEDAUT)의 내용·번역·과학 감수·개별 발행 권한을 유지한다. 서버 검색, 별도 서비스, 과금, 질의 저장·로깅은 선택하지 않았다.
 
@@ -156,3 +156,29 @@ source SHA/request 일치는 **식별자 일치**다. 수신 row가 실제 oracl
 | B 기존 Worker 읽기 질의 | 위 로컬 경계를 재사용할 수 있으나 query의 실제 전송 표현/UTF16·source 전환·generation·응답/오류와 종료를 먼저 명시한다. 운영 연결 전에 실제 CPU/usage/quota·질의 개인정보/로그·동일출처/HTTPS·장애/복구를 확인한다. | 로컬 serializer는 서버·권한·서비스 가용성·실효quota 검증이나 B 채택이 아니다. |
 
 다음 기존 안전 슬롯에서는 새 로컬 경계의 독립 검증·정확 source CI를 확인하고 source-only 인수를 판단한다. 이미 완료한 oracle/byte 자산/C2·D2/PDF·브라우저·한정 복원은 source와 입력이 같으면 재사용한다. 실제 quota와 네트워크 개인정보 조사는 B의 운영 연결 전 조건이며, 미연결 로컬 개발 전체를 막는 추가 승인 게이트가 아니다. source-only 코드 인수·A/B 채택·운영 연결·미게시 DQB 실제 게재는 각각 별도 사실이다. 공개 S를 계속 유지하며 모든 장기 P1 종료를 다른 독립 작업의 일괄 선행조건으로 만들지 않는다.
+
+
+## 8. 12/27 저녁 로컬 request 전달 경계
+
+이번 기준 main은 `fc200b0926f669a67e8a069b9075a6464e64a62e`다. §7 page 경계는 feature `2078a172b236f8ce318cc4c61887c062bade0749`의 정확 CI를 거쳐 `c4f0cafbcea2eb11a36d9703bfcb0b01a24e5169`로 source-only 인수되었다. 실제 공개본은 여전히 `33d1c1812af1a75d2a1db7013e4374f67c8bf58f`이고, 세 DQB 후보의100,396B/396B 초과도 그대로다. 이 절은 다음 미완료 경계인 **원문 질의 요청의 로컬 bytes 표현**만 구현한다.
+
+```text
+encodeQueryRequest({rawQuery, scope, offset, count}, expectedSource, requestIdentity, maxBytes = 4096)
+  -> owned Uint8Array
+decodeQueryRequest(bytes, expectedSource, requestIdentity, maxBytes = 4096)
+  -> frozen envelope
+```
+
+`scripts/search_query_request_transport.cjs`의 wire 키는 `version, source, request, rawQuery, scope, offset, count` 순서이며 version은1이다. source는 기존 순서의 `{revision, rawV3Sha256}`, request는64자리 소문자 hex다. encoder options는 순서에 상관없이 네 own key만 요구하며 symbol·비열거 extra도 거절한다. rawQuery와 scope는 primitive string, offset은0 이상 safe integer, count는1 이상 safe integer로 명시한다. offset의 `-0`도 원 Number 값으로 보존한다. 자동 기본값·숫자/객체의 문자열 coercion은 추가하지 않는다.
+
+문자열의 원 UTF16 code units를 보존한다. trim·NFKC·대소문자화·alias·180자 절단을 직렬화 단계에 넣지 않는다. 빈 scope·알 수 없는 scope·대소문자나 공백이 다른 scope도 `all`로 바꾸지 않고 기존 Core에 그대로 전달한다. 기존 Core의 임의 raw 입력/coercion 영역은 바꾸지 않는다. 이 모듈은 명시적인 string 요청을 위한 별도 typed wire 경계다. UI의180 code-unit slice와4,096B wire 상한은 서로 다른 조건이며,180을 넘는 문자열도 wire cap 안이면 보존한다.
+
+4,096B는 모든 키·문자열의 escaped UTF8·구두점·마지막LF를 합친 요청 한 건의 상한이다. 호출자는1–4,096B 내에서 더 작은 cap을 고를 수 있다. 초과하면 원문 절단·필드 생략·count 축소·빈 query·빈 결과로 숨기지 않고 고정 code의 오류를 반환한다. 디코딩 전 intrinsic byte 길이와 nonshared backing brand를 확인해 작은 owned copy를 만든다. fatal UTF8·고정 schema·기대 source/request·정확 canonical bytes 일치를 요구하며 중복/추가/순서가 다른 키·잘림·BOM·후행 bytes·비정규 숫자는 거절한다. 정상 JSON escape의 고립 surrogate는 보존하고 envelope/source는 동결한다. 이 상한은 engine 전체·프로세스 peak heap·검색 CPU·전체 질의 전달 비용 한도가 아니다.
+
+기존 page codec과 request codec은 `scripts/search_transport_json.cjs`의 작은 내부 canonical writer/byte-copy를 공유한다. helper는 검증한 고정 schema만 직렬화하며 schema·source·query 판단을 대신하지 않는다. page의 공개 exports·wire·키 순서·원 score/offset의 `-0`·상한·오류 code는 유지한다. 기존 page 구현과의 기계적 본문 대조와 필요한8개 회귀군으로 추출을 확인하고, request의7개 새 검사군 및 독립3개 in-memory roundtrip군을 별도로 구분한다. 같은 원 oracle·PDF·압축 모형 전체 검사를 새 성과로 반복 계상하지 않는다.
+
+원문 query가 처음 포함되는 이 bytes는 이번 시험의 메모리 안에서만 다룬다. HTTP·URL·controller·Worker·publisher·D1·cache·cursor·질의 저장이나 로그에 연결하지 않는다. 오류에는 고정 code만 넣고 query를 덧붙이지 않는다. 신뢰한 호출자가 이미 선택한 snapshot의 identity를 기대값으로 주며, 요청의 source로 파일·DB·다른 snapshot을 자동 선택하지 않는다. decoded query를 기존 `evaluateQuery`에 정확히 한 번 넘기고 동일 `BoundResult`에서 page를 만든다는 연결은 독립 합성 fixture에서만 시험한다.
+
+request identity는 호출자가 질의·generation과 짝지어 관리할 값이며 인증·재전송 방지·비밀보장이나 결과 정답 증명이 아니다. generation·signal·isCurrent는 신뢰한 로컬 호출자에게 남겨 wire로 직렬화하지 않는다. 기존 opaque 결과의 취소·stale 검사를 새 callback이나 request identity로 되살리지 않는다. 실제 프로세스·네트워크의 판본 교체·generation 매핑·응답/장애/종료와 보존 정책은 아직 구현하지 않았다.
+
+이 구현과 정확 CI/source-only 인수는 P1 전달 경계를 한 단계 준비한 것이다. A 정적 전달/B 기존 Worker 질의는 미선택이며, 전체 원100k closure·실효quota·질의 네트워크 개인정보·동일출처HTTPS·CPU/usage·복구를 확인한 것으로 올리지 않는다. quota가 미확인이라는 이유로 미연결 로컬 개발 전체에 새 승인 단계를 만들지도 않는다. 다음 기존 슬롯에서는 A/B 선택에 필요한 한정 근거 또는 독립적으로 준비된 기술 수정의 최신 source 결속을 이어간다. 운영팀(ADOPT)의 기술 인수와 편집부(AEDAUT)의 실제 DQB/번역 발행을 구분한다.
