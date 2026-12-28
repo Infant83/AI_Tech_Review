@@ -275,7 +275,9 @@
     const summary = element('p', '', en ? item.summary_en || item.summary : item.summary); summary.lang = en && item.summary_en ? 'en' : item.language || 'ko';
     const tags = element('div', 'briefing-tags'); (item.tags || []).forEach(tag => tags.append(element('span', '', tag))); body.append(heading, summary, tags);
     const actions = element('div', 'briefing-row-actions');
-    actions.append(element('span', '', item.language === 'en' ? (en ? 'English PDF' : '영어 PDF') : (en ? 'Korean PDF' : '한국어 PDF')));
+    actions.append(element('span', '', pdfVariants(item).map(variant =>
+      (en ? {ko: 'Korean PDF', en: 'English PDF'} : {ko: '한국어 PDF', en: '영어 PDF'})[variant.language]
+    ).join(' · ')));
     if (editorialHref(item)) {
       const editorial = topicLink(item);
       editorial.textContent = en ? 'Read briefing →' : '브리핑 읽기 →';
