@@ -6,6 +6,8 @@ import unittest
 import zipfile
 
 from scripts import document_archive_site as archive
+from scripts.dqe_topics import AREAS, TOPICS
+from scripts.dqe_directory import FACETS
 from scripts.briefing_routes import editorial_paths
 from scripts.reader_engagement_publish import REVIEWED_STUDY_ARCHIVES
 
@@ -49,6 +51,29 @@ class LabSeriesTests(unittest.TestCase):
             self.assertEqual(positions, sorted(positions))
             with self.assertRaisesRegex(ValueError, "Duplicate DQE"):
                 archive.render_dqe_labs(labs + labs[:1], docs, "../", lang)
+
+    def test_industry_and_transfer_paths(self):
+        labs, docs = self.fixtures()
+        ids = sorted(archive.LECTURE_BUNDLES[lab["id"]]["dqe_issue"] for lab in labs)
+        topics = [TOPICS[key] for key in ids]
+        self.assertEqual([sum(t.area == a for t in topics) for a in AREAS], [7, 5, 3, 8])
+        self.assertEqual([i for i, t in enumerate(topics, 1) if t.area == "common"], [3])
+        for t in topics:
+            for key, (_, labels) in FACETS.items():
+                values = getattr(t, key).split()
+                self.assertTrue(values and set(values) <= labels.keys())
+                self.assertEqual(len(set(values)), len(values))
+            self.assertTrue(all(t.scope))
+        for tag, matches in {"pharma": [7, 10, 22], "maxcut": [9, 18],
+                             "qae": [11, 19, 24], "hhl": [4, 12]}.items():
+            self.assertEqual([i for i, t in enumerate(topics, 1)
+                              if tag in (t.methods + " " + t.applications).split()], matches)
+        for lang in ("ko", "en"):
+            page = archive.render_dqe_labs(labs, docs, "../", lang)
+            self.assertEqual(page.count("<details data-field="), 4)
+            self.assertEqual(page.count('class="dq-context"'), 24)
+            self.assertEqual(page.count('<select data-key="'), 3)
+            self.assertIn("drug efficacy" if lang == "en" else "약효", page)
 
     def test_reviewed_files_and_registrations(self):
         labs, _ = self.fixtures()

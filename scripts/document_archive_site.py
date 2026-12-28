@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 
 try:
     from .dqe_lab_registry import DQE_BUNDLES
+    from .dqe_directory import directory as dqe_directory, topic_info
     from .briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from .archive_documents import project_briefing_documents, briefing_pdf_variants
     from .briefing_routes import BRIEFING_SERIES
@@ -21,6 +22,7 @@ try:
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link, current_source_title
 except ImportError:
     from dqe_lab_registry import DQE_BUNDLES
+    from dqe_directory import directory as dqe_directory, topic_info
     from briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from archive_documents import project_briefing_documents, briefing_pdf_variants
     from briefing_routes import BRIEFING_SERIES
@@ -872,28 +874,22 @@ def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, langua
         exercise = prefix + issue["editorial_en_href" if en else "editorial_href"]
         guide = prefix + doc["study_en_href" if en else "study_href"]
         reader = lecture_reader_href(doc["id"], prefix=prefix, language=language)
-        units.append(f'''<li id="{escape(doc['id'])}">
+        units.append((issue["id"], f'''<li id="{escape(doc['id'])}">
           <h3><span>{number:02}</span><a href="{escape(guide)}">{escape(doc['title_en' if en else 'title'])}</a></h3>
           <p class="lecture-unit-summary">{escape(doc['summary_en' if en else 'summary'])}</p>
+          {topic_info(issue["id"], language)}
           <div class="lecture-actions">
             <a class="lecture-primary" href="{escape(guide)}">{'Lab guide' if en else '실습 안내'} →</a>
             <a class="lecture-secondary" href="{escape(prefix + doc['href'])}" hreflang="ko" target="_blank" rel="noopener">{'Korean PDF' if en else '강의 노트 PDF'} ↗</a>
             <a class="lecture-secondary" href="{escape(prefix + doc['study_href'])}resources.zip" download>Classiq Qmod ZIP ↓</a>
             <a class="lecture-secondary" href="{escape(reader)}">{'Read &amp; annotate' if en else '필기하며 읽기'} →</a>
             <a class="lecture-secondary" href="{escape(exercise)}">{'Original exercise' if en else '문제 원문'} · <time datetime="{escape(issue['date'])}">{escape(issue['date'])}</time> →</a>
-          </div></li>''')
-    groups = []
-    for start in range(0, len(units), 8):
-        stop = min(start + 8, len(units))
-        dates = pairs[start][0]["date"] + " – " + pairs[stop - 1][0]["date"]
-        marker = " open" if not start else ""
-        groups.append(f'<details{marker}><summary><strong>{start+1:02}–{stop:02}</strong>　{dates}</summary>'
-                      f'<ol class="lecture-units" start="{start+1}">{"".join(units[start:stop])}</ol></details>')
+          </div></li>'''))
     return f'''<section id="dqe" class="lecture-card lecture-featured" aria-labelledby="dqe-title">
       <div class="lecture-meta"><span class="lecture-format">Daily Quantum Exercise</span></div>
       <h2 id="dqe-title">{'DQE Labs' if en else 'DQE 실습'}</h2>
-      <p class="lecture-summary">{'In original issue order' if en else '원호 날짜순'} · {len(units)}{' lessons' if en else '강'}</p>
-      {''.join(groups)}
+      <p class="lecture-summary">{'Choose a field or follow a method across industries. The numbers follow the original issues.' if en else '분야를 펼치거나 태그를 눌러 여러 산업에서 같은 기법을 어떻게 쓰는지 비교하세요. 강의 번호는 원호 날짜순입니다.'}</p>
+      {dqe_directory(units, language)}
     </section>'''
 
 
