@@ -58,12 +58,14 @@ PUBLIC_EXTENSIONS = {".html", ".css", ".js", ".json", ".webmanifest", ".svg", ".
                      ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff", ".woff2", ".txt",
                      ".py", ".csv", ".mp4", ".vtt"}
 PUBLIC_TEXT_EXTENSIONS = {".html", ".css", ".js", ".json", ".webmanifest", ".svg", ".txt", ".py", ".csv", ".vtt"}
-# This downloadable archive's inventory, rights and checksums were reviewed in
-# 2026-11-10_faryad-qml-supplement/reports/package-publication-qa.json. This is
-# an exact registered study-asset pin, not permission to publish arbitrary ZIPs.
+# Pin each reviewed download to its exact registered lecture path and bytes.
 REVIEWED_STUDY_ARCHIVES = {
+    # 2026-11-10_faryad-qml-supplement/reports/package-publication-qa.json
     "lectures/quantum-machine-learning/supplements/faryad-qml-v1/resources.zip":
         "97c35fc225a38b75d76e1e5c8fb7ab8de74de892e2d00ff88e1513d9ddbbe684",
+    # daily_research_review/2026-12-28_dqe-lecture-wind/lab (five reviewed source files)
+    "lectures/dqe-wind-bids/resources.zip":
+        "8efa4a4ab8e8c6ee2b4f00c8abdfe7217ce27780e37895f84cfdd9560fa37e8e",
 }
 PRIVATE_NAMES = re.compile(r"(?:^private$|^\.env(?:\.|$)|^\.dev\.vars(?:\.|$)|^wrangler\.|^id_(?:rsa|ed25519)|"
                            r"(?:^|[._-])(?:credential|credentials|secret|secrets)(?:[._-]|$)|"
@@ -119,6 +121,11 @@ def load_publications(site_dir: Path) -> tuple[list[dict], dict[str, dict]]:
         articles.append(article)
         if document.get("study_href"):
             pages[href.rstrip("/") + "/index.html"] = article
+            if document.get("study_en_href"):
+                if (document["study_en_href"] != href + "en/"
+                        or "en/index.html" not in document.get("study_assets", {})):
+                    raise ValueError("Invalid English study guide alias")
+                pages[href + "en/index.html"] = article
             # Chapter pages are views of the same publication. Keep its reader
             # identity, like counter and canonical metrics path across lessons.
             if "chapter-manifest.json" in document.get("study_assets", {}):

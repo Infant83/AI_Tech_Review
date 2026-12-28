@@ -1,0 +1,10 @@
+qfunc main(output row: qnum<2>, output flag: qbit) {
+  prepare_state([0.1, 0.2, 0.3, 0.4], 0.0, row);
+  allocate(flag);
+  control (row == 1) {
+    RY(0.0, flag);
+  }
+  control (row >= 2) {
+    RY(pi, flag);
+  }
+}

@@ -48,6 +48,12 @@ LECTURE_READER_FILES = (
 
 # Reviewed, self-contained study sites. Never discover or copy a topic folder.
 LECTURE_BUNDLES = {
+    "2026-12-28-dqe-wind-bids-notes-ko": {
+        "source": "daily_research_review/2026-12-28_dqe-lecture-wind/dist",
+        "href": "lectures/dqe-wind-bids/",
+        "dqe_issue": "2026-12-28-daily-quantum-exercise",
+        "files": ("index.html", "en/index.html", "notes.pdf", "resources.zip"),
+    },
     "2026-12-21-color-code-pipe-diagrams-ko": {
         "source": "2026-12-21_color-code-pipe-diagrams/dist",
         "href": "lectures/color-code-pipe-diagrams/",
@@ -635,9 +641,13 @@ def render_archive(documents: list[dict], base_url: str, language: str = "ko", e
                     if doc.get("pdf_variants") else [])
         if variants:
             pdf = prefix + escape(variants[0]["href"])
-        study = f'{prefix}{escape(doc["study_href"])}' if doc.get("study_href") else ""
+        study_path = (doc.get("study_en_href") if en else None) or doc.get("study_href")
+        study = prefix + escape(study_path) if study_path else ""
         title_link = f'<a href="{study}">{escape(doc_title)}</a>' if study else f'<a href="{pdf}" target="_blank" rel="noopener">{escape(doc_title)}</a>'
-        study_link = f'<a href="{study}">{"Korean study notes" if en else "강의 노트 읽기"} →</a>' if study else ""
+        study_label = "Korean study notes" if en else "강의 노트 읽기"
+        if doc.get("study_en_href"):
+            study_label = "Lab guide" if en else "실습 안내"
+        study_link = f'<a href="{study}">{study_label} →</a>' if study else ""
         annotate_link = (f'<a href="{escape(lecture_reader_href(doc["id"], prefix=prefix, language=language))}">'
                          f'{"Read &amp; annotate" if en else "필기하며 읽기"} →</a>') if doc["series"] == "lecture-notes" else ""
         native_language = ({"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"})[doc["language"]]
@@ -839,6 +849,39 @@ def render_translated_lecture(doc: dict, prefix: str, language: str) -> str:
     </article>'''
 
 
+def dqe_lab_issue(spec: dict, documents: list[dict]) -> dict:
+    issue = next((item for item in documents if item["id"] == spec["dqe_issue"]), None)
+    if (not issue or issue["series"] != "daily-quantum-exercise"
+            or not issue.get("editorial_href") or not issue.get("editorial_en_href")):
+        raise ValueError("DQE lab requires a registered bilingual Daily Quantum Exercise")
+    return issue
+
+
+def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, language: str) -> str:
+    en = language == "en"
+    units = []
+    for doc in labs:
+        issue = dqe_lab_issue(LECTURE_BUNDLES[doc["id"]], documents)
+        exercise = prefix + issue["editorial_en_href" if en else "editorial_href"]
+        guide = prefix + doc["study_en_href" if en else "study_href"]
+        reader = lecture_reader_href(doc["id"], prefix=prefix, language=language)
+        units.append(f'''<li id="{escape(doc['id'])}">
+          <h3><a href="{escape(guide)}">{escape(doc['title_en' if en else 'title'])}</a></h3>
+          <p class="lecture-unit-summary">{escape(doc['summary_en' if en else 'summary'])}</p>
+          <div class="lecture-actions">
+            <a class="lecture-primary" href="{escape(guide)}">{'Lab guide' if en else '실습 안내'} →</a>
+            <a class="lecture-secondary" href="{escape(prefix + doc['href'])}" hreflang="ko" target="_blank" rel="noopener">{'Korean PDF' if en else '강의 노트 PDF'} ↗</a>
+            <a class="lecture-secondary" href="{escape(prefix + doc['study_href'])}resources.zip" download>Classiq Qmod ZIP ↓</a>
+            <a class="lecture-secondary" href="{escape(reader)}">{'Read &amp; annotate' if en else '필기하며 읽기'} →</a>
+            <a class="lecture-secondary" href="{escape(exercise)}">{'Original exercise' if en else '문제 원문'} · <time datetime="{escape(issue['date'])}">{escape(issue['date'])}</time> →</a>
+          </div></li>''')
+    return f'''<section id="dqe" class="lecture-card lecture-featured" aria-labelledby="dqe-title">
+      <div class="lecture-meta"><span class="lecture-format">Daily Quantum Exercise</span></div>
+      <h2 id="dqe-title">{'DQE Labs' if en else 'DQE 실습'}</h2>
+      <ol class="lecture-units">{''.join(units)}</ol>
+    </section>'''
+
+
 def render_lectures(documents: list[dict], base_url: str, language: str = "ko") -> str:
     en = language == "en"
     prefix = "../../" if en else "../"
@@ -861,8 +904,11 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
             "스핀 기저와 정확대각화, 벌집 격자 Hubbard 모형과 평균장 임계 현상을 다룹니다. 27쪽 최종 주석판이며, 강의 초반 13분이 누락된 기록을 바탕으로 재구성했습니다.",
             "Study spin bases, exact diagonalization and mean-field criticality in the honeycomb Hubbard model. This 27-page annotated reconstruction omits the first 13 minutes of the lecture."),
     }
-    cards = []
+    cards, labs = [], []
     for doc in lectures:
+        if LECTURE_BUNDLES.get(doc["id"], {}).get("dqe_issue"):
+            labs.append(doc)
+            continue
         if doc.get("lecture_translation"):
             cards.append(render_translated_lecture(doc, prefix, language))
             continue
@@ -916,6 +962,8 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
           {stats}<div class="lecture-actions">{actions}</div>{quick_links}
           {render_lecture_supplements(doc.get('study_supplements', []), prefix, language)}
         </article>''')
+    if labs:
+        cards.insert(0, render_dqe_labs(labs, documents, prefix, language))
     if not cards:
         cards.append('<p class="lecture-empty">' + ("Lecture notes will appear here when a series is published." if en else "새 렉처 시리즈가 발행되면 이곳에서 공부를 시작할 수 있습니다.") + '</p>')
     return f'''<!doctype html><html lang="{language}"><head>
@@ -975,6 +1023,11 @@ def stage_lecture_bundle(archive_dir: Path, staging: Path, document: dict, spec:
     files = spec["files"]
     if not {"index.html", "notes.pdf"}.issubset(files) or len(set(files)) != len(files):
         raise ValueError("Lecture allowlist must contain index.html and notes.pdf without duplicates")
+    if spec.get("dqe_issue"):
+        dqe_lab_issue(spec, documents or [])
+        if (document["language"] != "ko" or not document.get("title_en") or not document.get("summary_en")
+                or not {"en/index.html", "resources.zip"}.issubset(files)):
+            raise ValueError("DQE lab requires a Korean PDF, bilingual guides and a lab archive")
     destination = staging / href
     for name in files:
         if Path(name).is_absolute() or ".." in Path(name).parts:
@@ -1000,7 +1053,8 @@ def stage_lecture_bundle(archive_dir: Path, staging: Path, document: dict, spec:
     prefix = posixpath.relpath(".", href.rstrip("/")) + "/"
     if spec.get("standalone_translation"):
         validate_standalone_translation(destination, document, spec, documents or [])
-        # Both editions already carry their own canonical URL, navigation and credits.
+    if spec.get("standalone_translation") or spec.get("dqe_issue"):
+        # Both web guides carry their own canonical URL, navigation and credits.
         for name, relative in (("index.html", prefix), ("en/index.html", prefix + "../")):
             page = destination / name
             page.write_text(decorate(page.read_text(encoding="utf-8"), relative), encoding="utf-8")
@@ -1104,6 +1158,8 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
                                               documents=documents)
                 # Only derived, public fields leave the source registry.
                 document["study_href"] = spec["href"]
+                if spec.get("dqe_issue"):
+                    document["study_en_href"] = spec["href"] + "en/"
                 bundle_files = lecture_bundle_files(spec, archive_dir.parent / spec["source"])
                 document["study_assets"] = {name: hashlib.sha256((staged / name).read_bytes()).hexdigest() for name in bundle_files}
                 if spec.get("unit_registry"):
@@ -1181,7 +1237,7 @@ def validate_lecture_bundles(site_dir: Path, documents: list[dict]) -> list[str]
     for document in documents:
         spec = LECTURE_BUNDLES.get(document["id"])
         if not spec:
-            if document.get("study_href"):
+            if document.get("study_href") or document.get("study_en_href"):
                 errors.append(f"unregistered study site: {document['id']}")
             if document.get("study_supplements"):
                 errors.append(f"unregistered lecture supplements: {document['id']}")
@@ -1189,6 +1245,14 @@ def validate_lecture_bundles(site_dir: Path, documents: list[dict]) -> list[str]
         if document.get("study_href") != spec["href"]:
             errors.append(f"missing lecture link: {document['id']}")
             continue
+        expected_en = spec["href"] + "en/" if spec.get("dqe_issue") else None
+        if document.get("study_en_href") != expected_en:
+            errors.append(f"invalid English study link: {document['id']}")
+        if spec.get("dqe_issue"):
+            try:
+                dqe_lab_issue(spec, documents)
+            except ValueError as error:
+                errors.append(f"invalid lecture issue: {document['id']}: {error}")
         root = site_dir / spec["href"]
         source_dir = Path(__file__).resolve().parents[1] / spec["source"]
         try:

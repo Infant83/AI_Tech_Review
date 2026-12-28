@@ -963,6 +963,105 @@ class DocumentArchiveSiteTests(unittest.TestCase):
                     self.assertTrue(any(link.get("href", "").endswith(path) and "download" in link for link in links.anchors))
                     self.assertEqual((self.site / path).read_bytes(), payload)
 
+    def dqe_fixture(self):
+        lab = archive_document("2026-12-28-dqe-wind-bids-notes-ko")
+        lab.update(series="lecture-notes", title="풍력 입찰 실습", title_en="Wind bids lab")
+        spec = archive_site.LECTURE_BUNDLES[lab["id"]]
+        issue = archive_document(spec["dqe_issue"])
+        issue.update(series="daily-quantum-exercise", title="하루 전 입찰", title_en="Day-ahead bids",
+                     summary="두 입찰을 비교한다.", summary_en="Compare two bids.")
+        self.registry([lab, issue])
+        (self.archive / issue["file"]).write_bytes(PDF_BYTES + b"% DQE original\n")
+        registry = self.root / "publication/briefings"
+        registry.mkdir(parents=True)
+        (registry / f"{issue['id']}.json").write_text(json.dumps({
+            "version": 1, "id": issue["id"], "updated": issue["date"], "evidence_cutoff": issue["date"],
+            "ko": "editorials/ko.html", "en": "editorials/en.html"}))
+        (self.root / "editorials").mkdir()
+        for language in ("ko", "en"):
+            (self.root / "editorials" / f"{language}.html").write_text("<p>Exercise</p>")
+        source = self.root / spec["source"]
+        (source / "en").mkdir(parents=True)
+        for name in ("index.html", "en/index.html"):
+            (source / name).write_text("<html><head></head><body><main>Lab guide</main></body></html>")
+        (source / "notes.pdf").write_bytes(PDF_BYTES)
+        shutil.copyfile(publisher.ROOT / spec["source"] / "resources.zip", source / "resources.zip")
+        (source / "unpublished.txt").write_text("Private notes")
+        return lab, spec, source
+
+    def test_dqe_section_links_bilingual_guides_one_pdf_lab_and_original_issue(self) -> None:
+        from scripts.reader_engagement_publish import load_publications
+        from scripts.site_search import build_records
+
+        lab, spec, source = self.dqe_fixture()
+        documents = publish_archive(self.archive, self.site, BASE_URL,
+                                    lambda text, prefix: text + f"<!-- decorated {prefix} -->")
+        self.assertEqual(validate_archive(self.site), [])
+        self.assertEqual([doc["id"] for doc in archive_site.grouped_lectures(documents)], [lab["id"]])
+        lab_root = self.site / spec["href"]
+        self.assertFalse((lab_root / "unpublished.txt").exists())
+        self.assertEqual((lab_root / "notes.pdf").read_bytes(), (self.site / "archive" / lab["file"]).read_bytes())
+        self.assertEqual((lab_root / "resources.zip").read_bytes(), (source / "resources.zip").read_bytes())
+        self.assertEqual([item["url_en"] for item in build_records(self.site) if item["scope"] == "lectures"],
+                         [spec["href"] + "en/"])
+        (self.site / "manifest.json").write_text("[]")
+        articles, pages = load_publications(self.site)
+        self.assertEqual([article["id"] for article in articles], ["lecture:" + lab["id"]])
+        for lang, label, prefix in (("", "DQE 실습", "../../"), ("en/", "DQE Labs", "../../../")):
+            page = lab_root / lang / "index.html"
+            self.assertEqual(page.read_text(), (source / lang / "index.html").read_text() + f"<!-- decorated {prefix} -->")
+            self.assertEqual(pages[page.relative_to(self.site).as_posix()], articles[0])
+            listing = self.site / "lectures" / lang
+            text = (listing / "index.html").read_text()
+            self.assertEqual(text.count('id="dqe"'), 1)
+            self.assertIn(label, text)
+            self.assertNotIn("<script>alert(1)</script>", text)
+            self.assertNotIn("lecture-empty", text)
+            parser = NavigationParser()
+            parser.feed(text)
+            destinations = {(listing / urlsplit(a["href"]).path).resolve() for a in parser.anchors}
+            self.assertTrue({page.parent, self.site / "archive" / lab["file"], lab_root / "resources.zip",
+                             self.site / "briefings/exercises/2026-12-28" / lang / "index.html"} <= destinations)
+            self.assertTrue(any(a["href"].endswith("resources.zip") and "download" in a for a in parser.anchors))
+            self.assertTrue(any(parse_qs(urlsplit(a["href"]).query).get("id") == [lab["id"]] for a in parser.anchors))
+            archive = self.site / "archive" / lang
+            parser = NavigationParser()
+            parser.feed((archive / "index.html").read_text())
+            self.assertIn(page.parent, {(archive / a["href"]).resolve() for a in parser.anchors})
+
+    def test_dqe_requires_issued_exercise_whitelisted_destination_and_both_assets(self) -> None:
+        _, spec, source = self.dqe_fixture()
+        documents = self.publish()
+        lab = next(doc for doc in documents if doc.get("study_href"))
+        lab["study_en_href"] = "lectures/unregistered/en/"
+        self.assertTrue(any("English study link" in e for e in archive_site.validate_lecture_bundles(self.site, documents)))
+        with patch.dict(spec, href="lectures/dqe/wind-bids/"), self.assertRaisesRegex(ValueError, "destination"):
+            self.publish()
+        with patch.dict(spec, dqe_issue="2026-12-28-other"), self.assertRaisesRegex(ValueError, "registered bilingual"):
+            self.publish()
+        (source / "notes.pdf").write_bytes(PDF_BYTES + b"changed")
+        with self.assertRaisesRegex(ValueError, "PDF differs"):
+            self.publish()
+        (source / "notes.pdf").write_bytes(PDF_BYTES)
+        (source / "resources.zip").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing lecture asset"):
+            self.publish()
+        self.assertEqual(validate_archive(self.site), [])
+
+    def test_dqe_zip_pin_rejects_modified_bytes_even_with_new_manifest_hash(self) -> None:
+        from scripts import reader_engagement_publish as reader
+
+        _, _, source = self.dqe_fixture()
+        (self.site / "manifest.json").write_text("[]")
+        self.publish()
+        reader.enrich_site(self.site, revision="a" * 40)
+        self.assertEqual(reader.validate_public_artifact(self.site)["articles"], 1)
+        (source / "resources.zip").write_bytes((source / "resources.zip").read_bytes() + b"modified")
+        self.publish()
+        reader.enrich_site(self.site, revision="b" * 40)
+        with self.assertRaisesRegex(ValueError, "Unapproved reviewed study archive"):
+            reader.validate_public_artifact(self.site)
+
     def standalone_pair(self):
         korean = archive_document("2026-12-21-color-code-pipe-diagrams-ko")
         korean.update(series="lecture-notes", title="한국어 웹 강의")

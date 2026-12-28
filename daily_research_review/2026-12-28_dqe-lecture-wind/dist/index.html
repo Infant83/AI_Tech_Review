@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>풍력 입찰을 맞히면 금액도 맞을까? | DQE · ATRL</title><meta name="description" content="Classiq Qmod로 발전량과 매입가를 함께 모델링하고 입찰 선택과 금액 오차를 따로 평가한다.">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-wind-bids/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-wind-bids/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-wind-bids/en/">
+<meta property="og:title" content="풍력 입찰을 맞히면 금액도 맞을까?"><meta property="og:description" content="Classiq Qmod로 발전량과 매입가를 함께 모델링하고 입찰 선택과 금액 오차를 따로 평가한다."><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-wind-bids/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+</style></head>
+<body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a>
+<a class="switch" hreflang="en" href="en/">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 01 &emsp; CLASSIQ &nbsp; · &nbsp; QMOD</p>
+<h1>풍력 입찰을 맞히면 금액도 맞을까?</h1>
+<p class="lede">내일 바람이 약할 때 전력 가격까지 오르면, 약정량에 못 미친 발전사는 비싼 값에 부족분을 사야 한다. 어느 입찰이 유리한지 고르고, 그 선택으로 얼마를 더 벌 수 있는지도 추정해 보자.</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 7쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a>
+<a class="issue" href="../../briefings/exercises/2026-12-28/">원문 문제 ↗</a></div>
+<p class="note">45분 수업 · 원문과 강의 노트 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 노트 4쪽에서 코드를 고치고 5쪽에 결과를 적는다.</p>
+<h2><span>01 &nbsp;/&nbsp; 10 MIN</span>4 MWh와 6 MWh 중 얼마를 약정할까?</h2>
+<p>한 시간 동안 약정한 전력은 MWh당 6만 원에 판다. 남는 전력은 4만 원에 팔고 모자란 전력은 아래 단가에 사 온다. 같은 행에서 두 입찰의 순정산액을 구한 뒤 6 MWh에서 4 MWh의 정산액을 빼자. 이 차이의 기댓값을 D라 한다.</p>
+<figure><table><thead><tr><th scope="col">row</th><th scope="col">확률</th><th scope="col">발전량<br>MWh</th><th scope="col">매입가<br>KRW/MWh</th></tr></thead><tbody><tr><td>0</td><td>10%</td><td><span class="bar" style="width:16%"></span>2</td><td>180,000</td></tr><tr><td>1</td><td>20%</td><td><span class="bar" style="width:32%"></span>4</td><td>80,000</td></tr><tr><td>2</td><td>30%</td><td><span class="bar" style="width:48%"></span>6</td><td>80,000</td></tr><tr><td>3</td><td>40%</td><td><span class="bar" style="width:64%"></span>8</td><td>80,000</td></tr></tbody></table>
+<figcaption>네 가지 가상 시나리오. 모든 매입가를 확률가중평균으로 바꾸면 같은 결정을 내릴까?</figcaption></figure>
+<h2><span>02 &nbsp;/&nbsp; 20 MIN</span>Qmod의 회전각 한 곳을 고쳐 보자</h2>
+<p>ZIP을 풀고 시작 파일을 my_wind.qmod로 복사한다. 행별 차이 d를 천 원 단위로 쓰고 z = (d + 240) / 280으로 바꾼다. row가 1일 때 flag가 1로 관측될 확률이 z가 되도록 RY의 각도를 정하자. 회전각 θ와 이 확률은 sin²(θ/2) = z로 연결된다.</p>
+<pre><code>control (row == 1) {
+  RY(0.0, flag);
+}</code></pre>
+<p>편집한 파일을 저장한다. Python 3.12로 같은 폴더에서 아래 명령을 실행하자. 첫 명령은 각 행의 진폭을 대조한다. 둘째 명령은 이상적인 상태에서 직접 측정을 모의한다.</p>
+<pre><code>python3 wind_reference.py my_wind.qmod --check
+python3 wind_reference.py my_wind.qmod --shots 4096 --seed 28</code></pre>
+<p>Classiq 계정이 있다면 코드를 Model Editor에 붙여 넣고 Synthesize로 합성한 다음, Execute에서 사용 가능한 이상적 시뮬레이터를 골라 4,096회를 지정한다. 행 번호와 무관하게 출력 변수 flag가 1인 횟수를 모두 더한 값이 K다.</p>
+<h2><span>03 &nbsp;/&nbsp; 15 MIN</span>같은 측정 결과를 두 기준으로 채점하자</h2>
+<p>4,096번 중 3,500번 표시가 켜졌다고 하자. 추정 차이는 280,000 × K / 4,096 − 240,000원이다. 입찰을 맞혔는가? 금액 오차도 2천 원 이내인가?</p>
+<details id="answer"><summary>풀이와 측정 결과 비교 열기</summary>
+<p>4 MWh는 평균 292,000원, 6 MWh는 288,000원이다. 평균 매입가만 쓰면 D가 −4,000원에서 +10,000원으로 뒤집힌다. 행 1의 조건부 확률은 5/7이다. 행 1과 표시 1이 함께 나올 확률은 1/7이다.</p>
+<pre><code>RY(2 * asin(sqrt(5) / sqrt(7)), flag);</code></pre>
+<p>표시가 켜질 확률은 59/70이다. 독립적인 이상적 측정에서 입찰을 맞힐 확률은 약 <strong>99.42%</strong>이지만 금액 기준을 통과할 확률은 약 <strong>78.69%</strong>다.</p>
+<figure><svg viewBox="0 0 620 192" role="img" aria-labelledby="plot-title"><title id="plot-title">표시 횟수의 이항분포와 허용 구간</title>
+<rect x="244.0" width="142.5" y="16" height="137" fill="#d3eee7"/>
+<path d="M34 153H584" stroke="#385462"/><path d="M461.5 10V153" stroke="#ad4709" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="34.0,153.00 36.5,153.00 39.0,153.00 41.5,153.00 44.0,153.00 46.5,153.00 49.0,152.99 51.5,152.99 54.0,152.99 56.5,152.99 59.0,152.99 61.5,152.99 64.0,152.98 66.5,152.98 69.0,152.98 71.5,152.97 74.0,152.97 76.5,152.96 79.0,152.96 81.5,152.95 84.0,152.94 86.5,152.93 89.0,152.92 91.5,152.90 94.0,152.89 96.5,152.87 99.0,152.85 101.5,152.82 104.0,152.80 106.5,152.76 109.0,152.73 111.5,152.68 114.0,152.63 116.5,152.58 119.0,152.52 121.5,152.44 124.0,152.36 126.5,152.27 129.0,152.17 131.5,152.05 134.0,151.92 136.5,151.78 139.0,151.61 141.5,151.43 144.0,151.23 146.5,151.00 149.0,150.75 151.5,150.47 154.0,150.16 156.5,149.81 159.0,149.44 161.5,149.02 164.0,148.56 166.5,148.06 169.0,147.51 171.5,146.91 174.0,146.26 176.5,145.55 179.0,144.78 181.5,143.95 184.0,143.05 186.5,142.08 189.0,141.03 191.5,139.91 194.0,138.71 196.5,137.42 199.0,136.04 201.5,134.58 204.0,133.03 206.5,131.38 209.0,129.64 211.5,127.80 214.0,125.86 216.5,123.83 219.0,121.70 221.5,119.47 224.0,117.15 226.5,114.74 229.0,112.23 231.5,109.63 234.0,106.96 236.5,104.20 239.0,101.37 241.5,98.47 244.0,95.51 246.5,92.50 249.0,89.45 251.5,86.36 254.0,83.24 256.5,80.11 259.0,76.98 261.5,73.85 264.0,70.74 266.5,67.66 269.0,64.63 271.5,61.65 274.0,58.74 276.5,55.92 279.0,53.19 281.5,50.57 284.0,48.07 286.5,45.71 289.0,43.49 291.5,41.43 294.0,39.53 296.5,37.82 299.0,36.29 301.5,34.95 304.0,33.83 306.5,32.90 309.0,32.20 311.5,31.71 314.0,31.45 316.5,31.41 319.0,31.59 321.5,31.99 324.0,32.62 326.5,33.47 329.0,34.52 331.5,35.79 334.0,37.26 336.5,38.92 339.0,40.77 341.5,42.80 344.0,44.99 346.5,47.33 349.0,49.82 351.5,52.43 354.0,55.17 356.5,58.00 359.0,60.93 361.5,63.94 364.0,67.01 366.5,70.13 369.0,73.29 371.5,76.48 374.0,79.67 376.5,82.87 379.0,86.05 381.5,89.21 384.0,92.34 386.5,95.43 389.0,98.46 391.5,101.43 394.0,104.33 396.5,107.16 399.0,109.90 401.5,112.56 404.0,115.13 406.5,117.61 409.0,119.98 411.5,122.26 414.0,124.43 416.5,126.50 419.0,128.47 421.5,130.34 424.0,132.11 426.5,133.77 429.0,135.34 431.5,136.81 434.0,138.19 436.5,139.48 439.0,140.68 441.5,141.79 444.0,142.83 446.5,143.78 449.0,144.67 451.5,145.48 454.0,146.23 456.5,146.91 459.0,147.54 461.5,148.11 464.0,148.63 466.5,149.11 469.0,149.54 471.5,149.92 474.0,150.27 476.5,150.59 479.0,150.87 481.5,151.12 484.0,151.35 486.5,151.55 489.0,151.73 491.5,151.89 494.0,152.03 496.5,152.16 499.0,152.27 501.5,152.37 504.0,152.45 506.5,152.53 509.0,152.59 511.5,152.65 514.0,152.70 516.5,152.74 519.0,152.78 521.5,152.81 524.0,152.84 526.5,152.86 529.0,152.89 531.5,152.90 534.0,152.92 536.5,152.93 539.0,152.94 541.5,152.95 544.0,152.96 546.5,152.97 549.0,152.97 551.5,152.98 554.0,152.98 556.5,152.98 559.0,152.99 561.5,152.99 564.0,152.99 566.5,152.99 569.0,152.99 571.5,153.00 574.0,153.00 576.5,153.00 579.0,153.00 581.5,153.00 584.0,153.00" fill="none" stroke="#007368" stroke-width="3"/><line id="probe" x1="434" x2="434" y1="10" y2="153" stroke="#102f42" stroke-width="3"/>
+<g fill="#123140" font-family="system-ui" text-anchor="middle" font-size="18"><text x="34.0" y="177">3340</text><text x="244.0" y="177">3424</text><text x="386.5" y="177">3481</text><text x="461.5" y="177">3511</text><text x="584.0" y="177">3560</text></g></svg>
+<figcaption>가로축은 표시 횟수 K, 세로축은 각 횟수의 이항확률이다. 색칠한 3,424~3,481회가 금액 허용 구간이다. 점선인 3,511회부터 입찰이 바뀐다. 실선 표식을 옮겨 보자.</figcaption></figure>
+<label for="lab-range">K = <strong id="count">3,500</strong> / 4,096</label>
+<input id="lab-range" type="range" min="3340" max="3560" value="3500" step="1">
+<div class="samples"><button type="button" data-count="3453">3,453</button><button type="button" data-count="3485">3,485</button><button type="button" data-count="3500">3,500</button><button type="button" data-count="3511">3,511</button></div>
+<output class="result" id="lab-result" aria-live="polite">추정 차이 −742원 · 4 MWh 선택 · 오차 3,258원</output>
+<p>씨앗 28과 3으로 각각 3,453회와 3,485회가 나온다. 두 표본을 비교하고, 4초 안에 계산해야 한다면 강의 6쪽의 시간표에서 어느 방식을 고를지 토론하자.</p>
+</details>
+<p class="note">더 읽기 · <a href="https://arxiv.org/pdf/1312.6471#page=9">Pinson, §3.1</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a> · <a href="https://arxiv.org/pdf/quant-ph/0005055#page=19">Brassard et al., Thm. 12</a></p>
+</main>
+<footer class="credits">ATRL · AEDAUT · DQE 2026.12.28 · 강의 수정 2026.12.29<br>
+교육용 가정과 로컬 계산이다. 독립 AI 감수와 Classiq SDK 1.42.0의 모델 작성·내보내기를 확인했다. 클라우드 합성, 실제 장치, 전체 양자 진폭 추정 실행은 하지 않았다.<br>
+OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const slider=document.getElementById("lab-range"),out=document.getElementById("lab-result");
+ const korean=document.documentElement.lang==="ko";
+ function update(){
+   const k=Number(slider.value), d=280000*k/4096-240000, error=Math.abs(d+4000);
+   const money=v=>Math.round(v).toLocaleString(korean?"ko-KR":"en-US");
+   const x=34+(k-3340)*2.5;
+   document.getElementById("probe").setAttribute("x1",x);
+   document.getElementById("probe").setAttribute("x2",x);
+   document.getElementById("count").textContent=money(k);
+   const bid=d<0?4:6;
+   out.textContent=korean?
+    '추정 차이 '+money(d)+'원 · '+bid+' MWh 선택 ('+(bid===4?'일치':'불일치')+') · 오차 '+money(error)+'원 ('+(error<=2000?'허용 범위 안':'허용 범위 밖')+')':
+    'Estimated difference '+money(d)+' KRW · '+bid+' MWh ('+(bid===4?'correct':'wrong')+') · Absolute error '+money(error)+' KRW ('+(error<=2000?'within tolerance':'outside tolerance')+')';
+ }
+ slider.addEventListener('input',update);
+ document.querySelectorAll('[data-count]').forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.count;update()}));
+ update();
+})();
+</script></body></html>

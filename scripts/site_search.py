@@ -411,7 +411,7 @@ def build_records(site_dir: Path) -> list[dict]:
             headings += " " + " ".join(" ".join(str(unit.get(key, "")) for key in ("number", "title", "title_en", "summary", "summary_en")) for unit in grouped.get("units", []))
         title, title_en = grouped.get("title", item["title"]), grouped.get("title_en", item.get("title_en", ""))
         summary, summary_en = grouped.get("summary", item["summary"]), grouped.get("summary_en", item.get("summary_en", ""))
-        href_en = item.get("editorial_en_href", "")
+        href_en = item.get("editorial_en_href") or item.get("study_en_href", "")
         date = item["date"]
         tags = item.get("tags", [])
         translation = translations.get(item["id"])

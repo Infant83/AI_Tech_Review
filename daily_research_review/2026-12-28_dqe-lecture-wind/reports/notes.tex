@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=24mm,headheight=17pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fontspec,kotex,amsmath,amssymb,booktabs,array,tabularx,fancyhdr,xcolor,tikz,caption,enumitem,fancyvrb}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\setmainfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,Scale=1.02]
+\setmainhangulfont{Asta Sans}[BoldFont={Asta Sans Bold}]
+\setsanshangulfont{Asta Sans}[BoldFont={Asta Sans Bold}]
+\definecolor{ink}{HTML}{122F40}\definecolor{lagoon}{HTML}{007269}
+\definecolor{deep}{HTML}{914118}\definecolor{amber}{HTML}{DF8147}
+\definecolor{soft}{HTML}{49616D}\definecolor{mist}{HTML}{EFF6F4}
+\definecolor{pale}{HTML}{D5E7E5}\definecolor{cloud}{HTML}{ECF0F2}
+\usepackage[unicode,colorlinks=true,urlcolor=lagoon,linkcolor=lagoon,citecolor=lagoon,bookmarks=false,pdfstartview={},
+pdftitle={풍력 입찰과 양자 진폭 추정},pdfauthor={Agentic Tech Review Letters, AEDAUT}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{lagoon}\textbf{ATRL}\quad\color{soft}\small DQE 실습 \quad / \quad 01}
+\rhead{\color{soft}\small CLASSIQ \enspace \textperiodcentered\enspace QMOD}
+\lfoot{\footnotesize\color{soft}Agentic Tech Review Letters \qquad 원문 DQE \enspace 2026.12.28}
+\rfoot{\color{lagoon}\bfseries\thepage\enspace / \enspace 7}
+\renewcommand\headrule{\color{lagoon}\hrule width\headwidth height 0.85pt}
+\renewcommand\footrule{\color{pale}\hrule width\headwidth height 0.6pt\vskip 4pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{2em}
+\renewcommand{\arraystretch}{1.28}\setlist{nosep,leftmargin=1.6em,itemsep=4pt}
+\linespread{1.18}\raggedbottom
+\DeclareCaptionFont{capink}{\color{soft}}\captionsetup{hypcap=false,font={small,capink},labelfont=bf,labelsep=quad,justification=raggedright,singlelinecheck=false,skip=4pt}
+\newcommand{\chap}[2]{{\small\bfseries\color{lagoon}#1\par}\vspace{1mm}{\fontsize{22}{28}\selectfont\bfseries #2\par}\vspace{1.2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.3mm}{\fontsize{13.5}{17}\selectfont\bfseries\color{lagoon}#1\par}\nopagebreak}
+\newcommand{\boxtext}[2]{\par\vspace{1.7mm}\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\textbf{\color{lagoon}#1}\quad #2\end{minipage}}\endgroup\par}
+\newcommand{\cf}[2]{\captionof{figure}{#2}\label{#1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\axislabel}[1]{{\footnotesize\color{soft}#1}}
+\begin{document}
+\renewcommand{\figurename}{그림}
+\color{ink}
+\chap{도입 \quad / \quad 풍력발전의 하루 전 입찰}{바람이 약한 날, 얼마를 약정할까?}
+내일 오후 한 시간의 전력을 오늘 판다. 전력을 많이 팔기로 했는데 바람이 약해지면, 발전사는 모자란 전력을 사서 약속을 지켜야 한다. 하필 그때 전력 가격까지 오르면 어떻게 될까?
+
+그림~\ref{f:input}의 두 점선은 오늘 고를 수 있는 입찰량이다. 한 줄이 내일 일어날 수 있는 한 가지 상황이다. 막대 끝에서 오른쪽으로 눈을 옮겨 그때의 매입가를 함께 읽자.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[anchor=west] at (0,4.76){\textbf{행}};\node at (1.88,4.76){\textbf{확률}};
+\node[anchor=west] at (3.2,4.76){\textbf{한 시간 발전량}\quad (MWh)};
+\node at (13.45,4.76){\textbf{부족분 매입가}};
+\node[font=\footnotesize,text=soft] at (13.45,4.28){천 원/MWh};
+\foreach \i/\x/\c/\pct in {0/2/180/10,1/4/80/20,2/6/80/30,3/8/80/40}{
+ \pgfmathsetmacro{\yy}{3.53-\i*0.89}
+ \fill[cloud] (3.2,\yy-.166) rectangle (10.64,\yy+.166);
+ \fill[lagoon] (3.2,\yy-.166) rectangle (3.2+\x*.93,\yy+.166);
+ \node at (.26,\yy){\i};\node at (1.88,\yy){\pct\%};
+ \node[right,font=\small\bfseries] at (3.32+\x*.93,\yy){\x};
+ \node at (13.45,\yy){\c};
+}
+\foreach \b in {4,6}{
+ \draw[deep,dashed,thick] (3.2+\b*.93,.4) -- (3.2+\b*.93,4.05);
+ \node[font=\footnotesize,text=deep] at (3.2+\b*.93,.13){\b\ MWh};
+}
+\end{tikzpicture}
+\cf{f:input}{입찰량과 발전량. 행 0의 매입가가 다른 행보다 높다. 확률은 합이 1인 교육용 자료다.}
+\end{center}
+두 입찰 중 어느 쪽을 골라도 전량 체결된다. 약정한 전력은 MWh당 6만 원에 팔고, 남으면 4만 원에 판다. 부족분에는 각 행의 매입가를 적용한다. 다른 비용은 생략한다. 발전사는 위험에 중립적이므로 \textbf{기대 순정산액}이 더 큰 입찰을 고른다.\cite{pinson} 4초 안에 두 입찰의 기대 차이를 2천 원 이내로 맞힐 확률이 95\% 이상이어야 한다.
+
+\sub{첫 판단을 적어 두자}
+\begin{enumerate}
+\item 4 MWh와 6 MWh를 각각 약정했을 때 행 0에서 사 올 양과 비용을 구하라.
+\item 네 매입가를 확률로 가중한 평균 하나로 바꾸면 같은 입찰을 고를까?
+\item 입찰을 잘 골랐다는 사실만으로 기대 정산액 차이도 2천 원 이내로 맞혔다고 할 수 있을까?
+\end{enumerate}
+\boxtext{수업 흐름 \enspace 45분}{기댓값과 확률을 아는 독자를 위한 실습이다. 손계산 10분, 회로와 Qmod 실습 20분, 측정 결과 토론 15분으로 진행한다. 2쪽부터 풀이가 시작된다.}
+\sub{나의 예상 \quad / \quad 계산 전에 채워 보자}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule 약정량 & 행 0의 부족분 (MWh) & 매입 비용 (천 원) & 순정산액 (천 원)\\\midrule
+4 MWh & & & \\[1.6mm]\midrule 6 MWh & & & \\[1.6mm]\bottomrule
+\end{tabular*}
+\newpage
+\chap{01 \quad / \quad 손계산}{약정을 늘린 2 MWh는 어디서 올까?}
+이제 금액은 천 원, 단가는 MWh당 천 원으로 쓴다. 입찰량 $b$, 발전량 $x$, 매입가 $c$를 한 행에서 읽는다. $(y)_+=\max(y,0)$로 두면 순정산액은
+\begin{equation}
+ S(b;x,c)=\underbrace{60b}_{\text{약정 판매}}+\underbrace{40(x-b)_+}_{\text{잉여 판매}}-\underbrace{c(b-x)_+}_{\text{부족분 매입}} .
+\end{equation}
+행 0에서는 2 MWh 또는 4 MWh를 사 와야 한다. 매입 비용은 각각 360과 720이다. 두 계약에 같은 날을 대입한 뒤 차이 $d=S(6;x,c)-S(4;x,c)$를 구하자.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\toprule 행 $i$ & 확률 $p_i$ & $S(4)$ & $S(6)$ & $d_i$ & $p_i d_i$\\\midrule
+0&0.1&$-120$&$-360$&$-240$&$-24$\\
+1&0.2&240&200&$-40$&$-8$\\
+2&0.3&320&360&40&12\\
+3&0.4&400&440&40&16\\\bottomrule
+\end{tabular*}
+\end{center}
+그림~\ref{f:delta}에서 가로 길이는 각 행이 기대 차이에 보태는 금액이다. 행 0은 열 번에 한 번꼴이지만 그 한 번에 사 오는 두 단위가 특히 비싸다.
+\begin{center}
+\begin{tikzpicture}[x=.266cm,y=.73cm,font=\small]
+\draw[soft] (0,-.5)--(0,3.62);
+\foreach \i/\v/\col in {0/-24/amber,1/-8/amber,2/12/lagoon,3/16/lagoon}{
+\node[anchor=west] at (-32,3-\i){행 \i};
+\fill[\col] (0,3-\i-.23) rectangle (\v,3-\i+.23);
+\ifnum\v<0\node[left] at (\v,3-\i){$\v$};\else\node[right] at (\v,3-\i){$+\v$};\fi}
+\node[font=\footnotesize,text=soft] at (-13,-.83){4 MWh에 유리};
+\node[font=\footnotesize,text=soft] at (11,-.83){6 MWh에 유리};
+\end{tikzpicture}
+\cf{f:delta}{확률을 곱한 정산액 차이 $p_i d_i$ (천 원). 왼쪽의 손실 32와 오른쪽의 이득 28을 비교한다.}
+\end{center}
+기대액은 4 MWh가 292, 6 MWh가 288이다. 차이 $D=\sum_i p_i d_i=-4$이므로 4 MWh를 택한다. 반대로 매입가를 평균 90으로 고정하면 $D=0.3(-60)+0.7(40)=10$이 된다. 전기를 사야 하는 순간의 높은 가격이 사라져 선택이 뒤집힌다.
+\boxtext{바꿔 보기}{같은 확률의 카드 열 장에 행 0, 1, 2, 3을 각각 한 장, 두 장, 세 장, 네 장 적는다. 행 0과 행 3 한 장의 가격표만 바꿔 보자. 두 분포가 그대로인데도 $D$가 바뀔까? 7쪽에서 확인한다.}
+\newpage
+\chap{02 \quad / \quad 상태 준비}{음수인 금액을 어떻게 확률에 담을까?}
+표시 큐비트를 측정하면 0 또는 1을 얻는다. 행마다 1이 나올 확률에 정산액 차이를 담으려면 음수까지 포함하는 구간 $[-240,40]$을 $[0,1]$로 옮겨야 한다.
+\begin{equation}
+ z_i=\frac{d_i+240}{280},\qquad (z_0,z_1,z_2,z_3)=(0,5/7,1,1).
+\end{equation}
+\sub{두 종류의 확률을 구별하자}
+행을 나타내는 큐비트 두 개에 $\sum_i\sqrt{p_i}\ket{i}$를 준비한다. 다시 한 개를 $\ket{0}$으로 두고, 행 $i$에 따라 $\theta_i=2\arcsin\sqrt{z_i}$만큼 $Y$축 회전을 가한다. 회전 뒤 $\ket{1}$의 진폭은 $\sin(\theta_i/2)$다. 제곱하면 조건부 확률 $z_i$가 남는다.\cite{classiq,ry}
+
+그림~\ref{f:load}의 위 선은 네 행 중 어떤 행에 해당하는지 나타낸다. 아래 선에서 표시를 읽는다. 이 회로는 중간에 행을 측정하지 않는다.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[anchor=east] at (2.3,2.15){행 $\ket{00}$};
+\node[anchor=east] at (2.3,.55){표시 $\ket{0}$};
+\foreach \y in {.55,2.15}\draw[ink,thick] (2.5,\y)--(13.5,\y);
+\draw[ink] (2.72,1.99)--(2.95,2.31);
+\filldraw[fill=mist,draw=lagoon,thick] (3.45,1.67) rectangle (6.48,2.63);
+\node at (4.965,2.15){분포 준비 $P$};
+\foreach \x/\l/\r in {8.15/{i=1}/{R_y(\theta_1)},11.32/{i\geq2}/{R_y(\pi)}}{
+ \draw[thick,ink] (\x,2.15)--(\x,.55);
+ \fill[ink] (\x,2.15) circle(2.2pt);
+ \node[above] at (\x,2.29){$\l$};
+ \filldraw[fill=cloud,draw=ink] (\x-1,.12) rectangle (\x+1,.98);
+ \node at (\x,.55){$\r$};}
+\node[right,text=soft] at (13.55,2.15){\code{row}};
+\node[right,text=soft] at (13.55,.55){\code{flag}};
+\end{tikzpicture}
+\cf{f:load}{논리 연산의 순서. 사선은 두 큐비트를 묶은 선이다. 점 위의 조건을 만족하는 행에서만 아래 회전을 적용한다. 실제 합성 뒤의 게이트 배치나 깊이를 나타내지 않는다.}
+\end{center}
+\begin{equation}
+ \ket{\psi}=\sum_{i=0}^3\sqrt{p_i}\ket{i}
+       \left(\sqrt{1-z_i}\ket{0}+\sqrt{z_i}\ket{1}\right).
+\end{equation}
+행들이 서로 직교하므로 표시가 1일 확률은 $a=\sum_i p_i z_i=59/70$이다. 이때 $a$ 자체는 확률이다. 표시가 1인 성분 전체의 벡터 길이는 $\sqrt a$다.
+\boxtext{단위 복원}{기댓값의 선형성으로 $D=280a-240$ (천 원)이다. 입찰이 동점인 경계는 $a=6/7$이다. 단순히 1이 절반보다 자주 나왔다고 해서 6 MWh를 고를 수는 없다.}
+
+\sub{행 1의 진폭을 따라가 보자}
+행 1에서 $z_1=5/7$이다. 이 행의 두 성분은
+\[
+  \sqrt{0.2}\ket{01}\left(\sqrt{2/7}\ket{0}+\sqrt{5/7}\ket{1}\right).
+\]
+두 진폭을 각각 제곱해서 더하면 원래의 행 확률 0.2가 돌아온다. 그 가운데 표시가 1인 몫은 얼마일까? 4쪽의 회전각을 고친 뒤 그 값이 나오는지 살펴보자.
+\newpage
+\chap{03 \quad / \quad Classiq 실습}{어느 행에서 회전이 빠졌을까?}
+실습 ZIP을 풀고 파일이 있는 폴더에서 시작하자. 시작 파일은 행 1의 회전각을 0으로 비워 두었다. 이때 행 2와 3에서만 표시가 켜진다. 먼저 $a$와 $D$를 예상한 다음 Python 3.12에서 아래 명령으로 확인하자.
+\begin{Verbatim}[fontsize=\small]
+python3 wind_reference.py wind_starter.qmod
+\end{Verbatim}
+\sub{빈 회전각 한 곳을 채우자}
+같은 폴더에 \code{wind\_starter.qmod}를 \code{my\_wind.qmod}로 복사해 텍스트 편집기로 연다. \code{row == 1} 안의 \code{RY} 첫 인수만 바꾸고 저장한다. 행 번호는 0부터 센다. \code{prepare\_state}의 첫 인수는 확률 목록이고 다음 \code{0.0}은 상태 준비에 허용하는 오차다. 그대로 둔다.\cite{classiq}
+
+아래는 비교할 완성본이다. \code{allocate}로 마련한 표시 큐비트는 0에서 시작한다. \code{control}은 중첩 상태에서 조건에 맞는 성분에만 회전을 적용한다.\cite{ctrl}
+\begingroup\color{ink}
+\VerbatimInput[fontsize=\small,frame=single,framesep=7pt,rulecolor=\color{pale}]{../lab/wind_solution.qmod}
+\endgroup
+\sub{결과표에서 두 열을 읽자}
+Classiq 계정이 있다면 수정한 코드를 Qmod 편집기에 붙여 넣고 합성한 뒤 이상적인 시뮬레이터로 4,096회 측정해 보자. 결과의 \code{row}, \code{flag} 이름을 확인한다. 비트열의 맨 앞이나 뒤를 임의로 표시로 정하면 행 번호를 표시 값으로 오인할 수 있다. \code{flag}가 1인 모든 행의 빈도를 더해 $K$라 하자.\cite{run}
+
+로컬에서는 다음 명령으로 같은 논리 연산을 계산한다. 파일에 정해 둔 형태의 Qmod만 읽어 상태벡터에서 표본을 뽑는다. 이 명령은 Classiq에 작업을 제출하지 않는다.
+\begin{Verbatim}[fontsize=\small]
+python3 wind_reference.py my_wind.qmod --check
+python3 wind_reference.py my_wind.qmod --shots 4096 --seed 28
+\end{Verbatim}
+\boxtext{검산}{시작 파일의 표시 확률 0.7을 금액으로 바꾸면 $-44$천 원이다. 계약에서 구한 $-4$천 원과 4만 원 차이가 난다. 수정한 뒤에는 행 1 안에서 표시가 켜질 확률이 $5/7$, 전체에서 행 1과 표시 1을 함께 얻을 확률이 $0.2\times5/7=1/7$이다. 어떤 분모를 썼는지 먼저 확인하자.}
+\newpage
+\chap{04 \quad / \quad 표본의 오차}{입찰을 맞히면 금액도 맞을까?}
+같은 상태를 새로 준비해 독립적으로 $N=4{,}096$번 측정한다. 잡음이 없으면 $K$는 성공 확률 $59/70$인 이항분포를 따른다. 금액 차이의 추정값을 천 원 단위로 쓰면
+\begin{equation}
+ \widehat D=280\,K/N-240,\qquad
+ \Pr(K=k)=\binom Nk a^k(1-a)^{N-k}.
+\end{equation}
+그림~\ref{f:dist}의 꼭대기 근처에서는 두 기준을 모두 통과한다. 오른쪽으로 이동하며 어느 기준에서 먼저 벗어나는지 짚어 보자.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \v/\t in {0/0,2.32/1,4.64/2}{
+ \draw[cloud] (0,\v)--(13.42,\v);
+ \node[left,text=soft] at (0,\v){\t\%};}
+\node[anchor=west,text=soft] at (0,5.06){각 횟수가 나올 확률};
+\input{curve.tex}
+\draw[soft] (0,0)--(13.42,0);
+\foreach \k in {3340,3424,3481,3511,3560}{
+ \draw[soft] ({(\k-3340)*.061},0)--++(0,-.10);
+ \node[below] at ({(\k-3340)*.061},-.10){\k};}
+\draw[deep,thick,dashed] (10.431,0)--(10.431,3.32);
+\node[anchor=west,text=deep] at (10.52,3.45){6 MWh 선택};
+\draw[deep,-{Stealth}] (10.58,3.12)--(12.8,3.12);
+\node[text=lagoon] at (6.82,4.43){\textbf{금액 허용 구간}};
+\draw[thick,lagoon,|<->|] (5.124,4.12)--(8.601,4.12);
+\node[text=soft] at (6.71,-.92){4,096회 중 표시가 1인 횟수 $K$};
+\end{tikzpicture}
+\cf{f:dist}{이항확률을 정수마다 계산해 선으로 이었다. 중앙의 진한 구간은 금액 오차가 2천 원 이내인 횟수다. 점선 오른쪽 꼬리에서는 입찰이 뒤집힌다. 아래 확률은 그림 밖의 꼬리도 포함해 합산했다.}
+\end{center}
+\textbf{입찰 선택.} $\widehat D<0$이면 4 MWh를 고른다. $K<4096\times6/7$을 만족하는 정수는 3,510 이하다. 이 횟수들의 확률을 합하면 약 \textbf{99.42\%}다.
+
+\textbf{금액 정밀도.} $|\widehat D-(-4)|\le 2$를 풀면 $3424\le K\le3481$이다. 이 범위에 들어올 확률은 약 \textbf{78.69\%}다. 목표가 95\%라면 입찰 선택만 목표를 넘는다.
+\boxtext{결과를 해석하자}{표시가 3,500번 켜졌다고 하자. 고른 입찰과 금액 오차를 각각 적어 보자. 이번에는 실습 명령의 난수 씨앗을 \code{28}에서 \code{3}으로 바꿔서 두 항목을 다시 채우자.}
+\sub{측정 기록}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule 표본 & $K$ & 추정 차이 (원) & 입찰량 (MWh) & 오차 2천 원 이내인가?\\\midrule
+예시 & 3,500 &&&\\[1mm]\midrule 씨앗 28 &&&&\\[1mm]\midrule 씨앗 3 &&&&\\[1mm]\bottomrule
+\end{tabular*}
+\newpage
+\chap{05 \quad / \quad 마감과 자원}{더 정밀한 계산을 기다려도 될까?}
+앞의 Qmod는 상태를 준비하는 연산 $A$를 만든다. 5쪽은 이를 반복 측정한 실험이다. 표준 양자 진폭 추정(QAE)은 $A$와 그 역연산, 반사를 조합한 그로버 반복을 제어하고 위상을 읽어 $a$를 추정한다. 아래는 이 알고리즘을 쓸 때의 \textbf{이론 계산}이다.\cite{brassard}
+
+\sub{오차에 성공 확률을 붙이자}
+위상 큐비트 9개로 위상을 $M=2^9=512$개 값으로 구분한다. 이상적인 연산에서 한 번 추정한 값은 확률 $8/\pi^2$ 이상으로 다음 한계를 만족한다.\cite{brassard}
+\begin{equation}
+|\widehat a-a|\le\frac{2\pi\sqrt{a(1-a)}}M+\frac{\pi^2}{M^2}
+ \le\frac{\pi}{512}+\left(\frac{\pi}{512}\right)^2<0.0062 .
+\end{equation}
+금액으로는 $280{,}000\times0.0062=1{,}736$원 이내다. 독립적인 일곱 결과 중 네 개 이상이 범위 안이면 중앙값도 그 안에 든다. $p=8/\pi^2$를 대입한 보수적 하한 $\sum_{j=4}^7\binom7j p^j(1-p)^{7-j}$는 약 97.24\%다. 문제에서 가정한 96\% 이상과 양립한다.
+
+\sub{시간 예산을 그려 보자}
+한 회에 제어된 그로버 반복은 $1+2+4+\cdots+256=511$번이다. 이 반복 한 번에 1 ms, 일곱 회를 통틀어 그 밖의 처리에 1.2초가 든다고 가정한다. 그림~\ref{f:time}에서 마감선에 걸리는지 확인하자.
+\begin{center}
+\begin{tikzpicture}[x=2.48cm,y=1cm,font=\small]
+\fill[lagoon] (0,.46) rectangle (3.577,1.24);
+\foreach \i in {1,...,6}\draw[white,thick] (.511*\i,.46)--(.511*\i,1.24);
+\fill[amber!80] (3.577,.46) rectangle (4.777,1.24);
+\node at (1.788,1.60){반복 일곱 묶음 \quad 3.577초};
+\node[anchor=west] at (4.04,1.60){기타 1.2초};
+\draw[deep,thick,dashed] (4,.02)--(4,2.06);
+\node[text=deep] at (4,2.34){마감 4초};
+\draw[soft] (0,.26)--(4.777,.26);
+\foreach \v in {0,1,2,3,4,4.777}{\draw[soft] (\v,.26)--(\v,.18);\node[below] at (\v,.17){\v};}
+\node[right,text=soft] at (4.99,.03){초};
+\end{tikzpicture}
+\cf{f:time}{일곱 회를 차례로 실행할 때의 가상 소요 시간. 511은 한 회의 제어 반복 수다. 회로의 게이트 수나 직접 측정 횟수와 단위가 다르다.}
+\end{center}
+합계는 4.777초다. 반복 한 번에 쓸 수 있는 시간은 $(4000-1200)/(7\times511)=400/511$ ms 이하다. 네 행의 합을 정확히 구하는 고전 계산은 문제에서 0.06초로 주어졌다. 이 조건에서 오늘의 입찰에는 고전 계산을 쓴다.
+\boxtext{조건 바꾸기}{행 0의 확률 2\%포인트를 행 3으로 옮기자. 1,736원이라는 공통 상한만으로 어느 입찰이 유리한지 확정할 수 있을까? 식 (5)에 바뀐 확률을 넣어 다시 판단하자.}
+\sub{다음 실험을 설계한다면}
+발전소와 시간이 늘어날 때 같은 예보 자료로 두 방식을 비교하자. 고전 방식은 시나리오별 차이를 바로 합산한다. 양자 방식은 상태 준비와 역연산, 대기와 판독까지 잰다. 마감 안에 금액 오차 기준을 지킨 비율을 기록하면 재시험할 가치가 있는지 판단할 수 있다.
+\newpage
+\chap{06 \quad / \quad 답과 토론}{판단이 달라지는 경계는 어디일까?}
+\sub{가격표 두 장을 맞바꾸면}
+행 0의 매입가가 180에서 80으로 떨어진다. 6 MWh를 선택할 때 더 사야 하는 2 MWh의 부담이 200만큼 줄어든다. 이 카드의 확률은 0.1이다. 행 3의 카드는 두 계약 모두 발전량이 충분해 매입가가 바뀌어도 영향이 없다. 따라서 $D=-4+20=16$이다. 매입가와 발전량의 개별 분포가 같아도 \textbf{어떤 날에 높은 가격을 만나는지}에 따라 입찰이 달라진다.
+\sub{표시 횟수로 채점하면}
+$K=3500$일 때 $\widehat D=-0.7421875$다. 4 MWh를 고르지만 절대오차는 약 3,258원이다. 로컬 예제에서 씨앗 28은 3,453번, 씨앗 3은 3,485번이다. 후자는 약 $-1{,}768$원으로 금액 오차가 2천 원을 넘는다. 한 번의 통과 여부와 반복 실험의 성공 확률을 구별하자.
+\sub{약한 바람이 드물어지면}
+옮긴 확률을 $u$라 하면 $0\le u\le0.1$에서 $D(u)=-4+280u$다. 동점은 $u=1/70$이다. $u=0.02$에서는 정확한 차이가 $+1{,}600$원이므로 6 MWh가 앞선다. 공통 상한 1,736원만 적용하면 추정 범위가 $-136$원에서 $+3{,}336$원까지여서 부호를 보장하지 못한다. 식 (5)의 첫 상한에 새 확률 $a=151/175$를 넣으면 오차 한계가 약 1,193원으로 줄어든다. 이 한계를 만족할 때는 부호가 보존된다.
+
+\boxtext{제출할 것}{바꾼 Qmod 한 줄, 두 차례 실습의 $K$와 $\widehat D$, 두 채점 결과를 적어 보자. 마지막으로 예보가 틀렸을 때와 측정 표본이 달라졌을 때 각각 무엇을 다시 확인할지 한 문장씩 쓰자.}
+
+\begingroup\small
+\renewcommand{\refname}{자료와 더 읽을 곳}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{pinson} P. Pinson, \href{https://doi.org/10.1214/13-STS445}{Wind energy: Forecasting challenges for its operational management}, Stat. Sci. \textbf{28}, 564 (2013), \href{https://arxiv.org/pdf/1312.6471#page=9}{Sec. 3.1}.
+\bibitem{classiq} Classiq, \href{https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes}{State Preparation}, Qmod reference (2026.12.28).
+\bibitem{ry} IBM, \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate}{RYGate}, IBM Quantum Documentation (2026.12.28).
+\bibitem{ctrl} Classiq, \href{https://docs.classiq.io/qmod-reference/language-reference/statements/control}{Control}, Qmod reference (2026.12.28).
+\bibitem{run} Classiq, \href{https://docs.classiq.io/user-guide/execution}{Execution}, User guide (2026.12.28).
+\bibitem{brassard} G. Brassard, P. Høyer, M. Mosca, and A. Tapp, \href{https://doi.org/10.1090/conm/305/05215}{Quantum amplitude amplification and estimation}, in {\fontspec{texgyreheros-italic.otf}Quantum Computation and Information}, edited by S. J. Lomonaco, Jr., and H. E. Brandt, Contemp. Math. Vol. 305 (American Mathematical Society, Providence, RI, 2002), pp. 53--74, \href{https://arxiv.org/pdf/quant-ph/0005055#page=19}{Fig. 1 and Theorem 12}.
+\end{thebibliography}\endgroup
+{\footnotesize\color{soft}ATRL 편집부(AEDAUT) 집필 및 독립 AI 검산 \enspace / \enspace OpenAI Codex GPT-6.3 Astra (Ultra)\\
+원문 DQE 2026.12.28 · 강의 수정 2026.12.29. 계약과 시간은 교육용이며 그림은 직접 계산해 그렸다. Classiq SDK 1.42.0으로 모델 작성과 내보내기를 확인했다. 클라우드 합성, 실제 양자 장치 실험, 사람 감수는 수행하지 않았다.\par}
+\end{document}
