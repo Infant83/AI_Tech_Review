@@ -5,15 +5,7 @@ import shutil, sys, re, argparse, json, math
 src=Path(__file__).resolve().parent
 sys.path.insert(0,str(src.parent))
 import course
-ap=argparse.ArgumentParser()
-ap.add_argument('--out',type=Path,default=course.root/'output/DQE-University/tex')
-ap.add_argument('--sample',type=int,choices=range(1,25))
-args=ap.parse_args()
-out=args.out.resolve()
-for d in [out/'lectures',out/'figures',out/'wind']:
-    d.mkdir(parents=True,exist_ok=True)
 records=(src/'lectures.txt').read_text().splitlines()
-assert len(records)==23*3
 teaching=json.loads((src.parent/"teaching.json").read_text())
 def save(path,s):
     (out/path).write_text(s.strip()+'\n',encoding='utf-8')
@@ -61,27 +53,29 @@ def ref(c):
     if c.i==24:
         return r'\textbf{DQE 2026-12-28}\quad 풍력발전의 하루 전 입찰\qquad\code{../notebooks/24/exercise.pdf}'
     return rf'\href{{{course.base}{c.src}}}{{\textbf{{DQE {c.date}}}\quad {esc(c.issue["title"])}}}'
-def chapter(c):
+def chapter_data(c,exact):
     goal,math,choice=records[(c.i-1)*3:c.i*3]
-    save(f'figures/{c.num}.tex',graph(c))
     rows=[]
     for j,(name,p,z) in enumerate(c.rows):
         theta=2*asin(sqrt(z))
         assert isclose(sin(theta/2)**2,z,abs_tol=1e-13)
         marker=r'\textbf{'+str(j)+'*}' if j==c.fix else str(j)
         rows.append(rf'{marker}& {esc(name)} & $ {num(p)} $ & $ {num(z)} $ & $ {num(theta)} $ & $ {num(p*z)} $ \\')
-    sol=(c.lab/'solution.qmod').read_text()
-    pattern=rf'control \(row == {c.fix}\) \{{\s+RY\(([^,]+), flag\);\s+\}}'
-    exact=re.search(pattern,sol)[1]
-    assert isclose(float(exact),c.theta,abs_tol=1e-13)
-    assert float(re.search(pattern,(c.lab/'starter.qmod').read_text())[1])==0.
-    txt=fill((src/'unit.tex').read_text(),n=c.num,date=c.date,title=esc(c.title),concept=esc(c.concept),
+    return dict(n=c.num,date=c.date,title=esc(c.title),concept=esc(c.concept),
         goal=esc(goal),choice=esc(choice),math=math,tasks='\n'.join(r'\item '+esc(k) for k in c.tasks),
         derive='\n'.join(r'\step{'+str(j+1)+'} '+esc(k)+r'\par' for j,k in enumerate(c.derive)),
         rows='\n'.join(rows),fix=c.fix,exact=exact,source=ref(c),locator=esc(teaching[c.num]["source"].split(". ")[0].rstrip(".")+".").replace("①","1").replace("②","2"),
         zero=(r'$p_i=0$인 행의 $z_i$는 회로 설정값이다. 이 행이 관측되지 않으므로 조건부 빈도를 구할 수 없다.' if any(p==0 for k,p,z in c.rows) else ''),
         theta=num(c.theta),before=num(c.starter),delta=num(c.extra),after=num(c.a),
         **{name:esc(getattr(c,name)) for name in ('hook','given','caption','labtask','labanswer','encoding','extension','solution','limit')})
+def chapter(c):
+    save(f'figures/{c.num}.tex',graph(c))
+    sol=(c.lab/'solution.qmod').read_text()
+    pattern=rf'control \(row == {c.fix}\) \{{\s+RY\(([^,]+), flag\);\s+\}}'
+    exact=re.search(pattern,sol)[1]
+    assert isclose(float(exact),c.theta,abs_tol=1e-13)
+    assert float(re.search(pattern,(c.lab/'starter.qmod').read_text())[1])==0.
+    txt=fill((src/'unit.tex').read_text(),**chapter_data(c,exact))
     save(f'lectures/{c.num}.tex',txt)
 wind=course.wind
 preamble,body=(wind/'reports/notes.tex').read_text().split(r'\begin{document}')
@@ -94,9 +88,6 @@ preamble=preamble[:preamble.index(r'\setmainhangulfont')]+r'''\IfFontExistsTF{As
 '''+preamble[preamble.index(r'\definecolor'):]
 preamble=preamble.replace('bookmarks=false','bookmarks=true,bookmarksopen=true').replace('풍력 입찰과 양자 진폭 추정','양자계산과 의사결정 · 실습 강의노트')
 preamble=preamble[:preamble.index(r'\lhead')] + (src/'style.tex').read_text()+preamble[preamble.index(r'\renewcommand\headrule'):]
-shutil.copy2(src/'README-tex.md',out/'README.md')
-save('style.tex',r'\RequirePackage{fix-cm}'+'\n'+preamble)
-c=course.get(24)
 def make_wind():
     shutil.copy2(wind/'reports/curve.tex',out/'figures/curve.tex')
     for f in ['wind_starter.qmod','wind_solution.qmod','wind_reference.py']:
@@ -115,19 +106,32 @@ def make_wind():
 \phantomsection\label{ch24}\pdfbookmark[0]{24강 풍력 입찰과 진폭 추정}{lecture24}
 '''
     save('lectures/24.tex',prefix+s+r'{\footnotesize '+ref(c)+'\\par}')
-make_wind()
-links=[]
-for i in range(1,25):
-    z=course.get(i)
-    if i<24:
-        chapter(z)
-    name=esc(z.concept) if i<24 else '풍력 입찰과 진폭 추정'
-    links.append(rf'\tocitem{{{z.num}}}{{{name}}}{{{z.date[5:].replace("-",".")}}}')
-save('contents.tex','\n'.join(links))
-save('introduction.tex',(src/'introduction.tex').read_text())
-units=[args.sample] if args.sample else range(1,25)
-toc='' if args.sample else r'\input{introduction}'
-save('main.tex',r'''\input{style}
+
+if __name__ == '__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--out',type=Path,default=course.root/'output/DQE-University/tex')
+    ap.add_argument('--sample',type=int,choices=range(1,25))
+    args=ap.parse_args()
+    out=args.out.resolve()
+    for d in [out/'lectures',out/'figures',out/'wind']:
+        d.mkdir(parents=True,exist_ok=True)
+    assert len(records)==23*3
+    shutil.copy2(src/'README-tex.md',out/'README.md')
+    save('style.tex',r'\RequirePackage{fix-cm}'+'\n'+preamble)
+    c=course.get(24)
+    make_wind()
+    links=[]
+    for i in range(1,25):
+        z=course.get(i)
+        if i<24:
+            chapter(z)
+        name=esc(z.concept) if i<24 else '풍력 입찰과 진폭 추정'
+        links.append(rf'\tocitem{{{z.num}}}{{{name}}}{{{z.date[5:].replace("-",".")}}}')
+    save('contents.tex','\n'.join(links))
+    save('introduction.tex',(src/'introduction.tex').read_text())
+    units=[args.sample] if args.sample else range(1,25)
+    toc='' if args.sample else r'\input{introduction}'
+    save('main.tex',r'''\input{style}
 \begin{document}
 \renewcommand{\figurename}{그림}
 \color{ink}

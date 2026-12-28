@@ -36,21 +36,22 @@ button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:ho
 <p class="kicker">DQE &nbsp; / &nbsp; 24 &emsp; CLASSIQ &nbsp; · &nbsp; QMOD</p>
 <h1>Does the right wind bid imply an accurate estimate?</h1>
 <p class="lede">When wind drops and electricity prices rise together, a producer may have to buy the shortfall at a premium. Choose a day-ahead bid, then estimate how much that choice is worth.</p>
-<div class="tools"><a href="../notes.pdf">Korean lecture PDF · 7 pages</a><a href="../resources.zip" download>Classiq Qmod ZIP ↓</a>
+<div class="tools"><a href="../notes.pdf">Korean lecture PDF · 7 pages</a><a href="../resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a>
 <a class="issue" href="../../../briefings/exercises/2026-12-28/en/">Source exercise ↗</a></div>
+<!-- dqe-kit --><p class="note">Unzip the materials and open <code>start.html</code>. Run <code>24-lab.ipynb</code> in JupyterLab before checking <code>24-solution.ipynb</code>. The notes, notebook text and plots are in Korean.</p><!-- /dqe-kit -->
 <p class="note">45 minutes · Both Korean PDFs start with the problem on p. 1 and solutions on p. 2. Edit the code on p. 4 of the lecture and log your estimates on p. 5. The lab README is in Korean.</p>
 <h2><span>01 &nbsp;/&nbsp; 10 MIN</span>Should you sell 4 or 6 MWh?</h2>
 <p>The contract pays KRW 60,000 per MWh for one hour. Sell surplus at KRW 40,000 per MWh and buy a shortfall at the price in that same row. Compute net proceeds under each bid. Let D be the expected proceeds for 6 MWh minus those for 4 MWh.</p>
 <figure><table><thead><tr><th scope="col">row</th><th scope="col">Chance</th><th scope="col">Output<br>MWh</th><th scope="col">Buy price<br>KRW/MWh</th></tr></thead><tbody><tr><td>0</td><td>10%</td><td><span class="bar" style="width:16%"></span>2</td><td>180,000</td></tr><tr><td>1</td><td>20%</td><td><span class="bar" style="width:32%"></span>4</td><td>80,000</td></tr><tr><td>2</td><td>30%</td><td><span class="bar" style="width:48%"></span>6</td><td>80,000</td></tr><tr><td>3</td><td>40%</td><td><span class="bar" style="width:64%"></span>8</td><td>80,000</td></tr></tbody></table>
 <figcaption>Four hypothetical scenarios. Would you choose the same bid if you used the probability-weighted average price in every row?</figcaption></figure>
 <h2><span>02 &nbsp;/&nbsp; 20 MIN</span>Repair one rotation in Qmod</h2>
-<p>Extract the ZIP and copy wind_starter.qmod to my_wind.qmod. For each row, express the difference d in thousands of won and set z = (d + 240) / 280. For row 1, choose an RY angle θ that makes the probability of flag = 1 equal to z. Use sin²(θ/2) = z.</p>
+<p>Extract the ZIP and copy 24-lab.qmod to my.qmod. For each row, express the difference d in thousands of won and set z = (d + 240) / 280. For row 1, choose an RY angle θ that makes the probability of flag = 1 equal to z. Use sin²(θ/2) = z.</p>
 <pre><code>control (row == 1) {
   RY(0.0, flag);
 }</code></pre>
 <p>Save your edit. Run these commands from the same directory with Python 3.12. The first checks all eight amplitudes. The second simulates direct measurements of the ideal state.</p>
-<pre><code>python3 wind_reference.py my_wind.qmod --check
-python3 wind_reference.py my_wind.qmod --shots 4096 --seed 28</code></pre>
+<pre><code>python3 wind_reference.py my.qmod --check
+python3 wind_reference.py my.qmod --shots 4096 --seed 28</code></pre>
 <p>Optionally paste the model into the Classiq Model Editor, click Synthesize, then choose an available ideal simulator and 4,096 shots under Execute. Sum counts for the named output flag = 1 across every row to obtain K.</p>
 <h2><span>03 &nbsp;/&nbsp; 15 MIN</span>Score a single batch in two ways</h2>
 <p>Suppose 3,500 of 4,096 shots return flag = 1. Estimate D in won as 280,000 × K / 4,096 − 240,000. Did you pick the right bid? Is the estimate within KRW 2,000?</p>
@@ -74,7 +75,7 @@ python3 wind_reference.py my_wind.qmod --shots 4096 --seed 28</code></pre>
 <nav class="lab-nav" aria-label="Sequence"><a href="../../dqe-2026-12-26/en/">Previous · 23</a></nav>
 </main>
 <footer class="credits">ATRL · AEDAUT · DQE 2026.12.28 · Revised 2026.12.29<br>
-Teaching assumptions and local calculations. Independently reviewed by AI. Classiq SDK 1.42.0 model creation and export were verified offline. No cloud synthesis, hardware run or full amplitude estimation was performed.<br>
+Teaching assumptions and local calculations. Independently reviewed by AI. Classiq SDK 1.42.1 model creation and export were verified offline. No cloud synthesis, hardware run or full amplitude estimation was performed.<br>
 OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{

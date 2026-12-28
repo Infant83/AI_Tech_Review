@@ -18,9 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class LabSeriesTests(unittest.TestCase):
     def fixtures(self):
         specs = {lid: spec for lid, spec in archive.LECTURE_BUNDLES.items()
-                 if spec.get("dqe_issue") and spec["dqe_issue"][:10] <= "2026-12-28"}
-        originals = {p.stem for p in (ROOT / "archive/entries").glob("*daily-quantum-exercise*.json")
-                     if p.name[:10] <= "2026-12-28"}
+                 if spec.get("dqe_issue") and spec["number"] <= 24}
+        originals = {p.parent.name for p in (ROOT / "daily_research_review/dqe-labs/independent").glob("*/record.json")
+                     if json.loads(p.read_text())["number"] <= 24}
         self.assertEqual({s["dqe_issue"] for s in specs.values()}, originals)
         self.assertEqual(len(originals), len(specs))
         self.assertEqual(len(specs), 24)
@@ -103,5 +103,14 @@ class LabSeriesTests(unittest.TestCase):
                              REVIEWED_STUDY_ARCHIVES[lab["study_href"]+"resources.zip"])
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 self.assertIsNone(z.testzip())
-                self.assertTrue(all(Path(f).name == f for f in z.namelist()))
+                self.assertEqual({f for f in z.namelist() if Path(f).name != f},
+                                 {"tex/main.pdf","tex/main.tex"})
+                self.assertEqual(z.read("tex/main.pdf"), (src/"notes.pdf").read_bytes())
+                issue=archive.LECTURE_BUNDLES[lab["id"]]["dqe_issue"]
+                record=json.loads((ROOT/"archive/entries"/(issue+".json")).read_text())
+                self.assertEqual(z.read("exercise.pdf"),(ROOT/"archive"/record["file"]).read_bytes())
+                number=f"{spec['number']:02}"
+                self.assertEqual({f for f in z.namelist() if f.endswith(".ipynb")},
+                                 {number+"-lab.ipynb",number+"-solution.ipynb"})
+                self.assertEqual(len(set(z.namelist())),len(z.namelist()))
                 self.assertEqual(len([f for f in z.namelist() if f.endswith(".qmod")]), 2)

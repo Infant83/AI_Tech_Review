@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 12 &emsp; 2026-12-04 &nbsp; · &nbsp; QMOD</p>
 <h1>같은 측정 확률이 왜 30 MW와 60 MW일까?</h1><p class="lede">발전량을 두 배로 올리면 감시 선로를 흐르는 전력도 두 배가 된다. 그런데 전압 위상각을 길이 1인 벡터로 바꾸면 두 계획을 구별할 수 없다. 어떤 값을 따로 보관해야 과부하를 가릴 수 있을까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-04/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-04/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>12-lab.ipynb</code>에서 회전각을 고친 다음 <code>12-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>무손실 DC 모형에서 발전량 P는 90 또는 180 MW다. 모선 1, 2의 위상각 x, y는 라디안 단위로 2x−y=b=P/1000, −x+2y=0을 만족한다. 선로 전력은 F=1000(x−y) MW다. 해를 얻을 확률 r=(x²+y²)/b², 성공 시 차이 모드의 확률 s=(x−y)²/[2(x²+y²)]라 둔다. 결합확률 j=rs의 가상 95% 구간은 [0.045, 0.080]이다. 모형 오차 ±5 MW까지 반영해 전력 크기가 50 MW를 넘는지 판정한다. 가능한 범위 전체가 경계를 넘어야 과부하를 확정한다.</p><ol><li>두 방정식을 풀어 계획별 전력과 모형 오차를 반영한 범위를 구하라.</li><li>정규화한 두 해를 비교하고 j에서 전력 크기를 복원하는 식을 구하라.</li><li>j의 양 끝값과 모형 오차를 함께 쓰면 어느 계획이 50 MW 경계에 걸리는가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>행 0은 풀이 실패, 행 1은 성공을 뜻하며 각 행의 확률 p는 4/9와 5/9다. 플래그 1은 성공하면서 차이 모드가 검출된 사건이다. 실패 행에서는 z=0, 성공 행에서는 z=s로 두면 전체 확률이 j가 된다. r에 성공을 조건으로 한 s를 곱할 때 두 사건의 독립성은 필요 없다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>실패</td><td>0.44444444</td><td>0</td></tr><tr><th scope="row">1</th><td>성공</td><td>0.55555556</td><td>0.1</td></tr></tbody></table>
 <p>행 번호 0과 1 중 성공을 나타내는 행 1에서 회전각이 0으로 잘못 입력됐다. 각을 복원하라. 성공한 행만 골라 얻은 1/10을 그대로 j로 쓰면 180 MW 계획의 전력을 얼마로 오인할까?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>12-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-02/">이전 · 11</a><a href="../dqe-2026-12-06/">다음 · 13</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-04 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 21 &emsp; 2026-12-22 &nbsp; · &nbsp; QMOD</p>
 <h1>게이트를 함께 쓰는 2분에 배차가 바뀔까?</h1><p class="lede">물류센터에서 기본 운행비가 가장 싼 배차를 골랐다. 그런데 차량 두 대가 동시에 게이트를 쓰는 동안 사람을 더 불러야 한다. 분당 인건비가 얼마면 처음 고른 배차를 바꿔야 할까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-22/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-22/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>21-lab.ipynb</code>에서 회전각을 고친 다음 <code>21-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 물류센터에서 차량 A, B, C를 1, 2, 3번 노선에 한 대씩 배정한다. 노선 번호 순으로 기본 운행비는 A가 2, 3, 9만 원, B가 2, 6, 8만 원, C가 9, 4, 2만 원이다. A가 2번, B가 1번을 동시에 맡을 때만 출발 지시 4분 뒤부터 6분 직전까지 게이트를 함께 쓴다. 이 시간에 분당 r만 원을 더 쓴다. 오늘은 r = 2다. 배차는 A, B, C의 노선 순으로 쓴다.</p><ol><li>가능한 배차 여섯 가지의 기본비와 오늘의 총비용을 구하라. 가장 싼 배차가 달라지는가?</li><li>두 배정의 선택 여부를 비트로 두고 인건비를 식으로 나타내라. 최적 배차가 바뀌는 단가는?</li><li>여섯 배차를 같은 확률로 뽑을 때 추가 인력이 필요한 확률과 평균 추가 인건비를 구하라.</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>유효한 배차 여섯 가지를 균등하게 뽑아 행 번호 2x + y로 묶는다. 0번 행에는 123, 132, 321이 들어가고 1, 2, 3번 행에는 하나씩 들어간다. p는 해당 행의 배차 수를 6으로 나눈 값이다. 플래그 1은 추가 인력이 필요하다는 뜻이므로 조건부 확률 z는 두 비트의 곱 xy다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>xy 00</td><td>0.5</td><td>0</td></tr><tr><th scope="row">1</th><td>xy 01</td><td>0.16666667</td><td>0</td></tr><tr><th scope="row">2</th><td>xy 10</td><td>0.16666667</td><td>0</td></tr><tr><th scope="row">3</th><td>xy 11</td><td>0.16666667</td><td>1</td></tr></tbody></table>
 <p>0부터 센 3번 행의 각을 복원하라. 만약 네 행의 확률을 모두 1/4로 잘못 지정하면 무작위 배차 한 건의 평균 추가비를 얼마나 크게 추산할까?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>21-lab.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 3) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-20/">이전 · 20</a><a href="../dqe-2026-12-24/">다음 · 22</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-22 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

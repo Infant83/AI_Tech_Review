@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 06 &emsp; 2026-11-22 &nbsp; · &nbsp; QMOD</p>
 <h1>발전량을 10 MWh 늘리면 비용도 늘까?</h1><p class="lede">발전기 A의 전기는 B보다 싸지만 처음 한 시간은 A를 쉬게 해야 한다. 수요가 낮을 때는 발전기의 최소 출력이 문제가 된다. 첫 시간 수요를 조금 올리면 두 시간의 총비용은 어떻게 달라질까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-22/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-22/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>06-lab.ipynb</code>에서 회전각을 고친 다음 <code>06-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 전력망에서 한 시간씩 두 구간의 수요는 차례로 30, 90 MW다. 꺼진 발전기는 출력이 0이다. 가동 중 A의 출력 범위는 40~80 MW, B는 10~50 MW다. 변동비는 A가 20, B가 35 달러/MWh다. 둘 다 처음에는 꺼져 있고 켤 때마다 A는 200달러, B는 20달러가 든다. 매시간 수요를 정확히 맞춘다. 저장이나 전력 폐기는 허용하지 않는다. 출력 변화 속도와 최소 가동시간의 제약은 없다.</p><ol><li>첫 시간에 켤 수 있는 발전기는 어느 것인가? 두 대를 모두 켜는 경우도 따져 보라.</li><li>둘째 시간의 최소비용 출력을 구하고 두 시간의 변동비와 기동비를 합산하라.</li><li>첫 시간에 A만 30 MW로 돌리자는 제안의 비용을 구하라. 차액을 절감액으로 써도 될까?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>운전 가능한 최저비용 계획에서 생산한 120 MWh 중 1 MWh를 균등하게 뽑는다고 하자. 각 행은 시간과 발전기의 조합이고 p는 그 조합의 발전량 비중이다. 플래그 확률 z는 해당 발전기의 변동 단가를 35 달러/MWh로 나눈 값이다. 전체 확률에 120×35달러를 곱하면 변동비가 된다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>1구간 A</td><td>0</td><td>0.57142857</td></tr><tr><th scope="row">1</th><td>1구간 B</td><td>0.25</td><td>1</td></tr><tr><th scope="row">2</th><td>2구간 A</td><td>0.66666667</td><td>0.57142857</td></tr><tr><th scope="row">3</th><td>2구간 B</td><td>0.083333333</td><td>1</td></tr></tbody></table>
 <p>0부터 센 2번 행은 둘째 시간의 A다. 0으로 바뀐 각을 복원해 전체 플래그 확률을 구하라. 그 확률에서 총비용을 복원할 때 기동비를 어디에 넣어야 하는가?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 2에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>06-lab.qmod를 my.qmod로 복사한다. row == 2에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 2) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-20/">이전 · 05</a><a href="../dqe-2026-11-24/">다음 · 07</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-11-22 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

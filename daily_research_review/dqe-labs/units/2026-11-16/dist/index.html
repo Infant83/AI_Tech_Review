@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 02 &emsp; 2026-11-16 &nbsp; · &nbsp; QMOD</p>
 <h1>촉매 B가 여섯 배 빠르다고 확신할 수 있을까?</h1><p class="lede">반응기를 한 번만 쓸 수 있다. 계산한 장벽이 낮은 촉매를 택하려는데 반응물과 전이상태의 에너지를 보정하자 두 후보의 순위가 바뀌었다. 어느 정도 오차까지 이 선택을 믿을 수 있을까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-16/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-16/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>02-lab.ipynb</code>에서 회전각을 고친 다음 <code>02-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 촉매 A와 B의 밀도범함수이론(DFT) 반응 장벽은 각각 0.70, 0.76 eV다. 고정된 반응물 R과 전이상태 TS의 에너지에 더할 보정값은 (R, TS) 순서로 A가 (−0.12, −0.06), B가 (−0.05, −0.14) eV다. 이 한 단계가 속도를 결정하며 속도상수는 k=C exp(−장벽/(0.050 eV))다. C는 같다. 후보별 보정 장벽의 절대오차 상한은 모델에서 0.040, 계산 알고리즘에서 0.020 eV다.</p><ol><li>장벽은 TS와 R의 에너지 차이다. 두 장벽을 보정한 뒤 어떤 후보의 장벽이 낮은가?</li><li>보정 장벽으로 B와 A의 속도상수 비를 계산하라.</li><li>두 후보의 오차가 반대 방향이면 장벽 차이가 얼마나 달라질 수 있는가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>0번 행은 A, 1번 행은 B다. 비교를 위해 선택 확률 p를 각각 1/2로 둔다. 보정값에서 속도상수가 큰 B를 기준으로 각 속도상수를 나눈 상대값을 플래그 확률 z로 쓴다. B의 z는 1이다. A와 플래그 1을 함께 관측할 확률을 B와 플래그 1의 결합확률로 나누면 A의 상대 속도를 얻는다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>A</td><td>0.5</td><td>0.16529889</td></tr><tr><th scope="row">1</th><td>B</td><td>0.5</td><td>1</td></tr></tbody></table>
 <p>0부터 센 0번 행의 회전각을 0으로 두면 느린 촉매 A의 기여가 사라진다. 이 각을 라디안으로 구하고, 복구한 뒤 플래그가 1일 확률이 얼마나 커지는지 예측하라.</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 0에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>02-lab.qmod를 my.qmod로 복사한다. row == 0에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 0) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-14/">이전 · 01</a><a href="../dqe-2026-11-17/">다음 · 03</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-11-16 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

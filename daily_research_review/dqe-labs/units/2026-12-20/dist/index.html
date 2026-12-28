@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 20 &emsp; 2026-12-20 &nbsp; · &nbsp; QMOD</p>
 <h1>먼저 받개에 닿은 여기자는 어디로 갔을까?</h1><p class="lede">OLED 박막 한 장만 시간분해 분광으로 조사할 수 있다. 두 분자 사이의 결합이 강하면 여기자가 일찍 옮겨 간다. 조금 늦게 관측할 때도 같은 시료에서 받개에 여기자가 있을 확률이 더 클까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-20/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-20/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>20-lab.ipynb</code>에서 회전각을 고친 다음 <code>20-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 분자쌍 A, B에서 여기자 하나가 주개 D에 있다. 주개와 받개 R의 여기 에너지가 같아 공통 에너지를 빼면 해밀토니안은 H = JX다. X는 D와 R을 맞바꾸고 X² = I다. 결합 J는 A가 20 meV, B가 40 meV다. 진동, 탈위상, 소멸은 무시한다. 각 시료를 새로 준비해 시간 t 또는 2t에 한 번만 관측한다. t = πℏ/(80 meV), ℏ = 658.2 meV·fs다. 늦은 시점을 택할 확률 q는 0.40이다.</p><ol><li>θ = Jt/ℏ라 두고 시간발전 연산자 I cos θ − iX sin θ에서 받개 점유확률을 구하라.</li><li>두 시각에 각 후보의 받개 점유확률을 계산하라. 늦은 시각에 B는 어떤 상태인가?</li><li>무작위로 고른 시각에 받개에 있을 확률 S가 더 큰 후보는 누구인가? 동점인 q는 얼마인가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>두 후보를 절반씩 뽑는 실습을 추가한다. 0, 1번 행은 A의 이른 시점과 늦은 시점이고 2, 3번은 B의 두 시점이다. 행 확률 p는 후보를 뽑을 확률 0.5와 시점의 확률을 곱한 값이다. 플래그 1은 받개에서 관측한 사건이고 z는 각 후보와 시각에서 구한 점유확률이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>A t</td><td>0.3</td><td>0.5</td></tr><tr><th scope="row">1</th><td>A 2t</td><td>0.2</td><td>1</td></tr><tr><th scope="row">2</th><td>B t</td><td>0.3</td><td>1</td></tr><tr><th scope="row">3</th><td>B 2t</td><td>0.2</td><td>0</td></tr></tbody></table>
 <p>0부터 센 0번 행의 회전각을 구하라. 복원한 뒤 A와 플래그 1을 함께 얻을 확률은 얼마인가? 여기서 A의 선별 점수는 어떻게 구하는가?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 0에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>20-lab.qmod를 my.qmod로 복사한다. row == 0에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 0) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-18/">이전 · 19</a><a href="../dqe-2026-12-22/">다음 · 21</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-20 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

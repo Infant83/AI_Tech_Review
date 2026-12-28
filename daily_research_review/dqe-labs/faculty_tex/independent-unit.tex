@@ -1,0 +1,90 @@
+\begingroup\raggedright\setlength\rightskip{0pt plus 4em}
+\pdfbookmark[0]{@n@강 문제와 가정}{problem}
+\shorttitle{@n@강 \quad / \quad 문제와 가정}{@title@}
+@hook@
+\boxtext{학습 목표}{@goal@}
+\sub{문제의 조건}
+@given@
+\sub{계산과 토론}
+\begin{enumerate}
+@tasks@
+\end{enumerate}
+\sub{조건을 바꾼다면}
+@extension@
+\sub{나의 판단과 근거}
+{\small\color{soft}결정에 쓴 값과 단위, 그 결정을 바꿀 수 있는 조건을 함께 적는다.\par}
+\medskip{\color{pale}\hrule\vspace{10mm}\hrule\vspace{10mm}\hrule\vspace{10mm}\hrule\vspace{10mm}\hrule}
+\bottomref{@source@\par @locator@\par
+\textbf{준비}\enspace 조건부확률, 벡터와 삼각함수, Python 리스트\qquad
+\textbf{실습}\enspace\code{@n@-lab.ipynb}}
+\newpage
+\pdfbookmark[0]{손계산과 판단}{calculation}
+\shorttitle{@n@강 \quad / \quad 손계산}{@concept@}
+@derive@
+\[
+\begin{aligned}
+@math@
+\end{aligned}
+\]
+\begin{center}
+@graph@
+\cf{plot@n@}{@caption@}
+\end{center}
+\boxtext{판단}{@choice@}
+\sub{회로의 한 행은 무엇을 뜻하는가?}
+@encoding@
+\newpage
+\pdfbookmark[0]{Classiq Qmod 실습}{lab}
+\shorttitle{@n@강 \quad / \quad Classiq Qmod}{한 행의 회전각을 복원하자}
+@labtask@
+\sub{한 번 측정하면 무엇을 얻는가?}
+한 번에 행 번호 \code{row}와 표시 비트 \code{flag}를 하나씩 얻는다. 행 $i$를 얻을 확률을 $p_i$, 그 행에 설정할 표시 비율을 $z_i$라 하자. \code{prepare\_state}에 확률 목록을 주면 행마다 진폭 $\sqrt{p_i}$가 배정된다. 두 번째 인수는 허용 오차다.\cite{classiq}
+
+\code{allocate}로 준비한 표시 큐비트는 $\ket0$에서 시작한다. \code{control}은 행을 중간에 측정하지 않고 해당 행의 성분에만 $Y$축 회전을 건다. 회전 뒤 $\ket1$의 진폭을 제곱하면 $z_i$가 되도록 각을 정한다.\cite{ry,ctrl}
+\[
+R_y(\theta_i)\ket0=\cos(\theta_i/2)\ket0+\sin(\theta_i/2)\ket1,
+\qquad \theta_i=2\arcsin\sqrt{z_i}\quad\text{(rad)}.
+\]
+행마다 다른 기저 상태는 서로 직교한다. 표시 비트 $F$가 1인 확률을 구하려면 각 행에서 얻은 결합확률을 모두 더한다.
+\[
+\Pr(F=1\mid i)=z_i\ (p_i>0),\qquad \Pr(i,F=1)=p_i z_i,\qquad a=\Pr(F=1)=\sum_i p_i z_i .
+\]
+\sub{시작 모형 \quad / \quad \code{@n@-lab.qmod}}
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=5pt,rulecolor=\color{pale}]
+@starter@
+\end{Verbatim}
+\code{@n@-lab.ipynb}를 위에서부터 실행한다. 먼저 \code{my\_z = None}으로 $a$를 확인한다. 다음에는 \code{None} 자리에 행 @fix@의 표시 비율 $z_{@fix@}$에 해당하는 식을 쓰고 그 셀부터 다시 실행한다. 노트북이 각을 계산하므로 중간에 반올림하지 않는다.
+\boxtext{추가 질문}{@question@}
+\bottomref{\textbf{실습 환경}\enspace Python 3.12 \enspace / \enspace Classiq SDK @sdk@. 노트북은 모델을 만들고 로컬에서 표본을 뽑는다.\\
+실습 자료는 \code{tex} 폴더의 상위 폴더에 있다. 다음 쪽에서 계산과 해설을 대조한다.}
+\newpage
+\linespread{1.10}\selectfont\setlength\parskip{4pt}
+\pdfbookmark[0]{회로 검산과 응용 풀이}{solution}
+\shorttitle{@n@강 \quad / \quad 실습 해설}{@concept@}
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}clrrrr@{}}
+\toprule 행 $i$ & 대상 & $p_i$ & $z_i$ & $\theta_i$ (rad) & $p_i z_i$\\
+\midrule
+@rows@
+\bottomrule
+\end{tabular*}
+\end{center}
+{\footnotesize\color{soft}별표는 고친 행이다. 표에는 복원한 모형의 값을 반올림해 표시했다. @zero@\par}
+\sub{회전 한 줄과 확률의 변화}
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=5pt,rulecolor=\color{pale}]
+control (row == @fix@) { RY(@exact@, flag); }
+\end{Verbatim}
+\[
+a_{\rm start}+p_{@fix@}\sin^2(\theta_{@fix@}/2)=a_{\rm full}
+\qquad\big(@before@+@delta@\simeq @after@\big).
+\]
+@labanswer@
+\sub{추가 질문의 풀이}
+@feedback@
+\sub{조건을 바꾼 문제의 풀이}
+@solution@
+\boxtext{해석의 한계}{@limit@}
+\bottomref{\textbf{해설}\enspace\code{@n@-solution.ipynb}\qquad\textbf{완성 모형}\enspace\code{@n@-solution.qmod}\par
+@references@
+@credit@}
+\clearpage\endgroup

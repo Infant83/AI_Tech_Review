@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 23 &emsp; 2026-12-26 &nbsp; · &nbsp; QMOD</p>
 <h1>같은 주파수 확률인데 왜 한 펌프만 점검할까?</h1><p class="lede">두 펌프의 진동 센서가 같은 모양의 파형을 보냈다. 한쪽의 가속도가 줄곧 두 배인데도 양자 회로에서 얻는 주파수 분포는 같다. 정비팀이 경보를 울리려면 어떤 정보를 남겨야 할까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-26/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-26/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>23-lab.ipynb</code>에서 회전각을 고친 다음 <code>23-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 펌프 A의 가속도 표본은 순서대로 3, −1, −1, −1이고 B는 6, −2, −2, −2다. 단위는 m/s²다. 1 ms 간격의 네 값을 주기적으로 반복한다고 본다. 표본 번호는 0부터다. 이산 푸리에 변환에서 +250 Hz의 계수는 X = (x0 − x2) − i(x1 − x3)이고 −250 Hz의 계수는 그 켤레복소수다. 두 계수의 절댓값 제곱을 더한 뒤 16으로 나눈 평균제곱 가속도 S가 5 (m/s²)² 이상이면 점검한다.</p><ol><li>네 표본의 제곱 평균 M과 250 Hz 성분의 S를 구하라. 어느 펌프에 경보를 울릴까?</li><li>양의 주파수 칸만 사용하면 어느 판정이 어떻게 달라지는가?</li><li>표본을 벡터 길이로 나눠 진폭에 넣으면 왜 두 상태가 같아질까? 비율 S/M에서 S를 복원하라.</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>행 번호는 주파수 칸 k다. 정규화한 파형을 주파수로 변환했을 때의 확률 p를 미리 구해 넣는다. 직류 성분은 네 값의 합이라 0이다. 2번 칸의 500 Hz 계수는 표본을 번갈아 더하고 뺀 값으로 A에서 4다. 따라서 1, 2, 3번 칸에 p가 1/3씩이다. 플래그는 250 Hz 성분을 고르므로 1, 3번에서만 z = 1이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>k = 0</td><td>0</td><td>0</td></tr><tr><th scope="row">1</th><td>k = 1</td><td>0.33333333</td><td>1</td></tr><tr><th scope="row">2</th><td>k = 2</td><td>0.33333333</td><td>0</td></tr><tr><th scope="row">3</th><td>k = 3</td><td>0.33333333</td><td>1</td></tr></tbody></table>
 <p>행을 0부터 세어 3번 행의 각을 복원하라. 전체 플래그 확률은 어떻게 달라지는가? 이 확률만 알 때 A와 B를 구별할 수 있는가?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>23-lab.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 3) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-24/">이전 · 22</a><a href="../dqe-wind-bids/">다음 · 24</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-26 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

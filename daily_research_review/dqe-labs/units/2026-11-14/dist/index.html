@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 01 &emsp; 2026-11-14 &nbsp; · &nbsp; QMOD</p>
 <h1>73 km로 네 주문을 모두 보낼 수 있을까?</h1><p class="lede">배송센터에서 두 차가 달릴 거리를 합치니 73 km였다. 각 차의 용량과 배송 시간은 이미 확인했다. 이제 두 운전자의 주문표를 나란히 놓고 출발시켜도 될지 결정하자.</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-14/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-14/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>01-lab.ipynb</code>에서 회전각을 고친 다음 <code>01-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 배송센터에서 A, B, C, D를 한 번씩 배송한다. 차량 두 대가 서로 다른 경로를 하나씩 맡는다. 경로별 주문과 왕복 거리(km)는 R1(AB, 42), R2(CD, 45), R3(AC, 37), R4(BD, 44), R5(AD, 36), R6(BC, 40)다. 초기안은 R1과 R2다. 주문별 방문 횟수를 n이라 하자. 각 주문에서 (n−1)²을 구해 합한 뒤 λ를 곱한다. 이 벌점을 두 경로의 총거리에 더한다. λ의 단위는 km다.</p><ol><li>A를 싣는 차를 먼저 정해 가능한 배차와 총거리를 모두 구하라.</li><li>최단 배차의 절감률을 구하고 R3과 R5가 더 짧은 이유를 주문표에서 찾아보라.</li><li>두 대를 쓸 때 R3과 R5의 점수가 최단 유효 배차보다 높아지는 λ의 범위는?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>주소 한 행은 두 차량의 경로 한 쌍이다. 세 유효 배차와 73 km 배차를 한 번씩 넣고 선택 확률 p를 각각 1/4로 두자. 네 주문을 모두 한 번씩 배송하면 그 행의 플래그 확률 z를 1로, 아니면 0으로 둔다. 플래그가 1일 확률의 분모는 실습에 넣은 네 쌍이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>R1+R2</td><td>0.25</td><td>1</td></tr><tr><th scope="row">1</th><td>R3+R4</td><td>0.25</td><td>1</td></tr><tr><th scope="row">2</th><td>R5+R6</td><td>0.25</td><td>1</td></tr><tr><th scope="row">3</th><td>R3+R5</td><td>0.25</td><td>0</td></tr></tbody></table>
 <p>0부터 센 2번 행 R5+R6의 회전각이 0으로 바뀌었다. 어느 각으로 고쳐야 하는가? 고친 뒤 이 행과 플래그 1이 함께 나올 확률과 전체 유효 비율을 구하라.</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 2에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>01-lab.qmod를 my.qmod로 복사한다. row == 2에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 2) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-16/">다음 · 02</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-11-14 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

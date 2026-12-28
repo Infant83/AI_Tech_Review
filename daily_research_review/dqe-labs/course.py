@@ -9,9 +9,11 @@ from types import SimpleNamespace
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 base = 'https://infant83.io/AI_Tech_Review/'
-docs = [json.loads(path.read_text(encoding='utf8')) for path in
-        sorted((root/'archive/entries').glob('*daily-quantum-exercise*.json'))]
-docs = [x for x in docs if x['series']=='daily-quantum-exercise' and x['date']<='2026-12-28']
+# The first teaching edition is frozen by ID. A backdated supplement must not
+# renumber notebooks, change replay cases, or make the first course unbuildable.
+roster = json.loads((root/'scripts/dqe_lab_registry.json').read_text(encoding='utf8'))
+docs = [json.loads((root/'archive/entries'/(key+'.json')).read_text(encoding='utf8'))
+        for key, reg in sorted(roster.items(), key=lambda item:item[1]['number']) if reg['number'] <= 24]
 assert len(docs)==24 and len({x['id'] for x in docs})==24
 wind = here.parent/'2026-12-28_dqe-lecture-wind'
 def sha(path):

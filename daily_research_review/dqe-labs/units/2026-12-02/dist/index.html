@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 11 &emsp; 2026-12-02 &nbsp; · &nbsp; QMOD</p>
 <h1>검사 두 번으로 출하를 결정해도 될까?</h1><p class="lede">접착력을 시험한 박막은 버려야 한다. 처음 두 시편이 모두 양품이라면 세 번째를 아낄 수 있다. 그런데 두 시편이 같은 결함 영역에서 잘려 나왔다면 출하 판정은 얼마나 믿을 만할까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-02/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-02/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>11-lab.ipynb</code>에서 회전각을 고친 다음 <code>11-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>한 생산 묶음인 로트에서 시편 세 개를 검사해 양품이 둘 이상이면 출하한다. 처음 둘의 결과가 같으면 검사를 마친다. 시편의 불량 확률 r은 양호 로트에서 0.10, 불량 로트에서 0.80이다. 검사 오류는 없다. 각 유형에서 시편이 서로 독립인 경우와 로트의 10%가 군집인 경우를 비교한다. 군집에서는 세 시편이 확률 r로 모두 불량이고 나머지는 모두 양품이다. 비군집은 독립이다. 양호 로트 반려율은 3%, 불량 로트 출하율은 11% 이하여야 한다.</p><ol><li>독립일 때 양호 로트와 불량 로트에서 평균 몇 개씩 검사하는가?</li><li>세 번째 검사를 생략해도 다수결이 유지되는 이유를 쓰고 독립일 때 두 오판율을 구하라.</li><li>각 유형의 10%가 군집이면 시편 한 개의 불량률과 두 오판율은 어떻게 바뀌는가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>양호 로트만 골라 반려 위험을 따져 보자. 행 0은 독립, 행 1은 군집이며 p는 양호 로트 안에서의 구성비 0.9와 0.1이다. 각 행의 반려율 z는 0.028과 0.10이다. 플래그 1은 양호 로트를 돌려보낸 사건으로, 두 행을 합친 확률을 3% 한도와 비교한다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>독립</td><td>0.9</td><td>0.028</td></tr><tr><th scope="row">1</th><td>군집</td><td>0.1</td><td>0.1</td></tr></tbody></table>
 <p>0부터 센 행 1의 회전각이 0으로 바뀌었다. 반려율이 3% 이내라는 판정을 그대로 받아도 될까? 이 행의 원래 회전각과 누락된 반려 확률을 계산해 판정을 고쳐라.</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>11-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-30/">이전 · 10</a><a href="../dqe-2026-12-04/">다음 · 12</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-02 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

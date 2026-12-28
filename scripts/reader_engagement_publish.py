@@ -66,9 +66,6 @@ REVIEWED_STUDY_ARCHIVES = {
     # 2026-11-10_faryad-qml-supplement/reports/package-publication-qa.json
     "lectures/quantum-machine-learning/supplements/faryad-qml-v1/resources.zip":
         "97c35fc225a38b75d76e1e5c8fb7ab8de74de892e2d00ff88e1513d9ddbbe684",
-    # daily_research_review/2026-12-28_dqe-lecture-wind/lab (five reviewed source files)
-    "lectures/dqe-wind-bids/resources.zip":
-        "8efa4a4ab8e8c6ee2b4f00c8abdfe7217ce27780e37895f84cfdd9560fa37e8e",
 }
 PRIVATE_NAMES = re.compile(r"(?:^private$|^\.env(?:\.|$)|^\.dev\.vars(?:\.|$)|^wrangler\.|^id_(?:rsa|ed25519)|"
                            r"(?:^|[._-])(?:credential|credentials|secret|secrets)(?:[._-]|$)|"

@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 05 &emsp; 2026-11-20 &nbsp; · &nbsp; QMOD</p>
 <h1>10초 안에 정비 일정을 찾을 확률은?</h1><p class="lede">정비팀은 일정을 요청한 뒤 10초만 기다릴 수 있다. 대개 일정 후보를 몇 번만 뽑아도 작업 마감을 맞추지만, 간혹 어려운 요청이 섞인다. 이때도 전체 요청의 95%를 제때 처리할 수 있을까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-20/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-20/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>05-lab.ipynb</code>에서 회전각을 고친 다음 <code>05-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 공장의 일정 계산에는 준비와 최종 검증을 합쳐 요청당 8초가 든다. 나머지 시간에 0.05초마다 일정 후보를 한 개 뽑는다. 자원과 작업 순서를 지키고 정비 마감까지 맞춘 후보가 하나라도 있으면 성공이다. 요청 하나에서 각 추출은 독립이며 회당 성공 확률 r은 보통 요청에서 0.10, 어려운 요청에서 0.02다. 원호의 두 조건을 한 공장에 적용해 요청의 90%는 보통, 10%는 어렵다고 가정한다. 목표는 10초 내 반환율 95% 이상이다.</p><ol><li>두 요청 유형별로 성공 확률 95%에 처음 도달하는 추출 횟수와 총시간을 구하라.</li><li>10초 동안 몇 번 뽑을 수 있는가? 두 유형에서 각각 성공할 확률은?</li><li>요청 10건 중 1건꼴로 어렵다면 전체 반환율은 목표를 충족하는가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>행을 고를 때 한 요청의 난이도를 정한다. 행 확률 p는 보통 0.9, 어려움 0.1이다. 각 행의 플래그 확률 z는 40회 안에 유효한 일정을 한 번 이상 찾을 확률이다. 회당 성공률 r을 그대로 넣으면 플래그는 첫 번째 후보만 평가하므로 10초 내 성공을 묻는 실험과 달라진다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>보통</td><td>0.9</td><td>0.98521912</td></tr><tr><th scope="row">1</th><td>어려움</td><td>0.1</td><td>0.5542996</td></tr></tbody></table>
 <p>0부터 센 1번 행은 어려운 요청이다. 이 행에서 0이 된 회전각을 복원하고, 전체 성공 확률에 몇 %포인트가 더해지는지 계산하라. 95%와 비교할 때는 반올림 전 값을 쓰자.</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>05-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-18/">이전 · 04</a><a href="../dqe-2026-11-22/">다음 · 06</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-11-20 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

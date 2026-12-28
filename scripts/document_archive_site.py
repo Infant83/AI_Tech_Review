@@ -53,12 +53,6 @@ LECTURE_READER_FILES = (
 # Reviewed, self-contained study sites. Never discover or copy a topic folder.
 LECTURE_BUNDLES = {
     **DQE_BUNDLES,
-    "2026-12-28-dqe-wind-bids-notes-ko": {
-        "source": "daily_research_review/2026-12-28_dqe-lecture-wind/dist",
-        "href": "lectures/dqe-wind-bids/",
-        "dqe_issue": "2026-12-28-daily-quantum-exercise",
-        "files": ("index.html", "en/index.html", "notes.pdf", "resources.zip"),
-    },
     "2026-12-21-color-code-pipe-diagrams-ko": {
         "source": "2026-12-21_color-code-pipe-diagrams/dist",
         "href": "lectures/color-code-pipe-diagrams/",
@@ -870,7 +864,8 @@ def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, langua
     pairs.sort(key=lambda pair: (pair[0]["date"], pair[0]["id"]))
     if len({issue["id"] for issue, _ in pairs}) != len(pairs):
         raise ValueError("Duplicate DQE lecture for the same original")
-    for number, (issue, doc) in enumerate(pairs, start=1):
+    for issue, doc in pairs:
+        number = LECTURE_BUNDLES[doc["id"]]["number"]
         exercise = prefix + issue["editorial_en_href" if en else "editorial_href"]
         guide = prefix + doc["study_en_href" if en else "study_href"]
         reader = lecture_reader_href(doc["id"], prefix=prefix, language=language)
@@ -882,14 +877,14 @@ def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, langua
           <div class="lecture-actions">
             <a class="lecture-primary" href="{escape(guide)}">{'Lab guide' if en else '실습 안내'} →</a>
             <a class="lecture-secondary" href="{escape(prefix + doc['href'])}" hreflang="ko" target="_blank" rel="noopener">{'Korean PDF' if en else '강의 노트 PDF'} ↗</a>
-            <a class="lecture-secondary" href="{escape(prefix + doc['study_href'])}resources.zip" download>Classiq Qmod ZIP ↓</a>
+            <a class="lecture-secondary" href="{escape(prefix + doc['study_href'])}resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a>
             <a class="lecture-secondary" href="{escape(reader)}">{'Read &amp; annotate' if en else '필기하며 읽기'} →</a>
             <a class="lecture-secondary" href="{escape(exercise)}">{'Original exercise' if en else '문제 원문'} · <time datetime="{escape(issue['date'])}">{escape(issue['date'])}</time> →</a>
           </div></li>'''))
     return f'''<section id="dqe" class="lecture-card lecture-featured" aria-labelledby="dqe-title">
       <div class="lecture-meta"><span class="lecture-format">Daily Quantum Exercise</span></div>
       <h2 id="dqe-title">{'DQE Labs' if en else 'DQE 실습'}</h2>
-      <p class="lecture-summary">{'Choose a field or follow a method across industries. The numbers follow the original issues.' if en else '분야를 펼치거나 태그를 눌러 여러 산업에서 같은 기법을 어떻게 쓰는지 비교하세요. 강의 번호는 원호 날짜순입니다.'}</p>
+      <p class="lecture-summary">{'Choose a field or follow a method across industries. Each issue includes its own PDF and two Korean notebooks.' if en else '분야를 펼치거나 태그를 눌러 여러 산업에서 같은 기법을 어떻게 쓰는지 비교하세요. 각 호에서 강의 PDF와 학생용·해설용 노트북을 따로 받을 수 있습니다.'}</p>
       {dqe_directory(units, language, prefix=prefix if deferred else None)}
     </section>'''
 

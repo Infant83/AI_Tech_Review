@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 13 &emsp; 2026-12-06 &nbsp; · &nbsp; QMOD</p>
 <h1>잔액 3억 원으로 16억 원을 결제할 수 있을까?</h1><p class="lede">어느 은행도 첫 송금을 시작할 돈이 없다. 그런데 세 은행이 서로에게 보낼 돈을 같은 시각에 주고받으면 이야기가 달라진다. 결제할 묶음을 고르고, 승인 직전 잔액이 바뀌면 다시 검산해 보자.</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-06/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-06/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>13-lab.ipynb</code>에서 회전각을 고친 다음 <code>13-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>금액 단위는 억 원이다. A, B, C의 가용 잔액은 순서대로 2, 0, 1이다. 대기 중인 지급 지시는 1번 A→B 6, 2번 B→C 5, 3번 C→A 5, 4번 A→C 3이다. 분할과 차입은 허용하지 않는다. 순차 결제는 매 송금 직전에 전액이 있어야 한다. 동시 결제는 한 묶음의 입금과 출금을 모두 반영한 직후 각 잔액이 0 이상이면 된다. 목표는 이번에 처리하는 지시 금액의 합을 최대화하는 것이다.</p><ol><li>순차 결제로 시작할 수 있는 지시가 있는가? 1~3번을 동시에 처리하면 얼마씩 남는가?</li><li>네 지시를 모두 처리할 수 있는지 확인하고 동시 결제 총액의 최댓값을 구하라.</li><li>승인 직전 A의 2억 원 전부가 다른 지급에 예약되었다. 어떤 지시가 여전히 가능한가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>실습에서는 1~3번을 한꺼번에 선택할지, 4번을 추가할지에 따라 후보를 넷으로 좁힌다. 행 0부터 빈 묶음, 4번만, 1~3번만, 네 건 전부다. 각 행의 p는 1/4이고 예약 전 세 잔액이 모두 0 이상일 때만 z=1이다. 플래그는 빈 묶음까지 포함한 결제 가능 여부를 나타낸다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>0000</td><td>0.25</td><td>1</td></tr><tr><th scope="row">1</th><td>0001</td><td>0.25</td><td>0</td></tr><tr><th scope="row">2</th><td>1110</td><td>0.25</td><td>1</td></tr><tr><th scope="row">3</th><td>1111</td><td>0.25</td><td>0</td></tr></tbody></table>
 <p>0부터 센 행 2에서 각이 0이 되었다. 이 행을 복구한 뒤 플래그 1이 관측될 확률을 구하라. 플래그가 1인 결과 중 실제로 돈이 오가는 비율은 얼마인가?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 2에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>13-lab.qmod를 my.qmod로 복사한다. row == 2에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 2) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-04/">이전 · 12</a><a href="../dqe-2026-12-08/">다음 · 14</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-06 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

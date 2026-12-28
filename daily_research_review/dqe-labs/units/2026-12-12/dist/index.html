@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 16 &emsp; 2026-12-12 &nbsp; · &nbsp; QMOD</p>
 <h1>광자를 아끼는 간섭계가 검사도 빨리 끝낼까?</h1><p class="lede">박막 검사기의 거울이 멈춘 뒤에도 조금씩 움직인다. 두 광자를 한 쌍으로 쓰면 이 변위에 더 민감한 신호를 얻는다. 광자 손실과 수집 시간을 따져 기존 레이저 간섭계를 교체할지 결정하자.</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-12/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-12/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>16-lab.ipynb</code>에서 회전각을 고친 다음 <code>16-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>변위 x=50φ nm에서 φ는 원점 부근의 위상(rad)이다. 유효 검출 M건 중 + 출력 비율의 기댓값은 [1+V sin(kφ)]/2, 원점 표준오차는 1/(2√M)이다. 레이저 C는 (k,V)=(1,1), 초당 2만 광자, 고정 0.15초다. 두 광자 간섭계 Q는 (2,0.90), 초당 5000쌍, 고정 0.30초다. 각 광자는 독립적으로 80% 검출되며 Q는 둘 다 검출돼야 유효하다. M은 기댓값을 쓴다. 고정 시간과 수집 시간은 합산한다.</p><ol><li>원점에서 두 신호의 기울기를 구하고 + 비율의 표준오차를 변위 표준편차로 환산하라.</li><li>입사량 상한인 1만 광자를 각각 쓰면 유효 사건 수와 변위 표준편차는 얼마인가?</li><li>표준편차 0.60 nm 이하에 필요한 최소 입사량을 구하라. 총 0.90초 안에 끝나는 쪽은?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>Q에서 한 쌍을 보낼 때 각 광자의 검출을 1, 손실을 0으로 적자. 행 0~3은 순서대로 00, 01, 10, 11이고 p는 0.04, 0.16, 0.16, 0.64다. 두 광자가 검출되고 + 출력이 기록될 때만 플래그를 켠다. 원점에서 행 3의 조건부확률 z는 1/2이고 나머지는 0이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>00</td><td>0.04</td><td>0</td></tr><tr><th scope="row">1</th><td>01</td><td>0.16</td><td>0</td></tr><tr><th scope="row">2</th><td>10</td><td>0.16</td><td>0</td></tr><tr><th scope="row">3</th><td>11</td><td>0.64</td><td>0.5</td></tr></tbody></table>
 <p>0부터 센 행 3의 각이 0이 되어 + 기록이 사라졌다. 올바른 회전각을 넣고 5000쌍을 보냈을 때의 + 기록 기댓값을 구하라. 유효 검출만 분모로 쓰면 + 비율은 얼마인가?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>16-lab.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 3) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-10/">이전 · 15</a><a href="../dqe-2026-12-14/">다음 · 17</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-12 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

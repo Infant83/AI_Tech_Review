@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 03 &emsp; 2026-11-17 &nbsp; · &nbsp; QMOD</p>
 <h1>같은 세제곱 상태를 얻는 데 몇 번 걸릴까?</h1><p class="lede">진폭이 큰 성분을 더 강조하려고 각 진폭을 세제곱한다. 성공한 결과만 모으면 두 회로의 출력이 똑같다. 버린 시행까지 세어 보면 어느 쪽이 상태 준비 회로를 덜 부를까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-17/ntca/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-17/ntca/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>03-lab.ipynb</code>에서 회전각을 고친 다음 <code>03-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>주소 순서 00, 01, 10, 11에서 x=(1,2,−1,0)/√6이다. 회로 U는 00에서 x를 준비하며 반복 호출할 수 있다. 모듈은 매번 새 2큐비트 작업 레지스터에 U로 x를 준비한다. 주소는 그대로 두고 작업 비트에 같은 자리의 주소 비트를 XOR한다. 주소 진폭이 모두 1/2이면 모듈을 세 번, 주소도 U로 준비하면 두 번 쓴다. 모든 작업 비트가 끝에 0인 시행만 수락한다. 잡음과 조기 중단 없이 매번 처음부터 독립적으로 실행한다.</p><ol><li>주소 i에서 작업 결과가 00인 항의 진폭을 찾아 두 경로의 수락 가지를 구하라.</li><li>각 경로의 수락 확률과 수락 후 정규화한 주소 상태를 구하라.</li><li>주소 준비도 포함해 수락 한 건까지 U를 평균 몇 번 호출하는가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>입력 가중 경로를 택해 네 주소의 확률 p를 (1,4,1,0)/6으로 둔다. 주소가 정해지면 작업 레지스터 하나가 00일 확률도 그 주소의 p다. 두 레지스터가 모두 00일 조건부 확률 z는 p²이다. 이 값을 플래그에 넣으면 주소와 플래그 1의 결합확률 p³이 해당 주소의 수락 기여분이 된다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>00</td><td>0.16666667</td><td>0.027777778</td></tr><tr><th scope="row">1</th><td>01</td><td>0.66666667</td><td>0.44444444</td></tr><tr><th scope="row">2</th><td>10</td><td>0.16666667</td><td>0.027777778</td></tr><tr><th scope="row">3</th><td>11</td><td>0</td><td>0</td></tr></tbody></table>
 <p>0부터 센 1번 행의 회전각을 0으로 바꿨다. 논리 주소 01에 해당하는 각을 되살려 전체 수락 확률과 수락한 시행에서 이 주소가 차지하는 비율을 구하라.</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>03-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-16/">이전 · 02</a><a href="../dqe-2026-11-18/">다음 · 04</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-11-17 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 07 &emsp; 2026-11-24 &nbsp; · &nbsp; QMOD</p>
 <h1>같은 분자로 훈련했는데 왜 예측은 다를까?</h1><p class="lede">OLED 수송재 후보의 정공 재배열 에너지를 예측한다. 두 모형은 훈련 분자끼리 얼마나 닮았는지에 동의한다. 새 분자를 어느 쪽에 더 가깝다고 판단하는지가 예측을 얼마나 바꿀까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-24/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-24/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>07-lab.ipynb</code>에서 회전각을 고친 다음 <code>07-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>합성 자료에서 두 훈련 분자의 밀도범함수이론(DFT) 계산값은 0.10, 0.30 eV이고 평균 m은 0.20 eV다. 두 커널 릿지 회귀 모형의 훈련 행렬은 대각에 0.50을 더한 뒤 두 행이 (1.5,0.5), (0.5,1.5)다. 이 행렬에 계수 열벡터 (a,b)를 곱하면 평균을 뺀 훈련값이 된다. 새 분자의 유사도 (s,t)는 양자 커널에서 (0.8,0.2), 고전 커널에서 (0.6,0.4)다. 예측식은 m+sa+tb이고 새 분자의 DFT 값은 0.17 eV다.</p><ol><li>훈련값에서 평균을 빼고 두 식을 더하고 빼서 a와 b를 구하라.</li><li>두 커널의 예측값은 얼마나 차이 나는가? 어느 쪽이 왜 더 낮은가?</li><li>새 분자의 절대오차를 비교하라. 독립 시험 평균절대오차 0.020 eV 이하를 판정할 수 있는가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>양자 커널의 두 훈련 분자를 0번과 1번 행에 두고 p=1/2씩 배정한다. 음의 계수가 붙은 첫 행은 z=(1−s)/2, 양의 계수가 붙은 둘째는 z=(1+t)/2로 둔다. 플래그 확률 P는 두 z의 평균이므로 4P−2=t−s다. 이를 예측식에 대입하면 0.40P eV를 얻는다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>분자 1</td><td>0.5</td><td>0.1</td></tr><tr><th scope="row">1</th><td>분자 2</td><td>0.5</td><td>0.6</td></tr></tbody></table>
 <p>0부터 센 1번 행의 회전각을 0으로 바꿨다. t=0.2를 어느 각으로 옮겨야 하는가? 플래그가 1일 확률이 고치기 전후에 얼마이고 예측값은 각각 몇 eV인가?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>07-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-22/">이전 · 06</a><a href="../dqe-2026-11-26/">다음 · 08</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-11-24 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

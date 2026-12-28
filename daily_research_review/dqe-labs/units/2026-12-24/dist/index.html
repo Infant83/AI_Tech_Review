@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 22 &emsp; 2026-12-24 &nbsp; · &nbsp; QMOD</p>
 <h1>반응물까지 보정하면 어떤 촉매가 앞설까?</h1><p class="lede">반응기에 넣을 촉매를 하나만 고른다. 계산을 정밀하게 하니 두 후보 모두 전이상태의 에너지가 낮아졌다. 반응물의 에너지도 함께 움직였다면 장벽의 순위는 어떻게 달라질까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-24/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-24/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>22-lab.ipynb</code>에서 회전각을 고친 다음 <code>22-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 촉매 A, B의 기준 장벽은 60, 62다. 반응물과 전이상태의 에너지 보정값은 순서대로 A가 −2, −6이고 B가 −3, −11이다. 단위는 모두 kJ/mol이다. 장벽 차이 D는 A에서 B를 뺀 값이다. 모형 편향은 D에 최대 1.5다. 변분 양자 고유값 계산(VQE)에서 네 구조를 각각 N회 측정할 때 D의 통계 반폭은 2√(4000/N)으로 가정한다. 추정 중심은 고정한다. 120초 중 준비에 25초, 측정당 1 ms를 직렬로 쓴다. 같은 모형의 정확 계산은 8초다.</p><ol><li>두 장벽을 보정하라. 같은 온도와 속도식 전인자를 가정하면 어느 후보의 장벽이 더 낮은가?</li><li>통계 반폭과 편향을 모두 뺀 D의 하한이 양수여야 B를 고른다. 구조당 최소 N은 얼마인가?</li><li>120초에 VQE로 몇 번씩 측정할 수 있을까? 같은 모형의 정확 계산과 비교해 후보를 정하라.</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>행은 A 반응물, A 전이상태, B 반응물, B 전이상태 순이고 p는 모두 1/4이다. 각 보정값이 D에 더해지는 부호까지 반영한 값 u는 +2, −6, −3, +11이다. 실습에서는 kJ/mol 단위의 u를 −12부터 12까지로 잡고 플래그 1의 확률 z = (u + 12)/24로 바꾼다. 0의 기준은 z = 1/2이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>A 반응물</td><td>0.25</td><td>0.58333333</td></tr><tr><th scope="row">1</th><td>A 전이상태</td><td>0.25</td><td>0.25</td></tr><tr><th scope="row">2</th><td>B 반응물</td><td>0.25</td><td>0.375</td></tr><tr><th scope="row">3</th><td>B 전이상태</td><td>0.25</td><td>0.95833333</td></tr></tbody></table>
 <p>0부터 센 1번 행의 각을 복원하라. 전체 플래그 확률 P에서 행당 평균 기여량을 구하고, 네 기여량의 합을 보정 전 D에 더하면 얼마인가?</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>22-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-22/">이전 · 21</a><a href="../dqe-2026-12-26/">다음 · 23</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-24 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

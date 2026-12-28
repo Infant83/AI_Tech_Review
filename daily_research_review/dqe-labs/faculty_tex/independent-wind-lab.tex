@@ -1,0 +1,18 @@
+\chap{03 \quad / \quad Classiq 실습}{어느 행에서 회전이 빠졌을까?}
+\code{tex}의 상위 폴더에서 \code{24-lab.ipynb}를 열어 위에서부터 실행하자. \code{my\_z = None}으로 시작하면 \code{24-lab.qmod}의 행 1이 회전각 0으로 남는다. 이때 행 2와 3에서만 표시가 켜진다. $a$와 $D$가 얼마인지 먼저 예상하자.
+
+\sub{한 행의 회전각을 복원하자}
+\code{None}을 행 1에서 표시가 켜질 조건부확률을 구하는 식으로 바꾸고 그 셀부터 다시 실행한다. 노트북이 회전각을 라디안으로 계산한다. \code{prepare\_state}의 첫 인수는 확률 목록이고 다음 \code{0.0}은 근사 허용치다.\cite{classiq}
+
+아래는 \code{24-solution.qmod}의 완성 모형이다. \code{allocate}로 준비한 표시는 0에서 시작한다. \code{control}은 조건을 만족하는 성분만 회전시킨다. 그림~\ref{f:load}의 $i\ge2$를 여기서는 행 2와 3으로 나눠 썼다.\cite{ctrl}
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=6pt,rulecolor=\color{pale}]
+@solved@
+\end{Verbatim}
+\sub{표시를 몇 번 관측했는가?}
+노트북 5절은 매번 같은 상태를 다시 준비한 것으로 가정해 로컬에서 4,096번 표본을 뽑는다. \code{seed = 29}를 먼저 \code{28}로 바꾸고 같은 셀의 끝에 아래 줄을 덧붙인다. 표시가 1인 횟수 $K$와 두 입찰의 정산액 차이를 원 단위로 출력한다.
+\begin{Verbatim}[fontsize=\small]
+K = sum(v % 2 for v in draws)
+print(K, 280000 * K / shots - 240000)
+\end{Verbatim}
+각 표본은 \code{2*row + flag}로 저장했다. 장치에서 측정할 때에는 출력 변수 이름을 확인해야 한다.\cite{run} 이 실습에는 원격 합성이나 장치 실행이 필요하지 않다.
+\boxtext{검산}{시작 모형의 표시 확률 0.7을 금액으로 바꾸면 $-44$천 원이다. 수정하면 행 1의 조건부확률은 $5/7$이고 행 1과 표시 1을 함께 얻을 확률은 $0.2\times5/7=1/7$이다. \code{24-solution.ipynb}의 계산과 비교하자.}

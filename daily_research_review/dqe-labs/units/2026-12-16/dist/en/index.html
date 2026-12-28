@@ -41,12 +41,13 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 18 &emsp; 2026-12-16 &nbsp; · &nbsp; QMOD</p>
 <h1>Can two spacing fixes take less time than one?</h1><p class="lede">Four patterns must share two lithography masks. Compare the fastest repair with the fewest conflicts, then count assignments that fit a seven-minute repair budget.</p>
-<div class="tools"><a href="../notes.pdf">Korean PDF · 4 pages</a><a href="../resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../../briefings/exercises/2026-12-16/en/">Original exercise ↗</a></div>
+<div class="tools"><a href="../notes.pdf">Korean PDF · 4 pages</a><a href="../resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../../briefings/exercises/2026-12-16/en/">Original exercise ↗</a></div>
+<!-- dqe-kit --><p class="note">Unzip the materials and open <code>start.html</code>. Run <code>18-lab.ipynb</code> in JupyterLab before checking <code>18-solution.ipynb</code>. The notes, notebook text and plots are in Korean.</p><!-- /dqe-kit -->
 <p class="note">35 minutes · Both Korean PDFs start with the problem on p. 1 and solutions on p. 2. For the lab, use pp. 3–4 and the English instructions in the ZIP.</p>
 <h2>What would you measure?</h2><p>Use the original exercise and the encoding table below. The address is a zero-based integer. For row 2, determine the rotation that produces the target conditional probability. Predict how much the total flag probability changes when that rotation is restored.</p>
 <h2>Classiq Qmod lab</h2>
 <p>Prepare each row with probability p. Set z to the probability of measuring flag = 1 given that row. A controlled Y rotation by θ gives z = sin²(θ/2). The contribution of one row is p × z. If p is zero, z is a design value only. Read the named outputs, regardless of how the bit string is printed.</p><table class="lab-row"><thead><tr><th>row</th><th>Binary</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>00</td><td>0.25</td><td>1</td></tr><tr><th scope="row">1</th><td>01</td><td>0.25</td><td>0</td></tr><tr><th scope="row">2</th><td>10</td><td>0.25</td><td>1</td></tr><tr><th scope="row">3</th><td>11</td><td>0.25</td><td>0</td></tr></tbody></table>
-<p>Copy starter.qmod to my.qmod. Replace the zero angle in the branch below with 2 asin(√z) radians. Use at least nine decimal places. Leave the state preparation unchanged.</p>
+<p>Copy 18-lab.qmod to my.qmod. Replace the zero angle in the branch below with 2 asin(√z) radians. Use at least nine decimal places. Leave the state preparation unchanged.</p>
 <p>Save your file, then run the local checker with Python 3.12.</p>
 <pre><code>control (row == 2) { RY(0.0, flag); }
 
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">References · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="Sequence"><a href="../../dqe-2026-12-14/en/">Previous · 17</a><a href="../../dqe-2026-12-18/en/">Next · 19</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · Issue 2026-12-16 · Lesson 2026-12-29<br>
-Independent AI review, offline SDK 1.42.0 model exports and local educational calculations. No cloud synthesis or hardware run.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+Independent AI review, offline SDK 1.42.1 model exports and local educational calculations. No cloud synthesis or hardware run.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 14 &emsp; 2026-12-08 &nbsp; · &nbsp; QMOD</p>
 <h1>더 정밀하게 재면 두 구조가 모두 탈락할까?</h1><p class="lede">라만 스펙트럼에서 피크 두 개를 찾았다. 처음 측정한 간격으로는 두 적층 구조가 모두 가능하다. 피크 위치를 더 정밀하게 재면 다음 증착에 필요한 구조를 하나로 좁힐 수 있을까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-08/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-08/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>14-lab.ipynb</code>에서 회전각을 고친 다음 <code>14-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>파수 단위는 모두 1/cm다. 관측한 두 피크는 386과 409에 있고 각각의 오차 한계는 처음에 ±0.5, 재측정에서 ±0.2다. 중심값은 그대로이고 공통 영점 이동은 두 위치에 똑같이 더해진다. 구조별 대칭 행렬의 두 대각값 a, b와 결합 g는 A에서 (390,406,6), B에서 (386,410,5)다. 예측 간격은 √[(a−b)²+4g²]이고 모형 오차는 간격에 ±2다. 관측과 예측 구간이 끝점만 만나도 후보를 남기며 한 후보만 남을 때 확정한다.</p><ol><li>영점 이동과 피크별 오차가 처음 측정한 간격에 각각 어떤 영향을 주는가?</li><li>구조별 간격과 허용 범위를 계산하라. 처음 측정으로 어떤 후보가 남는가?</li><li>재측정 구간과 예측 구간 사이의 거리를 구하라. 다음 증착에 어느 구조를 적용할까?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>행 0과 1은 첫 관측을 A와 B에 각각 대조하고, 행 2와 3은 재측정을 같은 순서로 대조한다. 네 비교를 같은 비중 p=1/4로 둔다. 구간의 공통점이 있으면 z=1, 없으면 0이다. 플래그 1의 확률은 네 비교 중 후보를 남기는 비율이다. 구조 자체의 존재 확률은 따로 가정하지 않는다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>첫 측정 A</td><td>0.25</td><td>1</td></tr><tr><th scope="row">1</th><td>첫 측정 B</td><td>0.25</td><td>1</td></tr><tr><th scope="row">2</th><td>재측정 A</td><td>0.25</td><td>0</td></tr><tr><th scope="row">3</th><td>재측정 B</td><td>0.25</td><td>0</td></tr></tbody></table>
 <p>0부터 센 행 1의 회전각이 0이다. 이대로 첫 측정에 해당하는 두 행만 보면 어느 구조를 고르게 되는가? 원래 각을 찾아 네 행의 플래그 확률과 첫 측정의 결론을 바로잡아라.</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>14-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-06/">이전 · 13</a><a href="../dqe-2026-12-10/">다음 · 15</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-12-08 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);

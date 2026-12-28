@@ -41,13 +41,14 @@ h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
 <main>
 <p class="kicker">DQE &nbsp; / &nbsp; 08 &emsp; 2026-11-26 &nbsp; · &nbsp; QMOD</p>
 <h1>수요의 97.5%를 채워도 납기를 놓치는 날은?</h1><p class="lede">부품 여덟 상자 중 둘만 빠져도 내일 생산에 차질이 생긴다. 공동 물류 거점이 멈출 때를 대비해 공급사 한 곳을 더 예약하면 평균 부족량은 줄어든다. 여덟 상자를 모두 받는 날도 늘어날까?</p>
-<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-26/">원문 문제 ↗</a></div>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-26/">원문 문제 ↗</a></div>
+<!-- dqe-kit --><p class="note">압축을 풀고 <code>start.html</code>에서 실행 방법을 확인하세요. <code>08-lab.ipynb</code>에서 회전각을 고친 다음 <code>08-solution.ipynb</code>와 비교해 보세요. 설치 전에는 <code>index.html</code>에서 그림과 실행 결과를 볼 수 있습니다.</p><!-- /dqe-kit -->
 <p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
 <h2>어떻게 판단할까?</h2><p>가상 공장이 내일 쓸 8상자를 오늘 예약한다. 공급사별 (상자 수, 만원)은 A(6,12), B(4,9), C(4,11)이다. 각 공급사에는 전량을 주문하거나 주문하지 않는다. 내일은 모두 배송 가능할 확률이 70%, A만 중단될 확률이 20%, 거점을 공유하는 B와 C만 함께 중단될 확률이 10%다. 배송 실패 때도 예약비를 내며 초과분은 가치가 없다. 부족 비용은 상자당 10만원이다. 전량 충족 확률 90% 이상에서 기대 총비용을 최소화한다.</p><ol><li>A가 중단될 때도 8상자를 받으려면 누구에게 주문해야 하는가?</li><li>AB, AC, BC, ABC의 기대 총비용과 전량 충족 확률을 구해 주문을 결정하라.</li><li>BC에 A를 추가하면 평균적으로 수요의 몇 %를 채우는가? 전량 충족 확률도 달라지는가?</li></ol>
 <h2>Classiq Qmod 실습</h2>
 <p>ABC를 예약한다. 모두 배송하거나 A만 멈추면 수요를 전부 채우므로 두 경우를 0번 행으로 합친다. 1번 행은 B와 C의 공동 중단이다. 두 행의 확률 p는 0.9와 0.1이다. 수요 8상자 중 하나를 무작위로 골랐을 때 공급받을 조건부 확률 z는 각 행의 충족량을 8로 나눈 값이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>전량 도착</td><td>0.9</td><td>1</td></tr><tr><th scope="row">1</th><td>공동 중단</td><td>0.1</td><td>0.75</td></tr></tbody></table>
 <p>0부터 센 1번 행의 회전각을 0으로 뒀더니 플래그가 1일 확률이 전량 충족 확률과 같아졌다. 각을 복구한 뒤 두 확률이 얼마나 벌어지는지 설명하라.</p>
-<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<p>08-lab.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
 <pre><code>control (row == 1) { RY(0.0, flag); }
 
 python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
@@ -67,7 +68,7 @@ python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
 <p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
 <nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-24/">이전 · 07</a><a href="../dqe-2026-11-28/">다음 · 09</a></nav></main>
 <footer class="credits">ATRL · AEDAUT · 원호 2026-11-26 · 강의 2026-12-29<br>
-독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+독립 AI 감수와 SDK 1.42.1 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
 <script>
 (()=>{
  const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
