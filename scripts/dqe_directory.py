@@ -1,4 +1,6 @@
 """A single accessible DQE directory for the lecture shelf and offline course."""
+import hashlib
+import json
 from html import escape
 from pathlib import Path
 
@@ -44,7 +46,14 @@ def topic_info(issue_id, language):
             f'<p>{escape(topic.scope[lang])}</p></div>')
 
 
-def directory(rows, language):
+def byline(key, language):
+    topic = TOPICS[key]
+    en = language == "en"
+    app = APPLICATIONS[topic.applications.split()[0]][en]
+    return escape(app + " · " + " · ".join(METHODS[v][en] for v in topic.methods.split()))
+
+
+def controls(rows, language):
     """rows is a chronological sequence of (issue id, complete li element)."""
     en = language == "en"
     selected = [TOPICS[key] for key, _ in rows]
@@ -72,19 +81,11 @@ def directory(rows, language):
         groups.append(f'<details data-field="{area}"><summary><strong>{escape(label[en])}</strong>'
                       f'<span class="dq-num">{count}</span><span class="dq-question">{escape(question[en])}</span></summary>'
                       '<ol class="lecture-units"></ol></details>')
-    dated = []
-    for start in range(0, len(rows), 8):
-        stop = min(start + 8, len(rows))
-        dates = rows[start][0][:10] + " – " + rows[stop - 1][0][:10]
-        marker = " open" if not start else ""
-        units = "".join(unit for _, unit in rows[start:stop])
-        dated.append(f'<details id="part{start+1}"{marker}><summary><strong>{start+1:02}–{stop:02}</strong>　{dates}</summary>'
-                     f'<ol class="lecture-units" start="{start+1}">{units}</ol></details>')
     chips = ""
     if routes:
         chips = (f'<div class="dq-compare"><b>{"Compare cases" if en else "함께 읽기"}</b>'
                  f'{"".join(routes)}</div>')
-    return f"""<div class="dq-directory">
+    return f"""
     <style>{(HERE/'dqe_directory.css').read_text(encoding="utf-8")}</style>
     <div class="dq-panel" hidden>
       <div class="dq-toggle">
@@ -98,7 +99,79 @@ def directory(rows, language):
       <p class="dq-status" role="status" aria-live="polite"></p>
     </div>
     <div class="dq-fields" hidden>{''.join(groups)}<ol class="lecture-units dq-common"></ol></div>
-    <div class="dq-dates">{''.join(dated)}</div>
-    <p class="dq-note">{'Tags identify the methods and models in the original problems. The Qmod labs check selected steps on simulated inputs. They do not measure hardware performance.' if en else '기법·모형 태그는 원문에서 다룬 내용을 가리킵니다. Qmod 실습은 예제의 일부 계산을 검산합니다. 실제 양자 장비의 성능은 측정하지 않았습니다.'}</p>
-    <script>{(HERE/'dqe_directory.js').read_text(encoding="utf-8")}</script>
+    <p class="dq-note">{'Tags identify the methods and models in the original problems. The Qmod labs check selected steps on simulated inputs. They do not measure hardware performance.' if en else '기법·모형 태그는 원문에서 다룬 내용을 가리킵니다. Qmod 실습은 예제의 일부 계산을 검산합니다. 실제 양자 장비의 성능은 측정하지 않았습니다.'}</p>"""
+
+
+def date_groups(rows):
+    dated = []
+    for start in range(0, len(rows), 8):
+        stop = min(start + 8, len(rows))
+        dates = rows[start][0][:10] + " – " + rows[stop - 1][0][:10]
+        marker = " open" if not start else ""
+        units = "".join(unit for _, unit in rows[start:stop])
+        dated.append(f'<details id="part{start+1}"{marker}><summary><strong>{start+1:02}–{stop:02}</strong>　{dates}</summary>'
+                     f'<ol class="lecture-units" start="{start+1}">{units}</ol></details>')
+    return f'<div class="dq-dates">{"".join(dated)}</div>'
+
+
+def deferred_asset(issue_ids, language):
+    """One versioned, same-origin enhancement, only requested on a topic visit."""
+    shell = controls([(key, "") for key in issue_ids], language)
+    info = [topic_info(key, language) for key in issue_ids]
+    # Both HTML fragments come from the same escaped editorial source as the offline copy.
+    body = f"""const root = document.querySelector('#dqe .dq-directory')
+const dates = root.querySelector('.dq-dates')
+const notes = {json.dumps(info, ensure_ascii=False)}
+const rows = [...dates.querySelectorAll('li')]
+if (rows.length !== notes.length) throw Error('DQE directory version mismatch')
+const template = document.createElement('template')
+template.innerHTML = {json.dumps(shell, ensure_ascii=False)}
+rows.forEach((row, i) => {{
+  const node = row.querySelector('.lecture-unit-meta')
+  node.insertAdjacentHTML('afterend', notes[i])
+  node.remove()
+}})
+root.prepend(template.content)
+root.append(root.querySelector('.dq-note'))
+root.querySelector('.dq-launch').remove()
+initDirectory(root)
+""" + (HERE/'dqe_directory.js').read_text(encoding="utf-8")
+    return f"assets/dqe-fields-{language}.js", body
+
+
+def directory(rows, language, *, prefix=None):
+    dates = date_groups(rows)
+    if prefix is None:
+        script = (HERE/'dqe_directory.js').read_text(encoding="utf-8")
+        return (f'<div class="dq-directory">{controls(rows, language)}'
+                f"{dates}<script>{script}\ninitDirectory(document.currentScript.parentElement)</script></div>")
+    en = language == "en"
+    asset, content = deferred_asset([key for key, _ in rows], language)
+    version = hashlib.sha256(content.encode()).hexdigest()[:16]
+    src = escape(prefix + asset + "?v=" + version)
+    buttons = []
+    for key, (label, _) in AREAS.items():
+        count = sum(TOPICS[issue].area == key for issue, _ in rows)
+        if count:
+            buttons.append(f'<a class="lecture-primary" href="#dqe/field={key}">{escape(label[en])} ({count})</a>')
+    return f"""<div class="dq-directory">
+      <div class="dq-launch" hidden>
+        <div class="lecture-actions">{''.join(buttons)}
+          <a class="lecture-primary" href="#dqe/all">{'All fields &amp; tags' if en else '전체 분야와 태그'} →</a></div>
+        <p role="status" hidden>{'Could not load the filters. The links below remain available.' if en else '태그를 불러오지 못했습니다. 아래 날짜순 링크를 이용하세요.'}</p>
+      </div>
+      {dates}
+      <script>
+      (()=>{{
+        const launch=document.querySelector('#dqe .dq-launch')
+        launch.hidden=false
+        function open() {{
+          if(!location.hash.startsWith('#dqe/')) return
+          window.removeEventListener('hashchange',open)
+          import('{src}').catch(()=>{{launch.querySelector('p').hidden=false}})
+        }}
+        window.addEventListener('hashchange',open)
+        open()
+      }})()
+      </script>
     </div>"""

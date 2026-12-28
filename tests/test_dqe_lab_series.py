@@ -7,7 +7,7 @@ import zipfile
 
 from scripts import document_archive_site as archive
 from scripts.dqe_topics import AREAS, TOPICS
-from scripts.dqe_directory import FACETS
+from scripts.dqe_directory import FACETS, deferred_asset
 from scripts.briefing_routes import editorial_paths
 from scripts.reader_engagement_publish import REVIEWED_STUDY_ARCHIVES
 
@@ -74,6 +74,19 @@ class LabSeriesTests(unittest.TestCase):
             self.assertEqual(page.count('class="dq-context"'), 24)
             self.assertEqual(page.count('<select data-key="'), 3)
             self.assertIn("drug efficacy" if lang == "en" else "약효", page)
+
+    def test_field_filter_download_is_optional(self):
+        labs, docs = self.fixtures()
+        ids = sorted(archive.LECTURE_BUNDLES[lab["id"]]["dqe_issue"] for lab in labs)
+        for lang in ("ko", "en"):
+            shelf = archive.render_lectures(docs, "https://example.org/", lang)
+            asset, content = deferred_asset(ids, lang)
+            self.assertIn(asset + "?v=" + hashlib.sha256(content.encode()).hexdigest()[:16], shelf)
+            self.assertEqual(shelf.count('resources.zip" download'), 24)
+            self.assertEqual(shelf.count('href="#dqe/field='), 4)
+            self.assertNotIn('class="dq-panel"', shelf)
+            for key in ids:
+                self.assertIn(TOPICS[key].scope[lang == "en"], content)
 
     def test_reviewed_files_and_registrations(self):
         labs, _ = self.fixtures()

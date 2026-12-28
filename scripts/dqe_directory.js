@@ -1,6 +1,5 @@
 // Keep a single set of lab links, with the server-rendered order as the fallback.
-(() => {
-  const root = document.currentScript.closest('.dq-directory')
+function initDirectory(root) {
   const pick = selector => root.querySelector(selector)
   const all = selector => [...root.querySelectorAll(selector)]
   const en = document.documentElement.lang === 'en'
@@ -84,6 +83,8 @@
       }
     }
     draw()
+    const field = all('[data-field]').find(el => el.dataset.field === params.get('field'))
+    if (field) field.open = true
     const target = link?.node || part
     if (target) {
       const group = target.closest('details')
@@ -93,7 +94,10 @@
     if (switcher && !hash.startsWith('#dqe/')) switcher.setAttribute('href', alt + (hash === '#dqe' ? hash : ''))
     if (hash.startsWith('#dqe/')) {
       if (switcher) switcher.setAttribute('href', alt + hash)
-      panel.scrollIntoView({block:'start'})
+      const focus = field?.querySelector('summary') || pick('[data-view="area"]')
+      focus.focus({preventScroll:true})
+      const destination = field || panel
+      destination.scrollIntoView({block:'start'})
     }
   }
   for (const span of all('.dq-tags span[data-value]')) {
@@ -124,4 +128,4 @@
   panel.hidden = false
   restore()
   window.addEventListener('hashchange', restore)
-})()
+}

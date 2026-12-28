@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 
 try:
     from .dqe_lab_registry import DQE_BUNDLES
-    from .dqe_directory import directory as dqe_directory, topic_info
+    from .dqe_directory import byline, deferred_asset, directory as dqe_directory, topic_info
     from .briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from .archive_documents import project_briefing_documents, briefing_pdf_variants
     from .briefing_routes import BRIEFING_SERIES
@@ -22,7 +22,7 @@ try:
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link, current_source_title
 except ImportError:
     from dqe_lab_registry import DQE_BUNDLES
-    from dqe_directory import directory as dqe_directory, topic_info
+    from dqe_directory import byline, deferred_asset, directory as dqe_directory, topic_info
     from briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from archive_documents import project_briefing_documents, briefing_pdf_variants
     from briefing_routes import BRIEFING_SERIES
@@ -862,7 +862,7 @@ def dqe_lab_issue(spec: dict, documents: list[dict]) -> dict:
     return issue
 
 
-def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, language: str) -> str:
+def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, language: str, *, deferred=False) -> str:
     en = language == "en"
     units = []
     # The release date of a teaching note can be much later than its exercise.
@@ -874,10 +874,11 @@ def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, langua
         exercise = prefix + issue["editorial_en_href" if en else "editorial_href"]
         guide = prefix + doc["study_en_href" if en else "study_href"]
         reader = lecture_reader_href(doc["id"], prefix=prefix, language=language)
+        context = (f'<p class="lecture-unit-meta">{byline(issue["id"], language)}</p>' if deferred
+                   else topic_info(issue["id"], language))
         units.append((issue["id"], f'''<li id="{escape(doc['id'])}">
           <h3><span>{number:02}</span><a href="{escape(guide)}">{escape(doc['title_en' if en else 'title'])}</a></h3>
-          <p class="lecture-unit-summary">{escape(doc['summary_en' if en else 'summary'])}</p>
-          {topic_info(issue["id"], language)}
+          {context}
           <div class="lecture-actions">
             <a class="lecture-primary" href="{escape(guide)}">{'Lab guide' if en else '실습 안내'} →</a>
             <a class="lecture-secondary" href="{escape(prefix + doc['href'])}" hreflang="ko" target="_blank" rel="noopener">{'Korean PDF' if en else '강의 노트 PDF'} ↗</a>
@@ -889,7 +890,7 @@ def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, langua
       <div class="lecture-meta"><span class="lecture-format">Daily Quantum Exercise</span></div>
       <h2 id="dqe-title">{'DQE Labs' if en else 'DQE 실습'}</h2>
       <p class="lecture-summary">{'Choose a field or follow a method across industries. The numbers follow the original issues.' if en else '분야를 펼치거나 태그를 눌러 여러 산업에서 같은 기법을 어떻게 쓰는지 비교하세요. 강의 번호는 원호 날짜순입니다.'}</p>
-      {dqe_directory(units, language)}
+      {dqe_directory(units, language, prefix=prefix if deferred else None)}
     </section>'''
 
 
@@ -974,7 +975,7 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
           {render_lecture_supplements(doc.get('study_supplements', []), prefix, language)}
         </article>''')
     if labs:
-        cards.insert(0, render_dqe_labs(labs, documents, prefix, language))
+        cards.insert(0, render_dqe_labs(labs, documents, prefix, language, deferred=True))
     if not cards:
         cards.append('<p class="lecture-empty">' + ("Lecture notes will appear here when a series is published." if en else "새 렉처 시리즈가 발행되면 이곳에서 공부를 시작할 수 있습니다.") + '</p>')
     return f'''<!doctype html><html lang="{language}"><head>
@@ -1234,6 +1235,12 @@ def publish_archive(archive_dir: Path, site_dir: Path, base_url: str, decorate) 
         shutil.move(str(temporary_root / "briefings"), str(target))
     (site_dir / "archive-manifest.json").write_text(json.dumps({"version": 1, "documents": documents, "external_resources": external_resources}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     assets = site_dir / "assets"
+    issues = sorted(LECTURE_BUNDLES[doc["id"]]["dqe_issue"] for doc in documents
+                    if LECTURE_BUNDLES.get(doc["id"], {}).get("dqe_issue"))
+    if issues:
+        for lang in ("ko", "en"):
+            relative, content = deferred_asset(issues, lang)
+            (site_dir / relative).write_text(content, encoding="utf-8")
     for relative, payload in public_calendar_assets.items():
         (site_dir / relative).write_bytes(payload)
     (assets / "archive.css").write_text(ARCHIVE_CSS.strip() + "\n", encoding="utf-8")
