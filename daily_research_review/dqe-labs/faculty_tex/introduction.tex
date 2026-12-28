@@ -1,0 +1,92 @@
+\thispagestyle{empty}\pdfbookmark[0]{양자계산과 의사결정}{book}
+{\color{lagoon}\large\bfseries DAILY QUANTUM EXERCISE\hfill 01 — 24\par}
+\vspace{3mm}{\color{lagoon}\hrule height 1pt}
+\vspace{15mm}
+{\fontsize{32}{44}\selectfont\bfseries 양자계산과 의사결정\par}
+{\Large\color{soft}모형에서 측정까지, Classiq Qmod 실습 강의노트\par}
+\vspace{12mm}
+{\large 가상 풍력 입찰에서 유리한 쪽을 고를 확률은 99\%가 넘는다.\\
+두 입찰의 금액 차이도 믿을 수 있을까?\par}
+\vspace{5mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x in {0,25,50,75,100}{
+  \draw[cloud] (\x,0)--(\x,36);
+  \node[below,text=soft,font=\small] at (\x,-1){\x\%};}
+\foreach \y/\value/\name in {26/99.42/입찰 선택,10/78.69/금액 정밀도}{
+  \node[anchor=east] at (-3,\y){\name};
+  \fill[lagoon] (0,\y-3) rectangle (\value,\y+3);
+  \node[right] at (103,\y){\bfseries\value\%};}
+\draw[deep,thick,dashed] (95,0)--(95,36);
+\node[above,text=deep] at (95,36){목표 95\%};
+\end{tikzpicture}
+\end{center}
+{\small\color{soft}제24강의 가상 입찰을 4,096번 독립 측정한 한 묶음으로 평가한다. 위 막대는 유리한 입찰을 고를 확률이고 아래 막대는 기대 정산액 차이의 오차가 2천 원 이내일 확률이다. 두 값 모두 이항분포로 계산했다.\par}
+\vspace{8mm}
+한 번 측정하면 선택한 행 번호와 표시 비트 하나가 나온다. 이 두 값으로 얼마를 입찰할지 결정하려면, 어느 행을 얼마나 자주 뽑았는지와 그 행에서 표시가 켜질 확률을 먼저 알아야 한다. 마지막에는 확률을 다시 원화로 바꾸고 마감까지 따져야 한다.
+
+이 책의 스물네 강의는 배송과 에너지, 금융, 화학과 소재, 제조 현장의 문제를 다룬다. 종이에 적은 판단을 회로가 재현하는지 확인한 뒤, 조건을 바꾸어 처음 내린 판단이 유지되는 경계를 찾는다.
+\vfill
+{\color{pale}\hrule height 1pt}\medskip
+{\bfseries Agentic Tech Review Letters \hfill 2026.12.29\par}
+{\small\color{soft}ATRL 편집부 \enspace / \enspace AEDAUT \hfill 대학 강의용 한국어판\par}
+\newpage
+\pdfbookmark[0]{차례}{contents}
+\shorttitle{2026.11.14 \enspace — \enspace 12.28}{차례}
+번호를 누르면 해당 강의의 문제로 이동한다. 날짜는 원문 DQE의 발표일이다.\par
+\medskip
+{\small\color{soft}\makebox[11mm][l]{강}\makebox[113mm][l]{주제}\makebox[21mm][l]{월.일}\hfill 쪽\par}
+{\color{lagoon}\hrule height .8pt}\smallskip
+{\setlength\parskip{5.4pt}\input{contents}\par}
+\bottomref{준비 과정 \quad \hyperref[setup]{3쪽 \enspace 확률과 회전}\qquad\hyperref[practice]{4쪽 \enspace Qmod 실습 안내}}
+\newpage
+\phantomsection\label{setup}\pdfbookmark[0]{확률과 회전}{prep}
+\shorttitle{준비 과정 \quad / \quad 수식}{한 번의 측정에서 무엇을 읽는가?}
+조건부확률과 벡터의 길이, 기초 선형대수를 아는 독자를 위한 과정이다. 행 번호를 $i$, 그 행을 얻을 확률을 $p_i$라 하자. 주소 레지스터의 서로 다른 기저 상태는 직교한다. 표시 큐비트인 플래그는 $\ket{0}$에서 시작한다.
+\[
+\ket{\psi_0}=\sum_i\sqrt{p_i}\ket{i}\ket{0},\qquad \sum_i p_i=1.
+\]
+\sub{회전각을 두 배로 정하는 이유}
+$Y$축 회전의 첫 열을 읽으면 $\ket{0}$이 어디로 가는지 알 수 있다.
+\[
+R_y(\theta)=\begin{pmatrix}\cos(\theta/2)&-\sin(\theta/2)\\ \sin(\theta/2)&\cos(\theta/2)\end{pmatrix},\qquad
+R_y(\theta)\ket0=\cos(\theta/2)\ket0+\sin(\theta/2)\ket1.
+\]
+행마다 $0\le z_i\le1$을 정하고 회전각을 $\theta_i=2\arcsin\sqrt{z_i}$로 둔다. 표시 1의 진폭을 제곱하면 $z_i$가 된다. 행을 먼저 측정할 필요 없이 해당 행의 성분에만 회전을 걸면
+\[
+\ket\psi=\sum_i\sqrt{p_i}\ket{i}
+\left(\sqrt{1-z_i}\ket0+\sqrt{z_i}\ket1\right).
+\]
+\sub{세 가지 분모}
+표시를 $F$라 하자. 특정 행 안에서의 비율, 전체에서 그 행과 표시를 함께 얻는 비율, 전체에서 표시만 보는 비율은 차례로 다음과 같다.
+\begin{align*}
+\Pr(F=1\mid i)&=z_i\quad(p_i>0),\\
+\Pr(i,F=1)&=p_i z_i,\\
+a=\Pr(F=1)&=\sum_i p_i z_i.
+\end{align*}
+서로 다른 행의 내적이 0이므로 확률을 더할 수 있다. $p_i=0$인 행은 회전각을 바꿔도 합에 기여하지 않는다. $a>0$이고 표시된 결과만 남기면 그중 행 $i$의 비중은 $p_i z_i/a$이다.
+\boxtext{단위 복원}{금액 $d_i$가 $L$ 이상 $U$ 이하이고 $U>L$이면 $z_i=(d_i-L)/(U-L)$로 옮겨 담을 수 있다. 평균 금액은 $L+(U-L)a$이다. $a$의 오차도 같은 폭 $U-L$을 곱해야 금액 오차가 된다.}
+\newpage
+\phantomsection\label{practice}\pdfbookmark[0]{Qmod 실습 안내}{labs}
+\shorttitle{준비 과정 \quad / \quad 실습}{계산한 확률과 회로를 대조하는 법}
+강의마다 첫 쪽의 손계산과 토론을 마친 다음 풀이를 읽는다. 실습용 노트북을 먼저 열고 셀을 위에서 아래로 실행한다. 바꾼 값과 판단을 적은 뒤 해설용 노트북을 열어 비교한다. 마지막 24강은 표본을 뽑는 실험과 진폭 추정의 이론을 따로 다룬다.
+\sub{두 행으로 시작하기}
+어느 행을 뽑아도 표시가 켜질 수 있다. 첫 행의 확률은 $1/4$, 둘째 행은 $3/4$이다. 첫 행에서 항상 표시하고 둘째 행에서 절반만 표시하는 코드를 읽어 보자.
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=6pt,rulecolor=\color{pale}]
+qfunc main(output row: qnum<1>, output flag: qbit) {
+  prepare_state([0.25, 0.75], 0.0, row);
+  allocate(flag);
+  control (row == 0) { RY(pi, flag); }
+  control (row == 1) { RY(pi / 2, flag); }
+}
+\end{Verbatim}
+\code{prepare\_state}의 첫 인수는 행 확률 목록이고 둘째 인수는 허용 오차다. \code{allocate}로 준비한 플래그에 \code{control} 조건을 만족하는 회전을 건다. 행은 0부터 세고 회전각 단위는 라디안이다.
+\[
+a=\frac14\sin^2\frac{\pi}{2}+\frac34\sin^2\frac{\pi}{4}=\frac58,\qquad
+\Pr(i=1\mid F=1)=\frac{3/8}{5/8}=\frac35.
+\]
+\sub{한 줄을 고치고 점검하기}
+시작 모형은 한 행의 회전각을 0으로 두었다. 해당 행이 차지할 결합확률을 손으로 구하면 변경 전후의 전체 확률 차이를 예측할 수 있다. 표는 읽기 쉽게 반올림했다. 회전각과 합계는 반올림 전 값으로 계산한다. 표본으로 확인할 때는 출력 변수 \code{row}와 \code{flag}를 구분하고 시행 횟수도 함께 적는다.
+\boxtext{검산 범위}{이 책의 그림과 표는 강의별 교육용 모형의 계산값이다. 준비된 행과 회전을 검사하는 과정에는 원문 알고리즘 전체의 구현, 원격 회로 합성이나 실제 장치 실행이 포함되지 않는다.}
+\bottomref{실습 자료 \quad Classiq SDK 1.42.1 \enspace / \enspace 기존 강의 모형의 작성 버전은 1.42.0이다.\\
+공통 문헌 \quad \hyperref[f:load]{제24강 상태 준비} 및 권말 자료 [2]--[5]. 1–23강은 원문 링크를, 24강은 동봉한 원문 경로를 표기했다.}

@@ -1,0 +1,61 @@
+\begingroup\raggedright\setlength\rightskip{0pt plus 4em}
+\clearpage\renewcommand\unitname{@n@강 \quad @concept@}
+\phantomsection\label{ch@n@}\pdfbookmark[0]{@n@강 @concept@}{lecture@n@}
+\shorttitle{@n@강 \quad / \quad 문제와 가정}{@title@}
+@hook@
+\boxtext{학습 목표}{@goal@}
+\sub{문제의 조건}
+@given@
+\sub{계산과 토론}
+\begin{enumerate}
+@tasks@
+\end{enumerate}
+\sub{조건을 바꾼다면}
+@extension@
+\sub{나의 판단과 근거}
+{\small\color{soft}결정에 쓴 값과 단위, 그 결정을 바꿀 수 있는 조건을 함께 적는다.\par}
+\medskip{\color{pale}\hrule\vspace{10mm}\hrule\vspace{10mm}\hrule\vspace{10mm}\hrule\vspace{10mm}\hrule\vspace{10mm}\hrule}
+\bottomref{@source@\par @locator@\par
+\textbf{실습}\enspace\code{notebooks/@n@/@n@-lab.ipynb}\qquad
+\textbf{해설}\enspace\code{@n@-solution.ipynb}}
+\newpage
+\shorttitle{@n@강 \quad / \quad 풀이}{@concept@}
+@derive@
+\[
+\begin{aligned}
+@math@
+\end{aligned}
+\]
+\begin{center}
+\input{figures/@n@}
+\cf{plot@n@}{@caption@}
+\end{center}
+\boxtext{판단}{@choice@}
+\sub{Qmod 실습에 앞서}
+@labtask@
+\newpage
+\shorttitle{@n@강 \quad / \quad Classiq Qmod}{@concept@}
+\sub{행과 플래그의 의미}
+@encoding@
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}clrrrr@{}}
+\toprule 행 $i$ & 대상 & $p_i$ & $z_i$ & $\theta_i$ (rad) & $p_i z_i$\\
+\midrule
+@rows@
+\bottomrule
+\end{tabular*}
+\end{center}
+{\footnotesize\color{soft}별표는 시작 모형에서 고칠 행이다. 위 값은 복원한 모형을 반올림해 표시했다. @zero@\par}
+\sub{코드와 독립 검산}
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=5pt,rulecolor=\color{pale}]
+control (row == @fix@) { RY(@exact@, flag); }
+\end{Verbatim}
+\[
+a_{\rm start}+p_{@fix@}\sin^2(\theta_{@fix@}/2)=a_{\rm full}
+\qquad\big(@before@+@delta@\simeq @after@\big).
+\]
+@labanswer@
+\sub{조건을 바꾼 문제의 풀이}
+@solution@
+\boxtext{해석의 한계}{@limit@}
+\clearpage\endgroup

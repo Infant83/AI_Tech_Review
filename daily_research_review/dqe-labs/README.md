@@ -54,3 +54,33 @@
 - Python 3.12와 Classiq SDK 1.42.0에서 `python3 export_labs.py`를 실행한다. 결과는 각 강의의 lab 폴더에 생성된다. 인증, 원격 합성, 실장비 실행은 포함하지 않는다. 각 ZIP의 sdk.py는 SDK로 두 파일을 다시 생성한다. check.py는 고정된 예제의 숫자 회전각만 검사한다. model.py와 check.py는 SDK 없이 실행할 수 있다.
 - ReportLab, 나눔고딕 Regular·Bold·ExtraBold, DejaVu Sans와 Mono를 준비하고 `python3 pages.py`와 `python3 guide.py`를 차례로 실행한다. 폰트 폴더는 DQE_KO_FONTS와 DQE_LATIN_FONTS로 지정할 수 있다. 첫 번째 그림은 각 모형의 원자료, 두 번째 그림은 시작 파일과 수정 파일의 기댓값 비교다. 강의 번호를 인수로 줘 개별 재생성할 수 있다. 24강은 [이전 제작 도구](../2026-12-28_dqe-lecture-wind/README.md)를 따른다.
 - 배포할 PDF와 실습 파일은 전면 렌더와 압축 해제, 로컬 계산과 해시 대조 후 별도 등록한다. [검산 기록](artifacts/checks.json)과 [모델 기록](artifacts/ai-model-provenance.json)은 과학적 검토와 소프트웨어 검증의 범위를 나타낸다. 웹 공개 여부는 별도 배포 검사로 판단한다.
+
+## 대학 강의판 제작과 검수
+
+이 판은 첫 24강에 대한 별도 강의판이다. 원호를 날짜순으로 매핑한 뒤 응용·기법·현장 판단 태그로 탐색한다. 구판 106쪽과 독립적으로 조판한다. 후속 강의를 추가할 때에는 원호와 정정 관계를 확인하고 범위와 개수, 목차와 쪽 번호, 표와 증명 사례, 검증 기록을 함께 갱신한다.
+
+1. QARL에서 원호와 근거가 뒷받침하는 주장, 가정과 한계를 분리한다. 학습 목표에 맞게 학생이 직접 결정할 질문을 쓰고 예상 오개념과 검산 질문, 원문의 위치를 teaching.json에 남긴다. 다른 검토자는 원문부터 별도 계산한다. 질문의 분모, 부호, 단위, 동점 처리, 확률 0, 반올림 시점과 해설 선노출을 살핀다.
+2. 매 개정 시 PyPI의 [공식 SDK 배포 정보](https://pypi.org/pypi/classiq/json)에서 최신 정식 비철회판과 Python 호환성을 확인한다. 실제 새 환경에 설치하고 Classiq의 상태 준비, 제어문과 모델 내보내기 문서에 비춰 코드를 다시 점검한다. 사용한 버전을 university/requirements.txt에 고정한다. 과거 판본의 기록은 보존한다.
+3. [형식 검증 안내](formal/README.md)에 따라 명제를 점검하고 Lean과 Rocq를 각각 실행한다. 합격한 새 기록을 기존 기록과 대조하고 새 판의 formal/review.json에 반영한다. 양쪽의 거짓 대조 거부, 공리, 증명한 범위와 입력 해시를 확인한다. 지수함수 반올림과 물리·산업 모형의 타당성은 별도 근거가 필요하다.
+4. 대학 강의용 TeX에서는 문제, 근거, 도식의 축과 단위, 검산, 응용의 한계가 이어져야 한다. XeLaTeX 두 번 실행 후 전 쪽을 렌더한다. PDF의 차례·책갈피·글꼴·링크·개인정보·첨부·자동 실행 및 원호 파일을 확인한다. 교재와 각 노트북에서 행의 순서, 회전각과 해석이 일치하는지 검토한다.
+5. 노트북은 새 커널에서 실행한다. 학생용에서는 최초 실행, 오답과 정답 입력 후 재실행을 확인한다. 해설용에서는 도메인 식과 행별 기여분을 검산한다. Qmod의 주소와 회전, 도표, 실제 단위로 돌아오는 환산식까지 대조한다. 수정한 항목의 검사를 다시 수행한다. 검수 파일은 공개 폴더 밖에 둔다.
+6. 조립 후 압축파일의 CRC, 해시, 설치와 실행, 한영 목차와 모바일, 미리보기와 내려받기를 점검한다. 공개 후보는 별도로 게시 절차에 따라 검증한다. 원호, 이전 판본과 새 강의판의 공개 여부를 구분한다.
+
+### 재현 명령
+
+이 폴더에서 새 출력 폴더 OUT과 비공개 검수 폴더 QA를 절대경로로 지정한다. REVIEWED는 원호마다 issue와 issue_sha256을 담은 기존 검수 목록 JSON이다. PDF_SHA는 렌더와 검수를 끝낸 PDF의 SHA-256이다. Python 3.12 가상환경을 활성화하고 python3와 Jupyter의 python3 커널이 같은 환경인지 확인한다. 조판 도구와 증명기는 별도 설치한다.
+
+```sh
+python3 -m pip install -r university/requirements.txt
+SDK=$(python3 -c 'from importlib.metadata import version; print(version("classiq"))')
+python3 faculty_tex/generate.py --out "$OUT/tex"
+mkdir -p "$QA/tex"
+(cd "$OUT/tex" && xelatex -output-directory="$QA/tex" -no-shell-escape -halt-on-error main.tex && xelatex -output-directory="$QA/tex" -no-shell-escape -halt-on-error main.tex)
+cp "$QA/tex/main.pdf" "$OUT/tex/main.pdf"
+python3 faculty_notebooks.py "$OUT/notebooks" --sdk-version "$SDK"
+python3 run_notebooks.py "$OUT/notebooks" --proof "$QA/executed" --version "$SDK"
+python3 -B -m unittest discover -s ../../tests -p 'test_dqe_university.py'
+python3 university_edition.py "$OUT" --evidence "$QA/executed" --reviewed "$REVIEWED" --tex-sha256 "$PDF_SHA"
+```
+
+TeX 보조 파일과 로그는 검수 폴더에 보관한다. 강의판에는 원고와 검수한 PDF를 담는다. 모든 검사가 끝나기 전에는 이전 배포 파일을 덮어쓰지 않는다. 설치와 수업 진행은 [학생 안내](university/README.md)를 따른다.
