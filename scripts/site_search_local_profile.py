@@ -8,7 +8,7 @@ import hashlib,json
 from pathlib import Path
 
 PROFILE = "main-four-binary-local-byte-v1"
-PROFILE_MANIFEST_SHA256 = "51bc97cf6a52964a2624f99468b93723792ba0648c0281dd525e8c64a872c41c"
+PROFILE_MANIFEST_SHA256 = "55b8f21b9fdb38976d385f24ec91a0955d07f80246ae8b3843d97849242dd69c"
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLLER = "site-search-v7-local.js"
 RUNTIME = "site-search-runtime-v7-local.js"

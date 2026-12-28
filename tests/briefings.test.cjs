@@ -215,6 +215,7 @@ test('v2 retains one issue with both native PDF actions in current-language orde
     assert.equal(h.ids['briefing-list'].children.length,12);
     const pair=data.pdf_pairs[0], row=h.ids['briefing-list'].children.find(item=>item.dataset.id===pair.id), language=en?'en':'ko', other=en?'ko':'en';
     const actions=row.children[2].querySelectorAll('a');
+    assert.equal(row.children[2].children[0].textContent,en?'English PDF · Korean PDF':'한국어 PDF · 영어 PDF');
     assert.deepEqual(actions.map(link=>link.href),[pair[language],pair[language],pair[other],pair[other]].map(href=>h.descriptor.prefix+href));
     assert.match(actions[0].textContent,en?/Read English PDF/:/한국어 PDF 읽기/);
     assert.equal(actions[0].target,'_blank');assert.equal(actions[0].rel,'noopener');assert.equal(actions[1].attrs.download,'');
@@ -226,6 +227,7 @@ test('v2 retains one issue with both native PDF actions in current-language orde
     assert.equal(h.ids['briefing-list'].children.length,24);
     const older=data.pdf_pairs[1], later=h.ids['briefing-list'].children.find(item=>item.dataset.id===older.id);
     assert(later);assert(later.querySelectorAll('a').some(link=>link.href===h.descriptor.prefix+older.en));
+    assert.equal(later.children[2].children[0].textContent,en?'English PDF · Korean PDF':'한국어 PDF · 영어 PDF');
     const input=h.ids['briefing-search'];input.value='English 22';input.dispatch('input');
     // Search also matches the two original issues dated February 22. Those
     // separate issues remain visible alongside the single paired parent.
@@ -260,6 +262,7 @@ test('v2 rejects invalid sparse pairs without replacing SSR, including v1 downgr
 test('English deferred singleton names the actual Korean PDF in list and detail',async()=>{
   const h=harness({en:true,query:'?month=2024-02&date=2024-02-29'});
   await settle(()=>h.ids['briefing-count'].textContent!=='SSR count');
+  assert.equal(h.ids['briefing-list'].children[0].children[2].children[0].textContent,'Korean PDF');
   assert.match(h.ids['briefing-list'].textContent,/Read Korean PDF/);assert.match(h.ids['briefing-list'].textContent,/Download Korean PDF/);
   assert.match(h.ids['briefing-day-content'].textContent,/Read Korean PDF/);assert.match(h.ids['briefing-day-content'].textContent,/Download Korean PDF/);
   assert.doesNotMatch(h.ids['briefing-day-content'].textContent,/Read English PDF/);

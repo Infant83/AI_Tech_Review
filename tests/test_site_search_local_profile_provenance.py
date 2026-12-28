@@ -89,7 +89,7 @@ class IndependentProfileProvenanceBoundariesV3(unittest.TestCase):
             cls.original[relative] = raw
         cls.record_raw = cls.original[PROFILE_RECORD]
         cls.record = json.loads(cls.record_raw)
-        if digest(cls.record_raw) != "51bc97cf6a52964a2624f99468b93723792ba0648c0281dd525e8c64a872c41c":
+        if digest(cls.record_raw) != "55b8f21b9fdb38976d385f24ec91a0955d07f80246ae8b3843d97849242dd69c":
             raise AssertionError("Untouched raw profile manifest differs from the independent accepted pin")
         files = cls.module.profile_assets(repo_root=cls.fixture)
         observed = {name: digest(raw) for name, raw in files.items()}
