@@ -309,7 +309,9 @@ def render_briefings(documents: list[dict], base_url: str, language: str = "ko",
         series = {"weekly-review": "Weekly review" if en else "주간 브리핑",
                   "daily-research": "Daily Research Brief", "daily-quantum": "Daily Quantum Brief",
                   "daily-quantum-exercise": "Daily Quantum Exercise"}[doc["series"]]
-        pdf_language = ({"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"})[doc["language"]]
+        pdf_language = " · ".join(
+            ({"ko": "Korean PDF", "en": "English PDF"} if en else {"ko": "한국어 PDF", "en": "영어 PDF"})[variant["language"]]
+            for variant in _pdf_variants(doc, language))
         reading = briefing_reading_href(doc, language)
         editorial_action = (f'<a href="{escape(reading)}">{"Read briefing" if en else "브리핑 읽기"} →</a>' if briefing_has_editorial(doc, language) else "")
         pdf_actions = _pdf_actions(doc, language)

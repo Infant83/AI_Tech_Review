@@ -299,7 +299,9 @@ class BriefingSiteTests(unittest.TestCase):
                         self.assertIn(f'href="{descriptor["prefix"]}{href}" download', detail)
                     calendar = briefing_site.render_calendar([parent, child], "2024-02", language)
                     self.assertIn(f'href="{preferred}"', calendar)
-            self.assertIn("Read Korean PDF", briefing_site.render_briefings([extra], BASE_URL, "en"))
+            singleton = briefing_site.render_briefings([extra], BASE_URL, "en")
+            self.assertIn('<div class="briefing-row-actions"><span>Korean PDF</span>', singleton)
+            self.assertIn("Read Korean PDF", singleton)
             self.assertIn("Download Korean PDF", briefing_site.render_detail([extra], "en"))
 
     def test_pair_descriptor_refuses_sparse_shape_or_binding_changes(self):
@@ -362,6 +364,8 @@ class BriefingSiteTests(unittest.TestCase):
                 self.assertEqual(re.findall(r'class="briefing-row" data-id="([^"]+)"', page), [parent["id"]])
                 card = re.search(r'<article class="briefing-row".*?</article>', page, re.S).group(0)
                 actions = card.split('<div class="briefing-row-actions">', 1)[1]
+                expected_badge = "English PDF · Korean PDF" if language == "en" else "한국어 PDF · 영어 PDF"
+                self.assertTrue(actions.startswith(f"<span>{expected_badge}</span>"))
                 first, second = variants[language], variants["en" if language == "ko" else "ko"]
                 self.assertLess(actions.index(first), actions.index(second))
                 for href in variants.values():
