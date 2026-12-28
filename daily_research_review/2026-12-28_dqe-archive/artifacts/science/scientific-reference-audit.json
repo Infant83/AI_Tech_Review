@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "document_id": "2026-12-28-daily-quantum-exercise",
+  "issue_date": "2026-12-28",
+  "editorial_evidence_date": "2026-12-28",
+  "review_role": "AEDAUT independent scientific and reference review. ADOPT handles publication checks.",
+  "source_exercise_scope": "Read the complete two-page exercise and inspected the supplied page renders. Page 1 contains the joint scenarios and four questions. Page 2 gives the settlement table, sensitivity analysis, probability encoding, timing and source notes. Both source links point to the papers checked below.",
+  "scientific_numerical_erratum_required": false,
+  "synthetic_inputs": "One hour, either 4 or 6 MWh, full acceptance, risk neutrality and no additional costs. Each row jointly specifies generation and shortfall price. The accuracy target concerns the difference in expected net settlements. The 4 s deadline applies to the entire decision. Classical time, per-iteration time and combined overhead are assumptions.",
+  "reference_style": {
+    "guidance": "REFERENCE_STYLE.md, APS Style Basics, References and subsidiary remarks, and the November 2026 edition served by the APS Journals Style Guide for Authors link. See Secs. II.G.2(a) and II.S.1–5, 7, 8 and 10.",
+    "urls": [
+      "https://journals.aps.org/authors/style-basics",
+      "https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf"
+    ],
+    "checks": "First-use order, common numbering, titles, authors, editors, publication identifiers, links to the actual equations and institutional documentation. The PDF keeps its original unnumbered source notes."
+  },
+  "references": [
+    {
+      "number": 1,
+      "pdf_number": null,
+      "pdf_location": "Page 2, Pinson (2013).",
+      "pdf_url": "https://backend.orbit.dtu.dk/ws/files/61111946/pinson13_windstat.pdf",
+      "citation": "P. Pinson, Wind energy: Forecasting challenges for its operational management, Stat. Sci. 28, 564 (2013).",
+      "url": "https://doi.org/10.1214/13-STS445",
+      "doi": "10.1214/13-STS445",
+      "entry": "https://api.crossref.org/works/10.1214/13-STS445",
+      "read_source": "https://arxiv.org/pdf/1312.6471#page=9",
+      "actual_read_scope": "Section 3.1 in the DTU manuscript linked by the worksheet, PDF pages 12–14. Compared Eqs. (3.3)–(3.7) to the Statistical Science reprint, arXiv:1312.6471v1, PDF page 9. Crossref confirms the title, author, volume 28, pages 564–585 and year 2013.",
+      "directly_supported_claim": "The imbalance cost depends on the direction of the imbalance. For a price taker using forecast unit costs in the simplified setting, the optimal day-ahead offer corresponds to a forecast quantile.",
+      "scope_limit": "The exercise uses a hypothetical joint distribution of generation and shortfall price with two bid choices. Its recommendation follows from computing both expectations directly. Pinson supplies the market context."
+    },
+    {
+      "number": 2,
+      "pdf_number": null,
+      "citation": "IBM, RYGate, IBM Quantum Documentation (accessed 28 December 2026).",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate",
+      "actual_read_scope": "Qiskit API reference labeled latest version, class RYGate, Matrix representation.",
+      "directly_supported_claim": "The first column of RY(theta) gives the amplitudes cos(theta/2) and sin(theta/2) for input zero. The angle 2 arcsin(√z) therefore gives probability z for a flag value of one.",
+      "scope_limit": "The controlled rotations, probability weights and affine transform are the exercise’s construction. No Qiskit execution or hardware timings were used."
+    },
+    {
+      "number": 3,
+      "pdf_number": null,
+      "pdf_location": "Page 2, Brassard et al. (2000).",
+      "pdf_url": "https://arxiv.org/pdf/quant-ph/0005055",
+      "citation": "G. Brassard, P. Høyer, M. Mosca, and A. Tapp, Quantum amplitude amplification and estimation, in Quantum Computation and Information, edited by S. J. Lomonaco, Jr., and H. E. Brandt, Contemp. Math. Vol. 305 (American Mathematical Society, Providence, RI, 2002), pp. 53–74.",
+      "url": "https://doi.org/10.1090/conm/305/05215",
+      "doi": "10.1090/conm/305/05215",
+      "entry": "https://api.crossref.org/works/10.1090/conm/305/05215",
+      "volume_entry": "https://api.crossref.org/works/10.1090/conm/305",
+      "read_source": "https://arxiv.org/pdf/quant-ph/0005055#page=19",
+      "actual_read_scope": "Read Est Amp in Section 4, Fig. 1, Theorem 12 and its proof on PDF pages 18–20 of arXiv:quant-ph/0005055v1 (2000). Checked the 2002 chapter and the edited volume against their Crossref records. The deposited volume title and two editors govern the publication citation.",
+      "directly_supported_claim": "With k=1 the ideal algorithm gives absolute error at most 2π√(a(1−a))/M + π²/M² with probability at least 8/π². The circuit uses a superposition of powers of the Grover iterate.",
+      "scope_limit": "For M=512 the binary powers sum to 511 controlled applications of Q. The theorem counts oracle evaluations using a different convention. The seven-run aggregation and execution times come from the exercise. The binomial evaluation is an editorial calculation."
+    }
+  ],
+  "supplementary_source_checks": [],
+  "figure_review": {
+    "procedure": "Run python3 verify_exercise.py --pdf ../../dist/2026-12-28-daily-quantum-exercise.pdf with PyMuPDF. The calculations alone require only the Python standard library.",
+    "tool": "PyMuPDF 1.26.4",
+    "figure_1": "At 25 points per MWh from x=150 points, the bars span 50, 100, 150 and 200 points. Dashed markers at x=250 and x=300 match 4 and 6 MWh. Each row’s probability, generation, price and corresponding pair of settlements on page 2 agree with the script."
+  },
+  "interpretive_supplements": [
+    "With d defined as S6−S4 the four differences in thousand KRW are −240, −40, 40 and 40. The expected settlements are 292 and 288. A single price of 90 changes them to 310 and 320. The price conditional on the rows requiring the additional purchase is originally 340/3.",
+    "Moving probability u from the 2 MWh row to the 8 MWh row changes D to −4 + 280u. The feasible tie at u=1/70 corresponds to 10/7 percentage points.",
+    "The extra card experiment exchanges prices on two equal masses of 0.1. Both original marginals are preserved. At 8 MWh, 0.1 now carries price 180 and 0.3 carries price 80. The 2 MWh row carries price 80. The new expected settlements are 312 and 328, giving D=16. This experiment differs from replacing every price with 90 or moving probability between two fixed rows.",
+    "Two address qubits and one flag encode a=59/70. The recovered difference is 280a−240 in thousand KRW. An absolute error at most 0.0062 in a gives a monetary error at most 1,736 KRW.",
+    "Since 2√(a(1−a)) ≤ 1, the ideal error bound at M=512 is at most π/512 + (π/512)², about 0.00617357. At least four hits suffice to put the median in the interval. With independent runs, the probability of this increasing event is minimized at the common single-run floor of 8/π². Summing the binomial probabilities from four through seven gives a lower bound of about 97.24%. This supports the stipulated 96% floor under ideal assumptions.",
+    "Nine phase qubits correspond to 512 grid points. The 3,577 serial controlled iterations plus 1,200 ms of overhead take 4,777 ms at 1 ms per iteration. Exact summation takes 60 ms under the stated assumptions. The threshold is 2,800/3,577 ms per iteration. Using 0.783 ms literally takes 4,000.791 ms."
+  ],
+  "calculation_scope": "Independent classical verification with exact fractions for the scenarios, both revenue decompositions, the equal-mass exchange, the transfer and the timing boundary. The flag rotation is also checked numerically. Machin’s formula with alternating-series enclosures brackets π. Exact binomial sums agree with explicit enumeration of all 128 outcome patterns. The editor’s separate calculation agrees. Testing realized revenue and on-time decisions on held-out historical hours is a proposal. No QPU or market run was performed.",
+  "related_reading": [
+    {
+      "source": "../../../../archive/files/2026-12-16-classiq-qae-l032-notes-ko.pdf",
+      "selected_scope": "Classiq QAE study notes, Lecture 32, PDF page 5, printed page 4, Eqs. (3.1)–(3.4).",
+      "connection": "Distribution preparation uses square-root amplitudes. Conditional RY rotations load the scaled payoff. The numerical example in the lecture differs from these bids."
+    },
+    {
+      "ko_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_ko.md",
+      "en_source": "../../../../2026-11-24_quantum-algorithms-principles-applications/reports/review_en.md",
+      "selected_scope": "Grover and QAE discussion in both languages, including the QAE paragraph and cost comparison.",
+      "connection": "State preparation and its inverse enter the estimation of success probability. Loading and coherent depth matter for comparing algorithms."
+    }
+  ],
+  "formal_review": {
+    "status": "PROVED_FOR_SPEC",
+    "tool": "QARL integer checker",
+    "scope": "Nonnegative rational iteration times meet the deadline exactly through 400/511 ms. Rational transfers from 0 through 1/10 give a negative, zero or positive settlement difference on the respective sides of 1/70 and at the tie. Rational errors up to 0.0062 map to at most 1,736 KRW. At least four hits among seven leave at most three estimates on either side of the target interval.",
+    "assumptions": "All denominators are positive. The first six claims encode rational comparisons by clearing denominators. Here k is a free positive denominator and is unrelated to k in the cited QAE theorem. The last two claims partition the same seven estimates into three disjoint counts.",
+    "integer_claims": [
+      {
+        "id": "C001",
+        "theorem": "qarl_dqe_deadline_cap",
+        "statement": "Meeting the deadline requires n ≤ k.",
+        "limits": "All nonnegative rational iteration times t = (400/511)(n/k) ms, n ≥ 0, k > 0. Multiplication of 1200 + 3577 t ≤ 4000 by k/400 gives 3k + 7n ≤ 10k.",
+        "formula": {
+          "assume": [
+            "0 <= n",
+            "0 < k",
+            "k + k + k + n + n + n + n + n + n + n <= k + k + k + k + k + k + k + k + k + k"
+          ],
+          "claim": "n <= k",
+          "counterclaim": "n < k",
+          "variables": [
+            "n",
+            "k"
+          ],
+          "witness": {
+            "k": 1,
+            "n": 1
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C002",
+        "theorem": "qarl_dqe_deadline_fit",
+        "statement": "The deadline is met whenever n ≤ k.",
+        "limits": "All nonnegative rational iteration times t = (400/511)(n/k) ms, n ≥ 0, k > 0. Multiplication of 1200 + 3577 t ≤ 4000 by k/400 gives 3k + 7n ≤ 10k.",
+        "formula": {
+          "assume": [
+            "0 <= n",
+            "0 < k",
+            "n <= k"
+          ],
+          "claim": "k + k + k + n + n + n + n + n + n + n <= k + k + k + k + k + k + k + k + k + k",
+          "counterclaim": "k + k + k + n + n + n + n + n + n + n < k + k + k + k + k + k + k + k + k + k",
+          "variables": [
+            "n",
+            "k"
+          ],
+          "witness": {
+            "k": 1,
+            "n": 1
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C003",
+        "theorem": "qarl_dqe_transfer_low",
+        "statement": "Below 1/70, the expected difference is negative.",
+        "limits": "Probability u=n/(10k) moves from the 2 MWh row to the 8 MWh row. Here 0 ≤ n ≤ k, k > 0, h=7n and g=k D(u) in thousand KRW. D(u)=-4+280u implies g+4k=4h.",
+        "formula": {
+          "assume": [
+            "0 < k",
+            "0 <= n",
+            "n <= k",
+            "h = n + n + n + n + n + n + n",
+            "g + k + k + k + k = h + h + h + h",
+            "h < k"
+          ],
+          "claim": "g < 0",
+          "counterclaim": "0 <= g",
+          "variables": [
+            "n",
+            "k",
+            "h",
+            "g"
+          ],
+          "witness": {
+            "g": -4,
+            "h": 7,
+            "k": 8,
+            "n": 1
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C004",
+        "theorem": "qarl_dqe_transfer_tie",
+        "statement": "At 1/70 the expected difference is zero.",
+        "limits": "Probability u=n/(10k) moves from the 2 MWh row to the 8 MWh row. Here 0 ≤ n ≤ k, k > 0, h=7n and g=k D(u) in thousand KRW. D(u)=-4+280u implies g+4k=4h.",
+        "formula": {
+          "assume": [
+            "0 < k",
+            "0 <= n",
+            "n <= k",
+            "h = n + n + n + n + n + n + n",
+            "g + k + k + k + k = h + h + h + h",
+            "h = k"
+          ],
+          "claim": "g = 0",
+          "counterclaim": "0 < g",
+          "variables": [
+            "n",
+            "k",
+            "h",
+            "g"
+          ],
+          "witness": {
+            "g": 0,
+            "h": 7,
+            "k": 7,
+            "n": 1
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C005",
+        "theorem": "qarl_dqe_transfer_high",
+        "statement": "Above 1/70 up to 1/10, the expected difference is positive.",
+        "limits": "Probability u=n/(10k) moves from the 2 MWh row to the 8 MWh row. Here 0 ≤ n ≤ k, k > 0, h=7n and g=k D(u) in thousand KRW. D(u)=-4+280u implies g+4k=4h.",
+        "formula": {
+          "assume": [
+            "0 < k",
+            "0 <= n",
+            "n <= k",
+            "h = n + n + n + n + n + n + n",
+            "g + k + k + k + k = h + h + h + h",
+            "k < h"
+          ],
+          "claim": "0 < g",
+          "counterclaim": "g <= 0",
+          "variables": [
+            "n",
+            "k",
+            "h",
+            "g"
+          ],
+          "witness": {
+            "g": 4,
+            "h": 7,
+            "k": 6,
+            "n": 1
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C006",
+        "theorem": "qarl_dqe_error_limit",
+        "statement": "For any allowed rational e, the difference error is at most 1736 KRW.",
+        "limits": "Absolute amplitude-estimation error e=n/(5000k), n ≥ 0, k > 0. Then e ≤ 0.0062 means n ≤ 31k. Put w=7n, v=7k. Error in KRW is 280000e=8w/k. After scaling by k/8, 1736 KRW corresponds to 217k=31v.",
+        "formula": {
+          "assume": [
+            "0 < k",
+            "0 <= n",
+            "n <= k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k + k",
+            "w = n + n + n + n + n + n + n",
+            "v = k + k + k + k + k + k + k"
+          ],
+          "claim": "w <= v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v",
+          "counterclaim": "w < v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v + v",
+          "variables": [
+            "n",
+            "k",
+            "w",
+            "v"
+          ],
+          "witness": {
+            "k": 1,
+            "n": 31,
+            "v": 7,
+            "w": 217
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C007",
+        "theorem": "qarl_dqe_median_low",
+        "statement": "At most three estimates are below the interval.",
+        "limits": "Counts lo, hit, hi partition the same seven estimates into values below, inside and above the closed tolerance interval. At least four are inside.",
+        "formula": {
+          "assume": [
+            "0 <= lo",
+            "0 <= hi",
+            "4 <= hit",
+            "lo + hit + hi = 7"
+          ],
+          "claim": "lo <= 3",
+          "counterclaim": "lo < 3",
+          "variables": [
+            "lo",
+            "hit",
+            "hi"
+          ],
+          "witness": {
+            "hi": 0,
+            "hit": 4,
+            "lo": 3
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      },
+      {
+        "id": "C008",
+        "theorem": "qarl_dqe_median_high",
+        "statement": "At most three estimates are above the interval.",
+        "limits": "Counts lo, hit, hi partition the same seven estimates into values below, inside and above the closed tolerance interval. At least four are inside.",
+        "formula": {
+          "assume": [
+            "0 <= lo",
+            "0 <= hi",
+            "4 <= hit",
+            "lo + hit + hi = 7"
+          ],
+          "claim": "hi <= 3",
+          "counterclaim": "hi < 3",
+          "variables": [
+            "lo",
+            "hit",
+            "hi"
+          ],
+          "witness": {
+            "hi": 3,
+            "hit": 4,
+            "lo": 0
+          }
+        },
+        "status": "PROVED_FOR_SPEC"
+      }
+    ],
+    "lean": {
+      "version": "4.20.0",
+      "status": "CHECKED",
+      "axioms": "propext and Quot.sound for the eight implications. No axioms for the eight witnesses."
+    },
+    "rocq": {
+      "version": "9.1.0",
+      "status": "CHECKED",
+      "assumptions": "All eight implications and eight witnesses closed under the global context."
+    },
+    "negative_control": "Both tools rejected 1 < 1.",
+    "scope_limit": "The provers checked the stated integer implications and witnesses. The reductions and their direct real-valued linear counterparts were checked algebraically. The rotation and QAE theorem were checked against their sources. The transcendental bounds and binomial probability were verified separately in the calculation script."
+  },
+  "reproducibility": {
+    "verify_exercise.py": {
+      "path": "verify_exercise.py",
+      "bytes": 11084,
+      "sha256": "2e20e484baeba0ff50e803893c13733046d1bd43997be760b079c11cb5710895"
+    },
+    "calculations.json": {
+      "path": "calculations.json",
+      "bytes": 3602,
+      "sha256": "3d9651bc088776ac5fc5909ff66bf9312f42f9c093f5b2a90d6a7948a3842c2b"
+    }
+  },
+  "reviewed_at": "2026-12-28T13:38:18+00:00",
+  "review_status": "PASS for scientific content, references, registered listing, both manuscripts and compiled fragments, and both public PDF copies.",
+  "correction_status": "No numerical erratum required. The second-page footer no longer lists recent issues. Copying and searching now use corrected digit mappings and separated adjacent glyph codes for 채택. The public worksheet preserves the original calculations, source notes and figure.",
+  "editorial_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-12-28T13:38:18+00:00",
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "full_manuscripts_read": true,
+    "compiled_fragments_reviewed": true,
+    "closed_solutions": "Both guides place the settlement calculations, bid decisions, transfer, card swap, amplitude transform, timing threshold and median probability inside one initially closed details element.",
+    "listing_metadata": {
+      "title": "풍력발전의 하루 전 입찰",
+      "title_en": "Day-ahead wind power bids",
+      "summary": "발전량과 부족분 매입가를 짝지어 두 입찰을 비교하고 양자 진폭 추정이 4초 안에 끝날지 따져 본다.",
+      "summary_en": "Pair wind output with shortfall prices to compare two bids. Can amplitude estimation meet a four-second deadline?"
+    },
+    "listing_tags": [
+      "QAE",
+      "Wind Power"
+    ],
+    "listing_matches_registered_entry": true,
+    "listing_contains_no_numerical_answers_or_dispositions": true,
+    "source_reference_order": [
+      1,
+      2,
+      3
+    ],
+    "reference_text_matches_both_languages": true,
+    "shared_reference_mapping": "The unnumbered worksheet links correspond to web [1] and [3]. The web guides add [2] for the Y rotation. The 2000 preprint and 2002 publication refer to the same amplitude estimation work.",
+    "reader_flow": "Both languages invite the reader to solve page 1 before reading page 2. After the solution, both propose a historical test with only the information available at bid time, matching realized production to contemporaneous price and evaluating revenues and timeliness.",
+    "context_refinements": [
+      "Both texts identify the probability weighting, risk neutrality, full acceptance and exclusion of other costs.",
+      "The nine phase qubits use powers from 1 to 256. The reported overhead is combined across the seven sequential runs.",
+      "The published chapter lists both volume editors and full page range. The linked lecture uses PDF page numbering."
+    ],
+    "human_sentence_review": "No separate human review documented.",
+    "scope_note": "This review covers the source, the compiled local material and the registered bilingual listing. Browser, deployment and live URL checks are separate."
+  },
+  "public_pdf_review": {
+    "status": "PASS",
+    "path": "../../dist/2026-12-28-daily-quantum-exercise.pdf",
+    "pages": 2,
+    "bytes": 218056,
+    "sha256": "daeb1e948b41611e6fa75f6d51769622cbc135afcbb2c1e70498b1b1e6b6ced4",
+    "reference_page": 2,
+    "URI_actions": 45,
+    "unique_URI_targets": [
+      "https://arxiv.org/pdf/quant-ph/0005055",
+      "https://backend.orbit.dtu.dk/ws/files/61111946/pinson13_windstat.pdf"
+    ],
+    "visual_scope": "Inspected the original Poppler renders and public MuPDF renders supplied by the PDF reviewer. All questions, table cells, numeric claims, equations, source credits and page numbers remain legible. Checked matching public bytes, text with the intended footer and digit changes, vector geometry and annotation coordinates. Eight inherited zero-width link fragments coexist with 23 positive-width regions for Pinson and 14 for Brassard et al."
+  },
+  "frozen_public_inputs": {
+    "../../reports/briefing_ko.md": {
+      "bytes": 6679,
+      "sha256": "e6b07e3cbf094914c7198396daba688d09da00a9d077dd7fe94f345c8f50ac12"
+    },
+    "../../reports/briefing_ko.html": {
+      "bytes": 7084,
+      "sha256": "2c1bfc9478d260b3e02c7c07b8b5dd1674625132e4534af509dd520a68891160"
+    },
+    "../../reports/briefing_en.md": {
+      "bytes": 6408,
+      "sha256": "98d5eb9123fe9a47122d57a3fb5b85a8609286635800859620d4ae16ab15639c"
+    },
+    "../../reports/briefing_en.html": {
+      "bytes": 6821,
+      "sha256": "ba16491347930eba3196146cb0c8a293e6737b3736b01dd7f08a1e60a75b4a93"
+    },
+    "../../../../archive/entries/2026-12-28-daily-quantum-exercise.json": {
+      "bytes": 677,
+      "sha256": "156c8908689e2a56514f6de3cccd8b610226f3309c1f1945327beded526555bd"
+    },
+    "../../../../publication/briefings/2026-12-28-daily-quantum-exercise.json": {
+      "bytes": 288,
+      "sha256": "7a89a55fe2a0586e6ae8a3b673a1b52c6a150a555746b2cac1ab43fe41d0f639"
+    },
+    "../../../../archive/files/2026-12-28-daily-quantum-exercise.pdf": {
+      "bytes": 218056,
+      "sha256": "daeb1e948b41611e6fa75f6d51769622cbc135afcbb2c1e70498b1b1e6b6ced4"
+    },
+    "../../dist/2026-12-28-daily-quantum-exercise.pdf": {
+      "bytes": 218056,
+      "sha256": "daeb1e948b41611e6fa75f6d51769622cbc135afcbb2c1e70498b1b1e6b6ced4"
+    },
+    "../ai-model-provenance.json": {
+      "bytes": 745,
+      "sha256": "d048fa692867d37376201bcf55cabe10005b5144dc15f0389d18ee245c6fcbde"
+    },
+    "verify_exercise.py": {
+      "bytes": 11084,
+      "sha256": "2e20e484baeba0ff50e803893c13733046d1bd43997be760b079c11cb5710895"
+    },
+    "calculations.json": {
+      "bytes": 3602,
+      "sha256": "3d9651bc088776ac5fc5909ff66bf9312f42f9c093f5b2a90d6a7948a3842c2b"
+    }
+  },
+  "frozen_model_sha256": "d048fa692867d37376201bcf55cabe10005b5144dc15f0389d18ee245c6fcbde",
+  "final_scientific_editorial_review_completed_at": "2026-12-28T13:38:18+00:00"
+}

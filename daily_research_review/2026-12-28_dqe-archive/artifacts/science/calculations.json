@@ -1,0 +1,191 @@
+{
+  "issue_date": "2026-12-28",
+  "scope": "One synthetic hour, full acceptance, risk neutrality and no other costs. All timings are assumptions. No hardware or market test.",
+  "units": "Generation and bids in MWh, prices in thousand KRW/MWh, settlements in thousand KRW.",
+  "numbers": "Exact fractions unless marked approximate.",
+  "bids": {
+    "row_schema": [
+      "probability",
+      "MWh",
+      "price",
+      "S4",
+      "S6",
+      "d=S6-S4"
+    ],
+    "paired": {
+      "rows": [
+        [
+          "1/10",
+          2,
+          180,
+          -120,
+          -360,
+          -240
+        ],
+        [
+          "1/5",
+          4,
+          80,
+          240,
+          200,
+          -40
+        ],
+        [
+          "3/10",
+          6,
+          80,
+          320,
+          360,
+          40
+        ],
+        [
+          "2/5",
+          8,
+          80,
+          400,
+          440,
+          40
+        ]
+      ],
+      "E4": 292,
+      "E6": 288,
+      "D": -4,
+      "price_mean": 90,
+      "price_mean_given_x_le_4": "340/3"
+    },
+    "fixed_mean_price": {
+      "rows": [
+        [
+          "1/10",
+          2,
+          90,
+          60,
+          0,
+          -60
+        ],
+        [
+          "1/5",
+          4,
+          90,
+          240,
+          180,
+          -60
+        ],
+        [
+          "3/10",
+          6,
+          90,
+          320,
+          360,
+          40
+        ],
+        [
+          "2/5",
+          8,
+          90,
+          400,
+          440,
+          40
+        ]
+      ],
+      "E4": 310,
+      "E6": 320,
+      "D": 10,
+      "price_mean": 90,
+      "price_mean_given_x_le_4": 90
+    },
+    "supplement_same_marginals": {
+      "rows": [
+        [
+          "1/10",
+          2,
+          80,
+          80,
+          40,
+          -40
+        ],
+        [
+          "1/5",
+          4,
+          80,
+          240,
+          200,
+          -40
+        ],
+        [
+          "3/10",
+          6,
+          80,
+          320,
+          360,
+          40
+        ],
+        [
+          "1/10",
+          8,
+          180,
+          400,
+          440,
+          40
+        ],
+        [
+          "3/10",
+          8,
+          80,
+          400,
+          440,
+          40
+        ]
+      ],
+      "E4": 312,
+      "E6": 328,
+      "D": 16,
+      "price_mean": 90,
+      "price_mean_given_x_le_4": 80
+    },
+    "sensitivity": {
+      "max_transfer": "1/10",
+      "slope": 280,
+      "tie_transfer": "1/70",
+      "tie_percentage_points": "10/7"
+    }
+  },
+  "estimate": {
+    "z": [
+      0,
+      "5/7",
+      1,
+      1
+    ],
+    "a": "59/70",
+    "D_scale": 280,
+    "D_offset": -240,
+    "abs_a_tolerance": "31/5000",
+    "D_error_limit": "217/125",
+    "D_error_limit_KRW": 1736,
+    "required_probability": "19/20",
+    "stipulated_probability_floor": "24/25",
+    "ideal_QAE": {
+      "M": 512,
+      "k": 1,
+      "single_error_ceiling_approx": 0.00617357270446,
+      "single_success_lower_bound_approx": 0.8105694691387,
+      "median_success_lower_bound_approx": 0.97236205749512,
+      "event": "At least four of seven independent estimates are in range. This is sufficient for the median and gives a lower bound."
+    }
+  },
+  "timing": {
+    "phase_qubits": 9,
+    "runs": 7,
+    "controlled_Q_per_run": 511,
+    "controlled_Q_total": 3577,
+    "per_iteration_ms": 1,
+    "other_ms_across_all_runs": 1200,
+    "classical_ms": 60,
+    "ideal_QAE_ms": 4777,
+    "deadline_ms": 4000,
+    "max_iteration_ms": "400/511",
+    "max_iteration_ms_approx": 0.782778864971,
+    "elapsed_at_0.783_ms": "4000791/1000"
+  }
+}
