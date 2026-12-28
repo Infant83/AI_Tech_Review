@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+ every node/.append style={inner sep=1pt}]
+ \node at (39,44) {\textbf{부족분 매입가 (천 원/MWh)}};
+ \fill[amber!16] (14,23) rectangle (30,37);
+ \fill[mist] (30,9) rectangle (78,23);
+ \foreach \tx in {14,30,46,62,78}
+  \draw[soft!70,line width=.6pt] (\tx,9)--(\tx,37);
+ \foreach \ty in {9,23,37}
+  \draw[soft!70,line width=.6pt] (14,\ty)--(78,\ty);
+ \node[anchor=east] at (11,30) {$180$};
+ \node[anchor=east] at (11,16) {$80$};
+ \foreach \xx/\power in {22/2,38/4,54/6,70/8}
+  \node at (\xx,5.7) {$\power$};
+ \node at (46,0) {발전량 (MWh)};
+ \fill[deep] (22,30) circle[radius=1.75mm];
+ \foreach \cx/\cy in {35.5/16,40.5/16,51.5/14,56.5/14,54/18.5,67.5/13.5,72.5/13.5,67.5/18.5,72.5/18.5}
+  \fill[lagoon] (\cx,\cy) circle[radius=1.75mm];
+ \draw[pale,line width=.9pt] (83,0)--(83,46);
+ \node at (115,44) {\textbf{준비한 상태의 진폭}};
+ \draw[soft,-{Stealth}] (96,6)--(96,36) node[above] {표시 1};
+ \draw[soft,-{Stealth}] (96,6)--(136,6) node[below] {표시 0};
+ \draw[pale,line width=.9pt] (124,6) arc [start angle=0,end angle=90,radius=28mm];
+ \draw[soft,densely dashed] (96,28.4)--(112.8,28.4)--(112.8,6);
+ \draw[lagoon,line width=1.25pt,-{Stealth[length=2.3mm]}] (96,6)--(112.8,28.4);
+ \draw[deep,line width=1pt] (115,6)--(115,28.4) node[midway,right] {$\sqrt{a}$};
+ \node at (104.4,2.3) {$\sqrt{1-a}$};
+ \node[anchor=west] at (115,31) {길이 1};
+\end{tikzpicture}

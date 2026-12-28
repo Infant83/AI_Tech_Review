@@ -1,0 +1,13 @@
+{
+  "background": "펌프의 베어링을 점검할지 정하는 기준은 초당 250번 진동하는 성분의 세기다. 센서는 여러 진동이 섞인 가속도만 기록한다. 네 번의 측정에서 관심 있는 진동을 골라내면서 원래 세기도 보존하려면 무엇을 기록해 둬야 할까?",
+  "algorithm": "이산 푸리에 변환과 역양자 푸리에 변환",
+  "principle": "1 ms마다 얻은 가속도 표본 네 개를 한 주기로 보면 250 Hz 진동은 표본마다 4분의 1바퀴씩 진행한다. 이산 푸리에 변환은 표본마다 회전하는 복소수를 곱한 뒤 더해 주파수별 계수 X를 구한다. 실수 신호의 양과 음의 주파수 계수는 서로 켤레다. 표본을 벡터 길이로 나눠 진폭에 넣고 역양자 푸리에 변환을 적용하면 각 계수의 크기 제곱에 비례하는 확률을 얻는다.",
+  "formulation": "시간순 표본을 x, 표본 번호를 n, 주파수 칸 번호를 k라 하자. 가속도의 제곱 평균 M에 두 칸의 측정 확률 합 p를 곱하면 250 Hz 성분의 평균제곱 S가 된다. 계수를 구할 때 표본 수 4로 나누지 않았으므로 각 계수의 제곱 크기를 더한 뒤 16으로 나눈다.",
+  "equation": "X_k=\\sum_{n=0}^{3}x_n e^{-2\\pi i kn/4},\\qquad S=\\frac{|X_1|^2+|X_3|^2}{4^2}=Mp",
+  "caption": "왼쪽의 가속도에 오른쪽 원을 따라 차례로 복소수를 곱한다. 두 원 모두 1에서 출발한다. 화살표 방향에 따라 두 번째 표본에 곱하는 수가 어떻게 달라지는지 보자.",
+  "scope": "Qmod는 고전 계산으로 얻은 주파수 분포에서 두 칸을 표시한다. 원시 가속도를 진폭에 넣어 역양자 푸리에 변환을 수행하는 과정은 생략했다.",
+  "bridge": "두 번째와 네 번째 표본이 같다면 양의 주파수 계수에서 허수부는 어떻게 될까?",
+  "background_en": "The maintenance team uses vibration strength at 250 Hz to decide whether to inspect a pump bearing. The sensor records acceleration from several frequencies at once. What information should the team keep to recover the strength of the 250 Hz component from four samples?",
+  "principle_en": "Treat four acceleration samples spaced 1 ms apart as one period. A 250 Hz oscillation advances a quarter turn between samples. The discrete Fourier transform multiplies the samples by successive complex phase factors and adds them. For a real signal the coefficients at opposite frequencies are complex conjugates. Encoding the samples as normalized amplitudes and applying the inverse quantum Fourier transform gives probabilities proportional to the squared magnitudes of these coefficients.",
+  "source": "DQE 2026-12-26 1쪽 그림 1과 변환 규약, 2쪽 해설 1–2의 주파수 쌍과 센서 단위 복원."
+}

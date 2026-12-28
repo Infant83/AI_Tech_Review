@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+ every node/.append style={inner sep=1pt}]
+ \node at (36,44) {\textbf{시도 상태에 섞을 수 있는 전자 배치}};
+ \node at (6,36.5) {궤도};
+ \node at (26,36.5) {배치 1};
+ \node at (54,36.5) {배치 2};
+ \foreach \index/\yy in {1/3,2/11,3/19,4/27}{
+  \node at (6,{\yy+2}) {$\index$};
+  \foreach \cx in {26,54}{
+   \draw[soft,line width=.85pt] ({\cx-9},\yy)--({\cx+9},\yy);
+  }
+ }
+ \foreach \cx/\yy in {26/3,26/11,54/3,54/19}{
+  \draw[lagoon,-{Stealth[length=2mm]},line width=1.1pt] ({\cx-2},{\yy+.8})--({\cx-2},{\yy+6.4});
+  \draw[deep,-{Stealth[length=2mm]},line width=1.1pt] ({\cx+2},{\yy+6.4})--({\cx+2},{\yy+.8});
+ }
+ \draw[pale,line width=.9pt] (73,1)--(73,46);
+ \node at (110,44) {\textbf{전자 에너지 보정량 $\delta$ (kJ/mol)}};
+ \node at (111,36.5) {촉매 A};
+ \node at (132,36.5) {촉매 B};
+ \fill[mist] (79,22) rectangle (142,32);
+ \draw[ink,line width=.65pt] (79,32)--(142,32) (79,12)--(142,12);
+ \node[anchor=west] at (79,27) {반응물 R};
+ \node[anchor=west] at (79,17) {전이상태 TS};
+ \foreach \cx/\reactant/\transition in {111/-2/-6,132/-3/-11}{
+  \node at (\cx,27) {$\reactant$};
+  \node at (\cx,17) {$\transition$};
+ }
+ \node at (110,5) {장벽의 변화량 \quad $\delta_{\rm TS}-\delta_{\rm R}$};
+\end{tikzpicture}

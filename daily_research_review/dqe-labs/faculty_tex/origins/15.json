@@ -1,0 +1,13 @@
+{
+  "background": "차량 두 대가 배송지 네 곳을 나누어 맡는다. 새 경로를 짜 보니 한 대의 운행비를 줄일 여지가 있다. 다른 한 대가 남은 배송지를 맡는 비용까지 고려하려면 새 경로를 기존 배차표에 어떻게 넣어야 할까?",
+  "algorithm": "열 생성법과 감소비용",
+  "principle": "배차표에서 경로 하나를 열 하나로 나타낸다. 먼저 등록된 열만 놓고, 경로 선택 변수에 0과 1 사이의 값도 허용해 최소 비용을 구한다. 이때 각 배송지 i를 한 번 방문한다는 조건에 붙는 값이 쌍대가격 π다. 두 곳의 가격 합이 경로 운행비보다 크면 감소비용이 음수다. 그 열을 추가하고 다시 풀면 가격도 달라질 수 있다.",
+  "formulation": "모든 금액의 단위는 만 원이다. 경로 ij의 운행비 c에는 센터 복귀까지 포함한다. 실제 배차에서는 각 열을 통째로 고른다. 두 열의 표시가 각 행에 정확히 하나씩 있어야 네 곳을 빠짐없이 한 번씩 방문한다.",
+  "equation": "\\bar c_{ij}=c_{ij}-\\pi_i-\\pi_j,\\qquad \\bar c_{ij}<0\\ \\Longleftrightarrow\\ c_{ij}<\\pi_i+\\pi_j",
+  "caption": "열 하나가 차량 한 대의 방문지를 나타낸다. 점이 있는 두 행의 쌍대가격을 왼쪽에서 찾아 더하고 맨 아래의 운행비와 비교한다. 점선 오른쪽 네 열이 첫 탐색 대상이다.",
+  "scope": "Qmod에서는 미등록 경로 네 개의 감소비용 부호를 표시한다. 그로버 탐색의 진폭 증폭은 생략하며 실제 절감액은 두 차량의 조합을 비교해 구한다.",
+  "bridge": "새 열 하나를 고른 뒤 빈 행 두 개를 함께 채울 열이 이미 등록됐을까?",
+  "background_en": "Two vehicles serve four stops. A proposed route looks promising for one vehicle, but the other must still serve the remaining stops. How should the dispatcher evaluate the new route against the current schedule?",
+  "principle_en": "In column generation, each route occupies one column. First solve the linear relaxation over the registered routes, allowing fractional route choices. Each constraint requiring a stop to be served exactly once has a dual price. A route has negative reduced cost when the two prices sum to more than its operating cost. Adding that column and solving again can change the prices.",
+  "source": "DQE 2026-12-10 1쪽 그림 1의 운행비와 첫 쌍대가격, 2쪽 해설 1–2의 열 추가."
+}

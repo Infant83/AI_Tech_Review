@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+ every node/.append style={inner sep=1pt}]
+ \node at (29,44) {\textbf{한 마스크에 남은 두 패턴 예시}};
+ \filldraw[draw=lagoon,fill=pale,line width=.8pt] (2,36)--(28,36)--(28,10)--(21,10)--(21,29)--(2,29)--cycle;
+ \filldraw[draw=ink,fill=cloud,line width=.8pt] (34,36)--(41,36)--(41,17)--(58,17)--(58,10)--(34,10)--cycle;
+ \node at (10,32.5) {\textbf{A}};
+ \node at (51,13.5) {\textbf{C}};
+ \draw[deep,{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]},line width=.9pt] (28,23)--(34,23);
+ \draw[deep,line width=.65pt] (31,23)--(31,6);
+ \node[deep] at (31,3) {수정할 간격};
+ \draw[pale,line width=.9pt] (65,1)--(65,46);
+ \node at (105,44) {\textbf{충돌 그래프}\quad 선 위 숫자는 수정 시간 (분)};
+ \foreach \name/\x/\y in {A/105/34,B/105/6,C/77/20,D/133/20}{
+   \node[circle,draw=ink,fill=mist,line width=.85pt,minimum size=8mm] (\name) at (\x,\y) {\textbf{\name}};
+ }
+ \foreach \p/\q/\minutes in {A/B/7,B/C/4,A/D/3,B/D/6}{
+   \draw[ink,line width=.8pt] (\p)--(\q) node[midway,fill=cloud,minimum width=5.6mm,minimum height=5mm] {$\minutes$};
+ }
+ \draw[lagoon,line width=1.65pt] (A)--(C) node[midway,fill=pale,minimum width=5.6mm,minimum height=5mm] {\textbf{2}};
+\end{tikzpicture}

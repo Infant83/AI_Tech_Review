@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+ every node/.append style={inner sep=1pt}]
+ \node[anchor=west] at (0,44) {\textbf{손실 중 재보험으로 돌려받는 구간}};
+ \node[text=deep] at (98,44) {예시 손실 120억 원};
+ \foreach \xx/\v in {26/0,50/40,86/100,110/140,134/180}{
+  \draw[soft!50,line width=.5pt] (\xx,9)--(\xx,38);
+  \node at (\xx,6) {$\v$};
+ }
+ \foreach \yy/\contract/\cap in {33/A/60,19/B/100}{
+  \node[anchor=east] at (23,\yy) {\textbf{\contract}\quad 한도 \cap};
+  \filldraw[draw=lagoon,fill=pale,line width=.8pt] (50,{\yy-4}) rectangle (86,{\yy+4});
+  \node at (68,\yy) {공통 보상};
+  \draw[soft,dashed] (26,\yy)--(50,\yy);
+ }
+ \fill[amber!16] (86,15) rectangle (110,23);
+ \fill[pattern=north east lines,pattern color=deep] (86,15) rectangle (110,23);
+ \draw[deep,line width=.9pt] (86,15) rectangle (110,23);
+ \node[anchor=west,text=deep] at (112,19) {추가 보상};
+ \draw[ink,line width=.8pt] (26,9)--(134,9);
+ \draw[deep,densely dashed,line width=1.15pt] (98,41)--(98,9);
+ \node at (98,6) {$120$};
+ \node at (80,0) {연간 총손실 $L$ (억 원)};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink]
+ \node at (14,42) {주입 $P$};
+ \node at (59,42) {순주입 $0$};
+ \draw[lagoon,-{Stealth[length=2mm]},line width=1pt] (14,39)--(14,32);
+ \draw[ink,line width=2.7pt] (8,31)--(20,31) (53,31)--(65,31) (30,7)--(43,7);
+ \draw[lagoon,line width=1.3pt,-{Stealth[length=2.5mm]}] (20,31)--node[above] {감시 선로 $F$}(52.5,31);
+ \draw[soft,line width=.95pt] (14,31)--(14,7)--(30,7) (59,31)--(59,7)--(43,7);
+ \node[anchor=west] at (15,24) {모선 1\quad $x$};
+ \node[anchor=east] at (58,24) {$y$\quad 모선 2};
+ \node at (36.5,1.5) {기준 모선 0\quad 각도 $0$};
+ \draw[pale,line width=1pt] (72,0)--(72,43);
+ \node at (112,42) {각도 변화의 두 방향};
+ \foreach \u/\lab/\s in {95/공통 모드/1,129/차이 모드/-1}{
+   \draw[soft,-{Stealth[length=1.6mm]}] (\u-12,21)--(\u+12,21) node[right,inner sep=1pt] {$x$};
+   \draw[soft,-{Stealth[length=1.6mm]}] (\u,9)--(\u,33) node[above,inner sep=1pt] {$y$};
+   \draw[soft,dashed] (\u+8.5,21)--(\u+8.5,{21+\s*8.5})--(\u,{21+\s*8.5});
+   \draw[ink,-{Stealth[length=2.3mm]},line width=1.2pt] (\u,21)--(\u+8.5,{21+\s*8.5});
+   \node at (\u,3) {\lab};
+ }
+\end{tikzpicture}

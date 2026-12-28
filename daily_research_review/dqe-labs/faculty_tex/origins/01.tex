@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+  every node/.append style={inner sep=1pt}]
+  \node[font=\bfseries] at (38,42) {주문별 경로와 왕복 거리};
+  \fill[mist] (10,21) rectangle (76,27);
+  \fill[mist] (10,9) rectangle (76,15);
+  \draw[soft,line width=.65pt] (10,33)--(76,33) (10,9)--(76,9);
+  \foreach \row/\yy in {A/30,B/24,C/18,D/12}{
+    \node[anchor=east] at (7,\yy) {\row};
+  }
+  \node[anchor=east] at (7,3.5) {km};
+  \foreach \r/\km/\a/\b in {1/42/30/24,2/45/18/12,3/37/30/18,4/44/24/12,5/36/30/12,6/40/24/18}{
+    \pgfmathsetmacro{\xx}{4.5+11*\r}
+    \node at (\xx,36) {R\r};
+    \node at (\xx,3.5) {\km};
+    \foreach \yy in {\a,\b}{
+      \fill[lagoon] (\xx,\yy) circle[radius=1.45mm];
+    }
+  }
+  \draw[pale,line width=.9pt] (83,1)--(83,44);
+  \node[font=\bfseries] at (115,42) {주문 한 건의 제곱 오차};
+  \draw[soft,densely dashed] (95,29)--(139,29);
+  \draw[ink,line width=.65pt] (95,33)--(95,10)--(139,10);
+  \node[left] at (94,29) {1};
+  \node[left] at (94,10) {0};
+  \foreach \i/\x/\y/\t in {0/102/29/누락,1/117/10/정상,2/132/29/중복}{
+    \draw[deep,line width=1.3pt] (\x,10)--(\x,\y);
+    \fill[deep] (\x,\y) circle[radius=1.35mm];
+    \node[above] at (\x,{\y+2}) {\t};
+    \node at (\x,5.3) {\i 회};
+  }
+  \node at (117,0) {방문 횟수 $n_j$};
+\end{tikzpicture}

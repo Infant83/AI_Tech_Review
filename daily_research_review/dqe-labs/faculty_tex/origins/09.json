@@ -1,0 +1,13 @@
+{
+  "background": "물류센터에서 교대조가 한꺼번에 스캐너를 켠다. 같은 채널을 쓰는 접속점끼리 신호가 겹치면 작업 지시가 늦어질 수 있다. 어느 쌍의 채널을 갈라놓아야 간섭을 가장 많이 줄일 수 있을까?",
+  "algorithm": "가중 최대 절단과 양자 근사 최적화",
+  "principle": "접속점 i에 채널 번호 x를 0이나 1로 매긴다. 두 번호가 다르면 두 점을 잇는 변이 절단된다. 절단한 변의 가중치 합을 키우면 같은 채널에 남는 간섭 점수 F가 줄어든다. 양자 근사 최적화 알고리즘(QAOA)은 F에 따라 위상을 바꾸고 채널 배정들의 진폭을 섞는다. 고전 최적화기는 측정한 점수를 바탕으로 두 연산의 각도를 조정한다.",
+  "formulation": "각 변의 가중치 w는 두 접속점이 같은 채널일 때만 더한다. 두 번호의 차를 제곱하면 다를 때만 1이 되므로, 1에서 이 값을 빼면 간섭을 셀 수 있다. 처리량은 각 배정으로 부하를 재생해 따로 잰다.",
+  "equation": "F(x)=\\sum_{i<j} w_{ij}\\bigl[1-(x_i-x_j)^2\\bigr],\\qquad W_{\\rm cut}=\\sum_{i<j}w_{ij}-F(x)",
+  "caption": "왼쪽 두 삼각형이 변 BC를 공유한다. 숫자는 각 쌍의 간섭 가중치다. 오른쪽에서 B만 채널 1로 옮겨 보자. AB의 3점이 간섭 합에서 빠지고 절단 합에 들어간다.",
+  "scope": "Qmod에서는 두 배정의 간섭 점수를 미리 구해 평균을 복원한다. QAOA로 최적 배정을 찾으려면 각도를 바꾸며 회로를 반복 평가해야 한다.",
+  "bridge": "B와 C를 서로 다른 채널에 두면 A는 어느 쪽과 채널이 겹칠까?",
+  "background_en": "At shift change, many warehouse scanners come online at once. Access points sharing a channel can interfere and delay work orders. Which pairs should be assigned different channels to reduce interference the most?",
+  "principle_en": "Each access point gets a channel bit. An edge is cut when the bits at its ends differ. Maximizing the total weight of cut edges minimizes the interference score F. The quantum approximate optimization algorithm (QAOA) applies a phase that depends on F and mixes the amplitudes of different assignments. A classical optimizer uses the measured scores to adjust the angles of both operations.",
+  "source": "DQE 2026-11-28 1쪽 그림 1의 간섭 가중치, 2쪽 해설 2의 가중 최대 절단과 QAOA."
+}

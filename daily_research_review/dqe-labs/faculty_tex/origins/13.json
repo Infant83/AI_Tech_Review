@@ -1,0 +1,13 @@
+{
+  "background": "은행 세 곳이 서로에게 보낼 지급 지시가 마감 직전까지 대기 중이다. 은행마다 손에 쥔 돈이 적어도 같은 회차에 입금될 돈이 있다. 입출금을 한꺼번에 장부에 반영할 수 있다면 어떤 지시를 묶는 게 좋을까?",
+  "algorithm": "동시결제를 위한 0–1 정수계획법",
+  "principle": "지시 한 건은 전액을 결제하거나 다음 회차로 넘긴다. 지시 번호 i에 대해 선택하면 1, 보류하면 0인 변수 x를 둔다. 각 은행의 처음 잔액에 선택한 입금액을 더하고 출금액을 뺀다. 어느 한 은행이라도 음수가 되는 묶음은 제외한다. 남은 묶음끼리 지시 금액의 합 V를 비교해 가장 큰 값을 고른다.",
+  "formulation": "1억 원을 한 단위로 두고 A의 결제 후 잔액을 식에 썼다. A에서 B로 6을 보내면 A의 장부에는 음수, B에는 양수로 같은 금액이 기록된다. 세 은행의 잔액을 더할 때 두 항이 사라진다. 처리액에는 이 지시를 한 번 센다.",
+  "equation": "V(x)=6x_1+5x_2+5x_3+3x_4,\\qquad x_i\\in\\{0,1\\},\\qquad B_A^\\prime=2-6x_1+5x_3-3x_4\\ge 0",
+  "caption": "원 안의 수는 시작 잔액이고 화살표 옆은 지시 번호다. 오른쪽에서 지시 하나의 열을 골라 두 은행의 부호를 대조하면 돈을 보내는 곳과 받는 곳을 찾을 수 있다.",
+  "scope": "Qmod는 예약 전 네 묶음의 결제 가능 여부를 표시한다. 최댓값은 고전 계산으로 전체 후보를 비교해 구하고 원장 변경 시 새 잔액으로 다시 검사한다.",
+  "bridge": "지시 1번의 출금을 보충할 수 있는 입금은 어느 지시에서 오는가?",
+  "background_en": "Three banks have a queue of payments due at the cutoff. Each holds little cash but expects incoming funds in the same round. Which instructions should be settled together if all credits and debits can be posted simultaneously?",
+  "principle_en": "A binary variable records whether each payment is settled in full or deferred. Add the selected credits and subtract the selected debits from each bank’s opening balance. Discard any batch that would leave a bank with a negative balance. Among the remaining batches, maximize the total face value V of the payments settled.",
+  "source": "DQE 2026-12-06 1쪽 그림 1의 지급 지시와 2쪽 해설 2의 잔액 제약."
+}

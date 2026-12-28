@@ -1,0 +1,13 @@
+{
+  "background": "물류센터의 출발 게이트에서 차량 두 대를 동시에 내보내려면 그 시간에 인력을 더 배치해야 한다. 어느 차를 어느 노선에 보내느냐에 따라 게이트를 쓰는 시각이 달라진다. 이 인건비는 운행비 표의 어느 칸에 넣어야 할까?",
+  "algorithm": "일대일 배정과 이차 비용 최소화",
+  "principle": "차량을 행에, 노선을 열에 놓고 배정한 칸에만 1을 쓴다. 각 행과 열에 1이 하나씩 있으면 차량마다 노선이 하나이고 모든 노선에 차가 간다. A가 2번을 맡는지 나타내는 비트를 x, B가 1번을 맡는지 나타내는 비트를 y라고 하자. 두 비트가 모두 1일 때만 곱이 1이다. 여기에 추가 인건비를 곱하면 게이트 사용이 겹칠 때만 비용이 늘어난다.",
+  "formulation": "차량 i가 맡은 노선을 j(i), 그 운행비를 c라고 쓰자. 게이트 사용이 겹친 시간 h분에 분당 r만 원을 곱하면 추가비도 만 원 단위가 된다. 노선 세 개의 순서를 바꿔 가며 기본비와 추가비의 합을 비교한다.",
+  "equation": "C=\\sum_{i\\in\\{A,B,C\\}}c_{i,j(i)}+hrxy\\quad[\\text{만 원}],\\qquad x,y\\in\\{0,1\\}",
+  "caption": "표에서 동그라미 친 두 칸을 함께 고르면 차량 A와 B가 오른쪽 시간표에 따라 게이트를 쓴다. 채운 점에서 사용을 시작하고 빈 점에서 끝낸다. 빗금 구간에서만 추가 인력비가 든다.",
+  "scope": "여섯 배차의 비용은 손으로 비교한다. Qmod에서는 배차를 균등하게 뽑아 두 비트로 묶을 때 추가 인력이 필요한 비율을 확인한다.",
+  "bridge": "A가 2번 노선을 맡으면 B에게 남는 노선은 무엇이며 그중 어느 노선에서 추가비가 생길까?",
+  "background_en": "Two vehicles can leave a distribution center through the same gate at once if extra staff are on duty. A vehicle’s route fixes when it uses the gate. Where would the dispatcher enter the extra wage cost in a table of individual route costs?",
+  "principle_en": "Put vehicles in rows and routes in columns. Marking exactly one cell in every row and column assigns one route to each vehicle and serves every route once. Let x indicate that A takes route 2 and y that B takes route 1. Their product equals one only when both assignments are made. Multiplying the extra staffing cost by this product adds it only to schedules with an overlap.",
+  "source": "DQE 2026-12-22 1쪽 운행비 표와 그림 1의 게이트 구간, 2쪽 해설 1–2의 배정과 이차 비용."
+}

@@ -17,6 +17,47 @@ spec.loader.exec_module(release)
 
 
 class IndependentTest(unittest.TestCase):
+    def test_orientation_and_question_map(self):
+        from scripts.dqe_directory import track_guide, TOPICS
+        import re
+        from base64 import b64decode
+        diagrams = set()
+        topics = []
+        for key, entry in registry.read_registry().items():
+            topics.append(TOPICS[key])
+            number = entry["number"]
+            if number > 24:
+                continue
+            root = ROOT / entry["source"]
+            with self.subTest(number=number):
+                folder = LAB / "faculty_tex/origins"
+                text = json.loads((folder/f"{number:02}.json").read_text())
+                fig = (folder/f"{number:02}.tex").read_text().strip()
+                self.assertNotIn(fig, diagrams)
+                diagrams.add(fig)
+                with ZipFile(root/'resources.zip') as z:
+                    tex = z.read('tex/main.tex').decode()
+                    self.assertIn(fig,tex)
+                    self.assertIn(text["equation"],tex)
+                    self.assertIn("실습 범위",tex)
+                    self.assertIn('2쪽 문제',tex)
+                    self.assertIn('3쪽 풀이 시작',tex)
+                    self.assertEqual(z.read('tex/main.pdf'), (root/'notes.pdf').read_bytes())
+                variants=set()
+                for en in (False,True):
+                    page=(root/('en/index.html' if en else 'index.html')).read_text()
+                    self.assertEqual(page.count('<!-- dqe-origin -->'),1)
+                    self.assertIn('p. 3' if en else '3쪽부터',page)
+                    self.assertIn('<details id="answer">', page)
+                    pic=re.search(r'src="data:image/webp;base64,([^"]+)"',page)
+                    self.assertIsNotNone(pic)
+                    variants.add(b64decode(pic[1],validate=True))
+                self.assertEqual(len(variants),1)
+                self.assertEqual(variants.pop()[8:12],b'WEBP')
+        for lang in (False,True):
+            links = re.findall(r'data-lesson-index="([0-9]+)"', track_guide(topics,lang))
+            self.assertEqual(sorted(map(int,links)),list(range(len(topics))))
+
     def test_first_and_wind_kits_rebuild_without_combined_book(self):
         for key, entry in registry.read_registry().items():
             if entry["number"] not in (1,24):

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink]
+ \fill[mist] (37,2) rectangle (71,40.5);
+ \node at (54,44) {등록 경로};
+ \node at (105,44) {미등록 경로};
+ \node at (10,37) {배송지};
+ \node at (27,37) {가격 $\pi$};
+ \foreach \lab/\v/\pr in {A/30/6,B/23/5,C/16/4,D/9/5}{
+   \draw[soft!40,dotted,line width=.7pt] (35,\v)--(139,\v);
+   \node at (10,\v) {\lab};
+   \node at (27,\v) {$\pr$};
+ }
+ \foreach \u/\lab/\hi/\lo/\cost in {45.5/AB/30/23/11,62.5/CD/16/9/9,79.5/AC/30/16/8,96.5/BD/23/9/11,113.5/AD/30/9/12,130.5/BC/23/16/10}{
+   \node[font=\fontsize{10}{12}\selectfont\bfseries] at (\u,37) {\lab};
+   \draw[lagoon,line width=.7pt] (\u,\hi)--(\u,\lo);
+   \fill[ink] (\u,\hi) circle[radius=1.25mm] (\u,\lo) circle[radius=1.25mm];
+   \node at (\u,1.5) {$\cost$};
+ }
+ \draw[soft,line width=.65pt] (1,33.5)--(139,33.5) (1,5.5)--(139,5.5);
+ \draw[deep,dashed,line width=.95pt] (71,-.3)--(71,41);
+ \node at (17,1.5) {운행비 (만 원)};
+\end{tikzpicture}

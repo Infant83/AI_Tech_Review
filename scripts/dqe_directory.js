@@ -12,6 +12,16 @@ function initDirectory(root) {
     const tags = [...node.querySelectorAll('[data-value]')].map(el => el.dataset.value)
     return {node, original:node.parentElement, section, tags}
   })
+  for (const a of all('.dq-track a[data-lesson-index]')) {
+    const row = lessons[Number(a.dataset.lessonIndex)].node
+    const target = row.querySelector('h3 a')
+    const number = row.querySelector('h3 span').textContent.trim()
+    a.textContent = number + ' · ' + a.textContent
+    a.title = target.textContent.trim()
+    a.setAttribute('aria-label', a.textContent + ' · ' + a.title)
+    const localNotes = row.querySelector('a[href$="/tex/main.pdf"]')
+    a.setAttribute('href', (localNotes || target).getAttribute('href'))
+  }
   const switcher = document.querySelector('.topbar-links a[hreflang], .lab-nav a[hreflang]')
   const alt = switcher?.getAttribute('href').split('#')[0]
   let view = 'area'

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink]
+ \foreach \u/\lab in {0/독립 집단,73/군집 집단}{
+   \begin{scope}[shift={(\u,0)}]
+    \node[font=\fontsize{10}{12}\selectfont\bfseries] at (37,42) {\lab};
+    \node[anchor=east,text=soft] at (21,34.8) {둘째};
+    \node at (32,34.8) {양품};
+    \node at (52,34.8) {불량};
+    \node[rotate=90,text=soft] at (5,18) {첫째};
+    \node at (14,24.5) {양품};
+    \node at (14,11.5) {불량};
+    \fill[mist] (22,18) rectangle (42,31);
+    \fill[cloud] (42,5) rectangle (62,18);
+    \ifnum\u=0
+       \path[pattern=north east lines,pattern color=soft] (22,5) rectangle (42,18) (42,18) rectangle (62,31);
+       \node at (32,24.5) {$q^2$};
+       \node at (52,11.5) {$r^2$};
+       \node[fill=mist,inner sep=1.8pt] at (32,11.5) {$rq$};
+       \node[fill=mist,inner sep=1.8pt] at (52,24.5) {$qr$};
+    \else
+       \node at (32,24.5) {$q$};
+       \node at (52,11.5) {$r$};
+       \node[text=soft] at (32,11.5) {$0$};
+       \node[text=soft] at (52,24.5) {$0$};
+    \fi
+    \draw[ink,line width=.8pt] (22,5) rectangle (62,31);
+    \draw[soft,line width=.6pt] (42,5)--(42,31) (22,18)--(62,18);
+   \end{scope}
+ }
+\end{tikzpicture}

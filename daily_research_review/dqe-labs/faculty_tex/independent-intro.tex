@@ -1,0 +1,35 @@
+\begingroup
+\pdfbookmark[0]{@n@강 배경과 알고리즘}{orientation}
+\linespread{1.14}\selectfont\setlength{\parskip}{4pt}
+\shorttitle{@area@ \quad / \quad @app@ \hfill 원호의 기법 \enspace @methods@}{@title@}
+@background@
+
+{\color{lagoon}\bfseries 그림에서 살펴볼 것}\quad @bridge@
+\par\smallskip
+\setbox0=\hbox{\ignorespaces
+@diagram@
+\unskip}
+\typeout{DQESIZE=\number\wd0,\number\ht0,\number\dp0}
+\noindent\hbox to \linewidth{\hfil\zsavepos{intrographic}\box0\hfil}\par
+\cf{overview@n@}{@caption@}
+
+\sub{@algorithm@}
+@principle@
+\begingroup
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{6pt}
+\[
+@equation@
+\]
+\endgroup
+\textbf{\color{lagoon}문제로 옮기기}\enspace @formulation@
+
+\sub{@step_title@}
+@step@
+
+\textbf{\color{lagoon}실습 범위}\enspace @scope@
+\bottomref{\textbf{\color{lagoon}@pair@강과 함께 생각하기}\enspace @transfer@\par
+\textbf{그림과 식의 근거}\enspace @locator@\enspace ATRL 자체 도식.\par
+\textbf{알고리즘 읽기}\enspace \href{@reference@}{@citation@}\par
+\textbf{강의 안내}\enspace 2쪽 문제 \enspace / \enspace 3쪽 풀이 시작 \enspace / \enspace @labpage@쪽 Qmod 실습 \enspace / \enspace @last@쪽 해설과 토론}
+\newpage\endgroup

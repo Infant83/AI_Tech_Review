@@ -38,7 +38,7 @@ def shelf(lessons,lang):
 </style></head><body><nav class="lab-nav"><b>ATRL · LECTURE NOTES</b>
 <a hreflang="{t('en','ko')}" href="{t('en.html','index.html')}">{t('English','한국어')}</a></nav>
 <main><p class="kicker">DAILY QUANTUM EXERCISE &nbsp; / &nbsp; {len(rows)} {t('강','LESSONS')}</p>
-<h1>{title}</h1><p class="lede">{t('한 강씩 골라 문제를 풀고 회로를 고쳐 보세요. 각 ZIP 안에 원문, 강의 PDF와 TeX, 학생용과 해설용 Jupyter 노트북, Qmod가 있습니다. 압축을 풀고 start.html을 열면 실행 방법을 볼 수 있습니다.', 'Each independent ZIP includes the original problem, lecture PDF, TeX source, two Jupyter notebooks and Qmod files. Open start.html after extraction. The notes and exercises are in Korean.')}</p>
+<h1>{title}</h1><p class="lede">{t('학습 지도에서 질문을 고르면 해당 강의의 첫 도식이 열립니다. 산업별 목록에서는 문제를 풀고 회로를 고쳐 보세요. 각 ZIP 안에 원문, 강의 PDF와 TeX, 학생용과 해설용 Jupyter 노트북, Qmod가 있습니다. 압축을 풀고 start.html을 열면 실행 방법을 볼 수 있습니다.', 'Choose a question on the study map to open the lecture PDF. Each independent ZIP includes the original problem, lecture PDF, TeX source, two Jupyter notebooks and Qmod files. Open start.html after extraction. The notes and exercises are in Korean.')}</p>
 <section id="dqe" aria-label="{t('강의 목차','Course directory')}">{directory(rows,lang)}</section>
 </main><footer class="credits">Agentic Tech Review Letters · AEDAUT</footer></body></html>"""
 
@@ -76,5 +76,5 @@ def assemble(out):
 
 if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--out',type=Path,default=ROOT/'output/DQE-Independent')
+    cli.add_argument('--out',type=Path,default=ROOT/'output/DQE-Lectures')
     assemble(cli.parse_args().out)

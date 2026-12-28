@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+  every node/.append style={inner sep=1pt}]
+  \node[font=\bfseries] at (35,44) {정규화 예시 \enspace $x=2,\ y=3$};
+  \begin{scope}[shift={(10,5)}]
+    \draw[soft,-{Latex[length=1.8mm]}] (0,0)--(38,0) node[right] {첫째};
+    \draw[soft,-{Latex[length=1.8mm]}] (0,0)--(0,36);
+    \node[left] at (-1,35) {둘째};
+    \node[left] at (0,31) {1};
+    \node[below] at (31,0) {1};
+    \node[below left] at (0,0) {0};
+    \draw[lagoon,line width=1.1pt] (0,31)--(31,0);
+    \draw[deep,line width=1.05pt,densely dashed] (31,0) arc[start angle=0,end angle=90,radius=31mm];
+    \draw[ink,line width=.8pt] (0,0)--(23,34.5);
+    \coordinate (w) at (12.4,18.6);
+    \coordinate (a) at ({62/sqrt(13)},{93/sqrt(13)});
+    \draw[soft] (a)--(29,30)--(34,30);
+    \draw[soft] (w)--(30,19)--(34,19);
+    \node[anchor=west] at (35,30) {진폭};
+    \node[anchor=west] at (35,19) {주문 비중};
+    \fill[deep] (a) circle[radius=1.35mm];
+    \fill[lagoon] (w) ++(-1.25,-1.25) rectangle ++(2.5,2.5);
+  \end{scope}
+  \draw[pale,line width=.9pt] (72,0)--(72,46);
+  \node[font=\bfseries] at (109,44) {진폭의 제곱과 확률};
+  \foreach \xx/\v/\k/\q in {91/2/0/4,125/3/1/9}{
+    \pgfmathsetmacro{\s}{30*\v/sqrt(13)}
+    \draw[ink,fill=mist,line width=.8pt] ({\xx-\s/2},8) rectangle ({\xx+\s/2},{8+\s});
+    \node at (\xx,{8+\s/2}) {$\q/13$};
+    \node[above] at (\xx,{9+\s}) {$\v/\sqrt{13}$};
+    \node at (\xx,3.5) {결과 $\k$};
+  }
+\end{tikzpicture}

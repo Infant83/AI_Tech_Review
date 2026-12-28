@@ -17,12 +17,14 @@ from tempfile import TemporaryDirectory
 
 import generate as book
 from generate import course, esc, fill, src
+from orientation import lesson
+from methods import STEPS, SOURCES
 
 
 EDITION = "2026.12.29"
 SDK = re.search(r"^classiq==(\S+)", (course.here/"university/requirements.txt").read_text(), re.M)[1]
 CREDIT = (r"ATRL 편집부(AEDAUT) \enspace / \enspace OpenAI Codex · GPT-6.3 Astra · Ultra \enspace / \enspace AI 집필·검산·조판"
-          r"\\교육용 모형을 계산해 그린 그림이다. 실제 양자 장치 실험과 사람의 전문 감수는 수행하지 않았다.")
+          r"\\그림은 교육용 모형의 개념도와 계산 결과다. 실제 양자 장치 실험과 사람의 전문 감수는 수행하지 않았다.")
 
 
 def check(ok, what):
@@ -31,7 +33,7 @@ def check(ok, what):
 
 
 def plain(value):
-    return esc(value.replace("①", "1").replace("②", "2").replace("③", "3")
+    return esc(value.replace("①", "1").replace("②", "2").replace("③", "3").replace("④", "4")
               .replace("⁴⁰", "^40").replace("⁴", "^4").replace("⁵", "^5")
               .replace("⁹", "^9").replace("⁻¹", "@INV@")).replace("@INV@", "$^{-1}$")
 
@@ -81,7 +83,10 @@ def wind(unit, solved):
                       + "}{" + unit.title + "}", pages[0])
     pages[0] = re.sub(r"\\boxtext\{수업 흐름.*", lambda _: (
         r"\boxtext{학습 목표}{입찰 순위와 금액 정밀도를 따로 평가하고 마감을 지키는 계산법을 고른다. "
-        r"기댓값과 조건부확률을 이용한다. 2쪽부터 풀이가 시작된다.}"), pages[0])
+        r"기댓값과 조건부확률을 이용한다. 3쪽부터 풀이가 시작된다.}"), pages[0])
+    pages[1] = pages[1].replace("7쪽에서 확인한다", "8쪽에서 확인한다")
+    pages[2] = pages[2].replace("4쪽의 회전각", "5쪽의 회전각")
+    pages[5] = pages[5].replace("5쪽은 이를 반복", "6쪽은 반복").replace("6쪽은 반복 측정한 실험이다", "6쪽은 반복 측정을 모의한 결과다")
     pages[3] = fill((src/"independent-wind-lab.tex").read_text(), solved=solved)
     pages[4] = pages[4].replace("실습 명령의 난수 씨앗", "노트북의 난수 씨앗")
     pages[4] = pages[4].replace(r"\input{curve.tex}", (course.wind/"reports/curve.tex").read_text().strip())
@@ -92,6 +97,28 @@ def wind(unit, solved):
     labels = ("문제와 가정", "손계산", "상태 준비", "Classiq 실습", "표본의 오차", "마감과 자원", "답과 토론")
     return "\n\\newpage\n".join(rf"\pdfbookmark[0]{{{label}}}{{wind{i}}}" + "\n" + page.strip()
                                 for i, (label, page) in enumerate(zip(labels, pages)))
+
+
+def introduction(unit):
+    a = lesson(unit)
+    key, title, step = STEPS[unit.i]
+    citation, ref = SOURCES[key]
+    def sentence(text):
+        symbols = {"≥":r"$\ge$", "∞":r"$\infty$", "σ":r"$\sigma$", "Δ":r"$\Delta$",
+                   "δ":r"$\delta$", "α":r"$\alpha$", "β":r"$\beta$", "γ":r"$\gamma$",
+                   "∑":r"$\sum$", "ψ":r"$\psi$", "ρ":r"$\rho$", "ε":r"$\epsilon$",
+                   "τ":r"$\tau$", "η":r"$\eta$", "μ":r"$\mu$", "ω":r"$\omega$",
+                   "∝":r"$\propto$", "≠":r"$\ne$", "∈":r"$\in$", "†":r"$\dagger$",
+                   "₁":r"$_1$", "₂":r"$_2$", "₀":r"$_0$", "↔":r"$\leftrightarrow$"}
+        return "".join(symbols.get(c,c) for c in plain(text))
+    parts = {k:sentence(a[k]) for k in ("background","algorithm","principle","caption",
+                                        "formulation","scope","bridge")}
+    return fill((src/"independent-intro.tex").read_text(), n=unit.num, title=plain(unit.title),
+                methods=plain(a["method"][0]), area=plain(a["area"][0]), app=plain(a["app"][0]),
+                step_title=sentence(title), step=sentence(step), citation=sentence(citation), reference=ref,
+                pair=a["pair"], transfer=sentence(a["transfer"][0]), equation=a["equation"],
+                locator=sentence(a["source"]), diagram=a["diagram"], labpage=5 if unit.i==24 else 4,
+                last=8 if unit.i==24 else 5, **parts)
 
 
 def source(unit, notebooks):
@@ -110,10 +137,11 @@ def source(unit, notebooks):
     style = re.sub(r"^\\newcommand\{\\tocitem\}.*\n", "", style, flags=re.M)
     style = style.replace("양자계산과 의사결정", "대학 강의 독립판 " + EDITION)
     style = style.replace(r"DQE\qquad \color{ink}", heading + r"\qquad \color{ink}")
+    style += "\n" + r"\usepackage{zref-savepos}\usetikzlibrary{positioning,shapes.geometric,backgrounds}" + "\n"
     start = (r"% UTF-8. Run twice: xelatex -no-shell-escape -halt-on-error main.tex" + "\n"
              r"\RequirePackage{fix-cm}" + "\n" + style + "\n"
              r"\begin{document}\renewcommand{\figurename}{그림}\color{ink}" + "\n")
-    tex = start + text.rstrip() + "\n\\end{document}\n"
+    tex = start + introduction(unit) + text.rstrip() + "\n\\end{document}\n"
     check(not re.search(r"\\(?:input|include|VerbatimInput|write18)\b|@\w+@|/Users/|notebooks/|wind_", tex),
           unit.num)
     record = dict(num=unit.num, issue=unit.issue["id"], exercise_sha256=course.sha(unit.pdf),
@@ -141,7 +169,15 @@ def build(folder, qa, unit, tex):
         subprocess.run(["pdftoppm", "-r", "110", "-png", str(pdf), str(qa/"page")], check=True)
         check(not warnings, (unit.num, warnings))
         with fitz.open(pdf) as doc:
-            pages = 7 if unit.i == 24 else 4
+            pages = 8 if unit.i == 24 else 5
+            match = re.search(r"DQESIZE=(\d+),(\d+),(\d+)", log)
+            aux = (scratch/"main.aux").read_text()
+            pos = re.search(r"intrographic.*?posx\{(\d+)\}.*?posy\{(\d+)\}", aux)
+            check(match and pos, "introductory diagram position")
+            w, h, d, x, y = [int(s)*72/72.27/65536 for s in (*match.groups(), *pos.groups())]
+            top = doc[0].rect.height-y
+            bbox = [round(v,3) for v in (x-3,top-h-3,x+w+3,top+d+3)]
+            check(100 < w < 460 and 40 < h+d < 164 and bbox[1]>80 and bbox[3]<510, (unit.num,bbox))
             check(len(doc) == pages and not doc.embfile_count() and not doc.is_encrypted, unit.num)
             check([x[2] for x in doc.get_toc()] == list(range(1, pages+1)), "bookmarks")
             check(doc.metadata["title"] == f"DQE {unit.num}강 · {unit.title}", doc.metadata["title"])
@@ -164,14 +200,14 @@ def build(folder, qa, unit, tex):
             check(all((qa/f"page-{i}.png").is_file() for i in range(1, pages+1)), "missing render")
         for name in ["main.tex", "main.pdf"]:
             shutil.copyfile(scratch/name, folder/name)
-        return dict(pages=pages, urls=urls, fonts=len(fonts), pdf_sha256=course.sha(pdf))
+        return dict(pages=pages, diagram_bbox=bbox, urls=urls, fonts=len(fonts), pdf_sha256=course.sha(pdf))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--unit", type=int, action="append", choices=range(1, len(course.docs)+1))
     parser.add_argument("--notebooks", type=Path, default=course.root/"output/DQE-University/notebooks")
-    parser.add_argument("--out", type=Path, default=course.root/"output/DQE-Independent")
+    parser.add_argument("--out", type=Path, default=course.root/"output/DQE-Lectures")
     parser.add_argument("--qa", type=Path, help="Private build logs and rendered pages. Omit for TeX only.")
     args = parser.parse_args()
     if args.qa:

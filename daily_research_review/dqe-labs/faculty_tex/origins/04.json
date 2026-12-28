@@ -1,0 +1,13 @@
+{
+  "background": "두 자산의 수익률이 함께 움직이는 정도가 달라지면 운용사는 같은 예산으로도 위험을 줄일 여지가 생긴다. 새 공분산으로 계산한 해를 양자상태에 담았다고 하자. 주문서를 쓰려면 각 자산에 배정할 금액의 비율이 필요하다.",
+  "algorithm": "최소분산 배분과 양자 선형계 알고리즘",
+  "principle": "양의 정부호인 공분산 행렬을 쓰고 두 비중의 합만 제한한다. 두 비중의 합을 1로 고정하면 한쪽 비중을 늘린 만큼 다른 쪽에서 빼야 한다. 분산이 최소가 되는 점에서는 이 방향으로 분산을 미분한 값이 0이다. 따라서 공분산 행렬과 비중 벡터를 곱한 두 성분이 같다. 공통값을 1로 둔 선형계의 해를 먼저 구하고 두 성분 x와 y의 합으로 나누면 예산을 모두 쓰는 비중 a와 b를 얻는다.",
+  "formulation": "이상적인 양자 선형계 알고리즘 HHL은 해를 벡터 길이로 나눈 진폭을 준비한다. 측정 확률은 이 진폭의 절댓값을 제곱한 값이다. 두 확률을 비중으로 쓸 때 일간 분산이 어떻게 달라지는지 같은 공분산으로 계산한다.",
+  "equation": "(a,b)=\\frac{(x,y)}{x+y},\\qquad \\bigl(\\Pr(0),\\Pr(1)\\bigr)=\\frac{(x^2,y^2)}{x^2+y^2}",
+  "caption": "예시 벡터의 방향을 따라가면 예산선과 만나는 네모는 주문 비중, 단위원과 만나는 원은 진폭이다. 오른쪽 정사각형의 한 변은 이 진폭이고 넓이는 측정 확률이다.",
+  "scope": "손으로 구한 해의 측정 확률을 Qmod에 넣고 수락한 표본의 비중을 확인한다. HHL을 실행하거나 미지의 부호를 추정하는 과정은 없다.",
+  "bridge": "같은 방향의 벡터를 어떤 길이로 줄여야 두 성분의 합이 1이 될까?",
+  "background_en": "A portfolio manager wants to reduce variance after the estimated covariance between two assets changes. If a quantum algorithm encodes the solution in a state, how can the manager recover the fraction of the budget to allocate to each asset?",
+  "principle_en": "Assume a positive definite covariance matrix and only a budget constraint. Increasing one portfolio weight requires an equal decrease in the other. At minimum variance, the derivative along this direction vanishes. The covariance matrix times the weight vector must therefore have equal components. Set both components to one, solve for x and y, then divide the solution by x + y to recover weights that spend the entire budget.",
+  "source": "DQE 2026-11-18 1쪽 최소분산 모형과 2쪽 해설 01–02의 정규화 및 측정 확률. 그림은 별도 예시."
+}

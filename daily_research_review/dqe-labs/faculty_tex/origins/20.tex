@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+ every node/.append style={inner sep=1pt}]
+ \node at (34,44) {\textbf{공통 에너지를 뺀 두 준위}};
+ \draw[soft,dashed] (2,21)--(68,21);
+ \draw[soft,line width=.6pt] (21,21)--(37,35) (21,21)--(37,7);
+ \draw[ink,line width=1.3pt] (2,21)--(21,21);
+ \node at (11,25) {$D,\ R$};
+ \node at (11,17) {결합 전};
+ \draw[lagoon,line width=1.4pt] (37,35)--(58,35);
+ \draw[deep,line width=1.4pt] (37,7)--(58,7);
+ \node[anchor=west] at (60,35) {$+J$};
+ \node[anchor=west] at (60,7) {$-J$};
+ \node at (47.5,30) {대칭 $(D+R)/\sqrt{2}$};
+ \node at (49,12.5) {반대칭 $(D-R)/\sqrt{2}$};
+ \draw[pale,line width=.9pt] (73,0)--(73,46);
+ \node at (110,44) {\textbf{두 성분의 위상 인자}};
+ \begin{scope}[shift={(102,20)}]
+  \draw[pale,line width=.8pt] (0,0) circle[radius=16mm];
+  \draw[soft,-{Stealth}] (-19,0)--(23,0) node[right] {실수부};
+  \draw[soft,-{Stealth}] (0,-18)--(0,18) node[left=1mm] {허수부};
+  \draw[ink,densely dashed,line width=1.1pt] (50:16mm)--(-50:16mm);
+  \draw[lagoon,line width=1.25pt,-{Stealth[length=2mm]}] (0,0)--(-50:16mm) node[right] {$e^{-i\theta}$ (대칭)};
+  \draw[deep,line width=1.25pt,-{Stealth[length=2mm]}] (0,0)--(50:16mm) node[right] {$e^{i\theta}$ (반대칭)};
+  \draw[soft] (4.7,0) arc [start angle=0,end angle=50,radius=4.7mm];
+  \draw[soft] (4.7,0) arc [start angle=0,end angle=-50,radius=4.7mm];
+  \node at (6.8,3.4) {$\theta$};
+  \node at (6.8,-3.4) {$\theta$};
+ \end{scope}
+\end{tikzpicture}

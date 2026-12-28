@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+  every node/.append style={inner sep=1pt}]
+  \foreach \dx/\name/\s/\t in {0/양자/0.8/0.2,74/고전/0.6/0.4}{
+    \begin{scope}[shift={(\dx,0)}]
+      \node[font=\bfseries] at (52,41.5) {\name\ 커널};
+      \coordinate (first) at (15,34);
+      \coordinate (second) at (15,8);
+      \coordinate (newmol) at (57,21);
+      \draw[ink,line width=1.15pt] (first)--(second);
+      \node[left] at (13.5,21) {$0.5$};
+      \draw[lagoon,line width=.95pt,densely dashed] (first)--(newmol)
+        node[midway,fill=mist,inner sep=2.5pt] {$s=\s$};
+      \draw[lagoon,line width=.95pt,densely dashed] (second)--(newmol)
+        node[midway,fill=mist,inner sep=2.5pt] {$t=\t$};
+      \foreach \site/\id in {first/1,second/2}{
+        \node[circle,draw=ink,fill=pale,minimum size=7.5mm,line width=.8pt] at (\site) {\id};
+      }
+      \node at (15,41.5) {훈련값 0.10 eV};
+      \node at (15,.5) {훈련값 0.30 eV};
+      \node[draw=deep,fill=mist,inner xsep=2.4mm,inner ysep=1.6mm,line width=.9pt]
+        at (newmol) {새 분자};
+    \end{scope}
+  }
+  \draw[pale,line width=.9pt] (72,0)--(72,44);
+\end{tikzpicture}

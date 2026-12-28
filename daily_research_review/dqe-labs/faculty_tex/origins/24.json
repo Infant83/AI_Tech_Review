@@ -1,0 +1,13 @@
+{
+  "background": "풍력발전사가 내일 한 시간 동안 공급할 전력량을 정한다. 바람이 약하면 모자란 전기를 다른 곳에서 사 와야 한다. 전기를 많이 사야 하는 날에 매입가까지 비싸다면 발전량 예보와 가격 예보를 어떻게 짝지어야 할까?",
+  "algorithm": "양자 진폭 추정(QAE)",
+  "principle": "같은 날의 두 입찰에서 순정산액 차이를 구해 0과 1 사이의 값으로 바꾼다. 이 값이 표시 큐비트에서 1을 얻을 조건부 확률이 되도록 회전시키면 전체 표시 확률 a는 변환값의 기댓값이다. 표준 양자 진폭 추정에서는 표시된 성분의 부호를 바꾸고 준비한 상태를 축으로 반사한다. 이 두 연산을 합친 그로버 반복의 고유위상에서 a를 추정해 금액으로 되돌린다.",
+  "formulation": "입찰량 b와 발전량 x는 MWh로 나타낸다. 단위 전력량당 약정가 60과 잉여 판매가 40, 부족분 매입가 c는 모두 MWh당 천 원이다. 약정량을 못 채운 만큼만 매입 비용이 들기 때문에 그날의 발전량과 매입가를 짝지어 정산액 S를 계산한다.",
+  "equation": "S(b;x,c)=60b+40\\max(x-b,0)-c\\max(b-x,0)\\quad[\\text{천 원}]",
+  "caption": "왼쪽의 점 하나는 확률 10%다. 같은 칸의 점들은 발전량과 매입가가 같다. 오른쪽은 임의의 a를 택한 예다. 가로와 세로 길이를 각각 제곱하면 표시 0과 1의 확률이 된다.",
+  "scope": "Qmod로 상태 준비를 표현하고 파이썬에서 그 측정 확률로 표본을 뽑아 금액 오차를 조사한다. 양자 진폭 추정의 오차 한계와 시간은 따로 계산한다.",
+  "bridge": "약정량을 4 MWh에서 6 MWh로 늘리면 어느 칸에서 2 MWh를 더 사 와야 할까?",
+  "background_en": "A wind farm must commit today to an energy delivery for one hour tomorrow. When the wind drops, the producer buys the shortfall. If purchases are most expensive on days with the largest shortfalls, how should generation and price forecasts be paired?",
+  "principle_en": "Compare the two bids in the same scenario and rescale the settlement difference to the unit interval. A controlled rotation encodes this value as the conditional probability of measuring 1 on a flag qubit. The overall flag probability a is the expectation of the rescaled difference. Standard quantum amplitude estimation uses the eigenphases of a Grover iterate built from two reflections to estimate a. Reversing the rescaling gives the expected difference in money.",
+  "source": "DQE 2026-12-28 1쪽 그림 1의 결합분포와 계약, 2쪽 해설 1·3·4의 정산식과 양자 진폭 추정."
+}

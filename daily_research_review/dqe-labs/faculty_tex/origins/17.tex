@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+ every node/.append style={inner sep=1pt}]
+ \node at (35,43) {\textbf{같은 리튬 조성 $x=0.5$}};
+ \node[anchor=east] at (19,30) {끝상 혼합};
+ \node[anchor=east] at (19,15) {중간상};
+ \filldraw[fill=cloud,draw=soft] (22,24.5) rectangle (44,35.5);
+ \filldraw[fill=pale,draw=lagoon] (46,24.5) rectangle (68,35.5);
+ \filldraw[fill=mist,draw=ink] (22,9.5) rectangle (68,20.5);
+ \foreach \i in {0,1,2,3}{
+  \draw[soft,line width=.8pt] ({25.5+5*\i},30) circle[radius=1.55mm];
+  \fill[ink] ({49.5+5*\i},30) circle[radius=1.55mm];
+  \draw[soft,line width=.8pt] ({25.75+11*\i},15) circle[radius=1.55mm];
+  \fill[ink] ({31.25+11*\i},15) circle[radius=1.55mm];
+ }
+ \node at (45,3.5) {$\tfrac12 E(0)+\tfrac12 E(1)$ \quad 과 \quad $E(0.5)$};
+ \draw[pale,line width=.9pt] (74,1)--(74,45);
+ \node at (110,43) {\textbf{제어 시간발전의 위상차 예시}};
+ \foreach \cx/\angle/\duration/\phase in {92/35/t/\phi,127/70/2t/2\phi}{
+  \begin{scope}[shift={(\cx,23)}]
+   \fill[pale] (0,0)--(10,0) arc[start angle=0,end angle=\angle,radius=10mm]--cycle;
+   \draw[soft,line width=.6pt] (0,0) circle[radius=13mm];
+   \draw[soft,dashed,line width=.75pt] (0,0)--(14,0);
+   \draw[lagoon,-{Stealth[length=2mm]},line width=1.15pt] (0,0)--(\angle:13mm);
+   \draw[deep,-{Stealth[length=1.4mm]},line width=.8pt] (8,0) arc[start angle=0,end angle=\angle,radius=8mm];
+   \fill[ink] (0,0) circle[radius=.7mm];
+   \node at (0,-6) {$\phase$};
+   \node at (0,-19.5) {시간 $\duration$};
+  \end{scope}
+ }
+\end{tikzpicture}

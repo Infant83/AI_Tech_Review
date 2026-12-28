@@ -1,0 +1,13 @@
+{
+  "background": "회로를 두 번에 나눠 인쇄할 때 서로 가까운 선을 같은 마스크에 남기면 설계자가 간격을 다시 조정해야 한다. 짧은 선을 옮기는 일과 긴 배선을 고치는 일에 드는 시간이 다르다면 수정할 곳을 어디에 남겨야 할까?",
+  "algorithm": "가중 최대 절단과 QUBO",
+  "principle": "패턴을 점으로, 간격이 좁은 두 패턴을 선으로 나타낸다. 각 점에 마스크 번호 0이나 1을 매기면 다른 번호를 잇는 선들이 절단을 이룬다. 이 선들에서 절약한 시간의 합을 최대화하는 문제가 가중 최대 절단이다. 모든 선의 가중치 합은 고정돼 있으므로 남은 비용을 최소화해도 된다. 이 비용은 이차 무제약 이진 최적화(QUBO)로 표현할 수 있다.",
+  "formulation": "패턴별 마스크 번호를 x, 간격을 고치는 데 드는 시간을 w분이라 하자. 아래첨자 i와 j는 패턴 이름이다. 두 번호의 차이를 제곱하면 마스크를 나눴을 때만 1이므로 그 값에 w를 곱하면 절약한 시간이다. 다섯 쌍에서 남은 비용을 합한다.",
+  "equation": "T(x)=\\sum_{ij\\in\\{AB,AC,BC,AD,BD\\}} w_{ij}\\left[1-(x_i-x_j)^2\\right]\\quad[\\text{분}]",
+  "caption": "왼쪽은 간격이 좁은 A와 C를 그린 예시다. 오른쪽에서 굵은 선의 숫자 2는 이 간격을 고치는 데 2분이 든다는 뜻이다. C와 D 사이에는 직접적인 제약이 없다.",
+  "scope": "Qmod에서는 A와 B를 고정한 네 배정 중 실습 예산 7분을 지키는 비율을 구한다. 양자 어닐러의 최적해 탐색과 수정 후 설계 규칙 검사는 별도 과정이다.",
+  "bridge": "A와 B에 서로 다른 번호를 매기면 C에 닿은 두 선 중 몇 개를 끊을 수 있을까?",
+  "background_en": "A chip designer has two masks for printing one layer. Nearby features may need extra spacing if they stay on the same mask. Moving a short segment and rerouting a long trace can take different amounts of time. Which gaps should the designer leave for repair?",
+  "principle_en": "A conflict graph has one vertex per feature and one edge per spacing conflict. Assigning each vertex to mask 0 or 1 cuts the edges whose endpoints lie on different masks. Weight each edge by the minutes saved when it is cut. Maximizing that sum is the weighted maximum cut problem. The total edge weight is fixed, so the same assignment minimizes the remaining repair time. This gives a quadratic unconstrained binary optimization (QUBO) model.",
+  "source": "DQE 2026-12-16 1쪽 그림 1의 다섯 충돌과 수정 시간, 2쪽 해설 2의 이차 비용식."
+}

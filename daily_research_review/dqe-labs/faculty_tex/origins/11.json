@@ -1,0 +1,13 @@
+{
+  "background": "접착 시험을 마친 박막 시편은 다시 쓸 수 없다. 한 로트에서 버리는 시편 수를 줄이려는 품질팀이 같은 박막에서 서로 가까운 세 곳을 잘랐다. 흠집 하나가 세 곳에 걸쳐 있으면 검사 결과가 어떻게 달라질까?",
+  "algorithm": "다수결 표본검사와 조기 종료",
+  "principle": "양품 두 개면 출하하고 불량 두 개면 반려한다. 첫 두 시편의 결과가 엇갈릴 때만 세 번째를 검사한다. 로트 유형을 정한 뒤 시편 하나가 불량일 확률을 r, 양품일 확률을 q라 하자. 독립 모형에서는 두 결과의 확률을 곱해 각 순서의 확률을 구한다. 군집 모형의 일부 로트에서는 공통 원인 하나가 세 결과를 모두 결정한다.",
+  "formulation": "양호 로트를 반려할 확률과 불량 로트를 출하할 확률에 서로 다른 한도가 있다. 각 유형 안에서 오판 사건 E를 정하고, 독립 집단과 군집 집단에서 얻은 확률을 각 집단이 차지하는 비율로 가중한다.",
+  "equation": "q=1-r,\\qquad \\Pr(E)=0.9\\,\\Pr(E\\mid\\text{독립 집단})+0.1\\,\\Pr(E\\mid\\text{군집 집단})",
+  "caption": "행은 첫 시편, 열은 둘째 시편의 결과다. 빗금 친 두 칸에서만 한 개를 더 쓴다. 오른쪽처럼 세 결과가 일치하는 집단에서는 두 칸에만 확률이 배정된다.",
+  "scope": "Qmod에서는 양호 로트의 두 집단별 반려율을 가중평균한다. 군집 비율은 가정한 입력이므로 확인하려면 채취 위치와 검사 결과를 함께 기록해야 한다.",
+  "bridge": "독립 모형의 양호 로트에서 첫 두 시편이 엇갈리는 두 순서의 확률은 각각 얼마일까?",
+  "background_en": "A film sample cannot be reused after an adhesion test. A quality team wants to destroy fewer samples per lot. If three pieces are cut close together, how would a single defect spanning all three affect the inspection?",
+  "principle_en": "The lot ships after two good samples and is rejected after two failures. A third test is needed only if the first two disagree. For a given lot type, let r denote the probability of a defect and q the probability of a good sample. Under independence, each ordered pair has probability equal to the product of its two factors. In the clustered subset of lots, a common cause determines all three outcomes.",
+  "source": "DQE 2026-12-02 1쪽 그림 1의 출하 규칙, 2쪽 해설 1–2의 독립 모형과 군집 모형."
+}

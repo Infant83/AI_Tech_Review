@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink,
+  bank/.style={circle,minimum size=12mm,inner sep=0pt,draw=ink,fill=mist,line width=.85pt},
+  pay/.style={line width=1pt,draw=lagoon,-{Stealth[length=2.5mm,width=1.9mm]}}]
+ \node[bank] (A) at (8,12) {A\ 2};
+ \node[bank] (B) at (33,36) {B\ 0};
+ \node[bank] (C) at (58,12) {C\ 1};
+ \draw[pay] (A)--node[pos=.5,above left,inner sep=2pt]{1번}(B);
+ \draw[pay] (B)--node[pos=.5,above right,inner sep=2pt]{2번}(C);
+ \draw[pay] (C)--node[above]{3번}(A);
+ \draw[pay] (A.south east) .. controls (26,-1) and (40,-1) .. node[above,inner sep=1pt]{4번} (C.south west);
+ \node[font=\fontsize{10}{12}\selectfont\bfseries] at (108,41) {지시별 잔액 변동 (억 원)};
+ \fill[mist] (84,2) rectangle (98,36);
+ \foreach \u/\n/\a/\b/\c in {91/1/-6/+6/0,105/2/0/-5/+5,119/3/+5/0/-5,133/4/-3/0/+3}{
+    \node at (\u,32.5) {\n 번};
+    \node at (\u,24) {$\a$};
+    \node at (\u,15) {$\b$};
+    \node at (\u,6) {$\c$};
+ }
+ \foreach \n/\y in {A/24,B/15,C/6}
+   \node[font=\fontsize{10}{12}\selectfont\bfseries] at (77,\y) {\n};
+ \draw[soft,line width=.7pt] (72,28.5)--(140,28.5) (72,2)--(140,2);
+\end{tikzpicture}

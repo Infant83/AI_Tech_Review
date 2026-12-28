@@ -1,0 +1,13 @@
+{
+  "background": "유기 발광 다이오드의 정공 수송 소재를 찾는 연구팀이 새 분자의 재배열 에너지를 예측한다. 두 회귀 모형에 같은 분자 두 개를 학습시켰다. 새 분자가 어느 쪽과 더 닮았는지 판단하는 방법을 바꾸면 예측이 얼마나 달라질까?",
+  "algorithm": "커널 릿지 회귀",
+  "principle": "커널은 두 분자의 유사도를 수로 나타내는 함수다. 훈련 분자끼리 계산한 커널값을 행렬 K에 모은다. 커널 릿지 회귀에서는 계수가 지나치게 커지지 않도록 K의 대각에 양수 λ를 더한다. 이 행렬에 계수 a와 b를 모은 열벡터를 곱하면 훈련값에서 평균 m을 뺀 벡터가 되도록 연립방정식을 푼다. 새 분자의 유사도 s와 t는 두 계수에 각각 곱한다.",
+  "formulation": "훈련값은 밀도범함수이론으로 얻은 재배열 에너지를 가정한 합성 자료다. 단위행렬 I에 0.50을 곱해 K에 더한다. K와 λ, s와 t는 모두 무차원이고 계수와 에너지의 단위는 eV다. 두 커널의 예측값과 검증값의 차이를 이 단위로 비교한다.",
+  "equation": "(K+\\lambda I)(a,b)^{\\mathsf T}=(0.10-m,0.30-m)^{\\mathsf T},\\qquad\\widehat E=m+sa+tb",
+  "caption": "훈련 분자 1과 2를 잇는 실선에 두 모형이 공통으로 쓰는 유사도를 적었다. 새 분자와의 유사도 s와 t는 점선 위에 표시했다. 각 훈련 분자에 대응하는 값이 어떻게 달라지는지 비교해 보자.",
+  "scope": "Qmod는 주어진 유사도가 예측값에 기여하는 양을 검산한다. 두 분자의 양자상태를 준비해 커널을 직접 측정하거나 독립 시험 오차를 추정하지 않는다.",
+  "bridge": "두 훈련 분자에 대한 유사도 차이가 더 큰 쪽은 어느 커널일까?",
+  "background_en": "A team screening hole-transport materials for organic light-emitting diodes wants to predict the reorganization energy of a new molecule. Two kernels agree on the similarity between the training molecules. How much will their predictions differ if they assign different similarities to the new one?",
+  "principle_en": "A kernel assigns a numerical similarity to a pair of molecules. Collect the training similarities in a matrix K. Kernel ridge regression adds a positive value to its diagonal to regularize the fit, then solves for coefficients a and b using the training energies with their mean m subtracted. Multiply a and b by the new molecule’s similarities s and t and add both contributions back to m.",
+  "source": "DQE 2026-11-24 1쪽 훈련 자료와 커널 벡터, 2쪽 해설 01과 3쪽 해설 04의 회귀 및 측정."
+}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+  every node/.append style={inner sep=1pt}]
+  \node[anchor=west,font=\bfseries] at (1,43) {한 번 이상 성공할 확률 (\%)};
+  \foreach \v in {0,20,40,60,80}{
+    \pgfmathsetmacro{\yy}{9+.36*\v}
+    \draw[cloud,line width=.6pt] (12,\yy)--(97,\yy);
+    \node[anchor=east] at (10,\yy) {$\v$};
+  }
+  \draw[ink,line width=.7pt] (12,38)--(12,9)--(97,9);
+  \foreach \n in {0,2,...,12}{
+    \draw[ink] ({12+7*\n},9)--++(0,-1);
+    \node at ({12+7*\n},5.3) {$\n$};
+  }
+  \node at (54,0) {요청 한 건당 추출 횟수 $n$};
+  \foreach \n in {1,...,12}{
+    \pgfmathsetmacro{\xx}{12+7*\n}
+    \pgfmathsetmacro{\ya}{9+36*(1-pow(.90,\n))}
+    \pgfmathsetmacro{\yb}{9+36*(1-pow(.98,\n))}
+    \draw[soft,densely dotted,line width=.6pt] (\xx,\ya)--(\xx,\yb);
+    \fill[lagoon] (\xx,\ya) circle[radius=1.1mm];
+    \draw[deep,fill=mist,line width=.95pt] (\xx,\yb) ++(-1,-1) rectangle ++(2,2);
+  }
+  \fill[ink] (12,9) circle[radius=1mm];
+  \fill[lagoon] (103,35) circle[radius=1.1mm];
+  \node[anchor=west] at (107,35) {보통 \enspace $r=0.10$};
+  \draw[deep,fill=mist,line width=.95pt] (102,15.75) rectangle ++(2,2);
+  \node[anchor=west] at (107,16.75) {어려움 \enspace $r=0.02$};
+\end{tikzpicture}

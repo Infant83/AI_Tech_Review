@@ -53,6 +53,46 @@ def byline(key, language):
     return escape(app + " · " + " · ".join(METHODS[v][en] for v in topic.methods.split()))
 
 
+# Each tag has one primary teaching question. Links reuse the visible guide URL
+# from the selected issue, including backdated supplements and offline copies.
+TRACKS = (
+    ("qubo anneal qaoa maxcut grover", ("조건에 맞는 조합 찾기", "Find a feasible combination"),
+     ("누가 무엇을 맡을지 비트로 적고, 비용이 낮은 후보가 실제 제약도 지키는지 검사하세요.",
+      "Code each choice as a bit. Check low-cost candidates against the actual constraints.")),
+    ("vqe qpe dynamics", ("에너지로 물성 읽기", "From energy to properties"),
+     ("기준 에너지를 정하고 작은 차이가 속도비, 전압, 전달 시간에 미치는 영향을 추적하세요.",
+      "Pick an energy reference. Follow a small change into a rate ratio, voltage or transfer time.")),
+    ("hhl ntca kernel inverse optics", ("측정값에서 원래 양 복원하기", "Recover a physical quantity"),
+     ("확률에 남은 정보와 별도로 보관할 크기, 부호, 시간 정보를 구분하세요.",
+      "Identify which magnitudes, signs and times must be retained separately from the probabilities.")),
+    ("qae", ("오차와 의사결정", "Estimation and decisions"),
+     ("사건이나 금액을 표시 확률로 바꾸고 오차가 판정 경계까지 닿는지 살펴보세요.",
+      "Encode an event or a payment as a probability. Check if the uncertainty reaches the decision boundary.")),
+)
+
+
+def track_guide(selected, en):
+    groups = []
+    used = set()
+    for tags, name, cue in TRACKS:
+        links = []
+        for idx, topic in enumerate(selected):
+            if idx in used or not set(tags.split()).intersection(topic.methods.split()):
+                continue
+            used.add(idx)
+            app = escape(APPLICATIONS[topic.applications.split()[0]][en])
+            links.append(f'<a data-lesson-index="{idx}">{app}</a>')
+        if links:
+            groups.append(f'<div><b>{name[en]}</b><p>{cue[en]}</p>{"".join(links)}</div>')
+    if len(used) != len(selected):
+        raise ValueError("Add a teaching question for the new DQE method")
+    title = ("Study by question" if en else "질문으로 찾는 학습 지도")
+    blurb = ("Choose a question, trace the diagram into the equation and solve by hand. Then change one input in Qmod and explain the result in the original units."
+             if en else "먼저 풀고 싶은 질문을 고르세요. 첫 그림을 식으로 옮겨 손으로 풀고, Qmod 실습에서 한 조건을 바꾼 뒤 원래 단위로 결과를 설명해 보세요.")
+    return (f'<details class="dq-track"><summary>{title}</summary><p>{blurb}</p>'
+            f'<div class="dq-tracks">{"".join(groups)}</div></details>')
+
+
 def controls(rows, language):
     """rows is a chronological sequence of (issue id, complete li element)."""
     en = language == "en"
@@ -88,6 +128,7 @@ def controls(rows, language):
     return f"""
     <style>{(HERE/'dqe_directory.css').read_text(encoding="utf-8")}</style>
     <div class="dq-panel" hidden>
+      {track_guide(selected,en)}
       <div class="dq-toggle">
         <button type="button" data-view="area" aria-pressed="true">{'By field' if en else '분야별'}</button>
         <button type="button" data-view="date" aria-pressed="false">{'By issue date' if en else '원호 날짜순'}</button>

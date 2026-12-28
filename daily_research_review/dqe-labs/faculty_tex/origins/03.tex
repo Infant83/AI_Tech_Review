@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+  every node/.append style={inner sep=1pt}]
+  \node[font=\bfseries] at (35,43) {한 모듈 $V$의 작동};
+  \foreach \y/\l in {34/{i_1},26/{i_0},14/0,6/0}{
+    \draw[ink,line width=.7pt] (18,\y)--(64,\y);
+    \node[anchor=east] at (17,\y) {$\lvert\l\rangle$};
+  }
+  \node at (4,30) {주소};
+  \node at (4,10) {작업};
+  \draw[lagoon,fill=mist,line width=.9pt] (22,2.5) rectangle (33,17.5);
+  \node at (27.5,10) {$U$};
+  \foreach \x/\y/\z in {42/34/14,55/26/6}{
+    \draw[ink,line width=.85pt] (\x,\y)--(\x,\z);
+    \fill[ink] (\x,\y) circle[radius=1.25mm];
+    \draw[ink,line width=.85pt] (\x,\z) circle[radius=2mm];
+    \draw[ink,line width=.85pt] (\x,\z)--(\x,\z-2);
+  }
+  \draw[pale,line width=.9pt] (71,1)--(71,45);
+  \node[font=\bfseries] at (109,43) {주소 $i=10$인 성분};
+  \node at (84,35) {기저 $j$};
+  \node at (109,35) {진폭 $x_j$};
+  \node at (133,35) {$j\oplus i$};
+  \fill[pale] (76,9.5) rectangle (143,16.5);
+  \draw[soft,line width=.65pt] (76,31)--(143,31) (76,2)--(143,2);
+  \foreach \y/\j/\v/\r in {27/00/1/10,20/01/2/11,13/10/-1/00,6/11/0/01}{
+    \node at (84,\y) {$\j$};
+    \node at (109,\y) {$\v/\sqrt{6}$};
+    \node at (133,\y) {$\r$};
+  }
+  \draw[deep,line width=.9pt] (128,10.2) rectangle (138,15.8);
+\end{tikzpicture}

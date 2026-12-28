@@ -1,0 +1,13 @@
+{
+  "background": "발전기가 전력을 더 보내면 배전망의 어느 선로에 얼마나 더 흐를까? 운영자는 두 발전 계획 중 어느 쪽이 감시 선로에 과부하를 일으킬지 가려야 한다. 양자 회로에서 얻은 확률을 어떻게 전력 단위로 바꿀 수 있을까?",
+  "algorithm": "직류 조류 해석과 HHL 선형계 알고리즘",
+  "principle": "무손실 직류 조류 모형에서는 두 모선의 전압 위상각 차에 비례해 전력이 흐른다. 모선 1과 2의 각을 x, y로 두고 각 모선에서 전력 수지를 맞추면 선형계가 된다. HHL 알고리즘은 입력을 행렬의 고유모드로 나눠 각 진폭을 고유값의 역수에 비례해 조절한다. 성공한 상태에는 해 벡터의 두 성분이 길이 1로 정규화되어 담긴다.",
+  "formulation": "주입 전력 P를 선로 계수 K로 나누면 입력의 크기 b가 라디안 단위로 정해진다. 성공할 확률 r에 성공한 상태에서 차이 모드를 검출할 확률 s를 곱한다. 이 결합확률 j와 따로 보관한 b로 선로 전력의 크기를 구한다.",
+  "equation": "K=1{,}000\\,\\mathrm{MW/rad},\\qquad b=P/K,\\qquad F=K(x-y),\\qquad j=rs",
+  "caption": "왼쪽의 굵은 막대는 선로가 만나는 모선이다. 화살표 방향을 전력 F의 양의 방향으로 삼는다. 오른쪽에서 두 각이 같은 만큼 움직이는 공통 모드는 각도 차에 기여하지 않는다.",
+  "scope": "Qmod에서는 미리 구한 성공 확률과 조건부 검출 확률을 결합한다. HHL로 선형계를 푸는 단계와 전력의 부호를 판별하는 측정은 생략한다.",
+  "bridge": "모선 2의 순주입이 0이면 두 이웃으로 나가는 전력의 합은 얼마일까?",
+  "background_en": "How much more power flows through a particular line when a generator raises its output? The operator wants to screen that line for overload. To make the decision, a probability measured on the quantum circuit must be converted into megawatts.",
+  "principle_en": "In the lossless DC power flow model, line flow is proportional to the voltage phase difference between buses. Power balance gives a linear system for the angles x and y at buses 1 and 2. The HHL algorithm weights each eigenmode of the input by a factor proportional to the reciprocal of its eigenvalue. On success, the output encodes the solution vector normalized to unit length.",
+  "source": "DQE 2026-12-04 1쪽 그림 1의 세 모선과 2쪽 해설 1–2의 고유모드와 결합확률."
+}

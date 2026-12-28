@@ -1,0 +1,13 @@
+{
+  "background": "리튬을 넣을 자리가 절반쯤 찬 전극을 생각해 보자. 비어 있는 상과 가득 찬 상이 반씩 섞여도 전체 조성은 같다. 절반을 채운 상이 따로 생길지 판단하려면 같은 양의 리튬을 담은 두 경우의 에너지를 비교해야 한다.",
+  "algorithm": "양자 위상 추정(QPE)",
+  "principle": "전극의 전자 에너지를 정하는 연산자를 해밀토니안 H라 한다. 에너지 E의 고유상태를 시간 t만큼 진화시키면 위상은 −Et/ℏ만큼 변한다. 양자 위상 추정은 보조 큐비트가 1인 성분에만 이 진화를 적용한다. 0인 성분과의 위상차를 여러 진화 시간에서 구해 E를 추정한다. 초기 상태에 여러 에너지 성분이 섞이면 시행마다 다른 값도 얻는다.",
+  "formulation": "모체 화학식 단위당 삽입 에너지 E(x)는 리튬 금속을 기준으로 잰다. 조성 x가 a에서 b로 늘 때 리튬 하나에 전자 하나가 이동한다. 따라서 에너지 감소량을 meV로 구해 조성 증가량으로 나누면 구간 전압을 mV로 얻는다.",
+  "equation": "H\\lvert E\\rangle=E\\lvert E\\rangle,\\qquad V_{a\\to b}\\,[\\mathrm{mV}]=-\\frac{E(b)-E(a)}{b-a}",
+  "caption": "왼쪽의 채운 원은 리튬의 양을 센다. 두 줄의 조성은 같아도 상의 구성은 다르다. 오른쪽은 진화 시간을 두 배로 늘릴 때 위상차 φ가 변하는 예다. ℏ는 환산 플랑크 상수다.",
+  "scope": "Qmod는 독립 시행을 두 구간으로 나눠 기한 내 성공률을 합산한다. 전자 상태의 시간발전과 에너지 판독에는 별도의 위상 추정 회로가 필요하다.",
+  "bridge": "중간점의 에너지만 높이면 앞뒤 구간의 에너지 차는 각각 어떻게 변할까?",
+  "background_en": "An electrode that is half full of lithium could consist of equal amounts of two phases, one empty and one full. To decide whether a separate phase can form at half filling, compare energies at the same total lithium content.",
+  "principle_en": "For an energy eigenstate of the electronic Hamiltonian H, evolution for time t adds a phase of −Et/ℏ. Quantum phase estimation applies this evolution only to the branch where a control qubit is 1. Relative phases at several evolution times encode the energy E. A trial state with several energy components can yield different energies on repeated runs.",
+  "source": "DQE 2026-12-14 1–2쪽 조성별 삽입 에너지와 전압, 3쪽 해설 3의 위상 추정과 재시도."
+}

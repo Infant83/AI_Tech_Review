@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+  every node/.append style={inner sep=1pt}]
+  \node[font=\bfseries] at (32,43) {DFT 상대 에너지 (eV)};
+  \draw[soft,line width=.65pt] (9,36)--(9,7)--(63,7);
+  \foreach \yy/\v in {7/0,21/0.4,35/0.8}{
+    \draw[soft] (8,\yy)--(9,\yy);
+    \node[left] at (7,\yy) {$\v$};
+  }
+  \draw[cloud,line width=.7pt] (9,21)--(63,21);
+  \foreach \x/\c/\v in {23/A/0.70,49/B/0.76}{
+    \pgfmathsetmacro{\yy}{7+35*\v}
+    \draw[lagoon,line width=1.5pt] (\x-6,7)--(\x+6,7) (\x-6,\yy)--(\x+6,\yy);
+    \draw[ink,{Latex[length=1.9mm]}-{Latex[length=1.9mm]},line width=.7pt]
+      (\x,7.8)--(\x,{\yy-.8}) node[midway,fill=mist] {$\v$};
+    \node[above] at (\x,\yy) {TS};
+    \node[below] at (\x,6.5) {\c\enspace R};
+  }
+  \draw[pale,line width=.9pt] (69,1)--(69,45);
+  \node[font=\bfseries] at (108,43) {구조별 보정값 $\delta$ (eV)};
+  \foreach \yy/\v in {33/0,18/-0.10}{
+    \draw[soft,densely dashed] (87,\yy)--(143,\yy);
+    \node[left] at (86,\yy) {$\v$};
+  }
+  \foreach \x/\site/\v in {93/R/-0.12,106/TS/-0.06,124/R/-0.05,137/TS/-0.14}{
+    \pgfmathsetmacro{\yy}{33+150*\v}
+    \node at (\x,36.5) {\site};
+    \draw[deep,-{Latex[length=2.2mm]},line width=1.15pt] (\x,33)--(\x,\yy);
+    \node[below,fill=mist] at (\x,{\yy-.5}) {$\v$};
+  }
+  \foreach \x/\cat in {99.5/A,130.5/B}{
+    \draw[soft] (\x-12,6.5)--(\x+12,6.5);
+    \node at (\x,3) {촉매 \cat};
+  }
+\end{tikzpicture}

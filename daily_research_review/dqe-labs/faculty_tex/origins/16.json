@@ -1,0 +1,13 @@
+{
+  "background": "박막을 옮기는 스테이지가 멈추자마자 거울의 위치를 재야 한다. 거울이 조금만 움직여도 검출 신호가 크게 달라지는 간섭계를 쓰면 어떨까? 검사를 마칠 때까지 충분한 수의 광자쌍을 검출할 수 있는지도 살펴야 한다.",
+  "algorithm": "간섭계의 위상 추정과 오차 전파",
+  "principle": "거울의 변위 x는 빛의 왕복 위상 φ를 바꾼다. 두 광자가 한 경로에 함께 있는 두 경우를 중첩시키면 상대위상은 2φ가 된다. 경로를 다시 섞어 얻는 신호에서 k는 위상 배율, V는 간섭무늬의 대비다. 유효 검출 가운데 양의 출력이 차지하는 비율로 위상을 추정한다. 원점 근처에서는 비율의 표준오차를 곡선의 기울기로 나눠 위상 오차를 얻는다.",
+  "formulation": "유효 검출 수 M은 기댓값으로 근사한다. 두 광자가 모두 검출돼야 한 쌍이 유효하므로 독립인 두 검출 확률을 곱한다. 위상 오차에 라디안당 50 nm를 곱해 변위 오차를 얻고, 수집 시간에 준비와 판독 시간을 더한다.",
+  "equation": "p_+(\\phi)=\\frac{1+V\\sin(k\\phi)}{2},\\qquad \\sigma_x(0)\\simeq\\frac{50\\,\\mathrm{nm/rad}}{|p'_+(0)|}\\sqrt{\\frac{p_+(0)[1-p_+(0)]}{M}}",
+  "caption": "왼쪽의 두 수는 위아래 경로에 있는 광자 수다. 두 성분을 중첩하고 경로를 다시 섞는다. 오른쪽은 원점 부근의 신호를 식에서 계산한 곡선이다. 같은 위상 변화에 따른 출력 확률의 변화를 비교한다.",
+  "scope": "Qmod는 두 광자의 독립 손실과 원점에서의 출력 확률을 모사한다. 경로 얽힘을 준비하거나 거울의 움직임에 따른 간섭무늬를 측정하는 실험은 생략한다.",
+  "bridge": "원점에서 어느 곡선이 더 가파른가? 기울기만으로 변위 오차를 비교할 수 있을까?",
+  "background_en": "A thin-film inspection stage has just stopped. Could an interferometer whose signal responds more strongly to small mirror displacements improve the measurement? The instrument must also collect enough photon pairs before the inspection deadline.",
+  "principle_en": "Mirror displacement changes the round-trip phase φ. A superposition of both photons in one arm and both in the other acquires a relative phase of 2φ. After the arms recombine, the response depends on the phase multiplier k and fringe visibility V. Near the origin, dividing the standard error of the positive-output fraction by the local slope gives the phase uncertainty.",
+  "source": "DQE 2026-12-12 1쪽 그림 1의 신호 모형과 2쪽 해설 1–2의 경로 중첩 및 오차 환산."
+}

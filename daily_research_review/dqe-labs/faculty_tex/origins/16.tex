@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink]
+ \node[font=\fontsize{10}{12}\selectfont\bfseries] at (31,42) {광자쌍의 경로 중첩};
+ \foreach \v/\tag in {29/{2,0},11/{0,2}}{
+   \draw[soft,line width=.8pt] (23,\v)--(29,\v+4)--(49,\v+4)--(55,\v)--(49,\v-4)--(29,\v-4)--cycle;
+   \draw[ink,line width=.8pt] (55,\v)--(61,\v);
+   \node at (12,\v) {$\lvert\tag\rangle$};
+ }
+ \foreach \v in {33,7}{
+   \fill[lagoon] (36,\v) circle[radius=1.45mm] (42,\v) circle[radius=1.45mm];
+ }
+ \draw[deep,line width=1pt] (46,30.5)--(46,35.5) (46,12.5)--(46,17.5);
+ \node[anchor=west,text=deep] at (47,35.5) {$\phi$};
+ \node[anchor=west,text=deep] at (47,17.5) {$\phi$};
+ \draw[pale,line width=1pt] (66,0)--(66,44);
+ \node at (81,42) {$p_+(\phi)$};
+ \draw[ink,line width=.7pt] (80,8)--(80,38) (80,8)--(140,8);
+ \foreach \v/\lab in {8/0.4,23/0.5,38/0.6}{
+   \draw[soft] (79,\v)--(80,\v);
+   \node[anchor=east,inner sep=1pt] at (78.5,\v) {$\lab$};
+ }
+ \draw[soft,densely dotted,line width=.7pt] (80,23)--(140,23) (110,8)--(110,38);
+ \foreach \u/\lab in {80/-0.10,110/0,140/0.10}{
+    \draw[ink] (\u,8)--(\u,7);
+    \node at (\u,4) {$\lab$};
+ }
+ \node at (110,-.4) {왕복 위상 $\phi$ (rad)};
+ \draw[lagoon,line width=1.2pt] plot[domain=-.1:.1,samples=41,variable=\t] ({110+300*\t},{23+75*sin(deg(\t))});
+ \draw[deep,line width=1.1pt,dashed] plot[domain=-.1:.1,samples=41,variable=\t] ({110+300*\t},{23+67.5*sin(deg(2*\t))});
+ \draw[lagoon,line width=1.2pt] (93,42)--(101,42) node[right,text=ink]{레이저};
+ \draw[deep,line width=1.1pt,dashed] (118,42)--(126,42) node[right,text=ink]{광자쌍};
+\end{tikzpicture}

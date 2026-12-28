@@ -1,0 +1,13 @@
+{
+  "background": "두 촉매 가운데 하나만 반응기에 넣을 수 있다. 반응물이 전이상태에 이르려면 얼마만큼의 자유에너지가 필요할까? 촉매 주변 전자들의 상호작용을 더 정밀하게 계산하면 장벽의 꼭대기와 출발점이 모두 움직인다.",
+  "algorithm": "변분 양자 고유값 계산(VQE)",
+  "principle": "각 반응이 하나의 전자 바닥상태 에너지면을 따른다고 가정한다. 반응물 R과 전이상태 TS의 핵을 각각 고정하고, 선택한 궤도에서 전자가 가질 수 있는 가장 낮은 에너지를 구한다. 변분 양자 고유값 계산에서는 회로의 각도를 바꿔 중첩된 여러 전자 배치의 진폭을 조절한다. 양자 회로에서 에너지 기댓값을 추정하면 고전 컴퓨터가 그 값을 낮출 다음 각도를 정한다. 이 과정을 후보별로 두 핵 배치에서 반복한다.",
+  "formulation": "고정한 궤도에서 가능한 전자 배치를 모두 고려하는 CASCI를 정밀 계산의 기준으로 삼는다. 기준 장벽 G에 전이상태의 에너지 보정량을 더하고 반응물의 보정량을 뺀다. 장벽 차이 D의 오차와 편향도 kJ/mol로 비교한다.",
+  "equation": "G_{\\rm corr}=G+\\delta_{\\rm TS}-\\delta_{\\rm R},\\qquad D=G_{\\rm corr,A}-G_{\\rm corr,B}\\quad[\\mathrm{kJ/mol}]",
+  "caption": "왼쪽은 네 궤도에서 전자가 짝을 이룬 두 배치의 예다. 화살표는 스핀 방향이다. 오른쪽의 각 열에서 반응물과 전이상태의 보정량이 장벽에 어느 부호로 들어가는지 따져 보자.",
+  "scope": "Qmod는 고전 계산인 CASCI로 구한 네 보정량을 부호에 맞춰 확률로 바꾸고 합산한다. VQE의 소요 시간은 원호에서 가정한 값으로 계산한다.",
+  "bridge": "전이상태의 보정량을 그대로 두고 반응물만 더 안정하게 만들면 장벽은 어떻게 변할까?",
+  "background_en": "Only one of two catalysts can go into the reactor. How much free energy must the reactants gain to reach the transition state? A more accurate treatment of nearby electrons can shift both the top of the barrier and the starting point.",
+  "principle_en": "Assume that each reaction follows a single electronic ground-state surface. Hold the nuclei fixed at either the reactant geometry R or the transition state TS. At each geometry, seek the lowest electronic energy within the chosen orbitals. In a variational quantum eigensolver, circuit angles control the amplitudes of the configurations in a superposition. Measurements yield an estimate of the energy expectation, and a classical optimizer chooses new angles to lower it. Each catalyst requires a separate calculation at both geometries.",
+  "source": "DQE 2026-12-24 1쪽 그림 1의 구조별 보정, 2쪽 해설 1–3의 장벽·전자 상태·오차, 3쪽 단열 가정."
+}

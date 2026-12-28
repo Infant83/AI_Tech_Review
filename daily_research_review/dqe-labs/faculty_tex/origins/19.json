@@ -1,0 +1,13 @@
+{
+  "background": "보험사가 재보험을 갱신한다. 보상 한도를 올리면 해마다 추가 보험료를 내고 큰 손실이 난 해에만 더 돌려받는다. 그해에도 새 한도까지 다 받을 수 있는지는 실제로 발생한 손실액에 달려 있다.",
+  "algorithm": "기댓값의 진폭 부호화",
+  "principle": "연간 손실 L이 생겼을 때 두 계약의 회수액 차이를 D라고 하자. 손실별 확률 p의 제곱근을 해당 상태의 진폭으로 준비한다. 이어서 손실에 따라 보조 큐비트를 돌려 1을 측정할 조건부 확률을 D와 최대 차액의 비로 맞춘다. 각 손실과 1을 함께 얻을 확률에는 p가 곱해진다. 이들을 더하면 최대 차액에 대한 기대 차액의 비율을 알 수 있다.",
+  "formulation": "금액을 억 원으로 쓴다. 한도가 K인 계약은 손실 중 40을 넘는 몫을 K까지만 돌려준다. 같은 해에 두 계약이 돌려줄 돈의 차이를 구하면 공통으로 부담하는 손실이 빠진다. 그 차이의 기댓값을 연간 추가 보험료와 비교한다.",
+  "equation": "R(K,L)=\\min\\{K,\\max(L-40,0)\\},\\qquad D(L)=R(100,L)-R(60,L)",
+  "caption": "가로축에서 두 계약이 보상하는 손실 구간을 겹쳐 보자. 빗금은 한도를 늘려 새로 보상받을 수 있는 구간이다. 손실이 세로 점선에 이른 해에는 그 왼쪽의 빗금만 추가 회수액에 들어간다.",
+  "scope": "Qmod로 네 손실의 회수액 차이를 확률로 바꾸고 다시 금액으로 환산한다. 원호에 제시된 양자 진폭 추정의 신뢰구간은 가정한 값이다.",
+  "bridge": "손실이 120억 원인 해와 180억 원인 해에 빗금 구간은 각각 얼마나 채워질까?",
+  "background_en": "An insurer renewing its reinsurance pays an extra premium every year for a higher limit. Only years with large losses bring additional recoveries, and even then the actual loss determines how much of the extra coverage the insurer can use.",
+  "principle_en": "Let D be the difference in recoveries under the two contracts for the same annual loss. Prepare each loss scenario with amplitude equal to the square root of its probability p. A controlled rotation makes the probability of measuring 1 in an auxiliary qubit equal to D divided by the largest possible difference. Summing the joint probabilities over scenarios gives the expected difference as a fraction of that maximum.",
+  "source": "DQE 2026-12-18 1쪽 계약 조건과 그림 1, 2쪽 해설 1–2의 회수액과 진폭 부호화."
+}

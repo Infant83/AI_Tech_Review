@@ -2,6 +2,15 @@
 
 강의 한 편은 원호 하나를 읽고 해당 산업의 판단을 연습할 수 있는 단위다. 교재·실습·원문을 한 ZIP에 담아, 다른 강의나 합본을 받지 않아도 공부할 수 있게 한다. 학습자는 압축을 풀고 start.html을 연다. 렉처노트 목록에는 강의별 PDF, 웹 안내, 실습 ZIP, 필기용 리더, 원호를 제공한다. 네 분야와 공통 기초를 유지하며 응용·기법·판단 태그를 연결한다.
 
+## 강의의 출발점과 풀이
+
+첫 그림에서 독자가 찾아야 할 관계부터 정한다. 실제로 결정을 내려야 하는 사람의 상황과 바뀔 수 있는 입력을 소개한다. 명확한 질문을 던진 뒤 도식, 식, 계산 순서로 같은 대상과 단위를 추적한다. 예를 들어 배차표에서 두 열을 고르면 각 주문의 방문 횟수를 셀 수 있다. 누락과 중복이 합계에서 상쇄되므로 주문별 오차부터 제곱한다. 풀이에서는 이 벌점이 실제로 어떤 배차를 걸러내는지 손으로 확인한다.
+
+- 기법의 이름과 작동 원리, 해에 필요한 전제, 고전 계산과의 분업을 쓴다. 원호가 검토한 전체 알고리즘, 작은 Qmod 회로가 검산하는 행, 파이썬의 모의 표본, 장비 검증 범위를 구별한다. 첫 쪽에 정답을 미리 적지 않는다. 원호와 강의의 문제·풀이 시작 쪽, 학생 실습과 해설 위치를 독립적으로 대조한다.
+- QARL과 paper-figures 기준을 따른다. 독자가 셀 수 있는 요소, 축과 단위, 부호, 사건과 분모, 표본·모형·예시의 차이를 표시한다. 예시를 실제 입력과 구분한다. 출처 쪽과 다시 그린 범위를 기록한다. 색 없이도 선종류, 눈금과 채움이 읽히는지 확인한다. XeLaTeX 두 번과 전면 렌더 후 한영 웹·모바일도 같은 도식과 캡션으로 읽히는지 확인한다.
+- 네 분야 및 공통 기초에 배치하고, 응용·기법·의사결정 태그와 연결한다. scripts/dqe_directory.py의 TRACKS는 제약, 물성, 측정값 복원, 오차와 판단이라는 네 질문으로 강의를 다시 연결한다. 새로운 기법을 넣을 때 해당 질문을 연결한다. 호별 비교 질문이 가리키는 강의가 실제로 열리고 두 예의 차이를 짚는지 확인한다. 이전 글 없이 한 강씩 풀 수 있어야 한다.
+- 최초 24강의 제작 원본은 faculty_tex/origins의 호별 JSON과 TikZ, methods.py의 기법 설명·출처, orientation.py의 연결 질문이다. independent-intro.tex에서 그림의 좌표를 남겨 intro_web.py가 같은 PDF 영역에서 웹용 그림을 만든다. 수업용 보조 링크는 원호 날짜와 구별한다. 신규 호는 아래의 개별 등록 절차를 사용한다. 고정한 24강 목록을 늘려 새 원호를 덮어쓰지 않는다.
+
 ## 매 회차
 
 - 기존 DQE 예약에서 원호 수집과 정정 대조를 마친 다음 아래 명령으로 전체 강의를 비교한다. Gmail 장애나 새 메일이 없을 때에도 기존 강의의 남은 작업을 확인한다. 지연 실행이나 다른 예약과의 경합 시 기존 시간 정책을 따른다. 강의 문제로 일상 원호 발행과 메일 조회 기준점을 되돌리지 않는다.
@@ -43,7 +52,7 @@ python3 -B "$LAB/independent_release.py" "$STAGE"
 python3 -B "$LAB/independent_release.py" "$STAGE" --install-reviewed "$REVIEWED"
 python3 -B scripts/dqe_lecture_queue.py --published "$PRIVATE/dqe-publication.json" --json
 python3 -B -m unittest discover -s tests -p 'test_*dqe*.py'
-python3 -B "$LAB/independent_index.py" --out output/DQE-Independent
+python3 -B "$LAB/independent_index.py" --out output/DQE-Lectures
 ```
 
 검수된 등록본에만 호별 record.json이 생긴다. 원호와 강의 원본을 포함해 네 공개 파일의 해시를 확인한다. 목록은 scripts/dqe_lab_registry.json의 명시적인 등록만 사용한다. 실습 ZIP의 경로와 SHA-256을 고정하며 공개 확장자 예외를 추가하지 않는다.
@@ -67,4 +76,4 @@ python3 -B "$LAB/faculty_tex/independent.py" --unit 10 --out "$OUT" --qa "$QA"
 python3 -B "$LAB/independent_pilot.py" --unit 10 --book output/DQE-University --out "$OUT" --stage "$CANDIDATES" --proof "$QA/proof.json"
 ```
 
-두 번째 명령은 mistune이 설치된 교재 제작 환경에서 실행한다. 기존 합본과 이전 Qmod 검산 파일의 판본 기록을 보존한다. 새 웹 등록은 위 독립 강의 절차에서 호별로 수행한다.
+두 번째 명령은 mistune, PyMuPDF, WebP를 지원하는 Pillow가 설치된 교재 제작 환경에서 실행한다. 기존 합본과 이전 Qmod 검산 파일의 판본 기록을 보존한다. 새 웹 등록은 위 독립 강의 절차에서 호별로 수행한다.

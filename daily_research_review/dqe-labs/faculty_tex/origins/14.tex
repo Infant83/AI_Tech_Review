@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink]
+ \node[anchor=west] at (0,28) {첫 측정};
+ \node[anchor=west] at (0,16) {재측정};
+ \foreach \u/\e/\lab in {50/386/낮은 피크,112/409/높은 피크}{
+    \node[font=\fontsize{10}{12}\selectfont\bfseries] at (\u,39) {\lab\quad ($\mathrm{cm}^{-1}$)};
+    \draw[soft,densely dashed,line width=.6pt] (\u,6)--(\u,34);
+    \draw[ink,line width=.7pt] (\u-26,6)--(\u+26,6);
+    \foreach \dx in {-1,0,1}{
+      \pgfmathtruncatemacro{\markval}{2*\e+\dx}
+      \pgfmathsetmacro{\tickval}{.5*\markval}
+      \draw[ink] (\u+\dx*20,6)--(\u+\dx*20,4.5);
+      \node at (\u+\dx*20,1) {$\pgfmathprintnumber[fixed,precision=1]{\tickval}$};
+    }
+    \foreach \v/\w/\col in {28/20/lagoon,16/8/deep}{
+       \draw[\col,line width=1.35pt] (\u-\w,\v)--(\u+\w,\v);
+       \draw[\col,line width=1pt] (\u-\w,\v-2)--(\u-\w,\v+2) (\u+\w,\v-2)--(\u+\w,\v+2);
+       \filldraw[fill=mist,draw=ink,line width=.8pt] (\u,\v) circle[radius=1.4mm];
+    }
+ }
+\end{tikzpicture}

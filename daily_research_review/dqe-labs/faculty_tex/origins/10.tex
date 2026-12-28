@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink]
+ \node[anchor=west,font=\fontsize{10}{12}\selectfont\bfseries] at (0,43) {보정 전 장벽 (meV)};
+ \fill[mist] (12,30.35) rectangle (63,36.65);
+ \draw[ink,-{Stealth[length=2mm]},line width=.75pt] (12,2)--(12,38.5);
+ \foreach \e in {0,400,720}{
+   \draw[ink] (10.8,{2+.045*\e})--(13.2,{2+.045*\e});
+   \node[anchor=east,inner sep=1pt] at (10,{2+.045*\e}) {\e};
+ }
+ \draw[ink,line width=1.1pt] (18,2)--(59,2);
+ \node at (38.5,-1.6) {공통 중간체 R};
+ \foreach \u/\v/\e in {26/A/640,51/B/720}{
+    \draw[soft,{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}] (\u,2.6)--(\u,{1.5+.045*\e});
+    \draw[lagoon,line width=1.4pt] (\u-7,{2+.045*\e})--(\u+7,{2+.045*\e});
+    \node[fill=mist,inner sep=1.2pt] at (\u,17) {\v\ \e};
+ }
+ \draw[pale,line width=1pt] (69,0)--(69,44);
+ \node[anchor=west,font=\fontsize{10}{12}\selectfont\bfseries] at (75,43) {전이상태 부근 확대 (meV)};
+ \foreach \e in {620,660,700,740,760}{
+   \draw[pale,line width=.65pt] (85,{2+.25*(\e-620)})--(142,{2+.25*(\e-620)});
+   \node[anchor=east] at (85,{2+.25*(\e-620)}) {\e};
+ }
+ \foreach \u/\v/\e/\d in {96/A/640/10,124/B/720/30}{
+   \draw[lagoon,line width=1.4pt] (\u-7,{2+.25*(\e-620)})--(\u+7,{2+.25*(\e-620)});
+   \draw[deep,dashed,line width=.85pt] (\u-7,{2+.25*(\e+\d-620)})--(\u+7,{2+.25*(\e+\d-620)});
+   \draw[deep,-{Stealth[length=1.3mm,width=1.4mm]},line width=.8pt] (\u,{2+.25*(\e-620)})--(\u,{2+.25*(\e+\d-620)});
+   \node[anchor=west,text=deep,inner sep=1pt] at (\u+7.7,{2+.25*(\e+.5*\d-620)}) {$+\d$};
+   \node at (\u,-1.6) {경로 \v};
+ }
+\end{tikzpicture}

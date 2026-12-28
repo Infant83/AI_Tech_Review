@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.5}{11}\selectfont,text=ink,
+ every node/.append style={inner sep=1pt}]
+ \node at (25,44) {\textbf{차량별 운행비 (만 원)}};
+ \foreach \xx/\route in {17/1,29/2,41/3}
+  \node at (\xx,37) {\route 번};
+ \fill[mist] (11,21.5) rectangle (47,31);
+ \fill[mist] (11,2.5) rectangle (47,12);
+ \draw[soft,line width=.7pt] (11,31)--(47,31) (11,2.5)--(47,2.5);
+ \foreach \veh/\yy/\aa/\bb/\cc in {A/26.25/2/3/9,B/16.75/2/6/8,C/7.25/9/4/2}{
+  \node at (5,\yy) {\textbf{\veh}};
+  \node at (17,\yy) {$\aa$};
+  \node at (29,\yy) {$\bb$};
+  \node at (41,\yy) {$\cc$};
+ }
+ \draw[lagoon,line width=1.2pt] (29,26.25) circle[radius=3.65mm];
+ \draw[deep,line width=1.2pt] (17,16.75) circle[radius=3.65mm];
+ \draw[pale,line width=.9pt] (53,1)--(53,46);
+ \node at (100,44) {\textbf{출발 지시 후 게이트 사용 시간}};
+ \fill[amber!15] (99,10.5) rectangle (113,35);
+ \fill[pattern=north east lines,pattern color=deep] (99,10.5) rectangle (113,35);
+ \foreach \t in {0,2,4,6,8,10}{
+  \draw[soft!60,line width=.55pt] ({71+7*\t},10.5)--({71+7*\t},35);
+  \node at ({71+7*\t},7) {$\t$};
+ }
+ \draw[ink,line width=.7pt] (71,10.5)--(141,10.5);
+ \foreach \yy/\ident/\aa/\bb/\tone in {28/{A\to2}/85/113/lagoon,17/{B\to1}/99/127/deep}{
+  \node[anchor=east] at (68,\yy) {$\ident$};
+  \draw[\tone,line width=2.5pt] (\aa,\yy)--(\bb,\yy);
+  \fill[\tone] (\aa,\yy) circle[radius=1.55mm];
+  \filldraw[fill=mist,draw=\tone,line width=1.2pt] (\bb,\yy) circle[radius=1.55mm];
+ }
+ \node at (106,38) {동시 사용};
+ \node at (106,1) {경과 시간 (분)};
+\end{tikzpicture}

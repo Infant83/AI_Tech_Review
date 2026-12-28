@@ -1,0 +1,13 @@
+{
+  "background": "한 번뿐인 반응기 실험을 앞두고 개발팀은 두 촉매 중 어느 쪽이 반응을 더 빠르게 할지 계산으로 가늠한다. 반응물이 전이상태에 이르는 데 필요한 에너지, 곧 반응 장벽이 작을수록 이 단계는 더 빨라진다.",
+  "algorithm": "반응 장벽의 에너지 차분 보정",
+  "principle": "반응물 R과 전이상태 TS의 원자 위치를 각각 고정한다. 밀도범함수이론(DFT)으로 얻은 장벽에 전자 간 상호작용을 더 정밀하게 계산한 결과를 반영하려 한다. 구조마다 계산에 포함할 궤도 집합인 활성공간을 정한 뒤, 같은 공간에서 고수준 에너지와 저수준 에너지의 차이 δ를 구한다. 장벽은 TS에서 R의 에너지를 뺀 값이므로 두 보정값도 같은 순서로 뺀다.",
+  "formulation": "하나의 반응 단계가 속도를 결정하고 두 촉매의 전지수 인자가 같다고 가정한다. 보정 장벽 E의 차이를 열에너지 0.050 eV로 나누면 속도상수 k의 비를 정하는 무차원 지수가 된다. 각 장벽의 오차가 이 차이를 얼마나 바꿀지도 따져야 한다.",
+  "equation": "E^\\ddagger=E^\\ddagger_{\\rm DFT}+\\delta_{\\rm TS}-\\delta_{\\rm R},\\qquad \\frac{k_B}{k_A}=\\exp\\!\\left(\\frac{E_A^\\ddagger-E_B^\\ddagger}{0.050\\,\\mathrm{eV}}\\right)",
+  "caption": "왼쪽은 각 촉매의 반응물 에너지를 0으로 둔 DFT 장벽이다. 오른쪽은 별도 눈금으로 확대한 구조별 보정값이다. 아래로 향한 두 화살표의 길이 차이가 장벽을 바꾼다.",
+  "scope": "Qmod는 계산해 둔 상대 속도를 확률로 나타낸다. 원호가 제안한 변분 양자 고유값 풀이법(VQE)으로 전자 에너지를 구하는 단계는 생략한다.",
+  "bridge": "전이상태와 반응물의 에너지가 똑같이 내려가면 장벽은 어떻게 될까?",
+  "background_en": "With a single reactor slot available, a catalyst team needs a way to rank two candidates before testing them. Estimating the energy barrier requires the electronic energies of both the reactant and the transition state.",
+  "principle_en": "Hold the atomic geometry fixed at the reactant and at the transition state. For each geometry, take the difference between high- and low-level electronic energies in the same active space. To correct the density functional theory barrier, add the transition-state correction and subtract the reactant correction. The ordering follows directly from the definition of the barrier.",
+  "source": "DQE 2026-11-16 1쪽 보정값 표, 2쪽 해설 01–02와 3쪽 해설 03의 전자 에너지 계산."
+}

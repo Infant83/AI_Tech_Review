@@ -1,0 +1,13 @@
+{
+  "background": "공장의 두 설비가 기술팀 한 조와 크레인 한 대를 나눠 쓴다. 정비 자체는 몇 시간씩 걸려도 작업 지시가 바뀌면 새 일정을 10초 안에 돌려줘야 한다. 후보를 여러 번 뽑고도 정비 마감을 지킬 일정을 찾지 못할 확률은 얼마나 될까?",
+  "algorithm": "독립 베르누이 시행과 전확률 법칙",
+  "principle": "작업 순서와 자원 제약을 지키며 정비 마감까지 맞춘 후보를 성공으로 센다. 같은 요청에서 한 번 뽑아 성공할 확률 r이 일정하고 추출이 독립이면 n번 모두 실패할 확률은 1에서 r을 뺀 값을 n번 곱한 것이다. 이 값을 1에서 빼면 적어도 한 번 성공할 확률을 얻는다. 요청의 난이도가 고정되므로 이 확률을 유형별로 구한 뒤 요청 비율로 가중평균한다.",
+  "formulation": "준비와 최종 검증에는 요청마다 합계 8초가 든다. 후보 한 개를 뽑는 데 0.05초씩 걸리므로 10초 안에 허용되는 정수 횟수 n을 구한다. 보통과 어려운 요청이 각각 90%, 10%라는 가정은 이 강의에서 추가한다.",
+  "equation": "P(\\text{한 번 이상 성공}\\mid r,n)=1-(1-r)^n,\\qquad T(n)=(8+0.05n)\\,\\mathrm{s}",
+  "caption": "가로축의 횟수만큼 후보를 뽑았을 때 한 번 이상 성공할 확률을 계산했다. 세로 점선의 양 끝을 비교하면 회당 성공률의 차이가 반복 추출 뒤에 어떻게 달라지는지 알 수 있다.",
+  "scope": "Qmod는 유형별 누적 성공 확률을 조합한다. 양자 어닐링으로 정비 일정을 찾을 때의 실제 성공률과 표본의 독립성은 별도 측정이 필요하다.",
+  "bridge": "여덟 번째 후보까지 뽑았을 때 어느 유형이 성공 확률 50%를 넘을까?",
+  "background_en": "Two machines share one maintenance crew and one crane. The work takes hours, but the factory needs a revised schedule within ten seconds. What is the chance that repeated attempts still fail to produce a feasible schedule by the deadline?",
+  "principle_en": "Count a candidate as successful if it respects precedence, resource limits and the maintenance deadline. For independent draws with fixed success probability r, the chance of n consecutive failures is (1 − r) raised to the nth power. Subtract that from one to obtain the probability of at least one success. Since difficulty stays fixed within a request, calculate this probability separately for each type before weighting by the request mix.",
+  "source": "DQE 2026-11-20 1쪽 자원과 추출 시간, 3쪽 해설 03의 두 성공 확률. 유형별 비중은 강의 가정."
+}

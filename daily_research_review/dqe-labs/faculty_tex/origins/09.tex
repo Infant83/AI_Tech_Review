@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{10}{12}\selectfont,text=ink,
+ ap/.style={circle,fill=mist,draw=ink,line width=.85pt,minimum size=8mm,inner sep=0pt,font=\fontsize{10}{12}\selectfont\bfseries},
+ weight/.style={fill=mist,inner sep=1.5pt,text=ink}]
+ \foreach \n/\u/\v in {A/6/21,B/34/37,C/34/5,D/62/21}
+    \node[ap] (\n) at (\u,\v) {\n};
+ \foreach \a/\b/\w in {A/B/3,A/C/4,B/D/4,C/D/3}
+    \draw[ink,line width=.9pt] (\a)--node[weight]{\w}(\b);
+ \draw[lagoon,line width=1.8pt] (B)--node[weight]{\bfseries 5}(C);
+ \draw[pale,line width=1pt] (72,0)--(72,42);
+ \node[font=\fontsize{10}{12}\selectfont\bfseries] at (111,41) {한 쌍의 채널과 점수};
+ \foreach \y/\chan in {27/0,10/1}{
+   \node[anchor=east] at (93,\y+6.4) {A};
+   \node[anchor=west] at (98,\y+6.4) {B};
+   \draw[ink,line width=.8pt] (90,\y)--(101,\y);
+   \node[ap] at (90,\y) {0};
+   \node[ap] at (101,\y) {\chan};
+ }
+ \draw[deep,line width=1pt,dashed] (95.5,4)--(95.5,16);
+ \node[anchor=west] at (113,27) {간섭 $+3$점};
+ \node[anchor=west,text=deep] at (113,10) {절단 $+3$점};
+\end{tikzpicture}

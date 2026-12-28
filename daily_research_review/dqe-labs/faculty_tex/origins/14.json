@@ -1,0 +1,13 @@
+{
+  "background": "박막의 층을 어떤 순서로 쌓았는지 알아야 다음 증착 조건을 정할 수 있다. 분석실에서는 빛을 쏘아 얻은 라만 스펙트럼에서 두 진동에 해당하는 피크를 골랐다. 두 위치의 차이로 적층 구조를 구별할 수 있을까?",
+  "algorithm": "대칭행렬의 대각화와 구간 비교",
+  "principle": "결합이 없을 때 두 진동의 전이 파수를 a와 b라 하고, 진동 사이의 결합을 g라 하자. 대각에 a와 b를, 나머지 두 자리에 g를 놓은 행렬을 대각화하면 결합한 두 모드의 전이 파수를 얻는다. 그 차이 Δ는 두 피크가 얼마나 떨어져 있을지 예측한다. 두 모드의 출발 에너지가 같으므로 간격을 구할 때 그 값은 사라진다.",
+  "formulation": "공통 영점 이동은 두 피크를 같은 방향으로 옮긴다. 각 피크의 오차 한계가 ε이면 두 위치가 반대 방향으로 움직일 때 간격 오차가 가장 크다. 관측 간격과 예측 간격의 허용 구간이 한 점이라도 겹치면 해당 구조를 남긴다.",
+  "equation": "\\Delta=\\sqrt{(a-b)^2+4g^2},\\qquad I_{\\rm obs}=[409-386-2\\epsilon,\\,409-386+2\\epsilon]\\ \\mathrm{cm}^{-1}",
+  "caption": "두 피크 주변을 같은 배율로 확대했다. 각 패널의 원은 중심 위치, 양 끝의 세로선은 허용 한계다. 낮은 피크의 왼쪽 끝과 높은 피크의 오른쪽 끝을 짝지으면 간격이 가장 크다.",
+  "scope": "Qmod는 두 구조와 두 측정을 짝지은 네 경우의 구간 겹침을 표시한다. 고유값은 고전 계산으로 구하며, 겹치는 비율로 구조의 존재 확률을 정할 수 없다.",
+  "bridge": "두 피크가 모두 같은 양만큼 오른쪽으로 옮겨 가면 간격은 어떻게 될까?",
+  "background_en": "The next deposition step depends on the stacking order of a thin film. A Raman spectrum shows two peaks associated with different vibrations. Can the separation between the peaks identify the stacking order?",
+  "principle_en": "Let a and b be the transition wavenumbers of two uncoupled vibrations and g their coupling. Diagonalizing a symmetric matrix with a and b on the diagonal and g in both off-diagonal positions gives the two coupled transition wavenumbers. Their difference predicts the peak separation. The common initial energy cancels when the two transition energies are subtracted.",
+  "source": "DQE 2026-12-08 1쪽 그림 1의 관측 위치와 2쪽 해설 1–2의 간격 및 오차 한계."
+}
