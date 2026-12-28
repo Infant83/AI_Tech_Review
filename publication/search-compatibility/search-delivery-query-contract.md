@@ -1,6 +1,6 @@
 # 검색7 전달 프로필과 원본 결속 질의 대조 계약
 
-현재 상태는 [12/28 새벽 운영 근거](#9-1228-새벽-기존-worker와-로그-경계의-읽기-근거)를 따른다. [12/27 저녁 request 경계](#8-1227-저녁-로컬-request-전달-경계)와 [정오 page 경계](#7-1227-재발과-로컬-page-전달-경계), 아래 §1–8의 날짜별 기술 설계·구현·제한을 그대로 보존한다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
+현재 개발 단계는 [12/29 새벽 격리 HTTP 시제품](#10-1229-새벽-격리-http-시제품과-고정-코퍼스-검증)을 따른다. [12/28 새벽 운영 근거](#9-1228-새벽-기존-worker와-로그-경계의-읽기-근거), [12/27 저녁 request 경계](#8-1227-저녁-로컬-request-전달-경계)와 [정오 page 경계](#7-1227-재발과-로컬-page-전달-경계), 아래 §1–9의 날짜별 기술 설계·구현·제한은 당시 근거로 보존한다. 이 계약의 정본 경로는 `publication/search-compatibility/search-delivery-query-contract.md`다.
 
 운영팀(ADOPT)은 이 계약의 개발·독립 검증·운영 인계를 맡는다. 편집부(AEDAUT)의 내용·번역·과학 감수·개별 발행 권한을 유지한다. 서버 검색, 별도 서비스, 과금, 질의 저장·로깅은 선택하지 않았다.
 
@@ -196,3 +196,23 @@ request identity는 호출자가 질의·generation과 짝지어 관리할 값�
 [공식 Workers Logs 기준](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)은 invocation metadata에 redaction 후 request URL/query가 포함될 수 있고 기본 query-string 제거가 false임을 설명한다. 따라서 미래 검색어를 URL의 q 등으로 보내는 선택은 현재 실제 로그 설정과 개인정보/보존 경계를 함께 검토해야 한다. sampling0.1이나 앱의 오류명 제한은 비수집 증명이 아니다. 이 관찰은 **현재 검색어 노출 사고를 확정한 것이 아니며**, 새 검색 endpoint·질의 저장/로깅을 활성화하지 않았다. [공식 Observability 보존 기준](https://developers.cloudflare.com/observability/pricing/)의 기본7일과 실제계정/별도destination 설정도 구분한다.
 
 A 정적 사전색인/metadata와 B 기존 Worker 읽기 질의는 아직 선택하지 않았다. A는 원 full13/global score oracle과 모든 필요한 metadata/page·runtime/index/고정 자원의 원100k 전체 closure를 확인해야 한다. B 운영 연결은 실제 plan·효과한도·CPU단위/새 질의 비용·개인정보/로그·동일출처 HTTPS·실패/복구의 남은 근거를 확인한다. 미연결 로컬 개발 전체에 새 승인 게이트를 만들지 않는다. 다음 기존12/28 13:30 계획·정식에서 원P1 지연과 남은 선택 근거 또는 기존 badge의 최신source 결속을 재평가한다. 오늘05:30에 원13 정식·주간·월간 검토를 반복하지 않았고, 콘텐츠·과학감수·개별 발행은 AEDAUT에 유지한다.
+
+## 10. 12/29 새벽 격리 HTTP 시제품과 고정 코퍼스 검증
+
+운영팀(ADOPT)은 예정된 B의 읽기 전용 질의 경계를 `scripts/search_query_http_preview.cjs`에 격리 구현했다. 신뢰한 호출자가 이미 결속한 snapshot 하나와 HTTPS origin·경로를 주입한다. Node의 Fetch `Request`를 받아 기존 request codec으로 해석하고, 원 Core 질의를 한 번 수행한 동일 결과를 기존 page codec의 bytes로 돌려준다. 새 query serializer·source lookup·응답 cache·파일/DB/네트워크·로그를 설치하지 않는다. 실제 Worker·router·wrangler 설정·브라우저·출판 프로필은 이 모듈을 import하지 않는다. CJS와 `node:crypto`를 쓰는 로컬 구현이며 Workers ESM 호환성과 운영 연결을 검증한 것이 아니다.
+
+정확한 URL과 Origin, POST, JSON media type, encoding·framing·요청 식별자를 검사한다. 검색어를 URL에서 받지 않으며 오류에도 반사하지 않는다. Origin과 64자리 request identity는 인증·비밀보호·재전송 방지가 아니다. 요청은 신뢰한 고정 snapshot과 일치해야 하며 요청의 source로 다른 자료를 고르지 않는다. raw query·scope·offset·count를 trim·NFKC·대소문자화·UI180자 절단·기본 scope 대체 없이 기존 경계로 전달한다. 페이지 overflow를 count 축소나 빈 결과로 감추지 않는다.
+
+실제 스트림 바이트와 선언 길이를 함께 확인한다. 기존 bounded-copy helper의 intrinsic typed-array 길이·nonshared backing·owned copy를 재사용해 일반 프로퍼티의 위장 길이가 복사 전 4,096B 제한을 우회하지 못하게 한다. 빈 chunk가 바이트를 쓰지 않는 무한 microtask 루프를 만들지 않도록 거절한다. body 읽기에는 기본 1,000ms의 로컬 timeout을 두고, trusted test 설정은 1–5,000ms만 받는다. 이는 검색 CPU의 강제 중단이나 공급자 wall-time 한도가 아니다. 취소·읽기 오류·초과·timeout에는 timer와 listener, 소유 reader를 정리하며 producer의 거절하거나 끝나지 않는 cancel promise를 기다리지 않는다. 이미 다른 reader가 잠근 body의 소유권을 빼앗지 않는다.
+
+성공과 실패 응답에 no-store·nosniff·no-referrer·same-origin CORP를 적용하고 CORS 허용이나 credentials를 추가하지 않는다. 실패는 고정 text와 HTTP 상태로 구분하며 query·source·stack을 넣지 않는다. 동기 Core 작업의 강제 preemption, snapshot 판본 교체와 generation registry, 실제 플랫폼의 raw HTTP URL/header parsing·stream 동작·접근 권한·로그 수집·보존은 이번 로컬 경계 밖이다. POST와 앱의 무로깅만으로 운영 공급자의 비수집을 주장하지 않는다.
+
+새 HTTP 검사 12군과 기존 oracle/request/page 검사 31군, 합계 43군을 통과했다. 독립 원 Core의 full13·전역 점수·순서·UTF16·source identity와 원문 전달·정확 한 번의 질의를 대조했다. 길이 위장·proxy/shared backing·4,096/4,097B·잘못된 길이/UTF8/canonical wire·origin/method·읽기 실패·abort/timeout·page overflow·고정 오류를 포함한다. 기존 CI의 검색 검사 목록에도 새 시험 파일을 연결해 이후 검증에서 누락되지 않게 했다. 기존 codec·가드·예산과 운영 설정은 유지했다.
+
+고정 workload는 미게시 DQB 네 호를 포함한 `96f6496585f77908219315b770a0eaab8a07a16d`(base `9ef6df4…`)의 기존 packet이다. 원 packet 85,948B를 기존 native receiver로 한 번 복원한 rawV3 314,166B/SHA `639bf4f6…`의 268행을 재사용했다. 사이트/PDF를 재빌드하지 않았다. 합성 질의 16개와 전체 27페이지·268행을 독립 Core 기대값과 대조한 43회 HTTP 호출이 일치했다. 가장 큰 응답은 97,570B다. 전체 walk의 요청 7,792B와 응답 521,686B, 합계 **529,478B**는 원100,000B 전체 전달 수용을 충족한 근거가 아니다. 페이지별 cap과 모든 client/runtime·HTTP/TLS·질의 전달을 포함한 closure를 구분한다.
+
+로컬 process CPU와 wall time을 별도로 측정했다. 모듈 로드·snapshot 결속, 첫 HTTP 호출, 그 뒤 42개 샘플을 구분하며 원 측정에서 첫 호출까지 포함했던 `warm` 요약은 후속 분리 집계로 설명한다. 이 숫자는 Node 환경의 관찰이며 provider CPU·heap peak·동시성·cold isolate·새 검색 workload의 수용이나 요금제·quota의 근거가 아니다. 같은 corpus·oracle·native decode·측정을 반복하지 않고 저장한 근거를 재사용한다.
+
+§9의 CPU 단위 UNVERIFIED는 당시 읽기 상태로 보존한다. 이후 12/28 저녁 공식 GraphQL의 정확한 `cpuTimeP50/P99` field description을 읽어 단위가 microseconds임을 확인했고 독립 검토했다. 그 **기존** 24시간 집계의 raw380/10,333은 0.38ms/10.333ms로 환산되며 새 사용량·이번 시제품·실효 CPU 한도나 비용을 뜻하지 않는다.
+
+준비 영문은 메타데이터상 17건이며 전체 fit은 UNKNOWN이다. 기존 네 DQB 후보의 100,648B/+648B, 새 미게시 DRB `7d1cc196…`(base `4b61713…`)의 보고값 100,043B/+43B와 DQE `d9384bbf…`(같은 base)의 100,143B/+143B는 각 입력의 별도 근거다. 초과분을 합산하거나 이 고정 DQB 코퍼스가 DRB·DQE·QAE와 17건 전부를 포함한다고 쓰지 않는다. 프로덕션 A/B 선택·서비스·유료 활성화·새 게시 승인은 만들지 않았으며, 후속 범위는 [기존 검색 일감](../../operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)과 현재 원장을 따른다. 편집부(AEDAUT)의 번역·감수·개별 게재 권한은 유지한다.
