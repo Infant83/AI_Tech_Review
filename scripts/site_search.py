@@ -95,7 +95,8 @@ V5_METADATA = {"revision": V5_REVISION, "sha256": V5_SHA256, "bytes": 108404, "r
                "freshness": "cutover snapshot; reload current page for latest v7"}
 V6_METADATA = {"revision": V6_REVISION, "sha256": V6_SHA256, "bytes": 109688, "records": 247,
                "freshness": "cutover snapshot; reload current page for latest v7"}
-STAMP_KEYS = ("data-search-index", "data-search-index-version", "data-site-search", "data-search-version", "data-search-format", "data-search-wire-version",
+INDEX_STAMP_KEYS = ("data-search-index", "data-search-index-version")
+STAMP_KEYS = ("data-site-search", "data-search-version", "data-search-format", "data-search-wire-version",
               "data-search-codec-version", "data-search-v3-codec-version", "data-search-worker-version", "data-search-byte-decoder-version", "data-search-runtime-version", "data-search-wire-sha256", "data-search-runtime-profile", "data-search-profile")
 DEFAULT_PROFILE = "main-four-binary-v1"
 LOCAL_PROFILE = local_profile.PROFILE
@@ -237,7 +238,7 @@ class SearchForms(HTMLParser):
                 self.loaders.extend(sources)
         if tag == "form" and any(key == "data-site-search" for key, _ in attrs):
             names = [key for key, _ in attrs]
-            self.duplicate_versions |= any(names.count(key) > 1 for key in STAMP_KEYS)
+            self.duplicate_versions |= any(names.count(key) > 1 for key in STAMP_KEYS + INDEX_STAMP_KEYS)
             self.forms.append(dict(attrs))
 
 

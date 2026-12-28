@@ -377,6 +377,31 @@ class SiteSearchTests(unittest.TestCase):
         self.assertEqual(provenance["guards"]["dictionary_bytes"], 1048576)
         self.assertEqual(provenance["guards"]["raw_bytes"], 2097152)
 
+    def test_indexed_stamp_keys_are_unique_and_exclusive_to_current_delivery(self):
+        from scripts.site_search import INDEX_STAMP_KEYS, LOCAL_PROFILE
+        page = self.root / "index.html"
+        page.write_text(search_form() + search_script())
+        build_search(self.root, profile=LOCAL_PROFILE)
+        legacy = page.read_text()
+        for key in INDEX_STAMP_KEYS:
+            self.assertNotIn(key + "=", legacy)
+            page.write_text(legacy.replace("data-site-search", f'data-site-search {key}="unexpected"'))
+            self.assertTrue(validate_search(self.root))
+        page.write_text(legacy)
+        build_search(self.root, profile=LOCAL_PROFILE, indexed=True)
+        current = page.read_text()
+        self.assertEqual(validate_search(self.root), [])
+        for key in INDEX_STAMP_KEYS:
+            self.assertEqual(current.count(key + "="), 1)
+            for replacement in ("", f'{key}="duplicate" {key}'):
+                page.write_text(current.replace(key + "=", replacement + "="))
+                self.assertTrue(validate_search(self.root))
+        page.write_text(current)
+        # A rebuild from the indexed seed must preserve this contract.
+        build_search(self.root, profile=LOCAL_PROFILE)
+        self.assertEqual(page.read_text(), current)
+        self.assertEqual(validate_search(self.root), [])
+
     def test_every_v7_helper_worker_full_digest_stamp_is_required_and_unique(self):
         from scripts.site_search import STAMP_KEYS
         page = self.root / "index.html"
