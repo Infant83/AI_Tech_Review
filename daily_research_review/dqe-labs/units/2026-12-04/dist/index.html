@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 측정 확률이 왜 30 MW와 60 MW일까? | DQE 12 · ATRL</title><meta name="description" content="발전량을 두 배로 올리면 감시 선로를 흐르는 전력도 두 배가 된다. 그런데 전압 위상각을 길이 1인 벡터로 바꾸면 두 계획을 구별할 수 없다. 어떤 값을 따로 보관해야 과부하를 가릴 수 있을까?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-04/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-04/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-04/en/">
+<meta property="og:title" content="같은 측정 확률이 왜 30 MW와 60 MW일까?"><meta property="og:description" content="발전량을 두 배로 올리면 감시 선로를 흐르는 전력도 두 배가 된다. 그런데 전압 위상각을 길이 1인 벡터로 바꾸면 두 계획을 구별할 수 없다. 어떤 값을 따로 보관해야 과부하를 가릴 수 있을까?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-04/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 12 &emsp; 2026-12-04 &nbsp; · &nbsp; QMOD</p>
+<h1>같은 측정 확률이 왜 30 MW와 60 MW일까?</h1><p class="lede">발전량을 두 배로 올리면 감시 선로를 흐르는 전력도 두 배가 된다. 그런데 전압 위상각을 길이 1인 벡터로 바꾸면 두 계획을 구별할 수 없다. 어떤 값을 따로 보관해야 과부하를 가릴 수 있을까?</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-04/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>무손실 DC 모형에서 발전량 P는 90 또는 180 MW다. 모선 1, 2의 위상각 x, y는 라디안 단위로 2x−y=b=P/1000, −x+2y=0을 만족한다. 선로 전력은 F=1000(x−y) MW다. 해를 얻을 확률 r=(x²+y²)/b², 성공 시 차이 모드의 확률 s=(x−y)²/[2(x²+y²)]라 둔다. 결합확률 j=rs의 가상 95% 구간은 [0.045, 0.080]이다. 모형 오차 ±5 MW까지 반영해 전력 크기가 50 MW를 넘는지 판정한다. 가능한 범위 전체가 경계를 넘어야 과부하를 확정한다.</p><ol><li>두 방정식을 풀어 계획별 전력과 모형 오차를 반영한 범위를 구하라.</li><li>정규화한 두 해를 비교하고 j에서 전력 크기를 복원하는 식을 구하라.</li><li>j의 양 끝값과 모형 오차를 함께 쓰면 어느 계획이 50 MW 경계에 걸리는가?</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>행 0은 풀이 실패, 행 1은 성공을 뜻하며 각 행의 확률 p는 4/9와 5/9다. 플래그 1은 성공하면서 차이 모드가 검출된 사건이다. 실패 행에서는 z=0, 성공 행에서는 z=s로 두면 전체 확률이 j가 된다. r에 성공을 조건으로 한 s를 곱할 때 두 사건의 독립성은 필요 없다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>실패</td><td>0.44444444</td><td>0</td></tr><tr><th scope="row">1</th><td>성공</td><td>0.55555556</td><td>0.1</td></tr></tbody></table>
+<p>행 번호 0과 1 중 성공을 나타내는 행 1에서 회전각이 0으로 잘못 입력됐다. 각을 복원하라. 성공한 행만 골라 얻은 1/10을 그대로 j로 쓰면 180 MW 계획의 전력을 얼마로 오인할까?</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 1) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>정규화와 입력의 크기</h3><p>둘째 식은 x=2y이므로 첫째 식은 3y=b가 된다. 90 MW에서는 (x,y)=(0.06,0.03)이고 180 MW에서는 (0.12,0.06)이다. 차이에 1000을 곱하면 각각 30, 60 MW다. 오차까지 고려해도 25~35 MW는 통과, 55~65 MW는 경보다.</p><p>두 해를 각자의 길이로 나누면 (2,1)/√5로 같다. 성공 확률 r은 5/9, 성공한 해를 방향 (1,−1)/√2에 투영할 확률 s는 1/10이다. 곱하면 x²+y²가 약분되어 j=(x−y)²/(2b²)=1/18이다. 제곱근을 취하고 1000b=P를 곱하면 전력 크기를 얻는다.</p><p>구간 양 끝에서 √(2j)는 0.3과 0.4다. 90 MW를 곱한 27~36 MW에 모형 오차를 더하면 22~41 MW여서 여전히 통과한다. 180 MW를 곱한 54~72 MW는 49~77 MW로 넓어진다. 하한이 50 MW 아래로 내려가므로 경보를 확정하지 않고 정밀 해석에 넘긴다.</p><p class="lab-block">|F| = P√(2j) = P/3   (j = 1/18)</p><p>행 1의 각은 2 asin(√0.1)로 약 0.644 라디안이다. 복원한 플래그 확률은 (5/9)×(1/10)=1/18이다. 실패한 시도까지 분모에 넣어야 180√(2/18)=60 MW를 얻는다. 성공한 시도만 분모에 넣으면 180√0.2로 약 80.50 MW까지 부풀려진다.</p><p>회로는 두 확률을 미리 계산해 성공과 투영의 관계를 재현한다. 선형계를 푸는 HHL 알고리즘은 실행하지 않는다. j만으로 방향은 정해지지 않는다. 여기서는 주입이 양수이고 x=2y이므로 전력은 1번에서 2번으로 흐른다.</p>
+<p><strong>RY(0.643501108793, flag)</strong> · row 1</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="0.6435011087932844" data-p="0.5555555555555556" data-before="0.0">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:0.0%"></div></div>
+<div class="score"><div id="after-bar" style="width:0.0%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0 → 0.0555555556</p>
+<h3>조건을 바꾸면</h3><p>180 MW 계획에서 j 구간의 상한을 유지한 채 하한 L을 높인다. 경보를 확정하려면 L이 어디까지 올라야 하는가? L=0.047인 경우도 판단하라.</p><p>모형 오차를 뺀 하한이 50 MW를 넘어야 하므로 180√(2L)−5&gt;50을 푼다. L은 (55/180)²/2, 즉 약 0.046682보다 커야 한다. 경계와 정확히 같으면 50 MW여서 확정할 수 없다. L=0.047이면 하한이 약 50.19 MW가 되어 경보 조건을 충족한다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-02/">이전 · 11</a><a href="../dqe-2026-12-06/">다음 · 13</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-12-04 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>

@@ -82,7 +82,7 @@ def render(en):
 <nav class="lab-nav" aria-label="{pick('강의와 언어','Lecture and language')}"><a class="up" href="{pick('../#dqe','../../en/#dqe')}">← {pick('렉처 노트 · DQE 실습','Lecture notes · DQE Labs')}</a>
 <a class="switch" hreflang="{pick('en','ko')}" href="{pick('en/','../')}">{pick('English','한국어')}</a></nav>
 <main>
-<p class="kicker">DQE &nbsp; / &nbsp; 01 &emsp; CLASSIQ &nbsp; · &nbsp; QMOD</p>
+<p class="kicker">DQE &nbsp; / &nbsp; 24 &emsp; CLASSIQ &nbsp; · &nbsp; QMOD</p>
 <h1>{title}</h1>
 <p class="lede">{pick('내일 바람이 약할 때 전력 가격까지 오르면, 약정량에 못 미친 발전사는 비싼 값에 부족분을 사야 한다. 어느 입찰이 유리한지 고르고, 그 선택으로 얼마를 더 벌 수 있는지도 추정해 보자.','When wind drops and electricity prices rise together, a producer may have to buy the shortfall at a premium. Choose a day-ahead bid, then estimate how much that choice is worth.')}</p>
 <div class="tools"><a href="{p}notes.pdf">{pick('강의 노트 PDF · 7쪽','Korean lecture PDF · 7 pages')}</a><a href="{p}resources.zip" download>Classiq Qmod ZIP ↓</a>
@@ -120,6 +120,7 @@ python3 wind_reference.py my_wind.qmod --shots 4096 --seed 28</code></pre>
 <p>{pick('씨앗 28과 3으로 각각 3,453회와 3,485회가 나온다. 두 표본을 비교하고, 4초 안에 계산해야 한다면 강의 6쪽의 시간표에서 어느 방식을 고를지 토론하자.','Seeds 28 and 3 give counts of 3,453 and 3,485 in the local model. Compare the two batches. Use the timeline on p. 6 to choose a method under a four-second deadline.')}</p>
 </details>
 <p class="note">{pick('더 읽기','Read more')} · <a href="https://arxiv.org/pdf/1312.6471#page=9">Pinson, §3.1</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a> · <a href="https://arxiv.org/pdf/quant-ph/0005055#page=19">Brassard et al., Thm. 12</a></p>
+<nav class="lab-nav" aria-label="{pick('순서','Sequence')}"><a href="{p}../dqe-2026-12-26/{pick('','en/')}">{pick('이전','Previous')} · 23</a></nav>
 </main>
 <footer class="credits">ATRL · AEDAUT · DQE 2026.12.28 · {pick('강의 수정','Revised')} 2026.12.29<br>
 {pick('교육용 가정과 로컬 계산이다. 독립 AI 감수와 Classiq SDK 1.42.0의 모델 작성·내보내기를 확인했다. 클라우드 합성, 실제 장치, 전체 양자 진폭 추정 실행은 하지 않았다.','Teaching assumptions and local calculations. Independently reviewed by AI. Classiq SDK 1.42.0 model creation and export were verified offline. No cloud synthesis, hardware run or full amplitude estimation was performed.')}<br>

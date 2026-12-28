@@ -1,0 +1,28 @@
+{
+  "title": "두 곳을 고쳐도 마스크 수정이 더 빠를까?",
+  "title_en": "Can two spacing fixes take less time than one?",
+  "hook": "어느 마스크에 회로 패턴을 놓느냐에 따라 너무 가까운 패턴 쌍이 남는다. 한 쌍만 고치는 배정과 두 쌍을 고치는 배정을 비교해 설계팀이 실제로 절약할 수 있는 시간을 구해 보자.",
+  "hook_en": "Four patterns must share two lithography masks. Compare the fastest repair with the fewest conflicts, then count assignments that fit a seven-minute repair budget.",
+  "given": "가상의 노광 공정에서 패턴 A, B, C, D를 각각 마스크 0 또는 1에 통째로 넣는다. 같은 마스크에 놓인 쌍은 간격을 고쳐야 한다. AB는 7분, AC는 2분, BC는 4분, AD는 3분, BD는 6분이 걸린다. CD는 자유롭다. 각 수정은 독립적이고 순서대로 하며 새 충돌을 만들지 않는다. 수정 후 설계 규칙 위반이 없어야 승인한다. 실습에서는 수정에 7분까지 쓸 수 있다고 가정한다.",
+  "tasks": [
+    "마스크 번호를 나타내는 두 비트가 같을 때만 수정 시간을 더하는 이차식을 만들어라.",
+    "A를 0에 고정하자. B를 0에 놓을 때와 1에 놓을 때 각 최소 수정 시간은 얼마인가?",
+    "충돌 수만 줄이면 무엇을 놓치는가? B가 1인 네 배정 중 몇 개가 7분 이내인가?"
+  ],
+  "concept": "같은 마스크에 놓인 쌍의 비용",
+  "derive": [
+    "두 패턴의 마스크 번호를 x, y라 쓰면 (x − y)²은 두 번호가 다를 때만 1이다. 따라서 같은 마스크일 때만 1인 식은 1 − (x − y)²이다. 비트의 제곱은 자기 자신이므로 1 − x − y + 2xy에 각 쌍의 수정 시간을 곱해 더한다.",
+    "마스크 번호를 모두 뒤집어도 비용은 같아 A를 0에 고정해도 된다. B도 0이면 AB에 7분이 들고 C와 D를 모두 1에 놓으면 끝이다. B가 1이면 C는 A나 B 중 하나와 충돌한다. D도 마찬가지다. C와 D를 0에 놓으면 AC와 AD만 고쳐 5분이면 된다.",
+    "한 건만 남기려면 AB를 고쳐야 한다. 두 건을 고치는 최적 배정보다 2분 더 걸린다. B가 1일 때 CD를 순서대로 00, 01, 10, 11로 바꾸면 각각 5, 8, 7, 10분이 든다. 7분까지 허용하면 00과 10이 남는다."
+  ],
+  "formula": "최소 수정 시간 = min(7, 2 + 3) = 5분",
+  "axis": "배정별 간격 수정 시간 (분)",
+  "caption": "AB가 00인 경우의 최솟값과 AB가 01인 네 배정을 비교한다. CD가 10이면 BC와 AD에 4분과 3분을 쓴다.",
+  "encoding": "A는 0, B는 1로 고정하고 남은 두 패턴의 마스크를 균등하게 정한다. 행 번호는 2C + D이고 p는 각각 1/4이다. 플래그는 7분 이내에 수정을 마칠 수 있는지를 표시한다. 해당 행에서 조건이 맞으면 z는 1, 예산을 넘으면 0이다. 이 중 10은 예산을 딱 채운다.",
+  "labtask": "행을 0부터 센다. 2번 행의 회전각이 0이면 어떤 배정이 빠지는가? 원래 각을 복원하고 플래그가 1일 확률이 얼마나 달라지는지 구하라.",
+  "labanswer": "2번 행은 C가 1, D가 0이다. 7분도 허용하므로 z = 1을 만드는 각은 π rad이다. 이 행과 플래그 1이 함께 나올 확률은 1/4이다. 0번 행도 통과하므로 전체 확률은 1/4에서 1/2로 오른다. 출력 비트열을 볼 때 C가 두 비트 중 높은 자리인지 확인한다.",
+  "limit": "회로는 미리 채점한 네 배정에서 시간 조건을 표시한다. 양자 어닐러로 최솟값을 찾는 과정은 생략했다. 플래그를 통과한 배정도 실제 간격을 고친 뒤 설계 규칙 검사를 거쳐야 승인할 수 있다.",
+  "extension": "새 배선 때문에 CD도 같은 마스크에 놓이면 4분을 써야 한다. 다른 조건은 그대로다. A를 0에 두고 B의 두 경우를 다시 비교하면 최소 시간과 배정은 어떻게 바뀌는가?",
+  "solution": "B가 1이면 CD가 00, 11인 경우에만 4분이 더 들어 네 비용은 9, 8, 7, 14분이다. B가 0이면 AB에 7분을 쓰고, CD를 함께 1에 놓아도 4분이 더 든다. 둘을 떼면 적어도 6분이 더 든다. 따라서 전체 최솟값은 7분이고 A부터 순서대로 0110을 택한다.",
+  "insight_en": "Fixing AC and AD takes five minutes, two minutes less than fixing AB alone. With A on mask 0 and B on mask 1, two of four assignments meet the seven-minute budget. Restoring row 2 raises the Qmod flag probability from 0.25 to 0.50. Final approval still requires a clean design-rule check."
+}

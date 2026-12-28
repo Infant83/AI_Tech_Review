@@ -1,0 +1,28 @@
+{
+  "title": "같은 주파수 확률인데 왜 한 펌프만 점검할까?",
+  "title_en": "Why inspect just one pump if both have the same spectral probability?",
+  "hook": "두 펌프의 진동 센서가 같은 모양의 파형을 보냈다. 한쪽의 가속도가 줄곧 두 배인데도 양자 회로에서 얻는 주파수 분포는 같다. 정비팀이 경보를 울리려면 어떤 정보를 남겨야 할까?",
+  "hook_en": "Two vibration records differ by a factor of two in amplitude. Compute the mean-square acceleration at 250 Hz and identify what must be saved before normalizing the records.",
+  "given": "가상 펌프 A의 가속도 표본은 순서대로 3, −1, −1, −1이고 B는 6, −2, −2, −2다. 단위는 m/s²다. 1 ms 간격의 네 값을 주기적으로 반복한다고 본다. 표본 번호는 0부터다. 이산 푸리에 변환에서 +250 Hz의 계수는 X = (x0 − x2) − i(x1 − x3)이고 −250 Hz의 계수는 그 켤레복소수다. 두 계수의 절댓값 제곱을 더한 뒤 16으로 나눈 평균제곱 가속도 S가 5 (m/s²)² 이상이면 점검한다.",
+  "tasks": [
+    "네 표본의 제곱 평균 M과 250 Hz 성분의 S를 구하라. 어느 펌프에 경보를 울릴까?",
+    "양의 주파수 칸만 사용하면 어느 판정이 어떻게 달라지는가?",
+    "표본을 벡터 길이로 나눠 진폭에 넣으면 왜 두 상태가 같아질까? 비율 S/M에서 S를 복원하라."
+  ],
+  "concept": "주파수 비중과 진동의 크기",
+  "derive": [
+    "A의 전체 평균제곱은 (9 + 1 + 1 + 1)/4 = 3이다. X의 실수부는 4이고 허수부는 0이므로 S = (16 + 16)/16 = 2다. B는 각 표본이 두 배여서 제곱한 양은 네 배다. M = 12, S = 8이므로 B만 점검한다.",
+    "표본율은 1000 Hz라 네 주파수 칸은 250 Hz 간격이다. 실수 파형의 +250 Hz와 −250 Hz 성분은 각각 1번과 3번 칸에 같은 크기로 들어간다. 한 칸만 합치면 A는 1, B는 4가 되어 B의 점검을 놓친다.",
+    "B의 벡터 길이도 A의 두 배여서 각 표본을 길이로 나누면 두 벡터가 일치한다. 주파수별로 측정할 때 1번과 3번 칸이 차지하는 비율은 둘 다 S/M = 2/3이다. 보관한 M을 곱하면 A에서 3 × 2/3 = 2, B에서 12 × 2/3 = 8로 복원된다."
+  ],
+  "formula": "S = M × (2/3) = 8 (m/s²)²  (펌프 B)",
+  "axis": "평균제곱 가속도 (m/s²)²",
+  "caption": "각 펌프의 전체 평균제곱 M과 두 주파수 칸을 합한 S를 비교한다. 경보 기준 5는 S에 적용한다.",
+  "encoding": "행 번호는 주파수 칸 k다. 정규화한 파형을 주파수로 변환했을 때의 확률 p를 미리 구해 넣는다. 직류 성분은 네 값의 합이라 0이다. 2번 칸의 500 Hz 계수는 표본을 번갈아 더하고 뺀 값으로 A에서 4다. 따라서 1, 2, 3번 칸에 p가 1/3씩이다. 플래그는 250 Hz 성분을 고르므로 1, 3번에서만 z = 1이다.",
+  "labtask": "행을 0부터 세어 3번 행의 각을 복원하라. 전체 플래그 확률은 어떻게 달라지는가? 이 확률만 알 때 A와 B를 구별할 수 있는가?",
+  "labanswer": "3번은 음의 주파수 칸이다. 각을 π rad으로 바꾸면 이 행과 플래그 1이 함께 나올 확률이 1/3이다. 복원 전 1번 칸의 1/3에 더하면 전체는 2/3이다. 두 펌프에서 행 확률이 같으므로 측정 횟수를 늘려도 크기를 구별할 수 없다. 경보를 결정하려면 센서 단위로 기록한 M이 필요하다.",
+  "limit": "이 회로는 계산해 둔 주파수별 확률에서 두 칸을 골라 합친다. 원시 표본의 진폭 준비와 역양자 푸리에 변환은 수행하지 않는다. 실제 점검에서는 경보가 난 펌프에서 베어링 결함이 발견됐는지도 확인해야 한다.",
+  "extension": "펌프 C의 표본이 A의 1.6배다. M은 정확히 안다고 하자. 비율 S/M을 측정한 오차가 절댓값 0.10 이내라면 그 추정값으로도 경보가 반드시 울릴까?",
+  "solution": "C의 M은 3 × 1.6² = 7.68이고 S는 2 × 1.6² = 5.12이므로 정확한 값으로는 점검 대상이다. 비율 오차가 0.10이면 S의 오차는 최대 0.768이다. 추정값이 4.352까지 낮아질 수 있어 이 오차 한계로는 경보를 보장할 수 없다.",
+  "insight_en": "The 250 Hz mean-square accelerations are 2 and 8 in squared acceleration units, so only B crosses the threshold of 5. Dropping the negative frequency would reduce B to 4 and miss the alarm. Qmod flags both bins of the supplied spectrum with total probability 2/3 for either pump. Multiplying by each saved mean square restores the physical scale."
+}

@@ -1,0 +1,28 @@
+{
+  "title": "73 km로 네 주문을 모두 보낼 수 있을까?",
+  "title_en": "Can two routes cover all four orders in 73 km?",
+  "hook": "배송센터에서 두 차가 달릴 거리를 합치니 73 km였다. 각 차의 용량과 배송 시간은 이미 확인했다. 이제 두 운전자의 주문표를 나란히 놓고 출발시켜도 될지 결정하자.",
+  "hook_en": "Two vans can travel a combined 73 km, and each route passes its own capacity and time checks. Compare their manifests and price the cost of a missed order in a route selection model.",
+  "given": "가상 배송센터에서 A, B, C, D를 한 번씩 배송한다. 차량 두 대가 서로 다른 경로를 하나씩 맡는다. 경로별 주문과 왕복 거리(km)는 R1(AB, 42), R2(CD, 45), R3(AC, 37), R4(BD, 44), R5(AD, 36), R6(BC, 40)다. 초기안은 R1과 R2다. 주문별 방문 횟수를 n이라 하자. 각 주문에서 (n−1)²을 구해 합한 뒤 λ를 곱한다. 이 벌점을 두 경로의 총거리에 더한다. λ의 단위는 km다.",
+  "tasks": [
+    "A를 싣는 차를 먼저 정해 가능한 배차와 총거리를 모두 구하라.",
+    "최단 배차의 절감률을 구하고 R3과 R5가 더 짧은 이유를 주문표에서 찾아보라.",
+    "두 대를 쓸 때 R3과 R5의 점수가 최단 유효 배차보다 높아지는 λ의 범위는?"
+  ],
+  "concept": "주문별 방문 횟수와 벌점",
+  "derive": [
+    "A를 맡을 수 있는 경로는 R1, R3, R5다. R1을 택하면 A와 B가 이미 차에 실렸으므로 남은 C와 D를 함께 실을 R2가 필요하다. 같은 방식으로 R3에는 R4가, R5에는 R6이 짝이 된다. 세 쌍의 거리는 차례로 87, 81, 76 km다.",
+    "R5와 R6을 보내면 초기안보다 11 km를 아낀다. 초기 거리로 나누면 11/87 ≈ 12.6%다. R6 대신 R3을 골라 3 km를 더 줄이면 두 운전자의 주문표가 AD와 AC가 된다. A가 겹치고 B는 어느 차에도 실리지 않는다.",
+    "73 km 배차의 방문 횟수는 A부터 차례로 2, 0, 1, 1이다. 목표 1과의 차이를 그냥 더하면 중복과 누락이 상쇄된다. 차이를 제곱해 더하면 2이므로 73+2λ가 76을 넘어야 한다. λ가 1.5 km면 동점이고 그보다 커야 이 배차가 밀려난다."
+  ],
+  "formula": "73 + 2λ > 76   (λ > 1.5 km)",
+  "axis": "두 경로의 총거리 (km)",
+  "caption": "주문을 모두 처리하는 세 배차와 B가 빠진 R3+R5의 거리를 비교했다. 벌점을 더하기 전에는 B가 빠진 배차가 76 km인 최단 유효 배차보다 3 km 짧다.",
+  "encoding": "주소 한 행은 두 차량의 경로 한 쌍이다. 세 유효 배차와 73 km 배차를 한 번씩 넣고 선택 확률 p를 각각 1/4로 두자. 네 주문을 모두 한 번씩 배송하면 그 행의 플래그 확률 z를 1로, 아니면 0으로 둔다. 플래그가 1일 확률의 분모는 실습에 넣은 네 쌍이다.",
+  "labtask": "0부터 센 2번 행 R5+R6의 회전각이 0으로 바뀌었다. 어느 각으로 고쳐야 하는가? 고친 뒤 이 행과 플래그 1이 함께 나올 확률과 전체 유효 비율을 구하라.",
+  "labanswer": "R5와 R6의 주문표 AD와 BC를 합치면 네 주문이 한 번씩 있다. 따라서 z=1이 되도록 각을 π 라디안으로 복구한다. 주소 2와 플래그 1의 결합확률은 1/4이다. 이 한 쌍을 다시 세면 전체 확률은 1/2에서 3/4로 오른다. 여섯 경로의 모든 쌍을 균등하게 뽑으면 유효 비율은 3/15이다.",
+  "limit": "회로에는 주문표를 대조한 결과를 미리 넣었다. 양자 어닐링으로 경로를 탐색하거나 운행 거리를 줄이는 과정은 없다. 균등하게 넣은 네 쌍의 유효 비율로 실제 배차 시스템이 30초 안에 일정을 돌려줄 확률을 추정할 수 없다.",
+  "extension": "λ를 2 km로 정하고 차량 수 조건을 풀어 여섯 경로를 각각 고르거나 뺄 수 있게 했다. 한 대만 보내거나 아무 차도 보내지 않으면 76 km 배차의 점수를 이길 수 있을까?",
+  "solution": "R5 한 대만 보내면 B와 C가 빠져 점수는 36+2×2=40 km다. 한 대도 보내지 않으면 네 주문이 모두 빠져 4×2=8 km에 그친다. 2 km는 두 경로를 골랐을 때의 거리 차이를 상쇄할 수 있어도 차량을 아예 빼서 얻는 이득을 막기엔 작다. 후보 범위가 달라지면 벌점도 다시 정해야 한다.",
+  "insight_en": "R5 and R6 cover all orders in 76 km, saving 11 km or 12.6% against the initial pair. At 73 km, R3 and R5 duplicate A and miss B. A penalty above 1.5 km per squared count error removes this pair’s advantage. The Qmod flag marks three of four selected pairs as valid, while only three of all fifteen pairs are valid."
+}

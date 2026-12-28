@@ -1,0 +1,28 @@
+{
+  "title": "잔액 3억 원으로 16억 원을 결제할 수 있을까?",
+  "title_en": "Can banks settle 1.6 billion won with just 300 million on hand?",
+  "hook": "어느 은행도 첫 송금을 시작할 돈이 없다. 그런데 세 은행이 서로에게 보낼 돈을 같은 시각에 주고받으면 이야기가 달라진다. 결제할 묶음을 고르고, 승인 직전 잔액이 바뀌면 다시 검산해 보자.",
+  "hook_en": "No bank has the cash to initiate a single payment. Enumerate simultaneous settlement bundles, mark those with nonnegative closing balances, and check whether a new reservation invalidates the preferred bundle.",
+  "given": "금액 단위는 억 원이다. A, B, C의 가용 잔액은 순서대로 2, 0, 1이다. 대기 중인 지급 지시는 1번 A→B 6, 2번 B→C 5, 3번 C→A 5, 4번 A→C 3이다. 분할과 차입은 허용하지 않는다. 순차 결제는 매 송금 직전에 전액이 있어야 한다. 동시 결제는 한 묶음의 입금과 출금을 모두 반영한 직후 각 잔액이 0 이상이면 된다. 목표는 이번에 처리하는 지시 금액의 합을 최대화하는 것이다.",
+  "tasks": [
+    "순차 결제로 시작할 수 있는 지시가 있는가? 1~3번을 동시에 처리하면 얼마씩 남는가?",
+    "네 지시를 모두 처리할 수 있는지 확인하고 동시 결제 총액의 최댓값을 구하라.",
+    "승인 직전 A의 2억 원 전부가 다른 지급에 예약되었다. 어떤 지시가 여전히 가능한가?"
+  ],
+  "concept": "동시결제와 가용 잔액",
+  "derive": [
+    "A의 2로는 6도 3도 보낼 수 없다. B의 0과 C의 1도 각자의 송금액 5보다 작다. 반면 1~3번을 묶으면 A는 2+5−6=1, B는 0+6−5=1, C는 1+5−5=1이 된다. 총잔액은 여전히 3억 원이고 처리한 지시는 합계 16억 원이다.",
+    "4번까지 포함하면 총액은 19억 원이지만 A에는 1−3=−2억 원이 남는다. 적어도 한 건을 빼야 하고 가장 작은 지시가 3억 원이다. 따라서 가능한 총액은 16억 원 이하다. 앞서 1~3번으로 이 금액을 달성했으니 이 묶음이 최적이다.",
+    "예약 뒤 A가 받을 수 있는 돈은 최대 5라서 6을 보낼 수 없다. 1번을 빼면 B에 입금이 없어 2번도 막힌다. 그러면 C는 4번을 받아도 1+3=4라서 3번을 보낼 수 없다. 결국 A에도 입금이 없어 4번이 막힌다. 이번에는 모두 보류한다."
+  ],
+  "formula": "A의 결제 후 잔액 = 2 + 5 − 6 − 3 = −2억 원 (전부 선택)",
+  "axis": "결제 직후 A의 가용 잔액 (억 원)",
+  "caption": "같은 두 묶음을 예약 전과 후에 각각 적용했다. A의 시작 잔액이 2억 원 줄면 1~3번만 묶은 경우에도 A가 1억 원 부족하다.",
+  "encoding": "실습에서는 1~3번을 한꺼번에 선택할지, 4번을 추가할지에 따라 후보를 넷으로 좁힌다. 행 0부터 빈 묶음, 4번만, 1~3번만, 네 건 전부다. 각 행의 p는 1/4이고 예약 전 세 잔액이 모두 0 이상일 때만 z=1이다. 플래그는 빈 묶음까지 포함한 결제 가능 여부를 나타낸다.",
+  "labtask": "0부터 센 행 2에서 각이 0이 되었다. 이 행을 복구한 뒤 플래그 1이 관측될 확률을 구하라. 플래그가 1인 결과 중 실제로 돈이 오가는 비율은 얼마인가?",
+  "labanswer": "행 2는 지시 순서로 1110이며 세 잔액이 모두 1이므로 회전각은 π 라디안이다. 행 2와 플래그 1이 함께 나올 확률은 1/4이다. 빈 묶음도 허용되므로 전체 플래그 확률은 수리 전 1/4에서 1/2로 바뀐다. 그중 1~3번을 처리하는 비율은 (1/4)/(1/2)=1/2이다.",
+  "limit": "회로에는 예약 전 네 후보의 잔액 판정을 넣었다. 16개 부분집합의 최댓값은 별도의 고전 계산으로 확인한다. 16억 원은 처리한 지시의 총액이다. 이만큼의 현금을 절약했다는 의미는 없다.",
+  "extension": "다른 두 은행의 잔액과 네 지시를 고정한다. A가 처음에 확보해야 할 최소 금액을 1~3번만 처리할 때와 네 건을 모두 처리할 때로 나누어 구하라.",
+  "solution": "A의 가용액을 a억 원으로 두면 1~3번을 처리한 뒤 잔액은 (a−1, 1, 1)이다. 4번까지 처리하면 (a−4, 1, 4)다. 두 경우 모두 B와 C는 충분하므로 A가 각각 1억 원과 4억 원을 확보하면 된다. 원래 잔액 2억 원에서 1억 원만 예약하면 16억 원 묶음은 여전히 유효하다.",
+  "insight_en": "No payment can go first. Settling orders 1–3 together processes 1.6 billion won in gross payments and leaves 100 million at each bank. Reserving all of A’s available cash makes even this bundle infeasible, leaving only the empty set. With the original balances Qmod marks two of four selected candidates as feasible, including the empty set. Only one marked row moves funds."
+}

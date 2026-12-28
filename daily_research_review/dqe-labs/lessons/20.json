@@ -1,0 +1,28 @@
+{
+  "title": "먼저 받개에 닿은 여기자는 어디로 갔을까?",
+  "title_en": "Where did the exciton go after reaching the acceptor first?",
+  "hook": "OLED 박막 한 장만 시간분해 분광으로 조사할 수 있다. 두 분자 사이의 결합이 강하면 여기자가 일찍 옮겨 간다. 조금 늦게 관측할 때도 같은 시료에서 받개에 여기자가 있을 확률이 더 클까?",
+  "hook_en": "An OLED team can measure only one film. Derive the acceptor population for two resonant molecular pairs and see how the choice depends on when the measurement is made.",
+  "given": "가상 분자쌍 A, B에서 여기자 하나가 주개 D에 있다. 주개와 받개 R의 여기 에너지가 같아 공통 에너지를 빼면 해밀토니안은 H = JX다. X는 D와 R을 맞바꾸고 X² = I다. 결합 J는 A가 20 meV, B가 40 meV다. 진동, 탈위상, 소멸은 무시한다. 각 시료를 새로 준비해 시간 t 또는 2t에 한 번만 관측한다. t = πℏ/(80 meV), ℏ = 658.2 meV·fs다. 늦은 시점을 택할 확률 q는 0.40이다.",
+  "tasks": [
+    "θ = Jt/ℏ라 두고 시간발전 연산자 I cos θ − iX sin θ에서 받개 점유확률을 구하라.",
+    "두 시각에 각 후보의 받개 점유확률을 계산하라. 늦은 시각에 B는 어떤 상태인가?",
+    "무작위로 고른 시각에 받개에 있을 확률 S가 더 큰 후보는 누구인가? 동점인 q는 얼마인가?"
+  ],
+  "concept": "결합 세기와 관측 시각",
+  "derive": [
+    "초기 상태에 항등행렬 I를 작용시키면 여기자가 주개에 그대로 있고, X를 작용시키면 받개로 옮겨 간다. 따라서 시간발전 뒤 받개의 진폭은 −i sin θ다. 이 복소수의 절댓값을 제곱하면 받개 점유확률 sin²θ를 얻는다.",
+    "첫 시각은 약 25.85 fs다. A의 위상각은 π/4에서 두 번째 시각에 π/2가 되어 받개 확률이 0.5에서 1로 오른다. B는 π/2에서 π로 바뀌어 확률이 1에서 0으로 떨어진다. 두 번째 시각에 B의 여기자는 다시 주개에 있다.",
+    "두 시각에 얻은 확률을 각각 1 − q와 q로 가중한다. A의 점수는 0.5 + 0.5q, B는 1 − q다. q = 0.40이면 0.70 대 0.60이므로 A에 분광 시간을 배정한다. 두 식을 같게 놓으면 q = 1/3이고, q가 더 작으면 B가 앞선다."
+  ],
+  "formula": "S(A) − S(B) = 1.5q − 0.5 = 0.10  (q = 0.40)",
+  "axis": "받개 점유확률 (%)",
+  "caption": "같은 시각에 두 시료를 비교했다. t에서 받개 점유확률이 100%인 B가 2t에서는 0%다. 앞선 측정이 뒤의 상태를 바꾸지 않도록 매번 새로 준비했다.",
+  "encoding": "두 후보를 절반씩 뽑는 실습을 추가한다. 0, 1번 행은 A의 이른 시점과 늦은 시점이고 2, 3번은 B의 두 시점이다. 행 확률 p는 후보를 뽑을 확률 0.5와 시점의 확률을 곱한 값이다. 플래그 1은 받개에서 관측한 사건이고 z는 각 후보와 시각에서 구한 점유확률이다.",
+  "labtask": "0부터 센 0번 행의 회전각을 구하라. 복원한 뒤 A와 플래그 1을 함께 얻을 확률은 얼마인가? 여기서 A의 선별 점수는 어떻게 구하는가?",
+  "labanswer": "0번 행의 z가 0.5이므로 각은 π/2 rad이다. 이 행의 기여분은 0.30 × 0.5 = 0.15다. 1번 행의 0.20을 더하면 A와 플래그 1의 결합확률은 0.35다. 이를 A를 뽑은 확률 0.5로 나누면 S(A) = 0.70이다. 두 후보를 합친 플래그 확률은 0.65다.",
+  "limit": "Y축 회전은 주어진 시각의 받개 확률을 재현한다. X축 회전으로 시간발전을 구현할 때 생기는 상대위상은 보존하지 않는다. 실제 소자의 외부양자효율을 알려면 여기자의 소멸과 빛이 밖으로 나오는 비율도 조사해야 한다.",
+  "extension": "늦게 관측할 확률 q를 0.38로 바꿨다. 각 점수의 추정 오차가 모두 0.04 이내여도 B가 앞설 수 있을까? 구체적인 추정값을 한 쌍 찾아보자.",
+  "solution": "정확한 점수는 A가 0.69, B가 0.62다. 두 점수의 차이 0.07은 두 오차가 반대 방향일 때 허용되는 차이의 변화량 0.08보다 작다. A를 0.65로 낮게, B를 0.66으로 높게 추정하면 둘 다 오차 한계 안에 있으면서도 B가 0.01 앞선다.",
+  "insight_en": "At the first observation the acceptor populations are 0.5 for A and 1 for B. At the second they are 1 and 0, so A leads 0.70 to 0.60 with a 40% chance of observing late. The ranking reverses below a late-observation weight of one third. Qmod encodes the populations with a pooled probability of 0.65 and omits the relative phase of the physical evolution."
+}

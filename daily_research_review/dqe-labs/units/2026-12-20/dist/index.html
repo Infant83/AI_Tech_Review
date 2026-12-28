@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>먼저 받개에 닿은 여기자는 어디로 갔을까? | DQE 20 · ATRL</title><meta name="description" content="OLED 박막 한 장만 시간분해 분광으로 조사할 수 있다. 두 분자 사이의 결합이 강하면 여기자가 일찍 옮겨 간다. 조금 늦게 관측할 때도 같은 시료에서 받개에 여기자가 있을 확률이 더 클까?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-20/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-20/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-20/en/">
+<meta property="og:title" content="먼저 받개에 닿은 여기자는 어디로 갔을까?"><meta property="og:description" content="OLED 박막 한 장만 시간분해 분광으로 조사할 수 있다. 두 분자 사이의 결합이 강하면 여기자가 일찍 옮겨 간다. 조금 늦게 관측할 때도 같은 시료에서 받개에 여기자가 있을 확률이 더 클까?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-20/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 20 &emsp; 2026-12-20 &nbsp; · &nbsp; QMOD</p>
+<h1>먼저 받개에 닿은 여기자는 어디로 갔을까?</h1><p class="lede">OLED 박막 한 장만 시간분해 분광으로 조사할 수 있다. 두 분자 사이의 결합이 강하면 여기자가 일찍 옮겨 간다. 조금 늦게 관측할 때도 같은 시료에서 받개에 여기자가 있을 확률이 더 클까?</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-20/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>가상 분자쌍 A, B에서 여기자 하나가 주개 D에 있다. 주개와 받개 R의 여기 에너지가 같아 공통 에너지를 빼면 해밀토니안은 H = JX다. X는 D와 R을 맞바꾸고 X² = I다. 결합 J는 A가 20 meV, B가 40 meV다. 진동, 탈위상, 소멸은 무시한다. 각 시료를 새로 준비해 시간 t 또는 2t에 한 번만 관측한다. t = πℏ/(80 meV), ℏ = 658.2 meV·fs다. 늦은 시점을 택할 확률 q는 0.40이다.</p><ol><li>θ = Jt/ℏ라 두고 시간발전 연산자 I cos θ − iX sin θ에서 받개 점유확률을 구하라.</li><li>두 시각에 각 후보의 받개 점유확률을 계산하라. 늦은 시각에 B는 어떤 상태인가?</li><li>무작위로 고른 시각에 받개에 있을 확률 S가 더 큰 후보는 누구인가? 동점인 q는 얼마인가?</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>두 후보를 절반씩 뽑는 실습을 추가한다. 0, 1번 행은 A의 이른 시점과 늦은 시점이고 2, 3번은 B의 두 시점이다. 행 확률 p는 후보를 뽑을 확률 0.5와 시점의 확률을 곱한 값이다. 플래그 1은 받개에서 관측한 사건이고 z는 각 후보와 시각에서 구한 점유확률이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>A t</td><td>0.3</td><td>0.5</td></tr><tr><th scope="row">1</th><td>A 2t</td><td>0.2</td><td>1</td></tr><tr><th scope="row">2</th><td>B t</td><td>0.3</td><td>1</td></tr><tr><th scope="row">3</th><td>B 2t</td><td>0.2</td><td>0</td></tr></tbody></table>
+<p>0부터 센 0번 행의 회전각을 구하라. 복원한 뒤 A와 플래그 1을 함께 얻을 확률은 얼마인가? 여기서 A의 선별 점수는 어떻게 구하는가?</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 0에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 0) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>결합 세기와 관측 시각</h3><p>초기 상태에 항등행렬 I를 작용시키면 여기자가 주개에 그대로 있고, X를 작용시키면 받개로 옮겨 간다. 따라서 시간발전 뒤 받개의 진폭은 −i sin θ다. 이 복소수의 절댓값을 제곱하면 받개 점유확률 sin²θ를 얻는다.</p><p>첫 시각은 약 25.85 fs다. A의 위상각은 π/4에서 두 번째 시각에 π/2가 되어 받개 확률이 0.5에서 1로 오른다. B는 π/2에서 π로 바뀌어 확률이 1에서 0으로 떨어진다. 두 번째 시각에 B의 여기자는 다시 주개에 있다.</p><p>두 시각에 얻은 확률을 각각 1 − q와 q로 가중한다. A의 점수는 0.5 + 0.5q, B는 1 − q다. q = 0.40이면 0.70 대 0.60이므로 A에 분광 시간을 배정한다. 두 식을 같게 놓으면 q = 1/3이고, q가 더 작으면 B가 앞선다.</p><p class="lab-block">S(A) − S(B) = 1.5q − 0.5 = 0.10  (q = 0.40)</p><p>0번 행의 z가 0.5이므로 각은 π/2 rad이다. 이 행의 기여분은 0.30 × 0.5 = 0.15다. 1번 행의 0.20을 더하면 A와 플래그 1의 결합확률은 0.35다. 이를 A를 뽑은 확률 0.5로 나누면 S(A) = 0.70이다. 두 후보를 합친 플래그 확률은 0.65다.</p><p>Y축 회전은 주어진 시각의 받개 확률을 재현한다. X축 회전으로 시간발전을 구현할 때 생기는 상대위상은 보존하지 않는다. 실제 소자의 외부양자효율을 알려면 여기자의 소멸과 빛이 밖으로 나오는 비율도 조사해야 한다.</p>
+<p><strong>RY(1.570796326795, flag)</strong> · row 0</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="1.5707963267948968" data-p="0.3" data-before="0.5">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0.5</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:50.0%"></div></div>
+<div class="score"><div id="after-bar" style="width:50.0%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0.5 → 0.65</p>
+<h3>조건을 바꾸면</h3><p>늦게 관측할 확률 q를 0.38로 바꿨다. 각 점수의 추정 오차가 모두 0.04 이내여도 B가 앞설 수 있을까? 구체적인 추정값을 한 쌍 찾아보자.</p><p>정확한 점수는 A가 0.69, B가 0.62다. 두 점수의 차이 0.07은 두 오차가 반대 방향일 때 허용되는 차이의 변화량 0.08보다 작다. A를 0.65로 낮게, B를 0.66으로 높게 추정하면 둘 다 오차 한계 안에 있으면서도 B가 0.01 앞선다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-18/">이전 · 19</a><a href="../dqe-2026-12-22/">다음 · 21</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-12-20 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>

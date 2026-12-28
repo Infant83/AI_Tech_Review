@@ -1,0 +1,28 @@
+{
+  "title": "같은 측정 확률이 왜 30 MW와 60 MW일까?",
+  "title_en": "How can one probability represent both 30 MW and 60 MW?",
+  "hook": "발전량을 두 배로 올리면 감시 선로를 흐르는 전력도 두 배가 된다. 그런데 전압 위상각을 길이 1인 벡터로 바꾸면 두 계획을 구별할 수 없다. 어떤 값을 따로 보관해야 과부하를 가릴 수 있을까?",
+  "hook_en": "Two generation plans produce the same normalized solution of a linear power-flow model. Recover line loading from a joint probability and the scale of the input. Test how uncertainty changes the overload decision.",
+  "given": "무손실 DC 모형에서 발전량 P는 90 또는 180 MW다. 모선 1, 2의 위상각 x, y는 라디안 단위로 2x−y=b=P/1000, −x+2y=0을 만족한다. 선로 전력은 F=1000(x−y) MW다. 해를 얻을 확률 r=(x²+y²)/b², 성공 시 차이 모드의 확률 s=(x−y)²/[2(x²+y²)]라 둔다. 결합확률 j=rs의 가상 95% 구간은 [0.045, 0.080]이다. 모형 오차 ±5 MW까지 반영해 전력 크기가 50 MW를 넘는지 판정한다. 가능한 범위 전체가 경계를 넘어야 과부하를 확정한다.",
+  "tasks": [
+    "두 방정식을 풀어 계획별 전력과 모형 오차를 반영한 범위를 구하라.",
+    "정규화한 두 해를 비교하고 j에서 전력 크기를 복원하는 식을 구하라.",
+    "j의 양 끝값과 모형 오차를 함께 쓰면 어느 계획이 50 MW 경계에 걸리는가?"
+  ],
+  "concept": "정규화와 입력의 크기",
+  "derive": [
+    "둘째 식은 x=2y이므로 첫째 식은 3y=b가 된다. 90 MW에서는 (x,y)=(0.06,0.03)이고 180 MW에서는 (0.12,0.06)이다. 차이에 1000을 곱하면 각각 30, 60 MW다. 오차까지 고려해도 25~35 MW는 통과, 55~65 MW는 경보다.",
+    "두 해를 각자의 길이로 나누면 (2,1)/√5로 같다. 성공 확률 r은 5/9, 성공한 해를 방향 (1,−1)/√2에 투영할 확률 s는 1/10이다. 곱하면 x²+y²가 약분되어 j=(x−y)²/(2b²)=1/18이다. 제곱근을 취하고 1000b=P를 곱하면 전력 크기를 얻는다.",
+    "구간 양 끝에서 √(2j)는 0.3과 0.4다. 90 MW를 곱한 27~36 MW에 모형 오차를 더하면 22~41 MW여서 여전히 통과한다. 180 MW를 곱한 54~72 MW는 49~77 MW로 넓어진다. 하한이 50 MW 아래로 내려가므로 경보를 확정하지 않고 정밀 해석에 넘긴다."
+  ],
+  "formula": "|F| = P√(2j) = P/3   (j = 1/18)",
+  "axis": "180 MW 계획의 전력 크기 (MW)",
+  "caption": "합성 모형에서 직접 푼 값과 가상 확률 구간을 각각 ±5 MW 넓혔다. 앞 두 막대의 하한은 55 MW, 뒤 두 막대의 하한은 49 MW다.",
+  "encoding": "행 0은 풀이 실패, 행 1은 성공을 뜻하며 각 행의 확률 p는 4/9와 5/9다. 플래그 1은 성공하면서 차이 모드가 검출된 사건이다. 실패 행에서는 z=0, 성공 행에서는 z=s로 두면 전체 확률이 j가 된다. r에 성공을 조건으로 한 s를 곱할 때 두 사건의 독립성은 필요 없다.",
+  "labtask": "행 번호 0과 1 중 성공을 나타내는 행 1에서 회전각이 0으로 잘못 입력됐다. 각을 복원하라. 성공한 행만 골라 얻은 1/10을 그대로 j로 쓰면 180 MW 계획의 전력을 얼마로 오인할까?",
+  "labanswer": "행 1의 각은 2 asin(√0.1)로 약 0.644 라디안이다. 복원한 플래그 확률은 (5/9)×(1/10)=1/18이다. 실패한 시도까지 분모에 넣어야 180√(2/18)=60 MW를 얻는다. 성공한 시도만 분모에 넣으면 180√0.2로 약 80.50 MW까지 부풀려진다.",
+  "limit": "회로는 두 확률을 미리 계산해 성공과 투영의 관계를 재현한다. 선형계를 푸는 HHL 알고리즘은 실행하지 않는다. j만으로 방향은 정해지지 않는다. 여기서는 주입이 양수이고 x=2y이므로 전력은 1번에서 2번으로 흐른다.",
+  "extension": "180 MW 계획에서 j 구간의 상한을 유지한 채 하한 L을 높인다. 경보를 확정하려면 L이 어디까지 올라야 하는가? L=0.047인 경우도 판단하라.",
+  "solution": "모형 오차를 뺀 하한이 50 MW를 넘어야 하므로 180√(2L)−5>50을 푼다. L은 (55/180)²/2, 즉 약 0.046682보다 커야 한다. 경계와 정확히 같으면 50 MW여서 확정할 수 없다. L=0.047이면 하한이 약 50.19 MW가 되어 경보 조건을 충족한다.",
+  "insight_en": "Both normalized solutions equal (2,1)/√5. The flag in Qmod encodes the joint probability (5/9)(1/10) = 1/18, so multiplying √(2j) by each input recovers 30 and 60 MW. The assumed probability interval and model error give 22–41 MW and 49–77 MW. The second range straddles 50 MW and calls for further analysis, although the direct model calculation gives 55–65 MW."
+}

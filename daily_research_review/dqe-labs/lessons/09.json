@@ -1,0 +1,28 @@
+{
+  "title": "간섭을 한 쌍에 남기면 더 빠를까?",
+  "title_en": "Does concentrating interference on one pair improve throughput?",
+  "hook": "교대 시간에 스캐너가 자꾸 작업 지시를 다시 요청한다. 물류센터의 무선 접속점 네 곳에 두 채널을 배정하고, 간섭 점수가 가장 낮은 안으로 느린 단말까지 살릴 수 있을지 따져 보자.",
+  "hook_en": "A warehouse needs a two-channel plan for four access points. Minimize a weighted interference score, check the two tested plans against a throughput requirement, and encode their scores as flag probabilities.",
+  "given": "A, B, C, D 순으로 채널 0 또는 1을 적는다. 같은 채널을 쓰는 쌍에만 AB 3점, AC 4점, BC 5점, BD 4점, CD 3점을 매겨 합을 F라 한다. AD는 0점이다. 서로 다른 채널을 쓰는 쌍의 점수를 더한 값은 절단 가중치다. 부하 재생 시험에서 단말 처리량의 하위 5백분위(P5)는 0110이 18, 0011이 22 Mbit/s였다. P5가 20 Mbit/s 이상이고 검산까지 5초 이내여야 한다. 두 안 모두 고전 탐색과 검산을 포함해 1.1초에 처리할 수 있다.",
+  "tasks": [
+    "B와 C가 같은 채널이라면 A와 D를 어디에 두어야 F가 가장 작을까?",
+    "B와 C를 분리하면 양끝에 각각 몇 점이 남는가? 가능한 최대 절단 가중치는 얼마인가?",
+    "시험한 두 안 중 다음 교대에 쓸 수 있는 안은 무엇인가?"
+  ],
+  "concept": "가중 최대 절단",
+  "derive": [
+    "B와 C에 채널 1을 주면 둘 사이의 5점을 피할 수 없다. A와 D에 모두 0을 주자. 두 접속점은 서로 간섭하지 않으므로 나머지 네 쌍의 점수가 모두 사라진다. 0110의 5점이 이 경우의 최솟값이다.",
+    "B가 0, C가 1이면 A는 둘 중 하나와 채널이 겹친다. AB를 겹치면 3점으로 AC의 4점보다 작다. D도 CD의 3점을 택하면 0011로 총 6점이다. 모든 번호를 뒤집어도 점수는 같다. 따라서 전체 최소는 5점이고 서로 다른 채널을 잇는 변의 합은 최대 19−5=14점이다.",
+    "P5는 처리량이 낮은 쪽에서 5% 지점의 값이다. 간섭 5점인 0110은 이 값이 기준에 2 Mbit/s 모자란다. 6점인 0011은 P5가 기준을 2 Mbit/s 웃돌고 시간도 3.9초 남는다. 시험한 두 안 중 0011만 승인한다."
+  ],
+  "formula": "F(0110) = 5 < 3 + 3 = F(0011)",
+  "axis": "같은 채널의 간섭 점수 F (점)",
+  "caption": "두 합성 배정안에서 간섭을 일으키는 쌍의 가중치를 합했다. 막대가 짧은 0110에서 오히려 P5가 4 Mbit/s 낮다.",
+  "encoding": "두 시험안을 같은 비중으로 비교하자. 행 0은 0110, 행 1은 0011로 두고 p를 각각 1/2로 정한다. 각 쌍을 가중치에 비례해 뽑을 때 채널이 같을 조건부확률 z는 F/19다. 이 사건을 플래그 1로 표시하면 전체 확률에서 두 안의 평균 점수를 복원할 수 있다.",
+  "labtask": "행 번호는 0부터 센다. 행 1의 회전각이 0이 되었다. 원래 각을 구하고, 두 행을 합친 플래그 1의 확률을 점수로 환산하면 수리 전후에 각각 얼마인지 계산하라.",
+  "labanswer": "행 1은 AB와 CD가 겹치므로 z=6/19다. 회전각을 2 asin(√(6/19))로 돌려놓으면 이 행과 플래그 1이 함께 관측될 확률은 3/19다. 전체 확률은 5/38에서 11/38로 올라간다. 19를 곱한 평균은 2.5점에서 5.5점이 된다. 행 비트 1은 네 자리 배정 0011을 가리킨다.",
+  "limit": "회로는 미리 계산한 두 점수를 확률에 담는다. 양자 근사 최적화 알고리즘(QAOA)으로 배정을 탐색하지 않는다. 다른 배정의 P5를 알려면 그 배정으로 부하를 재생해 단말별 처리량을 조사해야 한다.",
+  "extension": "다른 가중치와 시험 결과를 유지하고 BC만 5점에서 7점으로 올린다. 두 방식이 동률인 BC 가중치는 얼마인가? 점수 순위와 승인 결과가 각각 바뀌는가?",
+  "solution": "BC를 겹치게 두는 방식의 최솟값은 그 쌍의 가중치 w다. 두 채널로 갈라 놓을 때는 BC에서 항상 0점이므로 최솟값이 6점에 머문다. w=6에서 동률이고 7이면 0011이 0110보다 1점 유리하다. P5와 시간 조건은 그대로여서 승인 대상도 여전히 0011이다.",
+  "insight_en": "The minimum interference score is 5 for 0110 and its complement, giving a maximum cut weight of 14. Only 0011 among the tested plans clears both gates, with a fifth-percentile throughput of 22 Mbit/s and a runtime of 1.1 s. The Qmod circuit averages the two precomputed scores divided by 19. Restoring row 1 raises the flag probability from 5/38 to 11/38, equivalent to an average of 5.5 points."
+}

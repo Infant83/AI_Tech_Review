@@ -19,9 +19,11 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 try:
+    from .dqe_lab_registry import DQE_ZIPS
     from .recency_migrations import load_recency_migrations, preserve_display_recency
     from .site_sitemap import SEARCH_CONSOLE_NAME, validate_search_console_verification
 except ImportError:
+    from dqe_lab_registry import DQE_ZIPS
     from recency_migrations import load_recency_migrations, preserve_display_recency
     from site_sitemap import SEARCH_CONSOLE_NAME, validate_search_console_verification
 
@@ -60,6 +62,7 @@ PUBLIC_EXTENSIONS = {".html", ".css", ".js", ".json", ".webmanifest", ".svg", ".
 PUBLIC_TEXT_EXTENSIONS = {".html", ".css", ".js", ".json", ".webmanifest", ".svg", ".txt", ".py", ".csv", ".vtt"}
 # Pin each reviewed download to its exact registered lecture path and bytes.
 REVIEWED_STUDY_ARCHIVES = {
+    **DQE_ZIPS,
     # 2026-11-10_faryad-qml-supplement/reports/package-publication-qa.json
     "lectures/quantum-machine-learning/supplements/faryad-qml-v1/resources.zip":
         "97c35fc225a38b75d76e1e5c8fb7ab8de74de892e2d00ff88e1513d9ddbbe684",

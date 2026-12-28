@@ -1,0 +1,28 @@
+{
+  "title": "촉매 계산을 10분 안에 믿을 수 있을까?",
+  "title_en": "Can a ten-minute calculation justify a catalyst trial?",
+  "hook": "같은 촉매를 써도 목표물 A와 부산물 B가 함께 생긴다. A의 비율을 90% 이상으로 예측해야 실험 한 자리를 얻는다. 측정을 오래 하면 예측은 정밀해지지만 신청 시한은 다가온다.",
+  "hook_en": "Two competing reaction pathways share an intermediate. Convert the required selectivity to a barrier gap and compare the time and uncertainty of three calculation plans. Use the circuit to check the conversion from gap to selectivity.",
+  "given": "같은 중간체에서 출발하는 두 비가역 단일 단계 반응의 전인자는 같다. 보정 전 장벽은 A 640, B 720 meV이고 각각 10, 30 meV를 더한다. 차이 d=B−A에 대해 A의 비율 S=1/(1+exp(−d/30))이다. d에서 편향 한계 18 meV와 차이의 표준오차 두 배를 뺀 값으로 S를 구한다. 고전 완전 배치 상호작용법(CI)은 표준오차 0, 총 160초다. 변분 양자 고유값 풀이(VQE)는 구조별로 독립인 N샷을 쓰며 각 표준오차는 10√(10000/N) meV, 총 시간은 330+2N/100초다.",
+  "tasks": [
+    "S가 90%가 되는 장벽 차이는 얼마인가? 보정한 중심값에는 얼마나 여유가 있는가?",
+    "CI와 구조당 1만, 4만 샷 VQE에서 판정에 쓸 d의 하한을 각각 구하라.",
+    "S의 하한이 90% 이상이고 총 시간이 600초 이내인 계산으로 실험을 신청하라."
+  ],
+  "concept": "두 장벽의 오차 전파",
+  "derive": [
+    "목표물과 부산물의 비 S/(1−S)는 exp(d/30)이다. 90%를 얻으려면 A가 B의 9배여야 하므로 문턱은 30 ln 9로 약 65.92 meV다. 공통 중간체의 에너지는 차를 취할 때 지워진다. 보정한 d는 750−650=100 meV로 문턱보다 약 34.08 meV 크다.",
+    "편향 한계만 빼면 CI의 하한은 82 meV다. VQE에서는 독립인 두 측정의 분산을 더한다. 1만 샷씩 쓰면 차이의 표준오차는 √(100+100) meV다. 두 배를 더 차감해 53.72 meV를 얻는다. 샷을 네 배로 늘리면 표준오차가 절반이 되어 하한은 67.86 meV다.",
+    "S는 d와 함께 증가하므로 하한을 식에 넣으면 CI가 93.90%, VQE가 각각 85.70%, 90.57%다. VQE의 1만 샷 안은 530초에 끝나도 선택도가 낮고 4만 샷 안은 1130초나 걸린다. 160초에 두 조건을 충족하는 CI로 실험을 신청한다."
+  ],
+  "formula": "d(4만 샷) 하한 = 100 − 18 − 10√2 ≈ 67.86 meV",
+  "axis": "장벽 차이의 하한 (meV)",
+  "caption": "합성 에너지에서 편향 한계와 측정 오차를 차감했다. 4만 샷 안은 90% 문턱인 65.92 meV를 약 1.94 meV 웃돈다.",
+  "encoding": "실습에서는 VQE의 두 측정 계획을 같은 비중으로 다룬다. 행 0은 구조당 1만 샷, 행 1은 4만 샷으로 p는 각각 1/2이다. 각 하한을 S 식에 넣은 값을 z로 두고 A에 플래그 1을 대응시킨다. 전체 확률은 두 하한에서 계산한 선택도의 산술평균이다.",
+  "labtask": "0부터 센 행 1에 회전각 0이 입력됐다. 하한 67.86 meV에서 각을 복원하고, 전체 플래그 확률과 행 1에서만 본 플래그 확률 중 어느 값을 90%와 비교할지 정하라.",
+  "labanswer": "반올림 전 하한으로 z를 구하면 약 0.90567이다. 행 1의 회전각은 2 asin(√z)로 약 2.5173 라디안이다. 플래그 1의 전체 확률은 0.42850에서 0.88133으로 변한다. 4만 샷 안을 판단할 때는 행 1과 플래그 1의 결합확률 0.45284를 행 확률 0.5로 나눈 값을 쓴다.",
+  "limit": "장벽 수치를 회전에 옮겨 선택도 변환을 검산한다. 회로에서 전자 에너지를 구하거나 촉매를 시험하지 않는다. 두 표준오차를 빼는 규칙은 실습용이다. 채택 전 같은 온도와 낮은 전환율에서 생성물 몰분율을 확인해야 한다.",
+  "extension": "구조당 4만 샷과 고정 시간 330초를 유지하자. 측정 속도를 정수 단위로 높일 때 초당 몇 샷부터 600초 안에 실험을 신청할 수 있는가?",
+  "solution": "두 전이상태에 쓸 8만 샷을 600−330=270초 안에 처리해야 한다. 80000/270은 약 296.30이므로 최소 속도는 초당 297샷이다. 총 시간은 초당 296샷일 때 600.27초, 297샷일 때 599.36초다. 속도를 높여도 측정 오차와 편향이 그대로라는 조건이 붙는다.",
+  "insight_en": "The 90% selectivity threshold corresponds to a barrier gap of 65.92 meV. Classical full configuration interaction clears it with 82 meV in 160 s. The two VQE budgets yield 53.72 meV in 530 s and 67.86 meV in 1130 s, so neither meets both criteria. Qmod encodes the two conservative selectivities with equal weights. Their mean is 0.88133, while the 40,000-shot row alone gives 0.90567."
+}

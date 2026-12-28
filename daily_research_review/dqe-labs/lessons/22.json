@@ -1,0 +1,28 @@
+{
+  "title": "반응물까지 보정하면 어떤 촉매가 앞설까?",
+  "title_en": "Which catalyst leads after correcting the reactant energy too?",
+  "hook": "반응기에 넣을 촉매를 하나만 고른다. 계산을 정밀하게 하니 두 후보 모두 전이상태의 에너지가 낮아졌다. 반응물의 에너지도 함께 움직였다면 장벽의 순위는 어떻게 달라질까?",
+  "hook_en": "Choose one catalyst for a reactor trial. Include both reactant and transition-state corrections, then check whether the measurement budget resolves the corrected barrier difference.",
+  "given": "가상 촉매 A, B의 기준 장벽은 60, 62다. 반응물과 전이상태의 에너지 보정값은 순서대로 A가 −2, −6이고 B가 −3, −11이다. 단위는 모두 kJ/mol이다. 장벽 차이 D는 A에서 B를 뺀 값이다. 모형 편향은 D에 최대 1.5다. 변분 양자 고유값 계산(VQE)에서 네 구조를 각각 N회 측정할 때 D의 통계 반폭은 2√(4000/N)으로 가정한다. 추정 중심은 고정한다. 120초 중 준비에 25초, 측정당 1 ms를 직렬로 쓴다. 같은 모형의 정확 계산은 8초다.",
+  "tasks": [
+    "두 장벽을 보정하라. 같은 온도와 속도식 전인자를 가정하면 어느 후보의 장벽이 더 낮은가?",
+    "통계 반폭과 편향을 모두 뺀 D의 하한이 양수여야 B를 고른다. 구조당 최소 N은 얼마인가?",
+    "120초에 VQE로 몇 번씩 측정할 수 있을까? 같은 모형의 정확 계산과 비교해 후보를 정하라."
+  ],
+  "concept": "반응 장벽 차이의 오차 예산",
+  "derive": [
+    "장벽은 전이상태에서 반응물의 에너지를 뺀 값이다. 같은 순서로 보정값도 빼면 A는 60 − 6 + 2 = 56, B는 62 − 11 + 3 = 54가 된다. 보정 전에는 A의 장벽이 2 kJ/mol 낮았지만 보정 뒤에는 B의 장벽이 그만큼 낮다.",
+    "보정한 D는 2 kJ/mol이다. 편향에 1.5를 배정하면 통계 반폭은 0.5보다 작아야 한다. 2√(4000/N) < 0.5의 양변을 제곱해 정리하면 N > 64000이다. 64,000회는 하한이 0에 닿으므로 64,001회부터 통과한다.",
+    "측정에 남은 95초를 네 구조에 나누면 구조당 23,750회다. 통계 반폭은 약 0.821이므로 하한은 −0.321 kJ/mol이다. 8초짜리 정확 계산은 모형 편향만 남아 D가 0.5~3.5 kJ/mol이다. 이 계산을 근거로 B를 실험에 보낸다."
+  ],
+  "formula": "D의 하한 = 2 − 1.5 − 2√(4000/N)  (kJ/mol)",
+  "axis": "활성화 자유에너지 (kJ/mol)",
+  "caption": "각 후보에서 반응물의 에너지가 내려간 만큼 장벽 감소폭이 줄어든다. A의 장벽은 4 kJ/mol, B의 장벽은 8 kJ/mol 낮아진다.",
+  "encoding": "행은 A 반응물, A 전이상태, B 반응물, B 전이상태 순이고 p는 모두 1/4이다. 각 보정값이 D에 더해지는 부호까지 반영한 값 u는 +2, −6, −3, +11이다. 실습에서는 kJ/mol 단위의 u를 −12부터 12까지로 잡고 플래그 1의 확률 z = (u + 12)/24로 바꾼다. 0의 기준은 z = 1/2이다.",
+  "labtask": "0부터 센 1번 행의 각을 복원하라. 전체 플래그 확률 P에서 행당 평균 기여량을 구하고, 네 기여량의 합을 보정 전 D에 더하면 얼마인가?",
+  "labanswer": "1번 행은 u = −6이라 z = 1/4이고 각은 π/3 rad이다. 이 행의 결합확률 1/16을 포함하면 P = 13/24다. 행당 평균은 24P − 12 = 1이고 네 행의 합은 4다. 기준 장벽 차이 −2에 더하면 보정한 D는 +2 kJ/mol이다. 각을 0으로 두면 u가 −12로 해석된다.",
+  "limit": "실습 회로는 주어진 보정값을 부호에 맞춰 합치는 계산이다. 전자 상태를 바꾸며 에너지를 최소화하는 VQE나 실제 촉매의 반응속도 측정은 포함하지 않는다. 실험에서는 같은 조건에서 초기 전환빈도를 비교해야 한다.",
+  "extension": "구조당 측정 횟수를 시한에 맞춰 23,750회로 고정한다. 편향의 상한을 1.18 또는 1.17 kJ/mol로 낮출 수 있다면 두 경우 모두 B를 선택할 수 있을까?",
+  "solution": "이 횟수에서 통계 반폭은 약 0.820783 kJ/mol이다. B를 고르려면 편향 상한이 약 1.179217 kJ/mol인 경계보다 작아야 한다. 상한이 1.18이면 하한이 약 −0.000783이고 1.17이면 약 +0.009217이다. 추정 중심이 같을 때 두 번째 조건에서만 통과한다.",
+  "insight_en": "The corrected barriers are 56 and 54 kJ/mol, so B leads by 2 kJ/mol. With the assumed bias bound and fixed center, VQE needs 64,001 measurements per structure while the deadline allows 23,750. Exact calculation in the same model leaves a positive lower bound of 0.5 kJ/mol. The Qmod probability of 13/24 encodes a signed correction of +4 kJ/mol to the barrier difference."
+}

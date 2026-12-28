@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 try:
+    from .dqe_lab_registry import DQE_BUNDLES
     from .briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from .archive_documents import project_briefing_documents, briefing_pdf_variants
     from .briefing_routes import BRIEFING_SERIES
@@ -19,6 +20,7 @@ try:
     from .listing_pagination import page_count, page_path, page_prefix, page_directory, page_slice, pagination, pagination_script
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link, current_source_title
 except ImportError:
+    from dqe_lab_registry import DQE_BUNDLES
     from briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from archive_documents import project_briefing_documents, briefing_pdf_variants
     from briefing_routes import BRIEFING_SERIES
@@ -48,6 +50,7 @@ LECTURE_READER_FILES = (
 
 # Reviewed, self-contained study sites. Never discover or copy a topic folder.
 LECTURE_BUNDLES = {
+    **DQE_BUNDLES,
     "2026-12-28-dqe-wind-bids-notes-ko": {
         "source": "daily_research_review/2026-12-28_dqe-lecture-wind/dist",
         "href": "lectures/dqe-wind-bids/",
@@ -860,13 +863,17 @@ def dqe_lab_issue(spec: dict, documents: list[dict]) -> dict:
 def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, language: str) -> str:
     en = language == "en"
     units = []
-    for doc in labs:
-        issue = dqe_lab_issue(LECTURE_BUNDLES[doc["id"]], documents)
+    # The release date of a teaching note can be much later than its exercise.
+    pairs = [(dqe_lab_issue(LECTURE_BUNDLES[doc["id"]], documents), doc) for doc in labs]
+    pairs.sort(key=lambda pair: (pair[0]["date"], pair[0]["id"]))
+    if len({issue["id"] for issue, _ in pairs}) != len(pairs):
+        raise ValueError("Duplicate DQE lecture for the same original")
+    for number, (issue, doc) in enumerate(pairs, start=1):
         exercise = prefix + issue["editorial_en_href" if en else "editorial_href"]
         guide = prefix + doc["study_en_href" if en else "study_href"]
         reader = lecture_reader_href(doc["id"], prefix=prefix, language=language)
         units.append(f'''<li id="{escape(doc['id'])}">
-          <h3><a href="{escape(guide)}">{escape(doc['title_en' if en else 'title'])}</a></h3>
+          <h3><span>{number:02}</span><a href="{escape(guide)}">{escape(doc['title_en' if en else 'title'])}</a></h3>
           <p class="lecture-unit-summary">{escape(doc['summary_en' if en else 'summary'])}</p>
           <div class="lecture-actions">
             <a class="lecture-primary" href="{escape(guide)}">{'Lab guide' if en else '실습 안내'} →</a>
@@ -875,10 +882,18 @@ def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, langua
             <a class="lecture-secondary" href="{escape(reader)}">{'Read &amp; annotate' if en else '필기하며 읽기'} →</a>
             <a class="lecture-secondary" href="{escape(exercise)}">{'Original exercise' if en else '문제 원문'} · <time datetime="{escape(issue['date'])}">{escape(issue['date'])}</time> →</a>
           </div></li>''')
+    groups = []
+    for start in range(0, len(units), 8):
+        stop = min(start + 8, len(units))
+        dates = pairs[start][0]["date"] + " – " + pairs[stop - 1][0]["date"]
+        marker = " open" if not start else ""
+        groups.append(f'<details{marker}><summary><strong>{start+1:02}–{stop:02}</strong>　{dates}</summary>'
+                      f'<ol class="lecture-units" start="{start+1}">{"".join(units[start:stop])}</ol></details>')
     return f'''<section id="dqe" class="lecture-card lecture-featured" aria-labelledby="dqe-title">
       <div class="lecture-meta"><span class="lecture-format">Daily Quantum Exercise</span></div>
       <h2 id="dqe-title">{'DQE Labs' if en else 'DQE 실습'}</h2>
-      <ol class="lecture-units">{''.join(units)}</ol>
+      <p class="lecture-summary">{'In original issue order' if en else '원호 날짜순'} · {len(units)}{' lessons' if en else '강'}</p>
+      {''.join(groups)}
     </section>'''
 
 
@@ -1426,6 +1441,9 @@ ARCHIVE_CSS = '''
 .lecture-card h2 a:hover { color:var(--green); text-decoration:underline; text-underline-offset:4px; }
 .lecture-summary { max-width:820px; color:var(--muted); font-size:15px; line-height:1.8; margin:0 0 18px; word-break:keep-all; overflow-wrap:anywhere; }
 .lecture-facts { display:flex; flex-wrap:wrap; list-style:none; gap:8px 18px; padding:0; margin:0 0 20px; color:var(--ink); font-size:13px; font-weight:650; }
+#dqe summary { cursor:pointer; padding:12px 0; font-size:14px; overflow-wrap:anywhere; }
+#dqe summary strong { color:var(--green); }
+#dqe details+details { border-top:1px solid var(--line); }
 .lecture-units { list-style:none; padding:0; margin:0; }
 .lecture-units>li { border-top:1px solid var(--line); padding:12px 0; }
 .lecture-units>li:last-child { padding-bottom:0; }

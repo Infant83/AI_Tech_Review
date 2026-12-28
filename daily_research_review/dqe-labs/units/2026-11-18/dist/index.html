@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>측정 빈도대로 주문하면 분산은 얼마일까? | DQE 04 · ATRL</title><meta name="description" content="두 자산의 최소분산 배분을 구하는 선형계를 풀었다. 해를 담은 양자상태에서 두 번째 자산이 열 번 중 아홉 번꼴로 관측된다. 주문 금액의 90%를 그 자산에 배정해도 될까?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-18/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-18/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-18/en/">
+<meta property="og:title" content="측정 빈도대로 주문하면 분산은 얼마일까?"><meta property="og:description" content="두 자산의 최소분산 배분을 구하는 선형계를 풀었다. 해를 담은 양자상태에서 두 번째 자산이 열 번 중 아홉 번꼴로 관측된다. 주문 금액의 90%를 그 자산에 배정해도 될까?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-18/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 04 &emsp; 2026-11-18 &nbsp; · &nbsp; QMOD</p>
+<h1>측정 빈도대로 주문하면 분산은 얼마일까?</h1><p class="lede">두 자산의 최소분산 배분을 구하는 선형계를 풀었다. 해를 담은 양자상태에서 두 번째 자산이 열 번 중 아홉 번꼴로 관측된다. 주문 금액의 90%를 그 자산에 배정해도 될까?</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-18/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>가상 자산 두 개의 일간 수익률 공분산은 uA다. 단위 u는 1 (%포인트)²이고 A의 두 행은 (4,1), (1,2)다. 두 비중 a, b의 합은 1이다. 기대수익률과 거래비용을 제외한 일간 분산은 V=u(4a²+2ab+2b²)이다. 최소분산 비중은 4x+y=1, x+2y=1의 해를 합으로 나눠 얻는다. 양자 선형계 알고리즘 HHL이 이상적으로 준비한 해 상태의 두 진폭은 (x,y)를 길이 √(x²+y²)로 나눈 값이다.</p><ol><li>두 식을 소거해 비중을 구하고 균등 배분과 일간 분산을 비교하라.</li><li>각 진폭을 제곱한 측정 확률을 그대로 주문 비중으로 쓸 때 분산을 계산하라.</li><li>첫 자산은 모두 남긴다. 두 번째 자산을 어떤 확률로 남겨야 원래 비중이 될까?</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>주소 0과 1은 각각 첫째와 둘째 자산이다. 행의 선택 확률 p에는 해 상태의 측정 확률 0.1과 0.9를 넣는다. 플래그가 1이면 그 시행을 수락한다. 조건부 수락 확률 z를 1과 1/3로 설정하고 수락한 시행 안에서만 주소별 빈도를 다시 구하면 목표 주문 비중을 확인할 수 있다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>첫째</td><td>0.1</td><td>1</td></tr><tr><th scope="row">1</th><td>둘째</td><td>0.9</td><td>0.33333333</td></tr></tbody></table>
+<p>0부터 센 1번 행의 회전각이 0이면 둘째 자산을 관측해도 모두 버린다. 이 행의 각을 복원하고 플래그가 1일 확률과 둘째 자산의 결합확률을 구별해 적어 보라.</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 1) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>벡터 길이와 비중의 합</h3><p>첫 식에서 둘째 식을 빼면 3x−y=0이다. y=3x를 대입하면 해는 (1/7,3/7)이고 합은 4/7이다. 각 성분을 이 합으로 나눠 얻은 비중 (1/4,3/4)의 분산은 (4+6+18)u/16=1.75u다. 절반씩 나눌 때의 2u보다 12.5% 낮다.</p><p>상태의 길이를 1로 맞추면 두 진폭은 (1,3)/√10이다. 제곱하면 0.1과 0.9이므로 빈도에 맞춰 주문할 때 둘째 자산의 비중은 75%에서 90%로 커진다. 이때 분산은 (0.04+0.18+1.62)u=1.84u로 최솟값보다 0.09u 높다.</p><p>첫 자산은 원래 시행의 10%를 그대로 차지한다. 둘째 자산은 그 세 배인 30%만 남기면 된다. 따라서 둘째 자산을 관측했을 때의 수락 확률은 0.30/0.90=1/3이다. 남은 두 몫을 합계 0.40으로 나누면 25%와 75%가 된다.</p><p class="lab-block">P(둘째 | 수락) = (0.9/3)/(0.1 + 0.9/3) = 0.75</p><p>둘째 자산을 세 번 중 한 번꼴로 남기려면 각은 2 asin(√(1/3)) ≈ 1.230959 라디안이다. 주소 1과 플래그 1의 결합확률은 0.9×1/3=0.3이다. 첫 자산까지 합한 수락 확률은 0.1에서 0.4로 늘어난다. 0.3은 전체 시행 중의 몫이고, 주문 비중 0.75는 수락한 시행 중의 몫이다.</p><p>손으로 푼 양의 해를 이용해 수락률을 설계했다. 회로에는 HHL로 선형계를 푸는 단계가 없다. 공매도를 허용해 두 성분의 부호가 다를 수도 있다면 측정 빈도만으로 어느 자산을 팔아야 할지 알 수 없다.</p>
+<p><strong>RY(1.230959417341, flag)</strong> · row 1</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="1.2309594173407745" data-p="0.9" data-before="0.1">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0.1</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:10.0%"></div></div>
+<div class="score"><div id="after-bar" style="width:10.0%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0.1 → 0.4</p>
+<h3>조건을 바꾸면</h3><p>행렬의 두 대각 원소에 각각 1을 더하면 식이 5x+y=1, x+3y=1로 바뀐다. 새 비중을 구해 원래 공분산으로 평가하고 일간 분산이 얼마나 달라지는지 계산하라.</p><p>두 식을 빼면 4x=2y다. y=2x이므로 새 비중은 (1/3,2/3)이다. 원래 식에 넣으면 분산은 (4+4+8)u/9=16u/9로 최솟값보다 u/36만큼 높다. 대각 원소를 늘리면 목적함수에 u(a²+b²)이 더해져 한 자산에 큰 비중을 두는 비용이 생긴다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-17/">이전 · 03</a><a href="../dqe-2026-11-20/">다음 · 05</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-11-18 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>

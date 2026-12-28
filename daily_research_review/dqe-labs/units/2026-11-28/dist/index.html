@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>간섭을 한 쌍에 남기면 더 빠를까? | DQE 09 · ATRL</title><meta name="description" content="교대 시간에 스캐너가 자꾸 작업 지시를 다시 요청한다. 물류센터의 무선 접속점 네 곳에 두 채널을 배정하고, 간섭 점수가 가장 낮은 안으로 느린 단말까지 살릴 수 있을지 따져 보자.">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-28/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-28/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-28/en/">
+<meta property="og:title" content="간섭을 한 쌍에 남기면 더 빠를까?"><meta property="og:description" content="교대 시간에 스캐너가 자꾸 작업 지시를 다시 요청한다. 물류센터의 무선 접속점 네 곳에 두 채널을 배정하고, 간섭 점수가 가장 낮은 안으로 느린 단말까지 살릴 수 있을지 따져 보자."><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-28/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 09 &emsp; 2026-11-28 &nbsp; · &nbsp; QMOD</p>
+<h1>간섭을 한 쌍에 남기면 더 빠를까?</h1><p class="lede">교대 시간에 스캐너가 자꾸 작업 지시를 다시 요청한다. 물류센터의 무선 접속점 네 곳에 두 채널을 배정하고, 간섭 점수가 가장 낮은 안으로 느린 단말까지 살릴 수 있을지 따져 보자.</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-28/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>A, B, C, D 순으로 채널 0 또는 1을 적는다. 같은 채널을 쓰는 쌍에만 AB 3점, AC 4점, BC 5점, BD 4점, CD 3점을 매겨 합을 F라 한다. AD는 0점이다. 서로 다른 채널을 쓰는 쌍의 점수를 더한 값은 절단 가중치다. 부하 재생 시험에서 단말 처리량의 하위 5백분위(P5)는 0110이 18, 0011이 22 Mbit/s였다. P5가 20 Mbit/s 이상이고 검산까지 5초 이내여야 한다. 두 안 모두 고전 탐색과 검산을 포함해 1.1초에 처리할 수 있다.</p><ol><li>B와 C가 같은 채널이라면 A와 D를 어디에 두어야 F가 가장 작을까?</li><li>B와 C를 분리하면 양끝에 각각 몇 점이 남는가? 가능한 최대 절단 가중치는 얼마인가?</li><li>시험한 두 안 중 다음 교대에 쓸 수 있는 안은 무엇인가?</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>두 시험안을 같은 비중으로 비교하자. 행 0은 0110, 행 1은 0011로 두고 p를 각각 1/2로 정한다. 각 쌍을 가중치에 비례해 뽑을 때 채널이 같을 조건부확률 z는 F/19다. 이 사건을 플래그 1로 표시하면 전체 확률에서 두 안의 평균 점수를 복원할 수 있다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>0110</td><td>0.5</td><td>0.26315789</td></tr><tr><th scope="row">1</th><td>0011</td><td>0.5</td><td>0.31578947</td></tr></tbody></table>
+<p>행 번호는 0부터 센다. 행 1의 회전각이 0이 되었다. 원래 각을 구하고, 두 행을 합친 플래그 1의 확률을 점수로 환산하면 수리 전후에 각각 얼마인지 계산하라.</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 1) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>가중 최대 절단</h3><p>B와 C에 채널 1을 주면 둘 사이의 5점을 피할 수 없다. A와 D에 모두 0을 주자. 두 접속점은 서로 간섭하지 않으므로 나머지 네 쌍의 점수가 모두 사라진다. 0110의 5점이 이 경우의 최솟값이다.</p><p>B가 0, C가 1이면 A는 둘 중 하나와 채널이 겹친다. AB를 겹치면 3점으로 AC의 4점보다 작다. D도 CD의 3점을 택하면 0011로 총 6점이다. 모든 번호를 뒤집어도 점수는 같다. 따라서 전체 최소는 5점이고 서로 다른 채널을 잇는 변의 합은 최대 19−5=14점이다.</p><p>P5는 처리량이 낮은 쪽에서 5% 지점의 값이다. 간섭 5점인 0110은 이 값이 기준에 2 Mbit/s 모자란다. 6점인 0011은 P5가 기준을 2 Mbit/s 웃돌고 시간도 3.9초 남는다. 시험한 두 안 중 0011만 승인한다.</p><p class="lab-block">F(0110) = 5 &lt; 3 + 3 = F(0011)</p><p>행 1은 AB와 CD가 겹치므로 z=6/19다. 회전각을 2 asin(√(6/19))로 돌려놓으면 이 행과 플래그 1이 함께 관측될 확률은 3/19다. 전체 확률은 5/38에서 11/38로 올라간다. 19를 곱한 평균은 2.5점에서 5.5점이 된다. 행 비트 1은 네 자리 배정 0011을 가리킨다.</p><p>회로는 미리 계산한 두 점수를 확률에 담는다. 양자 근사 최적화 알고리즘(QAOA)으로 배정을 탐색하지 않는다. 다른 배정의 P5를 알려면 그 배정으로 부하를 재생해 단말별 처리량을 조사해야 한다.</p>
+<p><strong>RY(1.193486294435, flag)</strong> · row 1</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="1.1934862944351472" data-p="0.5" data-before="0.13157894736842105">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0.1315789</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:13.157894736842104%"></div></div>
+<div class="score"><div id="after-bar" style="width:13.157894736842104%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0.131578947 → 0.289473684</p>
+<h3>조건을 바꾸면</h3><p>다른 가중치와 시험 결과를 유지하고 BC만 5점에서 7점으로 올린다. 두 방식이 동률인 BC 가중치는 얼마인가? 점수 순위와 승인 결과가 각각 바뀌는가?</p><p>BC를 겹치게 두는 방식의 최솟값은 그 쌍의 가중치 w다. 두 채널로 갈라 놓을 때는 BC에서 항상 0점이므로 최솟값이 6점에 머문다. w=6에서 동률이고 7이면 0011이 0110보다 1점 유리하다. P5와 시간 조건은 그대로여서 승인 대상도 여전히 0011이다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-26/">이전 · 08</a><a href="../dqe-2026-11-30/">다음 · 10</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-11-28 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>

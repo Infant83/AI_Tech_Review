@@ -1,0 +1,69 @@
+import hashlib
+import io
+import json
+from pathlib import Path
+import unittest
+import zipfile
+
+from scripts import document_archive_site as archive
+from scripts.briefing_routes import editorial_paths
+from scripts.reader_engagement_publish import REVIEWED_STUDY_ARCHIVES
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class LabSeriesTests(unittest.TestCase):
+    def fixtures(self):
+        specs = {lid: spec for lid, spec in archive.LECTURE_BUNDLES.items()
+                 if spec.get("dqe_issue") and spec["dqe_issue"][:10] <= "2026-12-28"}
+        originals = {p.stem for p in (ROOT / "archive/entries").glob("*daily-quantum-exercise*.json")
+                     if p.name[:10] <= "2026-12-28"}
+        self.assertEqual({s["dqe_issue"] for s in specs.values()}, originals)
+        self.assertEqual(len(originals), len(specs))
+        self.assertEqual(len(specs), 24)
+        docs = []
+        labs = []
+        for lid, spec in sorted(specs.items(), reverse=True):
+            def read(name):
+                return json.loads((ROOT / "archive/entries" / (name+".json")).read_text())
+            issue = read(spec["dqe_issue"])
+            issue["editorial_href"], issue["editorial_en_href"] = editorial_paths(
+                issue["date"], issue["series"], issue["id"])
+            lab = read(lid)
+            lab.update(study_href=spec["href"], study_en_href=spec["href"]+"en/",
+                       href="archive/"+lab["file"])
+            labs.append(lab)
+            docs.extend([issue, lab])
+        return labs, docs
+
+    def test_date_order_and_special_issue(self):
+        labs, docs = self.fixtures()
+        for lang in ("ko", "en"):
+            html = archive.render_dqe_labs(labs, docs, "../", lang)
+            self.assertEqual(html.count('resources.zip" download'), len(labs))
+            self.assertIn("exercises/2026-11-17/ntca/" + ("en/" if lang=="en" else ""), html)
+            self.assertIn("dqe-wind-bids/", html)
+            positions = [html.index('id="'+lab["id"]+'"') for lab in
+                         sorted(labs,key=lambda x:archive.LECTURE_BUNDLES[x["id"]]["dqe_issue"])]
+            self.assertEqual(positions, sorted(positions))
+            with self.assertRaisesRegex(ValueError, "Duplicate DQE"):
+                archive.render_dqe_labs(labs + labs[:1], docs, "../", lang)
+
+    def test_reviewed_files_and_registrations(self):
+        labs, _ = self.fixtures()
+        for lab in labs:
+            spec = archive.LECTURE_BUNDLES[lab["id"]]
+            src = ROOT / spec["source"]
+            self.assertEqual((ROOT/lab["href"]).read_bytes(), (src/"notes.pdf").read_bytes())
+            for lang in ("index.html", "en/index.html"):
+                guide = (src/lang).read_text()
+                self.assertIn('<details id="answer">',guide)
+                self.assertIn("resources.zip",guide)
+            raw = (src/"resources.zip").read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                             REVIEWED_STUDY_ARCHIVES[lab["study_href"]+"resources.zip"])
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                self.assertIsNone(z.testzip())
+                self.assertTrue(all(Path(f).name == f for f in z.namelist()))
+                self.assertEqual(len([f for f in z.namelist() if f.endswith(".qmod")]), 2)

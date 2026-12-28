@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 분자로 훈련했는데 왜 예측은 다를까? | DQE 07 · ATRL</title><meta name="description" content="OLED 수송재 후보의 정공 재배열 에너지를 예측한다. 두 모형은 훈련 분자끼리 얼마나 닮았는지에 동의한다. 새 분자를 어느 쪽에 더 가깝다고 판단하는지가 예측을 얼마나 바꿀까?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-24/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-24/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-24/en/">
+<meta property="og:title" content="같은 분자로 훈련했는데 왜 예측은 다를까?"><meta property="og:description" content="OLED 수송재 후보의 정공 재배열 에너지를 예측한다. 두 모형은 훈련 분자끼리 얼마나 닮았는지에 동의한다. 새 분자를 어느 쪽에 더 가깝다고 판단하는지가 예측을 얼마나 바꿀까?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-11-24/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 07 &emsp; 2026-11-24 &nbsp; · &nbsp; QMOD</p>
+<h1>같은 분자로 훈련했는데 왜 예측은 다를까?</h1><p class="lede">OLED 수송재 후보의 정공 재배열 에너지를 예측한다. 두 모형은 훈련 분자끼리 얼마나 닮았는지에 동의한다. 새 분자를 어느 쪽에 더 가깝다고 판단하는지가 예측을 얼마나 바꿀까?</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-11-24/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>합성 자료에서 두 훈련 분자의 밀도범함수이론(DFT) 계산값은 0.10, 0.30 eV이고 평균 m은 0.20 eV다. 두 커널 릿지 회귀 모형의 훈련 행렬은 대각에 0.50을 더한 뒤 두 행이 (1.5,0.5), (0.5,1.5)다. 이 행렬에 계수 열벡터 (a,b)를 곱하면 평균을 뺀 훈련값이 된다. 새 분자의 유사도 (s,t)는 양자 커널에서 (0.8,0.2), 고전 커널에서 (0.6,0.4)다. 예측식은 m+sa+tb이고 새 분자의 DFT 값은 0.17 eV다.</p><ol><li>훈련값에서 평균을 빼고 두 식을 더하고 빼서 a와 b를 구하라.</li><li>두 커널의 예측값은 얼마나 차이 나는가? 어느 쪽이 왜 더 낮은가?</li><li>새 분자의 절대오차를 비교하라. 독립 시험 평균절대오차 0.020 eV 이하를 판정할 수 있는가?</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>양자 커널의 두 훈련 분자를 0번과 1번 행에 두고 p=1/2씩 배정한다. 음의 계수가 붙은 첫 행은 z=(1−s)/2, 양의 계수가 붙은 둘째는 z=(1+t)/2로 둔다. 플래그 확률 P는 두 z의 평균이므로 4P−2=t−s다. 이를 예측식에 대입하면 0.40P eV를 얻는다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>분자 1</td><td>0.5</td><td>0.1</td></tr><tr><th scope="row">1</th><td>분자 2</td><td>0.5</td><td>0.6</td></tr></tbody></table>
+<p>0부터 센 1번 행의 회전각을 0으로 바꿨다. t=0.2를 어느 각으로 옮겨야 하는가? 플래그가 1일 확률이 고치기 전후에 얼마이고 예측값은 각각 몇 eV인가?</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 1에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 1) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>부호가 다른 회귀 계수</h3><p>평균을 뺀 훈련값은 (−0.10,0.10) eV다. 두 행에 해당하는 식을 더하면 2a+2b=0이고 첫 식에서 둘째 식을 빼면 a−b=−0.20 eV다. 따라서 a=−0.10 eV, b=0.10 eV다. 첫 분자와 더 닮을수록 평균에서 더 많이 뺀다.</p><p>계수를 넣으면 예측값은 0.20+0.10(t−s) eV다. 양자 커널은 첫 분자와의 유사도가 둘째보다 0.6 높아서 0.14 eV를 예측한다. 고전 커널은 두 유사도의 차이가 0.2에 그쳐 0.18 eV를 예측한다. 두 예측의 간격은 0.04 eV다.</p><p>양자 커널은 DFT 값보다 0.030 eV 낮고 고전 커널은 0.010 eV 높다. 이 분자에서는 고전 커널의 절대오차가 더 작다. 도입 기준을 적용하려면 훈련이나 모형 선택에 쓰지 않은 시험 분자들에서 각각 절댓값을 취한 뒤 평균을 내야 한다.</p><p class="lab-block">예측값 = 0.20 + 0.10(t−s) = 0.14 eV</p><p>둘째 행은 z=(1+0.2)/2=0.6이므로 각은 2 asin(√0.6) ≈ 1.772154 라디안이다. 첫 행의 z는 0.1이다. 둘째 행을 고치면 플래그 확률이 0.05에서 0.35로 오른다. 0.40 eV를 곱해 얻은 값은 각각 0.02, 0.14 eV다. 고치기 전에는 둘째 행의 상수항까지 빠져 있었다.</p><p>미리 정한 유사도와 계수의 부호를 회전각에 반영했다. 새 분자와 훈련 분자의 양자상태가 얼마나 겹치는지 측정하는 과정은 생략했다. 따라서 이 실습만으로 커널 계산에 드는 시간이나 새 분자군의 오차를 추정할 수 없다.</p>
+<p><strong>RY(1.772154247585, flag)</strong> · row 1</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="1.7721542475852274" data-p="0.5" data-before="0.04999999999999999">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0.05</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:4.999999999999999%"></div></div>
+<div class="score"><div id="after-bar" style="width:4.999999999999999%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0.05 → 0.35</p>
+<h3>조건을 바꾸면</h3><p>민감도를 살펴보자. 양자 커널의 t는 0.2로 두고 s만 바꿀 때 이 분자의 절대오차가 고전 커널의 0.010 eV 이하가 되는 s의 범위는 얼마인가?</p><p>예측값은 0.22−0.10s eV다. DFT 값 0.17 eV에서 0.010 eV 이내가 되려면 예측값이 0.16에서 0.18 eV 사이에 있어야 하므로 0.4≤s≤0.6이다. s=0.5면 DFT 값과 일치한다. 이 정답을 보고 s를 맞추면 해당 분자를 독립 시험에 다시 쓸 수 없다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-11-22/">이전 · 06</a><a href="../dqe-2026-11-26/">다음 · 08</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-11-24 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>

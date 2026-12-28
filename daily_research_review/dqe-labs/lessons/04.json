@@ -1,0 +1,28 @@
+{
+  "title": "측정 빈도대로 주문하면 분산은 얼마일까?",
+  "title_en": "What variance results from using measurement frequencies as weights?",
+  "hook": "두 자산의 최소분산 배분을 구하는 선형계를 풀었다. 해를 담은 양자상태에서 두 번째 자산이 열 번 중 아홉 번꼴로 관측된다. 주문 금액의 90%를 그 자산에 배정해도 될까?",
+  "hook_en": "The second asset appears with probability 0.9 when the solution state is measured. Compare that allocation with the minimum-variance weights and recover the intended split by accepting only some outcomes.",
+  "given": "가상 자산 두 개의 일간 수익률 공분산은 uA다. 단위 u는 1 (%포인트)²이고 A의 두 행은 (4,1), (1,2)다. 두 비중 a, b의 합은 1이다. 기대수익률과 거래비용을 제외한 일간 분산은 V=u(4a²+2ab+2b²)이다. 최소분산 비중은 4x+y=1, x+2y=1의 해를 합으로 나눠 얻는다. 양자 선형계 알고리즘 HHL이 이상적으로 준비한 해 상태의 두 진폭은 (x,y)를 길이 √(x²+y²)로 나눈 값이다.",
+  "tasks": [
+    "두 식을 소거해 비중을 구하고 균등 배분과 일간 분산을 비교하라.",
+    "각 진폭을 제곱한 측정 확률을 그대로 주문 비중으로 쓸 때 분산을 계산하라.",
+    "첫 자산은 모두 남긴다. 두 번째 자산을 어떤 확률로 남겨야 원래 비중이 될까?"
+  ],
+  "concept": "벡터 길이와 비중의 합",
+  "derive": [
+    "첫 식에서 둘째 식을 빼면 3x−y=0이다. y=3x를 대입하면 해는 (1/7,3/7)이고 합은 4/7이다. 각 성분을 이 합으로 나눠 얻은 비중 (1/4,3/4)의 분산은 (4+6+18)u/16=1.75u다. 절반씩 나눌 때의 2u보다 12.5% 낮다.",
+    "상태의 길이를 1로 맞추면 두 진폭은 (1,3)/√10이다. 제곱하면 0.1과 0.9이므로 빈도에 맞춰 주문할 때 둘째 자산의 비중은 75%에서 90%로 커진다. 이때 분산은 (0.04+0.18+1.62)u=1.84u로 최솟값보다 0.09u 높다.",
+    "첫 자산은 원래 시행의 10%를 그대로 차지한다. 둘째 자산은 그 세 배인 30%만 남기면 된다. 따라서 둘째 자산을 관측했을 때의 수락 확률은 0.30/0.90=1/3이다. 남은 두 몫을 합계 0.40으로 나누면 25%와 75%가 된다."
+  ],
+  "formula": "P(둘째 | 수락) = (0.9/3)/(0.1 + 0.9/3) = 0.75",
+  "axis": "일간 분산 ((%포인트)²)",
+  "caption": "첫 자산의 비중이 각각 50%, 10%, 25%인 세 배분을 같은 공분산으로 평가했다. 측정 빈도를 그대로 쓴 배분의 분산은 균등 배분보다 낮고 최소분산 배분보다 높다.",
+  "encoding": "주소 0과 1은 각각 첫째와 둘째 자산이다. 행의 선택 확률 p에는 해 상태의 측정 확률 0.1과 0.9를 넣는다. 플래그가 1이면 그 시행을 수락한다. 조건부 수락 확률 z를 1과 1/3로 설정하고 수락한 시행 안에서만 주소별 빈도를 다시 구하면 목표 주문 비중을 확인할 수 있다.",
+  "labtask": "0부터 센 1번 행의 회전각이 0이면 둘째 자산을 관측해도 모두 버린다. 이 행의 각을 복원하고 플래그가 1일 확률과 둘째 자산의 결합확률을 구별해 적어 보라.",
+  "labanswer": "둘째 자산을 세 번 중 한 번꼴로 남기려면 각은 2 asin(√(1/3)) ≈ 1.230959 라디안이다. 주소 1과 플래그 1의 결합확률은 0.9×1/3=0.3이다. 첫 자산까지 합한 수락 확률은 0.1에서 0.4로 늘어난다. 0.3은 전체 시행 중의 몫이고, 주문 비중 0.75는 수락한 시행 중의 몫이다.",
+  "limit": "손으로 푼 양의 해를 이용해 수락률을 설계했다. 회로에는 HHL로 선형계를 푸는 단계가 없다. 공매도를 허용해 두 성분의 부호가 다를 수도 있다면 측정 빈도만으로 어느 자산을 팔아야 할지 알 수 없다.",
+  "extension": "행렬의 두 대각 원소에 각각 1을 더하면 식이 5x+y=1, x+3y=1로 바뀐다. 새 비중을 구해 원래 공분산으로 평가하고 일간 분산이 얼마나 달라지는지 계산하라.",
+  "solution": "두 식을 빼면 4x=2y다. y=2x이므로 새 비중은 (1/3,2/3)이다. 원래 식에 넣으면 분산은 (4+4+8)u/9=16u/9로 최솟값보다 u/36만큼 높다. 대각 원소를 늘리면 목적함수에 u(a²+b²)이 더해져 한 자산에 큰 비중을 두는 비용이 생긴다.",
+  "insight_en": "The solution ratio 1 to 3 gives portfolio weights of 25% and 75%. The measurement probabilities of 10% and 90% raise modeled variance from 1.75 to 1.84 squared percentage points if used as weights. The Qmod flag accepts all first-asset outcomes and a third of second-asset outcomes. Conditioning on the accepted 40% recovers the desired split using the known positive solution."
+}

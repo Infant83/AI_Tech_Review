@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재보험료를 더 내도 되는 손실 확률은 얼마일까? | DQE 19 · ATRL</title><meta name="description" content="재보험의 보상 한도를 높이면 손실이 큰 해에 보험사가 돌려받는 돈이 늘어난다. 큰 손실이 얼마나 자주 생겨야 매년 내는 추가 보험료를 충당하는지 계산해 보자.">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-18/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-18/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-18/en/">
+<meta property="og:title" content="재보험료를 더 내도 되는 손실 확률은 얼마일까?"><meta property="og:description" content="재보험의 보상 한도를 높이면 손실이 큰 해에 보험사가 돌려받는 돈이 늘어난다. 큰 손실이 얼마나 자주 생겨야 매년 내는 추가 보험료를 충당하는지 계산해 보자."><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-18/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 19 &emsp; 2026-12-18 &nbsp; · &nbsp; QMOD</p>
+<h1>재보험료를 더 내도 되는 손실 확률은 얼마일까?</h1><p class="lede">재보험의 보상 한도를 높이면 손실이 큰 해에 보험사가 돌려받는 돈이 늘어난다. 큰 손실이 얼마나 자주 생겨야 매년 내는 추가 보험료를 충당하는지 계산해 보자.</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-18/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>가상 보험사의 연간 총손실 L은 20, 60, 120, 180억 원이고 확률은 차례로 70%, 20%, 8%, 2%다. 두 재보험 계약은 모두 40억 원을 넘는 손실분을 돌려준다. 연간 회수 한도는 A가 60억 원, B가 100억 원이다. B의 보험료가 매년 2.2억 원 더 비싸다. 자본비용, 세금, 할인은 생략하고 기대 순비용이 낮은 계약을 택한다. 분포를 바꿀 때는 180억 원에서 뺀 확률을 모두 20억 원에 더한다.</p><ol><li>손실 금액별로 B를 택할 때 더 돌려받을 돈 D를 구하라. 어느 손실부터 D가 양수인가?</li><li>기준 분포에서 추가 회수액의 기댓값과 보험료까지 고려한 연간 기대 절감액을 계산하라.</li><li>180억 원 손실의 확률이 몇 %까지 내려가면 두 계약의 기대 순비용이 같아질까?</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>행 0부터 3까지 손실이 작은 순서로 놓고 기준 분포의 확률을 p로 쓴다. 차액 D를 최대 차액 40억 원으로 나눈 값이 플래그 1의 조건부 확률 z다. 손실이 120억 원이면 20억 원을 더 받으므로 z는 절반이다. 전체 플래그 확률에 40억 원을 곱하면 기대 추가 회수액이 된다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>20억 원</td><td>0.7</td><td>0</td></tr><tr><th scope="row">1</th><td>60억 원</td><td>0.2</td><td>0</td></tr><tr><th scope="row">2</th><td>120억 원</td><td>0.08</td><td>0.5</td></tr><tr><th scope="row">3</th><td>180억 원</td><td>0.02</td><td>1</td></tr></tbody></table>
+<p>0부터 센 2번 행에 필요한 회전각을 구하라. 그 행의 각을 0으로 둔 채 플래그 확률을 금액으로 환산하면 어느 계약을 선택하게 될까?</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 2에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 2) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>손실별 차액과 손익분기점</h3><p>금액을 억 원 단위로 쓰자. 손실이 100에 이르면 A는 한도 60을 다 쓴다. 손실이 100을 넘어야 B에서 더 받기 시작하고 140부터는 차액이 40으로 고정된다. 네 손실에서 A의 회수액은 0, 20, 60, 60이고 B는 0, 20, 80, 100이다.</p><p>차액 D가 있는 해만 계산해도 된다. 손실 120억 원인 해의 기여분은 0.08 × 20 = 1.6억 원, 180억 원인 해는 0.02 × 40 = 0.8억 원이다. 합계 2.4억 원에서 추가 보험료를 빼면 B를 택할 때 연평균 2천만 원을 아낀다.</p><p>180억 원 손실 확률을 q라 쓰자. 120억 원 손실 확률은 고정했고 20억 원 손실에서는 차액이 없다. 따라서 1.6 + 40q = 2.2를 풀면 q = 0.015다. 기준보다 0.5%포인트 낮은 1.5%에서 두 계약의 기대 순비용이 같아진다.</p><p class="lab-block">B의 연간 기대 절감액 = (1.6 + 40q − 2.2)억 원</p><p>2번 행의 z는 1/2이므로 각은 π/2 rad이다. 이 행에서 플래그 1이 함께 관측될 확률은 0.08 × 0.5 = 0.04다. 이를 빠뜨리면 3번 행의 0.02만 남아 회수액 차이를 0.8억 원으로 보고 A를 고른다. 복원하면 전체 확률이 0.06이 되어 B가 유리하다.</p><p>회로는 네 손실의 차액을 확률에 담는 단계까지 구현한다. 양자 진폭 추정의 정밀도나 신뢰수준을 검증하지 않는다. 입력한 큰 손실의 확률이 타당한지는 보험사의 손실 기록으로 따로 확인해야 한다.</p>
+<p><strong>RY(1.570796326795, flag)</strong> · row 2</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="1.5707963267948968" data-p="0.08" data-before="0.02">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0.02</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:2.0%"></div></div>
+<div class="score"><div id="after-bar" style="width:2.0%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0.02 → 0.06</p>
+<h3>조건을 바꾸면</h3><p>q가 1.75%일 때 정규화한 기댓값을 중심으로 반폭 0.003인 추정 구간을 가정한다. 정확한 평균으로 고른 계약을 이 구간만으로도 고를 수 있는가?</p><p>기대 추가 회수액은 1.6 + 40 × 0.0175 = 2.30억 원이다. B가 연평균 천만 원 유리하다. 하지만 구간의 반폭은 금액으로 40 × 0.003 = 0.12억 원이다. 2.18~2.42억 원 사이에 추가 보험료 2.20억 원이 들어가므로 이 구간만으로는 우열을 가릴 수 없다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-16/">이전 · 18</a><a href="../dqe-2026-12-20/">다음 · 20</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-12-18 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>

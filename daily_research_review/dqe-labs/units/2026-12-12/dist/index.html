@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광자를 아끼는 간섭계가 검사도 빨리 끝낼까? | DQE 16 · ATRL</title><meta name="description" content="박막 검사기의 거울이 멈춘 뒤에도 조금씩 움직인다. 두 광자를 한 쌍으로 쓰면 이 변위에 더 민감한 신호를 얻는다. 광자 손실과 수집 시간을 따져 기존 레이저 간섭계를 교체할지 결정하자.">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-12/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-12/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-12/en/">
+<meta property="og:title" content="광자를 아끼는 간섭계가 검사도 빨리 끝낼까?"><meta property="og:description" content="박막 검사기의 거울이 멈춘 뒤에도 조금씩 움직인다. 두 광자를 한 쌍으로 쓰면 이 변위에 더 민감한 신호를 얻는다. 광자 손실과 수집 시간을 따져 기존 레이저 간섭계를 교체할지 결정하자."><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-12/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 16 &emsp; 2026-12-12 &nbsp; · &nbsp; QMOD</p>
+<h1>광자를 아끼는 간섭계가 검사도 빨리 끝낼까?</h1><p class="lede">박막 검사기의 거울이 멈춘 뒤에도 조금씩 움직인다. 두 광자를 한 쌍으로 쓰면 이 변위에 더 민감한 신호를 얻는다. 광자 손실과 수집 시간을 따져 기존 레이저 간섭계를 교체할지 결정하자.</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-12/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>변위 x=50φ nm에서 φ는 원점 부근의 위상(rad)이다. 유효 검출 M건 중 + 출력 비율의 기댓값은 [1+V sin(kφ)]/2, 원점 표준오차는 1/(2√M)이다. 레이저 C는 (k,V)=(1,1), 초당 2만 광자, 고정 0.15초다. 두 광자 간섭계 Q는 (2,0.90), 초당 5000쌍, 고정 0.30초다. 각 광자는 독립적으로 80% 검출되며 Q는 둘 다 검출돼야 유효하다. M은 기댓값을 쓴다. 고정 시간과 수집 시간은 합산한다.</p><ol><li>원점에서 두 신호의 기울기를 구하고 + 비율의 표준오차를 변위 표준편차로 환산하라.</li><li>입사량 상한인 1만 광자를 각각 쓰면 유효 사건 수와 변위 표준편차는 얼마인가?</li><li>표준편차 0.60 nm 이하에 필요한 최소 입사량을 구하라. 총 0.90초 안에 끝나는 쪽은?</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>Q에서 한 쌍을 보낼 때 각 광자의 검출을 1, 손실을 0으로 적자. 행 0~3은 순서대로 00, 01, 10, 11이고 p는 0.04, 0.16, 0.16, 0.64다. 두 광자가 검출되고 + 출력이 기록될 때만 플래그를 켠다. 원점에서 행 3의 조건부확률 z는 1/2이고 나머지는 0이다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>00</td><td>0.04</td><td>0</td></tr><tr><th scope="row">1</th><td>01</td><td>0.16</td><td>0</td></tr><tr><th scope="row">2</th><td>10</td><td>0.16</td><td>0</td></tr><tr><th scope="row">3</th><td>11</td><td>0.64</td><td>0.5</td></tr></tbody></table>
+<p>0부터 센 행 3의 각이 0이 되어 + 기록이 사라졌다. 올바른 회전각을 넣고 5000쌍을 보냈을 때의 + 기록 기댓값을 구하라. 유효 검출만 분모로 쓰면 + 비율은 얼마인가?</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 3) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>기울기와 유효 검출 수</h3><p>사인 함수를 원점에서 미분하면 + 확률의 기울기는 라디안당 kV/2다. C는 0.50이고 Q는 0.90이다. 위상의 배율 2에 대비 0.90을 곱하므로 Q의 기울기가 1.8배다. 비율의 표준오차를 이 기울기로 나눈 뒤 50을 곱하면 변위 표준편차 50/(kV√M) nm를 얻는다.</p><p>C는 1만 개 중 평균 8000개를 검출하므로 표준편차는 50/√8000으로 약 0.559 nm다. Q에 같은 수의 광자를 주면 5000쌍이다. 두 광자를 모두 검출할 확률이 0.8²=0.64이므로 M은 3200건이다. 50/(1.8√3200)은 약 0.491 nm다.</p><p>M이 (50/(0.60 × k × V))² 이상이어야 한다. 이를 검출 확률로 나눠 올림하면 C는 8681개, Q는 3349쌍인 6698개가 필요하다. C는 0.15+8681/20000=0.58405초, Q는 0.30+3349/5000=0.9698초다. 두 규격을 함께 지키는 C를 유지한다.</p><p class="lab-block">Q의 최소 쌍 수 = 올림[(50/1.08)² / 0.64] = 3349</p><p>행 3은 두 광자 모두 검출된 경우다. 각은 2 asin(√0.5)=π/2 라디안이다. 전체 입사 쌍 중 플래그 1의 확률은 0.64×0.5=0.32이므로 5000쌍당 평균 1600건이다. 유효 검출을 기준으로 한 조건부확률은 0.32/0.64=0.50이다. 행의 두 비트는 광자별 검출 여부를 뜻한다.</p><p>회로에는 독립 손실과 원점의 출력 확률만 담았다. 광자쌍의 경로 얽힘이나 위상에 따른 간섭은 구현하지 않는다. 실제 검출 건수가 달라지면 정밀도도 달라지므로 장비 교체 전 같은 변위를 반복해 재야 한다.</p>
+<p><strong>RY(1.570796326795, flag)</strong> · row 3</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="1.5707963267948968" data-p="0.6400000000000001" data-before="0.0">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:0.0%"></div></div>
+<div class="score"><div id="after-bar" style="width:0.0%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0 → 0.32</p>
+<h3>조건을 바꾸면</h3><p>Q의 검출 효율과 대비, 고정 시간을 그대로 둔다. 초당 입사 쌍 수를 정수로 정할 때 시한을 지키는 속도와 기존 C보다 빨라지는 속도는 각각 최소 얼마인가?</p><p>시한까지 수집에 쓸 수 있는 시간은 0.90−0.30=0.60초다. 3349/0.60을 올리면 초당 5582쌍이다. C보다 빨라지려면 수집을 0.58405−0.30=0.28405초보다 짧게 끝내야 한다. 3349/0.28405는 약 11790.18이므로 초당 최소 11791쌍이 필요하다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-10/">이전 · 15</a><a href="../dqe-2026-12-14/">다음 · 17</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-12-12 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>

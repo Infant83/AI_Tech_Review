@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게이트를 함께 쓰는 2분에 배차가 바뀔까? | DQE 21 · ATRL</title><meta name="description" content="물류센터에서 기본 운행비가 가장 싼 배차를 골랐다. 그런데 차량 두 대가 동시에 게이트를 쓰는 동안 사람을 더 불러야 한다. 분당 인건비가 얼마면 처음 고른 배차를 바꿔야 할까?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-22/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-22/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-22/en/">
+<meta property="og:title" content="게이트를 함께 쓰는 2분에 배차가 바뀔까?"><meta property="og:description" content="물류센터에서 기본 운행비가 가장 싼 배차를 골랐다. 그런데 차량 두 대가 동시에 게이트를 쓰는 동안 사람을 더 불러야 한다. 분당 인건비가 얼마면 처음 고른 배차를 바꿔야 할까?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-22/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0}a{color:#006b62;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.samples{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2{line-height:1.26;letter-spacing:-.035em;margin:0 0 .7em;text-wrap:balance}h1{font-size:clamp(1.85rem,5vw,2.85rem)}
+h2{font-size:1.38rem;margin-top:2.3rem}h2 span,.kicker{color:#00695f;font-size:.8rem;letter-spacing:.11em;font-weight:750}
+h2 span{display:block;margin-bottom:.55rem}.kicker{margin:2.3rem 0 .6rem}.lede{font-size:1.14rem}
+.tools{margin:1.2rem 0}.tools a,button{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.52rem .83rem;color:#006b62}
+.tools a:first-child{background:#006b62;color:#fff}figure{margin:1.4rem 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.45em .48em;border-bottom:1px solid #c5d9d4}th{background:#e6f0ee;font-size:.9em}
+td:first-child,th:first-child{text-align:left}.bar{display:inline-block;background:#0a786f;height:.68em;margin-right:.65em}
+figcaption,.credits,.note{font-size:.87rem;color:#445e68;line-height:1.65;margin-top:.85rem}
+pre{background:#153846;color:#f4faf8;padding:1rem;font-size:.87rem;overflow:auto;border-radius:.42rem;line-height:1.75}
+code{font-family:ui-monospace,monospace;font-size:.91em}pre code{font-size:inherit}
+details{background:#fff;border:1px solid #bfd6d1;padding:1rem 1.12rem;border-radius:.6rem;margin:1.2rem 0}
+summary{font-size:1.03rem;color:#00685f;font-weight:730;cursor:pointer}svg{width:100%;height:auto;display:block}
+#lab-range{width:100%;accent-color:#007569;cursor:pointer;min-height:32px}.result{display:block;background:#eaf4f2;padding:.8rem 1rem;margin-top:1rem;border-left:4px solid #007569;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:.87rem;cursor:pointer}.samples{gap:.4rem}button:hover{background:#e7f3ef}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}td,th{padding:.35em .2em;font-size:.85rem}.tools a{font-size:.91rem}details{padding:.95rem}.bar{display:none}pre{white-space:pre-wrap;word-break:break-word;font-size:.79rem}}
+@media print{details>*{display:block}button,.lab-nav,.tools,#lab-range{display:none}figure,pre,details{break-inside:avoid}}
+
+.lab-block{background:#e7f3ef;padding:.7rem 1.1rem;border-radius:7px}
+.circuit{background:#133846;color:white;padding:1rem;border-radius:.55rem;display:grid;gap:.55rem}
+label{font-variant-numeric:tabular-nums}.circuit button{font-size:.86rem;padding:.44rem .72rem}
+.score{background:#eef5f6;border-radius:.3rem;overflow:hidden;width:100%;height:1.25rem;margin:.5rem 0 .8rem}
+.score div{background:#007366;height:100%}.score .before{background:#466475}
+.lab-row{font-size:.86rem}th:first-child,td:first-child{max-width:38%}
+.lab-row td:nth-child(2){text-align:left}
+h1{max-width:23em} main a[href^="#"]{text-underline-offset:3px}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main>
+<p class="kicker">DQE &nbsp; / &nbsp; 21 &emsp; 2026-12-22 &nbsp; · &nbsp; QMOD</p>
+<h1>게이트를 함께 쓰는 2분에 배차가 바뀔까?</h1><p class="lede">물류센터에서 기본 운행비가 가장 싼 배차를 골랐다. 그런데 차량 두 대가 동시에 게이트를 쓰는 동안 사람을 더 불러야 한다. 분당 인건비가 얼마면 처음 고른 배차를 바꿔야 할까?</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 4쪽</a><a href="resources.zip" download>Classiq Qmod ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-22/">원문 문제 ↗</a></div>
+<p class="note">35분 수업 · 원문과 강의 모두 1쪽에 문제, 2쪽부터 해설이 있다. 강의 3쪽의 코드를 고치고 4쪽에서 검산한다.</p>
+<h2>어떻게 판단할까?</h2><p>가상 물류센터에서 차량 A, B, C를 1, 2, 3번 노선에 한 대씩 배정한다. 노선 번호 순으로 기본 운행비는 A가 2, 3, 9만 원, B가 2, 6, 8만 원, C가 9, 4, 2만 원이다. A가 2번, B가 1번을 동시에 맡을 때만 출발 지시 4분 뒤부터 6분 직전까지 게이트를 함께 쓴다. 이 시간에 분당 r만 원을 더 쓴다. 오늘은 r = 2다. 배차는 A, B, C의 노선 순으로 쓴다.</p><ol><li>가능한 배차 여섯 가지의 기본비와 오늘의 총비용을 구하라. 가장 싼 배차가 달라지는가?</li><li>두 배정의 선택 여부를 비트로 두고 인건비를 식으로 나타내라. 최적 배차가 바뀌는 단가는?</li><li>여섯 배차를 같은 확률로 뽑을 때 추가 인력이 필요한 확률과 평균 추가 인건비를 구하라.</li></ol>
+<h2>Classiq Qmod 실습</h2>
+<p>유효한 배차 여섯 가지를 균등하게 뽑아 행 번호 2x + y로 묶는다. 0번 행에는 123, 132, 321이 들어가고 1, 2, 3번 행에는 하나씩 들어간다. p는 해당 행의 배차 수를 6으로 나눈 값이다. 플래그 1은 추가 인력이 필요하다는 뜻이므로 조건부 확률 z는 두 비트의 곱 xy다.</p><table class="lab-row"><thead><tr><th>row</th><th>행의 뜻</th><th>p</th><th>z</th></tr></thead><tbody><tr><th scope="row">0</th><td>xy 00</td><td>0.5</td><td>0</td></tr><tr><th scope="row">1</th><td>xy 01</td><td>0.16666667</td><td>0</td></tr><tr><th scope="row">2</th><td>xy 10</td><td>0.16666667</td><td>0</td></tr><tr><th scope="row">3</th><td>xy 11</td><td>0.16666667</td><td>1</td></tr></tbody></table>
+<p>0부터 센 3번 행의 각을 복원하라. 만약 네 행의 확률을 모두 1/4로 잘못 지정하면 무작위 배차 한 건의 평균 추가비를 얼마나 크게 추산할까?</p>
+<p>starter.qmod를 my.qmod로 복사한다. row == 3에서 RY의 첫 인수만 2 arcsin(√z)의 라디안 값으로 바꾼다. 소수점 이하 9자리 이상을 쓴다.</p>
+<pre><code>control (row == 3) { RY(0.0, flag); }
+
+python3 check.py my.qmod --check --shots 4096 --seed 28</code></pre>
+<p>같은 폴더에서 Python 3.12로 검사한다. Classiq 계정이 있다면 Model Editor에서 합성하고 사용 가능한 이상적 시뮬레이터로 4,096번 측정해 보자. 출력 변수 flag가 1인 모든 행의 횟수를 합한다.</p>
+<details id="answer"><summary>풀이와 회전각 실험 열기</summary><h3>두 배정에 함께 걸린 비용</h3><p>123이면 A, B, C의 기본비를 2 + 6 + 2로 더한다. 같은 방법으로 123, 132, 213, 231, 312, 321의 기본비는 차례로 10, 14, 7, 20, 15, 24만 원이다. 가장 싼 213에만 4만 원을 더해 11만 원이 되므로 오늘은 10만 원인 123을 택한다.</p><p>A가 2번을 맡으면 x = 1, B가 1번을 맡으면 y = 1로 두고 각각 다른 노선이면 0을 쓴다. 겹치는 시간이 2분이므로 추가비는 2rxy만 원이다. 213의 비용 7 + 2r이 123의 비용 10과 같아지는 단가는 분당 1만 5천 원이다.</p><p>A가 2번이면 나머지 두 노선 중 하나를 B가 맡는다. 따라서 x = 1일 확률은 1/3이고 이때 y = 1일 조건부 확률은 1/2이다. 두 선택이 겹칠 확률은 1/6이므로 무작위 배차 한 건당 평균 추가 인건비는 4만 원의 1/6이다.</p><p class="lab-block">213의 총비용 = 7 + 2 × 2 = 11 (만 원)</p><p>3번 행은 두 비트가 모두 1인 213이다. 각을 π rad으로 복원하면 이 행에서만 플래그가 1이 되어 전체 확률이 1/6이다. 네 행에 같은 가중치를 주면 1/4로 높아진다. 평균 추가비도 약 6,667원에서 1만 원으로 늘어 실제 가정값보다 50% 크게 추산한다.</p><p>회로는 여섯 배차에서 추가 인력을 써야 하는 경우를 구분한다. 한 행에 여러 배차가 묶여 0번 행의 측정값만으로는 최적 배차를 골라낼 수 없다. 최솟값은 여섯 비용을 직접 비교해 확인했다.</p>
+<p><strong>RY(3.141592653590, flag)</strong> · row 3</p>
+<div class="circuit"><label for="lab-range">θ = <span id="angle">0</span> rad</label>
+<input id="lab-range" type="range" min="0" max="3.141592653589793" step="any" value="0" data-theta="3.141592653589793" data-p="0.16666666666666666" data-before="0.0">
+<div class="samples"><button data-angle="0">시작</button><button data-angle="answer">완성</button><button data-angle="1.5707963267948966">π/2</button><button data-angle="3.141592653589793">π</button></div></div>
+<output aria-live="polite" id="lab-result" class="result">P(flag = 1) = 0</output>
+<p>시작과 현재의 표시 확률</p>
+<div class="score"><div class="before" style="width:0.0%"></div></div>
+<div class="score"><div id="after-bar" style="width:0.0%"></div></div>
+<p class="note">가로축은 0에서 1까지다. 선택한 행의 각도만 바꾸며 다른 행의 기여는 고정한다.</p>
+<p>이론값 · 0 → 0.166666667</p>
+<h3>조건을 바꾸면</h3><p>분당 2만 원을 유지하고 게이트 사용이 겹치는 시간을 1분으로 줄였다. 다른 비용은 그대로라면 213과 123 중 무엇을 고를까? 두 배차가 동점이 되는 겹침 시간은 몇 초인가?</p><p>213에 붙는 비용이 2만 원으로 줄어 총 9만 원이 든다. 123의 10만 원보다 1만 원 저렴하다. 두 배차의 기본비 차이가 3만 원이므로 분당 2만 원일 때 1.5분, 곧 90초간 겹치면 동점이다. 90초보다 짧게 겹치면 213이 유리하다.</p></details>
+<p class="note">참고 자료 · <a href="https://docs.classiq.io/qmod-reference/library-reference/core-library-functions/prepare_state_and_amplitudes/prepare_state_and_amplitudes">Classiq State Preparation</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">IBM RYGate</a> · <a href="https://docs.classiq.io/user-guide/execution">Classiq Execution</a></p>
+<nav class="lab-nav" aria-label="순서"><a href="../dqe-2026-12-20/">이전 · 20</a><a href="../dqe-2026-12-24/">다음 · 22</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-12-22 · 강의 2026-12-29<br>
+독립 AI 감수와 SDK 1.42.0 모델 내보내기, 교육용 로컬 계산을 거쳤다. 원격 합성과 실장비 실행은 하지 않았다.<br>OpenAI Codex · GPT-6.3 Astra · Ultra</footer>
+<script>
+(()=>{
+ const q=s=>document.getElementById(s), slider=q('lab-range'), p=Number(slider.dataset.p);
+ const base=Number(slider.dataset.before), target=Number(slider.dataset.theta);
+ const fixed=v=>v.toPrecision(7).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+ function show(){
+   const angle=Number(slider.value), z=Math.sin(angle/2)**2, a=base+p*z;
+   q('angle').textContent=angle.toFixed(6);
+   q('lab-result').textContent='z = '+fixed(z)+'   ·   p × z = '+fixed(p*z)+'   ·   P(flag = 1) = '+fixed(a);
+   q('after-bar').style.width=(a*100)+'%';
+ }
+ slider.addEventListener('input',show);
+ document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{
+   slider.value=b.dataset.angle==='answer'?target:Number(b.dataset.angle);
+   show()
+ }));
+ show();
+})();
+</script></body></html>
