@@ -7,7 +7,7 @@
 리뷰 본문·그림·PDF는 기존의 주제 폴더와 공개 검수 기준을 따른다. 새 리뷰는 검토한 `dist/index.html`과 등록한 번역·첨부자료를 준비한다. 검색용 인덱스·목록·썸네일을 수작업으로 편집하지 않는다. 기존 글의 내용 개정은 아래 명령에 `--review <folder ID>`를 명시한다. 기존 글의 출판 원본만 바꾸고 이 의사를 기록하지 않으면 후보 생성을 거절한다.
 
 ```sh
-python3 scripts/prepare_publication.py --output output/publication-candidate
+python3 scripts/prepare_publication.py --output output/publication-candidate --search-profile main-four-binary-local-byte-v1 --indexed-search
 ```
 
 출력 위치는 매번 새 폴더를 사용한다. 명령은 기존 `site/`를 후보 폴더에 복사하고, 등록 원본에서 허브·렉처·브리핑·아카이브·검색 자료와 목록용 이미지를 다시 만든다. 새 등록 리뷰와 명시한 개정 리뷰를 출판 원본에서 생성한다. 독자 카탈로그와 공개 파일 검사를 수행하고 `report.json`에 이전 자료와의 차이를 남긴다. 원래 `site/`와 공개 서버를 교체하지 않는다. 보고서 생성은 화면·모바일·API 검수나 배포 승인을 대신하지 않는다.

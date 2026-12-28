@@ -92,7 +92,7 @@ def reviewed_article_is_current(site: Path, baseline: dict, folder: str, changes
 
 def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), baseline_site: Path | None = None,
                       baseline_snapshot: Path | None = None, change_reason: str = "",
-                      search_profile: str = "main-four-binary-v1") -> dict:
+                      search_profile: str = "main-four-binary-v1", indexed_search: bool = False) -> dict:
     """Seed immutable historical pages, rebuild registrations and validate.
 
     Existing scientific articles are never regenerated unless explicitly named.
@@ -105,6 +105,7 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
     except ImportError:
         from site_search import search_layout
     search_layout(search_profile)
+    publisher.validate_search_options(search_profile, indexed_search)
     if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("revision must be a complete lowercase Git commit SHA")
     requested_output = Path(output).absolute()
@@ -163,6 +164,8 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
             arguments = ["--preserve-existing", "--revision", revision]
             if search_profile != "main-four-binary-v1":
                 arguments.extend(("--search-profile", search_profile))
+            if indexed_search:
+                arguments.append("--indexed-search")
             for review in sorted(rebuilt_reviews):
                 arguments.extend(("--review", review))
             result = publisher.main(arguments)
@@ -247,9 +250,7 @@ def main(argv=None):
     parser.add_argument("--baseline-site", type=Path, help="Previous approved release's site directory")
     parser.add_argument("--baseline-snapshot", type=Path, help="Snapshot of the actual previously approved artifact")
     parser.add_argument("--change-reason", default="", help="Reason recorded for explicit review content changes")
-    parser.add_argument("--search-profile", choices=("main-four-binary-v1", "main-four-binary-local-byte-v1"),
-                        default="main-four-binary-v1", help="Explicit search delivery candidate; default preserves the existing profile")
-    args = parser.parse_args(argv)
+    args = publisher.parse_with_search_options(parser, argv)
     revision = args.revision or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=publisher.ROOT, text=True).strip()
     try:
         with ExitStack() as cleanup:
@@ -266,7 +267,7 @@ def main(argv=None):
                     args.baseline_snapshot = temporary / "release/snapshot.json"
             report = prepare_candidate(args.output, revision=revision, reviews=args.review, documents=args.document, baseline_site=args.baseline_site,
                                        baseline_snapshot=args.baseline_snapshot, change_reason=args.change_reason,
-                                       search_profile=args.search_profile)
+                                       search_profile=args.search_profile, indexed_search=args.indexed_search)
     except (ValueError, OSError, RuntimeError, TimeoutError) as error:
         parser.exit(1, f"Publication preparation failed: {error}\n")
     print(json.dumps({key: report[key] for key in ("revision", "reviews", "archive_documents", "status")}, ensure_ascii=False))

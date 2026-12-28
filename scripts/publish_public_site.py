@@ -3061,6 +3061,26 @@ def validate_public_site(manifest: list[dict[str, object]]) -> list[str]:
     return errors
 
 
+def parse_with_search_options(parser: argparse.ArgumentParser, argv: Iterable[str] | None) -> argparse.Namespace:
+    parser.add_argument("--search-profile", choices=("main-four-binary-v1", "main-four-binary-local-byte-v1"),
+                        default="main-four-binary-v1", help="Search delivery profile (default %(default)s)")
+    parser.add_argument("--indexed-search", action="store_true",
+                        help="Build the on-demand search index with the main-four-binary-local-byte-v1 profile")
+    args = parser.parse_args(argv)
+    try:
+        validate_search_options(args.search_profile, args.indexed_search)
+    except ValueError as error:
+        parser.error(str(error))
+    return args
+
+
+def validate_search_options(search_profile: str, indexed_search: bool) -> None:
+    if type(indexed_search) is not bool:
+        raise ValueError("indexed_search must be a boolean")
+    if indexed_search and search_profile != "main-four-binary-local-byte-v1":
+        raise ValueError("--indexed-search requires --search-profile main-four-binary-local-byte-v1")
+
+
 def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Publish the AI Tech Review static hub and registered review pages."
@@ -3083,9 +3103,20 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--preserve-existing", action="store_true",
                         help="Rebuild catalogs from registration sources; republish only new or explicitly selected reviews.")
     parser.add_argument("--revision", help="Exact Git revision stamped into the publication artifact")
-    parser.add_argument("--search-profile", choices=("main-four-binary-v1", "main-four-binary-local-byte-v1"),
-                        default="main-four-binary-v1", help="Explicit search delivery profile; default remains unchanged")
-    return parser.parse_args(argv)
+    return parse_with_search_options(parser, argv)
+
+
+def build_public_search(site: Path, args: argparse.Namespace) -> None:
+    try:
+        from .site_search import build_search
+    except ImportError:
+        from site_search import build_search
+    if args.indexed_search:
+        build_search(site, profile=args.search_profile, indexed=True)
+    elif args.search_profile == "main-four-binary-v1":
+        build_search(site)
+    else:
+        build_search(site, profile=args.search_profile)
 
 
 def refresh_hub_summaries(manifest: list[dict[str, object]]) -> list[dict[str, object]]:
@@ -3206,10 +3237,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     (ASSETS_DIR / "hub-preferences.js").write_text(HUB_PREFERENCES_JS.strip() + "\n", encoding="utf-8")
 
     try:
-        from .site_search import build_search
         from .site_sitemap import build_sitemap, install_search_console_verification
     except ImportError:
-        from site_search import build_search
         from site_sitemap import build_sitemap, install_search_console_verification
     for page in SITE_DIR.rglob("*.html"):
         if page.is_symlink():
@@ -3221,10 +3250,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     # Display normalization can change registered lecture HTML; refresh its
     # derived checksums before search validates the exact current bytes.
     refresh_registered_html_hashes(SITE_DIR)
-    if args.search_profile == "main-four-binary-v1":
-        build_search(SITE_DIR)
-    else:
-        build_search(SITE_DIR, profile=args.search_profile)
+    build_public_search(SITE_DIR, args)
     enrich_reader_engagement(SITE_DIR, revision=args.revision)
     build_sitemap(SITE_DIR)
     install_search_console_verification(SITE_DIR)

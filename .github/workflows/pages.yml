@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       search_profile:
-        description: Normal publication requires S; validation-only may select either profile
+        description: Normal publication uses on-demand search. Legacy v7 is available for validation only.
         type: choice
         default: main-four-binary-local-byte-v1
         options:
@@ -62,7 +62,7 @@ jobs:
       - name: Check publication, search and preservation rules
         run: python3 -m unittest discover -s tests
       - name: Check multilingual search ranking
-        run: node --test tests/site_search.test.cjs tests/site_search_gzip.test.cjs tests/course_navigation.test.cjs tests/briefings.test.cjs tests/site_search_lzma.test.cjs tests/site_search_v6.test.cjs tests/site_search_lzma_v6.test.cjs tests/site_search_v7.test.cjs tests/site_search_binary_v7.test.cjs tests/search_query_contract.test.cjs tests/search_query_page_transport.test.cjs tests/search_query_request_transport.test.cjs tests/search_query_http_preview.test.cjs
+        run: node --test tests/site_search.test.cjs tests/site_search_gzip.test.cjs tests/course_navigation.test.cjs tests/briefings.test.cjs tests/site_search_lzma.test.cjs tests/site_search_v6.test.cjs tests/site_search_lzma_v6.test.cjs tests/site_search_v7.test.cjs tests/site_search_binary_v7.test.cjs tests/search_query_contract.test.cjs tests/search_query_page_transport.test.cjs tests/search_query_request_transport.test.cjs tests/search_query_http_preview.test.cjs tests/site_search_index.test.cjs
       - name: Check reader controls and notification permission handling
         working-directory: .automation/reader-engagement/frontend
         run: |
@@ -85,8 +85,9 @@ jobs:
           SEARCH_PROFILE: ${{ steps.profile.outputs.search_profile }}
         run: |
           arguments=(--output output/publication --revision "$GITHUB_SHA" --baseline-snapshot output/release-baseline/snapshot.json)
-          if [ "$SEARCH_PROFILE" != 'main-four-binary-v1' ]; then
-            arguments+=(--search-profile "$SEARCH_PROFILE")
+          arguments+=(--search-profile "$SEARCH_PROFILE")
+          if [ "$SEARCH_PROFILE" = 'main-four-binary-local-byte-v1' ]; then
+            arguments+=(--indexed-search)
           fi
           python3 scripts/prepare_publication.py "${arguments[@]}"
       - name: Reject missing identities and undeclared article or PDF changes

@@ -27,6 +27,10 @@ from pathlib import Path
 import posixpath
 import re
 import shutil
+if __package__:
+    from . import site_search_index as indexed_search
+else:
+    import site_search_index as indexed_search
 from urllib.parse import unquote, urlsplit
 
 try:
@@ -91,7 +95,7 @@ V5_METADATA = {"revision": V5_REVISION, "sha256": V5_SHA256, "bytes": 108404, "r
                "freshness": "cutover snapshot; reload current page for latest v7"}
 V6_METADATA = {"revision": V6_REVISION, "sha256": V6_SHA256, "bytes": 109688, "records": 247,
                "freshness": "cutover snapshot; reload current page for latest v7"}
-STAMP_KEYS = ("data-site-search", "data-search-version", "data-search-format", "data-search-wire-version",
+STAMP_KEYS = ("data-search-index", "data-search-index-version", "data-site-search", "data-search-version", "data-search-format", "data-search-wire-version",
               "data-search-codec-version", "data-search-v3-codec-version", "data-search-worker-version", "data-search-byte-decoder-version", "data-search-runtime-version", "data-search-wire-sha256", "data-search-runtime-profile", "data-search-profile")
 DEFAULT_PROFILE = "main-four-binary-v1"
 LOCAL_PROFILE = local_profile.PROFILE
@@ -125,6 +129,8 @@ def _manifest_layout(manifest) -> dict:
     keys = {"version", "runtime_profile", "minisearch", "records", "legacy", "frozen_v2", "frozen_v3", "frozen_v4", "frozen_v5", "frozen_v6", "files"}
     if layout["profile"] == LOCAL_PROFILE:
         keys.add("frozen_v7")
+        if "static_index" in manifest:
+            keys.add("static_index")
     if (set(manifest) != keys or type(manifest.get("version")) is not int or manifest["version"] != 7
             or manifest.get("minisearch") != "7.2.0" or type(manifest.get("records")) is not int
             or not 0 <= manifest["records"] <= 10_000 or type(manifest.get("files")) is not dict
@@ -250,8 +256,8 @@ def search_script(prefix: str = "") -> str:
     return f'<script src="{prefix}assets/site-search-v7.js?v={version("site-search-v7.js")}" defer></script>'
 
 
-def _current_loader(source: str, entrypoint: str, profile=DEFAULT_PROFILE) -> bool:
-    loader = search_layout(profile)["controller"]
+def _current_loader(source: str, entrypoint: str, profile=DEFAULT_PROFILE, indexed=False) -> bool:
+    loader = indexed_search.CONTROLLER if indexed else search_layout(profile)["controller"]
     parsed = urlsplit(source)
     if (parsed.scheme or parsed.netloc or parsed.fragment or parsed.path.startswith("/")
             or "\\" in parsed.path or "%" in parsed.path
@@ -442,7 +448,7 @@ def build_records(site_dir: Path) -> list[dict]:
     return sorted(records, key=lambda item: (item["scope"], item["date"], item["id"]), reverse=True)
 
 
-def build_search(site_dir: Path, profile=DEFAULT_PROFILE) -> dict:
+def build_search(site_dir: Path, profile=DEFAULT_PROFILE, *, indexed=False) -> dict:
     root = Path(site_dir)
     layout = search_layout(profile)
     assets = root / "assets"
@@ -459,6 +465,10 @@ def build_search(site_dir: Path, profile=DEFAULT_PROFILE) -> dict:
         if (isinstance(prior, dict) and prior.get("runtime_profile") == LOCAL_PROFILE
                 or any((assets / name).exists() for name in (*local_profile.PUBLIC_ASSETS, local_profile.PACKET))):
             raise ValueError("Cannot downgrade a local-profile search seed to the default live7 path")
+    # A seeded rebuild must never turn an already frozen URL back into a live one.
+    indexed = indexed or (assets / indexed_search.DIRECTORY).exists()
+    if indexed and profile != LOCAL_PROFILE:
+        raise ValueError("Static index requires the local7 compatibility assets")
     records = build_records(root)
     legacy = legacy_raw()
     frozen_v2 = frozen_v2_raw()
@@ -472,8 +482,12 @@ def build_search(site_dir: Path, profile=DEFAULT_PROFILE) -> dict:
     for name, checksum in FROZEN_ASSETS.items():
         if hashlib.sha256((SOURCE / name).read_bytes()).hexdigest() != checksum:
             raise ValueError("Frozen search asset differs from cutover pin")
-    wire = encode_records_v3(records)
-    raw = encode_binary_transport(canonical_json(wire))
+    if indexed:
+        raw = indexed_search.snapshot()
+        index = indexed_search.materialize(assets, records, write=True)
+        layout["controller"] = indexed_search.CONTROLLER
+    else:
+        raw = encode_binary_transport(canonical_json(encode_records_v3(records)))
     for name in (*layout["assets"], *layout["data"], "search-assets.json"):
         destination = assets / name
         if destination.is_symlink() or (destination.exists() and not destination.is_file()):
@@ -503,13 +517,14 @@ def build_search(site_dir: Path, profile=DEFAULT_PROFILE) -> dict:
                 raise ValueError("Symlinked search entry point")
             text = page.read_text(encoding="utf-8")
             def stamp(match):
-                tag = re.sub(r'''\sdata-search-(?:version|format|wire-version|codec-version|v3-codec-version|worker-version|byte-decoder-version|runtime-version|runtime-profile|profile|wire-sha256)=(?:"[^"]*"|'[^']*'|[^\s>]+)''', "", match.group(0), flags=re.I)
+                tag = re.sub(r'''\sdata-search-(?:index|index-version|version|format|wire-version|codec-version|v3-codec-version|worker-version|byte-decoder-version|runtime-version|runtime-profile|profile|wire-sha256)=(?:"[^"]*"|'[^']*'|[^\s>]+)''', "", match.group(0), flags=re.I)
                 return tag[:-1] + (f' data-search-version="{LEGACY_SHA256[:12]}" data-search-format="7" data-search-wire-version="{records_version}"'
                                    f' data-search-runtime-version="{version(layout["runtime"])}" data-search-codec-version="{version(layout["binary"])}" data-search-v3-codec-version="{version("site-search-wire-v3.js")}"'
                                    f' data-search-worker-version="{version(layout["worker"])}" data-search-byte-decoder-version="{version(layout["byte"])}" data-search-wire-sha256="{records_sha}"'
-                                   + (f' data-search-runtime-profile="{profile}"' if profile == LOCAL_PROFILE else "") + ">")
+                                   + (f' data-search-runtime-profile="{profile}"' if profile == LOCAL_PROFILE else "")
+                                   + (f' data-search-index="{index["catalog"]}" data-search-index-version="{version(indexed_search.ENGINE)}"' if indexed else "") + ">")
             changed = re.sub(r'<form\b[^>]*\bdata-site-search(?=\s|>)[^>]*>', stamp, text)
-            changed = re.sub(r'''(?P<prefix><script\b[^>]*\bsrc=(?P<quote>["'])[^"']*?assets/)site-search(?:-v[34567](?:-local)?)?\.js\?v=[a-f0-9]{12}(?P=quote)''',
+            changed = re.sub(r'''(?P<prefix><script\b[^>]*\bsrc=(?P<quote>["'])[^"']*?assets/)site-search(?:-v[345678](?:-local)?)?\.js\?v=[a-f0-9]{12}(?P=quote)''',
                              lambda match: match["prefix"] + layout["controller"] + "?v=" + version(layout["controller"]) + match["quote"], changed, flags=re.I)
             if changed != text:
                 page.write_text(changed, encoding="utf-8")
@@ -518,6 +533,8 @@ def build_search(site_dir: Path, profile=DEFAULT_PROFILE) -> dict:
                 "files": {name: hashlib.sha256((assets / name).read_bytes()).hexdigest() for name in (*layout["assets"], *layout["data"])}}
     if profile == LOCAL_PROFILE:
         manifest["frozen_v7"] = dict(V7_METADATA)
+    if indexed:
+        manifest["static_index"] = index
     (assets / "search-assets.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -615,7 +632,16 @@ def _validate_search_result(site_dir: Path) -> dict:
                         or frozen.get("coverage") != COVERAGE):
                     errors.append("v7 search snapshot differs from cutover records/raw pin")
         actual = decode_wire_v3(json.loads(decode_binary_transport(wire_raw)))
-        if actual != {"version": 1, "coverage": COVERAGE, "records": expected} or manifest.get("records") != len(expected):
+        indexed = "static_index" in manifest
+        if indexed:
+            if (wire_raw != indexed_search.snapshot() or len(actual["records"]) != indexed_search.CUTOVER["records"]
+                    or manifest["records"] != len(expected)
+                    or not local_profile.typed_equal(manifest["static_index"], indexed_search.materialize(root / "assets", expected))):
+                errors.append("Static search catalog or compatibility snapshot differs")
+        elif any((root / "assets" / name).exists() or (root / "assets" / name).is_symlink()
+                 for name in (indexed_search.DIRECTORY, indexed_search.ENGINE, indexed_search.CONTROLLER)):
+            errors.append("Undeclared static search index")
+        elif actual != {"version": 1, "coverage": COVERAGE, "records": expected} or manifest.get("records") != len(expected):
             errors.append("search records do not match public catalogs")
         stamps = {"data-search-format": "7", "data-search-version": LEGACY_SHA256[:12],
                   "data-search-wire-version": manifest["files"][current_name][:12],
@@ -627,6 +653,9 @@ def _validate_search_result(site_dir: Path) -> dict:
         stamps["data-search-runtime-version"] = manifest["files"][layout["runtime"]][:12]
         if layout["profile"] == LOCAL_PROFILE:
             stamps["data-search-runtime-profile"] = LOCAL_PROFILE
+        if indexed:
+            stamps["data-search-index"] = manifest["static_index"]["catalog"]
+            stamps["data-search-index-version"] = version(indexed_search.ENGINE)
         for relative in sorted(search_entry_points(root)):
             page = _public_file(root, relative)
             if not page.is_file():
@@ -635,9 +664,10 @@ def _validate_search_result(site_dir: Path) -> dict:
             parser.feed(page.read_text(encoding="utf-8"))
             if (parser.duplicate_versions or not parser.forms
                     or any(any(form.get(key) != value for key, value in stamps.items()) or "data-search-profile" in form
+                           or (not indexed and ("data-search-index" in form or "data-search-index-version" in form))
                            or (layout["profile"] == DEFAULT_PROFILE and "data-search-runtime-profile" in form) for form in parser.forms)):
                 errors.append("search form transport/version differs: " + relative)
-            if len(parser.loaders) != 1 or not _current_loader(parser.loaders[0], relative, layout["profile"]):
+            if len(parser.loaders) != 1 or not _current_loader(parser.loaders[0], relative, layout["profile"], indexed):
                 errors.append("search loader transport/version differs: " + relative)
     except (ValueError, OSError, KeyError, TypeError) as exc:
         errors.append("invalid search output: " + (type(exc).__name__ if isinstance(exc, OSError) else str(exc)))

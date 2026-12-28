@@ -57,6 +57,7 @@ class Resources(HTMLParser):
         self.urls = []
         self.has_search = False
         self.search_formats = set()
+        self.indexes = set()
         self.search_profiles = set()
         self.search_selections = set()
         self.search_declaration_errors = set()
@@ -72,7 +73,7 @@ class Resources(HTMLParser):
         if "data-site-search" in names:
             if names.count("data-search-format") > 1:
                 self.search_formats.add("duplicate")
-            guarded = SEARCH_VERSION_ATTRIBUTES | {"data-site-search", "data-search-format", "data-search-runtime-profile", "data-search-profile", "data-search-wire-sha256"}
+            guarded = SEARCH_VERSION_ATTRIBUTES | {"data-search-index", "data-search-index-version", "data-site-search", "data-search-format", "data-search-runtime-profile", "data-search-profile", "data-search-wire-sha256"}
             if any(names.count(name) > 1 for name in guarded):
                 self.search_declaration_errors.add("Duplicate search profile/version attribute")
             for key, value in attrs:
@@ -97,6 +98,14 @@ class Resources(HTMLParser):
                 self.search_profiles.add(profile)
                 if profile != LOCAL_SEARCH_PROFILE or declared != "7":
                     self.search_declaration_errors.add("Unknown or mismatched search runtime profile")
+            index = attrs.get("data-search-index")
+            version = attrs.get("data-search-index-version")
+            if "data-search-index" in attrs or "data-search-index-version" in attrs:
+                if (profile != LOCAL_SEARCH_PROFILE or not isinstance(index, str)
+                        or not re.fullmatch(r"[a-f0-9]{64}", index)
+                        or not isinstance(version, str) or not re.fullmatch(r"[a-f0-9]{12}", version)):
+                    self.search_declaration_errors.add("Invalid indexed search declaration")
+            self.indexes.add(index if isinstance(index, str) else "")
             self.search_selections.add((declared, profile))
         if tag == "script" and attrs.get("src"):
             self.urls.append(attrs["src"])
@@ -206,16 +215,19 @@ def page_payload(site: Path, relative: str) -> dict:
             valid_loader = not (parts.scheme or parts.netloc or parts.fragment or "%" in parts.path or "\\" in parts.path or parts.path.startswith("/"))
             if valid_loader:
                 target = resource_file(site, page, source)
-                valid_loader = (target == (site / "assets/site-search-v7-local.js").resolve()
+                loader = "assets/site-search-v8.js" if any(parser.indexes) else "assets/site-search-v7-local.js"
+                valid_loader = (target == (site / loader).resolve()
                                 and parts.query == "v=" + hashlib.sha256(target.read_bytes()).hexdigest()[:12])
         if not valid_loader:
             parser.search_declaration_errors.add("Local search profile requires one exact local loader/hash")
-    elif any(Path(unquote(urlsplit(source).path)).name == "site-search-v7-local.js" for source in parser.search_loaders):
+    elif any(Path(unquote(urlsplit(source).path)).name in {"site-search-v7-local.js", "site-search-v8.js"} for source in parser.search_loaders):
         parser.search_declaration_errors.add("Local search loader requires its exact runtime profile")
     report = {"gzip_bytes": sum(compressed(path) for path in local),
             "local_files": sorted(path.relative_to(root).as_posix() for path in local),
             "external_resources": sorted(external), "has_search": parser.has_search,
             "search_formats": sorted(parser.search_formats)}
+    if any(parser.indexes):
+        report["search_indexes"] = sorted(parser.indexes)
     if parser.search_profiles or parser.search_declaration_errors:
         report.update(search_profiles=sorted(parser.search_profiles),
                       search_selections=[list(pair) for pair in sorted(parser.search_selections, key=lambda pair: (pair[0], pair[1] or ""))],
@@ -471,6 +483,7 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
     if baseline_payload is not None and (not isinstance(baseline_payload, dict)
             or any((name not in PAGES and not is_page_path(name)) or type(value) is not int or value < 0 for name, value in baseline_payload.items())):
         raise ValueError("Baseline payload must map known page names to nonnegative gzip byte counts")
+    indexes = set()
     has_search = False
     search_formats = set()
     search_profiles, search_selections = set(), set()
@@ -484,13 +497,16 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
             continue
         report = page_payload(site, name)
         has_search = has_search or report["has_search"]
+        if report["has_search"]:
+            indexes.update(report.get("search_indexes", [""]))
         search_formats.update(report["search_formats"])
         search_profiles.update(report.get("search_profiles", []))
         search_selections.update(tuple(pair) for pair in report.get("search_selections", [[value, None] for value in report["search_formats"]]))
         for error in report.get("search_declaration_errors", []):
             failures.append(error + ": " + name)
             valid_declarations = False
-        if any(Path(path).name in LAZY_SEARCH for path in report["local_files"]):
+        if any(Path(path).name in LAZY_SEARCH or Path(path).name == "site-search-index.js"
+               or path.startswith("assets/search-index/") for path in report["local_files"]):
             failures.append("Search engine/index loaded before interaction: " + name)
         if set(CALENDAR_ASSETS.values()) & set(report["local_files"]):
             failures.append("Briefing calendar data loaded before interaction: " + name)
@@ -592,6 +608,30 @@ def check_budget(site: Path, baseline: Path | None = None, *, baseline_payload: 
         failures.append("Lazy metadata search exceeds 100KB gzip")
     elif search_bytes > 80_000:
         warnings.append("Lazy metadata search exceeds the 80KB growth warning")
+    if any(indexes) or any((site / "assets" / name).exists() or (site / "assets" / name).is_symlink()
+                           for name in ("site-search-index.js", "site-search-v8.js", "search-index")):
+        if __package__:
+            from . import site_search, site_search_index
+        else:
+            import site_search, site_search_index
+        try:
+            if len(indexes) != 1 or "" in indexes or not valid_selection or not active_complete:
+                raise ValueError("Mixed or missing static index declarations")
+            checked = site_search.validate_search_bundle(site)
+            if checked["errors"]:
+                raise ValueError(checked["errors"][0])
+            measured = site_search_index.measure(site / "assets", compressed)
+            worst = measured["max_sample_cold_bytes"]
+            active_search = dict(measured, cost_status="complete", gzip_bytes=worst,
+                                 hard_headroom_bytes=100_000 - worst, review_headroom_bytes=98_000 - worst,
+                                 scope="Cold gzip for the most expensive audited first page. Full inventory, additional pages and frozen paths are separate. Arbitrary queries may load more term ranges.")
+            search_bytes = max(search_bytes, worst)
+            if max(worst, measured["max_sample_next_bytes"], measured["max_segment_bytes"]) > 100_000:
+                failures.append("Static search query, page or single segment exceeds 100KB gzip")
+            elif worst > 80_000:
+                warnings.append("Static search first page exceeds the 80KB growth warning")
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            failures.append("Invalid static search index: " + str(exc))
     total_bytes = sum(path.stat().st_size for path in site.rglob("*") if path.is_file())
     if total_bytes > 800_000_000:
         warnings.append("Public artifact exceeds 800MB; finish media migration before Pages capacity is exhausted")

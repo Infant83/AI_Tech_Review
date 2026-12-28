@@ -34,6 +34,8 @@ MAX_CATALOG_BYTES = 2_000_000
 BOOTSTRAP_REVISION = "faa0bffb2a9bdb3e6d4b539bfe01ba1746a1fdf4"
 REVISION = re.compile(r"[a-f0-9]{40}\Z")
 DERIVED_LISTING = re.compile(r"assets/listing-images/[a-f0-9]{64}-w(?:480|960|1200)\.webp\Z")
+SEARCH_CATALOG = "assets/search-index/catalog.json"
+SEARCH_SHARD = re.compile(r"assets/search-index/([a-f0-9]{64})\.json\Z")
 GENERATED = frozenset({
     "index.html", "en/index.html", "archive/index.html", "archive/en/index.html",
     "lectures/index.html", "lectures/en/index.html", "briefings/index.html", "briefings/en/index.html",
@@ -41,6 +43,7 @@ GENERATED = frozenset({
     # v1 remains retained. v2 is a conditional paired-DRB generated asset; both
     # are already bound by the complete snapshot/artifact hashes at sealing.
     "assets/briefing-calendar-v1.json", "assets/briefing-calendar-v2.json",
+    "assets/dqe-fields-ko.js", "assets/dqe-fields-en.js",
     "assets/briefings.css", "assets/briefings.js", "assets/hub-preferences.js",
     "assets/ai-tech-review-icon.svg", "assets/favicon-16x16.png", "assets/favicon-32x32.png",
     "assets/favicon-64x64.png", "assets/apple-touch-icon.png", "favicon.ico",
@@ -56,6 +59,7 @@ GENERATED = frozenset({
     "assets/site-search-v7.js", "assets/site-search-runtime-v7.js", "assets/search-records-v7.bin",
     "assets/site-search-v7-local.js", "assets/site-search-runtime-v7-local.js", "assets/search-records-v7-local.bin",
     "assets/site-search-lzma-worker-v7-local.js", "assets/site-search-lzma-byte-v7-local.js",
+    "assets/site-search-index.js", "assets/site-search-v8.js", SEARCH_CATALOG,
     "assets/listing-pages.js", "sitemap.xml",
 })
 
@@ -99,6 +103,15 @@ def declarations(directory: Path | None) -> dict:
 def validate_release(baseline: dict, candidate: dict, changes: dict | None = None) -> dict:
     comparison = compare_snapshots(baseline, candidate)
     blockers = []
+    old_files, new_files = baseline["files"], candidate["files"]
+    catalog_changed = (SEARCH_CATALOG in old_files and SEARCH_CATALOG in new_files
+                       and old_files[SEARCH_CATALOG]["sha256"] != new_files[SEARCH_CATALOG]["sha256"])
+    # These JSON URLs identify exact bytes. Check additions too, and never let
+    # a change declaration authorize an in-place rewrite of an immutable URL.
+    for name, record in new_files.items():
+        shard = SEARCH_SHARD.fullmatch(name)
+        if shard and not (record["sha256"] == record["content_sha256"] == shard[1]):
+            blockers.append({"kind": "search_shard_hash_mismatch", "path": name})
     for issue in comparison["blockers"]:
         # These are replaceable build caches, never original covers or article
         # assets. The payload guard separately validates every rendered cover
@@ -106,6 +119,13 @@ def validate_release(baseline: dict, candidate: dict, changes: dict | None = Non
         # cache variants need not be retained after a cover/encoder update.
         if issue["kind"] == "reference_missing" and DERIVED_LISTING.fullmatch(issue["path"]):
             continue
+        # Only the previous catalog's hash-named files can rotate. The search
+        # validator separately checks every reference in the replacement catalog.
+        if issue["kind"] == "reference_missing" and catalog_changed:
+            shard = SEARCH_SHARD.fullmatch(issue["path"])
+            old = old_files[issue["path"]]
+            if shard and old["sha256"] == old["content_sha256"] == shard[1]:
+                continue
         if issue["kind"] == "identity_or_references_changed":
             group, identifier = issue["group"], issue["id"]
             if compatible_record(group, baseline[group][identifier], candidate[group][identifier]):

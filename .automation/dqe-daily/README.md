@@ -37,3 +37,7 @@ QARL(퀄)로 학습 목표와 원문을 대조하고 독립 검토자와 함께 
 ### 강의 배경과 도식
 
 [독립 강의의 출발점과 풀이](../../daily_research_review/dqe-labs/INDEPENDENT.md#강의의-출발점과-풀이)를 적용한다. 현장 질문을 첫 그림과 식으로 옮기고 알고리즘의 작동 원리, 가정과 단계별 풀이를 잇는다. QARL 그림 기준으로 편집 가능한 원고와 출처를 보존하고 흑백·전면 렌더·한영 웹·실습을 교차 검수한다. 분야와 질문별 학습 지도에 연결하고 다른 강의로 확장해 생각할 질문을 넣는다. 신규·정정 판본의 실제 게시를 확인할 때까지 기존 미게시 기록에서 이어 간다.
+
+### 강의 추가 후 검색 확인
+
+일반 Pages와 같은 후보를 만들 때는 `prepare_publication.py`에 `--search-profile main-four-binary-local-byte-v1 --indexed-search`를 지정한다. [검색 전달 기준](../../publication/search-compatibility/search-delivery-query-contract.md)에 따라 기존 고정 파일과 새 검색의 비용을 따로 시험한다. `active_search.samples`에서 DQE의 렉처 검색 결과를 현재 강의 목록과 대조한다. 응용 분야 선택, ‘더 보기’, 첫 강과 마지막 강, 실습 다운로드를 함께 확인한다.
