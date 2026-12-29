@@ -14,8 +14,8 @@ SUMMARY = '양자 상태·측정·회로에서 출발해 분자 에너지·최�
 EN_SUMMARY = 'An independent course in quantum states, measurement, circuits, molecular energy, optimization and finance. Use the derivations, exercises and PDF notes to model customer questions and verify the results.'
 INDEX_UPDATED = '2026-12-29'
 PLANNED_NEXT = dict(
-    id='L045', status='planned-not-published',
-    topic='화학 관측량과 측정 비용', topic_en='Chemical observables and measurement costs')
+    id='L046', status='planned-not-published',
+    topic='잡음·대칭·정확도 예산', topic_en='Noise, symmetry and accuracy budgets')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -682,6 +682,21 @@ DETAILS = {
         glossary_page=19,
         reference_page=21,
         intro='수소 분자의 결합 길이 15개에서 전자 상관과 탐색 오차를 비교합니다. 각도 5개를 시험하면 격자 최저점이 0.74 Å에서 0.80 Å로 옮겨가고, 17개에서는 0.74 Å로 돌아옵니다.',
+    ),
+    'L045': dict(
+        short='에너지가 같으면 전자 밀도도 같을까?',
+        en='Same energy, same electron density?',
+        summary='수소 분자의 같은 에너지에서 서로 다른 전자 밀도와 쌍극자가 어떻게 가능한지 살핍니다. 하나의 관측량과 밀도행렬 전체에 필요한 샷 배분을 비교합니다.',
+        summary_en='See how hydrogen states with the same energy can have different electron densities and dipoles. Compare shot allocations for one observable and for the full density matrix.',
+        archive_summary='수소 분자의 같은 에너지에서 서로 다른 전자 밀도와 쌍극자가 어떻게 가능한지 살핍니다. 하나의 관측량과 밀도행렬 전체에 필요한 샷 배분을 비교합니다.',
+        archive_summary_en='See how hydrogen states with the same energy can have different electron densities and dipoles. Compare shot allocations for one observable and for the full density matrix.',
+        topics=['H₂', '1-RDM', 'Pauli', '측정 배분'],
+        exercise_count=8,
+        exercise_page=17,
+        answer_page=18,
+        glossary_page=19,
+        reference_page=21,
+        intro='수소 분자의 같은 에너지에서 서로 다른 전자 밀도와 쌍극자가 어떻게 가능한지 살핍니다. 하나의 관측량과 밀도행렬 전체에 필요한 샷 배분을 비교합니다.',
     ),
 }
 REFERENCES = [
