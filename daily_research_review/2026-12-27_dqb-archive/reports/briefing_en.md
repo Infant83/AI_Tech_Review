@@ -1,0 +1,17 @@
+Place four hydrogen atoms in a line, 1.8 Å apart. How many times must we run a circuit to see the ground energy once? In an ideal simulation by Yang and Song, two circuits prepared the same trial state. An exact energy measurement on that state returns the ground energy with 76.0% probability. Yet one of the circuits yields less than one such outcome on average in four attempts <span class="citation">[<a href="#ref-1">1</a>]</span>.
+
+The 76.0% applies **once preparation succeeds**. In this calculation, two coefficient indices, 0010 and 1100, map to the same three-bit parity label, 110. For their amplitudes to add coherently, the circuit has to erase the information that distinguishes the two indices. The degree-four circuit based on decoded quantum interferometry (DQI) measures an auxiliary qubit and keeps only the desired outcome. At this distance, 29.4% of attempts pass that test. Multiplying the two probabilities gives a 22.3% chance of seeing the ground energy per attempt. Adding the coefficients on a classical computer before loading them lets the other circuit prepare the same trial state every time <span class="citation">[<a href="#ref-1">1</a>]</span>.
+
+The second circuit also uses fewer controlled-NOT (CNOT) gates per attempt, 13 instead of 30. Divide the preparation count by the success probability at each of 13 geometries, then give each geometry equal weight. The average cost per ground-energy outcome comes to 78.8 CNOTs for DQI and 15.5 for grouping. Dividing 30 by the mean success probability gives just 75.1. That shortcut undercounts the extra attempts needed at the hardest geometries <span class="citation">[<a href="#ref-1">1</a>]</span>.
+
+In our earlier review of sparse reference states, we counted how many shots survived checks on a quantum device <span class="citation">[<a href="#ref-2">2</a>]</span>. Here the circuit design itself discards attempts even in the absence of noise. To budget for an energy difference between two molecular structures, we would first ask what has to be repeated at each geometry to get one usable outcome. These counts leave out phase estimation, reset, readout and routing.
+
+## References
+
+<span id="ref-1">[1]</span> Y. Yang and X. Song, DQI-inspired polynomial filters for molecular trial states, [arXiv:2612.40258v1](https://arxiv.org/abs/2612.40258v1) (2026), Eq. (9), Fig. 2 and Table 3. [Code and data by geometry](https://github.com/yushengyangchem/dqi-mts/tree/2714aa32351d12f481313bab284b13f0d5bff914/experiments).
+
+<span id="ref-2">[2]</span> H.-J. Kim, Reading energy differences in quantum chemistry: Sparse references and mixed estimators, [Agentic Tech Review Letters](https://infant83.io/AI_Tech_Review/reviews/2026-10-21_sparse-reference-quantum-chemistry/en/) (2026), Secs. 7–8.
+
+## Authorship and verification
+
+The source issue, both commentaries and the additional evidence check are dated December 27, 2026. The editorial team (AEDAUT) compared both editions with the paper and recalculated preparation costs in Table 3 from the public data. A second AI agent independently checked the conditions and the earlier review. We did not rerun molecular simulations, conduct hardware experiments or test reader comprehension. The model used to produce the source issue is unknown. {{AI_MODEL_DISCLOSURE}} Hyun-Jung Kim is the responsible editor. [Methods and disclosure](https://infant83.io/AI_Tech_Review/methods/).
