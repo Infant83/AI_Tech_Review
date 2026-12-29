@@ -187,6 +187,7 @@ LECTURE_BUNDLES = {
             "2026-12-25-classiq-qae-l041-notes-ko.pdf",
             "2026-12-26-classiq-qae-l042-notes-ko.pdf",
             "2026-12-27-classiq-qae-l043-notes-ko.pdf",
+            "2026-12-28-classiq-qae-l044-notes-ko.pdf",
             "labs/reference_checks.py", "labs/results/reference-checks.json",
             "labs/recompute_l020.py", "labs/results/l020-independent-classical-checks.json",
             "labs/recompute_l021.py", "labs/results/l021-independent-classical-checks.json",

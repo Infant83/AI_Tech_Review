@@ -14,8 +14,8 @@ SUMMARY = '양자 상태·측정·회로에서 출발해 분자 에너지·최�
 EN_SUMMARY = 'An independent course in quantum states, measurement, circuits, molecular energy, optimization and finance. Use the derivations, exercises and PDF notes to model customer questions and verify the results.'
 INDEX_UPDATED = '2026-12-29'
 PLANNED_NEXT = dict(
-    id='L044', status='planned-not-published',
-    topic='해리 곡선과 전자 상관', topic_en='Dissociation curves and electron correlation')
+    id='L045', status='planned-not-published',
+    topic='화학 관측량과 측정 비용', topic_en='Chemical observables and measurement costs')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -668,6 +668,21 @@ DETAILS = {
         topics=['LiH', 'UCC', 'ADAPT-VQE'],
         exercise_count=8, exercise_page=17, answer_page=18, glossary_page=19, reference_page=21,
         intro='LiH에서 결합 길이를 바꾸며 고정 회로와 ADAPT-VQE를 비교한다. 최종 회로 깊이와 후보를 고르는 비용을 함께 계산한다.'),
+    'L044': dict(
+        short='해리 곡선의 최저점은 왜 움직였을까?',
+        en='Why did the minimum move?',
+        summary='수소 분자의 결합 길이 15개에서 전자 상관과 탐색 오차를 비교합니다. 각도 5개를 시험하면 격자 최저점이 0.74 Å에서 0.80 Å로 옮겨가고, 17개에서는 0.74 Å로 돌아옵니다.',
+        summary_en='Compare electron correlation and search error at 15 bond lengths in molecular hydrogen. A five-angle search shifts the grid minimum from 0.74 Å to 0.80 Å, and a 17-angle grid restores it.',
+        archive_summary='수소 분자의 결합 길이 15개에서 전자 상관과 탐색 오차를 비교합니다. 각도 5개를 시험하면 격자 최저점이 0.74 Å에서 0.80 Å로 옮겨가고, 17개에서는 0.74 Å로 돌아옵니다.',
+        archive_summary_en='Compare electron correlation and search error at 15 bond lengths in molecular hydrogen. A five-angle search shifts the grid minimum from 0.74 Å to 0.80 Å, and a 17-angle grid restores it.',
+        topics=['H₂', 'FCI', '전자 상관', 'VQE'],
+        exercise_count=8,
+        exercise_page=17,
+        answer_page=18,
+        glossary_page=19,
+        reference_page=21,
+        intro='수소 분자의 결합 길이 15개에서 전자 상관과 탐색 오차를 비교합니다. 각도 5개를 시험하면 격자 최저점이 0.74 Å에서 0.80 Å로 옮겨가고, 17개에서는 0.74 Å로 돌아옵니다.',
+    ),
 }
 REFERENCES = [
     ('Classiq, Quantum Application Engineer (accessed 5 November 2026).', 'https://www.classiq.io/positions/position-84_27e'),
