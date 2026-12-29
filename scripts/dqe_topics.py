@@ -167,3 +167,32 @@ TOPICS = {
         ("풍력 발전량과 부족분 매입가를 짝지어 입찰별 정산액을 비교한다. 입찰 시한에는 상태 준비와 반복 측정 시간도 포함한다.",
          "Pair wind output with shortfall prices to compare bid settlements. Include state preparation and repeated measurements in the bidding deadline.")),
 }
+
+
+# Short questions for the two lecture shelves. Keep the full archive/guide titles.
+CARD_TITLES = {
+    "2026-11-14-daily-quantum-exercise": ("73 km로 네 주문을 다 보낼 수 있을까?", "Can 73 km cover all four orders?"),
+    "2026-11-16-daily-quantum-exercise": ("촉매 B는 정말 6배 빠를까?", "Is catalyst B really six times as fast?"),
+    "2026-11-17-daily-quantum-exercise-ntca": ("진폭을 세제곱하려면 몇 번 호출할까?", "How many calls to cube the amplitudes?"),
+    "2026-11-18-daily-quantum-exercise": ("관측 확률 90%, 투자 비중도 90%?", "90% probability, 90% portfolio weight?"),
+    "2026-11-20-daily-quantum-exercise": ("10초 안에 정비 일정을 찾을 확률은?", "Can 95% of schedules be ready in 10 s?"),
+    "2026-11-22-daily-quantum-exercise": ("10 MWh 더 생산하면 비용이 줄까?", "Can 10 more MWh cost less in total?"),
+    "2026-11-24-daily-quantum-exercise": ("두 커널의 재배열 에너지 예측 차이", "Why do kernels predict different reorganization energies?"),
+    "2026-11-26-daily-quantum-exercise": ("물량 97.5% 충족, 전량 받은 날은?", "97.5% fill rate. How often is demand met in full?"),
+    "2026-11-28-daily-quantum-exercise": ("간섭을 한 쌍에 몰면 더 빨라질까?", "Can concentrating interference improve throughput?"),
+    "2026-11-30-daily-quantum-exercise": ("10분 안에 선택도 90%를 확인할 수 있을까?", "Can we verify 90% selectivity in 10 min?"),
+    "2026-12-02-daily-quantum-exercise": ("시편 두 개로 출하를 결정해도 될까?", "Can two film tests clear a shipment?"),
+    "2026-12-04-daily-quantum-exercise": ("같은 측정 확률, 30 MW일까 60 MW일까?", "Same probability, 30 MW or 60 MW?"),
+    "2026-12-06-daily-quantum-exercise": ("3억 원으로 16억 원을 결제할 수 있을까?", "Can ₩300 million settle ₩1.6 billion?"),
+    "2026-12-08-daily-quantum-exercise": ("라만 피크로 두 구조를 모두 배제할까?", "Can Raman peaks rule out both structures?"),
+    "2026-12-10-daily-quantum-exercise": ("감소비용 −2만 원, 실제 절감액은?", "Reduced cost of −₩20,000. How much is saved?"),
+    "2026-12-12-daily-quantum-exercise": ("광자를 아끼면 검사도 빨라질까?", "Do fewer photons mean faster tests?"),
+    "2026-12-14-daily-quantum-exercise": ("평균 1 V인 두 전압의 간격은?", "How far apart are the plateaus if they average 1 V?"),
+    "2026-12-16-daily-quantum-exercise": ("마스크 두 곳을 고치면 더 빠를까?", "Are two mask fixes faster than one?"),
+    "2026-12-18-daily-quantum-exercise": ("재보험료를 더 낼 만한 손실 확률은?", "When does extra reinsurance pay off?"),
+    "2026-12-20-daily-quantum-exercise": ("여기자는 아직 받개에 있을까?", "Is the exciton still on the acceptor?"),
+    "2026-12-22-daily-quantum-exercise": ("게이트 공유 2분, 배차가 바뀔까?", "Can 2 min of gate sharing change dispatch?"),
+    "2026-12-24-daily-quantum-exercise": ("반응물 보정으로 촉매 순위가 바뀔까?", "Can reactant corrections flip catalyst rankings?"),
+    "2026-12-26-daily-quantum-exercise": ("한 펌프에서만 250 Hz 경보가 울린 이유", "Why does only one pump trigger a 250 Hz alarm?"),
+    "2026-12-28-daily-quantum-exercise": ("풍력 입찰을 맞히면 정산액도 맞을까?", "Right wind bid, right settlement?"),
+}

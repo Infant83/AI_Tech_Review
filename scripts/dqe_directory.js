@@ -3,6 +3,7 @@ function initDirectory(root) {
   const pick = selector => root.querySelector(selector)
   const all = selector => [...root.querySelectorAll(selector)]
   const en = document.documentElement.lang === 'en'
+  const shelf = root.closest('.lecture-series-disclosure')
   const fields = pick('.dq-fields'), dates = pick('.dq-dates')
   const panel = pick('.dq-panel'), status = pick('.dq-status')
   const filters = all('select[data-key]')
@@ -42,7 +43,7 @@ function initDirectory(root) {
     for (const group of (byArea ? fields : dates).querySelectorAll('details')) {
       const size = group.querySelectorAll('li:not([hidden])').length
       group.hidden = size === 0
-      group.open = active.length > 0 || (!byArea && group === dates.firstElementChild)
+      group.open = active.length > 0 || (!shelf && !byArea && group === dates.firstElementChild)
       if (byArea) group.querySelector('.dq-num').textContent = size
     }
     for (const select of filters) {
@@ -72,7 +73,7 @@ function initDirectory(root) {
     const params = new URLSearchParams()
     if (view === 'date') params.set('view', view)
     for (const filter of filters) if (filter.value) params.set(filter.dataset.key, filter.value)
-    const fragment = params.size ? '#dqe/' + params : '#dqe'
+    const fragment = params.size ? '#dqe/' + params : (shelf ? '#dqe/all' : '#dqe')
     if (switcher) switcher.setAttribute('href', alt + fragment)
     try { history.replaceState(history.state, '', fragment) } catch { /* local-file restrictions */ }
   }
@@ -81,7 +82,8 @@ function initDirectory(root) {
     const link = lessons.find(it => '#' + it.node.id === hash)
     const part = [...dates.children].find(g => '#' + g.id === hash)
     const params = new URLSearchParams(hash.startsWith('#dqe/') ? hash.slice(5) : '')
-    view = part || params.get('view') === 'date' ? 'date' : 'area'
+    if (shelf && (link || part || hash === '#dqe' || hash.startsWith('#dqe/'))) shelf.open = true
+    view = part || (shelf && link) || params.get('view') === 'date' ? 'date' : 'area'
     const chosen = []
     for (const f of filters) {
       const v = params.get(f.dataset.key)
@@ -101,10 +103,10 @@ function initDirectory(root) {
       if (group) group.open = true
       target.scrollIntoView({block:'start'})
     }
-    if (switcher && !hash.startsWith('#dqe/')) switcher.setAttribute('href', alt + (hash === '#dqe' ? hash : ''))
+    if (switcher && !hash.startsWith('#dqe/')) switcher.setAttribute('href', alt + (hash === '#dqe' || target ? hash : ''))
     if (hash.startsWith('#dqe/')) {
       if (switcher) switcher.setAttribute('href', alt + hash)
-      const focus = field?.querySelector('summary') || pick('[data-view="area"]')
+      const focus = field?.querySelector('summary') || pick('[data-view="' + view + '"]')
       focus.focus({preventScroll:true})
       const destination = field || panel
       destination.scrollIntoView({block:'start'})

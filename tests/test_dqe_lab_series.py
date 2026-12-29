@@ -1,12 +1,14 @@
 import hashlib
+from html import unescape
 import io
+import re
 import json
 from pathlib import Path
 import unittest
 import zipfile
 
 from scripts import document_archive_site as archive
-from scripts.dqe_topics import AREAS, TOPICS
+from scripts.dqe_topics import AREAS, CARD_TITLES, TOPICS
 from scripts.dqe_directory import FACETS, deferred_asset
 from scripts.briefing_routes import editorial_paths
 from scripts.reader_engagement_publish import REVIEWED_STUDY_ARCHIVES
@@ -51,6 +53,35 @@ class LabSeriesTests(unittest.TestCase):
             self.assertEqual(positions, sorted(positions))
             with self.assertRaisesRegex(ValueError, "Duplicate DQE"):
                 archive.render_dqe_labs(labs + labs[:1], docs, "../", lang)
+
+    def test_shelf_starts_closed_and_retains_direct_bilingual_links(self):
+        labs, docs = self.fixtures()
+        ordered = sorted(labs, key=lambda lab: archive.LECTURE_BUNDLES[lab["id"]]["number"])
+        for lang, prefix in (("ko", "../"), ("en", "../../")):
+            shelf = archive.render_dqe_labs(labs, docs, prefix, lang, deferred=True)
+            self.assertIn('<details class="lecture-series-disclosure"><summary>', shelf)
+            self.assertNotRegex(shelf, r"<details[^>]*\bopen\b")
+            self.assertEqual(re.findall(r'<details id="part(\d+)"', shelf), ["1", "9", "17"])
+            self.assertEqual(re.findall(r'<strong>(\d+–\d+)</strong>', shelf), ["01–08", "09–16", "17–24"])
+            rows = re.findall(r'<li id="([^"]+)">(.*?)</li>', shelf, re.S)
+            self.assertEqual([lid for lid, _ in rows], [lab["id"] for lab in ordered])
+            self.assertIn("Korean PDFs &amp; notebooks" if lang == "en" else "PDF와 노트북은 한국어", shelf)
+            titles = set()
+            for (lid, row), lab in zip(rows, ordered):
+                issue = archive.LECTURE_BUNDLES[lid]["dqe_issue"]
+                title = CARD_TITLES[issue][lang == "en"]
+                self.assertIn(">" + title + "</a></h3>", unescape(row))
+                titles.add(title)
+                guide = prefix + lab["study_en_href" if lang == "en" else "study_href"]
+                original = next(d for d in docs if d["id"] == issue)
+                problem = prefix + original["editorial_en_href" if lang == "en" else "editorial_href"]
+                actions = row.split('class="lecture-actions dq-links">')[1]
+                targets = re.findall(r'<a href="([^"]+)"', unescape(actions))
+                self.assertEqual(targets, [guide, problem, prefix + lab["href"],
+                    archive.lecture_reader_href(lid, prefix=prefix, language=lang),
+                    prefix + lab["study_href"] + "resources.zip"])
+                self.assertIn(f'datetime="{original["date"]}"', row)
+            self.assertEqual(len(titles), len(labs))
 
     def test_industry_and_transfer_paths(self):
         labs, docs = self.fixtures()

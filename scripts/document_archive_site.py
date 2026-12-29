@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 
 try:
     from .dqe_lab_registry import DQE_BUNDLES
+    from .dqe_topics import CARD_TITLES
     from .dqe_directory import byline, deferred_asset, directory as dqe_directory, topic_info
     from .briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from .archive_documents import project_briefing_documents, briefing_pdf_variants
@@ -22,6 +23,7 @@ try:
     from .site_brand import SITE_NAME, SITE_STYLES_VERSION, render_brand_link, current_source_title
 except ImportError:
     from dqe_lab_registry import DQE_BUNDLES
+    from dqe_topics import CARD_TITLES
     from dqe_directory import byline, deferred_asset, directory as dqe_directory, topic_info
     from briefing_site import render_briefings, validate_briefings, calendar_data_bytes, calendar_assets
     from archive_documents import project_briefing_documents, briefing_pdf_variants
@@ -722,6 +724,10 @@ def render_archive(documents: list[dict], base_url: str, language: str = "ko", e
 </body></html>'''
 
 
+def lecture_series_toggle(en: bool) -> str:
+    return f'''<span class="lecture-series-toggle"><span class="series-show">{'View units' if en else '회차 보기'}</span><span class="series-hide">{'Hide units' if en else '회차 접기'}</span><span class="series-chevron" aria-hidden="true"></span></span>'''
+
+
 def render_lecture_series(doc: dict, prefix: str, language: str) -> str:
     en = language == "en"
     series = doc["study_series"]
@@ -786,7 +792,7 @@ def render_lecture_series(doc: dict, prefix: str, language: str) -> str:
       <div class="lecture-meta"><span class="lecture-format">{'PDF lecture series' if en else 'PDF 강의 시리즈'}</span><span>{native}</span><time datetime="{escape(series['latest_date'])}">{escape(series['latest_date'])}</time></div>
       <h2>{escape(title)}</h2>
       <p class="lecture-summary">{escape(summary)}</p>
-      <div class="lecture-series-summary"><span class="lecture-facts">{facts}</span><span class="lecture-series-toggle"><span class="series-show">{'View units' if en else '회차 보기'}</span><span class="series-hide">{'Hide units' if en else '회차 접기'}</span><span class="series-chevron" aria-hidden="true"></span></span></div>
+      <div class="lecture-series-summary"><span class="lecture-facts">{facts}</span>{lecture_series_toggle(en)}</div>
       </summary>
       {compilation}<ol class="lecture-units" aria-label="{'Series units' if en else '시리즈 회차'}">{''.join(units)}</ol>
       <a class="lecture-series-index" href="{escape(course)}">{'Series guide' if en else '자료 안내'} →</a></details>
@@ -869,23 +875,40 @@ def render_dqe_labs(labs: list[dict], documents: list[dict], prefix: str, langua
         exercise = prefix + issue["editorial_en_href" if en else "editorial_href"]
         guide = prefix + doc["study_en_href" if en else "study_href"]
         reader = lecture_reader_href(doc["id"], prefix=prefix, language=language)
+        title = CARD_TITLES.get(issue["id"], (doc["title"], doc["title_en"]))[en]
+        date = escape(issue["date"])
         context = (f'<p class="lecture-unit-meta">{byline(issue["id"], language)}</p>' if deferred
                    else topic_info(issue["id"], language))
+        number_label = f"Lab {number:02}" if en else f"{number:02}회차"
+        actions = (
+            (guide, "Guide" if en else "실습", "Lab guide" if en else "실습 안내", ""),
+            (exercise, "Problem" if en else "문제", "Original problem" if en else "문제 원문", ""),
+            (prefix + doc["href"], "PDF ↗", "Korean lecture PDF" if en else "강의 노트 PDF",
+             ' hreflang="ko" target="_blank" rel="noopener"'),
+            (reader, "Annotate" if en else "필기", "Annotate Korean PDF" if en else "필기하며 읽기", ""),
+            (prefix + doc["study_href"] + "resources.zip", "ZIP ↓",
+             "Download ZIP with Korean notebooks, Qmod and TeX" if en else "실습 노트북·Qmod·TeX ZIP 다운로드",
+             " download"),
+        )
+        links = "".join(f'<a href="{escape(url)}"{attrs} aria-label="{number_label} · {label}">{text}</a>'
+                        for url, text, label, attrs in actions)
         units.append((issue["id"], f'''<li id="{escape(doc['id'])}">
-          <h3><span>{number:02}</span><a href="{escape(guide)}">{escape(doc['title_en' if en else 'title'])}</a></h3>
-          {context}
-          <div class="lecture-actions">
-            <a class="lecture-primary" href="{escape(guide)}">{'Lab guide' if en else '실습 안내'} →</a>
-            <a class="lecture-secondary" href="{escape(prefix + doc['href'])}" hreflang="ko" target="_blank" rel="noopener">{'Korean PDF' if en else '강의 노트 PDF'} ↗</a>
-            <a class="lecture-secondary" href="{escape(prefix + doc['study_href'])}resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a>
-            <a class="lecture-secondary" href="{escape(reader)}">{'Read &amp; annotate' if en else '필기하며 읽기'} →</a>
-            <a class="lecture-secondary" href="{escape(exercise)}">{'Original exercise' if en else '문제 원문'} · <time datetime="{escape(issue['date'])}">{escape(issue['date'])}</time> →</a>
-          </div></li>'''))
-    return f'''<section id="dqe" class="lecture-card lecture-featured" aria-labelledby="dqe-title">
-      <div class="lecture-meta"><span class="lecture-format">Daily Quantum Exercise</span></div>
-      <h2 id="dqe-title">{'DQE Labs' if en else 'DQE 실습'}</h2>
-      <p class="lecture-summary">{'Choose a field or follow a method across industries. Each issue includes its own PDF and two Korean notebooks.' if en else '분야를 펼치거나 태그를 눌러 여러 산업에서 같은 기법을 어떻게 쓰는지 비교하세요. 각 호에서 강의 PDF와 학생용·해설용 노트북을 따로 받을 수 있습니다.'}</p>
+          <h3><span>{number:02}</span><a href="{escape(guide)}">{escape(title)}</a></h3>
+          <div class="dq-info">{context}<time datetime="{date}">{date}</time></div>
+          <div class="lecture-actions dq-links">{links}</div></li>'''))
+    latest = escape(max(doc["date"] for doc in labs))
+    summary = ("Plan delivery routes and compare catalyst reaction rates. Use Qmod to check the calculations behind each decision."
+               if en else "배송 경로를 짜고 촉매의 반응 속도를 비교합니다. 각 문제에서 양자 알고리즘이 맡는 계산을 Qmod로 확인해 보세요.")
+    facts = (f"{len(units)} labs · Korean PDFs &amp; notebooks" if en else f"{len(units)}회차 · PDF와 노트북은 한국어")
+    return f'''<section id="dqe" class="lecture-card lecture-featured lecture-series" aria-labelledby="dqe-title">
+      <details class="lecture-series-disclosure"><summary>
+        <div class="lecture-meta"><span class="lecture-format">Daily Quantum Exercise</span><span>{'EN / KO' if en else '한영 웹판'}</span><time datetime="{latest}">{latest}</time></div>
+        <h2 id="dqe-title">{'DQE Labs' if en else 'DQE 실습 시리즈'}</h2>
+        <p class="lecture-summary">{summary}</p>
+        <div class="lecture-series-summary"><span class="lecture-facts">{facts}</span>{lecture_series_toggle(en)}</div>
+      </summary>
       {dqe_directory(units, language, prefix=prefix if deferred else None)}
+      </details>
     </section>'''
 
 
@@ -969,7 +992,9 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
           {stats}<div class="lecture-actions">{actions}</div>{quick_links}
           {render_lecture_supplements(doc.get('study_supplements', []), prefix, language)}
         </article>''')
+    dqe_style = ""
     if labs:
+        dqe_style = "<style>" + Path(__file__).with_name("dqe_shelf.css").read_text(encoding="utf-8") + "</style>"
         cards.insert(0, render_dqe_labs(labs, documents, prefix, language, deferred=True))
     if not cards:
         cards.append('<p class="lecture-empty">' + ("Lecture notes will appear here when a series is published." if en else "새 렉처 시리즈가 발행되면 이곳에서 공부를 시작할 수 있습니다.") + '</p>')
@@ -983,6 +1008,7 @@ def render_lectures(documents: list[dict], base_url: str, language: str = "ko") 
       <meta property="og:type" content="website"><meta property="og:title" content="{title}">
       <meta property="og:description" content="{description}"><meta property="og:url" content="{canonical}">
       <link rel="stylesheet" href="{prefix}assets/site.css?v={SITE_STYLES_VERSION}"><link rel="stylesheet" href="{prefix}assets/archive.css?v={LIBRARY_ASSET_VERSION}">
+      {dqe_style}
   {search_head(prefix)}
       </head><body class="lectures-page">
       <header class="site-header">

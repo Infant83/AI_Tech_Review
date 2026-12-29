@@ -143,14 +143,18 @@ def controls(rows, language):
     <p class="dq-note">{'Tags identify the methods and models in the original problems. The Qmod labs check selected steps on simulated inputs. They do not measure hardware performance.' if en else '기법·모형 태그는 원문에서 다룬 내용을 가리킵니다. Qmod 실습은 예제의 일부 계산을 검산합니다. 실제 양자 장비의 성능은 측정하지 않았습니다.'}</p>"""
 
 
-def date_groups(rows):
+def date_groups(rows, *, shelf=False):
     dated = []
     for start in range(0, len(rows), 8):
         stop = min(start + 8, len(rows))
         dates = rows[start][0][:10] + " – " + rows[stop - 1][0][:10]
-        marker = " open" if not start else ""
+        marker = " open" if not shelf and not start else ""
         units = "".join(unit for _, unit in rows[start:stop])
-        dated.append(f'<details id="part{start+1}"{marker}><summary><strong>{start+1:02}–{stop:02}</strong>　{dates}</summary>'
+        heading = f'<strong>{start+1:02}–{stop:02}</strong>　{dates}'
+        if shelf:
+            heading = (f'<strong>{start+1:02}–{stop:02}</strong><span>{dates}</span>'
+                       '<span class="series-chevron" aria-hidden="true"></span>')
+        dated.append(f'<details id="part{start+1}"{marker}><summary>{heading}</summary>'
                      f'<ol class="lecture-units" start="{start+1}">{units}</ol></details>')
     return f'<div class="dq-dates">{"".join(dated)}</div>'
 
@@ -169,7 +173,7 @@ const template = document.createElement('template')
 template.innerHTML = {json.dumps(shell, ensure_ascii=False)}
 rows.forEach((row, i) => {{
   const node = row.querySelector('.lecture-unit-meta')
-  node.insertAdjacentHTML('afterend', notes[i])
+  row.querySelector('.dq-info').insertAdjacentHTML('afterend', notes[i])
   node.remove()
 }})
 root.prepend(template.content)
@@ -181,7 +185,7 @@ initDirectory(root)
 
 
 def directory(rows, language, *, prefix=None):
-    dates = date_groups(rows)
+    dates = date_groups(rows, shelf=prefix is not None)
     if prefix is None:
         script = (HERE/'dqe_directory.js').read_text(encoding="utf-8")
         return (f'<div class="dq-directory">{controls(rows, language)}'
@@ -196,23 +200,12 @@ def directory(rows, language, *, prefix=None):
         if count:
             buttons.append(f'<a class="lecture-primary" href="#dqe/field={key}">{escape(label[en])} ({count})</a>')
     return f"""<div class="dq-directory">
-      <div class="dq-launch" hidden>
+      {dates}
+      <details class="dq-launch" hidden>
+        <summary><strong>{'Find by field or method' if en else '분야·기법별로 찾기'}</strong><span class="series-chevron" aria-hidden="true"></span></summary>
         <div class="lecture-actions">{''.join(buttons)}
           <a class="lecture-primary" href="#dqe/all">{'All fields &amp; tags' if en else '전체 분야와 태그'} →</a></div>
-        <p role="status" hidden>{'Could not load the filters. The links below remain available.' if en else '태그를 불러오지 못했습니다. 아래 날짜순 링크를 이용하세요.'}</p>
-      </div>
-      {dates}
-      <script>
-      (()=>{{
-        const launch=document.querySelector('#dqe .dq-launch')
-        launch.hidden=false
-        function open() {{
-          if(!location.hash.startsWith('#dqe/')) return
-          window.removeEventListener('hashchange',open)
-          import('{src}').catch(()=>{{launch.querySelector('p').hidden=false}})
-        }}
-        window.addEventListener('hashchange',open)
-        open()
-      }})()
-      </script>
+        <p role="status" hidden>{'Could not load the filters. Use the date groups above.' if en else '태그를 불러오지 못했습니다. 위의 회차별 링크를 이용하세요.'}</p>
+      </details>
+      <script data-fields="{src}">{(HERE/'dqe_shelf.js').read_text(encoding="utf-8")}</script>
     </div>"""
