@@ -4,7 +4,7 @@
 
 [개발 운영 정책](../DEVELOPMENT_OPERATIONS_POLICY.md)과 [개발 계획](../DEVELOPMENT_ROADMAP.md)에 따라 피드백·개발 과제·검증·운영 관찰을 연결한다. 현재 운영 주기와 과제별 착수·검토 목표는 [일정표](SCHEDULE.md)에서 관리하고, 일감의 schedule 필드는 그 참조와 다음 예정 시각만 연결한다. 이 폴더의 기록은 대화가 바뀌어도 이어서 사용할 공용 업무 기억이다. 기록을 만들었다고 구현·예약 실행·배포가 완료되는 것은 아니다.
 
-현재 인계는 [12/29 정오 실행](runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md), [검색 P1](issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)·[호스팅·보존](issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json)·[CI](issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json)에 있다. 실제공개12ef의 정적 검색을 인수했고 원Node-local 시제품·Workers 읽기 조사와 분리했다. 고정10질의 cold58,716B/next26,649B와 전체파일414,926B·frozen S99,983B는 다른 단위다. 선택HTTPS68파일/3질의 Node 연동, 새 실패→표식 수정→정상 게재 사슬과 별도 API/메일 cursor를 확인했다. 원13 정식·Admin 목표를 실제 재평가했고 다음18:30/정식12/30·주간/기존월간1/1로 잇는다. 임의질의100k·브라우저/기기·준비 영문 전체fit·실효quota는 미완료다.
+현재 인계는 [12/29 저녁 실행](runs/20261229T092552Z-e0e4fdd9-72cf-4c88-981d-d1234fb1155b.md), [검색P1](issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json)·[호스팅](issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json)·[CI](issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json)에 있다. 새3d2 정상4jobs/실제Pages·HTTPS와 선택Chrome 검색의10→20·언어/범위·로컬 hash/지연 fixture를 인수했다. 검색어 없는 기본범위 진입의 focus 전무요청·focus시미리읽기를구분하며 수치예산/검사코드를바꾸지 않았다. 새3d2 gzip·전체oracle·실기기·영문누적fit·실효quota는 미확인이다. 원13정식은 정오근거재사용, 다음05:30/정식12/30·주간/기존월간1/1이다.
 
 ## 기록 위치
 
