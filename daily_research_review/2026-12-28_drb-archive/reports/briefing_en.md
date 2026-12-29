@@ -1,0 +1,17 @@
+Which signal peaks first after scattering, the one from a single photon or the one from two photons detected together? Tomm and colleagues sent weak pulses of light into a cavity containing a quantum dot. The single-photon signal peaked about 144 picoseconds late. The peak in two-photon coincidences arrived with a delay of only about 66 picoseconds. The same device responded differently depending on how many photons it encountered.<span class="citation">[<a href="#ref-2">2</a>]</span>
+
+That sensitivity poses a dilemma for anyone trying to flip a sign in a quantum state only when two photons meet. A two-level emitter cannot absorb a second photon while it is excited. That property can give two photons an extra phase beyond the sum of the phases they acquire separately. But if the pulse shape gives away whether the photons travelled together, the paths can no longer interfere exactly as intended when they recombine.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+Pettersson and colleagues took up this problem in a design for a controlled-Z (CZ) gate. Each photon has two possible paths, labelled 0 and 1. The two paths labelled 1 meet at a balanced beam splitter. When indistinguishable photons arrive simultaneously from opposite inputs, they leave together through the same output. The aim is to add half a cycle of phase only when the two share a path. In a superposition of all four path combinations, only the amplitude for 11 should change sign.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+The team built up that phase in small steps by sending the light back to the same emitter. Between encounters, one optical operation changes arrival time according to frequency, and another changes phase according to arrival time. Together they help the pulse retain a Gaussian shape in time. For 17 scattering events, the team calculated a gate fidelity of about 75% without this arrangement and 99.2% with it. The researchers optimized settings including pulse bandwidth and detuning from the emitter resonance for each scattering count.<span class="citation">[<a href="#ref-1">1</a>]</span>
+
+Five encounters already gave a calculated fidelity of about 96%. How many photon pairs would survive another twelve passes in a real device? Counting both the pairs sent in and the pairs detected over a fixed time would help put a cost on that finer phase control.
+
+## References
+
+<ol class="reference-list"><li id="ref-1">L. A. Pettersson, V. R. Christiansen, K. Mølmer, and A. S. Sørensen, <a href="https://doi.org/10.1103/szts-rbjy">High fidelity photon-photon gates by scattering off a two-level quantum emitter</a>, Phys. Rev. Lett. <strong>137</strong>, 273802 (2026).</li><li id="ref-2">N. Tomm, S. Mahmoodian, N. O. Antoniadis, R. Schott, S. R. Valentin, A. D. Wieck, A. Ludwig, A. Javadi, and R. J. Warburton, <a href="https://doi.org/10.1038/s41567-023-01997-6">Photon bound state dynamics from a single artificial atom</a>, Nat. Phys. <strong>19</strong>, 857 (2023).</li></ol>
+
+## Writing and verification
+
+The editorial team (AEDAUT) checked the published abstract of [1] against Figs. 1–3 and Supplement I.4 in the [author version](https://arxiv.org/html/2603.10805v1). The earlier [experiment](https://arxiv.org/abs/2205.03309v1) in [2] illustrates photon-number-dependent delay. The final comparison is our proposal. The journal supplement was inaccessible. We did not reproduce the calculations or obtain a separate human review. {{AI_MODEL_DISCLOSURE}}
