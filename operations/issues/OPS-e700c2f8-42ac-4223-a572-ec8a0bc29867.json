@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 136,
+  "record_version": 137,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-12-28T21:11:36.082363+00:00",
+  "updated_at": "2026-12-29T04:47:38.722312+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -137,7 +137,7 @@
     }
   },
   "verification": {
-    "status": "ACTUAL_DAWN29_ISOLATED_HTTP_SOURCE_ONLY_NOT_WORKERS_OR_CAPACITY_ACCEPTANCE",
+    "status": "ACTUAL_MIDDAY29_EXISTING_STATIC_INDEX_PUBLIC_INTAKE_AND_DOCUMENT_RECONCILIATION",
     "checks": [
       "최초 점검: 최근 메일 4통 재검색 결과 동일·다음 페이지 없음",
       "최초 점검: 독립 Actions 조사: 실패 attempt 4건과 메일 4건 일치, 관련 내용의 후속 성공·현재 공개 계보 확인",
@@ -4766,84 +4766,111 @@
       "next_formal13_at": "2026-12-29T13:30:00+09:00",
       "weekly_existing_monthly_next": "2027-01-01T13:30:00+09:00",
       "previous_verification_header_status": "ACTUAL_EVENING28_BADGE_SOURCE_ONLY_AND_MIDDAY_FORMAL_ADMISSION_NOT_PUBLIC_CAPACITY_RECOVERY"
+    },
+    "current_public_intake": {
+      "run_reference": "operations/runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md",
+      "new_failed_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52408186029",
+      "cause": "Indexed-only loader keys incorrectly included in immutable generic-v7 stamp contract; default-v7 test failed before deploy.",
+      "fix_revision": "3aedd475f966c2bb00b782e4d280feba6d093b11",
+      "same_source_rerun": false,
+      "later_success_runs": [
+        "https://github.com/Infant83/AI_Tech_Review/actions/runs/52411705675",
+        "https://github.com/Infant83/AI_Tech_Review/actions/runs/52416372391",
+        "https://github.com/Infant83/AI_Tech_Review/actions/runs/52430433997"
+      ],
+      "original_failure_retained": true,
+      "new_unresolved_failure": false,
+      "original_N_and_DQB_same_input_recovery": "UNKNOWN",
+      "budget": {
+        "records": 294,
+        "audited_fixed_queries": 10,
+        "max_sample_cold_gzip_bytes": 58716,
+        "max_sample_next_gzip_bytes": 26649,
+        "max_segment_gzip_bytes": 12413,
+        "all_files_gzip_bytes": 414926,
+        "measurement_scope": "Fixed-query deferred first/next-page resources, not complete corpus or arbitrary-query upper bound."
+      },
+      "recovery_copies_observed": 3,
+      "public_revision": "12ef932c98f3013857bcd13f23cf03afdc058798"
     }
   },
   "monitoring_baseline": {
-    "last_successful_mail_check_at": "2026-12-28T20:35:34.819Z",
-    "last_successful_actions_check_at": "2026-12-28T20:32:12.472401Z",
+    "last_successful_mail_check_at": "2026-12-29T04:33:36.000Z",
+    "last_successful_actions_check_at": "2026-12-29T04:34:55.773343Z",
     "mail_window": {
-      "after_epoch": 1797625870,
-      "before_epoch": 1797827439,
-      "after": "2026-12-18T20:31:10Z",
-      "before": "2026-12-21T04:30:39.000Z",
-      "count": 1,
-      "completed_at": "2026-12-21T04:30:41.313Z"
-    },
-    "actions_window": {
-      "coverage_start": "2026-12-19T09:32:40Z",
-      "coverage_upper": "2026-12-21T20:30:17Z",
-      "completed_at": "2026-12-21T20:30:18.135750Z",
-      "rows": 18,
+      "coverage_start": "2026-12-26T20:35:34.000Z",
+      "coverage_upper": "2026-12-29T04:32:35.000Z",
+      "after_epoch": 1798317334,
+      "before_epoch": 1798518755,
+      "completed_BY": "2026-12-29T04:33:36.000Z",
+      "count": 3,
+      "body_reads": 3,
       "pages": 1,
       "end_reached": true,
-      "prior_exact_reused": 15,
-      "new_failed": 0,
-      "active_count": 0,
-      "new_normals": 2,
-      "old_evening_source_CI_reconciled": 1,
-      "remote_main_checked_at": "2026-12-21T20:30:19.819862Z",
-      "scope": "FullAPI overlap/end is distinct from selected sourceCI/jobs/ZIP clocks."
+      "scope": "in:anywhere, verified GitHub senders and repository, no unread restriction; message IDs/account/body not recorded publicly."
     },
-    "mail_notification_count": 2,
-    "unique_mail_linked_runs": 2,
-    "failed_attempt_count": 4,
+    "actions_window": {
+      "coverage_start": "2026-12-26T20:32:12Z",
+      "coverage_upper": "2026-12-29T04:34:51Z",
+      "completed_at": "2026-12-29T04:34:55.773343Z",
+      "rows": 12,
+      "pages": 1,
+      "end_reached": true,
+      "prior_exact_reused": 7,
+      "new_or_changed_attempt_jobs": 5,
+      "new_failed_attempts": 1,
+      "new_unproved_failures_after_followup": 0,
+      "scope": "Complete fixed-window metadata/attempt-job sweep. Later selected failure/validation reports do not advance this cursor."
+    },
+    "mail_notification_count": 3,
+    "unique_mail_linked_runs": 3,
+    "failed_attempt_count": 3,
     "unresolved_mail_linked_runs": [
       "45532017728"
     ],
-    "live_source_revision": "3edd0d2364d699a25ef21fc188e66e2ce3022605",
-    "run_reference": "operations/runs/20261228T093415Z-9a8f8c23-6ec6-4e50-a178-8d8ec593a7ee.md",
+    "live_source_revision": "12ef932c98f3013857bcd13f23cf03afdc058798",
+    "run_reference": "operations/runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md",
     "supplemental_actions_check_at": "2026-12-07T05:17:34.864898Z",
     "supplemental_in_progress_runs": [],
-    "last_full_actions_check_at": "2026-12-28T20:32:12.472401Z",
+    "last_full_actions_check_at": "2026-12-29T04:34:55.773343Z",
     "supplemental_successful_runs": [],
     "supplemental_scope": "Exact9a6 selected originalCI failure: build/deploy/notify/package success, retention incomplete_metadata4vs3 refusal beforedelete. Separate content/guarded retention maintenance facts do not rewrite original conclusion or fullAPI/mail clocks.",
     "historical_supplemental_fields_precede_current_full_check": true,
     "full_api_checkpoint_excludes_later_concurrent_DRB": false,
     "historical_resolved_failed_attempt_count": 1,
-    "new_unique_mail_linked_runs": 0,
-    "new_mail_notification_count": 0,
-    "last_successful_new_normal_jobs_check_at": "2026-12-19T04:31:19.276363Z",
+    "new_unique_mail_linked_runs": 1,
+    "new_mail_notification_count": 1,
+    "last_successful_new_normal_jobs_check_at": "2026-12-29T04:34:55.344111Z",
     "last_successful_known_failure_jobs_check_at": "2026-12-19T05:20:27Z",
     "current_mail_linked_runs": [
-      "50320730495",
-      "50295626453"
+      "52408186029",
+      "52271816191",
+      "52267644042"
     ],
-    "current_mail_unresolved_after_followup": [
-      "50320730495"
-    ],
+    "current_mail_unresolved_after_followup": [],
     "unresolved_mail_linked_runs_scope": "Historical originalDQB45532017728 sameinputrecovery remainsunconfirmed, freshmetadata20:29:56.843127Z unchanged. CurrentnewDRB503207 retention/provider followup is separately scoped; originalfailedattempts remainfailed.",
-    "remote_main_revision": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
+    "remote_main_revision": "12ef932c98f3013857bcd13f23cf03afdc058798",
     "selected_delivery_jobs_evidence_captured_at": "2026-11-28T10:27:25.069581Z",
     "selected_delivery_run_recovery_checked_at": "2026-11-28T10:29:54.849890Z",
-    "failed_attempt_count_scope": "Retained historical four-failure counter, not current16 runs/2new failedattempts/2mail notices or an all-time count.",
+    "failed_attempt_count_scope": "Three failed first-attempt rows in the current12-run window:two previously reconciled notice chains and new4a2a corrected by direct-child3aedd. Original conclusions retained; originalN/DQB outside-window uncertainty is separate.",
     "selected_current_likes_delivery_checked_at": "2026-11-29T00:25:32.754629+00:00",
     "selected_current_likes_delivery_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46205338903",
     "selected_delivery_scope": "Historical likes/workspace/early source observations remain separate from the current full Actions/mail query.",
-    "live_source_revision_checked_at": "2026-12-19T05:49:45.365310Z",
-    "live_source_scope": "Parent actualpublic3edd and saved L035 publisher completion, plus direct exact normalCI proof. Separate feature source233 remains nonmain pending selectedCI.",
-    "mail_overlap_start": "2026-12-26T10:41:27.000Z",
-    "mail_query_end": "2026-12-28T20:30:02.000Z",
-    "actions_overlap_start": "2026-12-26T09:35:29Z",
-    "actions_overlap_scope": "PreviousAPI09:36:23Z minus48h;16rows/onepage/end,12exact reuse+4new normal attempts (2failed/2success). Failedattempt jobs/logs inspected separately; later successful sources classified using saved publisher records.",
+    "live_source_revision_checked_at": "2026-12-29T04:33:34.099792+00:00",
+    "live_source_scope": "Parent actual HTTPS12ef intake04:33:34.099792+00:00 and68-selected-file followup04:38:17.021Z; existing static-index publication, not a new ADOPT sourceCI/product deployment.",
+    "mail_overlap_start": "2026-12-26T20:35:34.000Z",
+    "mail_query_end": "2026-12-29T04:32:35.000Z",
+    "actions_overlap_start": "2026-12-26T20:32:12Z",
+    "actions_overlap_scope": "Previous full completion2026-12-28T20:32:12.472401Z minus48h; all12 rows/pages ended through04:34:51Z. Attempt/jobs sweep completed04:34:55.773343Z, separate from subsequent selected report reads.",
     "mail_pages": 1,
     "mail_end_reached": true,
     "actions_pages": 1,
     "actions_end_reached": true,
-    "overlap_run_count": 16,
-    "new_or_changed_attempt_count": 1,
+    "overlap_run_count": 12,
+    "new_or_changed_attempt_count": 5,
     "active_run_count": 0,
     "new_unresolved_failure_count": 0,
-    "remote_main_checked_at": "2026-12-22T05:13:13.694392+00:00",
+    "remote_main_checked_at": "2026-12-29T04:34:53.540588Z",
     "selected_workspace_delivery_checked_at": "2026-11-29T10:15:46.342981+00:00",
     "selected_workspace_delivery_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46250582496",
     "historical_20261129_13_30_query_details": {
@@ -4856,8 +4883,8 @@
       "remote_main_checked_at": "2026-11-29T04:35:51.047598Z",
       "last_successful_known_failure_jobs_check_at": "2026-11-29T04:35:50.679799Z"
     },
-    "last_successful_new_or_changed_jobs_check_at": "2026-12-19T05:49:52.616053Z",
-    "last_successful_new_normal_jobs_check_scope": "Direct selected new normal3edd run50419406799 attempt1/fourjobs/required14 checked04:31:19Z; exactsmallZIP/source checked04:31:21Z. No repeated oldfailedjobs/logs or source body/browser test.",
+    "last_successful_new_or_changed_jobs_check_at": "2026-12-29T04:34:55.773011Z",
+    "last_successful_new_normal_jobs_check_scope": "Latest12ef required16, actual Pages and four jobs successful;3aedd/643a corrective normals also passed.66d jobsuccess is not actual deployment.",
     "historical_20261129_18_30_query_details": {
       "last_successful_mail_check_at": "2026-11-29T09:32:57.671Z",
       "last_successful_actions_check_at": "2026-11-29T09:32:56.734580Z",
@@ -5044,7 +5071,7 @@
       "last_successful_new_normal_jobs_check_scope": "현재새23dd/a10/62b정상각네작업·critical단계메타데이터만확인;원DQBjobs시각별도유지/원시로그·재실행0",
       "mail_pages": 1
     },
-    "mail_pages_scope": "One in:anywhere GitHub sender/repository page/end;2official failure bodies and publicrun links verified, unread not required.",
+    "mail_pages_scope": "One bounded in:anywhere page/end;3bodies read and bound. No unread filter or mailbox state change.",
     "final_official_repo_query_pages": 1,
     "aggregate_diagnostic_search_pages": null,
     "all_diagnostic_queries_end_reached": null,
@@ -5053,8 +5080,8 @@
       "live_source_revision_checked_at": "2026-12-05T04:34:19.213882Z",
       "live_source_scope": "2998e79b raw3 HTTPS metadata의 안정성/source 및 동결 baseline만 확인; 새 후보 공개 완료·전체PDF 다운로드·실기기 관찰 아님"
     },
-    "last_successful_recent_run_list_check_at": "2026-12-28T20:32:12.472401Z",
-    "recent_run_list_scope": "16rows/onepage/end,12exact metadata reused+4new. Outsidewindow4553 metadata only refreshed; oldDQB jobs/logs not reread.",
+    "last_successful_recent_run_list_check_at": "2026-12-29T04:34:55.773343Z",
+    "recent_run_list_scope": "Current12 rows/1page/end,7exact receipts reused and5changed/new attempts inspected;3actual corrective publications,1predeployment unit failure,1stale-main actual-deploy skip.",
     "current_mail_search_pages": 1,
     "current_mail_search_pages_end": true,
     "current_Google_mail_new": null,
@@ -5076,9 +5103,9 @@
       "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
       "pointer": "/monitoring_baseline"
     },
-    "mail_checkpoint_time_scope": "Full API upper 2026-12-28T09:35:29Z; actual completion 2026-12-28T09:35:30.595041Z. All-state mail upper 2026-12-28T10:40:44Z; conservative completed_BY 2026-12-28T10:41:27.749133+00:00. Selected source CI and HTTPS checks do not advance full cursors; older nested windows remain dated evidence.",
+    "mail_checkpoint_time_scope": "Current coverage12/26 20:35:34Z to12/29 04:32:35Z; completed_BY04:33:36Z is a one-second conservative upper bound. Selected CI/report times do not advance it.",
     "aggregate_mail_search_pages": 1,
-    "live_search_asset_bytes_checked_at": "2026-12-18T04:31:36.047095Z",
+    "live_search_asset_bytes_checked_at": "2026-12-29T04:39:02.090660Z",
     "supplemental_failed_runs": [
       "47753421095"
     ],
@@ -5088,24 +5115,24 @@
     ],
     "supplemental_unresolved_after_followup": [],
     "supplemental_failure_resolution_scope": "OriginalCI stays failure; independent public content, existing guardedkeep3 manual maintenance and postcheck resolved the observed retention follow-up. Reuse this receipt for later matching alert; no rerun/re-notification.",
-    "mail_notification_count_scope": "Current2new officialfailure notices/publicURLs reconciled. L034 fixture correction and DRB protectedretention refusal/currenthealthy3copies have distinct followups.",
+    "mail_notification_count_scope": "Current bounded window3known/new notices,3body reads:two prior notices reconfirmed plus new4a2a notice1. New notice followed to direct-child fix and actual corrective deployment; no mailbox mutations.",
     "full_API_supplemental_scope_completed_at": "2026-12-18T09:35:14.509298Z",
-    "full_API_completion_time_scope": "Full API upper 2026-12-28T20:32:11Z; actual full completion 2026-12-28T20:32:12.472401Z. All-state mail upper 2026-12-28T20:30:02.000Z; conservative completed_BY 2026-12-28T20:35:34.819Z. The later exact selected-source CI and source-main/HTTPS proofs do not advance either full cursor; older nested windows remain dated evidence.",
+    "full_API_completion_time_scope": "Full metadata/attempt sweep04:34:55.773343Z; mail conservativecompleted_BY04:33:36Z; selected12ef small report04:39:02.090660Z and extra sample/profile projection04:40:52.204155Z are separate.",
     "known_reconciled_retention_failure_runs": [
       "47753421095",
       "47871183030"
     ],
-    "mail_query_end_scope": "ElapsedGitHub cutoff20:29:30Z/receipt20:33:19Z; two bodies checked, no GSCmail/Console query.",
-    "full_API_metadata_scope_completed_at": "2026-12-18T20:29:56.843370Z",
+    "mail_query_end_scope": "Current query before1798518755=2026-12-29T04:32:35Z; completed_BY04:33:36Z is not added mailbox coverage.",
+    "full_API_metadata_scope_completed_at": "2026-12-29T04:34:55.773343Z",
     "own_candidate_CI_scope_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
-    "routine_counts_scope": "04:27:46Z fullquery13 rows/end with0active then. Later ownfeature50447258666 status05:13:29Z in_progress is a separate selected checkpoint.",
+    "routine_counts_scope": "Current12API rows,7exact receipts reused,5attempts inspected;mail3/body3. New4a2a failure reconciled to direct-child3aedd and later actual normal deployments.66d actual Pages skip is not a complete publication.",
     "GSC_last_successful_search_at": "2026-12-18T04:36:53.590Z",
     "own_candidate_CI_completed_check_at": "2026-12-18T09:34:50.434961Z",
-    "new_or_changed_attempt_count_scope": "13-row full Actions delta contains12reused +1new normal3edd. Later selectedfeature233 in_progress is separately scoped, not part of04:27 fullwindow.",
+    "new_or_changed_attempt_count_scope": "Five attempts:66d stale-main actual-deploy skip;4a2a predeployment unit-test failure;3aedd/643a/12ef each required16 and actual Pages/four jobs success. Earlier exact receipts reused.",
     "current_retention_followup_reference": "operations/runs/20261219T042613Z-a94a63a8-f4ab-4cad-8b48-40c6c6d3bfe9.md",
-    "selected_current_normal_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/50827859854",
-    "selected_current_normal_source": "0147295cfff2e3ce44d27339cec78be0dd2e7832",
-    "clock_scope": "Full API upper 2026-12-28T20:32:11Z; actual full completion 2026-12-28T20:32:12.472401Z. All-state mail upper 2026-12-28T20:30:02.000Z; conservative completed_BY 2026-12-28T20:35:34.819Z. The later exact selected-source CI and source-main/HTTPS proofs do not advance either full cursor; older nested windows remain dated evidence.",
+    "selected_current_normal_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52430433997",
+    "selected_current_normal_source": "12ef932c98f3013857bcd13f23cf03afdc058798",
+    "clock_scope": "API coverage upper04:34:51Z/full completion04:34:55.773343Z; mail coverage upper04:32:35Z/conservative completed_BY04:33:36Z. Current doc intake does not add a new sourceCI or product deployment.",
     "supplemental_own_candidate_reference": "operations/runs/20261218T093343Z-d63fb9f1-23d5-4fa7-b75e-e7f21fa384b3.md",
     "previous_current_scope_reference_20261214_evening": {
       "revision": "0dad20c911da5c2ef5715dd50b641730278d11f2",
@@ -5121,11 +5148,11 @@
     },
     "own_candidate_CI_status": "IN_PROGRESS",
     "GSC_clock_scope": "No GSC query thisdawn. Last selectedGSC mail0/end04:36:53.590Z retained; not completeGooglecoverage/Console/liveURL/index result.",
-    "full_API_metadata_clock_scope": "Full API upper 2026-12-28T20:32:11Z; actual full completion 2026-12-28T20:32:12.472401Z. All-state mail upper 2026-12-28T20:30:02.000Z; conservative completed_BY 2026-12-28T20:35:34.819Z. The later exact selected-source CI and source-main/HTTPS proofs do not advance either full cursor; older nested windows remain dated evidence.",
-    "normal_CI_jobs_scope": "Current21bf/503386 and corrective797b/502979 fourjob success/HTTPS from saved publisherrecords. No newADOPT normalZIP/PDF/browser verification; originalDRB76e remainsfailed, sameinput recovery unconfirmed.",
+    "full_API_metadata_clock_scope": "Current fixed window through04:34:51Z complete04:34:55.773343Z,12rows/1page/end. Later selected failed-log/report observations are separate.",
+    "normal_CI_jobs_scope": "Current12ef/52430433997 required16 and all four jobs passed; actual Deploy the verified Pages artifact step succeeded.4a2a remains failed,66d actual deployment/recovery/notify skipped.",
     "own_candidate_CI_completed_clock_scope": "Selected18982671 completion first checked09:34:50Z/ZIP09:35:14Z in evening. Provider run updated04:56:37Z; midday04:54 pending checkpoint stays immutable in ed714 priorreference.",
-    "unique_mail_linked_runs_scope": "Current2official notices link2publicrun IDs; L034 correction complete, originalDRB providerrootcause/sameinput recovery unresolved despite currenthealthy retention. Historical oldDQB outsidewindow is separate.",
-    "remote_main_scope": "Actual exact source-only main adoption; final record revision belongs to containing record commit.",
+    "unique_mail_linked_runs_scope": "Current3public run IDs are52408186029/52271816191/52267644042. Currentmail3 differs from API12. OriginalN/DQB same-input uncertainty stays separate.",
+    "remote_main_scope": "Current routine REST main12ef observed04:34:53.540588Z. This document intake has not yet been committed/pushed by that observation; selected source/deployment history remains distinct.",
     "previous_current_reference_20261215": {
       "revision": "34f67c61b5f473f40cb1e04164efd37ec9f0e248",
       "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
@@ -5211,44 +5238,33 @@
       "run_reference": "operations/runs/20261215T093821Z-1e253618-72ae-4918-861c-b6b3e9f49fed.md"
     },
     "full_API_supplemental_scope": "Last own18982671 candidate terminal/ZIP09:34/09:35 completed proof retained, not repeated. Newfailure triage has separate20:30/20:34 clocks.",
-    "new_unresolved_failure_count_scope": "Zero newly observed unresolved failures in the current full API window. Original DRB/DQB cause and same-input recovery followups remain unconfirmed; selected B1 exact CI success does not resolve them.",
+    "new_unresolved_failure_count_scope": "No new unproved CI failure after exact4a2a-to-3aedd/643a/12ef followup. Original N/DQB same-input recovery remains unconfirmed, not inferred from unrelated success.",
     "current_retention_followup_scope": "Current3edd/21bf/76e3unexpired metadata sum2,893,301,678B. Original76e incomplete_metadata safe refusal/deletion0 remains failure; providercause/sameinputrecovery unknown. Known L034 directchild797b fixture proof reused.",
     "last_mail_visibility_attempt_recorded_at": "2026-12-18T20:33:19Z",
-    "current_mail_coverage_status": "complete_read_only_same_two_known_notice_bindings_reused",
+    "current_mail_coverage_status": "COMPLETE_READ_ONLY_RECONCILIATION",
     "current_mail_visibility": {
-      "status": "completed_read_only_two_new_failure_notices",
-      "query_bounds": {
-        "after": "2026-12-16T09:35:31Z",
-        "before": "2026-12-18T20:29:30Z",
-        "after_epoch": 1797413731,
-        "before_epoch": 1797625770,
-        "pages": 1,
-        "end_reached": true
-      },
-      "query_scope": "in:anywhere plus actualGitHub sender/publicrepository, unread not required.",
-      "messages_read": 2,
-      "matching_messages": 2,
-      "body_reads": 2,
+      "status": "COMPLETE_READ_ONLY_RECONCILIATION",
+      "coverage_start": "2026-12-26T20:35:34.000Z",
+      "coverage_upper": "2026-12-29T04:32:35.000Z",
+      "completed_BY": "2026-12-29T04:33:36.000Z",
+      "count": 3,
       "pages": 1,
       "end_reached": true,
-      "all_sender_repo_and_run_links_verified": true,
-      "public_run_URLs": [
-        "https://github.com/Infant83/AI_Tech_Review/actions/runs/50320730495",
-        "https://github.com/Infant83/AI_Tech_Review/actions/runs/50295626453"
-      ],
-      "public_run_ids": [
-        "50320730495",
-        "50295626453"
-      ],
-      "new_notice_run_ids_since_prior_success": 2,
-      "new_unresolved_current_notices": 1,
-      "last_successful_search_at": "2026-12-18T20:33:19Z",
-      "last_successful_body_reconciliation": "2026-12-18T20:33:19Z",
-      "mail_mutations": 0
+      "body_reads": 3,
+      "previous_known_notices_reconfirmed": 2,
+      "new_notice_public_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52408186029",
+      "new_unresolved_after_followup": 0,
+      "clock_provenance": {
+        "authoritative_clock_reported_after_reads": "2026-12-29T04:33:35Z",
+        "resolution_seconds": 1,
+        "completed_BY_is_conservative_upper_not_exact_timestamp": true
+      },
+      "mail_mutations": 0,
+      "scope": "Exact sender/repository/body/public-run bindings verified; no original messages, account addresses or private message IDs in public record."
     },
-    "current_mail_body_messages_read": 0,
-    "current_mail_notice_count_confirmed": 2,
-    "mail_window_scope": "All read states, repository/sender overlap 2026-12-26T10:41:27.000Z to 2026-12-28T20:30:02.000Z; one page/end, two immutable known body bindings reused, new bodies0/mutations0. Older nested windows remain dated.",
+    "current_mail_body_messages_read": 3,
+    "current_mail_notice_count_confirmed": 3,
+    "mail_window_scope": "Current successful epoch-bounded search scope; coverage upper04:32:35Z is distinct from conservative consumption completed_BY04:33:36Z.",
     "full_API_and_mail_scope": "FullAPI completed2026-12-26T04:38:47.025376Z/upper2026-12-26T04:38:46Z; mail upper2026-12-26T04:36:12.000Z/reported completion2026-12-26 04:36:32 UTC/conservative completed_BY2026-12-26T04:36:33.000Z. Selected source/CI/main/public checks do not advance these cursors; known original N is not rerun.",
     "full_API_metadata_clock_note": "16run completewindow metadata; no newnormalZIP. Originalfailedjob steps/safe refusal counts and directchildfixture correction linked, not blanketclosure from laterdifferent-input success.",
     "own_active_budget_report_candidate_20261218": {
@@ -5328,14 +5344,14 @@
     "source_main_checked_at": "2026-12-28T21:11:14.884358+00:00",
     "record_main_revision": "f5431d4c9b14405fa87689edf896455967772ce6",
     "record_main_checked_at": "2026-12-18T09:39:40.365108+00:00",
-    "last_successful_new_or_changed_jobs_check_scope": "Exact corrected nonmain0f/50449244458 attempt1 build+14 success; production3/Pages upload expectedskip. Small source-bound ZIP separately checked05:50:15Z. Original233 failed print proof retained and fixed by direct child.",
+    "last_successful_new_or_changed_jobs_check_scope": "New5attempts only; original N/DQB jobs and logs not replayed. The new4a2a failure minimal log and selected12ef report are later bounded followups.",
     "current_GSC_mail_query_performed_this_run": false,
     "own_candidate_validation_completed_check_at": "2026-12-18T09:35:14.509298Z",
     "last_successful_known_notice_body_reconciliation_at": "2026-12-19T05:46:16Z",
     "current_mail_corrected_fixture_runs": [
       "50295626453"
     ],
-    "new_failed_attempt_count": 0,
+    "new_failed_attempt_count": 1,
     "source_main_scope": "Actual dawn exact combined Admin source-only integration; current public unchanged, no site deployment/activation.",
     "record_main_scope": "Immutable prior baseline; new record revision is its containing commit, not a guessed self-reference.",
     "current_failure_followup_completed_at": "2026-12-18T20:34:18.252432Z",
@@ -5354,7 +5370,7 @@
       "normal_attempt": 1,
       "normal_profile": "main-four-binary-local-byte-v1"
     },
-    "live_search_asset_bytes_check_scope": "Retained last directnormal6f ZIP04:31:36 clock. That old packet does not measure new21bf; current21bf99374B comes from saved publishercompletion report with explicitsource.",
+    "live_search_asset_bytes_check_scope": "Exact12ef small report14674B/digest/CRC/five workflow members. active static-index10sample cold58716/next26649/segment12413, allfiles414926; pinnedS99983 is separate. Not all-query or complete-corpus100k proof.",
     "current_feature_candidate": {
       "run_reference": "operations/runs/20261222T042845Z-1ff99a8c-f508-4c60-aab3-0aa3332b817c.md",
       "source": "d08aad9d062fbdae1b3b7eb8a6f59df453b31d16",
@@ -5363,37 +5379,40 @@
       "P1_reference": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json"
     },
     "mail_reconciliation_completed_at": "2026-12-19T05:46:16Z",
-    "last_full_actions_coverage_end_at": "2026-12-28T20:32:11Z",
-    "current_public_source_revision": "f9fee9b14a3326fb979d38b226a20774ddfb06ec",
-    "last_full_mail_coverage_end_at": "2026-12-28T20:30:02.000Z",
+    "last_full_actions_coverage_end_at": "2026-12-29T04:34:51Z",
+    "current_public_source_revision": "12ef932c98f3013857bcd13f23cf03afdc058798",
+    "last_full_mail_coverage_end_at": "2026-12-29T04:32:35.000Z",
     "current_evening_20261220": {
       "run_reference": "operations/runs/20261220T093217Z-64d3dd63-db8a-42b5-94bf-601c753d0b7e.md",
       "verification_pointer": "/verification/evening_20261220",
       "selected_own_CI_separate_from_fullcoverage": true
     },
     "current_mail_search": {
-      "status": "PASS_READ_ONLY_ONE_KNOWN_SOURCE_CI_FAILURE_ALERT_RECONCILED",
-      "coverage_start": "2026-12-23T20:26:59.000Z",
-      "coverage_end": "2026-12-26T04:36:12.000Z",
-      "count": 1,
+      "status": "COMPLETE_READ_ONLY_RECONCILIATION",
+      "coverage_start": "2026-12-26T20:35:34.000Z",
+      "coverage_upper": "2026-12-29T04:32:35.000Z",
+      "completed_BY": "2026-12-29T04:33:36.000Z",
+      "count": 3,
       "pages": 1,
       "end_reached": true,
-      "mail_mutations": 0,
-      "result_clock_provenance": {
-        "query_started_clock_reported": "2026-12-26 04:36:12 UTC",
-        "result_completion_clock_reported": "2026-12-26 04:36:32 UTC",
-        "result_reconciled_completed_BY": "2026-12-26T04:36:33.000Z",
-        "completion_clock_resolution": "One second; completed_BY is a conservative upper bound, not exact completion timestamp",
-        "scope": "One-second reported result clock, conservative completed_BY04:36:33Z; mailbox coverage04:36:12Z and fullAPI upper04:38:46Z remain separate. Later selected source/CI/main/public checks do not advance either cursor."
+      "body_reads": 3,
+      "previous_known_notices_reconfirmed": 2,
+      "new_notice_public_run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52408186029",
+      "new_unresolved_after_followup": 0,
+      "clock_provenance": {
+        "authoritative_clock_reported_after_reads": "2026-12-29T04:33:35Z",
+        "resolution_seconds": 1,
+        "completed_BY_is_conservative_upper_not_exact_timestamp": true
       },
-      "known_original_N_alert": "Original51845986299/a1 eight stale legacy test contracts reconciled to new N2 exactCI/main; no original rerun/new unresolved/public impact/repeated notification."
+      "mail_mutations": 0,
+      "scope": "Exact sender/repository/body/public-run bindings verified; no original messages, account addresses or private message IDs in public record."
     },
     "current_dawn_20261221": {
       "run_reference": "operations/runs/20261220T202950Z-75a0f677-b4bf-4909-9830-9130736264ab.md",
       "verification_pointer": "/verification/dawn_20261221"
     },
-    "last_successful_mail_check_completed_by": "2026-12-28T20:35:34.819Z",
-    "last_successful_mail_check_completed_by_scope": "Full API upper 2026-12-28T20:32:11Z; actual full completion 2026-12-28T20:32:12.472401Z. All-state mail upper 2026-12-28T20:30:02.000Z; conservative completed_BY 2026-12-28T20:35:34.819Z. The later exact selected-source CI and source-main/HTTPS proofs do not advance either full cursor; older nested windows remain dated evidence.",
+    "last_successful_mail_check_completed_by": "2026-12-29T04:33:36.000Z",
+    "last_successful_mail_check_completed_by_scope": "Conservative upper bound, not an exact completion timestamp: authoritative clock after reads04:33:35Z has one-second resolution, completed_BY04:33:36Z.",
     "current_selected_feature_check": {
       "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/51249673690",
       "source": "1f5b52d84083313b3768d3f662ac73f8a1043a5e",
@@ -5428,7 +5447,7 @@
       "HTTPS_status": 200,
       "scope": "Same sealed public artifact before/after source-only main integration."
     },
-    "mail_success_clock_scope": "Full API upper 2026-12-28T20:32:11Z; actual full completion 2026-12-28T20:32:12.472401Z. All-state mail upper 2026-12-28T20:30:02.000Z; conservative completed_BY 2026-12-28T20:35:34.819Z. The later exact selected-source CI and source-main/HTTPS proofs do not advance either full cursor; older nested windows remain dated evidence.",
+    "mail_success_clock_scope": "completed_BY04:33:36Z from reported04:33:35Z+1second, not exact completion. Query coverage stops04:32:35Z.",
     "current_evening_20261222": {
       "run_reference": "operations/runs/20261222T093131Z-0a2c26a3-bb6e-45f6-b267-004869b9c0fd.md",
       "checked_scope": "Current read-only operations/support; no publication or activation.",
@@ -5866,11 +5885,9 @@
       "local_L041_candidate_not_public_CI_failure": true
     },
     "current_mail_completion_clock_provenance": {
-      "query_started_clock_reported": "2026-12-26 04:36:12 UTC",
-      "result_completion_clock_reported": "2026-12-26 04:36:32 UTC",
-      "result_reconciled_completed_BY": "2026-12-26T04:36:33.000Z",
-      "completion_clock_resolution": "One second; completed_BY is a conservative upper bound, not exact completion timestamp",
-      "scope": "One-second reported result clock, conservative completed_BY04:36:33Z; mailbox coverage04:36:12Z and fullAPI upper04:38:46Z remain separate. Later selected source/CI/main/public checks do not advance either cursor."
+      "authoritative_clock_reported_after_reads": "2026-12-29T04:33:35Z",
+      "resolution_seconds": 1,
+      "completed_BY_is_conservative_upper_not_exact_timestamp": true
     },
     "current_evening_20261225": {
       "run_reference": "operations/runs/20261225T092538Z-a4bc30de-12ce-4fe8-87ef-6430e22f8dfc.md",
@@ -6012,9 +6029,9 @@
     }
   },
   "observation": {
-    "status": "actual_dawn29_isolated_http_source_only_not_public_capacity_recovery",
-    "period": "2026-12-29 existing05:30 round; no new formal13/Admin/weekly/monthly completion",
-    "result": "원 oracle/request/page를 재사용한 Node-local 읽기 전용 HTTP 시제품을 네 소스 경로로 구현하고 정확ef212/52383021990 attempt1 검증 뒤 소스만 main에 통합했다. 로컬43군·독립 정적감수와 별도6경계(1재사용·5실행), 고정96f6의268행·16 matrix+27page/43HTTP를 확인했다. 최대page97,570B와 walk529,478B는 비압축 본문 합이며 원 gzip100k 전체수용 판정이 아니다. 새 DRB100,043B/+43B·DQE100,143B/+143B는 각각 소유자 보고값이고 고정 DQB와 합산하거나 새 전체fit으로 쓰지 않는다.",
+    "status": "CURRENT_FULL_API_MAIL_STATIC_INDEX_PUBLIC_INTAKE",
+    "period": "2026-12-29 13:30 existing planning round; current API/mail and selected reports have distinct clocks",
+    "result": "새4a2a 실패는3aedd의 표식 계약 수정과 후속3정상 게재로 연결했다. 원실패와 원N/구DQB 같은입력 복구 미확인은 보존한다.",
     "concurrent_drb_publication": {
       "checked_at": "2026-11-13T02:44:33.722384Z",
       "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43353879664",
@@ -6233,21 +6250,21 @@
       "replay": "not_printed"
     },
     "last_successful_checks": {
-      "mail_full_search_and_safe_metadata_reconciliation": "2026-12-19T20:31:34.129Z",
-      "mail_fresh_searches_completed": "2026-12-19T20:30:05.000Z",
-      "full_actions_created_window": "2026-12-19T20:30:27.671983Z",
+      "mail_full_search_and_safe_metadata_reconciliation": "2026-12-29T04:33:36.000Z",
+      "mail_fresh_searches_completed": "2026-12-29T04:33:36.000Z",
+      "full_actions_created_window": "2026-12-29T04:34:55.773343Z",
       "new_L024_jobs": "2026-12-03T09:31:59.683258Z",
       "new_DQB_jobs": "2026-12-03T09:32:00.365772Z",
       "new_translation_grouping_jobs": "2026-12-03T09:32:01.323397Z",
-      "active_states": "2026-12-18T20:29:55.884902Z",
-      "feedback": "2026-12-18T20:29:56.357009Z",
+      "active_states": "2026-12-29T04:34:52.452326Z",
+      "feedback": "2026-12-29T04:34:52.897778Z",
       "controls": "2026-12-18T20:29:56.843370Z",
       "secret_metadata": "2026-12-18T20:29:56.360547Z",
-      "known_original_DQB_run_metadata": "2026-12-18T20:29:56.843127Z",
+      "known_original_DQB_run_metadata": "2026-12-29T04:34:54.433906Z",
       "known_original_DQB_jobs_reused_original_time": "2026-12-01T04:34:23.946033Z",
-      "filtered_recovery": "2026-12-19T04:27:47.203815Z",
-      "small_validation": "2026-12-19T04:31:21.093321Z",
-      "remote_main": "2026-12-18T20:29:56.843286Z",
+      "filtered_recovery": "2026-12-29T04:34:52.831401Z",
+      "small_validation": "2026-12-29T04:39:02.090660Z",
+      "remote_main": "2026-12-29T04:34:53.540588Z",
       "own_source_selected_CI": "2026-12-04T21:57:43.571451Z",
       "own_source_public_metadata": "2026-12-04T21:55:47.308308Z",
       "own_source_public_preservation": "2026-12-04T21:56:23.891539+00:00",
@@ -6269,29 +6286,29 @@
       "new_KPS_jobs": "2026-12-05T04:34:17.053369Z",
       "new_L026_jobs": "2026-12-05T04:34:16.276555Z",
       "new_DQB_jobs_20261205": "2026-12-05T04:34:15.456232Z",
-      "current_public_metadata": "2026-12-18T04:37:40.808981+00:00",
+      "current_public_metadata": "2026-12-29T04:33:34.099792+00:00",
       "own_printer_source_public_metadata": "2026-12-05T05:13:08.780710Z",
       "own_printer_source_selected_CI": "2026-12-05T05:14:16.473354Z",
       "own_printer_source_small_validation": "2026-12-05T05:14:18.268181Z",
       "own_printer_source_filtered_recovery": "2026-12-05T05:14:18.635645Z",
-      "mail_completion_time_scope": "48h overlap fromlast09:28:49 through20:30:05Z/end;3known metadata/body0/new0/mutations0. Targetednewsource/normaljobsZIP clocks do not advance fullAPI or mail.",
-      "new_normal_jobs": "2026-12-19T04:31:19.276363Z",
-      "current_search_asset_bytes": "2026-12-19T04:31:21.093321Z",
-      "selected_current_public_content": "2026-12-17T04:38:54.089460Z",
+      "mail_completion_time_scope": "in:anywhere epoch bounds1798317334..1798518755,3bodies/1page/end. completed_BY04:33:36Z is conservative from reported04:33:35Z; not exact completion or04:33:36 mailbox coverage.",
+      "new_normal_jobs": "2026-12-29T04:34:55.344111Z",
+      "current_search_asset_bytes": "2026-12-29T04:39:02.090660Z",
+      "selected_current_public_content": "2026-12-29T04:38:17.021Z",
       "selected_manual_retention_policy_postcheck": "2026-12-16T04:36:04.876057Z",
-      "full_API_metadata_scope": "13rows/end,11 exact prior reuse+2new candidates;2 older rows outside moved48hwindow. No active/queued/newnormal; old jobs/logs not repeated.",
-      "current_search_validation_ZIP": "2026-12-19T04:31:21.093321Z",
-      "mail_repository_query": "2026-12-18T20:33:19Z",
-      "mail_new_notice_public_run_link": "2026-12-18T20:33:19Z",
+      "full_API_metadata_scope": "2026-12-29T04:34:55.773343Z",
+      "current_search_validation_ZIP": "2026-12-29T04:39:02.090660Z",
+      "mail_repository_query": "2026-12-29T04:33:36.000Z",
+      "mail_new_notice_public_run_link": "2026-12-29T04:33:36.000Z",
       "mail_GSC_queries": "2026-12-18T04:36:53.590Z",
       "own_readonly_evidence_CI": "2026-12-08T05:28:01Z",
-      "current_search_validation_ZIP_scope": "Direct ADOPT normal3edd ZIP8167B/source/CRC verified04:31:21Z. This is not a terminal check or ZIP for feature233; all earlier selected validation clocks remain historical.",
-      "full_Actions": "2026-12-19T20:30:27.671983Z",
-      "new_attempt_jobs": "2026-12-18T20:30:48.212500Z",
-      "active": "2026-12-18T20:29:55.884902Z",
-      "remote_main_API": "2026-12-19T04:27:47.452492Z",
-      "original_DQB_run_metadata": "2026-12-19T09:29:53.284697Z",
-      "source_bound_small_validation": "2026-12-19T04:31:21.093321Z",
+      "current_search_validation_ZIP_scope": "Current12ef report ZIP14674B/SHA85c31edd64f94c8c6078b350211ccf29fbf969d9e0c4182b4245017641f150c4, source/digest/CRC/exact5workflow paths verified04:39:02Z. Samples/profile extra projection04:40:52Z, not a new build/gzip measurement.",
+      "full_Actions": "2026-12-29T04:34:55.773343Z",
+      "new_attempt_jobs": "2026-12-29T04:34:55.773011Z",
+      "active": "2026-12-29T04:34:52.452326Z",
+      "remote_main_API": "2026-12-29T04:34:53.540588Z",
+      "original_DQB_run_metadata": "2026-12-29T04:34:54.433906Z",
+      "source_bound_small_validation": "2026-12-29T04:39:02.090660Z",
       "own_v5_normal_jobs": "2026-12-14T22:02:06.513928Z",
       "own_v5_small_validation": "2026-12-14T22:03:42.281385Z",
       "own_v5_recovery_metadata": "2026-12-14T22:03:40.944277Z",
@@ -6299,24 +6316,24 @@
       "own_source_candidate_v2_run": "2026-12-15T10:09:54.039170Z",
       "own_source_candidate_v2_jobs": "2026-12-15T10:09:54.678830Z",
       "own_source_candidate_v2_validation": "2026-12-15T10:10:13.712881Z",
-      "full_API_metadata_scope_note": "Current16-row fullquery20:29:56.213853Z/metadata20:29:56.843286Z. Twofailedjob/log lookups do not advance createdwindow completeness or normalZIP/job timestamps.",
+      "full_API_metadata_scope_note": "Current12-row fullmetadata/attempt sweep complete04:34:55.773343Z through04:34:51Z. Mail completed_BY04:33:36Z and selected12ef report04:39/04:40 are separate; no new sourceCI in this document intake.",
       "own_history_source_selected_CI": "2026-12-16T10:25:40.727051Z",
       "own_history_source_small_validation": "2026-12-16T10:26:00.123351Z",
-      "selected_current_public_content_scope": "Historical602a DQB directHTTP/PDFbody clocks retained. Current6f joint metadata and publisher PDFQA/normalCI HTTPSregistration reused; no new parentallarticle/PDFbody/browser/device read.",
-      "stable_release_raw_readback": "2026-12-18T20:31:49.356940+00:00",
+      "selected_current_public_content_scope": "Parent selected68asset byte/SHA readback and3fixed query probes; no all-file/PDF render or arbitrary-query browser validation.",
+      "stable_release_raw_readback": "2026-12-29T04:33:34.099792+00:00",
       "own_active_report_CI": "2026-12-17T21:04:44Z",
       "own_active_report_validation": "2026-12-17T21:05:45.108945Z",
       "remote_main_git_source_integration": "2026-12-19T20:38:36.341140+00:00",
       "new_DQB_jobs_20261218": "2026-12-18T04:31:34.285169Z",
       "own_admin_return_boundary_CI_status_check": "2026-12-18T09:34:50.434961Z",
       "remote_main_git_source_integration_scope": "Historical ADOPT189 source/ed714 record integrations09:38/09:39 retained; currentmain54e REST20:29:56 check is separate. No new ADOPTintegration thisdawn.",
-      "original_DQB_metadata_scope": "Fresh unchanged4553 metadata20:29:56.843127Z outside16-run window; oldjob/log clock and originalsameinput recovery unknown preserved.",
+      "original_DQB_metadata_scope": "Fresh unchanged metadata only; dated original jobs/logs and same-input recovery unconfirmed are preserved.",
       "remote_main_git_record_integration": "2026-12-18T09:39:40.365108+00:00",
-      "new_attempt_jobs_scope": "First exactmetadata for2newfailedattempts only; currentnormal21bf/797b jobproof from saved publishers, no normalZIP/jobs reread.",
+      "new_attempt_jobs_scope": "New5attempts only;3actual corrective normals/1failed-unit/1stale-main actualskip; unchanged selectedef and originalN/DQB jobs not reread.",
       "own_admin_return_boundary_CI": "2026-12-18T09:34:50.434961Z",
       "own_admin_return_boundary_validation": "2026-12-18T09:35:14.509298Z",
       "new_failure_bounded_log_diagnosis": "2026-12-18T20:34:18.252432Z",
-      "current_public_metadata_scope": "Last complete joint6f/catalog/updates binding04:37 retained; thisdawn rootverified21bf rawrelease only at20:31:49.356940Z and savedpublisher proof, not newjoint/fullartifact/PDF.",
+      "current_public_metadata_scope": "Parent actual12ef HTTPS metadata intake, existing published static index; not ADOPT product deployment or a full-site browser/device test.",
       "own_DRB_candidate_status": "2026-12-19T05:49:05.594596Z",
       "own_DRB_candidate_jobs": "2026-12-19T05:49:52.616053Z",
       "own_DRB_candidate_validation": "2026-12-19T05:50:15.937458Z",
@@ -6324,7 +6341,35 @@
       "own_DQB_candidate_jobs": "2026-12-19T20:31:01.919122Z",
       "own_DQB_candidate_validation": "2026-12-19T20:31:29.662537Z",
       "latest_normal_bfe_jobs": "2026-12-19T20:32:12.465768Z",
-      "latest_normal_bfe_validation": "2026-12-19T20:32:14.167100Z"
+      "latest_normal_bfe_validation": "2026-12-19T20:32:14.167100Z",
+      "latest_full_actions": {
+        "coverage_start": "2026-12-26T20:32:12Z",
+        "coverage_upper": "2026-12-29T04:34:51Z",
+        "completed_at": "2026-12-29T04:34:55.773343Z",
+        "runs": 12,
+        "pages": 1,
+        "end_reached": true,
+        "active_five_states": 0,
+        "new_feedback": 0
+      },
+      "latest_full_mail": {
+        "coverage": {
+          "after": 1798317334,
+          "before": 1798518755,
+          "coverage_start": "2026-12-26T20:35:34.000Z",
+          "coverage_upper": "2026-12-29T04:32:35.000Z"
+        },
+        "completed_BY": "2026-12-29T04:33:36.000Z",
+        "clock_provenance": {
+          "authoritative_clock_reported_after_reads": "2026-12-29T04:33:35Z",
+          "resolution_seconds": 1,
+          "completed_BY_is_conservative_upper_not_exact_timestamp": true
+        },
+        "messages": 3,
+        "pages": 1,
+        "end_reached": true,
+        "raw_mail_or_identifiers_in_public_record": false
+      }
     },
     "checkpoint_20261117_15": {
       "run_reference": "operations/runs/20261117T060508Z-a6fd37f5-bcd3-4950-a792-62e8dc7268eb.md",
@@ -6832,7 +6877,7 @@
       "actual_public_revision": "6a920806fdad48eea569d0a61f6819244876f430",
       "scope": "Use existing normal QA/cache-fix737d verification; no new browser/device/restore or B2a GitHub execution claim."
     },
-    "run_reference": "operations/runs/20261228T202908Z-a9f47941-72ba-4923-80b3-db26e50fc049.md",
+    "run_reference": "operations/runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md",
     "evening_20261124": {
       "run_reference": "operations/runs/20261124T122500Z-a394f3d1-dbf1-496f-b161-b7dd24183516.md",
       "mail_success_at": "2026-11-24T12:25:11Z",
@@ -7978,6 +8023,18 @@
       "old_DQB_same_input_recovery": "unconfirmed",
       "old_DRB_retention_same_input_recovery": "unconfirmed",
       "routine_weekly_monthly_or_formal13_repeat": false
+    },
+    "current_header_previous_reference": {
+      "revision": "12ef932c98f3013857bcd13f23cf03afdc058798",
+      "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
+      "pointers": [
+        "/next_action",
+        "/observation",
+        "/verification/status",
+        "/verification/remaining_limits",
+        "/monitoring_baseline"
+      ],
+      "scope": "Dated prior goals and observations; no retrospective completion."
     }
   },
   "recovery": {
@@ -7985,7 +8042,7 @@
     "execution_reference": null,
     "result": "사이트·DB·글·PDF·CI 코드 변경이나 실제 롤백 없음"
   },
-  "next_action": "원 oracle/request/page를 재사용한 Node-local 읽기 전용 HTTP 시제품을 네 소스 경로로 구현하고 정확ef212/52383021990 attempt1 검증 뒤 소스만 main에 통합했다. 로컬43군·독립 정적감수와 별도6경계(1재사용·5실행), 고정96f6의268행·16 matrix+27page/43HTTP를 확인했다. 최대page97,570B와 walk529,478B는 비압축 본문 합이며 원 gzip100k 전체수용 판정이 아니다. 새 DRB100,043B/+43B·DQE100,143B/+143B는 각각 소유자 보고값이고 고정 DQB와 합산하거나 새 전체fit으로 쓰지 않는다. 다음 기존12/29 13:30 계획 점검에서 장기P1과 원13 정식 재평가를 수행한다. 고정 Node 시제품을 실제 Workers runtime/ESM·bundling과 대조하고 새 DRB·DQE·QAE를 별도 고정 입력으로 검증할 범위를 정한다. 원 gzip100,000B의 전체 client/query closure·provider CPU/실효quota·질의 개인정보/로그·실패/복구와 준비17건 전체fit은 미완료다. 프로덕션 A/B·서비스·유료 활성화는 미선택이며 편집부의 개별 게재 권한은 유지한다. 주간/기존월간은1/1 13:30이다.",
+  "next_action": "Next existing12/29 18:30: overlap the independently completed fullAPI04:34:55.773343Z and mail completed_BY04:33:36Z by48h with in:anywhere/end pagination; inspect only new change. Reuse4a2a correction/3normal proofs without rerun, retain originalN/DQB uncertainty, and keep arbitrary-query/static-browser/whole17 admission separate from this document intake.",
   "history_refs": [
     {
       "archive_path": "operations/history/2026-12/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867-v81.json",
@@ -7997,7 +8054,7 @@
     }
   ],
   "previous_monitoring_baseline_reference": {
-    "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
+    "revision": "12ef932c98f3013857bcd13f23cf03afdc058798",
     "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
     "pointer": "/monitoring_baseline"
   },
@@ -8075,5 +8132,11 @@
     "revision": "b2865debb199436dea776c8a847e03fc144511f3",
     "path": "operations/issues/OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867.json",
     "pointer": "/monitoring_baseline"
+  },
+  "schedule": {
+    "reference": "operations/SCHEDULE.md",
+    "next_signal_review_at": "2026-12-29T18:30:00+09:00",
+    "next_review_at": "2026-12-30T13:30:00+09:00",
+    "run_reference": "operations/runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md"
   }
 }
