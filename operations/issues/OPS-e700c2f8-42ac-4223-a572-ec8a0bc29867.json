@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-e700c2f8-42ac-4223-a572-ec8a0bc29867",
   "uuid": "e700c2f8-42ac-4223-a572-ec8a0bc29867",
-  "record_version": 140,
+  "record_version": 141,
   "title": "GitHub Actions 실패 메일과 실행 attempt의 정기 대조 및 게시 후속 확인",
   "type": "operations_followup",
   "created_at": "2026-11-10T01:48:34Z",
-  "updated_at": "2026-12-30T04:55:44.880631+00:00",
+  "updated_at": "2026-12-30T05:00:21.719117+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -2177,15 +2177,17 @@
     "current_candidate": {
       "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
       "source": "44a9d5103c63cfa355da3bd3c4cb9edbffdc06f4",
-      "candidate_status": "PASS_VALIDATION_ONLY_SOURCE_MAIN_READBACK_PENDING",
+      "candidate_status": "PASS_VALIDATION_ONLY_SOURCE_TOOL_INTEGRATED",
       "delivery_status_by_stage": {
         "offline_meter_tests": "PASS_8",
         "feature_CI": "PASS",
-        "source_adoption": "PENDING_REMOTE_READBACK",
+        "source_adoption": "PASS_REMOTE_MAIN_READBACK",
         "normal_deployment": "NOT_REQUESTED_NO_PUBLIC_RUNTIME_CHANGE",
         "public_verification": "DATED_AC633_SELECTED_RELEASE_28_ASSETS"
       },
-      "P1_reference": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json"
+      "P1_reference": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "source_main_integration_revision": "cd0bdaa33bcbb6fd9c9bb980f78dc5ebe0b25ae3",
+      "source_main_readback_at": "2026-12-30T05:00:21.719117+00:00"
     },
     "own_history_observation_candidate_20261216": {
       "run_reference": "operations/runs/20261216T092729Z-8a9872ff-49ea-4d95-90a4-7c84e6fde000.md",
@@ -2471,7 +2473,7 @@
         "/next_action"
       ]
     },
-    "current_candidate_scope": "source44a validation-only build·필수 검사·예산·봉인 PASS, Pagesupload/deploy/recovery-copy/notify skipped. 현 공개ac633과12ef gzip 수치는 날짜별 별도 근거다. 소스 인수는 원격main readback 후 결속하며 전체API/메일 시각은 고정창을 유지한다.",
+    "current_candidate_scope": "source44a validation-only build·필수 검사·예산·봉인 PASS, Pagesupload/deploy/recovery-copy/notify skipped. 현 공개ac633과12ef gzip 수치는 날짜별 별도 근거다. 소스44a는cd0bdaa3 원격main의26개 파일 bytes readback으로 인수했고 전체API/메일 시각은 고정창을 유지한다.",
     "dawn_20261219": {
       "run_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
       "full_API_at": "2026-12-18T20:29:56.213853Z",
@@ -5021,7 +5023,9 @@
         "scope": "Selected exact source metadata/jobs proof, no individual test log or artifact read; no full API/mail cursor advance, public deployment or recovery write."
       },
       "scope": "Supplementary selected-source CI proof; does not advance complete API or mail coverage cursors, establish Pages deployment, or replace original failure history.",
-      "source_main_integration_established": false
+      "source_main_integration_established": true,
+      "source_main_integration_revision": "cd0bdaa33bcbb6fd9c9bb980f78dc5ebe0b25ae3",
+      "source_main_readback_at": "2026-12-30T05:00:21.719117+00:00"
     },
     "previous_current_candidate_reference": {
       "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
@@ -5578,7 +5582,7 @@
     "current_Google_mail_new_scope": "BroadGoogle outcome remains nullable/unknown. Last selectedGSC mail0/end04:36:53.590Z retained; no GSC query thisdawn.",
     "own_candidate_last_status_check_at": "2026-12-30T04:57:42.070541+00:00",
     "own_candidate_last_jobs_status_check_at": "2026-12-30T04:57:42.070541+00:00",
-    "own_candidate_current_status_scope": "source44a validation-only build·필수 검사·예산·봉인 PASS, Pagesupload/deploy/recovery-copy/notify skipped. 현 공개ac633과12ef gzip 수치는 날짜별 별도 근거다. 소스 인수는 원격main readback 후 결속하며 전체API/메일 시각은 고정창을 유지한다.",
+    "own_candidate_current_status_scope": "source44a validation-only build·필수 검사·예산·봉인 PASS, Pagesupload/deploy/recovery-copy/notify skipped. 현 공개ac633과12ef gzip 수치는 날짜별 별도 근거다. 소스44a는cd0bdaa3 원격main의26개 파일 bytes readback으로 인수했고 전체API/메일 시각은 고정창을 유지한다.",
     "current_unresolved_original_DQB_metadata": {
       "checked_at": "2026-12-30T04:27:59.317783Z",
       "conclusion": "failure",
