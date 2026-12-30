@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>탑승교 한 곳의 시간표와 1초 마감 | DQE 25 · ATRL</title><meta name="description" content="B편 승객들이 탑승교를 건너 터미널로 들어오면 공항은 버스비 10만 원을 아낀다. 다섯 편 중 가장 큰 절감액이다. 그런데도 B편에 버스를 보내는 편이 공항 전체로는 더 저렴할 수 있을까?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-30/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-30/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-30/en/">
+<meta property="og:title" content="탑승교 한 곳의 시간표와 1초 마감"><meta property="og:description" content="B편 승객들이 탑승교를 건너 터미널로 들어오면 공항은 버스비 10만 원을 아낀다. 다섯 편 중 가장 큰 절감액이다. 그런데도 B편에 버스를 보내는 편이 공항 전체로는 더 저렴할 수 있을까?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2026-12-30/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;overflow-wrap:anywhere}
+html:lang(ko){word-break:keep-all}body{margin:0}a{color:#00685f;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.key{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.34;letter-spacing:-.032em;margin:0 0 .7em;text-wrap:balance}
+h1{font-size:clamp(1.84rem,5vw,2.78rem)}h2{font-size:1.38rem;margin-top:2.15rem}h3{font-size:1.1rem;margin-top:1.68rem}
+.kicker{color:#00695f;font-size:.8rem;letter-spacing:.09em;font-weight:750;margin:2rem 0 .7rem}
+.lede{font-size:1.12rem}.tools{margin:1.2rem 0;gap:.6rem}.tools a{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.51rem .78rem}
+.tools a:first-child{background:#006b62;color:#fff}
+figure{margin:1.3rem 0}svg{display:block;width:min(100%,620px);margin:auto;height:auto}
+.key{justify-content:center;font-size:.85rem;margin:0 auto .6rem;gap:.2rem 1.2rem}
+.key span{display:flex;align-items:center;gap:.44em}
+.key i{display:inline-block;width:1.62em;height:.8em;border:1.5px solid #075f5a;background:#075f5a}
+.key .prep{background:repeating-linear-gradient(135deg,#fff 0 3px,#365364 3px 4.5px);border-color:#365364}
+figcaption,.credits,.note,.refs{font-size:.87rem;color:#405864;line-height:1.7;margin-top:.85rem}
+figcaption{max-width:660px;margin:.65rem auto 1rem}code{font-family:ui-monospace,monospace;font-size:.92em}
+ol{padding-left:1.4rem}li{padding-left:.18rem;margin:.65rem 0}li::marker{font-weight:650;color:#00685f}
+details{background:#fff;border:1px solid #b4cdc8;padding:1rem 1.12rem;border-radius:.56rem;margin:1.65rem 0}
+summary{font-size:1.05rem;color:#00685f;font-weight:730;cursor:pointer}
+.equation{background:#edf6f3;border-left:3px solid #00756a;padding:.58rem .8rem;font-variant-numeric:tabular-nums}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}.tools a{font-size:.91rem}details{padding:.88rem}h1{font-size:1.8rem}.key{font-size:.84rem}.lab-nav{gap:.45rem;font-size:.86rem}.kicker{letter-spacing:.03em}}
+@media print{.lab-nav,.tools{display:none}figure,.equation{break-inside:avoid}svg{print-color-adjust:exact}}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main><p class="kicker">DQE &nbsp; / &nbsp; 25 &emsp; 2026-12-30 &nbsp; · &nbsp; 공항 운영</p>
+<h1>탑승교 한 곳의 시간표와 1초 마감</h1><p class="lede">B편 승객들이 탑승교를 건너 터미널로 들어오면 공항은 버스비 10만 원을 아낀다. 다섯 편 중 가장 큰 절감액이다. 그런데도 B편에 버스를 보내는 편이 공항 전체로는 더 저렴할 수 있을까?</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 5쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2026-12-30/">원호 브리핑 ↗</a></div>
+<p class="note">원호 PDF &nbsp; <a href="../../archive/files/2026-12-30-daily-quantum-exercise.pdf#page=1">1쪽 문제</a> · <a href="../../archive/files/2026-12-30-daily-quantum-exercise.pdf#page=2">2쪽 해설</a> &nbsp; · &nbsp; <a href="notes.pdf" download>강의 PDF 내려받기 ↓</a></p>
+<!-- dqe-origin --><section class="dq-orientation"><h2>탑승교가 비는 시각을 표시해 보자</h2>
+<p>다섯 편의 도착과 출발 시각은 고정돼 있다. 탑승교는 한 곳이고 버스는 충분하다. 각 편의 절감액은 더할 수 있다. 항공기가 떠나면 지상 직원이 다음 편을 위해 5분 동안 탑승교를 준비한다. 준비를 마친 바로 그 시각부터 다음 편을 받을 수 있다.</p>
+<figure><div class="key"><span><i aria-hidden="true"></i>탑승교 사용</span><span><i class="prep" aria-hidden="true"></i>다음 편 준비 5분</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 316" role="img" aria-labelledby="time-title time-desc">
+<title id="time-title">항공편별 탑승교 사용 시간과 다음 편 준비 시간</title><desc id="time-desc">각 항공편의 도착, 출발, 준비 완료 시각은 오전 9시 이후 분이다. 절감액은 만 원 단위다. A편 0분, 20분, 25분, 6만 원. B편 10분, 40분, 45분, 10만 원. C편 25분, 45분, 50분, 7만 원. D편 45분, 65분, 70분, 6만 원. E편 50분, 70분, 75분, 5만 원.</desc>
+<defs><pattern id="turnaround" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(39)"><rect width="5" height="5" fill="white"/><path d="M0 0V5" stroke="#365364" stroke-width="2.6"/></pattern></defs>
+<rect width="420" height="316" fill="white" rx="5"/>
+<g font-family="system-ui,sans-serif" fill="#173747" font-size="15" style="font-variant-numeric:tabular-nums">
+<text x="16" y="22" font-weight="650">오전 9시 이후 시간(분)</text>
+<text x="404" y="22" text-anchor="end" font-weight="650">절감액(만 원)</text>
+<line x1="30" x2="30" y1="51" y2="297" stroke="#bdcfd0"/>
+<text x="30" y="45" font-size="14" text-anchor="middle">0</text>
+<line x1="54" x2="54" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="78" x2="78" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="102" x2="102" y1="51" y2="297" stroke="#bdcfd0"/>
+<text x="102" y="45" font-size="14" text-anchor="middle">15</text>
+<line x1="126" x2="126" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="150" x2="150" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="174" x2="174" y1="51" y2="297" stroke="#bdcfd0"/>
+<text x="174" y="45" font-size="14" text-anchor="middle">30</text>
+<line x1="198" x2="198" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="222" x2="222" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="246" x2="246" y1="51" y2="297" stroke="#bdcfd0"/>
+<text x="246" y="45" font-size="14" text-anchor="middle">45</text>
+<line x1="270" x2="270" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="294" x2="294" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="318" x2="318" y1="51" y2="297" stroke="#bdcfd0"/>
+<text x="318" y="45" font-size="14" text-anchor="middle">60</text>
+<line x1="342" x2="342" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="366" x2="366" y1="51" y2="297" stroke="#e5eeee"/>
+<line x1="390" x2="390" y1="51" y2="297" stroke="#bdcfd0"/>
+<text x="390" y="45" font-size="14" text-anchor="middle">75</text>
+<g data-flight="A">
+<text x="13" y="76" text-anchor="middle" font-weight="750">A</text>
+<rect x="30" y="59" width="96" height="24" fill="#075f5a"/>
+<rect x="126" y="59" width="24" height="24" stroke="#365364" stroke-width="1.3" fill="url(#turnaround)"/>
+<text x="78" y="76" fill="white" text-anchor="middle" font-size="15" font-weight="650">6</text>
+<text x="30" y="100" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">0</text>
+<text x="126" y="100" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">20</text>
+<text x="150" y="100" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">25</text>
+</g>
+<g data-flight="B">
+<text x="13" y="126" text-anchor="middle" font-weight="750">B</text>
+<rect x="78" y="109" width="144" height="24" fill="#075f5a"/>
+<rect x="222" y="109" width="24" height="24" stroke="#365364" stroke-width="1.3" fill="url(#turnaround)"/>
+<text x="150" y="126" fill="white" text-anchor="middle" font-size="15" font-weight="650">10</text>
+<text x="78" y="150" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">10</text>
+<text x="222" y="150" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">40</text>
+<text x="246" y="150" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">45</text>
+</g>
+<g data-flight="C">
+<text x="13" y="176" text-anchor="middle" font-weight="750">C</text>
+<rect x="150" y="159" width="96" height="24" fill="#075f5a"/>
+<rect x="246" y="159" width="24" height="24" stroke="#365364" stroke-width="1.3" fill="url(#turnaround)"/>
+<text x="198" y="176" fill="white" text-anchor="middle" font-size="15" font-weight="650">7</text>
+<text x="150" y="200" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">25</text>
+<text x="246" y="200" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">45</text>
+<text x="270" y="200" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">50</text>
+</g>
+<g data-flight="D">
+<text x="13" y="226" text-anchor="middle" font-weight="750">D</text>
+<rect x="246" y="209" width="96" height="24" fill="#075f5a"/>
+<rect x="342" y="209" width="24" height="24" stroke="#365364" stroke-width="1.3" fill="url(#turnaround)"/>
+<text x="294" y="226" fill="white" text-anchor="middle" font-size="15" font-weight="650">6</text>
+<text x="246" y="250" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">45</text>
+<text x="342" y="250" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">65</text>
+<text x="366" y="250" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">70</text>
+</g>
+<g data-flight="E">
+<text x="13" y="276" text-anchor="middle" font-weight="750">E</text>
+<rect x="270" y="259" width="96" height="24" fill="#075f5a"/>
+<rect x="366" y="259" width="24" height="24" stroke="#365364" stroke-width="1.3" fill="url(#turnaround)"/>
+<text x="318" y="276" fill="white" text-anchor="middle" font-size="15" font-weight="650">5</text>
+<text x="270" y="300" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">50</text>
+<text x="366" y="300" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">70</text>
+<text x="390" y="300" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" text-anchor="middle">75</text>
+</g>
+</g></svg>
+<figcaption>막대 아래 세 숫자는 차례로 도착, 출발, 준비 완료 시각이다. A편의 빗금 끝과 C편의 시작을 먼저 맞춰 보고, C편과 D편에도 같은 기준을 적용해 보자. 원호 1쪽 그림 1의 합성 자료로 다시 그렸다.</figcaption></figure></section><!-- /dqe-origin -->
+<h2>어느 항공편에 버스를 보낼까?</h2>
+<ol>
+<li><a href="notes.pdf#page=1">1쪽 시간표</a>에서 한 탑승교를 함께 쓸 수 없는 쌍에 선을 긋는다. B편부터 배정한 결과와 모든 조합 중 최선의 배정을 비교한다. 동적계획법 풀이는 <a href="notes.pdf#page=2">2쪽</a>에서 시작한다.</li>
+<li>한 편에 한 비트를 주고 탑승교를 배정하면 1로 둔다. 충돌하는 두 편을 모두 골랐을 때만 벌점을 매기려면 두 비트를 어떻게 조합해야 할까? <a href="notes.pdf#page=3">3쪽의 제약 없는 이차 이진 최적화(QUBO)</a>에서 확인한다.</li>
+<li>운항표가 바뀌면 1초 안에 충돌 없는 최적해를 얻을 확률이 95% 이상이어야 한다. <a href="notes.pdf#page=4">4쪽</a>에서 어떤 계산법이 이 조건을 만족하는지 따져 본다.</li>
+</ol>
+<p>동적계획법은 정확한 답을 얻는 데 총 0.08초가 걸린다고 하자. 양자 어닐러에는 입력 준비와 임베딩, 전송, 대기, 최종 검증에 합계 0.50초, 표본 한 번의 실행과 판독에 0.05초가 든다. 표본은 독립이며 매번 25%의 확률로 최적해를 얻는다. 시간과 확률은 수업을 위해 정한 값이다.</p>
+<!-- dqe-kit -->
+<h2>Classiq 실습에서 빠진 조건 찾기</h2>
+<p><a href="notes.pdf#page=5">5쪽 실습</a>에서는 다섯 편의 배정 여부를 나타내는 큐비트를 균등 중첩으로 준비한다. 함께 고른 두 편이 충돌하면 그 쌍의 임시 비트를 켠다. 하나라도 켜지면 표시 비트 <code>flag</code>를 한 번 뒤집고, 임시 계산은 되돌린다. 이 비트 하나로 충돌한 쌍의 수도 알 수 있을까? 실습에서는 Qmod 소스를 만들고 Python으로 32개 배정의 판정을 대조한다.</p>
+<p>ZIP을 풀고 <code>start.html</code>을 열면 설치 방법과 미리보기가 있다. JupyterLab에서 <code>25-lab.ipynb</code>를 열어 <code>my_pair = None</code>으로 전체를 실행한다. 그림의 점선 칸은 시간표와 실습 모형의 판정이 다른 배정이다. 빠진 두 편을 찾아 <code>None</code>을 따옴표로 감싼 두 글자로 바꾸고 그 셀부터 끝까지 다시 실행한다. 전후의 최대 절감액을 적은 뒤 <code>25-solution.ipynb</code>와 대조한다.</p>
+<!-- /dqe-kit -->
+<details id="answer">
+<summary>배정과 벌점, 1초 마감의 풀이 펼치기</summary>
+<h3>두 편이 맞닿는 지점</h3>
+<p>A는 25분에 준비가 끝나 C를 받을 수 있다. C가 45분에 출발한 뒤에는 50분까지 준비해야 하므로 45분에 도착하는 D와 겹친다. 네 충돌 쌍은 AB, BC, CD, DE다.</p>
+<p>준비 완료 시각 순으로 앞의 j편에서 얻는 최대 절감액을 F(j)라 하자. j편의 도착 시각까지 준비를 마치는 앞선 항공편 중 마지막 번호를 p(j)라 쓴다. 그런 편이 없으면 p(j) = 0이다. j편의 절감액을 w(j)라 하면, 그 편을 건너뛰거나 받는 두 경우 중 큰 금액을 남긴다. <a href="#ref-1">[1]</a></p>
+<p class="equation">F(0) = 0<br>F(j) = max{F(j−1), w(j) + F(p(j))}</p>
+<p>A부터 E까지 p(j)는 0, 0, 1, 2, 3이고 F(j)는 6, 10, 13, 16, 18만 원이다. E를 빼면 16만 원, 넣으면 C까지의 13만 원에 5만 원을 더한다. <strong>A·C·E로 18만 원</strong>을 아끼고 B와 D에는 버스를 보낸다. B부터 고른 B·D보다 2만 원 더 아낀다.</p>
+<h3>벌점은 왜 쌍마다 매길까?</h3>
+<p>두 배정 비트를 곱하면 두 편을 모두 선택할 때만 1이다. 네 충돌 쌍의 곱을 더하면 충돌한 쌍의 수 m이 된다. 절감액 합을 V라 하면 5개 이진 변수와 4개 결합으로 <strong>H = −V + 11m</strong>을 최소화한다. 금액 단위는 만 원이다. 충돌 중인 한 편을 빼면 잃는 금액은 최대 10만 원이고 줄어드는 벌점은 최소 11만 원이다. 따라서 충돌이 남아 있으면 H를 더 낮출 수 있다.</p>
+<p>다섯 편을 모두 고르면 H = −34 + 44 = 10이다. 한 번만 벌점을 매기면 −34 + 11 = −23이 된다. 이 점수가 A·C·E의 −18보다 작아 충돌하는 배정을 선택하게 된다.</p>
+<h3>한 번 더 시도할 시간이 있는가?</h3>
+<p>n번 모두 실패할 확률이 0.75<sup>n</sup>이므로 한 번 이상 최적해를 얻을 확률은 1 − 0.75<sup>n</sup>이다. 마감까지 가능한 10회로는 94.37%이고, 11회면 95.78%지만 1.05초가 걸린다. 11회를 마치려면 표본당 시간이 500/11 ms, 약 45.45 ms 이하여야 한다. 이 조건에서는 <strong>0.08초에 정확한 해를 내는 동적계획법</strong>을 택한다.</p>
+<p>여러 탑승교와 환승 제약을 함께 고려해야 한다면 같은 운항표에서 정수계획법과 실제 장비를 다시 비교한다. 최적값은 별도로 확인한다. 지연된 요청까지 분모에 포함해 1초 안에 최적해 검증을 마친 비율을 구하고, 이 성공률의 95% 신뢰하한이 95% 이상인지 살핀다. 취소한 버스 운행과 실제 절감액도 기록해야 한다.</p>
+<h3>두 칸을 바꾼 한 쌍</h3>
+<p><code>my_pair = "CD"</code>로 고치면 CD와 ACD가 걸러진다. 다섯 자리를 A부터 E까지 차례로 쓰면 <code>00110</code>과 <code>10110</code>이다. 19만 원을 아낄 것처럼 보이던 ACD가 빠지고 13개 가능한 배정 중 ACE가 유일한 최적해로 남는다.</p>
+<p>균등한 입력에서 충돌 표시가 켜질 확률은 17/32에서 19/32로 바뀐다. 어닐러의 25%는 표본 하나가 최적해일 확률로, 실습과는 다른 사건을 센다.</p>
+</details>
+<h2>게이트를 같이 쓸 수 있다면</h2><p><a href="../dqe-2026-12-22/">21강의 물류센터</a>에서는 직원이 더 있으면 두 차가 함께 출발할 수 있었다. 이 공항의 탑승교는 두 항공기에 동시에 연결할 수 없다. 물류센터의 추가 인건비와 탑승교의 충돌 벌점을 같은 방식으로 정해도 될까?</p>
+<h2>근거와 실습 문서</h2>
+<p>공항 게이트 배정을 D-Wave 2000Q로 시험한 선행 연구는 승객 이동 시간을 다뤘다. 이 강의의 버스 운행비와 성공 확률은 별도로 설정했다. <a href="#ref-2">[2]</a></p>
+<ol class="refs">
+<li id="ref-1"><a href="https://www.cs.princeton.edu/courses/archive/spr05/cos423/lectures/06dynamic-programming.pdf">K. Wayne, 6. Dynamic Programming, lecture slides for J. Kleinberg and É. Tardos, <em>Algorithm Design</em> (Addison-Wesley, 2005), Sec. 6.1, slides 8–9.</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1007/978-3-030-14082-3_9">T. Stollenwerk, E. Lobe, and M. Jung, Flight gate assignment with a quantum annealer, in <em>Quantum Technology and Optimization Problems</em>, edited by S. Feld and C. Linnhoff-Popien, Lecture Notes in Computer Science Vol. 11413 (Springer, Cham, 2019), pp. 99–110.</a> <a href="https://arxiv.org/abs/1811.09465">arXiv:1811.09465 (2018), Fig. 4.</a></li>
+</ol>
+<p class="note">Classiq · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/control">Control</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/statements/within-apply">Within-apply</a> · <a href="https://docs.classiq.io/sdk-reference/synthesis">SDK reference</a></p>
+<nav class="lab-nav" aria-label="강의 순서"><a href="../dqe-wind-bids/">← 이전 24강 · 풍력 입찰</a><a href="../#dqe">DQE 강의 목록</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2026-12-30 · 강의 2026-12-30<br>독립 AI 감수와 32개 배정 전수 대조. Python 3.12와 Classiq SDK 1.42.1에서 Qmod 모델 생성과 소스 내보내기를 확인했다. 원격 합성이나 실제 장비 실행은 하지 않았다. 별도 사람 감수 기록은 없다.<br>OpenAI Codex · gpt-6.3-astra · 추론 강도 ultra</footer></body></html>

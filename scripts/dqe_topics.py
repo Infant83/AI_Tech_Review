@@ -21,6 +21,7 @@ AREAS = {
 # A method without an industry case remains available to every reader.
 COMMON = ("공통 기초", "Shared technique")
 APPLICATIONS = {
+    "airport": ("공항 운영", "Airport operations"),
     "catalysis": ("촉매", "Catalysis"),
     "film": ("박막", "Thin films"),
     "oled": ("OLED", "OLED"),
@@ -166,6 +167,10 @@ TOPICS = {
         "networks", "power", "qae", "risk deadline",
         ("풍력 발전량과 부족분 매입가를 짝지어 입찰별 정산액을 비교한다. 입찰 시한에는 상태 준비와 반복 측정 시간도 포함한다.",
          "Pair wind output with shortfall prices to compare bid settlements. Include state preparation and repeated measurements in the bidding deadline.")),
+    "2026-12-30-daily-quantum-exercise": Topic(
+        "networks", "airport", "qubo anneal", "feasible deadline",
+        ("준비시간을 포함해 탑승교를 배정한다. 검증까지 걸린 시간과 실제로 취소한 버스 운행을 확인한다.",
+         "Include turnaround time in bridge assignments. Check the time to verify the schedule and which bus trips it actually avoids.")),
 }
 
 
@@ -195,4 +200,5 @@ CARD_TITLES = {
     "2026-12-24-daily-quantum-exercise": ("반응물 보정으로 촉매 순위가 바뀔까?", "Can reactant corrections flip catalyst rankings?"),
     "2026-12-26-daily-quantum-exercise": ("한 펌프에서만 250 Hz 경보가 울린 이유", "Why does only one pump trigger a 250 Hz alarm?"),
     "2026-12-28-daily-quantum-exercise": ("풍력 입찰을 맞히면 정산액도 맞을까?", "Right wind bid, right settlement?"),
+    "2026-12-30-daily-quantum-exercise": ("준비 5분이 탑승교 배정을 바꿀까?", "Can five minutes change a bridge assignment?"),
 }

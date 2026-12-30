@@ -1,5 +1,9 @@
 # 리뷰·자료 아카이브
 
+## DQE 원호와 25강 · 2026-12-30
+
+[원호](files/2026-12-30-daily-quantum-exercise.pdf)에서 한 탑승교를 쓸 수 있는 항공편을 고른다. [독립 강의](files/2026-12-30-dqe-20261230-notes-ko.pdf)는 준비시간을 시간표에 넣고, 충돌 여부와 비용을 구분하는 방법을 다룬다. [학생용과 해설용 실습](../daily_research_review/dqe-labs/units/2026-12-30/dist/resources.zip)과 [검산 기록](../daily_research_review/2026-12-30_dqe-archive/README.md)을 함께 보관한다.
+
 ## DQE 실습 24강 · 2026-12-29
 
 [날짜순 강의와 검산 방법](../daily_research_review/dqe-labs/README.md)에는 11월 14일부터 12월 28일까지의 강의와 Classiq Qmod 실습이 담겨 있다. 11월 17일 특별편은 3강이다. 기존 연습문제와 강의는 서로 다른 자료로 보관한다. 12월 28일 풍력 입찰 강의는 시범판 번호를 24로 고치고 기존 식별자를 유지했다.
