@@ -9,7 +9,7 @@ import zipfile
 
 from scripts import document_archive_site as archive
 from scripts.dqe_topics import AREAS, CARD_TITLES, TOPICS
-from scripts.dqe_directory import FACETS, deferred_asset
+from scripts.dqe_directory import FACETS, date_groups, deferred_asset
 from scripts.briefing_routes import editorial_paths
 from scripts.reader_engagement_publish import REVIEWED_STUDY_ARCHIVES
 
@@ -40,6 +40,20 @@ class LabSeriesTests(unittest.TestCase):
             labs.append(lab)
             docs.extend([issue, lab])
         return labs, docs
+
+    def test_new_date_group_grows_without_duplicate_labels(self):
+        rows = [(f"2026-12-{n:02}-daily-quantum-exercise", f"<li>{n}</li>")
+                for n in range(1, 27)]
+        for shelf in (True, False):
+            for n in (1, 9, 17, 25):
+                last_group = date_groups(rows[:n], shelf=shelf).split(f'id="part{n}"')[1]
+                self.assertIn(f"<strong>{n:02}</strong>", last_group)
+                self.assertEqual(last_group.count(rows[n-1][0][:10]), 1)
+                self.assertIn(f'<ol class="lecture-units" start="{n}">', last_group)
+            later = date_groups(rows, shelf=shelf)
+            self.assertIn("<strong>25–26</strong>", later)
+            self.assertIn("2026-12-25 – 2026-12-26", later)
+            self.assertEqual(later.count("<li>"), len(rows))
 
     def test_date_order_and_special_issue(self):
         labs, docs = self.fixtures()

@@ -147,12 +147,14 @@ def date_groups(rows, *, shelf=False):
     dated = []
     for start in range(0, len(rows), 8):
         stop = min(start + 8, len(rows))
-        dates = rows[start][0][:10] + " – " + rows[stop - 1][0][:10]
+        first, last = rows[start][0][:10], rows[stop - 1][0][:10]
+        dates = first if first == last else f"{first} – {last}"
+        numbers = f"{stop:02}" if start + 1 == stop else f"{start+1:02}–{stop:02}"
         marker = " open" if not shelf and not start else ""
         units = "".join(unit for _, unit in rows[start:stop])
-        heading = f'<strong>{start+1:02}–{stop:02}</strong>　{dates}'
+        heading = f'<strong>{numbers}</strong>　{dates}'
         if shelf:
-            heading = (f'<strong>{start+1:02}–{stop:02}</strong><span>{dates}</span>'
+            heading = (f'<strong>{numbers}</strong><span>{dates}</span>'
                        '<span class="series-chevron" aria-hidden="true"></span>')
         dated.append(f'<details id="part{start+1}"{marker}><summary>{heading}</summary>'
                      f'<ol class="lecture-units" start="{start+1}">{units}</ol></details>')
