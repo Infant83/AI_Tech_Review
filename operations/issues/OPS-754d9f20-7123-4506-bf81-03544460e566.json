@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-754d9f20-7123-4506-bf81-03544460e566",
   "uuid": "754d9f20-7123-4506-bf81-03544460e566",
-  "record_version": 29,
+  "record_version": 30,
   "title": "브리핑 원호의 한영 PDF 연결과 기존 주소·필기·알림 보존",
   "type": "bilingual_archive_pairing",
   "created_at": "2026-12-18T20:37:39.472614+00:00",
-  "updated_at": "2026-12-30T04:50:31.755047+00:00",
+  "updated_at": "2026-12-30T09:45:51.948003+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -1550,9 +1550,9 @@
     }
   },
   "observation": {
-    "status": "ACTUAL_MIDDAY30_SCOPED_INTAKE_ACCEPTANCE_UNCHANGED",
-    "period": "2026-12-30 13:30 existing round",
-    "result": "새 편집부 검수입력2건은 판본/해시·후보fit 검토 대상으로만 인수한다. 원PDF·영문 전체fit·실기기·개인DB 수락은 없고 원호/주소/필기/알림·편집부 게재 권한을 유지한다.",
+    "status": "CURRENT_EVENING30_SIGNAL_ONLY_ACCEPTANCE_UNCHANGED",
+    "period": "2026-12-30 18:30 existing signal follow-up; formal review not repeated",
+    "result": "두 영어파일의 현 bytes/SHA 결속 보고를 인수했다. 준비판교체1건의 경로별 차이와 두경로 조건을 구분하며 원PDF/국문bytes·파서/렌더/과학감수·등록·전체fit을 새 완료로 표시하지 않는다.",
     "evening_20261219_delta": {
       "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
       "full_API_completed_at": "2026-12-19T09:28:51.609144Z",
@@ -1593,18 +1593,18 @@
       "old_DRB_retention_same_input_recovery": "unconfirmed",
       "routine_weekly_monthly_or_formal13_repeat": false
     },
-    "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+    "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
     "current_header_previous_reference": {
-      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
+      "revision": "aa5f3a3a52132d847899aed49413048ac1651f62",
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
       "pointers": [
         "/next_action",
         "/observation",
         "/schedule"
       ],
-      "scope": "Exact prior current headers, dated targets and unknowns; no retrospective completion."
+      "scope": "Prior current/dated evidence and missed goals are preserved by exact source reference. No new formal review."
     },
-    "result_scope": "Current selected evidence and candidate status; no new device/editorial acceptance, full inventory or production activation.",
+    "result_scope": "Bounded evening observation; previous formal and dated verification reused, no new product/CI/deployment or broad acceptance.",
     "latest_formal_review": {
       "checked_at": "2026-12-30T04:42:37.359893+00:00",
       "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
@@ -1612,8 +1612,7 @@
       "new_broad_acceptance": false
     },
     "current_public_snapshot": {
-      "checked_at": "2026-12-30T04:31:15.342Z",
-      "HTTP": 200,
+      "checked_at": "2026-12-30T09:36:35.500061+00:00",
       "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
       "seal_sha256": "2c7dc66efb8098213f08b72c4188bd327a9a4f7d94793b8f200890035178c712",
       "seal_bytes": 2006839,
@@ -1621,7 +1620,7 @@
       "pdf_paths": 599,
       "logical_bytes_excluding_seal": 1169355167,
       "logical_bytes_including_seal": 1171362006,
-      "scope": "Seal/selected-input metadata only; no whole PDF/physical quota/recovery proof."
+      "scope": "Current sealed metadata only; no whole PDF/physical quota/privateDB recovery test."
     },
     "current_editorial_input_intake": {
       "reviewed_inputs": 2,
@@ -1630,6 +1629,30 @@
       "cumulative_English_fit": "UNKNOWN",
       "physical_usage_effective_quota": "UNKNOWN",
       "owner_record_modified": false
+    },
+    "current_evening_signal_only": {
+      "checked_at": "2026-12-30T09:45:51.948003+00:00",
+      "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+      "last_actual_formal_review_at_from_schedule": "2026-12-30T04:42:37.359893+00:00",
+      "formal_review_repeated": false,
+      "status_priority_authority_owner_acceptance_unchanged": true,
+      "new_device_account_editorial_acceptance": false,
+      "next_signal_review_at": "2026-12-31T05:30:00+09:00",
+      "next_formal_review_at": "2026-12-31T13:30:00+09:00"
+    },
+    "current_bilingual_report_binding": {
+      "independent_metadata_report_checked_at": "2026-12-30T09:34:53.705124+00:00",
+      "files_bound_by_bytes_and_SHA": 2,
+      "binding_result": "PASS_metadata_scope",
+      "PDF_parser_render_scientific_review_performed": false,
+      "Korean_bytes_rechecked": false,
+      "prepared_replacement_count": 1,
+      "replacement_delta_per_path_bytes": 490,
+      "two_path_conditional_delta_bytes": 980,
+      "two_path_delta_condition": "Only if both existing logical paths are replaced; not new publication/registration or accepted total capacity.",
+      "actual_registration_and_whole_candidate_fit": "UNKNOWN",
+      "physical_usage_effective_quota": "UNKNOWN",
+      "owner_source_record_modified": false
     }
   },
   "recovery": {
@@ -1637,29 +1660,29 @@
     "execution_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
     "result": "아직 새 배포가 없어 롤백/실제 복구는 미실시다. 후보는 기존 단일 경로·최신 공개본/원 bytes·복구 사본을 결속하며 개인 DB 복원과 구분한다."
   },
-  "next_action": "다음 기존12/30 18:30에 새 편집부 검수입력2건의 언어별 판본·해시·원호/필기/알림 보존과 후보fit 근거를 인수한다. 기존판 대체와 신규 파일의 논리/물리 증가를 구분하며 묶음들을 단순 합산하지 않는다. 원PDF 재검증·영문 전체fit·실효quota·동적배지/실기기·개인DB 수락은 이번에 하지 않았다. 새 준비 신호와 일반 게재 권한을 보존한다. 다음 정식12/31 13:30·주간/기존월간1/1 13:30.",
+  "next_action": "다음 기존12/31 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 두 영어파일 bytes/SHA 보고 결속은 인수했으나 원PDF/국문bytes·파서/렌더/과학감수·등록·전체fit을 새로 검증하지 않았다. 준비판교체1건의 경로당+490B와 두 경로 반영시+980B를 신규/중복 합산으로 바꾸지 않는다. 전체fit·물리quota·실기기/개인DB는 미확인이고 일반게재 권한은 유지한다. 다음 정식12/31 13:30·주간/기존월간1/1.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_midday30_meter_source_CI_pass_formal_review",
+    "state": "actual_evening30_bounded_followup_formal_reused",
     "operating_order": 1,
-    "next_scheduled_step_at": "2026-12-30T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-31T05:30:00+09:00",
     "next_review_at": "2026-12-31T13:30:00+09:00",
     "next_planning_reassessment_at": "2026-12-31T13:30:00+09:00",
-    "next_scope_independent_review_target": "2026-12-30T18:30:00+09:00",
+    "next_scope_independent_review_target": "2026-12-31T05:30:00+09:00",
     "next_source_integration_target": null,
     "next_step_provisional": true,
-    "scheduled_step": "다음 기존12/30 18:30에 새 편집부 검수입력2건의 언어별 판본·해시·원호/필기/알림 보존과 후보fit 근거를 인수한다. 기존판 대체와 신규 파일의 논리/물리 증가를 구분하며 묶음들을 단순 합산하지 않는다. 원PDF 재검증·영문 전체fit·실효quota·동적배지/실기기·개인DB 수락은 이번에 하지 않았다. 새 준비 신호와 일반 게재 권한을 보존한다. 다음 정식12/31 13:30·주간/기존월간1/1 13:30.",
-    "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
-    "replan_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
-    "replan_reason": "요청 계량의 로컬8시험·정확44a validation-only CI 성공과 운영 배포를 구분한다. 소스 인수 후18:30에는 기존P1의 남은 누적/fit·보존 근거를 이어 확인한다. 원P·권한·수락조건·미수행 이력은 유지한다.",
-    "current_scheduled_step_at": "2026-12-30T13:30:00+09:00",
+    "scheduled_step": "다음 기존12/31 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 두 영어파일 bytes/SHA 보고 결속은 인수했으나 원PDF/국문bytes·파서/렌더/과학감수·등록·전체fit을 새로 검증하지 않았다. 준비판교체1건의 경로당+490B와 두 경로 반영시+980B를 신규/중복 합산으로 바꾸지 않는다. 전체fit·물리quota·실기기/개인DB는 미확인이고 일반게재 권한은 유지한다. 다음 정식12/31 13:30·주간/기존월간1/1.",
+    "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+    "replan_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+    "replan_reason": "기존 회차의 제한된 저녁 관찰과 미확인 조건을 다음05:30으로 인계한다. 정식 재평가·원권한/수락조건·과거 목표는 변경하지 않는다.",
+    "current_scheduled_step_at": "2026-12-30T18:30:00+09:00",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
     "scope_independent_review_completed_at": "2026-12-19T05:42:03.222378Z",
-    "next_source_integration_scope": "다음 기존12/30 18:30에 새 편집부 검수입력2건의 언어별 판본·해시·원호/필기/알림 보존과 후보fit 근거를 인수한다. 기존판 대체와 신규 파일의 논리/물리 증가를 구분하며 묶음들을 단순 합산하지 않는다. 원PDF 재검증·영문 전체fit·실효quota·동적배지/실기기·개인DB 수락은 이번에 하지 않았다. 새 준비 신호와 일반 게재 권한을 보존한다. 다음 정식12/31 13:30·주간/기존월간1/1 13:30.",
+    "next_source_integration_scope": "다음 기존12/31 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 두 영어파일 bytes/SHA 보고 결속은 인수했으나 원PDF/국문bytes·파서/렌더/과학감수·등록·전체fit을 새로 검증하지 않았다. 준비판교체1건의 경로당+490B와 두 경로 반영시+980B를 신규/중복 합산으로 바꾸지 않는다. 전체fit·물리quota·실기기/개인DB는 미확인이고 일반게재 권한은 유지한다. 다음 정식12/31 13:30·주간/기존월간1/1.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
-    "current_scheduled_step_scope": "다음 기존12/30 18:30에 새 편집부 검수입력2건의 언어별 판본·해시·원호/필기/알림 보존과 후보fit 근거를 인수한다. 기존판 대체와 신규 파일의 논리/물리 증가를 구분하며 묶음들을 단순 합산하지 않는다. 원PDF 재검증·영문 전체fit·실효quota·동적배지/실기기·개인DB 수락은 이번에 하지 않았다. 새 준비 신호와 일반 게재 권한을 보존한다. 다음 정식12/31 13:30·주간/기존월간1/1 13:30.",
+    "current_scheduled_step_scope": "다음 기존12/31 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 두 영어파일 bytes/SHA 보고 결속은 인수했으나 원PDF/국문bytes·파서/렌더/과학감수·등록·전체fit을 새로 검증하지 않았다. 준비판교체1건의 경로당+490B와 두 경로 반영시+980B를 신규/중복 합산으로 바꾸지 않는다. 전체fit·물리quota·실기기/개인DB는 미확인이고 일반게재 권한은 유지한다. 다음 정식12/31 13:30·주간/기존월간1/1.",
     "previous_current_schedule_before_20261220_evening": {
       "revision": "6e928ddf32fc7e6cc1aeb1e2ebd7f419f938ad93",
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
@@ -1676,8 +1699,8 @@
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-30T18:30:00+09:00",
-    "next_scope_independent_review_scope": "다음 기존12/30 18:30에 새 편집부 검수입력2건의 언어별 판본·해시·원호/필기/알림 보존과 후보fit 근거를 인수한다. 기존판 대체와 신규 파일의 논리/물리 증가를 구분하며 묶음들을 단순 합산하지 않는다. 원PDF 재검증·영문 전체fit·실효quota·동적배지/실기기·개인DB 수락은 이번에 하지 않았다. 새 준비 신호와 일반 게재 권한을 보존한다. 다음 정식12/31 13:30·주간/기존월간1/1 13:30.",
+    "next_signal_review_at": "2026-12-31T05:30:00+09:00",
+    "next_scope_independent_review_scope": "다음 기존12/31 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 두 영어파일 bytes/SHA 보고 결속은 인수했으나 원PDF/국문bytes·파서/렌더/과학감수·등록·전체fit을 새로 검증하지 않았다. 준비판교체1건의 경로당+490B와 두 경로 반영시+980B를 신규/중복 합산으로 바꾸지 않는다. 전체fit·물리quota·실기기/개인DB는 미확인이고 일반게재 권한은 유지한다. 다음 정식12/31 13:30·주간/기존월간1/1.",
     "last_formal_review_at": "2026-12-30T04:42:37.359893+00:00",
     "next_formal_review_at": "2026-12-31T13:30:00+09:00",
     "previous_evening_target_reference": {

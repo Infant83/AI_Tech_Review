@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 80,
+  "record_version": 81,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-30T05:00:21.719117+00:00",
+  "updated_at": "2026-12-30T09:45:51.948003+00:00",
   "status": "in_progress",
   "priority": "P1",
   "source": {
@@ -4803,10 +4803,10 @@
     }
   },
   "observation": {
-    "status": "ACTUAL_MIDDAY30_LOCAL_METER_CANDIDATE_CI_PENDING",
-    "period": "2026-12-30 13:30 existing round",
-    "result_scope": "Current selected evidence and candidate status; no new device/editorial acceptance, full inventory or production activation.",
-    "result": "공개ac633에 결속한 격리 요청 누적계량·로컬8시험·정확44a validation-only CI가 통과했다. 공개runtime·순위·validator·상한은 불변이고 배포/복구/알림 작업은 skipped다. body EOF와 hash/cache수락을 구분한다.",
+    "status": "ACTUAL_EVENING30_BOUNDED_PAGINATION_NO_NEW_PRODUCT",
+    "period": "2026-12-30 18:30 existing signal follow-up; formal review not repeated",
+    "result_scope": "Bounded evening observation; previous formal and dated verification reused, no new product/CI/deployment or broad acceptance.",
+    "result": "기존44a 계량 소스를 재사용해 빈질의/all 실제160행/16page와 첫10행 rewind를 관찰했다.171 EOF/328,700B·반복15,647B·max4/wait6·abort0·unmodified replay 일치. 새제품 코드·CI·배포0, 단위/범위 제한 유지.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -4851,7 +4851,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+    "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -4948,14 +4948,14 @@
       "routine_weekly_monthly_or_formal13_repeat": false
     },
     "current_header_previous_reference": {
-      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
+      "revision": "aa5f3a3a52132d847899aed49413048ac1651f62",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointers": [
         "/next_action",
         "/observation",
         "/schedule"
       ],
-      "scope": "Exact prior current headers, dated targets and unknowns; no retrospective completion."
+      "scope": "Prior current/dated evidence and missed goals are preserved by exact source reference. No new formal review."
     },
     "latest_formal_review": {
       "checked_at": "2026-12-30T04:42:37.359893+00:00",
@@ -4964,8 +4964,7 @@
       "new_broad_acceptance": false
     },
     "current_public_snapshot": {
-      "checked_at": "2026-12-30T04:31:15.342Z",
-      "HTTP": 200,
+      "checked_at": "2026-12-30T09:36:35.500061+00:00",
       "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
       "seal_sha256": "2c7dc66efb8098213f08b72c4188bd327a9a4f7d94793b8f200890035178c712",
       "seal_bytes": 2006839,
@@ -4973,7 +4972,7 @@
       "pdf_paths": 599,
       "logical_bytes_excluding_seal": 1169355167,
       "logical_bytes_including_seal": 1171362006,
-      "scope": "Seal/selected-input metadata only; no whole PDF/physical quota/recovery proof."
+      "scope": "Current sealed metadata only; no whole PDF/physical quota/privateDB recovery test."
     },
     "current_request_meter_candidate": {
       "source_revision": "44a9d5103c63cfa355da3bd3c4cb9edbffdc06f4",
@@ -5084,6 +5083,76 @@
         "source_main_integration_revision": "cd0bdaa33bcbb6fd9c9bb980f78dc5ebe0b25ae3",
         "source_main_readback_at": "2026-12-30T05:00:21.719117+00:00"
       }
+    },
+    "current_evening_signal_only": {
+      "checked_at": "2026-12-30T09:45:51.948003+00:00",
+      "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+      "last_actual_formal_review_at_from_schedule": "2026-12-30T04:42:37.359893+00:00",
+      "formal_review_repeated": false,
+      "status_priority_authority_owner_acceptance_unchanged": true,
+      "new_device_account_editorial_acceptance": false,
+      "next_signal_review_at": "2026-12-31T05:30:00+09:00",
+      "next_formal_review_at": "2026-12-31T13:30:00+09:00"
+    },
+    "current_real_row_lifetime_probe": {
+      "checked_at": "2026-12-30T09:37:17.509Z",
+      "source_release_revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
+      "adopted_meter_source_sha256": "4dc4a9b277704496355d11ae15e239cb0a7458bcd8b4c5182a128e2cfc6ce4c1",
+      "query": "",
+      "scope": "all",
+      "header_hits": 297,
+      "selected_real_rows": 160,
+      "selected_pages": 16,
+      "rewind_rows": 10,
+      "before_rewind": {
+        "requests": 161,
+        "bodyCompletions": 161,
+        "streamErrors": 0,
+        "aborts": 0,
+        "readerCancels": 0,
+        "bodyBytes": 313053,
+        "firstCompleteBodyBytes": 313053,
+        "repeatCompleteBodyBytes": 0,
+        "retryAfterStreamErrorCompleteBytes": 0,
+        "failedStreamPartialBytes": 0,
+        "staleOnlyCompleteBodyBytes": 0,
+        "sharedWithCurrentCompleteBodyBytes": 0,
+        "maxInflight": 4,
+        "maxSchedulerWaiting": 6
+      },
+      "after_rewind": {
+        "requests": 171,
+        "bodyCompletions": 171,
+        "streamErrors": 0,
+        "aborts": 0,
+        "readerCancels": 0,
+        "bodyBytes": 328700,
+        "firstCompleteBodyBytes": 313053,
+        "repeatCompleteBodyBytes": 15647,
+        "retryAfterStreamErrorCompleteBytes": 0,
+        "failedStreamPartialBytes": 0,
+        "staleOnlyCompleteBodyBytes": 0,
+        "sharedWithCurrentCompleteBodyBytes": 0,
+        "maxInflight": 4,
+        "maxSchedulerWaiting": 6
+      },
+      "rewind_request_count": 10,
+      "unmodified_replay_same_requests_bytes_IDs": true,
+      "source_runtime_changed": false,
+      "units": "Uncompressed catalog/row body EOF. Hash/JSON/cache admission, bootstrapJS/HTML/HTTP/TLS/wire/gzip/CPU/latency are not measured.",
+      "scope_limits": "Empty-query all-scope engine; actual first160 of297 rows then first10 rewind. Not keyword/rank oracle/UI generation/full index/all stale/cancellation implementation/English fit/provider quota."
+    },
+    "existing_source_acceptance_reused": {
+      "source_revision": "44a9d5103c63cfa355da3bd3c4cb9edbffdc06f4",
+      "source_integration_revision": "cd0bdaa33bcbb6fd9c9bb980f78dc5ebe0b25ae3",
+      "basis_reference": {
+        "revision": "aa5f3a3a52132d847899aed49413048ac1651f62",
+        "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+        "pointer": "/observation/current_request_meter_candidate/CI"
+      },
+      "new_source_changes": false,
+      "new_CI_started": false,
+      "new_public_runtime_or_deployment": false
     }
   },
   "recovery": {
@@ -5099,22 +5168,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
+  "next_action": "다음 기존12/31 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 기존44a 계량 소스 인수 근거를 재사용하며 이번은 빈질의/all의 실제160행·16page 뒤10행 rewind에서171 EOF/328,700B·반복15,647B를 확인한 제한 조사다. EOF는 hash/cache수락이 아니며 JS bootstrap·UI·gzip/속도·새순위·전체stale/임의질의100k·영문fit/quota 수락이 아니다. 새제품 코드·CI·배포0. 다음 정식12/31 13:30·주간/기존월간1/1과 편집부 권한 유지.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_midday30_meter_source_CI_pass_formal_review",
-    "current_scheduled_step_at": "2026-12-30T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-30T18:30:00+09:00",
+    "state": "actual_evening30_bounded_followup_formal_reused",
+    "current_scheduled_step_at": "2026-12-30T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-31T05:30:00+09:00",
     "next_review_at": "2026-12-31T13:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
-    "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
-    "replan_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
-    "replan_reason": "요청 계량의 로컬8시험·정확44a validation-only CI 성공과 운영 배포를 구분한다. 소스 인수 후18:30에는 기존P1의 남은 누적/fit·보존 근거를 이어 확인한다. 원P·권한·수락조건·미수행 이력은 유지한다.",
+    "scheduled_step": "다음 기존12/31 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 기존44a 계량 소스 인수 근거를 재사용하며 이번은 빈질의/all의 실제160행·16page 뒤10행 rewind에서171 EOF/328,700B·반복15,647B를 확인한 제한 조사다. EOF는 hash/cache수락이 아니며 JS bootstrap·UI·gzip/속도·새순위·전체stale/임의질의100k·영문fit/quota 수락이 아니다. 새제품 코드·CI·배포0. 다음 정식12/31 13:30·주간/기존월간1/1과 편집부 권한 유지.",
+    "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+    "replan_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+    "replan_reason": "기존 회차의 제한된 저녁 관찰과 미확인 조건을 다음05:30으로 인계한다. 정식 재평가·원권한/수락조건·과거 목표는 변경하지 않는다.",
     "next_planning_reassessment_at": "2026-12-31T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
+    "current_scheduled_step_scope": "다음 기존12/31 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 기존44a 계량 소스 인수 근거를 재사용하며 이번은 빈질의/all의 실제160행·16page 뒤10행 rewind에서171 EOF/328,700B·반복15,647B를 확인한 제한 조사다. EOF는 hash/cache수락이 아니며 JS bootstrap·UI·gzip/속도·새순위·전체stale/임의질의100k·영문fit/quota 수락이 아니다. 새제품 코드·CI·배포0. 다음 정식12/31 13:30·주간/기존월간1/1과 편집부 권한 유지.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -5136,7 +5205,7 @@
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
-    "next_source_integration_scope": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
+    "next_source_integration_scope": "다음 기존12/31 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 기존44a 계량 소스 인수 근거를 재사용하며 이번은 빈질의/all의 실제160행·16page 뒤10행 rewind에서171 EOF/328,700B·반복15,647B를 확인한 제한 조사다. EOF는 hash/cache수락이 아니며 JS bootstrap·UI·gzip/속도·새순위·전체stale/임의질의100k·영문fit/quota 수락이 아니다. 새제품 코드·CI·배포0. 다음 정식12/31 13:30·주간/기존월간1/1과 편집부 권한 유지.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
     "previous_current_schedule_before_20261220_evening": {
@@ -5155,7 +5224,7 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-30T18:30:00+09:00",
+    "next_signal_review_at": "2026-12-31T05:30:00+09:00",
     "last_formal_review_at": "2026-12-30T04:42:37.359893+00:00",
     "next_formal_review_at": "2026-12-31T13:30:00+09:00",
     "previous_evening_target_reference": {

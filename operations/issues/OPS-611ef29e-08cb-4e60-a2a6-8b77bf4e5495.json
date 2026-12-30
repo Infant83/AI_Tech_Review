@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 60,
+  "record_version": 61,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2026-12-30T04:42:37.359893+00:00",
+  "updated_at": "2026-12-30T09:45:51.948003+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -1056,9 +1056,9 @@
     }
   },
   "observation": {
-    "status": "CURRENT_FORMAL_REVIEW_ACCEPTANCE_UNCHANGED",
-    "period": "2026-12-28 KST midday actual formal13 review; evening record preview preparation",
-    "result": "독자/관리 프로필의 실제 내부 제외·누적 API·과거 재구성·청구/사람 구분 근거를 기다린다. 과거 R3의 한정 로컬 확인과 GSC 검색 클릭은 통계 운영의 전체 수용이나 순수 외부 사람 수의 입증이 아니다. 실제12/28 13:30 정식에서 종료조건·담당·P와48일 대기를 재평가했고 저녁에 그 결과를 후행 수록한다. 새 distinct 직접근거0·포괄 acceptance 완료0이며 원status/P·권한·criteria·12/5 미수행·unknown/null과 남은 종료조건을 보존한다. 다음 중요신호12/29 05:30·다음 정식12/29 13:30, 주간/기존월간1/1 13:30이다.",
+    "status": "CURRENT_EVENING30_SIGNAL_ONLY_ACCEPTANCE_UNCHANGED",
+    "period": "2026-12-30 18:30 existing signal follow-up; formal review not repeated",
+    "result": "마지막12/30 13:30 정식의 종료조건·역할·P 검토를 재사용한다. 이번은 신호/체크포인트 후속이며 새 직접 기기·계정·편집 수락과 정식 반복은 없다. 다음12/31 05:30 신호·정식12/31 13:30.",
     "handoff_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "result": "15시 최소 기능 근거 검토 뒤 공개 전체/갱신/알림 카탈로그 raw bytes와 공유 피드백의 새 delta가 없다. 기존 정상 API/한영 근거를 재사용해 API/브라우저 검사를 반복하지 않았고 실사용/실기기 관찰을 유지한다."
@@ -1112,7 +1112,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md",
+    "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "통계 최소 배포·기존 실제 CI 근거는 유지한다. 새 독자 이용/분류·실기기 근거는 없으며 같은 catalog의 목록 수를 이용/수신 증거로 만들지 않는다.",
@@ -1190,16 +1190,14 @@
       "acceptance_or_priority_changed": false
     },
     "current_header_previous_reference": {
-      "revision": "12ef932c98f3013857bcd13f23cf03afdc058798",
+      "revision": "aa5f3a3a52132d847899aed49413048ac1651f62",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
       "pointers": [
         "/next_action",
         "/observation",
-        "/schedule",
-        "/verification/status",
-        "/verification/remaining_limits"
+        "/schedule"
       ],
-      "scope": "Dated prior goals and observations; no retrospective completion."
+      "scope": "Prior current/dated evidence and missed goals are preserved by exact source reference. No new formal review."
     },
     "current_formal_review": {
       "checked_at": "2026-12-30T04:42:37.359893+00:00",
@@ -1207,21 +1205,32 @@
       "decision": "retain_status_priority_owner_and_acceptance",
       "new_direct_acceptance_established": false,
       "scope": "Current end conditions and accessible delta reviewed; no repeated device/account/PDF/GSC/provider scan or implementation implied."
-    }
+    },
+    "current_evening_signal_only": {
+      "checked_at": "2026-12-30T09:45:51.948003+00:00",
+      "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+      "last_actual_formal_review_at_from_schedule": "2026-12-30T04:42:37.359893+00:00",
+      "formal_review_repeated": false,
+      "status_priority_authority_owner_acceptance_unchanged": true,
+      "new_device_account_editorial_acceptance": false,
+      "next_signal_review_at": "2026-12-31T05:30:00+09:00",
+      "next_formal_review_at": "2026-12-31T13:30:00+09:00"
+    },
+    "result_scope": "Signal/checkpoint only. Existing formal, authority, acceptance criteria, history and dated verification unchanged."
   },
   "recovery": {
     "plan_reference": "구현 시 기존 하단 안내 링크·공개 집계 API와 Git 복구를 유지하고 개인 저장·구독 자료를 변경하지 않는다.",
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존12/30 18:30, 다음 정식은12/31 13:30이다.",
+  "next_action": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존12/31 05:30, 다음 정식은12/31 13:30이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "actual_midday30_formal_review_evidence_limited",
-    "next_scheduled_step_at": "2026-12-30T18:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-31T05:30:00+09:00",
     "next_review_at": "2026-12-31T13:30:00+09:00",
-    "scheduled_step": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존12/30 18:30, 다음 정식은12/31 13:30이다.",
+    "scheduled_step": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존12/31 05:30, 다음 정식은12/31 13:30이다.",
     "implementation_start_target": "2026-11-15T11:00:00+09:00",
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
@@ -1238,7 +1247,7 @@
     "planning_reassessment_at": "2026-12-30T04:42:37.359893+00:00",
     "historical_minimum_delivery_complete": true,
     "next_planning_reassessment_at": "2026-12-31T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-30T18:30:00+09:00",
+    "next_signal_review_at": "2026-12-31T05:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
@@ -1268,7 +1277,7 @@
     "last_formal_review_at": "2026-12-30T04:42:37.359893+00:00",
     "next_formal_review_at": "2026-12-31T13:30:00+09:00",
     "current_scheduled_step_at": "2026-12-30T13:30:00+09:00",
-    "current_scheduled_step_scope": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존12/30 18:30, 다음 정식은12/31 13:30이다.",
+    "current_scheduled_step_scope": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존12/31 05:30, 다음 정식은12/31 13:30이다.",
     "previous_formal_reference_before_20261230": {
       "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
