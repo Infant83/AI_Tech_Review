@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 78,
+  "record_version": 79,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-29T20:39:44.038385+00:00",
+  "updated_at": "2026-12-30T04:50:31.755047+00:00",
   "status": "in_progress",
   "priority": "P1",
   "source": {
@@ -4803,10 +4803,10 @@
     }
   },
   "observation": {
-    "status": "ACTUAL_DAWN30_CHANGED_STATE_INTAKE",
-    "period": "12/30 05:30 existing slot",
-    "result_scope": "Node-local source implementation, exact CI/main acceptance and dated public/budget observations are separate from production routing, capacity recovery or content publication.",
-    "result": "새 정상3attempt·실제Pages·공개143b 인수. 기존 날짜별 UI/수치 근거 재사용; 새 제품/원PDF/전체검사/형식검토 반복0.",
+    "status": "ACTUAL_MIDDAY30_LOCAL_METER_CANDIDATE_CI_PENDING",
+    "period": "2026-12-30 13:30 existing round",
+    "result_scope": "Current selected evidence and candidate status; no new device/editorial acceptance, full inventory or production activation.",
+    "result": "공개ac633에 결속한 격리 요청 누적계량·로컬8시험·정확44a validation-only CI가 통과했다. 공개runtime·순위·validator·상한은 불변이고 배포/복구/알림 작업은 skipped다. body EOF와 hash/cache수락을 구분한다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -4851,7 +4851,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261229T203437Z-2d76d31d-de09-4ea5-9fca-b93e598191ed.md",
+    "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -4948,16 +4948,140 @@
       "routine_weekly_monthly_or_formal13_repeat": false
     },
     "current_header_previous_reference": {
-      "revision": "12ef932c98f3013857bcd13f23cf03afdc058798",
+      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointers": [
         "/next_action",
         "/observation",
-        "/schedule",
-        "/verification/status",
-        "/verification/remaining_limits"
+        "/schedule"
       ],
-      "scope": "Dated prior goals and observations; no retrospective completion."
+      "scope": "Exact prior current headers, dated targets and unknowns; no retrospective completion."
+    },
+    "latest_formal_review": {
+      "checked_at": "2026-12-30T04:42:37.359893+00:00",
+      "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+      "status_priority_authority_owner_acceptance_preserved": true,
+      "new_broad_acceptance": false
+    },
+    "current_public_snapshot": {
+      "checked_at": "2026-12-30T04:31:15.342Z",
+      "HTTP": 200,
+      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
+      "seal_sha256": "2c7dc66efb8098213f08b72c4188bd327a9a4f7d94793b8f200890035178c712",
+      "seal_bytes": 2006839,
+      "registered_files": 3953,
+      "pdf_paths": 599,
+      "logical_bytes_excluding_seal": 1169355167,
+      "logical_bytes_including_seal": 1171362006,
+      "scope": "Seal/selected-input metadata only; no whole PDF/physical quota/recovery proof."
+    },
+    "current_request_meter_candidate": {
+      "source_revision": "44a9d5103c63cfa355da3bd3c4cb9edbffdc06f4",
+      "source_files": [
+        "scripts/search_index_request_meter.cjs",
+        "tests/site_search_request_meter.test.cjs",
+        ".github/workflows/pages.yml",
+        "publication/search-compatibility/search-delivery-query-contract.md"
+      ],
+      "shipping_engine_source_sha256": "4144c724d40eb9b15ec3d9f22543ddf3262ba38b577ebc1b6bef2854cfecda9c",
+      "local_TAP_tests": 8,
+      "local_TAP_pass": 8,
+      "local_TAP_fail": 0,
+      "scenarios": {
+        "warm-repeat": {
+          "requests": 11,
+          "bodyCompletions": 11,
+          "bodyBytes": 64278,
+          "firstCompleteBodyBytes": 64278,
+          "repeatCompleteBodyBytes": 0,
+          "failedStreamPartialBytes": 0,
+          "retryAfterStreamErrorCompleteBytes": 0,
+          "staleOnlyCompleteBodyBytes": 0,
+          "sharedWithCurrentCompleteBodyBytes": 0,
+          "maxInflight": 4,
+          "maxSchedulerWaiting": 6,
+          "aborts": 0
+        },
+        "pending-share": {
+          "requests": 11,
+          "bodyCompletions": 11,
+          "bodyBytes": 64278,
+          "firstCompleteBodyBytes": 64278,
+          "repeatCompleteBodyBytes": 0,
+          "failedStreamPartialBytes": 0,
+          "retryAfterStreamErrorCompleteBytes": 0,
+          "staleOnlyCompleteBodyBytes": 0,
+          "sharedWithCurrentCompleteBodyBytes": 11749,
+          "maxInflight": 4,
+          "maxSchedulerWaiting": 6,
+          "aborts": 0
+        },
+        "long-sequential": {
+          "requests": 26,
+          "bodyCompletions": 26,
+          "bodyBytes": 156043,
+          "firstCompleteBodyBytes": 156043,
+          "repeatCompleteBodyBytes": 0,
+          "failedStreamPartialBytes": 0,
+          "retryAfterStreamErrorCompleteBytes": 0,
+          "staleOnlyCompleteBodyBytes": 0,
+          "sharedWithCurrentCompleteBodyBytes": 0,
+          "maxInflight": 4,
+          "maxSchedulerWaiting": 7,
+          "aborts": 0
+        },
+        "superseded-overlap": {
+          "requests": 16,
+          "bodyCompletions": 16,
+          "bodyBytes": 144294,
+          "firstCompleteBodyBytes": 144294,
+          "repeatCompleteBodyBytes": 0,
+          "failedStreamPartialBytes": 0,
+          "retryAfterStreamErrorCompleteBytes": 0,
+          "staleOnlyCompleteBodyBytes": 30826,
+          "sharedWithCurrentCompleteBodyBytes": 36579,
+          "maxInflight": 4,
+          "maxSchedulerWaiting": 11,
+          "aborts": 0
+        }
+      },
+      "measurement_limits": [
+        "Offline fixture catalog and requested JSON bodies only; JS engine/loader bootstrap, HTML, HTTP/TLS and provider traffic are excluded.",
+        "Body EOF is not SHA/JSON acceptance or verified cache admission.",
+        "Current/stale owners are harness labels, not browser UI generations; completion-time stale-only bytes can be reused later.",
+        "Two long queries returned zero hits; date workload returned10 rows. No new ranking oracle/UI/latency/gzip/CPU/all-stale proof.",
+        "No cumulative English candidate fit, physical quota or privateDB recovery acceptance."
+      ],
+      "CI": {
+        "candidate_source": "44a9d5103c63cfa355da3bd3c4cb9edbffdc06f4",
+        "initial_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52680583391",
+        "initial_result": "Admission refused a caller-supplied expected-SHA typo before product build or operational write; not a live outage.",
+        "corrected_validation_only_run": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52680847469",
+        "corrected_status_at_record_preparation": "completed_success",
+        "corrected_success_established": true,
+        "source_main_integration_established": false,
+        "deployment_established": false,
+        "public_runtime_changes": false,
+        "next_binding": "Validated source is included in this record commit; remote main readback is recorded separately before adoption is marked complete.",
+        "selected_proof": {
+          "checked_at": "2026-12-30T04:57:42.070541+00:00",
+          "run_url": "https://github.com/Infant83/AI_Tech_Review/actions/runs/52680847469",
+          "source": "44a9d5103c63cfa355da3bd3c4cb9edbffdc06f4",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "branch": "codex/adopt-request-meter-20261230",
+          "jobs": {
+            "build": "success",
+            "deploy": "skipped",
+            "notify-readers": "skipped",
+            "recovery-copy": "skipped"
+          },
+          "Pages_upload": "skipped",
+          "required_suite_build_budget_seal_profile": "success",
+          "scope": "Selected exact source metadata/jobs proof, no individual test log or artifact read; no full API/mail cursor advance, public deployment or recovery write."
+        }
+      }
     }
   },
   "recovery": {
@@ -4973,22 +5097,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "기존12/30 13:30에 최신 봉인 카탈로그에 결속한 격리 요청 누적 계량 fixture 한 작업을 배정한다. 긴/연속 질의의 요청수·unique/refetch bytes·대기열 최대·이미 stale인 응답 완료비용·취소를 구분한다. 기존 순위/UI/43군/68파일 검사는 반복하지 않으며 전체stale·영문누적fit·물리quota 완료로 확대하지 않는다.",
+  "next_action": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_dawn30_intake_next_existing_midday",
-    "current_scheduled_step_at": "2026-12-30T05:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-30T13:30:00+09:00",
-    "next_review_at": "2026-12-30T13:30:00+09:00",
+    "state": "actual_midday30_meter_source_CI_pass_formal_review",
+    "current_scheduled_step_at": "2026-12-30T13:30:00+09:00",
+    "next_scheduled_step_at": "2026-12-30T18:30:00+09:00",
+    "next_review_at": "2026-12-31T13:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "기존12/30 13:30에 최신 봉인 카탈로그에 결속한 격리 요청 누적 계량 fixture 한 작업을 배정한다. 긴/연속 질의의 요청수·unique/refetch bytes·대기열 최대·이미 stale인 응답 완료비용·취소를 구분한다. 기존 순위/UI/43군/68파일 검사는 반복하지 않으며 전체stale·영문누적fit·물리quota 완료로 확대하지 않는다.",
-    "run_reference": "operations/runs/20261229T203437Z-2d76d31d-de09-4ea5-9fca-b93e598191ed.md",
-    "replan_reference": "operations/runs/20261229T203437Z-2d76d31d-de09-4ea5-9fca-b93e598191ed.md",
-    "replan_reason": "실제05:30 변경 인수 뒤 기존13:30에 한 제품 작업/독립 검토를 잇는다. 정식 검토·권한·기존 종료조건은 보존한다.",
-    "next_planning_reassessment_at": "2026-12-30T13:30:00+09:00",
+    "scheduled_step": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
+    "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+    "replan_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+    "replan_reason": "요청 계량의 로컬8시험·정확44a validation-only CI 성공과 운영 배포를 구분한다. 소스 인수 후18:30에는 기존P1의 남은 누적/fit·보존 근거를 이어 확인한다. 원P·권한·수락조건·미수행 이력은 유지한다.",
+    "next_planning_reassessment_at": "2026-12-31T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "기존12/30 13:30에 최신 봉인 카탈로그에 결속한 격리 요청 누적 계량 fixture 한 작업을 배정한다. 긴/연속 질의의 요청수·unique/refetch bytes·대기열 최대·이미 stale인 응답 완료비용·취소를 구분한다. 기존 순위/UI/43군/68파일 검사는 반복하지 않으며 전체stale·영문누적fit·물리quota 완료로 확대하지 않는다.",
+    "current_scheduled_step_scope": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -5010,7 +5134,7 @@
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
-    "next_source_integration_scope": "기존12/30 13:30에 최신 봉인 카탈로그에 결속한 격리 요청 누적 계량 fixture 한 작업을 배정한다. 긴/연속 질의의 요청수·unique/refetch bytes·대기열 최대·이미 stale인 응답 완료비용·취소를 구분한다. 기존 순위/UI/43군/68파일 검사는 반복하지 않으며 전체stale·영문누적fit·물리quota 완료로 확대하지 않는다.",
+    "next_source_integration_scope": "다음 기존12/30 18:30에는 계량 소스 인수 상태와 현재P1의 남은 누적 요청·큰 결과/취소·한영 후보fit/물리quota 근거를 확인한다. 정확44a CI는 성공했고 운영배포·실사용 수락은 별도다. 계량은 catalog/JSON 비압축 body EOF이며 hash수락·JS bootstrap·전체질의/gzip/속도/모든stale 보증이 아니다. 정식12/31 13:30·주간/기존월간1/1과 편집부 권한을 유지한다.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
     "previous_current_schedule_before_20261220_evening": {
@@ -5029,11 +5153,16 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-30T13:30:00+09:00",
-    "last_formal_review_at": "2026-12-29T04:47:38.722312+00:00",
-    "next_formal_review_at": "2026-12-30T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-30T18:30:00+09:00",
+    "last_formal_review_at": "2026-12-30T04:42:37.359893+00:00",
+    "next_formal_review_at": "2026-12-31T13:30:00+09:00",
     "previous_evening_target_reference": {
       "revision": "3d2ebf9b4d8d62a1220935e02f7eb0d5b8487283",
+      "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
+      "pointer": "/schedule"
+    },
+    "previous_midday_target_reference": {
+      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     }

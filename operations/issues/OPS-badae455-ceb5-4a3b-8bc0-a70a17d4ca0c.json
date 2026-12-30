@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c",
   "uuid": "badae455-ceb5-4a3b-8bc0-a70a17d4ca0c",
-  "record_version": 41,
+  "record_version": 42,
   "title": "렉처 알림이 원본 PDF 뷰어로 열려 ATRL 복귀 경로가 없는 문제",
   "type": "notification_navigation",
   "created_at": "2026-11-11T14:40:55Z",
-  "updated_at": "2026-12-29T04:47:38.722312+00:00",
+  "updated_at": "2026-12-30T04:42:37.359893+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -88,7 +88,7 @@
     "deployment_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/43042124533"
   },
   "verification": {
-    "status": "정상 렉처 OS 알림→공유 리더→목록/홈 복귀·읽음 ACK의 실제 기기 동선 근거를 기다린다. 실제12/28 13:30 정식에서 종료조건·담당·P와47일 대기를 재평가했고 저녁에 그 결과를 후행 수록한다. 새 distinct 직접근거0·포괄 acceptance 완료0이며 원status/P·권한·criteria·12/5 미수행·unknown/null과 남은 종료조건을 보존한다. 다음 중요신호12/29 05:30·다음 정식12/29 13:30, 주간/기존월간1/1 13:30이다.",
+    "status": "정상 렉처 OS 알림→공유 리더→목록/홈 복귀·읽음 ACK의 실제 기기 동선 근거를 기다린다. 실제12/30 13:30 정식에서 원 종료조건·담당·P와 장기대기를 재평가했다. 접근가능한 새 게시·CI·공용인계는 전체 실기기/계정·내용·원판/사람 검토의 새 직접 수락 근거가 아니다. status/P·권한·criteria·12/5 미수행·unknown/null을 보존하며 다음 중요신호12/30 18:30·정식12/31 13:30·주간/기존월간1/1로 잇는다.",
     "checks": [
       "backend check 및 전달/복호화38/38통과(실제 공급자 호출 없음)",
       "frontend187개 중179통과·브라우저전용8생략·실패0, 독립 재실행",
@@ -561,6 +561,11 @@
       "weekly_existing_monthly_next": "2027-01-01T13:30:00+09:00",
       "weekly_monthly_not_repeated": true,
       "actual_record_admission_started_at": "2026-12-28T10:58:30.427403+00:00"
+    },
+    "previous_formal_status_reference": {
+      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
+      "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
+      "pointer": "/verification/status"
     }
   },
   "observation": {
@@ -647,6 +652,13 @@
         "/verification/remaining_limits"
       ],
       "scope": "Dated prior goals and observations; no retrospective completion."
+    },
+    "current_formal_review": {
+      "checked_at": "2026-12-30T04:42:37.359893+00:00",
+      "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+      "decision": "retain_status_priority_owner_and_acceptance",
+      "new_direct_acceptance_established": false,
+      "scope": "Current end conditions and accessible delta reviewed; no repeated device/account/PDF/GSC/provider scan or implementation implied."
     }
   },
   "recovery": {
@@ -654,21 +666,21 @@
     "execution_reference": null,
     "result": "Pages 복구 사본 생성 성공; 실제 롤백·개인 DB 복원은 미실행"
   },
-  "next_action": "정상 렉처 알림의 실제 공유 리더→목록/홈·해당 ID만 읽음 ACK를 관찰하고 기존 푸시 일감의 같은 기기 근거를 재사용한다. 다음 중요신호는 기존18:30, 다음 정식은12/30 13:30이다.",
+  "next_action": "정상 렉처 알림의 실제 공유 리더→목록/홈·해당 ID만 읽음 ACK를 관찰하고 기존 푸시 일감의 같은 기기 근거를 재사용한다. 다음 중요신호는 기존12/30 18:30, 다음 정식은12/31 13:30이다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_midday29_static_index_intake_and_formal_review",
-    "next_scheduled_step_at": "2026-12-29T18:30:00+09:00",
-    "next_review_at": "2026-12-30T13:30:00+09:00",
-    "scheduled_step": "정상 렉처 알림의 실제 공유 리더→목록/홈·해당 ID만 읽음 ACK를 관찰하고 기존 푸시 일감의 같은 기기 근거를 재사용한다. 다음 중요신호는 기존18:30, 다음 정식은12/30 13:30이다.",
-    "run_reference": "operations/runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md",
-    "replan_reference": "operations/runs/20261229T042911Z-81374fee-7cd5-4ea4-8b0a-fa1bc6bb25e2.md",
-    "replan_reason": "새 정적 검색의 일반 게시가 선행 완료되어 현 공개판과 측정 단위로 인수한다. 지난 목표·권한·미확인 조건은 보존한다.",
-    "next_review_if_no_new_evidence": "2026-12-29T13:30:00+09:00",
-    "planning_reassessment_at": "2026-12-28T04:33:18.644302+00:00",
-    "next_planning_reassessment_at": "2026-12-30T13:30:00+09:00",
-    "next_signal_review_at": "2026-12-29T18:30:00+09:00",
+    "state": "actual_midday30_formal_review_evidence_limited",
+    "next_scheduled_step_at": "2026-12-30T18:30:00+09:00",
+    "next_review_at": "2026-12-31T13:30:00+09:00",
+    "scheduled_step": "정상 렉처 알림의 실제 공유 리더→목록/홈·해당 ID만 읽음 ACK를 관찰하고 기존 푸시 일감의 같은 기기 근거를 재사용한다. 다음 중요신호는 기존12/30 18:30, 다음 정식은12/31 13:30이다.",
+    "run_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+    "replan_reference": "operations/runs/20261230T042916Z-483b47fb-8968-4d6b-8eb0-b823187d0b6b.md",
+    "replan_reason": "실제12/30 정식에서 원 종료조건·담당·P와장기대기를 재평가했다. 새 직접 수락 근거가 부족해 상태/우선순위·권한을 보존하고 다음기존시각에잇는다.",
+    "next_review_if_no_new_evidence": "2026-12-31T13:30:00+09:00",
+    "planning_reassessment_at": "2026-12-30T04:42:37.359893+00:00",
+    "next_planning_reassessment_at": "2026-12-31T13:30:00+09:00",
+    "next_signal_review_at": "2026-12-30T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
@@ -695,9 +707,14 @@
       "pointer": "/schedule"
     },
     "next_step_provisional": true,
-    "last_formal_review_at": "2026-12-29T04:47:38.722312+00:00",
-    "next_formal_review_at": "2026-12-30T13:30:00+09:00",
-    "current_scheduled_step_at": "2026-12-29T13:30:00+09:00",
-    "current_scheduled_step_scope": "정상 렉처 알림의 실제 공유 리더→목록/홈·해당 ID만 읽음 ACK를 관찰하고 기존 푸시 일감의 같은 기기 근거를 재사용한다. 다음 중요신호는 기존18:30, 다음 정식은12/30 13:30이다."
+    "last_formal_review_at": "2026-12-30T04:42:37.359893+00:00",
+    "next_formal_review_at": "2026-12-31T13:30:00+09:00",
+    "current_scheduled_step_at": "2026-12-30T13:30:00+09:00",
+    "current_scheduled_step_scope": "정상 렉처 알림의 실제 공유 리더→목록/홈·해당 ID만 읽음 ACK를 관찰하고 기존 푸시 일감의 같은 기기 근거를 재사용한다. 다음 중요신호는 기존12/30 18:30, 다음 정식은12/31 13:30이다.",
+    "previous_formal_reference_before_20261230": {
+      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
+      "path": "operations/issues/OPS-badae455-ceb5-4a3b-8bc0-a70a17d4ca0c.json",
+      "pointer": "/schedule"
+    }
   }
 }
