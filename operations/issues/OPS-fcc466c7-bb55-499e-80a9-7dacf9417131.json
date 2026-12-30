@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131",
   "uuid": "fcc466c7-bb55-499e-80a9-7dacf9417131",
-  "record_version": 132,
+  "record_version": 133,
   "title": "불필요한 자료·도구와 파일 구조의 첫 조사 및 단계별 정리",
   "type": "maintenance_cleanup",
   "created_at": "2026-11-09T01:52:09Z",
-  "updated_at": "2026-12-30T09:45:51.948003+00:00",
+  "updated_at": "2026-12-30T20:41:32.674264+00:00",
   "status": "in_progress",
   "priority": "P1",
   "source": {
@@ -3680,9 +3680,9 @@
     }
   },
   "observation": {
-    "status": "CURRENT_EVENING30_SIGNAL_ONLY_ACCEPTANCE_UNCHANGED",
-    "period": "2026-12-30 18:30 existing signal follow-up; formal review not repeated",
-    "result": "공개ac633 봉인과 기존 용량 근거를 유지하고 두 파일의 bytes/SHA 결속 보고를 제한 인수했다. 교체후보 경로당+490B/두경로 조건+980B는 등록·전체fit·물리quota 수락이 아니다.",
+    "status": "CURRENT_DAWN31_SIGNAL_ONLY_ACCEPTANCE_UNCHANGED",
+    "period": "2026-12-31 05:30 existing signal follow-up; last formal2026-12-30 13:30 reused, not repeated",
+    "result": "현재 공개7906·603PDF경로·봉인포함 논리1,172,572,482B를 HTTPS 봉인 metadata로 인수했다. 이전 두 파일bytes/SHA·조건부 교체 차이는 재사용했으며 후보 전체fit·물리quota·새복원 수락은 아니다. 삭제·이전·유료활성화0.",
     "normal_publication_20261115_11": {
       "run_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
       "live_source_revision": "237159b4d30b56d1f520cab69c68f49c2032d1ec",
@@ -4305,7 +4305,7 @@
       "manual_deletion_restore_external_activation": 0,
       "weekly_structure_review": "2026-11-27T11:00:00+09:00"
     },
-    "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+    "run_reference": "operations/runs/20261230T203028Z-e2cf5daf-fe54-403d-b3d2-e9b3b77af3c6.md",
     "night_20261125": {
       "run_reference": "operations/runs/20261124T180451Z-d35822d6-f834-40be-adb2-cfd0977ee6e1.md",
       "retention_events_merged": [
@@ -4840,7 +4840,7 @@
         "/verification/status"
       ]
     },
-    "result_scope": "Bounded evening observation; previous formal and dated verification reused, no new product/CI/deployment or broad acceptance.",
+    "result_scope": "Bounded dawn metadata/intake; previous formal and dated verification reused. No new public product/runtime/CI/deployment or broad acceptance.",
     "evening_20261219_delta": {
       "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
       "full_API_completed_at": "2026-12-19T09:28:51.609144Z",
@@ -4882,14 +4882,17 @@
       "routine_weekly_monthly_or_formal13_repeat": false
     },
     "current_header_previous_reference": {
-      "revision": "aa5f3a3a52132d847899aed49413048ac1651f62",
+      "revision": "7906b8b73743999ead6f92803c81d5e4e25d3eb4",
       "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
       "pointers": [
-        "/next_action",
-        "/observation",
-        "/schedule"
+        "/observation/status",
+        "/observation/period",
+        "/observation/result",
+        "/observation/result_scope",
+        "/observation/run_reference",
+        "/observation/current_public_snapshot"
       ],
-      "scope": "Prior current/dated evidence and missed goals are preserved by exact source reference. No new formal review."
+      "scope": "Previous dawn header/current aliases retained in exact parent revision; dated observations and verification branches are unchanged."
     },
     "latest_formal_review": {
       "checked_at": "2026-12-30T04:42:37.359893+00:00",
@@ -4898,15 +4901,15 @@
       "new_broad_acceptance": false
     },
     "current_public_snapshot": {
-      "checked_at": "2026-12-30T09:36:35.500061+00:00",
-      "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
-      "seal_sha256": "2c7dc66efb8098213f08b72c4188bd327a9a4f7d94793b8f200890035178c712",
-      "seal_bytes": 2006839,
-      "registered_files": 3953,
-      "pdf_paths": 599,
-      "logical_bytes_excluding_seal": 1169355167,
-      "logical_bytes_including_seal": 1171362006,
-      "scope": "Current sealed metadata only; no whole PDF/physical quota/privateDB recovery test."
+      "checked_at": "2026-12-30T20:34:44.655Z",
+      "revision": "7906b8b73743999ead6f92803c81d5e4e25d3eb4",
+      "seal_sha256": "ed8d20e1f524fafcaf9013078cb1780699b1a6daf529a87a90a628ba11f64c2a",
+      "seal_bytes": 2014275,
+      "registered_files": 3968,
+      "pdf_paths": 603,
+      "logical_bytes_excluding_seal": 1170558207,
+      "logical_bytes_including_seal": 1172572482,
+      "scope": "Current HTTPS sealed metadata only; no article/PDF body, whole-English fit, fresh gzip, physical quota or privateDB recovery acceptance."
     },
     "current_editorial_input_intake": {
       "reviewed_inputs": 2,
@@ -4939,6 +4942,19 @@
       "actual_registration_and_whole_candidate_fit": "UNKNOWN",
       "physical_usage_effective_quota": "UNKNOWN",
       "owner_source_record_modified": false
+    },
+    "current_dawn_signal_only": {
+      "checked_at": "2026-12-30T20:41:32.674264+00:00",
+      "run_reference": "operations/runs/20261230T203028Z-e2cf5daf-fe54-403d-b3d2-e9b3b77af3c6.md",
+      "last_actual_formal_review_at_from_schedule": "2026-12-30T04:42:37.359893+00:00",
+      "formal_review_repeated": false,
+      "status_priority_authority_owner_acceptance_unchanged": true,
+      "new_device_account_editorial_acceptance": false,
+      "new_public_product_runtime_source": false,
+      "new_product_CI_or_deployment": false,
+      "prior_160row_and_two_PDF_report_evidence_reused": true,
+      "next_signal_review_at": "2026-12-31T13:30:00+09:00",
+      "next_formal_review_at": "2026-12-31T13:30:00+09:00"
     }
   },
   "recovery": {
@@ -4963,17 +4979,17 @@
     },
     "monthly_public_restore_reference": "operations/runs/20261201T043359Z-a5181b63-1de4-4b78-bdb6-5b8b4aacbee6.md"
   },
-  "next_action": "다음 기존12/31 05:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 확인한다. 공개ac633·599PDF경로·봉인포함 논리1,171,362,006B는 기존 봉인 metadata다. 준비판교체1건은 경로당+490B, 두 경로가 모두 바뀔 때+980B라는 조건부 차이이며 등록·전체fit 수락이 아니다. 두 파일bytes/SHA 결속과 본문/렌더/과학 감수를 구분한다. 삭제·이전·유료활성화0, 정식12/31 13:30·주간/기존월간1/1 유지.",
+  "next_action": "다음 기존12/31 13:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 재평가한다. 현재 공개7906·603PDF경로·봉인포함 논리1,172,572,482B는 새 HTTPS 봉인 metadata다. 이전 두 파일bytes/SHA 결속 및 교체후보 경로당+490B/두경로 조건+980B 근거를 재사용하며 신규 등록·전체fit·물리quota 수락으로 바꾸지 않는다. 삭제·이전·유료활성화0, 마지막 정식12/30 13:30·다음 정식12/31 13:30·주간/기존월간1/1 유지.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_evening30_bounded_followup_formal_reused",
-    "next_scheduled_step_at": "2026-12-31T05:30:00+09:00",
+    "state": "actual_dawn31_signal_only_formal_reused",
+    "next_scheduled_step_at": "2026-12-31T13:30:00+09:00",
     "next_review_at": "2026-12-31T13:30:00+09:00",
-    "scheduled_step": "다음 기존12/31 05:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 확인한다. 공개ac633·599PDF경로·봉인포함 논리1,171,362,006B는 기존 봉인 metadata다. 준비판교체1건은 경로당+490B, 두 경로가 모두 바뀔 때+980B라는 조건부 차이이며 등록·전체fit 수락이 아니다. 두 파일bytes/SHA 결속과 본문/렌더/과학 감수를 구분한다. 삭제·이전·유료활성화0, 정식12/31 13:30·주간/기존월간1/1 유지.",
-    "replan_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
-    "replan_reason": "기존 회차의 제한된 저녁 관찰과 미확인 조건을 다음05:30으로 인계한다. 정식 재평가·원권한/수락조건·과거 목표는 변경하지 않는다.",
-    "run_reference": "operations/runs/20261230T093301Z-9983e597-2b72-47ea-823b-78d3603f9c2d.md",
+    "scheduled_step": "다음 기존12/31 13:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 재평가한다. 현재 공개7906·603PDF경로·봉인포함 논리1,172,572,482B는 새 HTTPS 봉인 metadata다. 이전 두 파일bytes/SHA 결속 및 교체후보 경로당+490B/두경로 조건+980B 근거를 재사용하며 신규 등록·전체fit·물리quota 수락으로 바꾸지 않는다. 삭제·이전·유료활성화0, 마지막 정식12/30 13:30·다음 정식12/31 13:30·주간/기존월간1/1 유지.",
+    "replan_reference": "operations/runs/20261230T203028Z-e2cf5daf-fe54-403d-b3d2-e9b3b77af3c6.md",
+    "replan_reason": "새벽의 제한된 공개 metadata/입력 신호 확인 뒤 다음 기존13:30으로 인계한다. 마지막 정식·원권한/수락조건·과거 목표·주간월간은 보존하며 새 정식 재평가로 세지 않는다.",
+    "run_reference": "operations/runs/20261230T203028Z-e2cf5daf-fe54-403d-b3d2-e9b3b77af3c6.md",
     "implementation_start_target": "2026-11-15T03:00:00+09:00",
     "independent_review_target": "2026-11-15T07:00:00+09:00",
     "dependencies": [
@@ -5023,10 +5039,10 @@
     "operating_order": 0,
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
-    "current_scheduled_step_scope": "다음 기존12/31 05:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 확인한다. 공개ac633·599PDF경로·봉인포함 논리1,171,362,006B는 기존 봉인 metadata다. 준비판교체1건은 경로당+490B, 두 경로가 모두 바뀔 때+980B라는 조건부 차이이며 등록·전체fit 수락이 아니다. 두 파일bytes/SHA 결속과 본문/렌더/과학 감수를 구분한다. 삭제·이전·유료활성화0, 정식12/31 13:30·주간/기존월간1/1 유지.",
+    "current_scheduled_step_scope": "다음 기존12/31 13:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 재평가한다. 현재 공개7906·603PDF경로·봉인포함 논리1,172,572,482B는 새 HTTPS 봉인 metadata다. 이전 두 파일bytes/SHA 결속 및 교체후보 경로당+490B/두경로 조건+980B 근거를 재사용하며 신규 등록·전체fit·물리quota 수락으로 바꾸지 않는다. 삭제·이전·유료활성화0, 마지막 정식12/30 13:30·다음 정식12/31 13:30·주간/기존월간1/1 유지.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
-    "next_source_integration_scope": "다음 기존12/31 05:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 확인한다. 공개ac633·599PDF경로·봉인포함 논리1,171,362,006B는 기존 봉인 metadata다. 준비판교체1건은 경로당+490B, 두 경로가 모두 바뀔 때+980B라는 조건부 차이이며 등록·전체fit 수락이 아니다. 두 파일bytes/SHA 결속과 본문/렌더/과학 감수를 구분한다. 삭제·이전·유료활성화0, 정식12/31 13:30·주간/기존월간1/1 유지.",
-    "current_scheduled_step_at": "2026-12-30T18:30:00+09:00",
+    "next_source_integration_scope": "다음 기존12/31 13:30에 새 입력·후보별 판본/증가·보존과 물리사용/실효quota 근거를 재평가한다. 현재 공개7906·603PDF경로·봉인포함 논리1,172,572,482B는 새 HTTPS 봉인 metadata다. 이전 두 파일bytes/SHA 결속 및 교체후보 경로당+490B/두경로 조건+980B 근거를 재사용하며 신규 등록·전체fit·물리quota 수락으로 바꾸지 않는다. 삭제·이전·유료활성화0, 마지막 정식12/30 13:30·다음 정식12/31 13:30·주간/기존월간1/1 유지.",
+    "current_scheduled_step_at": "2026-12-31T05:30:00+09:00",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "next_step_provisional": true,
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
@@ -5045,7 +5061,7 @@
       "path": "operations/issues/OPS-fcc466c7-bb55-499e-80a9-7dacf9417131.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-31T05:30:00+09:00",
+    "next_signal_review_at": "2026-12-31T13:30:00+09:00",
     "next_formal_review_at": "2026-12-31T13:30:00+09:00",
     "last_formal_review_at": "2026-12-30T04:42:37.359893+00:00",
     "previous_evening_target_reference": {
