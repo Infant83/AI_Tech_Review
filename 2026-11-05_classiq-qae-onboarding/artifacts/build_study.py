@@ -12,10 +12,10 @@ TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
 SUMMARY = '양자 상태·측정·회로에서 출발해 분자 에너지·최적화·금융 예제로 이어지는 독립 과정입니다. 회차별 유도와 문제를 풀고 필기하며 고객 요구를 계산 문제로 옮기는 법과 결과 검증을 익힙니다.'
 EN_SUMMARY = 'An independent course in quantum states, measurement, circuits, molecular energy, optimization and finance. Use the derivations, exercises and PDF notes to model customer questions and verify the results.'
-INDEX_UPDATED = '2026-12-29'
+INDEX_UPDATED = '2026-12-30'
 PLANNED_NEXT = dict(
-    id='L046', status='planned-not-published',
-    topic='잡음·대칭·정확도 예산', topic_en='Noise, symmetry and accuracy budgets')
+    id='L047', status='planned-not-published',
+    topic='임베딩 실습', topic_en='Embedding lab')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -697,6 +697,21 @@ DETAILS = {
         glossary_page=19,
         reference_page=21,
         intro='수소 분자의 같은 에너지에서 서로 다른 전자 밀도와 쌍극자가 어떻게 가능한지 살핍니다. 하나의 관측량과 밀도행렬 전체에 필요한 샷 배분을 비교합니다.',
+    ),
+    'L046': dict(
+        short='같은 오차, 다른 처방',
+        en='Same error, different remedies',
+        summary='같은 수소 분자의 바닥 에너지 오차도 표본에서 빠진 배치, 선별에서 버린 배치, 잘라낸 결합항에서 생길 수 있습니다. 대칭과 오차 예산으로 원인을 구별합니다.',
+        summary_en='The same ground-energy error in molecular hydrogen can come from missed samples, discarded configurations or truncated couplings. Use symmetry and an error budget to diagnose the cause.',
+        archive_summary='같은 수소 분자의 바닥 에너지 오차도 표본에서 빠진 배치, 선별에서 버린 배치, 잘라낸 결합항에서 생길 수 있습니다. 대칭과 오차 예산으로 원인을 구별합니다.',
+        archive_summary_en='The same ground-energy error in molecular hydrogen can come from missed samples, discarded configurations or truncated couplings. Use symmetry and an error budget to diagnose the cause.',
+        topics=['H₂', 'QSCI', '대칭', '오차 예산'],
+        exercise_count=8,
+        exercise_page=17,
+        answer_page=18,
+        glossary_page=19,
+        reference_page=21,
+        intro='같은 수소 분자의 바닥 에너지 오차도 표본에서 빠진 배치, 선별에서 버린 배치, 잘라낸 결합항에서 생길 수 있습니다. 대칭과 오차 예산으로 원인을 구별합니다.',
     ),
 }
 REFERENCES = [
