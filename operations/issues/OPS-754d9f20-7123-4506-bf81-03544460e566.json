@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-754d9f20-7123-4506-bf81-03544460e566",
   "uuid": "754d9f20-7123-4506-bf81-03544460e566",
-  "record_version": 32,
+  "record_version": 33,
   "title": "브리핑 원호의 한영 PDF 연결과 기존 주소·필기·알림 보존",
   "type": "bilingual_archive_pairing",
   "created_at": "2026-12-18T20:37:39.472614+00:00",
-  "updated_at": "2026-12-31T04:41:20.590721+00:00",
+  "updated_at": "2026-12-31T09:34:59.728343+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -1550,9 +1550,9 @@
     }
   },
   "observation": {
-    "status": "CURRENT_MIDDAY31_FORMAL_REVIEW_EVIDENCE_LIMITED",
-    "period": "2026-12-31 actual existing13:30 formal reassessment; dated proof reused, no broad acceptance",
-    "result": "새 두 영어파일의 bytes/SHA 결속 보고를 제한 인수했다. 교체후보 경로별+384B·두경로 조건+768B와 실제 등록/누적 영문fit·물리quota를 구분한다. 이번 정식의 기존 종료조건 재평가는 PDF 본문/렌더·과학 감수·실기기 새 수락이 아니다.",
+    "status": "CURRENT_EVENING31_SIGNAL_ONLY_ACCEPTANCE_UNCHANGED",
+    "period": "2026-12-31 18:30 existing signal follow-up; last13:30 formal and dated proof reused, not repeated",
+    "result": "정오 두 영어파일bytes/SHA·교체 경로별+384B/두경로 조건+768B 보고를 재사용했다. 이번 새 PDF/body/렌더·과학감수·등록/누적fit·실기기 수락0이며 원호/필기/알림·편집부 권한을 보존한다.",
     "evening_20261219_delta": {
       "run_reference": "operations/runs/20261219T093002Z-c844920d-b455-4d07-953d-3752b01fc27c.md",
       "full_API_completed_at": "2026-12-19T09:28:51.609144Z",
@@ -1593,18 +1593,21 @@
       "old_DRB_retention_same_input_recovery": "unconfirmed",
       "routine_weekly_monthly_or_formal13_repeat": false
     },
-    "run_reference": "operations/runs/20261231T043013Z-949ed481-c882-4a58-81c4-e0bea0f29a78.md",
+    "run_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
     "current_header_previous_reference": {
-      "revision": "ea34046006eb191ccae739a3c63b80fd99a3449c",
+      "revision": "3939ddffb9f1a21f1c4af868be643d29fd9838b2",
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
       "pointers": [
-        "/observation",
-        "/verification/status",
+        "/observation/status",
+        "/observation/period",
+        "/observation/result_scope",
+        "/observation/result",
+        "/observation/run_reference",
         "/schedule"
       ],
-      "scope": "Previous current header, status wording, dated proof and schedule are preserved in exact parent revision; current formal reassessment is not a new regression/device/rights/content acceptance."
+      "scope": "Previous midday current header and schedule remain in the exact parent revision. Dated verification/public/metadata records and formal acceptance are unchanged."
     },
-    "result_scope": "Current status/priority/owner/end-condition and long-wait reassessment at actual existing13:30. Dated proof reused; no repeated regression/device/account/editorial/Human Audit acceptance.",
+    "result_scope": "Evening bounded handoff only; no new public source/product CI/deployment, no repeated formal/probe or broad acceptance.",
     "latest_formal_review": {
       "checked_at": "2026-12-31T04:41:20.590721+00:00",
       "run_reference": "operations/runs/20261231T043013Z-949ed481-c882-4a58-81c4-e0bea0f29a78.md",
@@ -1686,6 +1689,18 @@
       "prior_160row_evidence_reused": true,
       "next_signal_review_at": "2026-12-31T18:30:00+09:00",
       "next_formal_review_at": "2027-01-01T13:30:00+09:00"
+    },
+    "current_evening31_signal_only": {
+      "checked_at": "2026-12-31T09:34:59.728343+00:00",
+      "run_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
+      "last_actual_formal_review_at_from_schedule": "2026-12-31T04:41:20.590721+00:00",
+      "formal_review_repeated": false,
+      "status_priority_authority_owner_acceptance_unchanged": true,
+      "dated_public_and_bilingual_evidence_reused": true,
+      "new_public_source_product_CI_or_deployment": false,
+      "new_device_account_editorial_or_Human_Audit_acceptance": false,
+      "next_signal_review_at": "2027-01-01T05:30:00+09:00",
+      "next_formal_review_at": "2027-01-01T13:30:00+09:00"
     }
   },
   "recovery": {
@@ -1693,29 +1708,29 @@
     "execution_reference": "operations/runs/20261218T202845Z-264729df-a396-42ba-bd85-e4b824cf4f36.md",
     "result": "아직 새 배포가 없어 롤백/실제 복구는 미실시다. 후보는 기존 단일 경로·최신 공개본/원 bytes·복구 사본을 결속하며 개인 DB 복원과 구분한다."
   },
-  "next_action": "다음 기존12/31 18:30에 새 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 새 두 영어파일 bytes/SHA 결속을 제한 인수했고 교체후보 경로당+384B/두경로 조건+768B를 신규/중복 합산으로 바꾸지 않는다. 서로 다른 준비 묶음을 하나의 누적 영문fit 수락으로 합치지 않는다. 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0, 편집부 일반게재 권한 유지. 이번13:30의 기존 종료조건 재평가와 다음 정식/주간·기존월간1/1 13:30을 구분한다.",
+  "next_action": "다음 기존1/1 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존 신호를 확인한다. 정오 두 영어파일 bytes/SHA 결속·교체후보 경로당+384B/두경로 조건+768B와 마지막13:30 종료조건 재평가를 재사용했다. 서로 다른 준비 묶음을 누적 영문fit 수락으로 합치지 않으며 이번 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0이다. 편집부 일반게재 권한과 다음 정식/주간·기존월간1/1 13:30 유지.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_midday31_formal_review_evidence_limited",
+    "state": "actual_evening31_signal_only_formal_reused",
     "operating_order": 1,
-    "next_scheduled_step_at": "2026-12-31T18:30:00+09:00",
+    "next_scheduled_step_at": "2027-01-01T05:30:00+09:00",
     "next_review_at": "2027-01-01T13:30:00+09:00",
     "next_planning_reassessment_at": "2027-01-01T13:30:00+09:00",
-    "next_scope_independent_review_target": "2026-12-31T18:30:00+09:00",
+    "next_scope_independent_review_target": "2027-01-01T05:30:00+09:00",
     "next_source_integration_target": null,
     "next_step_provisional": true,
-    "scheduled_step": "다음 기존12/31 18:30에 새 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 새 두 영어파일 bytes/SHA 결속을 제한 인수했고 교체후보 경로당+384B/두경로 조건+768B를 신규/중복 합산으로 바꾸지 않는다. 서로 다른 준비 묶음을 하나의 누적 영문fit 수락으로 합치지 않는다. 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0, 편집부 일반게재 권한 유지. 이번13:30의 기존 종료조건 재평가와 다음 정식/주간·기존월간1/1 13:30을 구분한다.",
-    "run_reference": "operations/runs/20261231T043013Z-949ed481-c882-4a58-81c4-e0bea0f29a78.md",
-    "replan_reference": "operations/runs/20261231T043013Z-949ed481-c882-4a58-81c4-e0bea0f29a78.md",
-    "replan_reason": "이번 기존13:30에 P·역할/종료조건과 장기대기를 실제 재평가했다. 다음18:30 신호·1/1 13:30 정식/기존 주간월간으로 연결하며 새 회귀·기기·권리·내용 수락을 뜻하지 않는다.",
-    "current_scheduled_step_at": "2026-12-31T13:30:00+09:00",
+    "scheduled_step": "다음 기존1/1 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존 신호를 확인한다. 정오 두 영어파일 bytes/SHA 결속·교체후보 경로당+384B/두경로 조건+768B와 마지막13:30 종료조건 재평가를 재사용했다. 서로 다른 준비 묶음을 누적 영문fit 수락으로 합치지 않으며 이번 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0이다. 편집부 일반게재 권한과 다음 정식/주간·기존월간1/1 13:30 유지.",
+    "run_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
+    "replan_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
+    "replan_reason": "이번 기존18:30의 제한된 신호/계약 인계를 다음1/1 05:30으로 잇는다. 정오 실제 정식·원권한/종료조건·dated 검증과 원 미수행을 보존하며 새 정식으로 세지 않는다.",
+    "current_scheduled_step_at": "2026-12-31T18:30:00+09:00",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
     "scope_independent_review_completed_at": "2026-12-19T05:42:03.222378Z",
-    "next_source_integration_scope": "다음 기존12/31 18:30에 새 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 새 두 영어파일 bytes/SHA 결속을 제한 인수했고 교체후보 경로당+384B/두경로 조건+768B를 신규/중복 합산으로 바꾸지 않는다. 서로 다른 준비 묶음을 하나의 누적 영문fit 수락으로 합치지 않는다. 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0, 편집부 일반게재 권한 유지. 이번13:30의 기존 종료조건 재평가와 다음 정식/주간·기존월간1/1 13:30을 구분한다.",
+    "next_source_integration_scope": "다음 기존1/1 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존 신호를 확인한다. 정오 두 영어파일 bytes/SHA 결속·교체후보 경로당+384B/두경로 조건+768B와 마지막13:30 종료조건 재평가를 재사용했다. 서로 다른 준비 묶음을 누적 영문fit 수락으로 합치지 않으며 이번 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0이다. 편집부 일반게재 권한과 다음 정식/주간·기존월간1/1 13:30 유지.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
-    "current_scheduled_step_scope": "다음 기존12/31 18:30에 새 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 새 두 영어파일 bytes/SHA 결속을 제한 인수했고 교체후보 경로당+384B/두경로 조건+768B를 신규/중복 합산으로 바꾸지 않는다. 서로 다른 준비 묶음을 하나의 누적 영문fit 수락으로 합치지 않는다. 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0, 편집부 일반게재 권한 유지. 이번13:30의 기존 종료조건 재평가와 다음 정식/주간·기존월간1/1 13:30을 구분한다.",
+    "current_scheduled_step_scope": "다음 기존1/1 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존 신호를 확인한다. 정오 두 영어파일 bytes/SHA 결속·교체후보 경로당+384B/두경로 조건+768B와 마지막13:30 종료조건 재평가를 재사용했다. 서로 다른 준비 묶음을 누적 영문fit 수락으로 합치지 않으며 이번 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0이다. 편집부 일반게재 권한과 다음 정식/주간·기존월간1/1 13:30 유지.",
     "previous_current_schedule_before_20261220_evening": {
       "revision": "6e928ddf32fc7e6cc1aeb1e2ebd7f419f938ad93",
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
@@ -1732,8 +1747,8 @@
       "path": "operations/issues/OPS-754d9f20-7123-4506-bf81-03544460e566.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-31T18:30:00+09:00",
-    "next_scope_independent_review_scope": "다음 기존12/31 18:30에 새 검수입력의 원호·언어별판본/해시·후보별 증가/보존을 확인한다. 새 두 영어파일 bytes/SHA 결속을 제한 인수했고 교체후보 경로당+384B/두경로 조건+768B를 신규/중복 합산으로 바꾸지 않는다. 서로 다른 준비 묶음을 하나의 누적 영문fit 수락으로 합치지 않는다. 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0, 편집부 일반게재 권한 유지. 이번13:30의 기존 종료조건 재평가와 다음 정식/주간·기존월간1/1 13:30을 구분한다.",
+    "next_signal_review_at": "2027-01-01T05:30:00+09:00",
+    "next_scope_independent_review_scope": "다음 기존1/1 05:30에 검수입력의 원호·언어별판본/해시·후보별 증가/보존 신호를 확인한다. 정오 두 영어파일 bytes/SHA 결속·교체후보 경로당+384B/두경로 조건+768B와 마지막13:30 종료조건 재평가를 재사용했다. 서로 다른 준비 묶음을 누적 영문fit 수락으로 합치지 않으며 이번 원PDF/국문bytes·파서/렌더·과학감수·등록·전체fit/물리quota·실기기/개인DB 새 수락0이다. 편집부 일반게재 권한과 다음 정식/주간·기존월간1/1 13:30 유지.",
     "last_formal_review_at": "2026-12-31T04:41:20.590721+00:00",
     "next_formal_review_at": "2027-01-01T13:30:00+09:00",
     "previous_evening_target_reference": {

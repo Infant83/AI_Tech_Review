@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 83,
+  "record_version": 84,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2026-12-31T04:41:20.590721+00:00",
+  "updated_at": "2026-12-31T09:34:59.728343+00:00",
   "status": "in_progress",
   "priority": "P1",
   "source": {
@@ -4803,10 +4803,10 @@
     }
   },
   "observation": {
-    "status": "CURRENT_MIDDAY31_FORMAL_REVIEW_EVIDENCE_LIMITED",
-    "period": "2026-12-31 actual existing13:30 formal reassessment; dated proof reused, no broad acceptance",
-    "result_scope": "Current status/priority/owner/end-condition and long-wait reassessment at actual existing13:30. Dated proof reused; no repeated regression/device/account/editorial/Human Audit acceptance.",
-    "result": "새 공개ea34의 release JSON metadata를 인수하고 이번13:30에 P1/소유·원 종료조건·장기대기를 재평가했다. 기존44a/실제160행 제한 근거 재사용·동일probe0·새제품 runtime/코드·제품 CI·배포0. 실기기·UI/gzip·전체누적/영문fit/quota 새 수락은 아니다.",
+    "status": "CURRENT_EVENING31_SIGNAL_ONLY_ACCEPTANCE_UNCHANGED",
+    "period": "2026-12-31 18:30 existing signal follow-up; last13:30 formal and dated proof reused, not repeated",
+    "result_scope": "Evening bounded handoff only; no new public source/product CI/deployment, no repeated formal/probe or broad acceptance.",
+    "result": "정오 ea34 release JSON metadata와 기존44a/실제160행 제한 근거 및13:30 정식 판단을 재사용했다. 이번 새 공개source·제품 runtime/코드·제품 CI·배포와 같은 probe/정식 반복0. 누적·UI/gzip·전체fit/quota의 미확인은 유지한다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -4851,7 +4851,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20261231T043013Z-949ed481-c882-4a58-81c4-e0bea0f29a78.md",
+    "run_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -4948,14 +4948,17 @@
       "routine_weekly_monthly_or_formal13_repeat": false
     },
     "current_header_previous_reference": {
-      "revision": "ea34046006eb191ccae739a3c63b80fd99a3449c",
+      "revision": "3939ddffb9f1a21f1c4af868be643d29fd9838b2",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointers": [
-        "/observation",
-        "/verification/status",
+        "/observation/status",
+        "/observation/period",
+        "/observation/result_scope",
+        "/observation/result",
+        "/observation/run_reference",
         "/schedule"
       ],
-      "scope": "Previous current header, status wording, dated proof and schedule are preserved in exact parent revision; current formal reassessment is not a new regression/device/rights/content acceptance."
+      "scope": "Previous midday current header and schedule remain in the exact parent revision. Dated verification/public/metadata records and formal acceptance are unchanged."
     },
     "latest_formal_review": {
       "checked_at": "2026-12-31T04:41:20.590721+00:00",
@@ -5186,6 +5189,18 @@
       "prior_160row_evidence_reused": true,
       "next_signal_review_at": "2026-12-31T18:30:00+09:00",
       "next_formal_review_at": "2027-01-01T13:30:00+09:00"
+    },
+    "current_evening31_signal_only": {
+      "checked_at": "2026-12-31T09:34:59.728343+00:00",
+      "run_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
+      "last_actual_formal_review_at_from_schedule": "2026-12-31T04:41:20.590721+00:00",
+      "formal_review_repeated": false,
+      "status_priority_authority_owner_acceptance_unchanged": true,
+      "dated_public_and_bilingual_evidence_reused": true,
+      "new_public_source_product_CI_or_deployment": false,
+      "new_device_account_editorial_or_Human_Audit_acceptance": false,
+      "next_signal_review_at": "2027-01-01T05:30:00+09:00",
+      "next_formal_review_at": "2027-01-01T13:30:00+09:00"
     }
   },
   "recovery": {
@@ -5201,22 +5216,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음 기존12/31 18:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 이번13:30에 P1·소유·종료조건/장기대기를 재평가했으며 기존44a 계량·실제160행/16page·10rewind 제한 근거를 재사용했다. 같은 probe·새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식1/1 13:30·기존 주간월간과 편집부 일반게재 권한 유지.",
+  "next_action": "다음 기존1/1 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위 신호를 확인한다. 마지막12/31 13:30의 P1·소유·종료조건/장기대기 재평가와 기존44a/실제160행 제한 근거를 재사용하며 이번 정식·같은 probe 반복0이다. 새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식/기존주간월간1/1 13:30·편집부 일반게재 권한 유지.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
-    "state": "actual_midday31_formal_review_evidence_limited",
-    "current_scheduled_step_at": "2026-12-31T13:30:00+09:00",
-    "next_scheduled_step_at": "2026-12-31T18:30:00+09:00",
+    "state": "actual_evening31_signal_only_formal_reused",
+    "current_scheduled_step_at": "2026-12-31T18:30:00+09:00",
+    "next_scheduled_step_at": "2027-01-01T05:30:00+09:00",
     "next_review_at": "2027-01-01T13:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "다음 기존12/31 18:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 이번13:30에 P1·소유·종료조건/장기대기를 재평가했으며 기존44a 계량·실제160행/16page·10rewind 제한 근거를 재사용했다. 같은 probe·새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식1/1 13:30·기존 주간월간과 편집부 일반게재 권한 유지.",
-    "run_reference": "operations/runs/20261231T043013Z-949ed481-c882-4a58-81c4-e0bea0f29a78.md",
-    "replan_reference": "operations/runs/20261231T043013Z-949ed481-c882-4a58-81c4-e0bea0f29a78.md",
-    "replan_reason": "이번 기존13:30에 P·역할/종료조건과 장기대기를 실제 재평가했다. 다음18:30 신호·1/1 13:30 정식/기존 주간월간으로 연결하며 새 회귀·기기·권리·내용 수락을 뜻하지 않는다.",
+    "scheduled_step": "다음 기존1/1 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위 신호를 확인한다. 마지막12/31 13:30의 P1·소유·종료조건/장기대기 재평가와 기존44a/실제160행 제한 근거를 재사용하며 이번 정식·같은 probe 반복0이다. 새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식/기존주간월간1/1 13:30·편집부 일반게재 권한 유지.",
+    "run_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
+    "replan_reference": "operations/runs/20261231T093206Z-7da6acf2-58df-4028-9139-c35a66e0de63.md",
+    "replan_reason": "이번 기존18:30의 제한된 신호/계약 인계를 다음1/1 05:30으로 잇는다. 정오 실제 정식·원권한/종료조건·dated 검증과 원 미수행을 보존하며 새 정식으로 세지 않는다.",
     "next_planning_reassessment_at": "2027-01-01T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "다음 기존12/31 18:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 이번13:30에 P1·소유·종료조건/장기대기를 재평가했으며 기존44a 계량·실제160행/16page·10rewind 제한 근거를 재사용했다. 같은 probe·새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식1/1 13:30·기존 주간월간과 편집부 일반게재 권한 유지.",
+    "current_scheduled_step_scope": "다음 기존1/1 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위 신호를 확인한다. 마지막12/31 13:30의 P1·소유·종료조건/장기대기 재평가와 기존44a/실제160행 제한 근거를 재사용하며 이번 정식·같은 probe 반복0이다. 새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식/기존주간월간1/1 13:30·편집부 일반게재 권한 유지.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -5238,7 +5253,7 @@
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
-    "next_source_integration_scope": "다음 기존12/31 18:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위를 확인한다. 이번13:30에 P1·소유·종료조건/장기대기를 재평가했으며 기존44a 계량·실제160행/16page·10rewind 제한 근거를 재사용했다. 같은 probe·새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식1/1 13:30·기존 주간월간과 편집부 일반게재 권한 유지.",
+    "next_source_integration_scope": "다음 기존1/1 05:30에 새 공개·입력과 누적 요청/큰 결과·취소의 남은 범위 신호를 확인한다. 마지막12/31 13:30의 P1·소유·종료조건/장기대기 재평가와 기존44a/실제160행 제한 근거를 재사용하며 이번 정식·같은 probe 반복0이다. 새제품 runtime/코드·제품 CI·배포0, EOF와 hash/cache수락·JS bootstrap·UI/gzip/순위/전체stale·영문fit/quota는 구분한다. 다음 정식/기존주간월간1/1 13:30·편집부 일반게재 권한 유지.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
     "previous_current_schedule_before_20261220_evening": {
@@ -5257,7 +5272,7 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2026-12-31T18:30:00+09:00",
+    "next_signal_review_at": "2027-01-01T05:30:00+09:00",
     "last_formal_review_at": "2026-12-31T04:41:20.590721+00:00",
     "next_formal_review_at": "2027-01-01T13:30:00+09:00",
     "previous_evening_target_reference": {
