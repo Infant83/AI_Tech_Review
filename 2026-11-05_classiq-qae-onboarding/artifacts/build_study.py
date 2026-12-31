@@ -12,10 +12,10 @@ TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
 SUMMARY = '양자 상태·측정·회로에서 출발해 분자 에너지·최적화·금융 예제로 이어지는 독립 과정입니다. 회차별 유도와 문제를 풀고 필기하며 고객 요구를 계산 문제로 옮기는 법과 결과 검증을 익힙니다.'
 EN_SUMMARY = 'An independent course in quantum states, measurement, circuits, molecular energy, optimization and finance. Use the derivations, exercises and PDF notes to model customer questions and verify the results.'
-INDEX_UPDATED = '2026-12-30'
+INDEX_UPDATED = '2026-12-31'
 PLANNED_NEXT = dict(
-    id='L047', status='planned-not-published',
-    topic='임베딩 실습', topic_en='Embedding lab')
+    id='L048', status='planned-not-published',
+    topic='화학 양자 위상 추정과 초기 상태 준비', topic_en='Quantum phase estimation and initial-state preparation for chemistry')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -712,6 +712,21 @@ DETAILS = {
         glossary_page=19,
         reference_page=21,
         intro='같은 수소 분자의 바닥 에너지 오차도 표본에서 빠진 배치, 선별에서 버린 배치, 잘라낸 결합항에서 생길 수 있습니다. 대칭과 오차 예산으로 원인을 구별합니다.',
+    ),
+    'L047': dict(
+        short='부분계에서 전체 에너지 구하기',
+        en='From a fragment to the full energy',
+        summary='LiH의 일부 전자를 두 큐비트로 계산하고, 환경 보정과 핵 반발을 더해 전체 에너지를 구합니다. 궤도 이동과 파울리 항 절단이 결과에 미치는 영향도 비교합니다.',
+        summary_en='Solve a two-qubit fragment of LiH and restore its total energy with the environment correction and nuclear repulsion. Compare how orbital shifts and Pauli-term truncation change the result.',
+        archive_summary='LiH의 일부 전자를 두 큐비트로 계산하고, 환경 보정과 핵 반발을 더해 전체 에너지를 구합니다. 궤도 이동과 파울리 항 절단이 결과에 미치는 영향도 비교합니다.',
+        archive_summary_en='Solve a two-qubit fragment of LiH and restore its total energy with the environment correction and nuclear repulsion. Compare how orbital shifts and Pauli-term truncation change the result.',
+        topics=['LiH', 'DFT–VQE', '투영 임베딩', '절단 오차'],
+        exercise_count=8,
+        exercise_page=17,
+        answer_page=18,
+        glossary_page=19,
+        reference_page=21,
+        intro='LiH의 일부 전자를 두 큐비트로 계산하고, 환경 보정과 핵 반발을 더해 전체 에너지를 구합니다. 궤도 이동과 파울리 항 절단이 결과에 미치는 영향도 비교합니다.',
     ),
 }
 REFERENCES = [
