@@ -1,5 +1,9 @@
 # 리뷰·자료 아카이브
 
+## DQE 원호와 26강 · 2027-01-01
+
+[원호](files/2027-01-01-daily-quantum-exercise.pdf)에서 재검 비용과 결함을 놓쳤을 때의 손실을 비교한다. [26강](files/2027-01-01-dqe-20270101-notes-ko.pdf)은 두 양자 상태의 유사도에서 웨이퍼별 점수와 재검 명단을 얻는 과정을 다룬다. [Qmod와 두 노트북](../daily_research_review/dqe-labs/units/2027-01-01/dist/resources.zip), [검산 기록](../daily_research_review/2027-01-01_dqe-archive/README.md)도 함께 볼 수 있다.
+
 ## DQE 원호와 25강 · 2026-12-30
 
 [원호](files/2026-12-30-daily-quantum-exercise.pdf)에서 한 탑승교를 쓸 수 있는 항공편을 고른다. [독립 강의](files/2026-12-30-dqe-20261230-notes-ko.pdf)는 준비시간을 시간표에 넣고, 충돌 여부와 비용을 구분하는 방법을 다룬다. [학생용과 해설용 실습](../daily_research_review/dqe-labs/units/2026-12-30/dist/resources.zip)과 [검산 기록](../daily_research_review/2026-12-30_dqe-archive/README.md)을 함께 보관한다.

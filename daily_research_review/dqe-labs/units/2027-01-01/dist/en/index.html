@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wafer reinspection with twelve slots and ten seconds | DQE 26 · ATRL</title><meta name="description" content="Some reinspection slots are still open. Lowering the threshold could catch another defective wafer. Can the team put just that wafer in an empty slot?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/en/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/en/">
+<meta property="og:title" content="Wafer reinspection with twelve slots and ten seconds"><meta property="og:description" content="Some reinspection slots are still open. Lowering the threshold could catch another defective wafer. Can the team put just that wafer in an empty slot?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/en/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;overflow-wrap:anywhere}
+html:lang(ko){word-break:keep-all}body{margin:0}a{color:#00685f;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.key{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.34;letter-spacing:-.032em;margin:0 0 .7em;text-wrap:balance}
+h1{font-size:clamp(1.84rem,5vw,2.78rem)}h2{font-size:1.38rem;margin-top:2.15rem}h3{font-size:1.1rem;margin-top:1.68rem}
+.kicker{color:#00695f;font-size:.8rem;letter-spacing:.09em;font-weight:750;margin:2rem 0 .7rem}
+.lede{font-size:1.12rem}.tools{margin:1.2rem 0;gap:.6rem}.tools a{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.51rem .78rem}
+.tools a:first-child{background:#006b62;color:#fff}
+figure{margin:1.3rem 0}svg{display:block;width:min(100%,620px);margin:auto;height:auto}
+.key{justify-content:center;font-size:.88rem;margin:0 auto .65rem;gap:.4rem 1.25rem}
+.key span{display:flex;align-items:center;gap:.46em}
+.key i{display:inline-block;width:1em;height:1em;border:1px solid #5f777f;background:#ecf0f2}
+.key .mark{background:#122f40;border-radius:50%;width:.76em;height:.76em}
+figcaption,.credits,.note,.refs{font-size:.87rem;color:#405864;line-height:1.7;margin-top:.85rem}
+figcaption{max-width:660px;margin:.65rem auto 1rem}code{font-family:ui-monospace,monospace;font-size:.92em}
+ol{padding-left:1.4rem}li{padding-left:.18rem;margin:.65rem 0}li::marker{font-weight:650;color:#00685f}
+details{background:#fff;border:1px solid #b4cdc8;padding:1rem 1.12rem;border-radius:.56rem;margin:1.65rem 0}
+summary{font-size:1.05rem;color:#00685f;font-weight:730;cursor:pointer}
+.equation{background:#edf6f3;border-left:3px solid #00756a;padding:.58rem .8rem;font-variant-numeric:tabular-nums}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}.tools a{font-size:.91rem}details{padding:.88rem}h1{font-size:1.8rem}.key{font-size:.84rem}.lab-nav{gap:.45rem;font-size:.86rem}.kicker{letter-spacing:.03em}}
+@media print{.lab-nav,.tools{display:none}figure,.equation{break-inside:avoid}svg{print-color-adjust:exact}}
+</style></head><body>
+<nav class="lab-nav" aria-label="Guide and language"><a class="up" href="../../en/#dqe">← Lecture notes · DQE Labs</a><a class="switch" href="../" hreflang="ko">한국어</a></nav>
+<main><p class="kicker">DQE &nbsp; / &nbsp; 26 &emsp; 2027-01-01 &nbsp; · &nbsp; SEMICONDUCTOR MANUFACTURING</p>
+<h1>Wafer reinspection with twelve slots and ten seconds</h1><p class="lede">Some reinspection slots are still open. Lowering the threshold could catch another defective wafer. Can the team put just that wafer in an empty slot?</p>
+<div class="tools"><a href="../notes.pdf">Korean PDF · 5 pages</a><a href="../resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../../briefings/exercises/2027-01-01/en/">Exercise briefing ↗</a></div>
+<p class="note">Original PDF in Korean &nbsp; <a href="../../../archive/files/2027-01-01-daily-quantum-exercise.pdf#page=1">Problem on p. 1</a> · <a href="../../../archive/files/2027-01-01-daily-quantum-exercise.pdf#page=2">Solution on p. 2</a> &nbsp; · &nbsp; <a href="../notes.pdf" download>Download notes ↓</a></p>
+<!-- dqe-origin --><section class="dq-orientation"><h2>One square per wafer</h2>
+<p>A wafer map shows the test result for each chip at its location on the wafer. <a href="#ref-1">[1]</a> The team has ten seconds to choose up to twelve wafers for reinspection from a batch of 100 maps. It must select every wafer whose score <em>s</em> equals or exceeds the threshold. The only available thresholds are 0.4 and 0.7.</p>
+<figure><div class="key"><span><i aria-hidden="true"></i>One wafer</span><span><i class="mark" aria-hidden="true"></i>Defect found afterward</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 212" role="img" aria-labelledby="wafer-title wafer-desc">
+<title id="wafer-title">Score bands and defect labels for 100 wafers</title><desc id="wafer-desc">Below 0.4 there are 0 defective and 86 good wafers. From 0.4 up to but excluding 0.7 there are 1 defective and 6 good wafers. At or above 0.7 there are 4 defective and 3 good wafers. Dots mark defects confirmed afterward.</desc>
+<rect width="436" height="212" rx="5" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#122f40" font-size="16" style="font-variant-numeric:tabular-nums">
+<rect data-wafer="1" x="11" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="2" x="30" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="3" x="49" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="4" x="68" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="5" x="87" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="6" x="106" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="7" x="125" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="8" x="144" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="9" x="163" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="10" x="182" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="11" x="11" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="12" x="30" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="13" x="49" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="14" x="68" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="15" x="87" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="16" x="106" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="17" x="125" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="18" x="144" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="19" x="163" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="20" x="182" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="21" x="11" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="22" x="30" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="23" x="49" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="24" x="68" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="25" x="87" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="26" x="106" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="27" x="125" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="28" x="144" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="29" x="163" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="30" x="182" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="31" x="11" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="32" x="30" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="33" x="49" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="34" x="68" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="35" x="87" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="36" x="106" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="37" x="125" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="38" x="144" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="39" x="163" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="40" x="182" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="41" x="11" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="42" x="30" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="43" x="49" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="44" x="68" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="45" x="87" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="46" x="106" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="47" x="125" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="48" x="144" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="49" x="163" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="50" x="182" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="51" x="11" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="52" x="30" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="53" x="49" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="54" x="68" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="55" x="87" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="56" x="106" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="57" x="125" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="58" x="144" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="59" x="163" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="60" x="182" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="61" x="11" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="62" x="30" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="63" x="49" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="64" x="68" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="65" x="87" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="66" x="106" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="67" x="125" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="68" x="144" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="69" x="163" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="70" x="182" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="71" x="11" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="72" x="30" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="73" x="49" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="74" x="68" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="75" x="87" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="76" x="106" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="77" x="125" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="78" x="144" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="79" x="163" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="80" x="182" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="81" x="11" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="82" x="30" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="83" x="49" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="84" x="68" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="85" x="87" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="86" x="106" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="87" x="125" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<circle data-index="87" cx="133" cy="172" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="88" x="144" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="89" x="163" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="90" x="182" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="91" x="11" y="183" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="92" x="30" y="183" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="93" x="49" y="183" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="94" x="68" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="94" cx="76" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="95" x="87" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="95" cx="95" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="96" x="106" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="96" cx="114" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="97" x="125" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="97" cx="133" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="98" x="144" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="99" x="163" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="100" x="182" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<g font-size="15" font-weight="650"><text x="212" y="36">Score band</text>
+<text x="356" y="36" text-anchor="middle">Defect</text>
+<text x="407" y="36" text-anchor="middle">Good</text></g>
+<path d="M211 51H426 M211 182H426" stroke="#49616d"/>
+<g data-band="0"><rect x="212" y="65" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<text x="234" y="78" font-size="15">s &lt; 0.4</text>
+<text x="356" y="78" text-anchor="middle" font-weight="650">0</text>
+<text x="407" y="78" text-anchor="middle" font-weight="650">86</text></g>
+<g data-band="1"><rect x="212" y="108" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<text x="234" y="121" font-size="15">0.4 ≤ s &lt; 0.7</text>
+<text x="356" y="121" text-anchor="middle" font-weight="650">1</text>
+<text x="407" y="121" text-anchor="middle" font-weight="650">6</text></g>
+<g data-band="2"><rect x="212" y="151" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<text x="234" y="164" font-size="15">0.7 ≤ s</text>
+<text x="356" y="164" text-anchor="middle" font-weight="650">4</text>
+<text x="407" y="164" text-anchor="middle" font-weight="650">3</text></g>
+</g></svg>
+<figcaption>Wafers are grouped by synthetic score band, with arbitrary order inside each band. Dots mark defects identified afterward. Cover the dots and lower the threshold. Which squares enter the list together? Redrawn from Fig. 1 on p. 1 of the exercise.</figcaption></figure></section><!-- /dqe-origin -->
+<h2>How much does the list cost, and when is it ready?</h2>
+<ol>
+<li>In the <a href="../notes.pdf#page=1">diagram on p. 1</a>, count both good and defective wafers sent for reinspection. A check costs KRW 10,000 and catches any defect. Missing a defective wafer costs KRW 100,000. How much does lowering the threshold change the cost? The <a href="../notes.pdf#page=2">solution on p. 2</a> also checks capacity.</li>
+<li>A quantum kernel measures the similarity of two quantum states that encode the inputs. The <a href="../notes.pdf#page=3">circuit on p. 3</a> compares a wafer with a support vector, a reference example chosen during training. What should the two qubits read when both inputs are identical?</li>
+<li>Compare each wafer with three support vectors, taking 256 sequential measurements per pair. One preparation and measurement is a shot. Allow three seconds per batch plus 0.10 ms per shot. How many shots per pair fit the <a href="../notes.pdf#page=4">ten-second budget on p. 4</a> with an equal allocation?</li>
+</ol>
+<p>Both classifiers have been trained. A classical support vector machine with a Gaussian kernel (RBF-SVM) uses the same features to select eight wafers in 0.6 seconds, catching four defective wafers. The figure assumes ideal statevector calculations for the quantum kernel scores. All costs and timings are hypothetical.</p>
+<!-- dqe-kit -->
+<h2>Check the second qubit</h2>
+<p>In the <a href="../notes.pdf#page=5">lab on p. 5</a>, both inputs have the same second rotation angle. Prepare one input and undo the circuit for the other. Look for outcomes with a 1 in the second position. Why did the matching angles fail to cancel?</p>
+<p>Unzip the kit and open <code>start.html</code> for installation instructions and previews. Run <code>26-lab.ipynb</code> in JupyterLab with <code>sign = +1</code>. Check the third <code>RY</code> in <code>26-lab.qmod</code>, edit <code>sign</code> in the notebook and rerun from that cell. Record the frequency of 00 and compare with <code>26-solution.ipynb</code>. The notes and notebooks are in Korean.</p>
+<p class="note">The lab uses a separate pair of circuits to check one kernel value. Python generates the simulated shots. The exercise supplies the synthetic score table independently.</p>
+<!-- /dqe-kit -->
+<details id="answer">
+<summary>Show costs, shot limits and the production decision</summary>
+<h3>Five open slots for a group of seven</h3>
+<p>Let R count reinspections and M count missed defective wafers. In units of KRW 10,000, the cost is C = R + 10M. The classical classifier selects eight wafers and misses one of the five defective wafers, for a total of KRW 180,000.</p>
+<p>At 0.7 the inspection team checks four defective and three good wafers. It misses the defective wafer in the middle band and spends KRW 170,000. Lowering the threshold to 0.4 adds seven checks at KRW 70,000 but avoids a loss of KRW 100,000. The cost falls to KRW 140,000, yet the team needs <strong>fourteen slots</strong>. Choosing just five wafers from the middle band would require an additional rule.</p>
+<h3>From three kernel values to one score</h3>
+<p>Starting from 00, apply the wafer feature circuit U(x) and then the inverse U(v)† of the support vector circuit. The amplitude of 00 equals the inner product of the two feature states. Its squared magnitude is the kernel. For identical inputs the two circuits cancel, so an ideal measurement always gives 00. <a href="#ref-2">[2]</a></p>
+<p class="equation">K(x, v) = |⟨00|U(v)† U(x)|00⟩|² = P(00)<br>Estimated kernel = number of 00 outcomes / total shots</p>
+<p>A classical computer takes a weighted sum of three kernel values and adds the fitted intercept to get the score <em>s</em>. The threshold applies to this score. A single kernel value cannot be read as a defect probability.</p>
+<h3>One extra shot on every pair</h3>
+<p>Combining 100 wafers with three support vectors gives 300 pairs. At 256 shots per pair, 76,800 shots and the fixed overhead take 10.68 seconds. One additional shot on each pair takes 0.03 seconds.</p>
+<p class="equation">Batch time in seconds = 3 + 0.03N for N shots per pair<br>233 shots take 9.99 seconds, 234 take 10.02 seconds.</p>
+<p>The largest uniform allocation is <strong>233 shots per pair</strong>. That uses 69,900 shots and leaves 100. Giving one extra shot to just 100 pairs uses the full ten seconds, leaving no room for delay.</p>
+<p>For independent shots the standard error of the kernel estimate is √[K(1−K)/N]. When 0 &lt; K &lt; 1, its value at 233 shots is about 1.048 times its value at 256 shots. Without the score margins and hardware bias, the team cannot assume it will get the same list.</p>
+<h3>What if one defective wafer drops off the list?</h3>
+<p>Hold the threshold at 0.7 and all other decisions fixed. Adding one good wafer raises the cost to KRW 180,000, a tie with the classical method. Losing one defective wafer means six checks and two misses, costing KRW 260,000. For now, <strong>use the classical RBF-SVM</strong>. It meets both time and capacity limits.</p>
+<p>Test hardware alongside production without using its decisions. Also time an exact classical statevector calculation for two qubits. One possible trial compares costs on 30 future lots against the least expensive classical baseline chosen in advance. Require every 100-wafer batch to meet the twelve-wafer cap and ten-second deadline, including queueing and processing. Check that the 95% lower confidence bound for mean paired savings across lots is positive.</p>
+<h3>The sign of the rotation</h3>
+<p>With <code>sign = -1</code>, π/3 and −π/3 cancel on the second qubit. The first retains a net rotation of π/3. The probability of 00 changes from 3/16 to 3/4. With seed 26 the simulated frequencies are 176/233 and 195/256. The counts share their first 233 draws. The smaller sample happens to lie closer to the true value this time. The spread over repeated samples is a different quantity.</p>
+</details>
+<h2>What does an error change?</h2>
+<p>In <a href="../../dqe-2026-11-24/en/">lesson 7 on OLED materials</a>, changing the similarity between molecules shifted the predicted hole reorganization energy. Here, equal drops in score can leave some wafers on the list while others fall off. What information would you add to the score bands to tell which is which?</p>
+<p>In <a href="../../dqe-2026-12-30/en/">lesson 25 on boarding bridges</a>, one sample gives an assignment of flights. Here one shot returns just two bits. What can one more observation tell you in each problem?</p>
+<h2>Sources and lab documentation</h2>
+<p>Wu and colleagues studied features that preserve pattern information under rotation and scaling of real wafer maps. <a href="#ref-1">[1]</a> Havlíček and colleagues estimated state overlaps on a superconducting processor using artificial data. <a href="#ref-2">[2]</a> Compare the direction of the second circuit in <a href="https://arxiv.org/pdf/1804.11326#page=3">Fig. 2(c) of the authors’ preprint</a> with p. 3 of the notes. The reinspection costs and timing assumptions belong to this exercise.</p>
+<ol class="refs">
+<li id="ref-1"><a href="https://doi.org/10.1109/TSM.2014.2364237">M.-J. Wu, J.-S. R. Jang, and J.-L. Chen, Wafer map failure pattern recognition and similarity ranking for large-scale data sets, IEEE Trans. Semicond. Manuf. <strong>28</strong>, 1 (2015).</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1038/s41586-019-0980-2">V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, and J. M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature <strong>567</strong>, 209 (2019).</a></li>
+</ol>
+
+<p class="note">Classiq · <a href="https://docs.classiq.io/getting-started/classiq_tutorial/execution_tutorial_part2">RY</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/quantum-entry-point">Quantum entry point</a> · <a href="https://docs.classiq.io/sdk-reference/synthesis">SDK reference</a></p>
+<nav class="lab-nav" aria-label="Lesson sequence"><a href="../../dqe-2026-12-30/en/">← Previous · 25 · Boarding bridges</a><a href="../../en/#dqe">All DQE lessons</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · Issue 2027-01-01 · Lesson 2027-01-01<br>Independent AI review and checks of costs and shot counts. Local Qmod model creation and export were verified in Python 3.12 with Classiq SDK 1.42.1. No cloud synthesis or hardware run. No separate human review was recorded.<br>OpenAI Codex · gpt-6.3-astra · reasoning effort ultra</footer></body></html>

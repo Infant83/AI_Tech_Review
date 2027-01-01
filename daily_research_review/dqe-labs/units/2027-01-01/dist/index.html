@@ -1,0 +1,214 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웨이퍼 재검, 열두 자리와 10초의 마감 | DQE 26 · ATRL</title><meta name="description" content="정밀 검사대에 자리가 남았다. 문턱을 한 단계 낮추면 결함이 있는 웨이퍼를 더 찾아낼 수 있다. 빈자리에 그 웨이퍼만 골라서 보낼 수 있을까?">
+<link rel="canonical" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/"><link rel="alternate" hreflang="ko" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/"><link rel="alternate" hreflang="en" href="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/en/">
+<meta property="og:title" content="웨이퍼 재검, 열두 자리와 10초의 마감"><meta property="og:description" content="정밀 검사대에 자리가 남았다. 문턱을 한 단계 낮추면 결함이 있는 웨이퍼를 더 찾아낼 수 있다. 빈자리에 그 웨이퍼만 골라서 보낼 수 있을까?"><meta property="og:url" content="https://infant83.io/AI_Tech_Review/lectures/dqe-2027-01-01/"><meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{background:#f8faf8;color:#123140;font:17px/1.76 system-ui,sans-serif;overflow-wrap:anywhere}
+html:lang(ko){word-break:keep-all}body{margin:0}a{color:#00685f;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #b64b10;outline-offset:4px}
+main,.lab-nav,.credits{width:min(92%,790px);margin:auto}
+.lab-nav,.tools,.key{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}
+.lab-nav{justify-content:space-between;padding:1rem 0;font-size:.91rem;border-bottom:2px solid #00756a}
+.lab-nav a,.tools a{text-decoration:none;font-weight:650}.lab-nav a:hover,.tools a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.34;letter-spacing:-.032em;margin:0 0 .7em;text-wrap:balance}
+h1{font-size:clamp(1.84rem,5vw,2.78rem)}h2{font-size:1.38rem;margin-top:2.15rem}h3{font-size:1.1rem;margin-top:1.68rem}
+.kicker{color:#00695f;font-size:.8rem;letter-spacing:.09em;font-weight:750;margin:2rem 0 .7rem}
+.lede{font-size:1.12rem}.tools{margin:1.2rem 0;gap:.6rem}.tools a{background:#fff;border:1px solid #006b62;border-radius:.35rem;padding:.51rem .78rem}
+.tools a:first-child{background:#006b62;color:#fff}
+figure{margin:1.3rem 0}svg{display:block;width:min(100%,620px);margin:auto;height:auto}
+.key{justify-content:center;font-size:.88rem;margin:0 auto .65rem;gap:.4rem 1.25rem}
+.key span{display:flex;align-items:center;gap:.46em}
+.key i{display:inline-block;width:1em;height:1em;border:1px solid #5f777f;background:#ecf0f2}
+.key .mark{background:#122f40;border-radius:50%;width:.76em;height:.76em}
+figcaption,.credits,.note,.refs{font-size:.87rem;color:#405864;line-height:1.7;margin-top:.85rem}
+figcaption{max-width:660px;margin:.65rem auto 1rem}code{font-family:ui-monospace,monospace;font-size:.92em}
+ol{padding-left:1.4rem}li{padding-left:.18rem;margin:.65rem 0}li::marker{font-weight:650;color:#00685f}
+details{background:#fff;border:1px solid #b4cdc8;padding:1rem 1.12rem;border-radius:.56rem;margin:1.65rem 0}
+summary{font-size:1.05rem;color:#00685f;font-weight:730;cursor:pointer}
+.equation{background:#edf6f3;border-left:3px solid #00756a;padding:.58rem .8rem;font-variant-numeric:tabular-nums}
+.credits{font-size:.82rem;margin:2.5rem auto 4rem;padding-top:1rem;border-top:1px solid #bad4d1}
+@media(max-width:540px){html{font-size:16px}.tools a{font-size:.91rem}details{padding:.88rem}h1{font-size:1.8rem}.key{font-size:.84rem}.lab-nav{gap:.45rem;font-size:.86rem}.kicker{letter-spacing:.03em}}
+@media print{.lab-nav,.tools{display:none}figure,.equation{break-inside:avoid}svg{print-color-adjust:exact}}
+</style></head><body>
+<nav class="lab-nav" aria-label="강의와 언어"><a class="up" href="../#dqe">← 렉처 노트 · DQE 실습</a><a class="switch" href="en/" hreflang="en">English</a></nav>
+<main><p class="kicker">DQE &nbsp; / &nbsp; 26 &emsp; 2027-01-01 &nbsp; · &nbsp; 반도체 제조</p>
+<h1>웨이퍼 재검, 열두 자리와 10초의 마감</h1><p class="lede">정밀 검사대에 자리가 남았다. 문턱을 한 단계 낮추면 결함이 있는 웨이퍼를 더 찾아낼 수 있다. 빈자리에 그 웨이퍼만 골라서 보낼 수 있을까?</p>
+<div class="tools"><a href="notes.pdf">강의 노트 PDF · 5쪽</a><a href="resources.zip" download>Jupyter · Qmod · TeX ZIP ↓</a><a class="issue" href="../../briefings/exercises/2027-01-01/">원호 브리핑 ↗</a></div>
+<p class="note">원호 PDF &nbsp; <a href="../../archive/files/2027-01-01-daily-quantum-exercise.pdf#page=1">1쪽 문제</a> · <a href="../../archive/files/2027-01-01-daily-quantum-exercise.pdf#page=2">2쪽 해설</a> &nbsp; · &nbsp; <a href="notes.pdf" download>강의 PDF 내려받기 ↓</a></p>
+<!-- dqe-origin --><section class="dq-orientation"><h2>한 칸은 웨이퍼 한 장</h2>
+<p>칩의 검사 결과를 위치별로 표시한 그림이 웨이퍼 맵이다. <a href="#ref-1">[1]</a> 검사팀은 웨이퍼 맵 100장을 받아 10초 안에 재검 명단을 만든다. 한 번에 보낼 수 있는 웨이퍼는 최대 열두 장이다. 분류 점수 <em>s</em>가 문턱 이상인 웨이퍼를 모두 고른다. 문턱은 0.4와 0.7 중에서만 정한다.</p>
+<figure><div class="key"><span><i aria-hidden="true"></i>한 칸에 한 장</span><span><i class="mark" aria-hidden="true"></i>사후에 확인한 결함</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 212" role="img" aria-labelledby="wafer-title wafer-desc">
+<title id="wafer-title">웨이퍼 100장의 점수 구간과 결함 여부</title><desc id="wafer-desc">0.4 미만에 결함 0장, 정상 86장. 0.4 이상 0.7 미만에 결함 1장, 정상 6장. 0.7 이상에 결함 4장, 정상 3장. 점은 사후에 확인한 결함이다.</desc>
+<rect width="436" height="212" rx="5" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#122f40" font-size="16" style="font-variant-numeric:tabular-nums">
+<rect data-wafer="1" x="11" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="2" x="30" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="3" x="49" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="4" x="68" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="5" x="87" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="6" x="106" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="7" x="125" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="8" x="144" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="9" x="163" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="10" x="182" y="12" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="11" x="11" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="12" x="30" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="13" x="49" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="14" x="68" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="15" x="87" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="16" x="106" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="17" x="125" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="18" x="144" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="19" x="163" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="20" x="182" y="31" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="21" x="11" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="22" x="30" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="23" x="49" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="24" x="68" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="25" x="87" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="26" x="106" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="27" x="125" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="28" x="144" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="29" x="163" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="30" x="182" y="50" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="31" x="11" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="32" x="30" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="33" x="49" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="34" x="68" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="35" x="87" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="36" x="106" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="37" x="125" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="38" x="144" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="39" x="163" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="40" x="182" y="69" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="41" x="11" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="42" x="30" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="43" x="49" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="44" x="68" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="45" x="87" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="46" x="106" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="47" x="125" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="48" x="144" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="49" x="163" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="50" x="182" y="88" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="51" x="11" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="52" x="30" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="53" x="49" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="54" x="68" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="55" x="87" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="56" x="106" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="57" x="125" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="58" x="144" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="59" x="163" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="60" x="182" y="107" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="61" x="11" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="62" x="30" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="63" x="49" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="64" x="68" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="65" x="87" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="66" x="106" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="67" x="125" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="68" x="144" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="69" x="163" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="70" x="182" y="126" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="71" x="11" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="72" x="30" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="73" x="49" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="74" x="68" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="75" x="87" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="76" x="106" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="77" x="125" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="78" x="144" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="79" x="163" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="80" x="182" y="145" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="81" x="11" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="82" x="30" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="83" x="49" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="84" x="68" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="85" x="87" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="86" x="106" y="164" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="87" x="125" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<circle data-index="87" cx="133" cy="172" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="88" x="144" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="89" x="163" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="90" x="182" y="164" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="91" x="11" y="183" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="92" x="30" y="183" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="93" x="49" y="183" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="94" x="68" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="94" cx="76" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="95" x="87" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="95" cx="95" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="96" x="106" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="96" cx="114" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="97" x="125" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<circle data-index="97" cx="133" cy="191" r="4.95" fill="#122f40" stroke="white" stroke-width="1.4"/>
+<rect data-wafer="98" x="144" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="99" x="163" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<rect data-wafer="100" x="182" y="183" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<g font-size="15" font-weight="650"><text x="212" y="36">점수 구간</text>
+<text x="356" y="36" text-anchor="middle">결함</text>
+<text x="407" y="36" text-anchor="middle">정상</text></g>
+<path d="M211 51H426 M211 182H426" stroke="#49616d"/>
+<g data-band="0"><rect x="212" y="65" width="16" height="16" fill="#ecf0f2" stroke="#647982" stroke-width=".7"/>
+<text x="234" y="78" font-size="15">s &lt; 0.4</text>
+<text x="356" y="78" text-anchor="middle" font-weight="650">0</text>
+<text x="407" y="78" text-anchor="middle" font-weight="650">86</text></g>
+<g data-band="1"><rect x="212" y="108" width="16" height="16" fill="#efbb93" stroke="#647982" stroke-width=".7"/>
+<text x="234" y="121" font-size="15">0.4 ≤ s &lt; 0.7</text>
+<text x="356" y="121" text-anchor="middle" font-weight="650">1</text>
+<text x="407" y="121" text-anchor="middle" font-weight="650">6</text></g>
+<g data-band="2"><rect x="212" y="151" width="16" height="16" fill="#007269" stroke="#647982" stroke-width=".7"/>
+<text x="234" y="164" font-size="15">0.7 ≤ s</text>
+<text x="356" y="164" text-anchor="middle" font-weight="650">4</text>
+<text x="407" y="164" text-anchor="middle" font-weight="650">3</text></g>
+</g></svg>
+<figcaption>원호 1쪽 그림 1의 합성 점수를 구간별로 모았다. 구간 안의 순서는 임의로 정했다. 점은 사후 검사로 확인한 결함이다. 점을 가리고 문턱만 바꾸어 보자. 새로 들어오는 칸은 어디서 시작해 어디서 끝나는가?</figcaption></figure></section><!-- /dqe-origin -->
+<h2>명단의 비용과 걸리는 시간</h2>
+<ol>
+<li><a href="notes.pdf#page=1">1쪽 그림</a>에서 재검 대상은 정상과 결함을 모두 센다. 재검하면 장당 1만 원으로 결함을 모두 잡는다. 놓친 결함 한 장에는 손실 10만 원이 따른다. 문턱을 낮추면 비용이 얼마나 달라질까? <a href="notes.pdf#page=2">2쪽 풀이</a>에서 검사대의 남은 자리와 비교한다.</li>
+<li>양자 커널은 두 입력을 회로에 넣어 만든 양자 상태의 유사도를 수로 나타낸다. <a href="notes.pdf#page=3">3쪽 회로</a>에서 웨이퍼와 비교하는 기준은 학습 때 고른 예시인 지지벡터다. 같은 입력끼리 비교하면 두 큐비트에서 어떤 결과가 나와야 할까?</li>
+<li>웨이퍼마다 지지벡터 세 개와 비교하고 각 쌍을 256회씩 순차 측정한다. 한 번의 준비와 측정을 한 샷이라 한다. 배치당 고정 시간은 3초, 샷당 시간은 0.10 ms다. <a href="notes.pdf#page=4">4쪽의 10초 예산</a>을 모든 쌍에 똑같이 배분하면 몇 샷까지 쓸 수 있을까?</li>
+</ol>
+<p>두 분류기는 이미 학습을 마쳤다. 같은 특징을 쓴 고전 가우스 커널 지지벡터머신(RBF-SVM)은 0.6초에 8장을 고르고 결함 4장을 잡는다. 그림의 양자 커널 분류 점수는 무잡음 상태벡터로 계산했다고 가정한다. 비용과 시간은 수업을 위해 정한 값이다.</p>
+<!-- dqe-kit -->
+<h2>두 번째 큐비트가 돌아오는지 확인하기</h2>
+<p><a href="notes.pdf#page=5">5쪽 실습</a>에서는 두 입력의 두 번째 회전각이 같다. 한 입력을 준비한 뒤 다른 입력의 회로를 되돌렸을 때 두 번째 비트가 1인 경우를 찾아보자. 값이 같은 두 각도가 왜 상쇄되지 않았을까?</p>
+<p>ZIP을 풀고 <code>start.html</code>에서 설치 방법과 미리보기를 연다. JupyterLab에서 <code>26-lab.ipynb</code>를 열고 <code>sign = +1</code>인 상태로 전체를 실행한다. <code>26-lab.qmod</code>의 세 번째 <code>RY</code>를 확인하고 노트북에서 <code>sign</code>을 고친 뒤 그 셀부터 다시 실행한다. 00이 나온 비율을 적고 <code>26-solution.ipynb</code>와 대조한다.</p>
+<p class="note">이 회로 한 쌍은 커널 값을 검산하기 위해 따로 구성했다. Python으로 뽑은 모의 표본과 원호의 합성 점수표는 서로 다른 자료다.</p>
+<!-- /dqe-kit -->
+<details id="answer">
+<summary>비용, 측정 횟수와 도입 판단의 풀이 펼치기</summary>
+<h3>다섯 자리가 남아도 일곱 장을 받을 수 없다</h3>
+<p>재검하는 장수를 R, 놓친 결함 웨이퍼 수를 M이라 하면 비용은 만 원 단위로 C = R + 10M이다. 고전법은 8장을 재검하고 5장 중 한 장을 놓쳐 18만 원이 든다.</p>
+<p>문턱 0.7에서는 결함 4장과 정상 3장을 재검한다. 가운데 구간의 결함 한 장을 놓쳐 17만 원이 든다. 0.4로 낮추면 그 구간 일곱 장을 더 검사해 7만 원을 쓰고 손실 10만 원을 막는다. 총비용은 14만 원으로 줄지만 <strong>재검 자리가 14개</strong> 필요하다. 가운데 다섯 장만 고르려면 구간표에 없는 추가 기준이 필요하다.</p>
+<h3>커널 한 개와 점수 한 개</h3>
+<p>00에서 웨이퍼의 특징 회로 U(x)를 적용한 뒤 지지벡터의 역회로 U(v)†를 적용한다. 두 비트가 모두 0일 때의 진폭은 두 특징 상태의 내적이다. 그 절댓값을 제곱한 확률이 커널 값이다. 같은 입력을 비교하면 두 회로가 상쇄돼 이상적으로 항상 00이다. <a href="#ref-2">[2]</a></p>
+<p class="equation">K(x, v) = |⟨00|U(v)† U(x)|00⟩|² = P(00)<br>커널 추정값 = 00을 읽은 횟수 / 전체 샷 수</p>
+<p>고전 컴퓨터가 세 커널 값에 학습한 가중치를 곱해 더하고 절편을 더하면 점수 <em>s</em>가 된다. 문턱을 적용하는 대상은 이 점수다. 커널 하나를 결함 확률로 해석할 수는 없다.</p>
+<h3>한 쌍에 한 샷을 더 쓸 때</h3>
+<p>100장과 지지벡터 세 개를 조합하면 총 300쌍이다. 쌍마다 256샷이면 총 76,800샷이고 고정 시간을 더해 10.68초다. 모든 쌍에 한 샷씩 더 쓰면 0.03초가 든다.</p>
+<p class="equation">쌍당 N샷이면 배치 시간은 3 + 0.03N초<br>233샷은 9.99초, 234샷은 10.02초</p>
+<p>균등 배분에서는 <strong>쌍당 최대 233샷</strong>이다. 총 69,900샷을 쓰고 100샷이 남는다. 100쌍에만 한 샷씩 더 배정하면 정확히 10초가 되어 지연에 대비할 여유가 없다.</p>
+<p>독립 샷에서 커널 추정값의 표준오차는 √[K(1−K)/N]이다. 0 &lt; K &lt; 1이면 233샷의 표준오차는 256샷의 약 1.048배다. 점수와 문턱 사이 거리와 장비 편향을 모르므로 재검 명단이 유지된다고 단정할 수 없다.</p>
+<h3>결함 한 장이 빠지면</h3>
+<p>문턱 0.7에서 다른 판정은 같다고 하자. 정상 한 장을 더 고르면 18만 원으로 고전법과 같아진다. 재검하던 결함 한 장이 빠지면 6장을 보고 2장을 놓쳐 26만 원이 든다. 현재는 시간과 용량을 모두 지키는 <strong>고전 RBF-SVM</strong>을 쓴다.</p>
+<p>실제 장비는 생산 결정과 분리해 시험한다. 고전 컴퓨터로 두 큐비트의 상태벡터를 계산하는 방법도 시간을 재서 비교한다. 예를 들어 미리 정한 가장 저렴한 고전 대조군과 미래 로트 30개를 짝지어 시험할 수 있다. 100장씩 모든 배치에서 전후처리와 대기를 포함해 10초와 12장을 지키고, 로트별 평균 절감액의 95% 신뢰하한이 양수인지 확인한다.</p>
+<h3>실습에서 바뀐 각도</h3>
+<p><code>sign = -1</code>로 바꾸면 두 번째 큐비트에서 π/3과 −π/3이 상쇄된다. 첫 번째 큐비트에는 π/3이 남는다. 00의 확률은 3/16에서 3/4로 바뀐다. 시드 26의 모의 표본에서 00의 빈도는 176/233과 195/256이다. 앞 233개 기록을 공유한 이번 예에서는 짧은 쪽이 참값에 더 가깝다. 한 번의 오차와 되풀이할 때의 산포는 구분해야 한다.</p>
+</details>
+<h2>같은 오차라도 판단이 달라질까?</h2>
+<p><a href="../dqe-2026-11-24/">7강의 OLED 수송재</a>에서는 분자의 유사도가 달라지면 정공 재배열 에너지의 예측값이 바뀌었다. 여기서는 점수가 같은 폭으로 내려가도 어떤 웨이퍼는 그대로 명단에 남는다. 그 차이를 알려면 구간표에 어떤 정보가 더 필요할까?</p>
+<p><a href="../dqe-2026-12-30/">25강의 탑승교 배정</a>에서 표본 한 번은 운항편 배정안 하나를 준다. 여기서 한 샷은 두 비트만 돌려준다. 두 문제에서 한 번 더 측정하면 각각 무엇을 알아낼 수 있을까?</p>
+<h2>근거와 실습 문서</h2>
+<p>Wu 등은 실제 웨이퍼 맵의 회전과 크기 변화에도 패턴을 구분하는 특징을 연구했다. <a href="#ref-1">[1]</a> Havlíček 등은 인공 데이터로 초전도 장비에서 상태의 겹침을 추정했다. <a href="#ref-2">[2]</a> <a href="https://arxiv.org/pdf/1804.11326#page=3">저자 원고 그림 2(c)</a>와 강의 3쪽에서 두 번째 회로의 방향을 비교해 보자. 이 강의의 재검 비용과 시간은 별도로 가정했다.</p>
+<ol class="refs">
+<li id="ref-1"><a href="https://doi.org/10.1109/TSM.2014.2364237">M.-J. Wu, J.-S. R. Jang, and J.-L. Chen, Wafer map failure pattern recognition and similarity ranking for large-scale data sets, IEEE Trans. Semicond. Manuf. <strong>28</strong>, 1 (2015).</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1038/s41586-019-0980-2">V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, and J. M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature <strong>567</strong>, 209 (2019).</a></li>
+</ol>
+
+<p class="note">Classiq · <a href="https://docs.classiq.io/getting-started/classiq_tutorial/execution_tutorial_part2">RY</a> · <a href="https://docs.classiq.io/qmod-reference/language-reference/quantum-entry-point">Quantum entry point</a> · <a href="https://docs.classiq.io/sdk-reference/synthesis">SDK reference</a></p>
+<nav class="lab-nav" aria-label="강의 순서"><a href="../dqe-2026-12-30/">← 이전 25강 · 탑승교 배정</a><a href="../#dqe">DQE 강의 목록</a></nav></main>
+<footer class="credits">ATRL · AEDAUT · 원호 2027-01-01 · 강의 2027-01-01<br>독립 AI 감수와 비용·측정 횟수 검산. Python 3.12와 Classiq SDK 1.42.1에서 Qmod 모델 생성과 소스 내보내기를 확인했다. 원격 합성이나 실제 장비 실행은 하지 않았다. 별도 사람 감수 기록은 없다.<br>OpenAI Codex · gpt-6.3-astra · 추론 강도 ultra</footer></body></html>

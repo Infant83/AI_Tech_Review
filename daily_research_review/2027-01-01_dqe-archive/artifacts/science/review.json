@@ -1,0 +1,68 @@
+{
+  "scope": "Fixed 100-wafer batch, three plans, perfect reinspection. Cost in 10,000 KRW. Sequential uniform shots, 0.10 ms ticks. Integer comparisons under the iid Bernoulli variance formula. No device or statistical validation.",
+  "formal": "PROVED_FOR_SPEC",
+  "source_sha256": {
+    "Wafer.lean": "970da9f8a9f75337bd35988f6c6fcd86cf90c4a54cb1fa7941bf3bcf16639754",
+    "Wafer.v": "11ee9a1b6aed8fd4672de4fe6010a5027951eef0c8d69ddf3cf75b8e391ea8cf",
+    "verify.py": "c8293117a8cb64b568c01e4a701061a792955b1d49cc998bcbf035e595b91b74"
+  },
+  "false_control": "onTime 234 = true",
+  "lean": {
+    "version": "Lean (version 4.20.0, x86_64-apple-darwin22.6.0, commit 77cfc4d1a4f6, Release)",
+    "status": "CHECKED",
+    "axioms": {
+      "batch": [],
+      "rows": [],
+      "middleBand": [],
+      "atTwelve": [],
+      "switchPoint": [],
+      "timeOrder": [
+        "propext"
+      ],
+      "boundaries": [],
+      "deadline": [
+        "propext"
+      ],
+      "allocation": [],
+      "production": [],
+      "varianceRatio": [],
+      "endpoints": [],
+      "rounding": [],
+      "crossing": []
+    },
+    "control": "REJECTED",
+    "diagnostic": "decide: onTime 234 = true is false"
+  },
+  "rocq": {
+    "version": {
+      "coq": "9.1.0",
+      "ocaml": "4.12.0",
+      "coq_lsp": "0.2.4"
+    },
+    "node": "v22.14.0",
+    "vsix_sha256": "39f682b7ba292509969e5327ff5a053b1f68266784c7c7e33a56e1c638618773",
+    "worker_sha256": "d8c3f7621af2c8764cf78c57b4cd65d56f397d0dfd48462c6ca4e1438b22a45b",
+    "status": "CHECKED",
+    "closed_under_global_context": [
+      "batch",
+      "rows",
+      "middleBand",
+      "atTwelve",
+      "switchPoint",
+      "timeOrder",
+      "boundaries",
+      "deadline",
+      "allocation",
+      "production",
+      "varianceRatio",
+      "endpoints",
+      "rounding",
+      "crossing"
+    ],
+    "control": "REJECTED",
+    "diagnostics": [
+      "Unable to unify \"true\" with \"onTime 234\".",
+      " (in proof falseControl): Attempt to save an incomplete proof\n(there are remaining open goals)."
+    ]
+  }
+}

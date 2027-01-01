@@ -171,6 +171,10 @@ TOPICS = {
         "networks", "airport", "qubo anneal", "feasible deadline",
         ("준비시간을 포함해 탑승교를 배정한다. 검증까지 걸린 시간과 실제로 취소한 버스 운행을 확인한다.",
          "Include turnaround time in bridge assignments. Check the time to verify the schedule and which bus trips it actually avoids.")),
+    "2027-01-01-daily-quantum-exercise": Topic(
+        "factory", "chips inspection", "kernel", "risk deadline error",
+        ("웨이퍼를 재검할 때 비용과 놓친 결함을 함께 센다. 커널 측정 횟수를 줄이면 어느 웨이퍼의 점수가 문턱을 넘을지 확인한다.",
+         "Count both reinspection costs and missed defects. Check which wafer scores cross the threshold when the kernel uses fewer shots.")),
 }
 
 
@@ -201,4 +205,5 @@ CARD_TITLES = {
     "2026-12-26-daily-quantum-exercise": ("한 펌프에서만 250 Hz 경보가 울린 이유", "Why does only one pump trigger a 250 Hz alarm?"),
     "2026-12-28-daily-quantum-exercise": ("풍력 입찰을 맞히면 정산액도 맞을까?", "Right wind bid, right settlement?"),
     "2026-12-30-daily-quantum-exercise": ("준비 5분이 탑승교 배정을 바꿀까?", "Can five minutes change a bridge assignment?"),
+    "2027-01-01-daily-quantum-exercise": ("10초 안에 어느 웨이퍼를 다시 검사할까?", "Which wafers can we flag in ten seconds?"),
 }
