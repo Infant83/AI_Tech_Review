@@ -12,10 +12,10 @@ TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
 SUMMARY = '양자 상태·측정·회로에서 출발해 분자 에너지·최적화·금융 예제로 이어지는 독립 과정입니다. 회차별 유도와 문제를 풀고 필기하며 고객 요구를 계산 문제로 옮기는 법과 결과 검증을 익힙니다.'
 EN_SUMMARY = 'An independent course in quantum states, measurement, circuits, molecular energy, optimization and finance. Use the derivations, exercises and PDF notes to model customer questions and verify the results.'
-INDEX_UPDATED = '2026-12-31'
+INDEX_UPDATED = '2027-01-01'
 PLANNED_NEXT = dict(
-    id='L048', status='planned-not-published',
-    topic='화학 양자 위상 추정과 초기 상태 준비', topic_en='Quantum phase estimation and initial-state preparation for chemistry')
+    id='L049', status='planned-not-published',
+    topic='큐비트화와 장기 자원 평가', topic_en='Qubitization and resources')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -727,6 +727,21 @@ DETAILS = {
         glossary_page=19,
         reference_page=21,
         intro='LiH의 일부 전자를 두 큐비트로 계산하고, 환경 보정과 핵 반발을 더해 전체 에너지를 구합니다. 궤도 이동과 파울리 항 절단이 결과에 미치는 영향도 비교합니다.',
+    ),
+    'L048': dict(
+        short='한 비트를 더 쓰면 더 정확할까',
+        en='Does one more bit help?',
+        summary='LiH의 바닥 상태 에너지를 추정할 때 위상 비트를 하나 더 써도 허용 오차 안에 들어올 확률이 낮아질 수 있습니다. 초기 상태, 판독 격자, 반복 비용을 비교합니다.',
+        summary_en='Adding a phase bit can lower the chance of estimating the LiH ground energy within tolerance. Compare the initial state, the readout grid and the cost of repeating the estimate.',
+        archive_summary='LiH의 바닥 상태 에너지를 추정할 때 위상 비트를 하나 더 써도 허용 오차 안에 들어올 확률이 낮아질 수 있습니다. 초기 상태, 판독 격자, 반복 비용을 비교합니다.',
+        archive_summary_en='Adding a phase bit can lower the chance of estimating the LiH ground energy within tolerance. Compare the initial state, the readout grid and the cost of repeating the estimate.',
+        topics=['LiH', '양자 위상 추정', '초기 상태', '반복 비용'],
+        exercise_count=8,
+        exercise_page=17,
+        answer_page=18,
+        glossary_page=19,
+        reference_page=21,
+        intro='LiH의 바닥 상태 에너지를 추정할 때 위상 비트를 하나 더 써도 허용 오차 안에 들어올 확률이 낮아질 수 있습니다. 초기 상태, 판독 격자, 반복 비용을 비교합니다.',
     ),
 }
 REFERENCES = [
