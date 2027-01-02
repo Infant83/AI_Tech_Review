@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478",
   "uuid": "81053e89-75a3-43f0-9ef3-fb365f7a3478",
-  "record_version": 31,
+  "record_version": 32,
   "title": "운영 기록의 현재·기간 요약·원 이력 분리와 감사 가능한 인계",
   "type": "operational_knowledge_structure",
   "created_at": "2026-12-05T08:52:12.180176+00:00",
-  "updated_at": "2027-01-02T04:50:07.912112+00:00",
+  "updated_at": "2027-01-02T09:35:07.119742+00:00",
   "status": "in_progress",
   "priority": "P2",
   "source": {
@@ -724,52 +724,61 @@
     }
   },
   "observation": {
-    "status": "CURRENT_MIDDAY20270102_B1_CURRENT_ALIAS_CORRECTION_FIXED_TECH_ACCEPTANCE_PRESERVED",
-    "period": "2027-01-02 actual existing13:30 scoped review; original13 criteria/priority/owner/long-wait reassessed at04:36:35Z. Other current inputs remain metadata or date-alias corrections.",
-    "result": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료 근거를 재사용한다. 새cut/기존검사 반복0이며 이번은 낡은12/27~28 현재 날짜 별칭 정정이다. 원v3·구간 밖bytes·권한과 기존 기술 수락을 보존한다.",
+    "status": "CURRENT_EVENING20270102_SIGNAL_ONLY_NO_NEW_FORMAL_OR_CASE_ACCEPTANCE",
+    "period": "2027-01-02 actual existing18:30 signal/new-input review only; original13 actual formal04:36:35Z preserved, not repeated.",
+    "result": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료를 dated 재사용한다. 추가cut/이관·기존검사 반복0이며 구간 밖bytes·원v3·권한/기술수락을 보존한다.",
     "previous_current_reference": {
       "revision": "c562d575cedd33e2ff2afd9fc94f98bd3c039b4a",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
-    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+    "run_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
     "previous_summary_before_20261221_dawn": {
       "revision": "bc91164e14ccdd90fc0a9f3d8d70181b7da480aa",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/observation"
     },
     "current_header_previous_reference": {
-      "revision": "f93f89054febae69dba7636968be3e697565b3f3",
+      "revision": "304baca6dbae93467faa2f9b9597a58bb1623607",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointers": [
         "/observation",
-        "/verification/status",
         "/next_action",
         "/schedule"
       ],
-      "scope": "Exact previous current header and dated evidence remain in Git. Current formal read or date-alias correction is not new technical/device/account/editorial/Human Audit acceptance."
+      "scope": "Exact previous current header and all dated formal/technical evidence remain in Git; evening signal does not repeat or widen their acceptance."
     },
-    "result_scope": "Actual formal13 read and owner readiness/public HTTPS JSON metadata only. No new asset/PDF body/hash/render, device/account/GSC screen, Human Audit, rights/meaning/host/service-stage, privateDB, whole-fit/quota, weekly/monthly or old-suite execution."
+    "result_scope": "Current public HTTPS release JSON and owner aggregate metadata/common handoff signals plus scoped temporary-hold code read. Exact publisher/CI live proof, bounded mapping and bilingual acceptance are separate parent outcomes. No new formal13, device/account/GSC/secret-validity/originalOLED/HumanAudit, weekly/monthly or old-suite acceptance.",
+    "current_evening_signal_only": {
+      "checked_at": "2027-01-02T09:35:07.119742+00:00",
+      "run_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
+      "source_revision": "304baca6dbae93467faa2f9b9597a58bb1623607",
+      "original13_actual_formal_at": "2027-01-02T04:36:35.534619+00:00",
+      "new_post_midday_original13_direct_signal": false,
+      "formal_reassessment_repeated": false,
+      "new_case_completion_acceptance": false,
+      "status_priority_authority_owner_acceptance_preserved": true
+    }
   },
   "recovery": {
     "plan_reference": "operations/history/",
     "execution_reference": "operations/runs/20261205T085212Z-302616b7-4ddc-4e74-a026-e9bb6fcb383c.md",
     "result": "기준 커밋과 분리한 원 본문/링크 역변환으로 복원한다. 현재 일감JSON과 원 ID/파일명은 유지하며 공개 사이트/개인DB 복구는 해당 없음이다."
   },
-  "next_action": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료 근거를 재사용한다. 새cut/기존검사 반복0이며 이번은 낡은12/27~28 현재 날짜 별칭 정정이다. 원v3·구간 밖bytes·권한과 기존 기술 수락을 보존한다. 추가 이관은 미배정이며 준비된 관리 공동 수명 계약의 독립 범위는 입력·소유·현재P1 영향으로 재평가한다. 모든 장기P1 종료까지 일반게재를 묶지 않는다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/별도대표6 PASS·다음2/1 13:30과 주간읽기·다음1/8 13:30은 dated 근거로 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·실기기·전체fit/quota 수락과 구분한다.",
+  "next_action": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료를 dated 재사용한다. 추가cut/이관·기존검사 반복0이며 구간 밖bytes·원v3·권한/기술수락을 보존한다. 추가이관은 미배정이며 준비된 공동수명 계약의 독립 범위는 현재 입력/소유·P1 영향으로 판단한다. 다음기존1/3 05:30 신호 확인·1/3 13:30 정식 검토에서 새 입력/소유·판본과 남은 직접 근거를 잇는다. 편집부(AEDAUT)의 기존 발행·회수 판단과 권한을 보존하고 새 예약·일반게재 공통게이트는 없다. 1/1 선택96a 공개정적3983파일 full postwrite/대표6 PASS와 주간읽기는 dated 재사용·이번재수행0이다. 다음주간1/8 13:30·공개정적 복원2/1 13:30·개인DB/실제롤백 별도를 유지한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "actual_midday27_scoped_source_and_formal_review_followup",
     "operating_order": 2,
     "implementation_started_at": "2026-12-05T08:52:12.180176+00:00",
-    "next_scheduled_step_at": "2027-01-02T18:30:00+09:00",
+    "next_scheduled_step_at": "2027-01-03T05:30:00+09:00",
     "next_review_at": "2027-01-03T13:30:00+09:00",
     "next_planning_reassessment_at": "2027-01-03T13:30:00+09:00",
-    "scheduled_step": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료 근거를 재사용한다. 새cut/기존검사 반복0이며 이번은 낡은12/27~28 현재 날짜 별칭 정정이다. 원v3·구간 밖bytes·권한과 기존 기술 수락을 보존한다. 추가 이관은 미배정이며 준비된 관리 공동 수명 계약의 독립 범위는 입력·소유·현재P1 영향으로 재평가한다. 모든 장기P1 종료까지 일반게재를 묶지 않는다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/별도대표6 PASS·다음2/1 13:30과 주간읽기·다음1/8 13:30은 dated 근거로 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·실기기·전체fit/quota 수락과 구분한다.",
-    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
-    "replan_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
-    "replan_reason": "Actual original13 criteria/P/owner/long-wait read completed, without case closure. Fresh f93 retain3 metadata safe refusal takes the existing P1 recovery slot; lower-priority fixed mapping implementation not started and resumes review in existing1/2 18:30. No content schedule/authority change or general publication gate.",
+    "scheduled_step": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료를 dated 재사용한다. 추가cut/이관·기존검사 반복0이며 구간 밖bytes·원v3·권한/기술수락을 보존한다. 추가이관은 미배정이며 준비된 공동수명 계약의 독립 범위는 현재 입력/소유·P1 영향으로 판단한다. 다음기존1/3 05:30 신호 확인·1/3 13:30 정식 검토에서 새 입력/소유·판본과 남은 직접 근거를 잇는다. 편집부(AEDAUT)의 기존 발행·회수 판단과 권한을 보존하고 새 예약·일반게재 공통게이트는 없다. 1/1 선택96a 공개정적3983파일 full postwrite/대표6 PASS와 주간읽기는 dated 재사용·이번재수행0이다. 다음주간1/8 13:30·공개정적 복원2/1 13:30·개인DB/실제롤백 별도를 유지한다.",
+    "run_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
+    "replan_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
+    "replan_reason": "Existing18:30 new-signal/checkpoint continuation only. Midday actual13 formal/P/owner/criteria preserved. Existing retain3 maintenance reused as dated; current fixed mapping and two declared English candidates have separately bounded outcomes, not service-stage/content or whole-capacity acceptance. No new schedule/general publication gate.",
     "previous_goal_before_early_midday_20261215": {
       "state": "two_target_v2_real_cut_selected_CI_passed_source_integrated",
       "next_scheduled_step_at": "2026-12-15T18:30:00+09:00",
@@ -783,7 +792,7 @@
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2027-01-02T18:30:00+09:00",
+    "next_signal_review_at": "2027-01-03T05:30:00+09:00",
     "next_step_provisional": true,
     "dependency_reassessment_reference": "operations/runs/20261217T202911Z-21941b7b-0316-4539-b91a-3baa755cc130.md",
     "dependency_reassessment_at": "2026-12-17T21:07:52.533319+00:00",
@@ -800,7 +809,7 @@
       ]
     },
     "next_target_scope_reference": "operations/runs/20261218T093343Z-d63fb9f1-23d5-4fa7-b75e-e7f21fa384b3.md",
-    "next_scope_independent_review_target": "2027-01-02T18:30:00+09:00",
+    "next_scope_independent_review_target": "2027-01-03T05:30:00+09:00",
     "next_source_integration_target": null,
     "downstream_targets_condition": "Conditional on this finite P1 mitigation actual safe delivery/resource readiness and FIFO B1 before Admin; not waiting for all long-term P1 ideas; earlier safe existing slot allowed, no parallel second product.",
     "previous_schedule_before_20261220_dawn": {
@@ -846,10 +855,10 @@
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",
       "pointer": "/schedule"
     },
-    "current_scheduled_step_at": "2027-01-02T13:30:00+09:00",
+    "current_scheduled_step_at": "2027-01-02T18:30:00+09:00",
     "current_scope_source_integration_completed_at": "2026-12-20T21:09:31.251536+00:00",
     "current_scope_source_revision": "5892f7788acd2edd2905d9704144e00e378b8253",
-    "next_source_integration_scope": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료 근거를 재사용한다. 새cut/기존검사 반복0이며 이번은 낡은12/27~28 현재 날짜 별칭 정정이다. 원v3·구간 밖bytes·권한과 기존 기술 수락을 보존한다. 추가 이관은 미배정이며 준비된 관리 공동 수명 계약의 독립 범위는 입력·소유·현재P1 영향으로 재평가한다. 모든 장기P1 종료까지 일반게재를 묶지 않는다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/별도대표6 PASS·다음2/1 13:30과 주간읽기·다음1/8 13:30은 dated 근거로 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·실기기·전체fit/quota 수락과 구분한다.",
+    "next_source_integration_scope": "고정B1의 원158,239B/[17403,33079)·15,676B·8앵커/2링크·raw 역변환·정확5892CI/main 인수 완료를 dated 재사용한다. 추가cut/이관·기존검사 반복0이며 구간 밖bytes·원v3·권한/기술수락을 보존한다. 추가이관은 미배정이며 준비된 공동수명 계약의 독립 범위는 현재 입력/소유·P1 영향으로 판단한다. 다음기존1/3 05:30 신호 확인·1/3 13:30 정식 검토에서 새 입력/소유·판본과 남은 직접 근거를 잇는다. 편집부(AEDAUT)의 기존 발행·회수 판단과 권한을 보존하고 새 예약·일반게재 공통게이트는 없다. 1/1 선택96a 공개정적3983파일 full postwrite/대표6 PASS와 주간읽기는 dated 재사용·이번재수행0이다. 다음주간1/8 13:30·공개정적 복원2/1 13:30·개인DB/실제롤백 별도를 유지한다.",
     "previous_current_schedule_before_20261221_midday": {
       "revision": "1d83297a1b31d709fc28db493a3d071b520bed2c",
       "path": "operations/issues/OPS-81053e89-75a3-43f0-9ef3-fb365f7a3478.json",

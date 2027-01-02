@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-829558a6-eeca-4e1e-b7a6-bc381583b595",
   "uuid": "829558a6-eeca-4e1e-b7a6-bc381583b595",
-  "record_version": 39,
+  "record_version": 40,
   "title": "받은 새 글 알림을 이 기기에서 모두 읽음으로 표시",
   "type": "reader_notification_usability",
   "created_at": "2026-11-28T12:31:04.531751+00:00",
-  "updated_at": "2027-01-02T04:50:07.912112+00:00",
+  "updated_at": "2027-01-02T09:35:07.119742+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -642,10 +642,10 @@
     }
   },
   "observation": {
-    "status": "CURRENT_MIDDAY20270102_SCOPED_FORMAL_READ_AND_P1_RETENTION_FOLLOWUP",
-    "period": "2027-01-02 actual existing13:30 scoped review; original13 criteria/priority/owner/long-wait reassessed at04:36:35Z. Other current inputs remain metadata or date-alias corrections.",
-    "result": "이번1/2 13:30에 원 종료조건·P·담당/권한·장기대기를 실제 읽고 재평가했다. 기존상태·원criteria·12/5 미수행·unknown/null을 유지하며 새 직접 완료수락/종료0이다. 실제 OS 알림·배지·저장 실패/늦은 수신 근거가 남아 있다. CI notify-readers 성공은 실제 SW/OS 수신·읽음 ACK가 아니다.",
-    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+    "status": "CURRENT_EVENING20270102_SIGNAL_ONLY_NO_NEW_FORMAL_OR_CASE_ACCEPTANCE",
+    "period": "2027-01-02 actual existing18:30 signal/new-input review only; original13 actual formal04:36:35Z preserved, not repeated.",
+    "result": "원13의 정오 이후 새 공용 직접신호0이다. 정오 실제04:36:35Z 정식 읽기와 기존상태/P·담당/권한·criteria·기술 수락·12/5 미수행·unknown/null을 보존한다. 이번저녁은 signal-only이며 새 기기/계정/GSC·secret진위·원OLED·Human Audit 수락이나 정식/회귀 재수행이 아니다.",
+    "run_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
     "latest_formal_review": {
       "checked_at": "2027-01-02T04:36:35.534619+00:00",
       "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
@@ -659,15 +659,14 @@
       "new_broad_acceptance": false
     },
     "current_header_previous_reference": {
-      "revision": "f93f89054febae69dba7636968be3e697565b3f3",
+      "revision": "304baca6dbae93467faa2f9b9597a58bb1623607",
       "path": "operations/issues/OPS-829558a6-eeca-4e1e-b7a6-bc381583b595.json",
       "pointers": [
         "/observation",
-        "/verification/status",
         "/next_action",
         "/schedule"
       ],
-      "scope": "Exact previous current header and dated evidence remain in Git. Current formal read or date-alias correction is not new technical/device/account/editorial/Human Audit acceptance."
+      "scope": "Exact previous current header and all dated formal/technical evidence remain in Git; evening signal does not repeat or widen their acceptance."
     },
     "current_formal_review": {
       "checked_at": "2027-01-02T04:36:35.534619+00:00",
@@ -679,37 +678,36 @@
       "responsible_role": "ADOPT 알림 운영·독립 기기 관찰"
     },
     "current_evening_signal_only": {
-      "checked_at": "2027-01-01T20:38:41.429671+00:00",
-      "run_reference": "operations/runs/20270101T203312Z-ebac875b-5b0b-461e-99b9-074f3462b105.md",
-      "source_revision": "08aa9339876c8f48b0c6e4b3d32a20dcd10ba1aa",
-      "scope": "Existing05:30 signal slot only. This legacy current-signal field is reused without adding a dated branch. Prior1/1 formal/weekly/monthly and document/shape-read proof remains dated and was not rerun.",
-      "new_direct_acceptance_established": false,
-      "formal_review_repeated": false,
-      "next_signal_KST": "2027-01-02T13:30:00+09:00",
-      "next_formal_KST": "2027-01-02T13:30:00+09:00",
-      "slot_KST": "2027-01-02T05:30:00+09:00"
+      "checked_at": "2027-01-02T09:35:07.119742+00:00",
+      "run_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
+      "source_revision": "304baca6dbae93467faa2f9b9597a58bb1623607",
+      "original13_actual_formal_at": "2027-01-02T04:36:35.534619+00:00",
+      "new_post_midday_original13_direct_signal": false,
+      "formal_reassessment_repeated": false,
+      "new_case_completion_acceptance": false,
+      "status_priority_authority_owner_acceptance_preserved": true
     },
-    "result_scope": "Actual formal13 read and owner readiness/public HTTPS JSON metadata only. No new asset/PDF body/hash/render, device/account/GSC screen, Human Audit, rights/meaning/host/service-stage, privateDB, whole-fit/quota, weekly/monthly or old-suite execution."
+    "result_scope": "Current public HTTPS release JSON and owner aggregate metadata/common handoff signals plus scoped temporary-hold code read. Exact publisher/CI live proof, bounded mapping and bilingual acceptance are separate parent outcomes. No new formal13, device/account/GSC/secret-validity/originalOLED/HumanAudit, weekly/monthly or old-suite acceptance."
   },
   "recovery": {
     "plan_reference": "PUBLICATION_WORKFLOW.md",
     "execution_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/46146976043",
     "result": "Normal recovery-copy completed successfully. No actual rollback/restore or private DB restore."
   },
-  "next_action": "실제 OS 알림·배지·저장 실패/늦은 수신 근거가 남아 있다. CI notify-readers 성공은 실제 SW/OS 수신·읽음 ACK가 아니다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다.",
+  "next_action": "이 일감의 원 종료조건과 남은 직접 입력/담당을 유지한다. 다음기존1/3 05:30 신호 확인·1/3 13:30 정식 검토에서 새 입력/소유·판본과 남은 직접 근거를 잇는다. 편집부(AEDAUT)의 기존 발행·회수 판단과 권한을 보존하고 새 예약·일반게재 공통게이트는 없다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "actual_dawn20270102_signal_only",
     "operating_order": null,
-    "next_scheduled_step_at": "2027-01-02T18:30:00+09:00",
+    "next_scheduled_step_at": "2027-01-03T05:30:00+09:00",
     "next_review_at": "2027-01-03T13:30:00+09:00",
-    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
-    "replan_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
-    "replan_reason": "Actual original13 criteria/P/owner/long-wait read completed, without case closure. Fresh f93 retain3 metadata safe refusal takes the existing P1 recovery slot; lower-priority fixed mapping implementation not started and resumes review in existing1/2 18:30. No content schedule/authority change or general publication gate.",
-    "scheduled_step": "실제 OS 알림·배지·저장 실패/늦은 수신 근거가 남아 있다. CI notify-readers 성공은 실제 SW/OS 수신·읽음 ACK가 아니다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다.",
+    "run_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
+    "replan_reference": "operations/runs/20270102T092657Z-85c777ee-9ca7-442c-945a-87b415234140.md",
+    "replan_reason": "Existing18:30 new-signal/checkpoint continuation only. Midday actual13 formal/P/owner/criteria preserved. Existing retain3 maintenance reused as dated; current fixed mapping and two declared English candidates have separately bounded outcomes, not service-stage/content or whole-capacity acceptance. No new schedule/general publication gate.",
+    "scheduled_step": "이 일감의 원 종료조건과 남은 직접 입력/담당을 유지한다. 다음기존1/3 05:30 신호 확인·1/3 13:30 정식 검토에서 새 입력/소유·판본과 남은 직접 근거를 잇는다. 편집부(AEDAUT)의 기존 발행·회수 판단과 권한을 보존하고 새 예약·일반게재 공통게이트는 없다.",
     "next_planning_reassessment_at": "2027-01-03T13:30:00+09:00",
-    "next_signal_review_at": "2027-01-02T18:30:00+09:00",
+    "next_signal_review_at": "2027-01-03T05:30:00+09:00",
     "planning_reassessment_at": "2026-12-30T04:42:37.359893+00:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
@@ -739,8 +737,8 @@
     "next_step_provisional": true,
     "last_formal_review_at": "2027-01-02T04:36:35.534619+00:00",
     "next_formal_review_at": "2027-01-03T13:30:00+09:00",
-    "current_scheduled_step_at": "2027-01-02T13:30:00+09:00",
-    "current_scheduled_step_scope": "실제 OS 알림·배지·저장 실패/늦은 수신 근거가 남아 있다. CI notify-readers 성공은 실제 SW/OS 수신·읽음 ACK가 아니다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다.",
+    "current_scheduled_step_at": "2027-01-02T18:30:00+09:00",
+    "current_scheduled_step_scope": "이 일감의 원 종료조건과 남은 직접 입력/담당을 유지한다. 다음기존1/3 05:30 신호 확인·1/3 13:30 정식 검토에서 새 입력/소유·판본과 남은 직접 근거를 잇는다. 편집부(AEDAUT)의 기존 발행·회수 판단과 권한을 보존하고 새 예약·일반게재 공통게이트는 없다.",
     "previous_formal_reference_before_20261230": {
       "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
       "path": "operations/issues/OPS-829558a6-eeca-4e1e-b7a6-bc381583b595.json",
