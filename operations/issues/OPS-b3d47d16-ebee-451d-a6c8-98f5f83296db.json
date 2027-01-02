@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db",
   "uuid": "b3d47d16-ebee-451d-a6c8-98f5f83296db",
-  "record_version": 88,
+  "record_version": 89,
   "title": "지연 검색 전송량 한도 재발과 무손실 전송 검증",
   "type": "publication_payload",
   "created_at": "2026-11-21T05:18:58.290809+00:00",
-  "updated_at": "2027-01-01T20:38:41.429671+00:00",
+  "updated_at": "2027-01-02T04:50:07.912112+00:00",
   "status": "in_progress",
   "priority": "P1",
   "source": {
@@ -4758,55 +4758,72 @@
       "previous_verification_header_status": "ACTUAL_EVENING28_BADGE_SOURCE_ONLY_AND_MIDDAY_FORMAL_ADMISSION_NOT_PUBLIC_CAPACITY_RECOVERY"
     },
     "current_public_intake": {
-      "checked_at": "2026-12-29T20:39:44.038385+00:00",
-      "run_reference": "operations/runs/20261229T203437Z-2d76d31d-de09-4ea5-9fca-b93e598191ed.md",
-      "source_and_public_revision": "143b2d6f868e667c145fc40f781f7041332ebfee",
+      "checked_at": "2027-01-02T04:31:31.728Z",
+      "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+      "source_and_public_revision": "f93f89054febae69dba7636968be3e697565b3f3",
       "public": {
-        "checked_at": "2026-12-29T20:35:04.298Z",
+        "checked_at": "2027-01-02T04:31:31.728Z",
         "HTTP": 200,
-        "revision": "143b2d6f868e667c145fc40f781f7041332ebfee",
-        "seal_bytes": 2002426,
-        "seal_sha256": "c1b0f0e99ff78340b0fb14445509e3488b71b94399172fa36ea7daf134f104f1",
-        "registered_files": 3944,
-        "pdf_paths": 596,
-        "logical_bytes_excluding_seal": 1168057340,
-        "logical_bytes_including_seal": 1170059766,
-        "scope": "Direct public JSON GET; no HTML analytics, PDF body, numeric search budget, physical quota or privateDB recovery test."
+        "revision": "f93f89054febae69dba7636968be3e697565b3f3",
+        "seal_bytes": 2032739,
+        "seal_sha256": "40882030814ca2db92b6edd595a2239ec71180e4003681e4dea54b023149b147",
+        "catalog_sha256": "5231c304df8b573cc7da763b74250deb56b21e0556679264ce64369a7fac9218",
+        "registered_files": 4005,
+        "pdf_paths": 615,
+        "logical_bytes_excluding_seal": 1173935338,
+        "logical_bytes_including_seal": 1175968077,
+        "representative_declarations": {
+          "index.html": {
+            "sha256": "d72d95ac830db816a38c3de687bdda56b22c30ed0357320e341e311116dfbece",
+            "bytes": 34456
+          },
+          "en/index.html": {
+            "sha256": "41cc1a2948c5e9d70be3f1ef5376bf4f4056b0c69e2cd83fdbef6d6687a86091",
+            "bytes": 33122
+          },
+          "lectures/reader/index.html": {
+            "sha256": "5350d86cd3f35b19d8e777eb1da4bb3b35337f552a7565e7b5b9c4b12be32ebb",
+            "bytes": 15867
+          },
+          "reader-publications.json": {
+            "sha256": "5231c304df8b573cc7da763b74250deb56b21e0556679264ce64369a7fac9218",
+            "bytes": 49210
+          },
+          "reader-updates.json": {
+            "sha256": "aa1da4392880c955273c0fd2ce8670bd607c6e5828ef7dd64a1d715c86311dba",
+            "bytes": 291428
+          },
+          "archive/files/2027-01-02-daily-quantum-brief.pdf": {
+            "sha256": "c21542fc1851599011657b6f8bb938a0189fc1db073222a93a08696e076d4a9b",
+            "bytes": 175337
+          }
+        },
+        "scope": "Actual HTTPS release JSON metadata only; declarations are not fetched asset/PDF/HTML bodies, fresh numeric gzip/UI, English whole-fit, physical quota, privateDB or service-source acceptance.",
+        "compared_to_dawn": {
+          "revision": "08aa9339876c8f48b0c6e4b3d32a20dcd10ba1aa",
+          "registered_files_delta": 4,
+          "pdf_paths_delta": 1,
+          "logical_bytes_including_seal_delta": 158231
+        }
       },
-      "normal_CI": [
-        "https://github.com/Infant83/AI_Tech_Review/actions/runs/52519350817",
-        "https://github.com/Infant83/AI_Tech_Review/actions/runs/52547678548",
-        "https://github.com/Infant83/AI_Tech_Review/actions/runs/52584796773"
-      ],
-      "scope": "Three new normal attempts/four jobs/actual Pages plus one public seal GET; no new PDF bodies or HTML search UI, full byte audit, fresh gzip or provider quota measurement.",
-      "numeric_cost_reference": {
-        "source": "12ef932c98f3013857bcd13f23cf03afdc058798",
-        "fixed10_cold_max_gzip_bytes": 58716,
-        "all_files_gzip_bytes": 414926,
-        "fresh_current_public_numeric_cost_measured": false
-      },
-      "dated_browser_reference": {
-        "source": "3d2ebf9b4d8d62a1220935e02f7eb0d5b8487283",
-        "run_reference": "operations/runs/20261229T092552Z-e0e4fdd9-72cf-4c88-981d-d1234fb1155b.md",
-        "scope": "Selected Chrome UI/focus/language/hash-retry/old-More evidence reused, not rerun or rebound to every current asset."
-      },
-      "remaining": [
-        "Long/sequential/stale cumulative request cost, cancellation and all race situations remain unverified.",
-        "Earlier17 English bundle and later metadata are not one measured accepted cumulative candidate.",
-        "Physical provider usage/effective quota/privateDB restore, real devices/other engines and whole PDF-language badge paths remain unverified."
-      ]
+      "scope": "Fresh actual HTTPS JSON metadata only. Original f93 overall CI failure and successful build/deploy/notify/package/upload are separately linked through existing recovery follow-up; no all-CI-success claim or fresh individual asset/body/PDF/UI/gzip/candidate-fit/quota acceptance.",
+      "CI_failure_reference": "https://github.com/Infant83/AI_Tech_Review/actions/runs/53232737013",
+      "original_CI_DELETE_attempts": 0,
+      "dated_selected_monthly_reference": "operations/runs/20270101T043245Z-54aab2f7-766d-4391-93d9-379c4cf20116.md",
+      "selected_monthly_rerun_this_round": false
     },
     "previous_public_intake_reference": {
-      "revision": "143b2d6f868e667c145fc40f781f7041332ebfee",
+      "revision": "f93f89054febae69dba7636968be3e697565b3f3",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
-      "pointer": "/verification/current_public_intake"
+      "pointer": "/verification/current_public_intake",
+      "scope": "Previous dated normal CI/browser/numeric-cost proof remains in exact Git revision, not rebound to new f93."
     }
   },
   "observation": {
-    "status": "CURRENT_DAWN20270102_SIGNAL_ONLY_NO_NEW_BROAD_ACCEPTANCE",
-    "period": "2027-01-02 actual existing05:30 new-signal review only; prior1/1 formal/weekly/selected public-static monthly and bounded document/shape-read evidence reused, not repeated.",
-    "result_scope": "Actual20:33:24.600Z HTTPS release JSON metadata and available current handoff signals only. CI/mail exact results are separately reviewed. No new formal13, regression, body/PDF, rights/meaning/evaluator/host, stage0 or first-use acceptance.",
-    "result": "새08aa9339의 실제20:33:24.600Z HTTPS release JSON metadata를 인수했다. 4001등록파일·614PDF경로·봉인포함 논리1,175,809,846B이며 전일435보다+17파일/+4PDF·+1,299,645B다. 개별body/PDF·전체영문fit·물리quota·개인DB·고정원천 인용경계 수락이 아니다. 새 한영준비 입력은 없고 장부245/ready21과 과거 두파일 제한 근거를 재사용한다.",
+    "status": "CURRENT_MIDDAY20270102_SCOPED_FORMAL_READ_AND_P1_RETENTION_FOLLOWUP",
+    "period": "2027-01-02 actual existing13:30 scoped review; original13 criteria/priority/owner/long-wait reassessed at04:36:35Z. Other current inputs remain metadata or date-alias corrections.",
+    "result_scope": "Actual formal13 read and owner readiness/public HTTPS JSON metadata only. No new asset/PDF body/hash/render, device/account/GSC screen, Human Audit, rights/meaning/host/service-stage, privateDB, whole-fit/quota, weekly/monthly or old-suite execution.",
+    "result": "새f93f8905의 실제04:31:31.728Z HTTPS release JSON은4005등록파일·615PDF경로·봉인포함 논리1,175,968,077B다. 새벽08aa 대비+4파일/+1PDF·+158,231B는 metadata 차이이며 개별body/PDF·새gzip/UI·전체영문fit/물리quota 수락이 아니다. 기존44a/160행·16page/10rewind 제한 근거를 재사용하고 같은probe·제품시험/코드·ADOPT제품CI·배포0이다. 새복구 보존P1을 이번 주과제로 우선하며 검색P1의 큰결과/누적요청·취소·조건변경 수락은 남는다.",
     "tuple_v2_candidate_20261128_evening": {
       "run_reference": "operations/runs/20261128T093553Z-1fc450a8-6435-4921-8f37-05009d3c53b7.md",
       "candidate_source_revision": "f81aa194ef24e9a4e15b318d441d333a9b11f296",
@@ -4851,7 +4868,7 @@
       },
       "run_reference": null
     },
-    "run_reference": "operations/runs/20270101T203312Z-ebac875b-5b0b-461e-99b9-074f3462b105.md",
+    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
     "historical_current_header_before_20261202_evening": {
       "status": "기술 배포 유지·현재 active 용량 P1 관찰",
       "period": "2026-12-01T20:35:22.430096Z",
@@ -4948,9 +4965,15 @@
       "routine_weekly_monthly_or_formal13_repeat": false
     },
     "current_header_previous_reference": {
-      "revision": "08aa9339876c8f48b0c6e4b3d32a20dcd10ba1aa",
+      "revision": "f93f89054febae69dba7636968be3e697565b3f3",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
-      "pointer": "/observation"
+      "pointers": [
+        "/observation",
+        "/verification/status",
+        "/next_action",
+        "/schedule"
+      ],
+      "scope": "Exact previous current header and dated evidence remain in Git. Current formal read or date-alias correction is not new technical/device/account/editorial/Human Audit acceptance."
     },
     "latest_formal_review": {
       "checked_at": "2027-01-01T04:42:11.441152+00:00",
@@ -4961,56 +4984,48 @@
       "new_broad_acceptance": false
     },
     "current_public_snapshot": {
-      "checked_at": "2027-01-01T20:33:24.600Z",
+      "checked_at": "2027-01-02T04:31:31.728Z",
       "HTTP": 200,
-      "revision": "08aa9339876c8f48b0c6e4b3d32a20dcd10ba1aa",
-      "seal_bytes": 2030833,
-      "seal_sha256": "a6833b21463471845f4b966169dea085071d37c4443970737e75e0922762b591",
-      "catalog_sha256": "b603e0b6e73d231189dfc00589117c0d56763ce07bc9d780938e68667259070e",
-      "registered_files": 4001,
-      "pdf_paths": 614,
-      "logical_bytes_excluding_seal": 1173779013,
-      "logical_bytes_including_seal": 1175809846,
+      "revision": "f93f89054febae69dba7636968be3e697565b3f3",
+      "seal_bytes": 2032739,
+      "seal_sha256": "40882030814ca2db92b6edd595a2239ec71180e4003681e4dea54b023149b147",
+      "catalog_sha256": "5231c304df8b573cc7da763b74250deb56b21e0556679264ce64369a7fac9218",
+      "registered_files": 4005,
+      "pdf_paths": 615,
+      "logical_bytes_excluding_seal": 1173935338,
+      "logical_bytes_including_seal": 1175968077,
       "representative_declarations": {
         "index.html": {
-          "sha256": "4c8abf195e9b45cdedfe3741ac68167b6d11d0371f604c89baab1a749bbf01c8",
+          "sha256": "d72d95ac830db816a38c3de687bdda56b22c30ed0357320e341e311116dfbece",
           "bytes": 34456
         },
         "en/index.html": {
-          "sha256": "67125ee4936129f85d0fc73d6d7ae5e95fc9149031307b70c15747b70d3795cd",
+          "sha256": "41cc1a2948c5e9d70be3f1ef5376bf4f4056b0c69e2cd83fdbef6d6687a86091",
           "bytes": 33122
         },
         "lectures/reader/index.html": {
           "sha256": "5350d86cd3f35b19d8e777eb1da4bb3b35337f552a7565e7b5b9c4b12be32ebb",
           "bytes": 15867
         },
-        "archive/files/2027-01-01-daily-quantum-brief.pdf": {
-          "sha256": "e5b356e959fe2db55621b4f0091e5f5f71f3a075e75f5b3b5fb19f3928e09432",
-          "bytes": 172773
-        },
         "reader-publications.json": {
-          "sha256": "b603e0b6e73d231189dfc00589117c0d56763ce07bc9d780938e68667259070e",
+          "sha256": "5231c304df8b573cc7da763b74250deb56b21e0556679264ce64369a7fac9218",
           "bytes": 49210
         },
         "reader-updates.json": {
-          "sha256": "bb4fb4d98ff118ca51580a020ef4ffd5a750598a89a94785a60df037de7e9d4d",
-          "bytes": 290594
+          "sha256": "aa1da4392880c955273c0fd2ce8670bd607c6e5828ef7dd64a1d715c86311dba",
+          "bytes": 291428
         },
-        "archive/files/2027-01-01-daily-research-brief.pdf": {
-          "sha256": "7f007082c5e87179c0dd5e69e5e5d4efa77f701616d5b7bb83be697e300521eb",
-          "bytes": 245800
-        },
-        "archive/files/2027-01-01-dqe-20270101-notes-ko.pdf": {
-          "sha256": "6b8ec50d9d98f68dc3260695c835fe6fa121802096e06ea68a367e4e78b42e4a",
-          "bytes": 119761
+        "archive/files/2027-01-02-daily-quantum-brief.pdf": {
+          "sha256": "c21542fc1851599011657b6f8bb938a0189fc1db073222a93a08696e076d4a9b",
+          "bytes": 175337
         }
       },
-      "scope": "Actual HTTPS release JSON metadata only. Declarations are not fetched individual bodies, fresh numeric gzip/UI, English whole-fit, physical quota, privateDB or service-source boundary acceptance.",
-      "compared_to_previous_evening": {
-        "revision": "43569c6627531f7bea1777e51ab1cf5ad0cefe38",
-        "registered_files_delta": 17,
-        "pdf_paths_delta": 4,
-        "logical_bytes_including_seal_delta": 1299645
+      "scope": "Actual HTTPS release JSON metadata only; declarations are not fetched asset/PDF/HTML bodies, fresh numeric gzip/UI, English whole-fit, physical quota, privateDB or service-source acceptance.",
+      "compared_to_dawn": {
+        "revision": "08aa9339876c8f48b0c6e4b3d32a20dcd10ba1aa",
+        "registered_files_delta": 4,
+        "pdf_paths_delta": 1,
+        "logical_bytes_including_seal_delta": 158231
       }
     },
     "current_request_meter_candidate": {
@@ -5264,6 +5279,21 @@
       "new_ADOPT_product_CI_or_deployment": false,
       "next_signal_review_at": "2027-01-01T18:30:00+09:00",
       "next_formal_review_at": "2027-01-02T13:30:00+09:00"
+    },
+    "current_bilingual_owner_metadata": {
+      "owner_last_manifest_check_KST": "2027-01-02T11:23:15.329846+09:00",
+      "owner_latest_ready_history_KST": "2027-01-02T11:38:13.422656+09:00",
+      "ledger_items": 249,
+      "ready_private": 23,
+      "pending": 225,
+      "live_verified": 1,
+      "new_pending_items": 4,
+      "new_ready_items": 2,
+      "new_ready_owner_declared_unique_bytes": 792779,
+      "ADOPT_asset_byte_hash_parse_render_checks": 0,
+      "owner_declared_two_route_gross_bytes": 459752,
+      "gross_is_net_growth_or_cumulative_fit_or_physical_quota": false,
+      "scope": "Owner aggregate declared metadata only. No new body/PDF independent acceptance, rights/API exposure, cumulative candidate fit or publication; separate-reader follow-up in existing18:30 after priority reassessment."
     }
   },
   "recovery": {
@@ -5279,22 +5309,22 @@
       "full_ZIP_download_restore_or_rollback": false
     }
   },
-  "next_action": "다음 기존1/2 13:30 정식 회차에서 새 공개·CI·한영 준비와 해당 일감의 남은 직접 근거를 확인한다. 현재08aa9339 release JSON4001등록파일/614PDF경로·봉인포함 논리1,175,809,846B는 metadata이며 전일435대비+1,299,645B를 전체영문fit·물리quota로 해석하지 않는다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/대표6 PASS와 문서·구조 읽기는 dated 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·기기/권리/의미·평가·실host·단계0/첫사용 수락은 별도 미확인이다. 다음정식1/2 13:30·주간1/8 13:30·공개정적 복원2/1 13:30, 원P/담당·권한/criteria와 미수행을 보존한다.",
+  "next_action": "기존 검색P1의 누적요청·취소·조건변경 직접 근거와 전체fit/quota를 구분한다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/별도대표6 PASS·다음2/1 13:30과 주간읽기·다음1/8 13:30은 dated 근거로 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·실기기·전체fit/quota 수락과 구분한다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "actual_dawn20270102_signal_only",
-    "current_scheduled_step_at": "2027-01-02T05:30:00+09:00",
-    "next_scheduled_step_at": "2027-01-02T13:30:00+09:00",
-    "next_review_at": "2027-01-02T13:30:00+09:00",
+    "current_scheduled_step_at": "2027-01-02T13:30:00+09:00",
+    "next_scheduled_step_at": "2027-01-02T18:30:00+09:00",
+    "next_review_at": "2027-01-03T13:30:00+09:00",
     "next_step_provisional": true,
-    "scheduled_step": "다음 기존1/2 13:30 정식 회차에서 새 공개·CI·한영 준비와 해당 일감의 남은 직접 근거를 확인한다. 현재08aa9339 release JSON4001등록파일/614PDF경로·봉인포함 논리1,175,809,846B는 metadata이며 전일435대비+1,299,645B를 전체영문fit·물리quota로 해석하지 않는다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/대표6 PASS와 문서·구조 읽기는 dated 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·기기/권리/의미·평가·실host·단계0/첫사용 수락은 별도 미확인이다. 다음정식1/2 13:30·주간1/8 13:30·공개정적 복원2/1 13:30, 원P/담당·권한/criteria와 미수행을 보존한다.",
-    "run_reference": "operations/runs/20270101T203312Z-ebac875b-5b0b-461e-99b9-074f3462b105.md",
-    "replan_reference": "operations/runs/20270101T203312Z-ebac875b-5b0b-461e-99b9-074f3462b105.md",
-    "replan_reason": "Existing05:30 signal only; next existing1/2 13:30 formal. Prior1/1 actual formal/weekly/selected96a public-static monthly and bounded document/shape-read evidence reused, not rerun. No added scheduler, general publication gate or new broad acceptance.",
-    "next_planning_reassessment_at": "2027-01-02T13:30:00+09:00",
+    "scheduled_step": "기존 검색P1의 누적요청·취소·조건변경 직접 근거와 전체fit/quota를 구분한다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/별도대표6 PASS·다음2/1 13:30과 주간읽기·다음1/8 13:30은 dated 근거로 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·실기기·전체fit/quota 수락과 구분한다.",
+    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+    "replan_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+    "replan_reason": "Actual original13 criteria/P/owner/long-wait read completed, without case closure. Fresh f93 retain3 metadata safe refusal takes the existing P1 recovery slot; lower-priority fixed mapping implementation not started and resumes review in existing1/2 18:30. No content schedule/authority change or general publication gate.",
+    "next_planning_reassessment_at": "2027-01-03T13:30:00+09:00",
     "operating_order": 0,
-    "current_scheduled_step_scope": "다음 기존1/2 13:30 정식 회차에서 새 공개·CI·한영 준비와 해당 일감의 남은 직접 근거를 확인한다. 현재08aa9339 release JSON4001등록파일/614PDF경로·봉인포함 논리1,175,809,846B는 metadata이며 전일435대비+1,299,645B를 전체영문fit·물리quota로 해석하지 않는다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/대표6 PASS와 문서·구조 읽기는 dated 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·기기/권리/의미·평가·실host·단계0/첫사용 수락은 별도 미확인이다. 다음정식1/2 13:30·주간1/8 13:30·공개정적 복원2/1 13:30, 원P/담당·권한/criteria와 미수행을 보존한다.",
+    "current_scheduled_step_scope": "기존 검색P1의 누적요청·취소·조건변경 직접 근거와 전체fit/quota를 구분한다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/별도대표6 PASS·다음2/1 13:30과 주간읽기·다음1/8 13:30은 dated 근거로 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·실기기·전체fit/quota 수락과 구분한다.",
     "previous_goal_before_early_midday_20261215": {
       "state": "v5_deployed_observation_before_existing_midday_queue",
       "next_scheduled_step_at": "2026-12-15T13:30:00+09:00",
@@ -5316,7 +5346,7 @@
     "next_source_integration_target": null,
     "downstream_targets_condition": "Finite mitigation delivered and verified. Resume ready B1 then Admin in the earliest existing safe slots; no blanket wait for long-term search/storage ideas or unpublished English pairs.",
     "first_DRB_source_integration_completed_at": "2026-12-19T05:51:24.017686+00:00",
-    "next_source_integration_scope": "다음 기존1/2 13:30 정식 회차에서 새 공개·CI·한영 준비와 해당 일감의 남은 직접 근거를 확인한다. 현재08aa9339 release JSON4001등록파일/614PDF경로·봉인포함 논리1,175,809,846B는 metadata이며 전일435대비+1,299,645B를 전체영문fit·물리quota로 해석하지 않는다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/대표6 PASS와 문서·구조 읽기는 dated 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·기기/권리/의미·평가·실host·단계0/첫사용 수락은 별도 미확인이다. 다음정식1/2 13:30·주간1/8 13:30·공개정적 복원2/1 13:30, 원P/담당·권한/criteria와 미수행을 보존한다.",
+    "next_source_integration_scope": "기존 검색P1의 누적요청·취소·조건변경 직접 근거와 전체fit/quota를 구분한다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다. 1/1 선택96a 공개정적 월간복원3983파일 full postwrite/별도대표6 PASS·다음2/1 13:30과 주간읽기·다음1/8 13:30은 dated 근거로 재사용하며 이번 재수행0이다. 개인DB·실제롤백·정상원판·실기기·전체fit/quota 수락과 구분한다.",
     "DQB_local_scope_independent_review_completed_at": "2026-12-19T09:56:09.478641+00:00",
     "DQB_source_integration_completed_at": "2026-12-19T20:38:36.341140+00:00",
     "previous_current_schedule_before_20261220_evening": {
@@ -5335,9 +5365,9 @@
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",
       "pointer": "/schedule"
     },
-    "next_signal_review_at": "2027-01-02T13:30:00+09:00",
+    "next_signal_review_at": "2027-01-02T18:30:00+09:00",
     "last_formal_review_at": "2027-01-01T04:42:11.441152+00:00",
-    "next_formal_review_at": "2027-01-02T13:30:00+09:00",
+    "next_formal_review_at": "2027-01-03T13:30:00+09:00",
     "previous_evening_target_reference": {
       "revision": "3d2ebf9b4d8d62a1220935e02f7eb0d5b8487283",
       "path": "operations/issues/OPS-b3d47d16-ebee-451d-a6c8-98f5f83296db.json",

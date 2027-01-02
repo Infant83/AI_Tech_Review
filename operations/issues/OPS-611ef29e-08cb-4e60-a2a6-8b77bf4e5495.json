@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
   "uuid": "611ef29e-08cb-4e60-a2a6-8b77bf4e5495",
-  "record_version": 68,
+  "record_version": 69,
   "title": "하단 통계 링크를 독자용 읽기 통계와 인사이트 페이지로 개편",
   "type": "reader_insights",
   "created_at": "2026-11-10T11:15:18Z",
-  "updated_at": "2027-01-01T20:38:41.429671+00:00",
+  "updated_at": "2027-01-02T04:50:07.912112+00:00",
   "status": "observing",
   "priority": "P2",
   "source": {
@@ -178,7 +178,7 @@
     }
   },
   "verification": {
-    "status": "독자/관리 프로필의 실제 내부 제외·누적 API·과거 재구성·청구/사람 구분 근거를 기다린다. 과거 R3의 한정 로컬 확인과 GSC 검색 클릭은 통계 운영의 전체 수용이나 순수 외부 사람 수의 입증이 아니다. 실제1/1 13:30 정식에서 원 종료조건·담당·P와 장기대기를 재평가했다. 접근가능한 새 게시·CI·공용인계는 전체 실기기/계정·내용·원판/사람 검토의 새 직접 수락 근거가 아니다. status/P·권한·criteria·12/5 미수행·unknown/null을 보존하며 다음 중요신호1/1 18:30·정식1/2 13:30·주간/월간의 실제 범위는 이번 실행에 별도로 기록한다.",
+    "status": "ACTUAL_MIDDAY20270102_FORMAL13_READ_NO_NEW_CASE_ACCEPTANCE",
     "checks": [
       "D1 집계: 구독 환경3·별도endpoint3·계정 연결0; 개인 식별값 출력 없음",
       "공개 API 스냅샷: 누적 방문 브라우저24·열람48·활성구독3; 표본이 작음을 기획에 반영",
@@ -1056,9 +1056,9 @@
     }
   },
   "observation": {
-    "status": "CURRENT_DAWN20270102_SIGNAL_ONLY_NO_NEW_BROAD_ACCEPTANCE",
-    "period": "2027-01-02 actual existing05:30 new-signal review only; prior1/1 formal/weekly/selected public-static monthly and bounded document/shape-read evidence reused, not repeated.",
-    "result": "새 공개08aa9339의 release JSON metadata와 접근가능 인계에 이 일감의 기기/계정/정상원판·편집/Human Audit 신규 직접 수락은 없다. 이번05:30 신호 확인은1/1 정식13·주간·선택96a 월간·문서/구조 읽기의 재수행이 아니며 기존상태/P·담당/권한/criteria·last-formal과 원미수행·unknown을 유지한다.",
+    "status": "CURRENT_MIDDAY20270102_SCOPED_FORMAL_READ_AND_P1_RETENTION_FOLLOWUP",
+    "period": "2027-01-02 actual existing13:30 scoped review; original13 criteria/priority/owner/long-wait reassessed at04:36:35Z. Other current inputs remain metadata or date-alias corrections.",
+    "result": "이번1/2 13:30에 원 종료조건·P·담당/권한·장기대기를 실제 읽고 재평가했다. 기존상태·원criteria·12/5 미수행·unknown/null을 유지하며 새 직접 완료수락/종료0이다. 실제 내부 제외·계정 누적 API와 미추출/0·브라우저/사람·청구 구분이 남아 있다. 기존 GSC20클릭은 통계·계정의 전체 수락을 대신하지 않는다.",
     "handoff_20261116_19": {
       "run_reference": "operations/runs/20261116T100029Z-1daf30bd-d0e0-4120-a124-39de77330df1.md",
       "result": "15시 최소 기능 근거 검토 뒤 공개 전체/갱신/알림 카탈로그 raw bytes와 공유 피드백의 새 delta가 없다. 기존 정상 API/한영 근거를 재사용해 API/브라우저 검사를 반복하지 않았고 실사용/실기기 관찰을 유지한다."
@@ -1112,7 +1112,7 @@
       "next_review_at": "2026-11-26T19:00:00+09:00",
       "scope": "공용 인계·변경·접근 가능한 피드백의 delta 확인. 다른 chat 전체나 실제 기기/계정 확인을 수행한 것은 아님."
     },
-    "run_reference": "operations/runs/20270101T203312Z-ebac875b-5b0b-461e-99b9-074f3462b105.md",
+    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
     "review_20261126_evening": {
       "run_reference": "operations/runs/20261126T093008Z-07a27176-9192-4ef7-b892-a72e6b075381.md",
       "result": "통계 최소 배포·기존 실제 CI 근거는 유지한다. 새 독자 이용/분류·실기기 근거는 없으며 같은 catalog의 목록 수를 이용/수신 증거로 만들지 않는다.",
@@ -1182,24 +1182,36 @@
       "run_reference": "operations/runs/20261203T203951Z-7904c737-a651-4030-9ec8-1d9a07cbcd18.md"
     },
     "latest_formal_review": {
-      "checked_at": "2027-01-01T04:34:33.566001+00:00",
-      "run_reference": "operations/runs/20270101T043245Z-54aab2f7-766d-4391-93d9-379c4cf20116.md",
-      "source_revision": "96a62883c2c0bef94c7b79d0716791ce1a92409a",
-      "scope": "Actual existing13:30 status/priority/owner/end-condition and long-wait reassessment. Dated proof reused; no new device/account/editorial/Human Audit acceptance or repeated regression.",
+      "checked_at": "2027-01-02T04:36:35.534619+00:00",
+      "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+      "decision": "retain_status_priority_authority_owner_and_acceptance_criteria",
+      "scope": "Actual original13 criteria/P/owner/authority and long-wait read only; not thirteen regression runs or new direct case completion acceptance.",
+      "new_direct_acceptance_established": false,
+      "remaining_input": "실제 내부 제외·계정 누적 API와 미추출/0·브라우저/사람·청구 구분이 남아 있다. 기존 GSC20클릭은 통계·계정의 전체 수락을 대신하지 않는다.",
+      "responsible_role": "ADOPT 운영/통계; AEDAUT 분류·해석",
+      "source_revision": "f93f89054febae69dba7636968be3e697565b3f3",
       "status_priority_authority_owner_acceptance_preserved": true,
       "new_broad_acceptance": false
     },
     "current_header_previous_reference": {
-      "revision": "08aa9339876c8f48b0c6e4b3d32a20dcd10ba1aa",
+      "revision": "f93f89054febae69dba7636968be3e697565b3f3",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
-      "pointer": "/observation"
+      "pointers": [
+        "/observation",
+        "/verification/status",
+        "/next_action",
+        "/schedule"
+      ],
+      "scope": "Exact previous current header and dated evidence remain in Git. Current formal read or date-alias correction is not new technical/device/account/editorial/Human Audit acceptance."
     },
     "current_formal_review": {
-      "checked_at": "2027-01-01T04:34:33.566001+00:00",
-      "run_reference": "operations/runs/20270101T043245Z-54aab2f7-766d-4391-93d9-379c4cf20116.md",
-      "decision": "retain_status_priority_owner_and_acceptance",
+      "checked_at": "2027-01-02T04:36:35.534619+00:00",
+      "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+      "decision": "retain_status_priority_authority_owner_and_acceptance_criteria",
+      "scope": "Actual original13 criteria/P/owner/authority and long-wait read only; not thirteen regression runs or new direct case completion acceptance.",
       "new_direct_acceptance_established": false,
-      "scope": "Actual existing13:30 status/priority/owner/end-condition and long-wait reassessment. Dated proof reused; no new device/account/editorial/Human Audit acceptance or repeated regression."
+      "remaining_input": "실제 내부 제외·계정 누적 API와 미추출/0·브라우저/사람·청구 구분이 남아 있다. 기존 GSC20클릭은 통계·계정의 전체 수락을 대신하지 않는다.",
+      "responsible_role": "ADOPT 운영/통계; AEDAUT 분류·해석"
     },
     "current_evening_signal_only": {
       "checked_at": "2027-01-01T20:38:41.429671+00:00",
@@ -1212,29 +1224,29 @@
       "next_formal_KST": "2027-01-02T13:30:00+09:00",
       "slot_KST": "2027-01-02T05:30:00+09:00"
     },
-    "result_scope": "Actual20:33:24.600Z HTTPS release JSON metadata and available current handoff signals only. CI/mail exact results are separately reviewed. No new formal13, regression, body/PDF, rights/meaning/evaluator/host, stage0 or first-use acceptance."
+    "result_scope": "Actual formal13 read and owner readiness/public HTTPS JSON metadata only. No new asset/PDF body/hash/render, device/account/GSC screen, Human Audit, rights/meaning/host/service-stage, privateDB, whole-fit/quota, weekly/monthly or old-suite execution."
   },
   "recovery": {
     "plan_reference": "구현 시 기존 하단 안내 링크·공개 집계 API와 Git 복구를 유지하고 개인 저장·구독 자료를 변경하지 않는다.",
     "execution_reference": null,
     "result": "직전 Worker 코드 version을 확보했고 최신 게시물을 보존하는 단일 Pages 경로와 공개 복구 사본을 확인했다. 실제 rollback·개인 DB 복구·원본 삭제는 수행하지 않았다."
   },
-  "next_action": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존1/2 13:30, 다음 정식은1/2 13:30이다.",
+  "next_action": "실제 내부 제외·계정 누적 API와 미추출/0·브라우저/사람·청구 구분이 남아 있다. 기존 GSC20클릭은 통계·계정의 전체 수락을 대신하지 않는다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다.",
   "schedule": {
     "reference": "operations/SCHEDULE.md",
     "timezone": "Asia/Seoul",
     "state": "actual_dawn20270102_signal_only",
-    "next_scheduled_step_at": "2027-01-02T13:30:00+09:00",
-    "next_review_at": "2027-01-02T13:30:00+09:00",
-    "scheduled_step": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존1/2 13:30, 다음 정식은1/2 13:30이다.",
+    "next_scheduled_step_at": "2027-01-02T18:30:00+09:00",
+    "next_review_at": "2027-01-03T13:30:00+09:00",
+    "scheduled_step": "실제 내부 제외·계정 누적 API와 미추출/0·브라우저/사람·청구 구분이 남아 있다. 기존 GSC20클릭은 통계·계정의 전체 수락을 대신하지 않는다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다.",
     "implementation_start_target": "2026-11-15T11:00:00+09:00",
     "dependencies": [
       "OPS-fcc466c7-bb55-499e-80a9-7dacf9417131"
     ],
-    "replan_reference": "operations/runs/20270101T203312Z-ebac875b-5b0b-461e-99b9-074f3462b105.md",
-    "replan_reason": "Existing05:30 signal only; next existing1/2 13:30 formal. Prior1/1 actual formal/weekly/selected96a public-static monthly and bounded document/shape-read evidence reused, not rerun. No added scheduler, general publication gate or new broad acceptance.",
+    "replan_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
+    "replan_reason": "Actual original13 criteria/P/owner/long-wait read completed, without case closure. Fresh f93 retain3 metadata safe refusal takes the existing P1 recovery slot; lower-priority fixed mapping implementation not started and resumes review in existing1/2 18:30. No content schedule/authority change or general publication gate.",
     "dependency_completion_condition": "FCC 전체 해결이나 외부 이전 완료가 아닌 이번 로컬 v2 최소 후보의 구현·필요 검증 종료 또는07시 명시적 재배정. 선행 미완료이면 후보/재개점과 영향 일정을 함께 갱신한다.",
-    "run_reference": "operations/runs/20270101T203312Z-ebac875b-5b0b-461e-99b9-074f3462b105.md",
+    "run_reference": "operations/runs/20270102T043118Z-9fb5cf93-56fa-462a-866c-362517509067.md",
     "technical_predecessor_satisfied": true,
     "implementation_started_at": "2026-11-15T11:04:05.179391+09:00",
     "implementation_reference": "operations/runs/20261115T020405Z-b39493d3-b844-44af-85ec-9e00b789ae4c.md",
@@ -1242,8 +1254,8 @@
     "next_review_if_no_new_evidence": "2026-12-31T13:30:00+09:00",
     "planning_reassessment_at": "2026-12-30T04:42:37.359893+00:00",
     "historical_minimum_delivery_complete": true,
-    "next_planning_reassessment_at": "2027-01-02T13:30:00+09:00",
-    "next_signal_review_at": "2027-01-02T13:30:00+09:00",
+    "next_planning_reassessment_at": "2027-01-03T13:30:00+09:00",
+    "next_signal_review_at": "2027-01-02T18:30:00+09:00",
     "previous_planning_reference_before_20261216_midday": {
       "revision": "583a5c8ce54fd87794b3dd09b8f779d90e3d43a5",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
@@ -1270,10 +1282,10 @@
       "pointer": "/schedule"
     },
     "next_step_provisional": true,
-    "last_formal_review_at": "2027-01-01T04:34:33.566001+00:00",
-    "next_formal_review_at": "2027-01-02T13:30:00+09:00",
-    "current_scheduled_step_at": "2027-01-02T05:30:00+09:00",
-    "current_scheduled_step_scope": "내부 제외·누적API·미수집/0·실계정·청구/사람 구분의 새 직접 근거를 관찰한다. 새 검색·GSC 수치로 전체 통계 수락을 대체하지 않는다. 다음 중요신호는 기존1/2 13:30, 다음 정식은1/2 13:30이다.",
+    "last_formal_review_at": "2027-01-02T04:36:35.534619+00:00",
+    "next_formal_review_at": "2027-01-03T13:30:00+09:00",
+    "current_scheduled_step_at": "2027-01-02T13:30:00+09:00",
+    "current_scheduled_step_scope": "실제 내부 제외·계정 누적 API와 미추출/0·브라우저/사람·청구 구분이 남아 있다. 기존 GSC20클릭은 통계·계정의 전체 수락을 대신하지 않는다. 다음기존1/2 18:30에는 새 입력·소유·판본과 현재P1 후속을 확인하고 다음정식1/3 13:30에 재평가한다. 새 예약·일반게재 공통게이트·편집부(AEDAUT) 권한 변경은 없다.",
     "previous_formal_reference_before_20261230": {
       "revision": "ac6332d174cc3462a9605c2103db66e5de831b5d",
       "path": "operations/issues/OPS-611ef29e-08cb-4e60-a2a6-8b77bf4e5495.json",
