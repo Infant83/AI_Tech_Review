@@ -12,7 +12,8 @@ BASE = "https://infant83.io/AI_Tech_Review/"
 URL = BASE + "reviews/" + ROOT.name + "/"
 R = json.loads((ROOT.parent / "publication" / "reviews" / (ROOT.name + ".json")).read_text())["review"]
 META = json.loads((ART / "publication-metadata.json").read_text())
-MODELS = json.loads((ART / "ai-model-provenance.json").read_text())["roles"]
+MODELS = [role for record in ("ai-model-provenance.json", "ai-model-provenance-revision-01.json")
+          for role in json.loads((ART / record).read_text())["roles"]]
 assert all(m["evidence_kind"] == "turn_context" and m["model_id"] in R["ai_model"] and m["reasoning_effort"] in R["ai_model"] for m in MODELS)
 BRAND = "Agentic Tech Review Letters"
 
