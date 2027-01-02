@@ -12,10 +12,10 @@ TITLE = 'Classiq QAE 온보딩 시리즈'
 EN_TITLE = 'Classiq QAE Onboarding Series'
 SUMMARY = '양자 상태·측정·회로에서 출발해 분자 에너지·최적화·금융 예제로 이어지는 독립 과정입니다. 회차별 유도와 문제를 풀고 필기하며 고객 요구를 계산 문제로 옮기는 법과 결과 검증을 익힙니다.'
 EN_SUMMARY = 'An independent course in quantum states, measurement, circuits, molecular energy, optimization and finance. Use the derivations, exercises and PDF notes to model customer questions and verify the results.'
-INDEX_UPDATED = '2027-01-01'
+INDEX_UPDATED = '2027-01-02'
 PLANNED_NEXT = dict(
-    id='L049', status='planned-not-published',
-    topic='큐비트화와 장기 자원 평가', topic_en='Qubitization and resources')
+    id='L050', status='planned-not-published',
+    topic='페르미–허바드 모형', topic_en='Fermi–Hubbard model')
 DETAILS = {
     'L001': dict(
         short='문제 명세와 첫 검산', en='Problem specifications and first checks',
@@ -742,6 +742,21 @@ DETAILS = {
         glossary_page=19,
         reference_page=21,
         intro='LiH의 바닥 상태 에너지를 추정할 때 위상 비트를 하나 더 써도 허용 오차 안에 들어올 확률이 낮아질 수 있습니다. 초기 상태, 판독 격자, 반복 비용을 비교합니다.',
+    ),
+    'L049': dict(
+        short='상수 하나를 빼면 얼마나 절약할까',
+        en='What does one constant cost?',
+        summary='수소화 리튬의 에너지에서 알려진 상수항을 떼어 두면, 같은 1 mHa 눈금 오차 상한에서 위상 추정에 필요한 제어 워크가 8,191회에서 2,047회로 줄어듭니다. 회로 호출 수로 실행 시간을 추정하려면 어떤 가정이 더 필요한지 살펴봅니다.',
+        summary_en='Setting aside a known constant in the lithium hydride Hamiltonian cuts the controlled walks from 8,191 to 2,047 at the same 1 mHa grid-error bound. The note follows the extra assumptions needed to turn that count into an estimate of runtime.',
+        archive_summary='수소화 리튬의 에너지에서 알려진 상수항을 떼어 두면, 같은 1 mHa 눈금 오차 상한에서 위상 추정에 필요한 제어 워크가 8,191회에서 2,047회로 줄어듭니다. 회로 호출 수로 실행 시간을 추정하려면 어떤 가정이 더 필요한지 살펴봅니다.',
+        archive_summary_en='Setting aside a known constant in the lithium hydride Hamiltonian cuts the controlled walks from 8,191 to 2,047 at the same 1 mHa grid-error bound. The note follows the extra assumptions needed to turn that count into an estimate of runtime.',
+        topics=['LiH', '큐비트화', '양자 위상 추정', '자원 추정'],
+        exercise_count=8,
+        exercise_page=17,
+        answer_page=18,
+        glossary_page=19,
+        reference_page=21,
+        intro='수소화 리튬의 에너지에서 알려진 상수항을 떼어 두면, 같은 1 mHa 눈금 오차 상한에서 위상 추정에 필요한 제어 워크가 8,191회에서 2,047회로 줄어듭니다. 회로 호출 수로 실행 시간을 추정하려면 어떤 가정이 더 필요한지 살펴봅니다.',
     ),
 }
 REFERENCES = [
