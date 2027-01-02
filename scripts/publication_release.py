@@ -18,8 +18,10 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 try:
+    from .publication_hold import held_records
     from .publication_snapshot import capture_site, compare_snapshots, read_json, relative_path, unique_object, SHA, GROUPS
 except ImportError:
+    from publication_hold import held_records
     from publication_snapshot import capture_site, compare_snapshots, read_json, relative_path, unique_object, SHA, GROUPS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,9 +102,15 @@ def declarations(directory: Path | None) -> dict:
     return result
 
 
-def validate_release(baseline: dict, candidate: dict, changes: dict | None = None) -> dict:
+def validate_release(baseline: dict, candidate: dict, changes: dict | None = None,
+                     *, hold_root: Path | None = None, site: Path | None = None) -> dict:
     comparison = compare_snapshots(baseline, candidate)
     blockers = []
+    held, paths = (set(), set())
+    if hold_root is not None:
+        if site is None:
+            raise ValueError("A staged site is required for editorial hold checks")
+        held, paths = held_records(hold_root, baseline, site=site, current=candidate)
     old_files, new_files = baseline["files"], candidate["files"]
     catalog_changed = (SEARCH_CATALOG in old_files and SEARCH_CATALOG in new_files
                        and old_files[SEARCH_CATALOG]["sha256"] != new_files[SEARCH_CATALOG]["sha256"])
@@ -113,6 +121,10 @@ def validate_release(baseline: dict, candidate: dict, changes: dict | None = Non
         if shard and not (record["sha256"] == record["content_sha256"] == shard[1]):
             blockers.append({"kind": "search_shard_hash_mismatch", "path": name})
     for issue in comparison["blockers"]:
+        if issue["kind"] == "record_removed" and (issue["group"], issue["id"]) in held:
+            continue
+        if issue["kind"] == "reference_missing" and issue["path"] in paths:
+            continue
         # These are replaceable build caches, never original covers or article
         # assets. The payload guard separately validates every rendered cover
         # against the current source hash and derivative manifest. Old unused
@@ -148,6 +160,7 @@ def validate_release(baseline: dict, candidate: dict, changes: dict | None = Non
             undeclared.append(name)
     blockers.extend({"kind": "undeclared_content_change", "path": name} for name in undeclared)
     return {"ok": not blockers, "blockers": blockers, "additions": comparison["additions"],
+            "held_records": sorted(held), "held_paths": sorted(paths),
             "reviewed_changes": permitted, "instrumentation_only_changes": comparison["instrumentation_only_changes"],
             "counts": {name: len(candidate[name]) for name in GROUPS},
             "limits": "Continuity does not prove visual rendering, query quality or API health; run their separate checks."}
@@ -413,7 +426,8 @@ def main(argv=None) -> int:
             result = seal_release(args.site, args.revision, args.payload_report)
         else:
             prior = read_json(args.baseline_snapshot) if args.baseline_snapshot else capture_site(args.baseline_site)
-            result = validate_release(prior, capture_site(args.site), declarations(args.changes))
+            result = validate_release(prior, capture_site(args.site), declarations(args.changes),
+                                      hold_root=ROOT, site=args.site)
         payload = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         if getattr(args, "output", None) is not None and args.action == "check":
             if args.output.resolve().is_relative_to(args.site.resolve()):

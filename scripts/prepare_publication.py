@@ -17,6 +17,7 @@ try:
     from .publication_lock import publication_lock
     from .publication_snapshot import capture_site, compare_snapshots, read_json
     from .reader_engagement_publish import content_digest, validate_public_artifact
+    from .publication_hold import held_records
     from .publication_intent import pending_review_intents, review_inputs, write_review_intent
     from .publication_release import declarations, read_baseline_updates, read_metadata_file, validate_updates_payload, MAX_UPDATES_BYTES
     from .archive_documents import load_documents, document_version
@@ -25,6 +26,7 @@ except ImportError:
     from publication_lock import publication_lock
     from publication_snapshot import capture_site, compare_snapshots, read_json
     from reader_engagement_publish import content_digest, validate_public_artifact
+    from publication_hold import held_records
     from publication_intent import pending_review_intents, review_inputs, write_review_intent
     from publication_release import declarations, read_baseline_updates, read_metadata_file, validate_updates_payload, MAX_UPDATES_BYTES
     from archive_documents import load_documents, document_version
@@ -139,7 +141,9 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
             updates_source = "explicit_local_site" if explicit_local else "local_seed_only"
         known = {review.folder for review in publisher.REVIEWS}
         selected = set(reviews) | (known - set(publisher.load_existing_manifest()))
-        intents = pending_review_intents(publisher.ROOT, known, selected, set(baseline["reviews"]))
+        held, _ = held_records(publisher.ROOT, baseline)
+        previous = set(baseline["reviews"]) - {key for group, key in held if group == "reviews"}
+        intents = pending_review_intents(publisher.ROOT, known, selected, previous)
         checked_changes = declarations(publisher.ROOT / "publication_changes")
         for folder in set(intents) - selected:
             if folder in baseline["reviews"] and not any(
@@ -172,6 +176,7 @@ def prepare_candidate(output: Path, *, revision: str, reviews=(), documents=(), 
         if result:
             raise ValueError("Candidate generation or validation failed; source site was preserved")
         current = capture_site(stage)
+        held_records(publisher.ROOT, baseline, site=stage, current=current)
         for folder, inputs in intents.items():
             if review_inputs(publisher.ROOT, folder) != inputs:
                 raise ValueError("Review inputs changed while the candidate was being built: " + folder)
