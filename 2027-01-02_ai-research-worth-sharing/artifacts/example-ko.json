@@ -1,0 +1,65 @@
+{
+  "title": "같은 실험, 서로 다른 세 가지 질문",
+  "version": "1.1",
+  "source": "ATRL 신년 기획, 2027-01-02, 그림 2",
+  "scope": "사고실험. A부터 L까지의 인물과 모든 기기 기록은 가상이다.",
+  "unit": "같은 기간, 같은 실험에서 고유한 사람 한 명. 기기 사이에서 같은 기호는 같은 사람을 뜻한다.",
+  "observations": {
+    "assigned": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L"
+    ],
+    "screen_opened_on_computer": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "H",
+      "J",
+      "K"
+    ],
+    "screen_opened_on_phone": [
+      "D",
+      "F",
+      "L"
+    ]
+  },
+  "questions": [
+    "기능을 배정받은 사람은 몇 명인가?",
+    "컴퓨터 기록만 살펴보면 화면 열림이 확인된 사람은 몇 명인가?",
+    "두 기기의 기록을 합칠 때 화면 열림이 한 번이라도 확인된 사람은 몇 명인가?"
+  ],
+  "checks": {
+    "assigned_count": 12,
+    "recorded_on_both_devices": [
+      "D"
+    ],
+    "no_record_on_either_device": [
+      "C",
+      "G",
+      "I"
+    ],
+    "limits": "기록이 없으면 미확인으로 남긴다. 화면을 열었다는 기록만으로는 내용을 읽었는지, 새 기능이 어떤 효과를 냈는지 판단할 수 없다.",
+    "unique_people_in_combined_logs": 9,
+    "unique_people_in_computer_log": 7
+  },
+  "next_test": "이번에는 기기에 따라 기호를 다르게 부여해 두 명단을 서로 대조할 수 없다고 가정한다. 두 명단의 D도 같은 사람이라고 가정하지 않는다. 배정된 열두 명 중 컴퓨터에서 일곱 명, 휴대전화에서 세 명이 화면을 열었다. 기기별 명단 안에는 중복이 없다. 두 기기를 통틀어 화면 열림이 한 번 이상 기록된 사람 수의 가능한 범위는 얼마인가?",
+  "return_note": {
+    "what_changed": "",
+    "reason_and_evidence": "",
+    "test_that_would_disprove_it": "",
+    "source_and_contributor": "",
+    "may_share": "공유 범위는 작성자가 별도로 정한다. 실제 개인 자료는 적지 않는다."
+  },
+  "interpretation_question": "이 자료로 화면을 보지 않았다고 단정할 수 있는 사람이 있는가? 기기별 중복과 관측 누락은 어떻게 다룰까?"
+}

@@ -1,0 +1,65 @@
+{
+  "title": "One experiment, three questions",
+  "version": "1.1",
+  "source": "ATRL New Year feature, 2027-01-02, Fig. 2",
+  "scope": "Thought experiment. All twelve people and their screen logs are fictional.",
+  "unit": "One person, one experiment, and one observation period. The same letter identifies the same person across devices.",
+  "observations": {
+    "assigned": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L"
+    ],
+    "screen_opened_on_computer": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "H",
+      "J",
+      "K"
+    ],
+    "screen_opened_on_phone": [
+      "D",
+      "F",
+      "L"
+    ]
+  },
+  "questions": [
+    "How many people were assigned the feature?",
+    "How many distinct people can you identify as having opened the screen from the computer log alone?",
+    "How many distinct people have a recorded screen opening across the two logs combined?"
+  ],
+  "checks": {
+    "assigned_count": 12,
+    "recorded_on_both_devices": [
+      "D"
+    ],
+    "no_record_on_either_device": [
+      "C",
+      "G",
+      "I"
+    ],
+    "limits": "Leave people without a record unclassified. A screen opening tells us little about attention or the causal effect of the new feature.",
+    "unique_people_in_combined_logs": 9,
+    "unique_people_in_computer_log": 7
+  },
+  "next_test": "Suppose each device now uses a different system of identifiers, so the two records labeled D may refer to different people. Of the twelve people assigned the feature, seven opened the screen on a computer, three on a phone. Each device log lists each person at most once. What is the range of possible counts of distinct people with at least one recorded opening?",
+  "return_note": {
+    "what_changed": "",
+    "reason_and_evidence": "",
+    "test_that_would_disprove_it": "",
+    "source_and_contributor": "",
+    "may_share": "The contributor chooses what to share. Omit all personal information."
+  },
+  "interpretation_question": "Can you conclude that anyone never viewed the screen? How would you handle overlaps and missing records?"
+}
