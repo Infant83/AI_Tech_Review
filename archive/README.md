@@ -1,5 +1,9 @@
 # 리뷰·자료 아카이브
 
+## 양자 오류 정정 · 존 프레스킬 219C 한국어 해설 · 2027-01-02
+
+[한국어 공개 개정판 v1.1](files/2027-01-02-preskill-qec-notes-ko.pdf)은 Caltech Ph/CS 219C 2026년 봄 강의를 바탕으로 ATRL 편집부(AEDAUT)가 정리한 74쪽 학습 노트다. 교재 1–5장의 선수 개념과 본강의 1–18강을 구분했다. 1–4강은 지정된 교재 7장으로 재구성했다. 공개 개정에서는 가역 회로와 CNOT의 오류 전파, 초반 다섯 강의 계산 문제와 풀이를 보완했다. [공식 일정과 원자료](https://preskill.caltech.edu/ph219/ph219_2026.html)는 강의별 출처에도 연결했다.
+
 ## DQE 원호와 26강 · 2027-01-01
 
 [원호](files/2027-01-01-daily-quantum-exercise.pdf)에서 재검 비용과 결함을 놓쳤을 때의 손실을 비교한다. [26강](files/2027-01-01-dqe-20270101-notes-ko.pdf)은 두 양자 상태의 유사도에서 웨이퍼별 점수와 재검 명단을 얻는 과정을 다룬다. [Qmod와 두 노트북](../daily_research_review/dqe-labs/units/2027-01-01/dist/resources.zip), [검산 기록](../daily_research_review/2027-01-01_dqe-archive/README.md)도 함께 볼 수 있다.
